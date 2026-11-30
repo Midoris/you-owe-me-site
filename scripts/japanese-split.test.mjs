@@ -1,3 +1,4 @@
+import {normalizeReviewedSplitEditorialSource} from "../tests/helpers/reviewed-language-copy.mjs";
 import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
@@ -70,7 +71,7 @@ test('Japanese default example and clear/example cycles preserve exact selective
 test('Japanese amount labels preserve fractions, explicit symbols, custom currencies and unchanged halfwidth/comma parsing',()=>{
  const e=localizedCalculator();for(const [label,wanted] of [['円','1,234.5円'],['','1,234.5円'],['¥','¥1,234.5'],['￥','￥1,234.5'],['$','$1,234.5'],['€','€1,234.5'],['£','£1,234.5'],['USD','1,234.5 USD']]){e.api.state.currency=label;assert.equal(e.api.formatMoney(1234.5),wanted);}
  for(const [raw,n] of [['1,234.50',1234.5],['1000',1000],['12,50',1250],['9000.25',9000.25]])assert.equal(e.api.parseAmount(raw),n);
- e.api.state.currency='円';e.api.state.people=[{id:'a',name:'悠太'},{id:'b',name:'美咲'},{id:'c',name:'葵'}];e.api.state.expenses=[{id:'one',description:'夕食',amount:'1000',paidBy:'a',includedPeople:['a','b','c']}];e.api.render();assert.deepEqual(plain(e.api.calculate().net.map(p=>p.share)),[333.33,333.33,333.33]);assert.match(e.api.buildSummaryText(e.api.calculate()),/333\.33円/);assert.equal(e.window.UomiToolTransfer.prepare(e.api.state).costs[0].amount,100000);
+ e.api.state.currency='円';e.api.state.people=[{id:'a',name:'悠太'},{id:'b',name:'美咲'},{id:'c',name:'葵'}];e.api.state.expenses=[{id:'one',description:'夕食',amount:'1000',paidBy:'a',includedPeople:['a','b','c']}];e.api.render();assert.deepEqual(plain(e.api.calculate().net.map(p=>p.share)),[333.34,333.33,333.33]);assert.match(e.api.buildSummaryText(e.api.calculate()),/333\.33円/);assert.equal(e.window.UomiToolTransfer.prepare(e.api.state).costs[0].amount,100000);
  e.api.state.currency='$';e.api.state.expenses[0].amount='0.29';e.api.state.people.pop();e.api.state.expenses[0].includedPeople=['a','b'];e.api.render();assert.equal(e.window.UomiToolTransfer.prepare(e.api.state),null);assert.match(e.api.buildSummaryText(e.api.calculate()),/\$0\.14/);
 });
 
@@ -107,7 +108,7 @@ test('Japanese native transfer is explicit, preserves hundredths and fallback la
 });
 
 test('Japanese page retains the full source structure, exact FAQ/schema pairs and all twenty related destinations with truthful English labels',()=>{
- const html=read('ja/tools/split-expense-calculator/index.html'),d=parseStaticPage(html),expected=JSON.parse(read('tests/fixtures/japanese-split-copy.json')),original=parseStaticPage(page),t=n=>n.textContent.trim().replace(/\s+/g,' ');
+ const html=read('ja/tools/split-expense-calculator/index.html'),d=parseStaticPage(html),expected=JSON.parse(read('tests/fixtures/japanese-split-copy.json')),original=parseStaticPage(normalizeReviewedSplitEditorialSource(page,"tools/split-expense-calculator/index.html")),t=n=>n.textContent.trim().replace(/\s+/g,' ');
  const sections=doc=>doc.querySelectorAll('section').filter(n=>n.parentNode?.tagName==='article'&&n.parentNode.parentNode?.id==='main').map(n=>[n.className,n.id,n.getAttribute('aria-labelledby')]);
  assert.equal(sections(d).length,14);assert.deepEqual(sections(d),sections(original));assert.equal(d.querySelectorAll('.best-next-step__card').length,3);assert.equal(d.querySelectorAll('.lt-toolCard').length,20);
  d.querySelectorAll('.lt-toolCard').forEach((card,i)=>assert.deepEqual(['h3','p','a'].map(s=>t(card.querySelector(s))),expected.cards[i].map((v,j)=>i===5&&j===2?v.replace("（英語）",""):v)));const graph=JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]+?)<\/script>/)[1])['@graph'];assert.equal(graph[0].name,expected.title);assert.equal(graph[0].description,expected.description);assert.equal(graph[0].inLanguage,'ja');assert.equal(graph[0].dateModified,'2026-11-05');assert.equal(d.querySelector('title').textContent,expected.title);

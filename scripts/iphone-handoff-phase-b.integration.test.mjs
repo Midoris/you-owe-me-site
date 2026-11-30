@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import test from "node:test";
 
-import { sharedAssetVersions } from "../content/site-locales.mjs";
+import { sharedAssetVersions, siteLocales, localeAssetVersion } from "../content/site-locales.mjs";
 
 const root = new URL("../", import.meta.url);
 const [home, roommate, split, css, manifestText, generator] = await Promise.all([
@@ -117,7 +117,8 @@ test("visible cards use the shared desktop-only layout and cache-busted module p
     assert.ok(page.includes("iphone-handoff.mjs?v=iphone-handoff-phase-d-20260914-1"));
     assert.ok(page.includes("styles/iphone-handoff.css?v=iphone-handoff-phase-d-20260914-1"));
   }
-  assert.ok(split.includes(`split-expense-calculator.js?v=${sharedAssetVersions["/scripts/split-expense-calculator.js"]}`), "Shared calculator uses its reviewed cache version in every locale");
+  const englishSplitVersion = localeAssetVersion(siteLocales.find(locale => locale.code === "en"), "/scripts/split-expense-calculator.js", undefined, "/tools/split-expense-calculator/");
+  assert.ok(split.includes(`split-expense-calculator.js?v=${englishSplitVersion}`), "English calculator uses its reviewed route-specific cache version");
 });
 
 test("the QR manifest and reproducible generator retain the original pooled-campaign destinations", () => {

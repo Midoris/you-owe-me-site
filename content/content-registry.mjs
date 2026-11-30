@@ -2572,7 +2572,7 @@ export const contentRegistry = [
     relatedSolutions: ["/solutions/group-payback-tracker/", "/solutions/shared-expense-tracker/", "/solutions/expense-tracker-for-couples/", "/solutions/roommate-expense-tracker/"],
     appStoreCpp: "shared-expenses-over-time",
     tags: ["calculator", "split-expense", "shared-costs", "group-paybacks", "settle-up", "who-owes-what", "money-split-calculator", "shared-expense-calculator", "selective-splits", "fair-share"],
-    updated: "2026-10-25",
+    updated: "2026-11-30",
     status: "live",
     priority: "core",
     primaryCta: "Calculate the split",
@@ -2586,8 +2586,8 @@ export const contentRegistry = [
       intro: "Once you know who owes what, the next step is usually sharing the result, confirming repayment, or tracking the balance if shared costs will continue.",
       steps: [
         {
-          label: "Share",
-          title: "Share the split in a message",
+          label: "Write",
+          title: "Write a repayment reminder",
           description: "Use this if the result is clear and you want the wording to stay simple.",
           href: "/tools/polite-payback-reminder-generator/",
           type: "tool",

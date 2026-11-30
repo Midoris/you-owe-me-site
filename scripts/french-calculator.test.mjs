@@ -116,7 +116,13 @@ test("Arabic, French and Brazilian Portuguese prompt only when the example would
       payer: (env, expense) => env.edit(`#paid-${expense.id}`, env.api.state.people[1].id, "change"),
       participant: (env, expense) => env.edit(`#included-${expense.id}-${env.api.state.people[2].id}`, false, "change"),
       addPerson: env => env.action("add-person"),
-      removePerson: env => env.query("[data-people-list] .remove-action").dispatchEvent({ type: "click" }),
+      removePerson: env => {
+        const person = env.api.state.people[1], payer = env.api.state.people[0];
+        for (const expense of env.api.state.expenses.filter(expense => expense.paidBy === person.id)) {
+          env.edit(`#paid-${expense.id}`, payer.id, "change");
+        }
+        env.document.querySelectorAll("[data-people-list] .remove-action")[1].dispatchEvent({ type: "click" });
+      },
       addExpense: env => env.action("add-expense"),
       removeExpense: env => env.query("[data-expenses-list] .remove-action").dispatchEvent({ type: "click" }),
     };
@@ -156,7 +162,7 @@ test("Arabic, French and Brazilian Portuguese prompt only when the example would
     assert.equal(accepted.confirmations.length, 1);
   }
 
-  for (const lang of ["en", "es", "de", "ja", "it", "pl"]) {
+  for (const lang of ["es", "de", "ja", "it", "pl"]) {
     const env = localizedCalculator(lang);
     env.edit("#currency-symbol", "EUR");
     env.action("use-example");
@@ -252,12 +258,19 @@ test("French private continuation preserves all four accepted sections and priva
 
 // Independent October 20 review: a private-page language switch can return to
 // another calculator locale in the same tab. Exercise actual consent/storage.
-async function returnSnapshot(language, amount, blankLabels = false) {
+async function returnSnapshot(language, amount, blankLabels = false, previouslyAccepted = false) {
   const env = localizedCalculator(language);
   Object.assign(env.api.state, { currency: language === "pt-BR" ? "R$" : "EUR", people: [
     { id: "audit-p0", name: blankLabels ? "" : "Élodie" }, { id: "audit-p1", name: "أحمد (Alex 2)" },
   ], expenses: [{ id: "audit-e0", description: blankLabels ? "" : "Synthetic return check", amount,
     paidBy: "audit-p0", includedPeople: ["audit-p0", "audit-p1"] }], nextPersonNumber: 3, nextExpenseNumber: 2 });
+  if (previouslyAccepted) {
+    // A return copy produced before strict decimal input: recover accepted native cents,
+    // without permitting a fresh scientific-notation transfer under the new validator.
+    const draft = env.window.UomiToolTransfer.prepare(env.api.transferState());
+    assert.ok(draft);
+    return {locale:language,state:plain(env.api.state),transferAttempt:{reference:"a".repeat(64),fingerprint:JSON.stringify(draft)}};
+  }
   env.api.render(); env.edit("#amount-audit-e0", amount);
   env.action("track-split"); await flush();
   assert.equal(env.requests.length, 1); assert.equal(env.navigations.length, 1);
@@ -296,8 +309,8 @@ test("legacy untagged return snapshots use accepted cents instead of guessing se
     }
   }
 });
-test("cross-locale return canonicalizes accepted exponent input and preserves fallback labels", async () => {
-  const exponent = await returnSnapshot("en", "1e3");
+test("cross-locale return canonicalizes a previously accepted exponent snapshot and preserves fallback labels", async () => {
+  const exponent = await returnSnapshot("en", "1e3", false, true);
   const fr = localizedCalculator("fr", { storage: [["uomi-exp003-return", JSON.stringify(exponent)]] });
   assert.equal(fr.api.state.expenses[0].amount, "1000.00"); assert.equal(fr.api.calculate().total, 1000);
   const blank = await returnSnapshot("fr", "90,50", true);

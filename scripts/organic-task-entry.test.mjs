@@ -23,6 +23,7 @@ function runtime(html, options = {}) {
   const storage = new Map(options.storage || []);
   const window = {
     isSecureContext: true,
+    confirm: () => true,
     UomiToolTransfer: transfer,
     matchMedia: () => ({ matches: false, addEventListener() {} }),
     setTimeout(callback) { timers.push(callback); return timers.length; },
@@ -158,6 +159,8 @@ test("existing person/expense limits, payer removal, validation and reset semant
   assert.equal(env.result().validCount, 0);
   assert.equal(env.query("[data-example-marker]").hidden, true);
   const payer = env.snapshot().people[0].id;
+  // Payer removal now requires an explicit reassignment, even for this blank row.
+  env.edit(env.expenseInput("paid"), env.snapshot().people[1].id, "change");
   env.click(`#person-${payer}`); // Name focus alone is not a meaningful edit.
   env.query(`#person-${payer}`).parentNode.parentNode.querySelector("button").dispatchEvent({ type: "click" });
   assert.equal(env.snapshot().people.length, 2);
@@ -169,7 +172,7 @@ test("existing person/expense limits, payer removal, validation and reset semant
     env.edit(env.expenseInput("amount"), amount);
     assert.equal(env.result().validCount, 0);
   }
-  assert.match(env.query(".expense-validation").textContent, /greater than zero/);
+  assert.match(env.query(".expense-validation").textContent, /amount above 0/);
   env.action("use-example");
   assert.equal(env.snapshot().people.length, 3);
   assert.equal(env.snapshot().expenses.length, 3);

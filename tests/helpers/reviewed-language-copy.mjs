@@ -4,7 +4,9 @@ function readSeoAdmissions(change) {
   return JSON.parse(fs.readFileSync(new URL(`../fixtures/${change}-reviewed-admissions.json`, import.meta.url), "utf8"));
 }
 
+const splitEditorialAdmissions = readSeoAdmissions("split-editorial");
 const seoAdmissions = [
+  splitEditorialAdmissions,
   readSeoAdmissions("co-parent-analytics"),
   readSeoAdmissions("co-parent-discovery"),
   readSeoAdmissions("partial-repayment-continuation"),
@@ -30,6 +32,20 @@ const seoAdmissions = [
   readSeoAdmissions("roommate-electricity"),
   readSeoAdmissions("borrowing-pdf"),
 ];
+
+// Only this release's exact fragments: localized structure still compares with its accepted English source.
+export function normalizeReviewedSplitEditorialSource(source, file) {
+  const bytes = Buffer.isBuffer(source);
+  const original = bytes ? source.toString("utf8") : source;
+  let text = original;
+  for (const [current, previous] of splitEditorialAdmissions[file] || []) {
+    const offset = text.indexOf(current);
+    if (offset !== -1 && offset === text.lastIndexOf(current)) {
+      text = text.slice(0, offset) + previous + text.slice(offset + current.length);
+    }
+  }
+  return text === original ? source : bytes ? Buffer.from(text) : text;
+}
 
 // Reverse only unique, literal fragments from the reviewed changes on these paths.
 export function normalizeReviewedSeoSource(source, file) {

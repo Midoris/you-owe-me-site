@@ -856,6 +856,9 @@ export const siteLocales = [
   {
     code: "en", label: "English", home: "/", pages: [], shared: { languageLabel: "Page language" },
     assetVersionsByRoute: {
+      "/tools/split-expense-calculator/": {
+        "/scripts/split-expense-calculator.js": "editorial20261130",
+      },
       "/blog/how-to-ask-to-borrow-money-from-a-friend-without-making-it-awkward/": {
         "/scripts/analytics.js": "repayment-proposal-20261121",
       },

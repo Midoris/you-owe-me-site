@@ -29,7 +29,7 @@ function localizedCalculator(lang = "es", options = {}) {
   const window = {
     matchMedia: () => ({ matches: false, addEventListener() {} }),
     setTimeout(callback) { timers.push(callback); return timers.length; }, clearTimeout() {},
-    dispatchEvent(event) { events.push(plain(event)); }, document,
+    dispatchEvent(event) { events.push(plain(event)); }, document, confirm: () => true,
   };
   const navigator = { userAgent: "iPhone", platform: "iPhone", maxTouchPoints: 1,
     clipboard: { async writeText(text) { if (options.clipboardFails) throw new Error("denied"); copied.push(text); } },
@@ -155,8 +155,8 @@ test("Spanish limits and example/reset preserve established calculator state beh
   env.action("clear-all");
   assert.equal(env.api.state.currency, "$");
   assert.equal(env.api.state.expenses[0].amount, "");
-  env.query(".remove-action").dispatchEvent({ type: "click" });
-  env.query(".remove-action").dispatchEvent({ type: "click" });
+  env.document.querySelectorAll(".person-row .remove-action")[1].dispatchEvent({ type: "click" });
+  env.document.querySelectorAll(".person-row .remove-action")[1].dispatchEvent({ type: "click" });
   assert.equal(env.query("#people-message").textContent, "Añade al menos dos personas para repartir un gasto.");
   for (let i = 0; i < 11; i++) env.action("add-person");
   assert.equal(env.api.state.people.length, 12);
@@ -233,11 +233,11 @@ test("the initial result actions preserve the attributed App Store CTA", () => {
   assert.match(page, /<img[^>]+alt="Download You Owe Me on the App Store"/);
 });
 
-test("results put settlement first, then actions, then a native breakdown disclosure", () => {
-  const settlementIndex = page.indexOf('class="result-block settlement-block"');
+test("results put settlement first and keep the breakdown before optional app continuation", () => {
+  const settlementIndex = page.indexOf('data-settlement');
   const actionsIndex = page.indexOf('data-result-actions hidden');
   const detailsIndex = page.indexOf('<details class="split-result-breakdown">');
-  assert.ok(settlementIndex >= 0 && settlementIndex < actionsIndex && actionsIndex < detailsIndex);
+  assert.ok(settlementIndex >= 0 && settlementIndex < detailsIndex && detailsIndex < actionsIndex);
 
   for (const requiredCopy of [
     "Copy summary",
@@ -327,12 +327,12 @@ test("valid iOS results retain an app destination when transfer is unavailable",
     { name: "Android tool", ua: "Android Mobile", supported: true, show: true, card: false, transfer: false },
   ];
   for (const scenario of cases) {
-    const area = { hidden: true }, card = { hidden: true }, events = [];
+    const area = { hidden: true }, card = { hidden: true, querySelector: () => ({hidden:true,textContent:""}) }, events = [];
     const context = {
       document: { querySelector(selector) { return selector === "[data-tool-transfer]" ? area : card; } },
       window: { UomiToolTransfer: { config: { enabled: scenario.enabled !== false }, prepare: () => scenario.supported } },
       navigator: { userAgent: scenario.ua, platform: scenario.platform || "", maxTouchPoints: scenario.touch || 0 },
-      transferState: () => ({}),
+      transferState: () => ({}), locale: "en", preparedTransfer: () => ({draft: scenario.supported, mismatch:false}),
       state: {}, meaningfulEdit: scenario.edited !== false, transferExposureEmitted: false,
       isDesktopIphoneHandoffEligible: () => Boolean(scenario.desktop),
       dispatchCalculatorEvent: (event) => events.push(event),
@@ -439,7 +439,7 @@ test("German copy/share, clipboard fallback, cancellation and errors preserve pr
 test("German reset and capacity states retain the established limits", () => {
   const env = localizedCalculator("de"); env.action("clear-all");
   assert.equal(env.api.state.currency, "$"); assert.equal(env.api.state.expenses[0].amount, "");
-  env.query(".remove-action").dispatchEvent({ type: "click" }); env.query(".remove-action").dispatchEvent({ type: "click" });
+  env.document.querySelectorAll(".person-row .remove-action")[1].dispatchEvent({ type: "click" }); env.document.querySelectorAll(".person-row .remove-action")[1].dispatchEvent({ type: "click" });
   assert.equal(env.query("#people-message").textContent, "Zum Aufteilen einer Ausgabe brauchst du mindestens zwei Personen.");
   for (let i = 0; i < 11; i++) env.action("add-person");
   assert.equal(env.api.state.people.length, 12);
@@ -491,7 +491,7 @@ test("English and Spanish default summaries retain exact accepted text, order an
   const english = localizedCalculator("en"), spanish = localizedCalculator("es");
   assert.equal(english.api.buildSummaryText(english.api.calculate()), [
     "Shared expense summary", "", "Total shared expenses: $90", "", "Paid:",
-    "Person 1 paid $90", "Person 2 paid $0", "Person 3 paid $0", "", "Fair share:",
+    "Person 1 paid $90", "Person 2 paid $0", "Person 3 paid $0", "", "Share of expenses:",
     "Person 1's share: $30", "Person 2's share: $30", "Person 3's share: $30", "", "Settlement:",
     "Person 2 owes Person 1 $30", "Person 3 owes Person 1 $30", "",
     "Calculate your own split: https://you-owe-me.com/tools/split-expense-calculator/",
@@ -503,4 +503,18 @@ test("English and Spanish default summaries retain exact accepted text, order an
     "Persona 2 debe $30 a Persona 1", "Persona 3 debe $30 a Persona 1", "",
     "Calcula tu propio reparto: " + spanishCanonical,
   ].join("\n"));
+});
+
+
+test("positive amounts rejected by the shared cap have precise localized errors without changing existing zero/format messages", () => {
+  for (const lang of ["es", "de", "ja"]) {
+    const env = localizedCalculator(lang), expense = env.api.state.expenses[0];
+    env.edit(`#amount-${expense.id}`, "1000000.01");
+    assert.equal(env.api.calculate().validCount, env.api.state.expenses.length - 1);
+    assert.match(env.query(".expense-validation").textContent, /1[.,]000[.,]000/);
+    assert.doesNotMatch(env.query(".expense-validation").textContent, /^Enter an amount/);
+    env.edit(`#amount-${expense.id}`, "0");
+    assert.equal(env.api.calculate().validCount, env.api.state.expenses.length - 1);
+    assert.doesNotMatch(env.query(".expense-validation").textContent, /1[.,]000[.,]000/);
+  }
 });

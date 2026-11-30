@@ -4,10 +4,12 @@
   const EPSILON = 0.005;
   const MAX_PEOPLE = 12;
   const MAX_EXPENSES = 30;
+  const MAX_AMOUNT_MINOR = 100000000; // 1,000,000.00 per expense; at most 30 expenses.
   const locale = document.documentElement?.lang || "en";
   const isArabic = locale === "ar";
   const isFrench = locale === "fr";
   const exampleReplacementConfirmation = new Map([
+    ["en", "Load the example? This replaces the people, expenses and currency you entered."],
     ["ar", "سيستبدل المثال بيانات التقسيم الحالية. هل تريد المتابعة؟"],
     ["fr", "Charger l’exemple remplacera les données de votre calcul en cours. Voulez-vous continuer ?"],
     ["pt-BR", "Usar o exemplo vai substituir os dados da sua divisão atual. Quer continuar?"],
@@ -23,8 +25,20 @@
     ? document.querySelector('link[rel="canonical"]').getAttribute("href")
     : "https://you-owe-me.com/tools/split-expense-calculator/";
 
+  const englishCopy = {
+    "People ({count}): edit names or remove people": "People ({count}): edit names",
+    "Split between / included people": "Who shares this expense?",
+    "Fair share:": "Share of expenses:",
+    "Everyone is settled.": "No reimbursement is needed based on these expenses.",
+    "{name} is settled": "{name}: no payment due",
+    "Add at least two people to split an expense.": "Keep at least 2 people.",
+    "This split is settled. If you share costs again, You Owe Me on iPhone keeps new expenses and repayments in one balance for each person.": "No reimbursement is needed based on these expenses. Record future expenses and repayments in You Owe Me on iPhone.",
+  };
+  function englishOr(message, existingKey) {
+    return locale === "en" ? message : translate(existingKey);
+  }
   function translate(message, values = {}) {
-    const template = localizedStrings?.[message] || message;
+    const template = localizedStrings?.[message] || (locale === "en" && englishCopy[message]) || message;
     return template.replace(/\{(\w+)\}/g, (_, key) => values[key] ?? "");
   }
   // Markup isolates rendered tokens; only user-facing plain-text summaries and
@@ -90,7 +104,8 @@
         typeof attempt?.fingerprint !== "string") return null;
     let candidate = previous;
     const rawDraft = window.UomiToolTransfer.prepare(transferState(previous));
-    if (!rawDraft || (snapshot.locale && snapshot.locale !== locale) || JSON.stringify(rawDraft) !== attempt.fingerprint) {
+    if (!rawDraft || (snapshot.locale && snapshot.locale !== locale) || JSON.stringify(rawDraft) !== attempt.fingerprint ||
+        previous.expenses.some(expense => parseAmountMinor(expense.amount) === null)) {
       const accepted = JSON.parse(attempt.fingerprint);
       const people = new Map(accepted.participants.map(person => [person.id, person]));
       const costs = new Map(accepted.costs.map(cost => [cost.id, cost]));
@@ -179,6 +194,48 @@
     return Number.isFinite(amount) ? amount : 0;
   }
 
+  function parseAmountMinor(value) {
+    const localized = isArabic || isFrench || isPortuguese || isItalian || isPolish;
+    const raw = String(value ?? "").trim();
+    if (!localized && raw.includes(",") && !/^\d{1,3}(?:,\d{3})+(?:\.\d{1,2})?$/.test(raw)) return null;
+    const normalized = localized ? localizedNumberInput?.normalizeAmount(value) : raw.replace(/,/g, "");
+    if (typeof normalized !== "string" || normalized.length > 20 || !/^(?:\d+|\d*\.\d{1,2})$/.test(normalized)) return null;
+    const [whole = "", fraction = ""] = normalized.split(".");
+    const minor = Number(whole) * 100 + Number(fraction.padEnd(2, "0"));
+    return Number.isSafeInteger(minor) && minor > 0 && minor <= MAX_AMOUNT_MINOR ? minor : null;
+  }
+
+  const amountErrors = {
+    en: "Enter an amount above 0, up to 1,000,000, with no more than two decimal places.",
+    es: "Introduce un importe mayor que cero y de hasta 1.000.000, con un máximo de dos decimales.",
+    de: "Gib einen Betrag größer als null und höchstens 1.000.000 mit maximal zwei Dezimalstellen ein.",
+    ar: "أدخل مبلغًا أكبر من صفر ولا يتجاوز 1,000,000، وبحد أقصى منزلتين عشريتين.",
+    fr: "Saisissez un montant supérieur à zéro, de 1 000 000 maximum, avec au plus deux décimales.",
+    ja: "0より大きく1,000,000以下の金額を、小数点以下2桁以内で入力してください。",
+    "pt-BR": "Digite um valor maior que zero, de até 1.000.000, com no máximo duas casas decimais.",
+    it: "Inserisci un importo maggiore di zero e non superiore a 1.000.000, con al massimo due decimali.",
+    pl: "Wpisz kwotę większą od zera, nie większą niż 1 000 000, z maksymalnie dwoma miejscami po przecinku.",
+  };
+  function expenseIssue(expense, index) {
+    const minor = parseAmountMinor(expense.amount);
+    if (minor === null) {
+      let message = amountErrors[locale] || amountErrors.en;
+      if (locale !== "en" && parseAmount(expense.amount) <= 0) message = translate("Enter an amount greater than zero.");
+      if (localizedNumberInput && String(expense.amount ?? "").trim()
+          && localizedNumberInput.normalizeAmount(expense.amount) == null && localizedStrings?.["Invalid amount format"]) {
+        message = localizedStrings["Invalid amount format"];
+      }
+      return {index, expense, field: "amount", message};
+    }
+    if (!state.people.some(person => person.id === expense.paidBy)) return {
+      index, expense, field: "paid", message: translate("Choose who paid for this expense."),
+    };
+    if (!state.people.some(person => expense.includedPeople.includes(person.id))) return {
+      index, expense, field: "included", message: translate("Select at least one person to share this expense."),
+    };
+    return null;
+  }
+
   function roundMoney(value) {
     if (Math.abs(value) < EPSILON) return 0;
     return Math.round(value * 100) / 100;
@@ -245,7 +302,7 @@
     const validIds = new Set(state.people.map((person) => person.id));
     state.expenses.forEach((expense) => {
       if (!validIds.has(expense.paidBy)) {
-        expense.paidBy = state.people[0] ? state.people[0].id : "";
+        expense.paidBy = "";
       }
       expense.includedPeople = expense.includedPeople.filter((id) => validIds.has(id));
     });
@@ -328,7 +385,13 @@
       const select = document.createElement("select");
       select.id = `paid-${expense.id}`;
       select.className = "calculator-select";
+      select.setAttribute("aria-describedby", `expense-validation-${expense.id}`);
       if (isArabic) select.setAttribute("dir", "auto");
+      if (!state.people.some(person => person.id === expense.paidBy)) {
+        const placeholder = document.createElement("option");
+        placeholder.value = ""; placeholder.textContent = translate("Choose who paid for this expense.");
+        placeholder.selected = true; placeholder.disabled = true; select.appendChild(placeholder);
+      }
       state.people.forEach((person, index) => {
         const option = document.createElement("option");
         option.value = person.id;
@@ -349,6 +412,9 @@
 
       const included = document.createElement("fieldset");
       included.className = "included-people";
+      included.id = `included-${expense.id}`;
+      included.tabIndex = -1;
+      included.setAttribute("aria-describedby", `expense-validation-${expense.id}`);
       const legend = document.createElement("legend");
       legend.textContent = translate("Split between / included people");
       included.appendChild(legend);
@@ -403,101 +469,64 @@
     });
   }
 
-  function renderExpenseValidation(expense, card) {
+  function renderExpenseValidation(expense, card, force = false) {
     const validation = card.querySelector(".expense-validation");
     if (!validation) return;
-    const amount = parseAmount(expense.amount);
-    let message = "";
-    const hasInput = String(isFrench || isPortuguese || isItalian || isPolish ? expense.amount ?? "" : expense.amount || "").trim();
-    if ((isArabic || isFrench || isPortuguese || isItalian || isPolish) && hasInput && localizedNumberInput?.normalizeAmount(expense.amount) == null) {
-      message = localizedStrings["Invalid amount format"];
-    } else if (hasInput && amount <= 0) {
-      message = translate("Enter an amount greater than zero.");
-    } else if (amount > 0 && !state.people.some((person) => person.id === expense.paidBy)) {
-      message = translate("Choose who paid for this expense.");
-    } else if (amount > 0 && expense.includedPeople.length === 0) {
-      message = translate("Select at least one person to share this expense.");
+    const issue = expenseIssue(expense, state.expenses.indexOf(expense));
+    const hasInput = String(expense.amount ?? "").trim().length > 0;
+    const visibleIssue = issue && (force || hasInput) ? issue : null;
+    validation.textContent = visibleIssue?.message || "";
+    for (const field of ["amount", "paid", "included"]) {
+      const node = card.querySelector(`[id="${field}-${expense.id}"]`);
+      if (node) node.setAttribute("aria-invalid", visibleIssue?.field === field ? "true" : "false");
     }
-    validation.textContent = message;
-    if (isArabic || isFrench || isPortuguese || isItalian || isPolish) card.querySelector(`[id="amount-${expense.id}"]`).setAttribute("aria-invalid", message ? "true" : "false");
   }
 
   function calculate() {
-    const people = state.people;
-    const paid = new Map();
-    const share = new Map();
-    people.forEach((person) => {
-      paid.set(person.id, 0);
-      share.set(person.id, 0);
+    const paid = new Map(state.people.map(person => [person.id, 0]));
+    const share = new Map(state.people.map(person => [person.id, 0]));
+    const issues = [];
+    let totalMinor = 0, validCount = 0, roundedExpenses = 0;
+    state.expenses.forEach((expense, index) => {
+      const issue = expenseIssue(expense, index);
+      if (issue) { issues.push(issue); return; }
+      const amountMinor = parseAmountMinor(expense.amount);
+      // Displayed people order is stable even after a checkbox is toggled off and back on.
+      const included = state.people.filter(person => expense.includedPeople.includes(person.id));
+      const base = Math.floor(amountMinor / included.length);
+      const leftover = amountMinor % included.length;
+      if (leftover) roundedExpenses += 1;
+      paid.set(expense.paidBy, paid.get(expense.paidBy) + amountMinor);
+      included.forEach((person, position) => share.set(person.id, share.get(person.id) + base + (position < leftover ? 1 : 0)));
+      totalMinor += amountMinor; validCount += 1;
     });
-
-    let total = 0;
-    let validCount = 0;
-
-    state.expenses.forEach((expense) => {
-      const amount = parseAmount(expense.amount);
-      const paidByIsValid = paid.has(expense.paidBy);
-      const included = expense.includedPeople.filter((id) => share.has(id));
-      if (amount <= 0 || !paidByIsValid || included.length === 0) return;
-      total += amount;
-      validCount += 1;
-      paid.set(expense.paidBy, paid.get(expense.paidBy) + amount);
-      const sharePerPerson = amount / included.length;
-      included.forEach((id) => {
-        share.set(id, share.get(id) + sharePerPerson);
-      });
-    });
-
-    const net = people.map((person, index) => {
-      const personPaid = roundMoney(paid.get(person.id) || 0);
-      const personShare = roundMoney(share.get(person.id) || 0);
-      return {
-        id: person.id,
-        name: getPersonName(person, index),
-        paid: personPaid,
-        share: personShare,
-        net: roundMoney(personPaid - personShare)
-      };
-    });
-
+    const minorNet = state.people.map((person, index) => ({
+      id: person.id, name: getPersonName(person, index),
+      paid: paid.get(person.id), share: share.get(person.id),
+      net: paid.get(person.id) - share.get(person.id),
+    }));
     return {
-      total: roundMoney(total),
-      validCount,
-      peopleCount: people.length,
-      net,
-      transfers: settle(net)
+      total: totalMinor / 100, validCount, peopleCount: state.people.length,
+      net: minorNet.map(row => ({...row, paid: row.paid / 100, share: row.share / 100, net: row.net / 100})),
+      transfers: settle(minorNet), issues, roundedExpenses,
     };
   }
 
+  // Receives integer-cent balances; each sent cent cancels one owed/receivable cent.
   function settle(netRows) {
-    const creditors = netRows
-      .filter((row) => row.net > EPSILON)
-      .map((row) => ({ id: row.id, name: row.name, amount: row.net }))
-      .sort((a, b) => b.amount - a.amount);
-    const debtors = netRows
-      .filter((row) => row.net < -EPSILON)
-      .map((row) => ({ id: row.id, name: row.name, amount: -row.net }))
-      .sort((a, b) => b.amount - a.amount);
-
+    const creditors = netRows.filter(row => row.net > 0).map(row => ({...row, amount: row.net})).sort((a, b) => b.amount - a.amount);
+    const debtors = netRows.filter(row => row.net < 0).map(row => ({...row, amount: -row.net})).sort((a, b) => b.amount - a.amount);
     const transfers = [];
     let creditorIndex = 0;
-
-    debtors.forEach((debtor) => {
-      while (debtor.amount > EPSILON && creditorIndex < creditors.length) {
+    debtors.forEach(debtor => {
+      while (debtor.amount > 0 && creditorIndex < creditors.length) {
         const creditor = creditors[creditorIndex];
-        const payment = roundMoney(Math.min(debtor.amount, creditor.amount));
-        if (payment <= EPSILON) break;
-        transfers.push({
-          from: debtor.name,
-          to: creditor.name,
-          amount: payment
-        });
-        debtor.amount = roundMoney(debtor.amount - payment);
-        creditor.amount = roundMoney(creditor.amount - payment);
-        if (creditor.amount <= EPSILON) creditorIndex += 1;
+        const payment = Math.min(debtor.amount, creditor.amount);
+        transfers.push({from: debtor.name, to: creditor.name, amount: payment / 100});
+        debtor.amount -= payment; creditor.amount -= payment;
+        if (creditor.amount === 0) creditorIndex += 1;
       }
     });
-
     return transfers;
   }
 
@@ -526,7 +555,7 @@
     const shouldShow = hasExplicitInteraction && hasValidResult(result);
     els.resultActions.hidden = !shouldShow;
     if (shouldShow) emitResultReadyOnce();
-    renderTransferOffer(shouldShow);
+    renderTransferOffer(shouldShow && result.issues.length === 0);
   }
 
   function isDesktopIphoneHandoffEligible() {
@@ -539,10 +568,32 @@
       && window.matchMedia("(hover: hover) and (pointer: fine)").matches;
   }
 
+  function preparedTransfer() {
+    const api = window.UomiToolTransfer;
+    if (!api) return {draft: null, mismatch: false};
+    const result = calculate();
+    if (result.issues.length) return {draft: null, mismatch: false};
+    const organizer = state.expenses[0]?.paidBy;
+    const nativeShape = state.people.length >= 2 && state.people.length <= 4
+      && state.expenses.length >= 1 && state.expenses.length <= 6
+      && state.expenses.every(expense => expense.paidBy === organizer);
+    // tool-transfer.js assigns every non-organizer the per-expense half-up share;
+    // its residual belongs to the organizer. Never transfer a different obligation.
+    const mismatch = nativeShape && state.people.some(person => {
+      if (person.id === organizer) return false;
+      const nativeMinor = state.expenses.reduce((sum, expense) => sum + (expense.includedPeople.includes(person.id)
+        ? Math.floor(parseAmountMinor(expense.amount) / expense.includedPeople.length + 0.5) : 0), 0);
+      const webMinor = -Math.round(result.net.find(row => row.id === person.id).net * 100);
+      return nativeMinor !== webMinor;
+    });
+    return {draft: mismatch ? null : api.prepare(transferState()), mismatch};
+  }
+
   function renderTransferOffer(shouldShow) {
     const area = document.querySelector("[data-tool-transfer]");
     if (!area) return;
-    const supported = window.UomiToolTransfer && window.UomiToolTransfer.prepare(transferState());
+    const transfer = preparedTransfer();
+    const supported = transfer.draft;
     const allowed = window.UomiToolTransfer && window.UomiToolTransfer.config.enabled;
     const iphone = /iPhone/.test(navigator.userAgent);
     area.hidden = !(allowed && iphone && meaningfulEdit && supported);
@@ -552,7 +603,16 @@
     // competing app actions when the App Clip offer is available.
     const ios = /iPhone|iPad|iPod/.test(navigator.userAgent || "")
       || (navigator.platform === "MacIntel" && Number(navigator.maxTouchPoints || 0) > 1);
-    if (appCard) appCard.hidden = !(shouldShow && area.hidden && (ios || isDesktopIphoneHandoffEligible()));
+    if (appCard) {
+      appCard.hidden = !(shouldShow && area.hidden && (ios || isDesktopIphoneHandoffEligible()));
+      let limit = appCard.querySelector("[data-split-transfer-limit]");
+      if (!limit) {
+        limit = document.createElement("p"); limit.className = "privacy-note";
+        limit.setAttribute("data-split-transfer-limit", ""); appCard.appendChild(limit);
+      }
+      limit.hidden = !(locale === "en" && iphone && meaningfulEdit && transfer.mismatch);
+      limit.textContent = limit.hidden ? "" : "This split’s rounding differs from the app transfer. Copy the summary or start a new record in the app.";
+    }
     if (!area.hidden && !transferExposureEmitted) {
       transferExposureEmitted = true;
       dispatchCalculatorEvent("split_transfer_offer_viewed");
@@ -574,7 +634,7 @@
 
   async function continueSplit() {
     if (transferBusy || !meaningfulEdit || !window.UomiToolTransfer.config.enabled) return;
-    const draft = window.UomiToolTransfer.prepare(transferState());
+    const draft = preparedTransfer().draft;
     if (!draft) return;
     const status = document.querySelector("[data-transfer-status]");
     const button = document.querySelector('[data-action="track-split"]');
@@ -598,7 +658,7 @@
       }
       // A response for an earlier edit must not navigate away with a stale split.
       if (!meaningfulEdit || !transferAttempt || transferAttempt.fingerprint !== fingerprint ||
-          JSON.stringify(window.UomiToolTransfer.prepare(transferState())) !== fingerprint) throw new Error("changed");
+          JSON.stringify(preparedTransfer().draft) !== fingerprint) throw new Error("changed");
       // Preserve input only following explicit consent. Cleared when restored on Back.
       sessionStorage.setItem("uomi-exp003-return", JSON.stringify({locale: locale || "en", state, transferAttempt}));
       location.assign(window.UomiToolTransfer.config.continuation + "?ref=" + transferAttempt.reference + (localizedStrings ? "#" + (isPortuguese ? "pt" : locale) : ""));
@@ -637,6 +697,9 @@
 
   function renderSettlement(result) {
     clearNode(els.settlement);
+    if (result.issues.length && hasExplicitInteraction && result.validCount > 0) {
+      appendEmpty(els.settlement, englishOr("Only complete expenses are included. Complete or remove the other rows before copying or sharing.", "Expenses included") + (locale === "en" ? "" : `: ${result.validCount}/${state.expenses.length}`));
+    }
     if (result.validCount === 0) {
       appendEmpty(els.settlement, translate("Add an expense to see who owes whom."));
       return;
@@ -692,6 +755,21 @@
   }
 
   function removePerson(id) {
+    if (state.expenses.some(expense => expense.paidBy === id)) {
+      const payerMessages = {
+        en: "Reassign or remove this person’s expenses before removing the person.",
+        es: "Antes de quitar a esta persona, cambia quién pagó sus gastos o elimina esos gastos.",
+        de: "Ändere zuerst bei den Ausgaben dieser Person, wer bezahlt hat, oder entferne diese Ausgaben.",
+        fr: "Avant de supprimer cette personne, changez le payeur de ses dépenses ou supprimez ces dépenses.",
+        ar: "قبل حذف هذا الشخص، غيّر من دفع مصاريفه أو احذف تلك المصاريف.",
+        ja: "この人を削除する前に、この人が支払った支出の支払者を変更するか、その支出を削除してください。",
+        "pt-BR": "Antes de remover esta pessoa, altere quem pagou as despesas dela ou remova essas despesas.",
+        it: "Prima di rimuovere questa persona, cambia chi ha pagato le sue spese oppure elimina quelle spese.",
+        pl: "Zanim usuniesz tę osobę, zmień płatnika jej wydatków lub usuń te wydatki.",
+      };
+      state.message = payerMessages[locale] || payerMessages.en;
+      renderPeople(); return;
+    }
     if (state.people.length <= 2) {
       state.message = translate("Add at least two people to split an expense.");
       renderPeople();
@@ -701,9 +779,6 @@
     state.people = state.people.filter((person) => person.id !== id);
     state.expenses.forEach((expense) => {
       expense.includedPeople = expense.includedPeople.filter((personId) => personId !== id);
-      if (expense.paidBy === id) {
-        expense.paidBy = state.people[0] ? state.people[0].id : "";
-      }
     });
     state.message = "";
     render();
@@ -721,6 +796,10 @@
   }
 
   function removeExpense(id) {
+    const expense = state.expenses.find(item => item.id === id);
+    const hasContent = expense && (String(expense.amount ?? "").trim() || expense.description.trim());
+    if (locale === "en" && hasContent && (meaningfulEdit || hasEditedStructure)
+        && !window.confirm("Remove this expense? This cannot be undone.")) return;
     hasEditedStructure = true;
     state.expenses = state.expenses.filter((expense) => expense.id !== id);
     if (state.expenses.length === 0) {
@@ -764,6 +843,8 @@
   }
 
   function clearAll() {
+    if (locale === "en" && (meaningfulEdit || hasEditedStructure)
+        && !window.confirm("Clear all? This removes the people, expenses and currency you entered.")) return;
     hasEditedStructure = false;
     meaningfulEdit = false; transferAttempt = null;
     hasExplicitInteraction = false;
@@ -783,6 +864,7 @@
     result.net.forEach((row) => lines.push(translatePlain("{name} paid {amount}", { name: row.name, amount: formatMoney(row.paid) })));
     lines.push("", translatePlain("Fair share:"));
     result.net.forEach((row) => lines.push(translatePlain("{name}'s share: {amount}", { name: row.name, amount: formatMoney(row.share) })));
+    if (locale === "en" && result.roundedExpenses) lines.push("", "Any leftover cents are added to shares in the order people are listed.");
     lines.push("", translatePlain("Settlement:"));
     if (result.transfers.length === 0) {
       lines.push(translatePlain("Everyone is settled."));
@@ -841,6 +923,18 @@
     return hasValidResult(result) ? buildSummaryText(result) : "";
   }
 
+  function completeResultForAction() {
+    const result = calculate();
+    if (!result.issues.length) return true;
+    const issue = result.issues[0];
+    const card = els.expensesList.querySelector(`[id="expense-validation-${issue.expense.id}"]`)?.closest(".expense-card");
+    if (card) renderExpenseValidation(issue.expense, card, true);
+    const field = document.getElementById(`${issue.field}-${issue.expense.id}`);
+    setActionStatus(englishOr(`Expense ${issue.index + 1}: ${issue.message}`, "Choose who paid for this expense."));
+    field?.focus();
+    return false;
+  }
+
   async function copySummary() {
     const text = getCurrentSummary();
     if (!text) {
@@ -848,6 +942,7 @@
       return;
     }
 
+    if (!completeResultForAction()) return;
     els.copySummary.disabled = true;
     try {
       const copied = await copyTextToClipboard(text);
@@ -871,6 +966,7 @@
       return;
     }
 
+    if (!completeResultForAction()) return;
     els.shareSummary.disabled = true;
     setActionStatus("");
     try {
@@ -946,6 +1042,7 @@
       const control = event.target && event.target.closest("button, input, select, textarea");
       // Only record example activation when it proceeds past confirmation.
       if (exampleReplacementConfirmation && control?.getAttribute("data-action") === "use-example") return;
+      if (locale === "en" && control?.getAttribute("data-action") === "clear-all") return;
       if (control && root.contains(control)) markInteraction();
     }, true);
   }
