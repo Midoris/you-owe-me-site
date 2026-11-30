@@ -106,3 +106,17 @@ test("maps only approved handoff events and cta_location into the logger", () =>
     },
   ]);
 });
+
+test('the borrowing post-copy handoff uses only existing event names and its fixed approved location', () => {
+  const eventTarget = createEventTarget(), logged = [];
+  bindIphoneHandoffAnalytics({eventTarget, trackEvent: (name, params) => logged.push({name, params})});
+  for (const event of [IPHONE_HANDOFF_OFFER_VIEWED_EVENT, IPHONE_HANDOFF_REQUESTED_EVENT, IPHONE_QR_VIEWED_EVENT]) {
+    eventTarget.emit(event, {cta_location: 'friend_borrow_post_copy_iphone_handoff', amount: 120, description: 'private reason', message: 'private message', rows: [{amount: 40}], ref: 'private ref', event_name: 'caller-chosen'});
+  }
+  eventTarget.emit(IPHONE_QR_VIEWED_EVENT, {cta_location: 'friend_borrow_post_copy_iphone_handoff_unapproved'});
+  assert.deepEqual(logged, [
+    {name: 'uomi_web_iphone_handoff_offer_viewed', params: {cta_location: 'friend_borrow_post_copy_iphone_handoff'}},
+    {name: 'uomi_web_iphone_handoff_requested', params: {cta_location: 'friend_borrow_post_copy_iphone_handoff'}},
+    {name: 'uomi_web_iphone_qr_viewed', params: {cta_location: 'friend_borrow_post_copy_iphone_handoff'}},
+  ]);
+});

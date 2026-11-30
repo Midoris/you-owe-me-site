@@ -4,9 +4,11 @@ function readSeoAdmissions(change) {
   return JSON.parse(fs.readFileSync(new URL(`../fixtures/${change}-reviewed-admissions.json`, import.meta.url), "utf8"));
 }
 
+const borrowEditorialAdmissions = readSeoAdmissions("borrow-editorial");
 const reminderEditorialAdmissions = readSeoAdmissions("reminder-editorial");
 const splitEditorialAdmissions = readSeoAdmissions("split-editorial");
 const seoAdmissions = [
+  borrowEditorialAdmissions,
   reminderEditorialAdmissions,
   splitEditorialAdmissions,
   readSeoAdmissions("co-parent-analytics"),
@@ -34,6 +36,20 @@ const seoAdmissions = [
   readSeoAdmissions("roommate-electricity"),
   readSeoAdmissions("borrowing-pdf"),
 ];
+
+// Only this release's exact fragments: historical borrowing guards still compare with the accepted source.
+export function normalizeReviewedBorrowEditorialSource(source, file) {
+  const bytes = Buffer.isBuffer(source);
+  const original = bytes ? source.toString("utf8") : source;
+  let text = original;
+  for (const [current, previous] of borrowEditorialAdmissions[file] || []) {
+    const offset = text.indexOf(current);
+    if (offset !== -1 && offset === text.lastIndexOf(current)) {
+      text = text.slice(0, offset) + previous + text.slice(offset + current.length);
+    }
+  }
+  return text === original ? source : bytes ? Buffer.from(text) : text;
+}
 
 // Only this release's exact fragments: historical reminder guards still compare with the accepted source.
 export function normalizeReviewedReminderEditorialSource(source, file) {

@@ -4494,7 +4494,7 @@ export const contentRegistry = [
     relatedSolutions: ["/solutions/temporary-financial-support-tracker/"],
     appStoreCpp: "temporary-financial-support",
     tags: ["guide", "temporary-support", "borrow money from friend", "ask friend for money", "ask a friend to lend money", "friend loan", "repayment expectation", "gift vs loan", "repayment plan", "money conversations", "borrower side"],
-    updated: "2026-11-14",
+    updated: "2026-11-30",
     status: "live",
     priority: "high",
     primaryCta: "Copy a clear friend money ask",
@@ -4506,12 +4506,12 @@ export const contentRegistry = [
       placement: "after-message-vs-tracking",
       template: "custom",
       heading: "Best next step after asking a friend for money",
-      intro: "Start with the lowest-friction next step. If your friend says yes, write down the agreement while it is fresh. Use the app only if the support, repayments, check-ins, or updates may continue.",
+      intro: "Keep the agreement clear, work out repayments, or prepare an update.",
       steps: [
         {
           label: "Record",
           title: "Create a support record",
-          description: "Use this after your friend says yes so the amount, purpose, repayment expectation, and check-in date stay clear.",
+          description: "Write down the agreed amount, repayment expectations and check-in date.",
           href: "/tools/temporary-financial-support-record-template/",
           type: "template",
           intent: "create_record",
@@ -4521,7 +4521,7 @@ export const contentRegistry = [
         {
           label: "Plan",
           title: "Calculate a repayment plan",
-          description: "Use this if you know the amount and want realistic weekly, biweekly, or monthly repayment steps.",
+          description: "Work out weekly, biweekly or monthly repayment amounts.",
           href: "/tools/payment-plan-calculator/",
           type: "tool",
           intent: "plan_repayment",
@@ -4531,7 +4531,7 @@ export const contentRegistry = [
         {
           label: "Update",
           title: "Send an update if timing changes",
-          description: "Use this if you cannot repay on the date you expected and want to update your friend before they have to ask.",
+          description: "Prepare an update if you need more time to repay.",
           href: "/blog/how-to-send-a-repayment-update-when-you-need-more-time/",
           type: "guide",
           intent: "send_update",
@@ -4541,7 +4541,7 @@ export const contentRegistry = [
         {
           label: "Solution",
           title: "Track support over time",
-          description: "Use this if support, partial repayments, reminders, or check-ins will continue after the first conversation.",
+          description: "Keep support, repayments and check-ins in one ongoing record.",
           href: "/solutions/temporary-financial-support-tracker/",
           type: "solution",
           intent: "track_ongoing_balance",

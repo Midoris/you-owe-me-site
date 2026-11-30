@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {execFileSync} from 'node:child_process';
-import {normalizeReviewedSeoSource, normalizeReviewedSplitEditorialSource, normalizeReviewedAssetHash} from '../tests/helpers/reviewed-language-copy.mjs';
+import {normalizeReviewedSeoSource, normalizeReviewedSplitEditorialSource, normalizeReviewedBorrowEditorialSource, normalizeReviewedAssetHash} from '../tests/helpers/reviewed-language-copy.mjs';
 
 const read = file => readFileSync(new URL('../' + file, import.meta.url), 'utf8');
 const base = '2a639ab6a51b2d8f587acbbdc15eb939eaee3073';
@@ -13,7 +13,7 @@ test('editorial admissions reverse only unique literal fragments on the reviewed
   assert.deepEqual(Object.keys(admissions).sort(), [...allowed].sort());
   for (const [file, pairs] of Object.entries(admissions)) {
     assert.ok(allowed.has(file), file);
-    const current = read(file);
+    const current = normalizeReviewedBorrowEditorialSource(read(file), file);
     const previous = execFileSync('git', ['show', base + ':' + file], {encoding: 'utf8'});
     let restored = current;
     for (const [now, before] of pairs) {
@@ -38,7 +38,7 @@ test('the CSS asset admission accepts only its reviewed blob and keeps other has
 
 test('unreviewed changes inside admitted fragments and duplicate fragments remain observable', () => {
   for (const [file, pairs] of Object.entries(admissions)) {
-    const current = read(file);
+    const current = normalizeReviewedBorrowEditorialSource(read(file), file);
     const baseline = normalizeReviewedSeoSource(execFileSync('git', ['show', base + ':' + file], {encoding: 'utf8'}), file);
     for (const [now] of pairs) {
       const middle = Math.floor(now.length / 2);

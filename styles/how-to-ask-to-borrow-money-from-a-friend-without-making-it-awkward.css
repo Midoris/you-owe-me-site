@@ -536,3 +536,195 @@ body.friend-borrow-money-page .friend-borrow-post-copy__solution-link:focus-visi
     min-height: 44px;
   }
 }
+
+/* Borrowing article polish: fit the real content area, including classic scrollbars. */
+html:has(body.friend-borrow-money-page),
+body.friend-borrow-money-page {
+  min-width: 0;
+}
+
+body.friend-borrow-money-page .friend-borrow-template-grid {
+  align-items: start;
+}
+
+body.friend-borrow-money-page .friend-borrow-template-grid > .template-card {
+  min-height: 0;
+  align-self: start;
+}
+
+body.blog-page.friend-borrow-money-page article.post.featured .template-card h3 {
+  text-align: left;
+}
+
+body.friend-borrow-money-page .friend-borrow-post-copy,
+body.friend-borrow-money-page .repayment-proposal-builder,
+body.friend-borrow-money-page .friend-borrow-record-grid > *,
+body.friend-borrow-money-page .friend-borrow-record-text {
+  min-width: 0;
+  max-width: 100%;
+}
+
+body.friend-borrow-money-page .friend-borrow-record-text {
+  overflow-wrap: anywhere;
+}
+
+body.friend-borrow-money-page .copy-button,
+body.friend-borrow-money-page .friend-borrow-pdf-link,
+body.friend-borrow-money-page .friend-borrow-post-copy__solution-link,
+body.friend-borrow-money-page .faq-list summary {
+  min-height: 44px;
+}
+
+body.friend-borrow-money-page .friend-borrow-pdf-link {
+  display: inline-flex;
+  align-items: center;
+}
+
+body.friend-borrow-money-page .faq-list summary {
+  padding: 0.45rem 0;
+}
+
+body.friend-borrow-money-page .repayment-proposal-builder__actions button {
+  max-width: 100%;
+  white-space: normal;
+}
+
+body.friend-borrow-money-page .copy-button:focus-visible,
+body.friend-borrow-money-page .friend-borrow-pdf-link:focus-visible,
+body.friend-borrow-money-page .faq-list summary:focus-visible {
+  outline: 3px solid rgba(53, 84, 40, 0.32);
+  outline-offset: 3px;
+}
+
+body.friend-borrow-money-page [data-copy-feedback]:empty {
+  min-height: 0;
+  margin: 0 !important;
+}
+
+body.friend-borrow-money-page [data-copy-feedback]:not(:empty) {
+  margin: 0.65rem 0 0 !important;
+  color: #355428;
+  font-size: max(14px, 0.88rem) !important;
+  line-height: 1.5;
+}
+
+@media (max-width: 736px) {
+  body.friend-borrow-money-page article.post.featured .template-card__message,
+  body.friend-borrow-money-page article.post.featured .friend-borrow-worked-example blockquote {
+    font-size: max(16px, 1.02rem);
+  }
+
+  body.friend-borrow-money-page .copy-button,
+  body.friend-borrow-money-page .repayment-proposal-builder label,
+  body.friend-borrow-money-page .repayment-proposal-builder__intro > span,
+  body.friend-borrow-money-page .repayment-proposal-builder__preview dt {
+    font-size: max(14px, 0.9rem);
+  }
+
+  body.friend-borrow-money-page .repayment-proposal-builder .repayment-proposal-builder__privacy,
+  body.friend-borrow-money-page .repayment-proposal-builder .repayment-proposal-builder__status,
+  body.friend-borrow-money-page .repayment-proposal-builder__error:not(:empty) {
+    font-size: max(14px, 0.88rem);
+  }
+
+  body.friend-borrow-money-page article.post.featured .faq-list summary,
+  body.friend-borrow-money-page article.post.featured .faq-list p {
+    font-size: max(16px, 1rem);
+  }
+}
+
+/* Keep the shorter example record card at its content height beside the field checklist. */
+body.friend-borrow-money-page .friend-borrow-record-grid {
+  align-items: start;
+}
+
+/* Fill the document content width, not 100vw (which includes a classic scrollbar). */
+body.friend-borrow-money-page {
+  --friend-borrow-page-gutter: clamp(1rem, 3.5vw, 3rem);
+}
+
+body.friend-borrow-money-page #main {
+  padding-left: var(--friend-borrow-page-gutter);
+  padding-right: var(--friend-borrow-page-gutter);
+}
+
+body.friend-borrow-money-page #main article.post.featured > #money-story {
+  width: calc(100% + var(--friend-borrow-page-gutter) + var(--friend-borrow-page-gutter)) !important;
+  max-width: none !important;
+  margin-left: calc(-1 * var(--friend-borrow-page-gutter)) !important;
+}
+
+body.friend-borrow-money-page #money-story > .money-story__intro {
+  overflow: hidden;
+}
+
+/* The legacy article gives headings auto margins; align the whole heading box. */
+body.friend-borrow-money-page #main article.post.featured .template-card h3 {
+  width: 100%;
+  max-width: none;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  text-align: left !important;
+}
+
+/* One standard device handoff beside the copy, with a single visible price line. */
+body.friend-borrow-money-page .friend-borrow-post-copy {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 1.25rem;
+}
+
+body.friend-borrow-money-page .friend-borrow-post-copy__copy {
+  flex: 1 1 340px;
+  min-width: 0;
+}
+
+body.friend-borrow-money-page .friend-borrow-record-grid > .friend-borrow-post-copy {
+  grid-column: 1 / -1;
+}
+
+body.friend-borrow-money-page .friend-borrow-post-copy > .iphone-handoff[data-iphone-handoff-mode="visible"] {
+  flex: 0 0 200px;
+  width: 200px;
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+body.friend-borrow-money-page .friend-borrow-post-copy .iphone-handoff__visible-layout {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.65rem;
+}
+
+body.friend-borrow-money-page .friend-borrow-post-copy .iphone-handoff__instruction,
+body.friend-borrow-money-page .friend-borrow-post-copy .iphone-handoff__fallback {
+  font-size: max(14px, 0.86rem);
+  line-height: 1.45;
+}
+
+body.friend-borrow-money-page .friend-borrow-post-copy .iphone-handoff__fallback {
+  min-height: 44px;
+}
+
+body.friend-borrow-money-page #main .friend-borrow-post-copy__boundary {
+  margin: 0.6rem 0 0;
+  font-size: max(14px, 0.95rem);
+  line-height: 1.55;
+}
+
+body.friend-borrow-money-page #main .friend-borrow-post-copy__price {
+  margin: 0.7rem 0 0;
+  font-size: max(14px, 0.875rem);
+  line-height: 1.45;
+}
+
+@media (max-width: 736px) {
+  body.friend-borrow-money-page {
+    --friend-borrow-page-gutter: 20px;
+  }
+}

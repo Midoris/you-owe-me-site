@@ -36,6 +36,7 @@ const LOCATION_VALUES = new Set([
   "payment_plan_results_iphone_handoff",
   "polite_reminder_post_copy_iphone_handoff",
   "friend_borrow_story_iphone_handoff",
+  "friend_borrow_post_copy_iphone_handoff",
   "homepage_story_iphone_handoff",
   "roommate_expense_story_iphone_handoff",
   "personal_loan_example_iphone_handoff",

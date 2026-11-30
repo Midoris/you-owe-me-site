@@ -40,7 +40,7 @@ test("the sender bridge is installed on the one article that contains the propos
   const siteRoot = new URL("../", import.meta.url);
   const html = await readFile(new URL(`.${SENDER_PATH}index.html`, siteRoot), "utf8");
   assert.match(html, /data-proposal-builder/);
-  assert.match(html, /\/scripts\/analytics\.js\?v=repayment-proposal-20261121/);
+  assert.match(html, /\/scripts\/analytics\.js\?v=editorial20261130-3/);
   assert.equal(events.PROPOSAL_SENDER_PATH, SENDER_PATH);
   assert.equal(events.isProposalSenderPath(`${SENDER_PATH}index.html`), true);
   assert.equal(events.isProposalSenderPath("/blog/how-to-suggest-a-repayment-plan-to-someone-who-owes-you-money/"), false);

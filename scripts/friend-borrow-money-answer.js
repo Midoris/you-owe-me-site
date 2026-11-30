@@ -8,19 +8,19 @@
     callback();
   }
 
-  function copyText(text) {
+  function copyText(text, sourceButton) {
     var clipboard = window.navigator && window.navigator.clipboard;
 
     if (clipboard && typeof clipboard.writeText === "function") {
       return clipboard.writeText(text).catch(function () {
-        return copyTextFallback(text);
+        return copyTextFallback(text, sourceButton);
       });
     }
 
-    return copyTextFallback(text);
+    return copyTextFallback(text, sourceButton);
   }
 
-  function copyTextFallback(text) {
+  function copyTextFallback(text, sourceButton) {
     return new Promise(function (resolve, reject) {
       var textarea = document.createElement("textarea");
       textarea.value = text;
@@ -36,16 +36,21 @@
 
       try {
         var success = document.execCommand && document.execCommand("copy");
-        document.body.removeChild(textarea);
         success ? resolve() : reject(new Error("Copy command failed"));
       } catch (error) {
-        document.body.removeChild(textarea);
         reject(error);
+      } finally {
+        var restoreFocus = document.activeElement === textarea;
+        document.body.removeChild(textarea);
+        if (restoreFocus && sourceButton && typeof sourceButton.focus === "function") sourceButton.focus();
       }
     });
   }
 
   function findStatus(button) {
+    var card = button.closest(".template-card, .friend-borrow-card");
+    var feedback = card && card.querySelector("[data-copy-feedback]");
+    if (feedback) return feedback;
     var scope = button.closest("[data-copy-scope]") || button.closest("section") || document;
     return scope.querySelector("[data-copy-status]") || document.querySelector("[data-copy-status]");
   }
@@ -98,9 +103,10 @@
   function handleCopy(button, text, label, type, id, sourceElement) {
     if (!text || button.disabled) return;
 
-    var originalText = button.textContent;
+    if (typeof button.__friendBorrowOriginalCopyText !== "string") button.__friendBorrowOriginalCopyText = button.textContent;
+    var originalText = button.__friendBorrowOriginalCopyText;
 
-    copyText(text).then(function () {
+    copyText(text, button).then(function () {
       button.textContent = "Copied";
       announce(button, "Copied " + label + ".");
       trackCopy(type, id);

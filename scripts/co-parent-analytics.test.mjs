@@ -6,7 +6,7 @@ import vm from 'node:vm';
 import {bindIphoneHandoffAnalytics, IPHONE_HANDOFF_OFFER_VIEWED_EVENT, IPHONE_HANDOFF_REQUESTED_EVENT, IPHONE_QR_VIEWED_EVENT} from './iphone-handoff-analytics-bridge.mjs';
 import {appStoreCppUrls} from '../content/content-registry.mjs';
 import {parseStaticPage} from '../tests/helpers/static-dom.mjs';
-import {normalizeReviewedSeoSource} from '../tests/helpers/reviewed-language-copy.mjs';
+import {normalizeReviewedSeoSource, normalizeReviewedBorrowEditorialSource} from '../tests/helpers/reviewed-language-copy.mjs';
 
 const route = '/tools/co-parent-expense-reimbursement-tracker/';
 const location = 'co_parent_tracker_iphone_handoff';
@@ -87,7 +87,7 @@ test('shared analytics admissions reverse only the exact parent registration and
   const admissions = JSON.parse(read('tests/fixtures/co-parent-analytics-reviewed-admissions.json'));
   for (const [file, edits] of Object.entries(admissions)) {
     const source = read(file), previous = execFileSync('git', ['show', '1e627667384bb90c1b3b1c05863c7e0ce007470e:' + file], {encoding: 'utf8'});
-    let reversed = source;
+    let reversed = normalizeReviewedBorrowEditorialSource(source, file);
     for (const [current, old] of edits) {assert.equal(reversed.split(current).length, 2); reversed = reversed.replace(current, old);}
     assert.equal(reversed, previous, file);
     assert.equal(normalizeReviewedSeoSource(source, file), normalizeReviewedSeoSource(previous, file), file);

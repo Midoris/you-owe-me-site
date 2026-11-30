@@ -25,24 +25,24 @@
     );
     var defaultCopy = {
       eyebrow: "After they agree",
-      heading: "Keep track of your promise",
-      message: "If your friend agrees to lend you money, record what you borrowed and any repayment date you agreed on. As you pay it back, You Owe Me keeps the payments and remaining balance together."
+      heading: "Keep your repayments clear",
+      message: "Once you receive the money or your friend covers the expense, record what you borrowed. Add each repayment and a reminder for your next check-in in You Owe Me."
     };
     var copyVariants = {
       "template:reply-after-yes": {
         eyebrow: "Reply copied",
-        heading: "Keep track of your promise",
-        message: "Record what you borrowed and the repayment date you agreed on. As you pay it back, You Owe Me keeps the payments and remaining balance together, so your next update starts with the right amount."
+        heading: "Keep your repayments clear",
+        message: "Once you receive the money or your friend covers the expense, add the amount and any repayment date you agreed on. Record each payment as you make it."
       },
       "record:friend-borrow-example-record": {
         eyebrow: "Record copied",
         heading: "See what you have left to repay",
-        message: "Create your loan record in You Owe Me, then add each repayment as you make it. Keep the original amount, payments, and remaining balance together."
+        message: "Create a loan record in You Owe Me. Add each repayment to see what’s left."
       },
       "template:need-more-time-update": {
         eyebrow: "Update copied",
         heading: "Keep the revised plan clear",
-        message: "If you and your friend agree on new timing, keep that update with the loan record. Record repayments as you make them and set a reminder for your next check-in."
+        message: "If you both agree on new timing, update the record and set yourself a reminder for your next check-in."
       }
     };
 

@@ -16,7 +16,7 @@ const [page, analytics, sitemap, storyStyles, storyScript] = await Promise.all([
 const DESCRIPTION = "Copy respectful text messages to ask a friend for a loan. Include the amount, repayment timing and an easy way to say no—even when your plans are uncertain.";
 const MESSAGES = {
   "short-ask": "Hi [name], could I borrow [amount] for [reason]? I can pay you back on [date]. It’s completely okay if you can’t.",
-  "clear-ask-with-repayment-plan": "Hi [name], could you lend me [amount] for [reason]? I can repay [payment amount] on [date] and the rest on [date]. Please only say yes if that works for you.",
+  "clear-ask-with-repayment-plan": "Hi [name], could you lend me [amount] for [reason]? I could repay [first amount] on [first date] and [remaining amount] on [final date]. Would that work for you?",
   "cannot-promise-exact-date": "Hi [name], could you lend me [amount] for [reason]? I can’t promise a repayment date yet, but I can update you by [date]. I understand if you’d rather not.",
 };
 
@@ -72,7 +72,7 @@ test("EXP-008 puts all seven examples directly after the shortened hero and pres
   assert.match(page, />Choose a text message<\/a>/);
   assert.doesNotMatch(page.slice(page.indexOf('class="friend-borrow-hero"'), heroEnd), /friend-borrow-keypoints/);
   assert.match(page, /Text Messages to Ask a Friend for a Loan/);
-  assert.match(page, /Only promise a repayment date you can reasonably meet; if you are unsure, use the check-in example\./);
+  assert.match(page, /Only promise a repayment date you can reasonably meet\. If you’re unsure, use the check-in example\./);
 });
 
 test("borrower story closes with a responsive iPhone download handoff", () => {
