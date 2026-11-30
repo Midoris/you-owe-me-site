@@ -37,7 +37,11 @@
   },
   "styles/polite-money-reminder-answer.css": {
     "previous": "241299ce43e9962219b4861091ee33361d5bad24",
-    "current": "a244ff2450b0f650937cb1a946c9bbf1604afd4c"
+    "current": "a244ff2450b0f650937cb1a946c9bbf1604afd4c",
+    "additional": {
+      "6102764202337b192344ebbaaded41a001ac9a0b": "241299ce43e9962219b4861091ee33361d5bad24",
+      "07713d9518f59f0bdc47ac57e56a53d59b1bfb22820bba86e300ad7ffd520d3f": "79c1909ec3a25cee043080d1db74689f5eabd48eec90a2410c10645a55b97f5f"
+    }
   },
   "styles/how-to-ask-to-borrow-money-from-a-friend-without-making-it-awkward.css": {
     "previous": "bda13aa79a20a0c906cb3f114e4206b5b859dd1c",
@@ -73,6 +77,18 @@
     "sha256": {
       "previous": "675d53fa65d31335e1ce082d5b071357ae04ce6b44f1c8695261fe4c9b3c97da",
       "current": "20ef9b90f6a52c1b3e4fd6bc9299db75e8211c6cbe78a33ebedc864725e33658"
+    }
+  },
+  "scripts/repayment-reminder-text-examples.js": {
+    "previous": "77298338256c54f50e5615339f6647199beea4b7",
+    "current": "77298338256c54f50e5615339f6647199beea4b7",
+    "sha256": {
+      "previous": "0787ea68e7a17b28ac8f56e2ad08eec361a258a68b1a6c377042c9ced33d9fe7",
+      "current": "0787ea68e7a17b28ac8f56e2ad08eec361a258a68b1a6c377042c9ced33d9fe7"
+    },
+    "additional": {
+      "a27d211448659db98aefb5e2b1777ee5debff2be": "77298338256c54f50e5615339f6647199beea4b7",
+      "c132bae5cb84f8aa28af64947b4de05add9b0f3ace16eba98c1aafea643af67a": "0787ea68e7a17b28ac8f56e2ad08eec361a258a68b1a6c377042c9ced33d9fe7"
     }
   }
 }

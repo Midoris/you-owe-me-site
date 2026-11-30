@@ -100,6 +100,7 @@
     var buttons = Array.prototype.slice.call(document.querySelectorAll("[data-copy-template]"));
 
     buttons.forEach(function (button) {
+      var originalText = button.textContent;
       button.addEventListener("click", function () {
         var templateId = button.getAttribute("data-copy-template");
         var card = cards.find(function (item) {
@@ -110,7 +111,6 @@
         if (!message) return;
 
         var feedback = card.querySelector("[data-copy-feedback]") || status;
-        var originalText = button.textContent;
         var textToCopy = message.textContent.trim();
 
         copyText(textToCopy).then(function () {

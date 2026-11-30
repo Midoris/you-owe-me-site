@@ -29,7 +29,8 @@ test('all fifteen refusal controls copy rendered text and preserve the shared su
       tone: card.getAttribute('data-tone'), category: card.getAttribute('data-category'),
     } });
     assert.equal(env.query(`[data-copy-template="${id}"]`).textContent, 'Copied');
-    assert.match(env.query('[data-copy-status]').textContent, /^Copied /);
+    assert.match(card.querySelector('[data-copy-feedback]').textContent, /^Copied /);
+    assert.equal(env.query('[data-copy-status]').textContent, '');
   }
   assert.equal(env.events.length, 15);
 });
@@ -41,7 +42,8 @@ test('refusal textarea fallback succeeds and a denied fallback only announces fa
     assert.equal(env.events.length, fallbackFails ? 0 : 1);
     assert.equal(env.copied.length, fallbackFails ? 0 : 1);
     assert.equal(env.document.querySelectorAll('textarea').length, 0);
-    assert.match(env.query('[data-copy-status]').textContent, fallbackFails ? /Copy did not work/ : /^Copied /);
+    assert.match(env.query('[data-template-id="polite-no-pushback-urgent"] [data-copy-feedback]').textContent, fallbackFails ? /Copy did not work/ : /^Copied /);
+    assert.equal(env.query('[data-copy-status]').textContent, '');
   }
 });
 

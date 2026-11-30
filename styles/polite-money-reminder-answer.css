@@ -866,3 +866,150 @@ html.polite-reminder-document body.polite-reminder-answer-page .iphone-handoff__
     font-size: max(14px, 0.95rem);
   }
 }
+
+/* English refusal article only; keep reminder, confront and localized pages intact. */
+html.polite-no-editorial-document[lang="en"],
+html.polite-no-editorial-document[lang="en"] body.polite-no-answer-page {
+  min-width: 0;
+}
+html.polite-no-editorial-document[lang="en"] body.polite-no-answer-page {
+  overflow-x: visible;
+}
+html.polite-no-editorial-document[lang="en"] body.polite-no-answer-page #main,
+html.polite-no-editorial-document[lang="en"] body.polite-no-answer-page #main > article.post.featured {
+  min-width: 0;
+  max-width: 100%;
+  overflow: visible;
+}
+html.polite-no-editorial-document[lang="en"] body.polite-no-answer-page #main .lt-breadcrumb {
+  width: 100%;
+  max-width: 100%;
+  padding-right: 0;
+}
+html.polite-no-editorial-document[lang="en"] body.polite-no-answer-page #nav ul.links li a,
+html.polite-no-editorial-document[lang="en"] body.polite-no-answer-page #navPanelToggle {
+  min-height: 44px;
+}
+html.polite-no-editorial-document[lang="en"] body.polite-no-answer-page #main :is(.repayment-template-grid, .polite-no-pushback-grid) {
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  align-items: start;
+}
+html.polite-no-editorial-document[lang="en"] body.polite-no-answer-page #main .template-card {
+  min-width: 0;
+  max-width: 100%;
+  min-height: 0;
+  height: auto;
+  align-self: start;
+}
+html.polite-no-editorial-document[lang="en"] body.polite-no-answer-page #main .template-card h3 {
+  width: 100%;
+  max-width: none;
+  text-align: left;
+}
+html.polite-no-editorial-document[lang="en"] body.polite-no-answer-page #main :is(.template-card__message, .polite-answer-quote) {
+  min-width: 0;
+  max-width: 100%;
+  user-select: text;
+  overflow-wrap: break-word;
+}
+html.polite-no-editorial-document[lang="en"] body.polite-no-answer-page .copy-button {
+  min-height: 44px;
+  height: auto;
+  max-width: 100%;
+  white-space: normal;
+  line-height: 1.4;
+}
+html.polite-no-editorial-document[lang="en"] body.polite-no-answer-page #main .polite-no-copy-feedback {
+  min-width: 0;
+  margin: .6rem 0 0;
+  font-size: max(14px, .9rem);
+  line-height: 1.5;
+  color: rgba(33, 41, 49, .88);
+  overflow-wrap: break-word;
+}
+html.polite-no-editorial-document[lang="en"] body.polite-no-answer-page #main .polite-no-copy-feedback:empty {
+  margin: 0;
+}
+html.polite-no-editorial-document[lang="en"] body.polite-no-answer-page .polite-no-guidance-details {
+  padding: 0 1rem;
+  border: 1px solid rgba(15, 23, 42, .08);
+  border-radius: 20px;
+  background: rgba(255, 255, 255, .92);
+}
+html.polite-no-editorial-document[lang="en"] body.polite-no-answer-page :is(.polite-no-guidance-details, .faq-list) summary {
+  min-height: 44px;
+  padding: 12px 0;
+  color: #18212b;
+  font-weight: 800;
+  line-height: 1.4;
+  cursor: pointer;
+}
+html.polite-no-editorial-document[lang="en"] body.polite-no-answer-page .polite-no-guidance-details[open] > summary {
+  border-bottom: 1px solid rgba(15, 23, 42, .08);
+}
+html.polite-no-editorial-document[lang="en"] body.polite-no-answer-page .polite-no-guidance-details .polite-answer-image:last-child {
+  margin-bottom: 1rem;
+}
+html.polite-no-editorial-document[lang="en"] body.polite-no-answer-page #main .polite-no-related-links {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .25rem 1.5rem;
+  padding: 0;
+  margin: 1rem 0 0;
+  list-style: none;
+}
+html.polite-no-editorial-document[lang="en"] body.polite-no-answer-page #main .polite-no-related-links li {
+  min-width: 0;
+  padding: 0;
+  border-top: 1px solid rgba(15, 23, 42, .08);
+}
+html.polite-no-editorial-document[lang="en"] body.polite-no-answer-page #main .polite-no-related-links a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  max-width: 100%;
+  margin: 0;
+  padding: .65rem 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  color: #18212b;
+  line-height: 1.45;
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: .16em;
+  white-space: normal;
+}
+html.polite-no-editorial-document[lang="en"] body.polite-no-answer-page :is(.copy-button, summary, .polite-no-related-links a, #nav a, #navPanelToggle):focus-visible {
+  outline: 3px solid rgba(53, 84, 40, .32);
+  outline-offset: 3px;
+}
+@media (max-width: 736px) {
+  html.polite-no-editorial-document[lang="en"] body.polite-no-answer-page #main :is(.repayment-template-grid, .polite-no-pushback-grid) {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+  html.polite-no-editorial-document[lang="en"] body.polite-no-answer-page #main .polite-no-related-links {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  html.polite-no-editorial-document[lang="en"] body.polite-no-answer-page #main :is(.template-card__message, .polite-answer-quote) {
+    font-size: max(16px, 1.02rem);
+  }
+  html.polite-no-editorial-document[lang="en"] body.polite-no-answer-page .copy-button {
+    font-size: max(14px, .95rem);
+  }
+}
+html.polite-no-editorial-document[lang="en"] body.polite-no-answer-page .lt-ctaRow :is(.lt-primaryCta, .lt-textCta) {
+  min-height: 44px;
+}
+@media (max-width: 980px) {
+  html.polite-no-editorial-document[lang="en"] body.polite-no-answer-page #main .lt-breadcrumb {
+    padding-right: 5.25rem;
+  }
+}
+html.polite-no-editorial-document[lang="en"] body.polite-no-answer-page .lt-actions .button {
+  min-height: 44px;
+}
+html.polite-no-editorial-document[lang="en"] body.polite-no-answer-page .copy-button:focus {
+  color: #18212b !important;
+}

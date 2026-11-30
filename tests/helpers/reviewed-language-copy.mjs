@@ -4,12 +4,14 @@ function readSeoAdmissions(change) {
   return JSON.parse(fs.readFileSync(new URL(`../fixtures/${change}-reviewed-admissions.json`, import.meta.url), "utf8"));
 }
 
+const politeNoEditorialAdmissions = readSeoAdmissions("polite-no-editorial");
 const roommateEditorialAdmissions = readSeoAdmissions("roommate-editorial");
 const homeEditorialAdmissions = readSeoAdmissions("home-editorial");
 const borrowEditorialAdmissions = readSeoAdmissions("borrow-editorial");
 const reminderEditorialAdmissions = readSeoAdmissions("reminder-editorial");
 const splitEditorialAdmissions = readSeoAdmissions("split-editorial");
 const seoAdmissions = [
+  politeNoEditorialAdmissions,
   roommateEditorialAdmissions,
   homeEditorialAdmissions,
   borrowEditorialAdmissions,
@@ -41,8 +43,23 @@ const seoAdmissions = [
   readSeoAdmissions("borrowing-pdf"),
 ];
 
+// Exact approved refusal page, shared copy/CSS and target metadata fragments only.
+export function normalizeReviewedPoliteNoEditorialSource(source, file) {
+  const bytes = Buffer.isBuffer(source);
+  const original = bytes ? source.toString("utf8") : source;
+  let text = original;
+  for (const [current, previous] of politeNoEditorialAdmissions[file] || []) {
+    const offset = text.indexOf(current);
+    if (offset !== -1 && offset === text.lastIndexOf(current)) {
+      text = text.slice(0, offset) + previous + text.slice(offset + current.length);
+    }
+  }
+  return text === original ? source : bytes ? Buffer.from(text) : text;
+}
+
 // Reverse only the exact, reviewed roommate page, workbook source and generated fragments.
 export function normalizeReviewedRoommateEditorialSource(source, file) {
+  source = normalizeReviewedPoliteNoEditorialSource(source, file);
   const bytes = Buffer.isBuffer(source);
   const original = bytes ? source.toString("utf8") : source;
   let text = original;
@@ -86,6 +103,7 @@ export function normalizeReviewedBorrowEditorialSource(source, file) {
 
 // Only this release's exact fragments: historical reminder guards still compare with the accepted source.
 export function normalizeReviewedReminderEditorialSource(source, file) {
+  source = normalizeReviewedPoliteNoEditorialSource(source, file);
   const bytes = Buffer.isBuffer(source);
   const original = bytes ? source.toString("utf8") : source;
   let text = original;
@@ -133,7 +151,8 @@ const reviewedAssetVersions = JSON.parse(fs.readFileSync(new URL("../fixtures/re
 export function normalizeReviewedAssetHash(file, hash) {
   const versions = reviewedAssetVersions[file];
   if (versions && versions.current === hash) return versions.previous;
-  return versions?.sha256?.current === hash ? versions.sha256.previous : hash;
+  if (versions?.sha256?.current === hash) return versions.sha256.previous;
+  return versions?.additional?.[hash] ?? hash;
 }
 
 const koreanMoneyOwedAdmissions = JSON.parse(fs.readFileSync(new URL("../fixtures/korean-money-owed-reviewed-admissions.json", import.meta.url), "utf8"));

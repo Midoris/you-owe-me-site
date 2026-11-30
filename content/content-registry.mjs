@@ -6679,7 +6679,7 @@ export const contentRegistry = [
     relatedSolutions: ["/solutions/temporary-financial-support-tracker/", "/solutions/app-to-track-money-owed/"],
     appStoreCpp: "temporary-financial-support",
     tags: ["guide", "boundaries", "family-help", "messages", "scripts", "lending-money", "family-boundaries", "friends"],
-    updated: "2026-10-25",
+    updated: "2026-11-30",
     status: "live",
     priority: "medium",
     primaryCta: "Read money conversation guidance",
@@ -6690,12 +6690,12 @@ export const contentRegistry = [
       placement: "after-direct-answer",
       template: "custom",
       heading: "Choose the next step based on your boundary",
-      intro: "If you do not want to lend money, the next step is a clear answer. If you decide to help, write down the expectation before memory becomes the record.",
+      intro: "Choose a reply, handle pushback, or clarify any help you choose to give.",
       steps: [
         {
           label: "Say no",
           title: "Use a clear no script",
-          description: "Use this if you want to be kind without leaving the answer open.",
+          description: "Give a clear answer without leaving it open.",
           href: "#polite-no-scripts",
           type: "anchor",
           intent: "set_boundary",
@@ -6705,7 +6705,7 @@ export const contentRegistry = [
         {
           label: "If they push",
           title: "Handle repeated requests without over-explaining",
-          description: "Use this if the person keeps asking after you already answered.",
+          description: "Repeat your boundary when someone keeps asking.",
           href: "#pushback",
           type: "anchor",
           intent: "set_boundary",
@@ -6715,7 +6715,7 @@ export const contentRegistry = [
         {
           label: "If you help",
           title: "Create a temporary support record",
-          description: "Use this only if you decide to help and want the amount, expectation, and check-in date clear.",
+          description: "If you choose to help, clarify the amount and whether repayment is expected.",
           href: "/tools/temporary-financial-support-record-template/",
           type: "template",
           intent: "create_record",
@@ -6725,7 +6725,7 @@ export const contentRegistry = [
         {
           label: "Broader guide",
           title: "Handle awkward money conversations",
-          description: "Use this for asking, refusing, following up, and repayment updates in one place.",
+          description: "Find wording for asking, refusing, and following up.",
           href: "/blog/how-to-handle-awkward-money-conversations/",
           type: "guide",
           intent: "choose_starting_point",
