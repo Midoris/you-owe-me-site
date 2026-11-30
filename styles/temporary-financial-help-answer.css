@@ -501,3 +501,180 @@ body.blog-page.temporary-help-answer-page article.post.featured .lt-finalCta h2 
   margin-right: 0;
   justify-self: start;
 }
+
+/* Editorial reading flow: this English page only; legacy/localized rules stay intact. */
+html.family-help-editorial-document[lang="en"] {
+  min-width: 0;
+}
+html.family-help-editorial-document[lang="en"] body.temporary-help-answer-page {
+  min-width: 0;
+  overflow-x: visible;
+}
+html.family-help-editorial-document[lang="en"] body.temporary-help-answer-page :is(#wrapper, #main, article.post.featured, .lt-toolsHero, .lt-toolsSection, .lt-finalCta, .repayment-template-grid, .template-card, .temporary-help-card, .temporary-help-record-grid, .temporary-help-two-column) {
+  min-width: 0;
+}
+html.family-help-editorial-document[lang="en"] body.temporary-help-answer-page #main > article.post.featured :is(header.major, h1, h2, h3) {
+  width: auto !important;
+  max-width: none !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  text-align: left !important;
+}
+html.family-help-editorial-document[lang="en"] body.temporary-help-answer-page .repayment-template-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+}
+html.family-help-editorial-document[lang="en"] body.temporary-help-answer-page :is(.copy-button, .lt-primaryCta, .lt-textCta, #nav a, #navPanelToggle) {
+  min-height: 44px;
+}
+html.family-help-editorial-document[lang="en"] body.temporary-help-answer-page .copy-button {
+  height: auto;
+  max-width: 100%;
+  white-space: normal;
+  line-height: 1.4;
+}
+html.family-help-editorial-document[lang="en"] body.temporary-help-answer-page :is(.copy-button, .lt-primaryCta):is(:hover, :focus) {
+  color: #18212b !important;
+}
+html.family-help-editorial-document[lang="en"] body.temporary-help-answer-page :is(.copy-button, summary, #nav a, #navPanelToggle, .lt-primaryCta, .lt-textCta):focus-visible {
+  outline: 3px solid rgba(53, 84, 40, .32);
+  outline-offset: 3px;
+}
+html.family-help-editorial-document[lang="en"] body.temporary-help-answer-page #main [data-copy-feedback] {
+  min-width: 0;
+  margin: .6rem 0 0;
+  color: rgba(33, 41, 49, .88);
+  font-size: max(14px, .9rem);
+  line-height: 1.5;
+  overflow-wrap: break-word;
+}
+html.family-help-editorial-document[lang="en"] body.temporary-help-answer-page #main [data-copy-feedback]:empty {
+  margin: 0;
+}
+html.family-help-editorial-document[lang="en"] body.temporary-help-answer-page .temporary-help-record-text {
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 736px) {
+  html.family-help-editorial-document[lang="en"] body.temporary-help-answer-page :is(.repayment-template-grid, .temporary-help-action-grid, .temporary-help-related-grid) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  html.family-help-editorial-document[lang="en"] body.temporary-help-answer-page #main .template-card__message {
+    font-size: max(16px, 1.02rem);
+    line-height: 1.6;
+    user-select: text;
+  }
+  html.family-help-editorial-document[lang="en"] body.temporary-help-answer-page .copy-button {
+    font-size: max(14px, .95rem);
+  }
+}
+
+html.family-help-editorial-document[lang="en"] body.temporary-help-answer-page :is(.family-help-disclosure, .faq-section details) {
+  min-width: 0;
+  margin: .8rem 0;
+  padding: 0 1rem .2rem;
+  border: 1px solid rgba(15, 23, 42, .08);
+  border-radius: 20px;
+  background: rgba(255, 255, 255, .9);
+}
+html.family-help-editorial-document[lang="en"] body.temporary-help-answer-page :is(.family-help-disclosure, .faq-section details) > summary {
+  box-sizing: border-box;
+  min-height: 44px;
+  padding: 12px 0;
+  color: #18212b;
+  font-weight: 700;
+  line-height: 1.5;
+  cursor: pointer;
+}
+html.family-help-editorial-document[lang="en"] body.temporary-help-answer-page :is(.family-help-disclosure, .faq-section details)[open] > summary {
+  margin-bottom: .7rem;
+  border-bottom: 1px solid rgba(15, 23, 42, .08);
+}
+html.family-help-editorial-document[lang="en"] body.temporary-help-answer-page #main summary > h3 {
+  display: inline;
+  margin: 0;
+  font: inherit;
+  text-align: inherit;
+}
+html.family-help-editorial-document[lang="en"] body.temporary-help-answer-page #main .family-help-resource-links {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .1rem 1.4rem;
+  margin: .6rem 0 1rem;
+  padding: 0;
+  list-style: none;
+}
+html.family-help-editorial-document[lang="en"] body.temporary-help-answer-page .family-help-resource-links > li {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+}
+html.family-help-editorial-document[lang="en"] body.temporary-help-answer-page .family-help-resource-links a {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  min-height: 44px;
+  padding: .4rem 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  color: #355428;
+  line-height: 1.5;
+  text-align: left;
+  white-space: normal;
+  transform: none;
+}
+html.family-help-editorial-document[lang="en"] body.temporary-help-answer-page .family-help-resource-links a:focus-visible {
+  outline: 3px solid rgba(53, 84, 40, .32);
+  outline-offset: 2px;
+}
+html.family-help-editorial-document[lang="en"] body.temporary-help-answer-page .family-help-continuation {
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: 1rem;
+}
+html.family-help-editorial-document[lang="en"] body.temporary-help-answer-page .family-help-continuation__copy {
+  min-width: 0;
+}
+html.family-help-editorial-document[lang="en"] body.temporary-help-answer-page .family-help-iphone-handoff:not([hidden]) {
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+html.family-help-editorial-document[lang="en"] body.temporary-help-answer-page .family-help-iphone-handoff .iphone-handoff__visible-layout {
+  grid-template-columns: minmax(0, 1fr);
+  gap: .6rem;
+}
+html.family-help-editorial-document[lang="en"] body.temporary-help-answer-page .family-help-iphone-handoff .iphone-handoff__qr {
+  width: 200px;
+  max-width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+}
+html.family-help-editorial-document[lang="en"] body.temporary-help-answer-page #main .family-help-iphone-handoff :is(.iphone-handoff__instruction, .iphone-handoff__fallback) {
+  font-size: 14px;
+  line-height: 1.45;
+}
+html.family-help-editorial-document[lang="en"] body.temporary-help-answer-page .family-help-iphone-handoff .iphone-handoff__fallback {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+@media (min-width: 768px) {
+  html.family-help-editorial-document[lang="en"] body.temporary-help-answer-page .family-help-continuation:has(> .family-help-iphone-handoff:not([hidden])) {
+    grid-template-columns: minmax(0, 1fr) 200px;
+    gap: 1.5rem;
+  }
+}
+@media (max-width: 736px) {
+  html.family-help-editorial-document[lang="en"] body.temporary-help-answer-page #main .family-help-resource-links {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

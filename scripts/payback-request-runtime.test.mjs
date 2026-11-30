@@ -68,5 +68,5 @@ test('one standard handoff pairs the ordinary Store badge and QR without carryin
   assert.match(html,/your message is not imported/);
   assert.match(html,/\/scripts\/iphone-handoff\.mjs\?v=iphone-handoff-phase-d-20260914-1/);
   assert.match(html,/\/scripts\/analytics\.js\?v=editorial20261130-7/);
-  assert.match(analytics,/\.\/iphone-handoff-analytics-bridge\.mjs\?v=editorial20261130-7/);
+  assert.match(analytics,/\.\/iphone-handoff-analytics-bridge\.mjs\?v=editorial20261130-9/);
 });

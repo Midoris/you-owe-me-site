@@ -128,10 +128,23 @@ test('the first-request handoff logs only its approved location, never copied me
     eventTarget.emit(event, {cta_location: 'payback_request_iphone_handoff', amount: 90, name: 'Private name', message: 'Private copied text', balance: 90, payments: [30], event_name: 'caller-controlled'});
   }
   eventTarget.emit(IPHONE_QR_VIEWED_EVENT, {cta_location: 'payback_request_iphone_handoff_unapproved'});
-  eventTarget.emit(IPHONE_QR_VIEWED_EVENT, {cta_location: 'family_help_iphone_handoff'});
   assert.deepEqual(logged, [
     {name: 'uomi_web_iphone_handoff_offer_viewed', params: {cta_location: 'payback_request_iphone_handoff'}},
     {name: 'uomi_web_iphone_handoff_requested', params: {cta_location: 'payback_request_iphone_handoff'}},
     {name: 'uomi_web_iphone_qr_viewed', params: {cta_location: 'payback_request_iphone_handoff'}},
+  ]);
+});
+
+test('the family help handoff keeps the existing event names and discards every message and amount field', () => {
+  const eventTarget = createEventTarget(), logged = [];
+  bindIphoneHandoffAnalytics({eventTarget, trackEvent: (name, params) => logged.push({name, params})});
+  for (const event of [IPHONE_HANDOFF_OFFER_VIEWED_EVENT, IPHONE_HANDOFF_REQUESTED_EVENT, IPHONE_QR_VIEWED_EVENT]) {
+    eventTarget.emit(event, {cta_location: 'family_help_iphone_handoff', amount: 720, repayment: 200, name: 'Synthetic private name', text: 'Do not log', copy_type: 'record', id: 'do-not-forward'});
+  }
+  eventTarget.emit(IPHONE_QR_VIEWED_EVENT, {cta_location: 'family_help_iphone_handoff_unapproved'});
+  assert.deepEqual(logged, [
+    {name: 'uomi_web_iphone_handoff_offer_viewed', params: {cta_location: 'family_help_iphone_handoff'}},
+    {name: 'uomi_web_iphone_handoff_requested', params: {cta_location: 'family_help_iphone_handoff'}},
+    {name: 'uomi_web_iphone_qr_viewed', params: {cta_location: 'family_help_iphone_handoff'}},
   ]);
 });

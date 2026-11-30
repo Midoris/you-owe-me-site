@@ -4411,7 +4411,7 @@ export const contentRegistry = [
     relatedSolutions: ["/solutions/temporary-financial-support-tracker/", "/solutions/family-reimbursement-tracker/"],
     appStoreCpp: "temporary-financial-support",
     tags: ["guide", "temporary-support", "family-help", "message-templates"],
-    updated: "2026-10-28",
+    updated: "2026-11-30",
     status: "live",
     priority: "core",
     primaryCta: "Use the support record template",
@@ -4422,12 +4422,12 @@ export const contentRegistry = [
       placement: "after-direct-answer",
       template: "custom",
       heading: "Best next step for asking clearly",
-      intro: "Start with wording the ask. If the answer is yes, write down what was agreed while the details are fresh.",
+      intro: "Choose a message before asking, or record what you agreed afterward.",
       steps: [
         {
           label: "Message",
           title: "Copy a family help message",
-          description: "Use this if you are still choosing the words for the ask before money is given.",
+          description: "Choose wording for the help you want to ask for.",
           href: "#ask-family-money-templates",
           type: "anchor",
           intent: "write_message",
@@ -4437,7 +4437,7 @@ export const contentRegistry = [
         {
           label: "Record",
           title: "Create a temporary support record",
-          description: "Use this after support is agreed so the amount, purpose, expectation, and check-in date stay clear.",
+          description: "After you agree, record the amount and expectations.",
           href: "/tools/temporary-financial-support-record-template/",
           type: "template",
           intent: "create_record",
@@ -4447,7 +4447,7 @@ export const contentRegistry = [
         {
           label: "Plan",
           title: "Calculate a repayment plan",
-          description: "Use this if the support should be repaid weekly, biweekly, or monthly.",
+          description: "Check a repayment schedule you can realistically offer.",
           href: "/tools/payment-plan-calculator/",
           type: "tool",
           intent: "plan_repayment",
@@ -4457,7 +4457,7 @@ export const contentRegistry = [
         {
           label: "Solution",
           title: "Track temporary support over time",
-          description: "Use this if support, repayments, reminders, or updates will continue after the conversation.",
+          description: "Keep agreed repayments, reminders and updates together.",
           href: "/solutions/temporary-financial-support-tracker/",
           type: "solution",
           intent: "track_ongoing_balance",

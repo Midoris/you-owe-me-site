@@ -1,0 +1,148 @@
+import assert from 'node:assert/strict';
+import {readFile} from 'node:fs/promises';
+import test from 'node:test';
+import {pageRuntime} from '../tests/helpers/additional-page-runtime.mjs';
+const read=file=>readFile(new URL('../'+file,import.meta.url),'utf8');
+const [html,helperHtml,script]=await Promise.all([
+  read('blog/how-to-ask-family-for-temporary-financial-help/index.html'),
+  read('blog/how-to-support-someone-financially-without-confusion/index.html'),
+  read('scripts/temporary-financial-help-answer.js'),
+]);
+const ids=['gentle-parent-ask','ask-with-repayment-plan','uncertain-repayment-date','ask-sibling-temporary-help','delayed-income-ask','rent-help-ask','bill-groceries-help-ask','no-pressure-family-ask','confirm-after-yes','reply-if-no','simple-family-money-ask'];
+const eventName='youoweme:temporary-financial-help-copy';
+const selector=id=>`[data-copy-template="${id}"]`;
+const flush=async()=>{for(let i=0;i<12;i++)await Promise.resolve();};
+const runTimers=env=>{for(const timer of env.timers.splice(0))timer();};
+function fixture(options={},source=html){const env=pageRuntime(source,options);env.run(script);return env;}
+function feedback(env,button){const card=button.closest('.template-card, .temporary-help-card');return card?.querySelector('[data-copy-feedback]')||button.closest('[data-copy-scope]')?.querySelector('[data-copy-status]')||env.query('[data-copy-status]');}
+function assertEvent(actual,type,id){assert.deepEqual(actual,{type:eventName,detail:{copy_type:type,id}});}
+
+test('all eleven family templates and the prepared record copy exactly visible text with both fixed event types',async()=>{
+  const env=fixture();
+  assert.deepEqual(env.document.querySelectorAll('[data-copy-template]').map(b=>b.getAttribute('data-copy-template')).sort(),[...ids].sort());
+  assert.equal(env.document.querySelectorAll('[data-copy-text-target]').length,1);
+  for(const button of env.document.querySelectorAll('[data-copy-template], [data-copy-text-target]')){
+    const type=button.hasAttribute('data-copy-template')?'template':'record';
+    const id=button.getAttribute(type==='template'?'data-copy-template':'data-copy-text-target');
+    const source=type==='template'?env.query(`[data-template-id="${id}"] .template-card__message`):env.query('#'+id);
+    if(type==='template')assert.equal(source.textContent.trim(),source.getAttribute('data-template'));
+    const label=button.textContent;button.focus();
+    await env.click(type==='template'?selector(id):`[data-copy-text-target="${id}"]`);
+    assert.equal(env.copied.at(-1),source.textContent.trim());assertEvent(env.events.at(-1),type,id);
+    assert.equal(env.document.activeElement,button);assert.match(feedback(env,button).textContent,/^Copied /);
+    runTimers(env);assert.equal(button.textContent,label);assert.equal(feedback(env,button).textContent,'');
+  }
+  assert.equal(env.events.length,12);assert.deepEqual(env.scrolls,[]);
+  assert.equal(env.document.querySelectorAll('input, select, textarea, form').length,0);
+});
+
+for(const fallbackFails of[false,true])test(`hidden textarea fallback cleans up and restores its initiating button; failure=${fallbackFails}`,async()=>{
+  const env=fixture({clipboardFails:true,fallbackFails}),button=env.query(selector('gentle-parent-ask')),label=button.textContent;
+  button.focus();await env.click(selector('gentle-parent-ask'));
+  assert.equal(env.document.activeElement,button);assert.equal(env.document.querySelectorAll('textarea').length,0);
+  assert.equal(env.events.length,fallbackFails?0:1);
+  if(fallbackFails){assert.equal(button.textContent,'Selected');assert.equal(feedback(env,button).textContent,'Text selected. Use your keyboard to copy it.');assert.equal(env.selections.length,1);assert.equal(env.scrolls.length,1);}
+  runTimers(env);assert.equal(button.textContent,label);
+});
+
+test('full manual fallback remains truthful when text selection is unavailable and execCommand throws',async()=>{
+  const env=fixture({clipboardFails:true}),button=env.query(selector('simple-family-money-ask')),label=button.textContent;
+  env.document.execCommand=()=>{throw new Error('Clipboard denied');};env.window.getSelection=null;
+  button.focus();await env.click(selector('simple-family-money-ask'));
+  assert.equal(button.textContent,label);assert.equal(env.document.activeElement,button);
+  assert.equal(env.document.querySelectorAll('textarea').length,0);assert.equal(env.events.length,0);
+  assert.equal(feedback(env,button).textContent,'Copy did not work. Select the text and copy it manually.');
+});
+
+test('a fallback does not restore the button if another control took focus during the copy command',async()=>{
+  const env=fixture({clipboardFails:true}),button=env.query(selector('gentle-parent-ask')),other=env.query(selector('reply-if-no'));
+  env.document.execCommand=()=>{other.focus();return true;};button.focus();await env.click(selector('gentle-parent-ask'));
+  assert.equal(env.document.activeElement,other);assert.equal(env.events.length,1);assert.equal(env.document.querySelectorAll('textarea').length,0);
+});
+
+test('a deferred normal clipboard success never steals focus from another control',async()=>{
+  const env=fixture();let finish;env.window.navigator.clipboard.writeText=()=>new Promise(resolve=>{finish=resolve;});
+  env.query(selector('gentle-parent-ask')).focus();await env.click(selector('gentle-parent-ask'));
+  const other=env.query(selector('reply-if-no'));other.focus();finish();await flush();
+  assert.equal(env.document.activeElement,other);assert.equal(env.events.length,1);
+});
+
+test('a deferred clipboard denial restores the control focused before fallback, without scrolling it',async()=>{
+  const env=fixture();let deny;env.window.navigator.clipboard.writeText=()=>new Promise((resolve,reject)=>{deny=reject;});
+  env.query(selector('gentle-parent-ask')).focus();await env.click(selector('gentle-parent-ask'));
+  const other=env.query(selector('reply-if-no'));other.focus();
+  const focus=other.focus.bind(other),focusOptions=[];other.focus=options=>{focusOptions.push(options);focus();};
+  deny(new Error('Denied later'));await flush();
+  assert.equal(env.document.activeElement,other);assert.equal(focusOptions.length,1);assert.equal(focusOptions[0].preventScroll,true);
+  assert.equal(env.events.length,1);assert.equal(env.copied.length,1);assert.equal(env.document.querySelectorAll('textarea').length,0);
+});
+
+test('a stale clipboard denial cannot overwrite a newer copy through fallback or selection',async()=>{
+  for(const sameButton of[true,false]){
+    const env=fixture(),pending=[];let fallbacks=0;
+    env.window.navigator.clipboard.writeText=text=>new Promise((resolve,reject)=>pending.push({resolve(){env.copied.push(text);resolve();},reject}));
+    env.document.execCommand=()=>{fallbacks++;return true;};
+    const first=env.query(selector('gentle-parent-ask')),last=env.query(selector(sameButton?'gentle-parent-ask':'reply-if-no'));
+    first.focus();await env.click(selector('gentle-parent-ask'));last.focus();await env.click(selector(last.getAttribute('data-copy-template')));
+    pending[1].resolve();await flush();const status=feedback(env,last).textContent;
+    pending[0].reject(new Error('Older request denied'));await flush();
+    assert.equal(fallbacks,0);assert.equal(env.copied.length,1);assert.equal(env.events.length,1);assert.equal(env.selections.length,0);
+    assert.equal(env.document.activeElement,last);assert.equal(last.textContent,'Copied');assert.equal(feedback(env,last).textContent,status);
+  }
+});
+
+test('rapid mixed results retain authored labels and old timers cannot clear a newer result',async()=>{
+  for(const outcomes of[[true,true],[true,false],[false,true],[false,false]]){
+    const options={},env=fixture(options),button=env.query(selector('gentle-parent-ask')),label=button.textContent;
+    for(const success of outcomes){options.clipboardFails=!success;options.fallbackFails=!success;await env.click(selector('gentle-parent-ask'));}
+    const latest=button.textContent,status=feedback(env,button).textContent;
+    for(const oldTimer of env.timers.splice(0,2))oldTimer();
+    assert.equal(button.textContent,latest);assert.equal(feedback(env,button).textContent,status);
+    runTimers(env);assert.equal(button.textContent,label);
+    assert.equal(env.events.length,outcomes.filter(Boolean).length);assert.equal(env.copied.length,outcomes.filter(Boolean).length);
+  }
+});
+
+test('deferred results completing out of order keep the latest invocation visible but count each real success once',async()=>{
+  for(const outcomes of[[true,true],[true,false],[false,true],[false,false]]){
+    const env=fixture(),pending=[];env.document.execCommand=()=>false;
+    env.window.navigator.clipboard.writeText=text=>new Promise((resolve,reject)=>pending.push({finish(){if(outcomes[pending.indexOf(this)]){env.copied.push(text);resolve();}else reject(new Error('Denied'));}}));
+    const button=env.query(selector('gentle-parent-ask')),label=button.textContent;
+    await env.click(selector('gentle-parent-ask'));await env.click(selector('gentle-parent-ask'));
+    pending[1].finish();await flush();const latest=button.textContent,status=feedback(env,button).textContent;
+    pending[0].finish();await flush();assert.equal(button.textContent,latest);assert.equal(feedback(env,button).textContent,status);
+    assert.equal(env.events.length,outcomes.filter(Boolean).length);runTimers(env);assert.equal(button.textContent,label);
+  }
+});
+
+test('unchanged helper-side consumer keeps every template/record and legacy scoped status fallback',async()=>{
+  const env=fixture({},helperHtml),buttons=env.document.querySelectorAll('[data-copy-template], [data-copy-text-target]');
+  assert.ok(buttons.length>1);assert.equal(env.document.querySelectorAll('[data-copy-feedback]').length,0);
+  const kinds=new Set();
+  for(const button of buttons){
+    const type=button.hasAttribute('data-copy-template')?'template':'record',id=button.getAttribute(type==='template'?'data-copy-template':'data-copy-text-target');kinds.add(type);
+    const source=type==='template'?env.query(`[data-template-id="${id}"] .template-card__message`):env.query('#'+id),label=button.textContent;
+    await env.click(type==='template'?selector(id):`[data-copy-text-target="${id}"]`);assert.equal(env.copied.at(-1),source.textContent.trim());assertEvent(env.events.at(-1),type,id);
+    assert.match(feedback(env,button).textContent,/^Copied /);runTimers(env);assert.equal(button.textContent,label);
+  }
+  assert.deepEqual([...kinds].sort(),['record','template']);assert.equal(env.events.length,buttons.length);
+});
+
+test('record labels and legacy helper shared-status timers stay independently owned',async()=>{
+  const options={},env=fixture(options),record=env.query('[data-copy-text-target]');
+  const id=record.getAttribute('data-copy-text-target'),label=record.textContent;
+  await env.click(`[data-copy-text-target="${id}"]`);options.clipboardFails=true;options.fallbackFails=true;
+  await env.click(`[data-copy-text-target="${id}"]`);const current=feedback(env,record).textContent;
+  for(const oldTimer of env.timers.splice(0,2))oldTimer();assert.equal(feedback(env,record).textContent,current);assert.equal(record.textContent,'Selected');
+  runTimers(env);assert.equal(record.textContent,label);assert.equal(env.events.length,1);
+
+  const helperOptions={},helper=fixture(helperOptions,helperHtml),templates=helper.document.querySelectorAll('[data-copy-template]');
+  // Exercise the original document-wide fallback when optional scoped statuses are unavailable.
+  for(const status of helper.document.querySelectorAll('[data-copy-status]').slice(1))status.parentNode.removeChild(status);
+  const first=templates[0],second=templates[1];assert.ok(second);
+  assert.equal(feedback(helper,first),feedback(helper,second));
+  await helper.click(selector(first.getAttribute('data-copy-template')));helperOptions.clipboardFails=true;helperOptions.fallbackFails=true;
+  await helper.click(selector(second.getAttribute('data-copy-template')));const latest=feedback(helper,second).textContent;
+  for(const oldTimer of helper.timers.splice(0,2))oldTimer();assert.equal(feedback(helper,second).textContent,latest);
+  runTimers(helper);assert.equal(helper.events.length,1);
+});

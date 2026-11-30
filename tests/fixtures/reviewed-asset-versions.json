@@ -100,19 +100,35 @@
   "scripts/analytics.js": {
     "additional": {
       "eaae589231a5187809136abc60721cc759c8abce": "093172c807e60e21d52ec97b5627fd54f586ddb3",
-      "388dfa9a5cdcf0da8e1ca9c08980beb09bcc33eb4950e8eb31d3b3b301d5c437": "80df42354a36211722dbe0680e81b3464b0e1fc5a370160caaa9a9ac330d1b1f"
+      "388dfa9a5cdcf0da8e1ca9c08980beb09bcc33eb4950e8eb31d3b3b301d5c437": "80df42354a36211722dbe0680e81b3464b0e1fc5a370160caaa9a9ac330d1b1f",
+      "42c96611fa3e837b2918b5855f1341d97559e21b": "093172c807e60e21d52ec97b5627fd54f586ddb3",
+      "688bd523ccacea06da24ec15ddedfbd40b5b862286dcf13003a6ce5292acb801": "80df42354a36211722dbe0680e81b3464b0e1fc5a370160caaa9a9ac330d1b1f"
     }
   },
   "scripts/iphone-handoff-analytics-bridge.mjs": {
     "additional": {
       "7500dee6d1af3f4254379b8b166cd37b10c5c48c": "18584ff6c61e3226ccd3f9782bd236447f723b3c",
-      "a286dcf5c7678bb5b6bb76074901daf9d0b5e95e4acbd9403756c85b2348ef78": "c9d086ba53de9dff8fdf63c0be434aa5d6a38b317faf0b4361a4e25c17c5705e"
+      "a286dcf5c7678bb5b6bb76074901daf9d0b5e95e4acbd9403756c85b2348ef78": "c9d086ba53de9dff8fdf63c0be434aa5d6a38b317faf0b4361a4e25c17c5705e",
+      "677fa82c4326f418abcb3f88869817ede0f1be1f": "18584ff6c61e3226ccd3f9782bd236447f723b3c",
+      "55428bdd21441e14001cf6dd3426d80aa483d8e09205a43407517d20a9e39f45": "c9d086ba53de9dff8fdf63c0be434aa5d6a38b317faf0b4361a4e25c17c5705e"
     }
   },
   "styles/solution-detail.css": {
     "additional": {
       "5204ee65839bfba02f9c553b721b1fbafba14d12": "a2740cb0b88d15403d51f3edc0533650eec60df0",
       "ad09e3e7ea394a7085f789e1c90cd86c0803218d8c9769275c5088f542daf6ad": "bbb70358bfb77671c57b4f5920391095f17641d662d1a2b06c9ebaaa56ea8020"
+    }
+  },
+  "styles/temporary-financial-help-answer.css": {
+    "additional": {
+      "dffeac8f07334ec3a99be62b9db868cc0c039b8e": "05a606cba45feed862366489e1da9879544be335",
+      "bb9fb17785ea8d748ecbafc14af3f2bda8a2848df87710443b19d76d134128b7": "c6dab25f64607cfdbbca67388b9ca7a4f8b82a6b9c064f5423a42fd8f3d8e6e1"
+    }
+  },
+  "scripts/temporary-financial-help-answer.js": {
+    "additional": {
+      "d0bdd45875f5df77094631d3d1d180a011f3b039": "62dd4e0ff95e2002d2c3b74d921e69d7c3c17f5c",
+      "f1f56f70506e74cc746f2be0a9e8b1cc1449594c7155034824cdd751764b8a79": "93aa6778f8b8c7a29aabde90e7f59969b918eb782ff25f2f30ec51c57778dbd2"
     }
   }
 }

@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {execFileSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
-import {normalizeReviewedMoneyOwedEditorialSource,normalizeReviewedSeoSource,normalizeReviewedKoreanMoneyOwedIntegration,normalizeReviewedAssetHash} from '../tests/helpers/reviewed-language-copy.mjs';
+import {normalizeReviewedFamilyHelpEditorialSource,normalizeReviewedMoneyOwedEditorialSource,normalizeReviewedSeoSource,normalizeReviewedKoreanMoneyOwedIntegration,normalizeReviewedAssetHash} from '../tests/helpers/reviewed-language-copy.mjs';
 const read=file=>readFileSync(new URL('../'+file,import.meta.url),'utf8');
 const base='1388b4f974aeab282889138f29b2b26de9c8fd6a';
 const old=file=>execFileSync('git',['show',base+':'+file],{encoding:'utf8'});
@@ -12,7 +12,7 @@ const allowed=['solutions/app-to-track-money-owed/index.html','styles/solution-d
 test('English money-owed page reviewed fragments reverse only exact unique changes on four agreed paths',()=>{
  assert.deepEqual(Object.keys(admissions).sort(),allowed.sort());
  for(const [file,pairs] of Object.entries(admissions)){
-  const current=read(file),previous=old(file);let restored=current;
+  const current=normalizeReviewedFamilyHelpEditorialSource(read(file),file),previous=old(file);let restored=current;
   for(const [now,before] of pairs){assert.notEqual(now,current);assert.ok(now.length>0);assert.equal(restored.split(now).length,2,file);restored=restored.replace(now,()=>before);}
   assert.equal(restored,previous,file);
   assert.equal(normalizeReviewedMoneyOwedEditorialSource(current,file),previous,file);
@@ -34,7 +34,7 @@ test('money-owed asset aliases admit only exact reviewed hashes and retain older
 });
 test('mutations within English money-owed page fragments and duplicate fragments remain observable to historical guards',()=>{
  for(const [file,pairs] of Object.entries(admissions)){
-  const current=read(file),baseline=normalizeReviewedSeoSource(old(file),file);
+  const current=normalizeReviewedFamilyHelpEditorialSource(read(file),file),baseline=normalizeReviewedSeoSource(old(file),file);
   for(const [now] of pairs){const middle=Math.floor(now.length/2);const changed=current.replace(now,now.slice(0,middle)+'\nUNREVIEWED CHANGE\n'+now.slice(middle));
    assert.notEqual(normalizeReviewedSeoSource(changed,file),baseline,file);
    if(file.endsWith("index.html")){assert.notEqual(normalizeReviewedKoreanMoneyOwedIntegration(changed),normalizeReviewedKoreanMoneyOwedIntegration(old(file)));assert.notEqual(normalizeReviewedKoreanMoneyOwedIntegration(current+now),normalizeReviewedKoreanMoneyOwedIntegration(old(file)));}

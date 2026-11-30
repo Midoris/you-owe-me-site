@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {readFileSync,existsSync} from 'node:fs';
 import {execFileSync} from 'node:child_process';
 import {parseStaticPage} from '../tests/helpers/static-dom.mjs';
+import {normalizeReviewedFamilyHelpEditorialSource} from '../tests/helpers/reviewed-language-copy.mjs';
 import {contentRegistry} from '../content/content-registry.mjs';
 import {siteLocales,completedCounterparts} from '../content/site-locales.mjs';
 import {renderBestNextStep} from './best-next-step-component.mjs';
@@ -36,7 +37,7 @@ test('all13 raw script tags and importer workspace/gating plus Stats source bloc
  assert.equal(scripts(previous).length,13);assert.deepEqual(scripts(current),scripts(previous));
  for(const name of ['loan-import-offer','stats-review']){assert.ok(block(previous,name));assert.equal(block(current,name),block(previous,name));}
  const screen=after.querySelector('.money-owed-stats-screen img');assert.equal(screen.getAttribute('src'),'/images/pages/features/stats-overview.webp');assert.deepEqual(readFileSync(new URL('../images/pages/features/stats-overview.webp',import.meta.url)),execFileSync('git',['show',base+':images/pages/features/stats-overview.webp']));assert.ok(!block(current,'stats-review').includes('stats-overview.webp'));
- for(const f of ['scripts/analytics.js','scripts/iphone-handoff.mjs','scripts/loan-import-entry.mjs','scripts/iphone-handoff-analytics-bridge.mjs'])assert.equal(read(f),old(f));
+ for(const f of ['scripts/analytics.js','scripts/iphone-handoff.mjs','scripts/loan-import-entry.mjs','scripts/iphone-handoff-analytics-bridge.mjs'])assert.equal(normalizeReviewedFamilyHelpEditorialSource(read(f),f),old(f));
 });
 test('the first-balance120minus30equals90 workflow remains ahead of secondary discovery',()=>{
  const section=d=>d.querySelector('.money-owed-first-minute');assert.ok(section(after));assert.equal(section(after).textContent,section(before).textContent.replace('Get started','Get started · example'));assert.match(section(after).textContent,/\$120/);assert.match(section(after).textContent,/\$30/);assert.match(section(after).textContent,/\$90/);
