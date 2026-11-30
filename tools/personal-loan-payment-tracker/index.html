@@ -72,7 +72,7 @@
     <noscript><link rel="stylesheet" href="../../assets/css/noscript.css" /></noscript>
     <link rel="stylesheet" href="../../styles/site-nav.css" />
     <link rel="stylesheet" href="../../styles/tools.css" />
-    <link rel="stylesheet" href="../../styles/personal-loan-payment-tracker.css" />
+    <link rel="stylesheet" href="../../styles/personal-loan-payment-tracker.css?v=sample-repayment-20261130-1" />
     <link rel="stylesheet" href="../../styles/best-next-step.css" />
     <link rel="stylesheet" href="/styles/app-language-support.css" />
     <link rel="stylesheet" href="/styles/loan-import.css?v=20261018-review1" />
@@ -110,7 +110,7 @@
               <div class="lt-ctaRow">
                 <a href="#import-loan-history" class="lt-primaryCta" data-loan-rollout hidden>Import loan history</a>
                 <a href="#loan-payment-tracker" class="lt-primaryCta">Start tracking payments</a>
-                <button type="button" class="plpt-text-button" data-action="load-example">Load a worked example</button>
+                <button type="button" class="plpt-text-button" data-action="load-example" hidden>Load a worked example</button>
               </div>
             </div>
             <figure class="plpt-hero-visual">
@@ -143,6 +143,15 @@
 
 <div id="import-loan-history" data-loan-import-root hidden></div>
 
+          <section class="lt-toolsSection plpt-example-section" id="worked-example" tabindex="-1" aria-labelledby="plpt-example-title">
+            <h2 id="plpt-example-title">Try one repayment with fictional numbers</h2>
+            <p>Load a loan with $850 remaining, then add a $100 payment received to see $750 left. Nothing is saved unless you choose to save it.</p>
+            <button type="button" class="plpt-primary-button" data-action="load-example" hidden>Load a worked example</button>
+            <p>Loading replaces the entries in this tab. A tracker saved on this device stays unchanged until you explicitly save over it.</p>
+            <noscript><p class="plpt-noscript">Enable JavaScript to load and edit this example. You can still read how the balance changes below or <a href="#loan-payment-tracker">read about the regular tracker</a>.</p></noscript>
+            <details><summary>How the example reaches $850</summary><p>A friend owes $1,200 with a regular plan of $200. A payment of $150 leaves $50 of the first installment open. A later $300 completes that $50, covers the next $200, and applies $50 forward. Another $100 is borrowed: $1,200 − $150 − $300 + $100 = $850. One more $100 repayment leaves $750.</p></details>
+          </section>
+
           <section class="lt-toolsSection plpt-tool-section" id="loan-payment-tracker" aria-labelledby="loan-payment-tracker-title">
             <div class="plpt-tool-shell">
               <div class="plpt-tool-intro">
@@ -153,7 +162,7 @@
               <noscript><p class="plpt-noscript">This payment tracker needs JavaScript to calculate and update the loan. The explanations, related tools, and product boundaries remain available below.</p></noscript>
               <p id="plpt-live-status" class="plpt-live-status" aria-live="polite" aria-atomic="true"></p>
               <div id="plpt-error-summary" class="plpt-error-summary" role="alert" hidden></div>
-              <div class="plpt-workspace">
+              <div class="plpt-workspace" hidden>
                 <div class="plpt-form-column">
                   <form id="plpt-starting-form" class="plpt-form" novalidate>
                     <section class="plpt-step" aria-labelledby="plpt-step-one-title">
@@ -213,7 +222,7 @@
                     <p class="plpt-step-eyebrow">Step 3</p>
                     <h3 id="plpt-step-three-title">Record what actually happened</h3>
                     <p>Add real payments as separate dated entries. Do not edit the original balance each time someone pays.</p>
-                    <form id="plpt-activity-form" class="plpt-activity-form" novalidate>
+                    <form id="plpt-activity-form" tabindex="-1" class="plpt-activity-form" novalidate>
                       <fieldset class="plpt-fieldset"><legend>Add activity</legend>
                         <div class="plpt-field-grid plpt-field-grid--activity">
                           <div class="plpt-field"><label for="plpt-activity-type">Activity</label><select id="plpt-activity-type"><option value="payment">Payment</option><option value="borrowing">Additional borrowing</option></select><p id="plpt-activity-help">Record the full amount that was actually paid.</p></div>
@@ -221,7 +230,7 @@
                           <div class="plpt-field"><label for="plpt-activity-amount">Amount</label><input id="plpt-activity-amount" type="text" inputmode="decimal" placeholder="200" aria-describedby="plpt-activity-amount-error" /><p id="plpt-activity-amount-error" class="plpt-validation" data-error-for="activity-amount" aria-live="polite"></p></div>
                           <div class="plpt-field"><label for="plpt-activity-note">Note <span class="plpt-optional">Optional</span></label><input id="plpt-activity-note" type="text" maxlength="240" placeholder="For example, Bank transfer" autocomplete="off" /></div>
                         </div>
-                        <div class="plpt-form-actions"><button id="plpt-add-activity" type="submit" class="plpt-primary-button">Add payment</button><button id="plpt-cancel-edit" type="button" class="plpt-secondary-button" hidden>Cancel</button></div>
+                        <div class="plpt-form-actions"><button id="plpt-add-activity" type="submit" class="plpt-primary-button">Add payment</button><a class="plpt-secondary-button plpt-repayment-link" href="#current-loan-snapshot">See updated balance</a><button id="plpt-cancel-edit" type="button" class="plpt-secondary-button" hidden>Cancel</button></div>
                       </fieldset>
                     </form>
                     <div class="plpt-table-wrap"><table><caption class="sr-only">Actual activity entries with the balance after each entry.</caption><thead><tr><th scope="col">Date</th><th scope="col">Activity</th><th scope="col">Amount</th><th scope="col">Note</th><th scope="col">Balance after activity</th><th scope="col">Actions</th></tr></thead><tbody id="plpt-activity-body"></tbody></table></div>
@@ -229,12 +238,12 @@
                   </section>
                 </div>
 
-                <aside id="current-loan-snapshot" class="plpt-snapshot" aria-labelledby="plpt-snapshot-title">
+                <aside id="current-loan-snapshot" tabindex="-1" class="plpt-snapshot" aria-labelledby="plpt-snapshot-title">
                   <div id="plpt-snapshot-empty"><h2 id="plpt-snapshot-empty-title">Your current loan snapshot will appear here</h2><p>Enter a valid starting balance and choose whether a regular plan already exists.</p></div>
                   <div id="plpt-snapshot-data" hidden>
                     <h2 id="plpt-snapshot-title">Your current loan snapshot</h2><p>This snapshot is calculated from the starting balance, agreed plan, and activity recorded above.</p>
                     <dl class="plpt-result-grid">
-                      <div class="plpt-result-card plpt-result-card--primary"><dt>Current remaining balance</dt><dd id="plpt-current-balance"></dd></div>
+                      <div class="plpt-result-card plpt-result-card--primary"><dt>Current remaining balance</dt><dd id="plpt-current-balance"></dd><dd><a class="plpt-secondary-button plpt-repayment-link" href="#plpt-activity-form">Add payment</a></dd></div>
                       <div class="plpt-result-card"><dt>Paid since tracking began</dt><dd id="plpt-paid-since"></dd></div>
                       <div class="plpt-result-card"><dt>Plan status</dt><dd id="plpt-plan-status"></dd></div>
                       <div class="plpt-result-card"><dt>Current installment</dt><dd id="plpt-current-installment"></dd></div>
@@ -322,10 +331,6 @@
             <p class="plpt-month-note">For monthly plans, the tracker keeps the original day of the month when possible. When a month is shorter, it uses that month’s final day.</p>
           </section>
 
-          <section class="lt-toolsSection plpt-example-section" aria-labelledby="plpt-example-title">
-            <h2 id="plpt-example-title">See a partial payment, an extra payment, and more borrowing</h2><p class="lt-actionLead">In the worked example, a friend owes 1,200 and the regular plan is 200. A payment of 150 leaves 50 open. A later payment of 300 completes that 50, covers the next 200, and applies 50 forward. Another 100 is then added to the loan, so the future projection extends without changing the payments already recorded.</p><button type="button" class="plpt-primary-button" data-action="load-example">Load the 1,200 example</button>
-          </section>
-
           <section class="lt-toolsSection plpt-content-section" aria-labelledby="plpt-enough-title">
             <h2 id="plpt-enough-title">Is this browser tracker enough?</h2><p>Use the lightest method that will stay accurate. A browser snapshot is useful when the situation is simple. An ongoing app record becomes useful when the loan will keep changing.</p>
             <div class="plpt-decision-grid"><section><h3>A note or message may be enough</h3><ul><li>One simple payment</li><li>No regular plan</li><li>No future changes expected</li><li>Both people already agree</li><li>No lasting history required</li></ul></section><section><h3>This browser tracker may be enough</h3><ul><li>One named loan</li><li>One device is sufficient</li><li>A current calculation is the main need</li><li>Copy, print, or CSV is enough</li><li>Browser-local saving is acceptable</li></ul></section><section><h3>You Owe Me becomes useful</h3><ul><li>Payments will continue for months</li><li>Reminders need to stay current</li><li>Entries may be corrected later</li><li>Additional borrowing may happen</li><li>Several named loans exist with the same person</li><li>Timeline and PDF history matter</li></ul></section></div>
@@ -357,7 +362,7 @@
           </section>
 
           <section class="lt-finalCta plpt-final-cta" aria-labelledby="plpt-final-title"><h2 id="plpt-final-title">Start with the facts you know</h2><p>Enter the current amount owed and the payments you can confirm. The tracker will show the current snapshot without requiring an account.</p><div class="lt-ctaRow"><a href="#import-loan-history" class="lt-primaryCta" data-loan-rollout hidden>Import loan history</a>
-                <a href="#loan-payment-tracker" class="lt-primaryCta">Start tracking payments</a><button type="button" class="plpt-text-button" data-action="load-example">Load the worked example</button></div></section>
+                <a href="#loan-payment-tracker" class="lt-primaryCta">Start tracking payments</a><button type="button" class="plpt-text-button" data-action="load-example" hidden>Load the worked example</button></div></section>
           <p class="lt-pageMeta">Updated <time datetime="2026-10-27">October 27, 2026</time></p>
         </article>
       </div>
@@ -370,7 +375,7 @@
     <dialog id="plpt-remove-saved-dialog" class="plpt-dialog"><h2>Remove the saved tracker?</h2><p>This deletes the saved browser copy from this device. It does not affect anything in the You Owe Me app.</p><div><button id="plpt-confirm-remove-saved" type="button" class="plpt-danger-button">Remove saved tracker</button><button type="button" class="plpt-secondary-button" data-dialog-cancel>Keep saved tracker</button></div></dialog>
 
     <script src="../../scripts/sales.js?v=kohome20261106"></script>
-    <script src="../../scripts/personal-loan-payment-tracker.js"></script>
+    <script src="../../scripts/personal-loan-payment-tracker.js?v=sample-repayment-20261130-1"></script>
     <script type="module" src="../../scripts/analytics.js?v=komoney20261106"></script>
     <script src="../../assets/js/jquery.min.js"></script><script src="../../assets/js/jquery.scrollex.min.js"></script><script src="../../assets/js/jquery.scrolly.min.js"></script><script src="../../assets/js/browser.min.js"></script><script src="../../assets/js/breakpoints.min.js"></script><script src="../../assets/js/util.js"></script><script src="../../assets/js/main.js?v=kohome20261106"></script>
     <script src="/scripts/app-language-support.js?v=kohome20261106"></script>

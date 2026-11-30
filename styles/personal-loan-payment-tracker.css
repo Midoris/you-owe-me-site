@@ -185,6 +185,9 @@ body.personal-loan-payment-tracker-page article.post.featured h4 {
   transform: translateY(-1px);
 }
 
+#worked-example:focus-visible,
+#current-loan-snapshot:focus-visible,
+#plpt-activity-form:focus-visible,
 .personal-loan-payment-tracker-page a:focus-visible,
 .personal-loan-payment-tracker-page button:focus-visible,
 .personal-loan-payment-tracker-page input:focus-visible,
@@ -400,6 +403,15 @@ body.personal-loan-payment-tracker-page article.post.featured h4 {
   box-shadow: 0 18px 38px rgba(15, 23, 42, 0.1);
   padding: 1.1rem;
 }
+
+/* Native links retain their targets on refresh, back navigation, and keyboard use. */
+#worked-example,
+#current-loan-snapshot,
+#plpt-activity-form { scroll-margin-top: 4rem; }
+
+#worked-example [data-action="load-example"] { min-height: 44px; }
+
+.plpt-repayment-link { display: inline-flex; align-items: center; min-height: max(44px, 3rem); margin-top: 0.6rem; }
 
 .plpt-snapshot h2,
 .plpt-snapshot p { margin-top: 0; }

@@ -192,6 +192,10 @@ body.personal-loan-repayment-tracker-page .plrt-actions {
   margin-top: 1.45rem;
 }
 
+body.personal-loan-repayment-tracker-page .plrt-hero .plrt-button {
+  min-height: max(44px, 3rem);
+}
+
 body.personal-loan-repayment-tracker-page .plrt-actions .lt-appStoreBtn {
   flex: 0 0 auto;
   width: min(250px, 100%);

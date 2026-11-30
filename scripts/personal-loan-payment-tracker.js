@@ -767,7 +767,10 @@
     resetActivityForm();
     renderTracker("Worked example loaded. The current remaining balance is " + formatMoney(85000, trackerState.currency) + ".");
     var target = byId("current-loan-snapshot");
-    if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+    if (target) {
+      target.focus({ preventScroll: true });
+      target.scrollIntoView({ behavior: root.matchMedia && root.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+    }
   }
 
   function copyText(text) {
@@ -1000,7 +1003,7 @@
         if (button.dataset.action === "delete-activity") deleteActivity(button.dataset.id);
       });
       els.showSchedule.addEventListener("click", function () { els.showSchedule.dataset.expanded = els.showSchedule.dataset.expanded === "true" ? "false" : "true"; renderSchedule(resultState, trackerState); });
-      root.document.querySelectorAll('[data-action="load-example"]').forEach(function (button) { button.addEventListener("click", loadExample); });
+      root.document.querySelectorAll('[data-action="load-example"]').forEach(function (button) { button.addEventListener("click", loadExample); button.hidden = false; });
       byId("plpt-copy-summary").addEventListener("click", function () { if (!trackerState || !resultState) return; copyText(els.summary.textContent).then(function () { setText("plpt-output-status", "Loan summary copied."); }).catch(function () { setText("plpt-output-status", "The summary could not be copied automatically. Select the summary text and copy it manually."); }); });
       byId("plpt-print").addEventListener("click", function () { root.print(); });
       byId("plpt-export").addEventListener("click", downloadCsv);
@@ -1014,6 +1017,7 @@
       byId("plpt-confirm-replace").addEventListener("click", persistTracker);
       byId("plpt-confirm-remove-saved").addEventListener("click", confirmRemoveSaved);
       root.document.querySelectorAll("[data-dialog-cancel]").forEach(function (button) { button.addEventListener("click", function () { closeDialog(button.closest("dialog")); }); });
+      root.document.querySelector(".plpt-workspace").hidden = false;
       root.addEventListener("beforeprint", function () {
         if (trackerState && resultState && trackerState.planEnabled) {
           els.showSchedule.dataset.expanded = "true";
