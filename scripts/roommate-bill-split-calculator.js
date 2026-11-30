@@ -35,6 +35,33 @@
   };
 
   const els = {};
+  let baselineInputs = "";
+  let latestCopy = null;
+
+  function inputSnapshot() {
+    return JSON.stringify({
+      currency: state.currency, billingPeriod: state.billingPeriod,
+      roommates: state.roommates, repayments: state.repayments, previousBalances: state.previousBalances,
+      expenses: state.expenses.map(({ advancedOpen, ...expense }) => expense)
+    });
+  }
+
+  function hasMeaningfulChanges() {
+    return baselineInputs && inputSnapshot() !== baselineInputs;
+  }
+
+  function confirmReplacement() {
+    return !hasMeaningfulChanges() || window.confirm("Replace your current entries? This cannot be undone.");
+  }
+
+  function confirmRemoval(message, row) {
+    const hasContent = !row || [row.amount, row.description, row.note].some((value) => String(value || "").trim());
+    return !hasMeaningfulChanges() || !hasContent || window.confirm(message);
+  }
+
+  function isIncomplete(result) {
+    return result.errors.length > 0 || result.adjustmentErrors.length > 0;
+  }
 
   function makeId(prefix) {
     return `${prefix}-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`;
@@ -1117,6 +1144,12 @@
 
   function updateResults() {
     const result = calculate();
+    if (els.resultWarning) {
+      els.resultWarning.hidden = !isIncomplete(result);
+      els.resultWarning.textContent = isIncomplete(result)
+        ? "This result is incomplete. Detail figures include valid rows only. Fix the highlighted bills or adjustments before copying a settle-up."
+        : "";
+    }
     renderSettlements(result);
     renderBillBreakdown(result);
     renderBalanceSummary(result);
@@ -1188,7 +1221,11 @@
 
   function renderSettlements(result) {
     clearNode(els.settlementList);
-    if (result.expenseCount === 0 && result.previousBalanceCount === 0) {
+    if (isIncomplete(result)) {
+      appendEmpty(els.settlementList, "A complete settle-up is not available until the highlighted entries are corrected.");
+      return;
+    }
+    if (result.expenseCount === 0 && result.previousBalanceCount === 0 && result.repaymentCount === 0) {
       appendEmpty(els.settlementList, "Add shared bills, repayments, or a previous balance to see who owes whom.");
       return;
     }
@@ -1275,6 +1312,9 @@
     if (!els.assumptions) return;
     clearNode(els.assumptions);
     const paragraphs = [];
+    if (!result.expenseCount && !result.previousBalanceCount && result.repaymentCount > 0) {
+      paragraphs.push("Without bills or a previous balance, these repayments create credits. They do not establish an earlier debt.");
+    }
     const hasSimple = result.bills.some((bill) => bill.mode === "simple");
     const hasCustom = result.bills.some((bill) => bill.mode === "custom");
     const hasFixed = result.bills.some((bill) => bill.mode === "fixedUsage");
@@ -1307,11 +1347,16 @@
   }
 
   function buildRoommateMessage(result, tone) {
+    if (isIncomplete(result)) return "Fix the highlighted bills or adjustments before preparing a settle-up message.";
     const settlementText = formatSettlementPhrase(result.settlements);
     const countedText = formatCountedPhrase(result);
 
-    if (result.expenseCount === 0 && result.previousBalanceCount === 0) {
+    if (result.expenseCount === 0 && result.previousBalanceCount === 0 && result.repaymentCount === 0) {
       return "Hey everyone - I am adding the shared household bills here so we can settle up from one clear record.";
+    }
+
+    if (result.expenseCount === 0 && result.previousBalanceCount === 0) {
+      return `The repayments entered produce these suggested offsets: ${settlementText}. No bills or previous balance were entered; this does not establish an earlier debt.`;
     }
 
     if (result.settlements.length === 0) {
@@ -1406,6 +1451,7 @@
       els.roommateMessage.textContent = "Add at least two roommates to split household costs.";
       return;
     }
+    if (!confirmRemoval("Remove this roommate and their repayments and previous balances? Bills they paid will need a new payer. This cannot be undone.")) return;
     state.roommates = state.roommates.filter((roommate) => roommate.id !== id);
     state.expenses.forEach((expense) => {
       if (expense.paidBy === id) expense.paidBy = "";
@@ -1432,6 +1478,7 @@
   }
 
   function removeExpense(id) {
+    if (!confirmRemoval("Remove this bill? This cannot be undone.", state.expenses.find((expense) => expense.id === id))) return;
     state.expenses = state.expenses.filter((expense) => expense.id !== id);
     if (state.expenses.length === 0) {
       state.expenses.push(createExpense({
@@ -1456,6 +1503,7 @@
   }
 
   function removeRepayment(id) {
+    if (!confirmRemoval("Remove this repayment? This cannot be undone.", state.repayments.find((repayment) => repayment.id === id))) return;
     state.repayments = state.repayments.filter((repayment) => repayment.id !== id);
     render();
     const addButton = document.querySelector('[data-action="add-repayment"]');
@@ -1472,6 +1520,7 @@
   }
 
   function removePreviousBalance(id) {
+    if (!confirmRemoval("Remove this previous balance? This cannot be undone.", state.previousBalances.find((balance) => balance.id === id))) return;
     state.previousBalances = state.previousBalances.filter((balance) => balance.id !== id);
     render();
     const addButton = document.querySelector('[data-action="add-previous-balance"]');
@@ -1505,6 +1554,7 @@
     syncCurrencyControls();
     syncBillingPeriod();
     render();
+    baselineInputs = inputSnapshot();
   }
 
   function startBlank() {
@@ -1529,6 +1579,7 @@
     syncCurrencyControls();
     syncBillingPeriod();
     render();
+    baselineInputs = inputSnapshot();
   }
 
   function loadPreset(name) {
@@ -1631,26 +1682,88 @@
     syncCurrencyControls();
     syncBillingPeriod();
     render();
+    baselineInputs = inputSnapshot();
     const calculator = document.querySelector("#calculator");
     if (calculator) calculator.scrollIntoView({ behavior: "smooth", block: "start" });
   }
 
-  async function copyText(text, statusElement) {
+  function focusFirstInvalidRow(result) {
+    const billError = result.errors[0];
+    const adjustmentError = result.adjustmentErrors[0];
+    const validationId = billError ? `expense-validation-${billError.expenseId}`
+      : adjustmentError ? `${adjustmentError.type === "repayment" ? "repayment" : "previous"}-validation-${adjustmentError.adjustmentId}` : "";
+    const validation = validationId && document.getElementById(validationId);
+    const card = validation && validation.closest(".roommate-entry-card");
+    const control = (card && card.querySelector('[aria-invalid="true"]')) || document.querySelector('.roommate-editor [aria-invalid="true"]');
+    if (control) control.focus();
+  }
+
+  function copyResult(detailed, button) {
+    const result = calculate();
+    const status = detailed ? els.detailedCopyStatus : els.generatedCopyStatus;
+    if (isIncomplete(result)) {
+      latestCopy = {};
+      setCopyStatus(status, "Fix the highlighted entries before copying a settle-up.");
+      focusFirstInvalidRow(result);
+      return;
+    }
+    copyText(detailed ? state.detailedSummary : state.roommateMessage, status, button,
+      detailed ? els.detailedSummary : els.generatedMessage);
+  }
+
+  async function copyText(text, statusElement, sourceButton, sourceElement) {
     if (!text) return;
+    const invocation = {};
+    latestCopy = invocation;
+    if (statusElement) {
+      window.clearTimeout(statusElement.copyTimer);
+      statusElement.textContent = "";
+    }
     try {
       await navigator.clipboard.writeText(text);
-      setCopyStatus(statusElement, "Copied");
+      if (latestCopy === invocation) setCopyStatus(statusElement, "Copied");
     } catch (error) {
+      if (latestCopy !== invocation) return;
+      const previousFocus = document.activeElement;
       const textarea = document.createElement("textarea");
       textarea.value = text;
       textarea.setAttribute("readonly", "");
       textarea.style.position = "fixed";
       textarea.style.left = "-9999px";
-      document.body.appendChild(textarea);
-      textarea.select();
-      const copied = document.execCommand("copy");
-      document.body.removeChild(textarea);
-      setCopyStatus(statusElement, copied ? "Copied" : "Copy failed");
+      let copied = false;
+      try {
+        document.body.appendChild(textarea);
+        textarea.focus();
+        textarea.select();
+        copied = Boolean(document.execCommand && document.execCommand("copy"));
+      } catch (fallbackError) {
+        copied = false;
+      } finally {
+        const restoreFocus = document.activeElement === textarea;
+        if (textarea.parentNode) textarea.parentNode.removeChild(textarea);
+        const focusTarget = previousFocus && previousFocus !== document.body && previousFocus !== document.documentElement && previousFocus.isConnected !== false && typeof previousFocus.focus === "function" ? previousFocus : sourceButton;
+        if (restoreFocus && focusTarget && typeof focusTarget.focus === "function") {
+          try { focusTarget.focus({ preventScroll: true }); } catch (focusError) { focusTarget.focus(); }
+        }
+      }
+      if (latestCopy !== invocation) return;
+      if (copied) {
+        setCopyStatus(statusElement, "Copied");
+        return;
+      }
+      let selected = false;
+      if (sourceElement && window.getSelection && document.createRange) {
+        try {
+          const selection = window.getSelection();
+          const range = document.createRange();
+          range.selectNodeContents(sourceElement);
+          selection.removeAllRanges();
+          selection.addRange(range);
+          sourceElement.scrollIntoView({ block: "nearest" });
+          selected = true;
+        } catch (selectionError) { /* Manual selection remains available. */ }
+      }
+      setCopyStatus(statusElement, selected ? "Text selected. Use your keyboard to copy it." : "Copy did not work. Select the text and copy it manually.");
     }
   }
 
@@ -1697,16 +1810,16 @@
       if (action === "add-expense") addExpense();
       if (action === "add-repayment") addRepayment();
       if (action === "add-previous-balance") addPreviousBalance();
-      if (action === "load-example") loadExample();
-      if (action === "start-blank") startBlank();
-      if (action === "copy-generated-message") copyText(state.roommateMessage, els.generatedCopyStatus);
-      if (action === "copy-detailed-summary") copyText(state.detailedSummary, els.detailedCopyStatus);
-      if (action === "load-preset") loadPreset(target.getAttribute("data-preset") || "ordinary");
+      if (action === "load-example" && confirmReplacement()) loadExample();
+      if (action === "start-blank" && confirmReplacement()) startBlank();
+      if (action === "copy-generated-message") copyResult(false, target);
+      if (action === "copy-detailed-summary") copyResult(true, target);
+      if (action === "load-preset" && confirmReplacement()) loadPreset(target.getAttribute("data-preset") || "ordinary");
       if (action === "copy-static-message") {
         const card = target.closest(".roommate-message-card");
         const message = card && card.querySelector("[data-message-text]");
         const status = card && card.querySelector("[data-static-copy-status]");
-        copyText(message ? message.textContent.trim() : "", status);
+        copyText(message ? message.textContent.trim() : "", status, target, message);
       }
     });
 
@@ -1735,6 +1848,7 @@
     els.repaymentList = document.querySelector("[data-repayment-list]");
     els.previousBalanceList = document.querySelector("[data-previous-balance-list]");
     els.settlementList = document.querySelector("[data-settlement-list]");
+    els.resultWarning = document.querySelector("[data-result-warning]");
     els.balanceSummary = document.querySelector("[data-balance-summary]");
     els.monthlySummary = document.querySelector("[data-monthly-summary]");
     els.billBreakdown = document.querySelector("[data-bill-breakdown]");

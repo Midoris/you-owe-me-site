@@ -3236,7 +3236,7 @@ export const contentRegistry = [
       "weighted utilities",
       "prorate roommate bills",
     ],
-    updated: "2026-11-14",
+    updated: "2026-12-01",
     status: "live",
     priority: "core",
     primaryCta: "Calculate roommate bills",
@@ -3247,12 +3247,12 @@ export const contentRegistry = [
       placement: "after-tool-result",
       template: "custom",
       heading: "After the roommate balance is calculated",
-      intro: "Once the monthly settle-up is clear, review the rule, share the result, confirm any payment, or move to an ongoing record only if the household balance continues.",
+      intro: "Check the rule, prepare a message, or keep the next month’s record.",
       steps: [
         {
           label: "Check the rule",
           title: "Read how to split rent, utilities, and groceries",
-          description: "Use this to review fixed charges, usage assumptions, custom shares, and the household rule behind the estimate.",
+          description: "Check agreed shares, fixed charges and usage assumptions.",
           href: "/blog/how-to-split-rent-utilities-and-groceries-with-roommates/",
           type: "guide",
           intent: "choose_starting_point",
@@ -3262,7 +3262,7 @@ export const contentRegistry = [
         {
           label: "Send",
           title: "Write a roommate-safe settle-up message",
-          description: "Use this if the amount is clear but you want the wording to stay calm and specific.",
+          description: "Draft a message for the amounts you have checked.",
           href: "/tools/polite-payback-reminder-generator/",
           type: "tool",
           intent: "write_message",
@@ -3272,7 +3272,7 @@ export const contentRegistry = [
         {
           label: "Confirm",
           title: "Create a repayment receipt",
-          description: "Use this after a roommate pays and you want to confirm what changed.",
+          description: "Confirm an actual payment and what remains.",
           href: "/tools/repayment-receipt-generator/",
           type: "tool",
           intent: "confirm_payment",
@@ -3282,7 +3282,7 @@ export const contentRegistry = [
         {
           label: "Track",
           title: "Track roommate expenses over time",
-          description: "Use this if rent, utilities, groceries, repayments, or old balances keep changing.",
+          description: "Keep later bills, repayments and balances together.",
           href: "/solutions/roommate-expense-tracker/",
           type: "solution",
           intent: "track_ongoing_balance",

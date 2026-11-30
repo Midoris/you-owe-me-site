@@ -1,9 +1,9 @@
 <!DOCTYPE HTML>
-<html lang="en" class="roommate-bill-document">
+<html lang="en" class="roommate-bill-document roommate-calc-editorial-document">
   <head>
     <title>Roommate Bill Split Calculator | Rent, Utilities &amp; Groceries</title>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="apple-itunes-app" content="app-id=1147058670, affiliate-data=pt=117888502&amp;ct=website_smart_banner" />
     <meta name="robots" content="index, follow" />
 
@@ -43,7 +43,7 @@
           "name": "Roommate Bill Split Calculator",
           "description": "Split rent, utilities, groceries, subscriptions, and household costs with roommates. Add repayments and see who owes whom this month.",
           "url": "https://you-owe-me.com/tools/roommate-bill-split-calculator/",
-          "dateModified": "2026-11-14",
+          "dateModified": "2026-12-01",
           "isPartOf": {
             "@type": "CollectionPage",
             "name": "Money Tools and Templates",
@@ -185,9 +185,10 @@
     <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Merriweather:300,700,300italic,700italic%7CSource+Sans+Pro:900&amp;display=swap" />
     <link rel="stylesheet" href="../../assets/css/main.css" />
     <noscript><link rel="stylesheet" href="../../assets/css/noscript.css" /></noscript>
+<noscript><style>html.roommate-calc-editorial-document[lang="en"] body.roommate-bill-page .roommate-calculator, html.roommate-calc-editorial-document[lang="en"] body.roommate-bill-page button[data-action] { display: none !important; }</style></noscript>
     <link rel="stylesheet" href="../../styles/site-nav.css" />
     <link rel="stylesheet" href="../../styles/tools.css" />
-    <link rel="stylesheet" href="../../styles/roommate-bill-split-calculator.css?v=electricity-example-20261114" />
+    <link rel="stylesheet" href="../../styles/roommate-bill-split-calculator.css?v=editorial20261201-10" />
     <link rel="stylesheet" href="../../styles/iphone-handoff.css?v=iphone-handoff-phase-d-20260914-1" />
     <link rel="stylesheet" href="../../styles/best-next-step.css" />
     <link rel="stylesheet" href="/styles/app-language-support.css" />
@@ -230,12 +231,6 @@
               </header>
               <p class="lt-heroBody">Add the household bills, who paid them, and any repayments already made. See who owes whom for the month.</p>
               <p class="lt-heroSupport">Include a balance from last month if it is still unpaid. Split each bill only among the roommates who agreed to share it.</p>
-              <div class="roommate-chip-row" aria-label="Calculator highlights">
-                <span>Rent, utilities, groceries</span>
-                <span>Partial repayments</span>
-                <span>Previous balances</span>
-                <span>Monthly settle-ups</span>
-              </div>
               <div class="lt-ctaRow">
                 <a href="#calculator" class="lt-primaryCta">Start calculating</a>
                 <a href="#electricity-example" class="lt-textCta">View electricity split example</a>
@@ -255,13 +250,14 @@
           </section>
 
           <section class="lt-toolsSection roommate-calculator-section" id="calculator" aria-labelledby="calculator-title">
-            <div class="roommate-calculator">
+            <noscript><p class="roommate-manual-copy">Enable JavaScript to enter bills and calculate. You can still read the worked examples below and select any message to copy it manually.</p></noscript>
+<div class="roommate-calculator">
               <div class="roommate-calculator-header">
                 <div>
                   <p class="lt-sectionEyebrow">Browser calculator</p>
                   <h2 id="calculator-title">Calculate roommate bills</h2>
-                  <p>Work through the bills and repayments below, then check the settle-up result together.</p>
-                  <p class="roommate-privacy-note">This calculator runs in your browser. No account needed.</p>
+                  <p>Add agreed bills, repayments already made, and any unpaid previous balance. Review the result together.</p>
+                  <p class="roommate-privacy-note">No account needed. Use one currency; amounts use two decimal places. Entries are not saved. Copy your result before leaving.</p>
                 </div>
                 <div class="roommate-toolbar" aria-label="Calculator controls">
                   <div class="roommate-field roommate-currency-field">
@@ -313,14 +309,7 @@
                       </div>
                       <button type="button" class="roommate-small-button" data-action="add-expense">Add bill</button>
                     </div>
-                    <section class="roommate-electricity-example" id="electricity-example" aria-labelledby="electricity-example-title">
-                      <h4 id="electricity-example-title">How to split electricity when a roommate was away</h4>
-                      <p>Alex paid a <strong>$120 electricity bill</strong> for three roommates. They split the <strong>$30 fixed charge</strong> equally, at $10 each.</p>
-                      <p>They agree to divide the <strong>$90 usage charge</strong> using days at home as an estimate. Alex and Maya were home for 30 days each, and Sam for 10.</p>
-                      <p>Alex’s and Maya’s shares are <strong>$48.57 each</strong>, and Sam’s is <strong>$22.86</strong>. Maya and Sam repay Alex their shares.</p>
-                      <p id="electricity-example-warning" class="roommate-small-copy">Loading this example replaces your current calculator inputs.</p>
-                      <button type="button" class="roommate-small-button" data-action="load-preset" data-preset="away" aria-describedby="electricity-example-warning">Load electricity example</button>
-                    </section>
+
                     <div class="roommate-entry-list" data-expense-list></div>
                     <details class="roommate-presets">
                       <summary>Try another example split</summary>
@@ -339,7 +328,7 @@
                       <div>
                         <p class="roommate-step-kicker">Step 3</p>
                         <h3 id="adjustments-title">Repayments or previous balance</h3>
-                        <p>Count repayments already sent before you settle up, so nobody is asked to pay the same amount twice. Add a previous balance only if it is still unpaid.</p>
+                        <p>Add repayments already sent. If a previous balance already includes a payment, do not enter that payment again. Add only the unpaid amount from the earlier period.</p>
                       </div>
                     </div>
                     <div class="roommate-adjustment-grid">
@@ -372,42 +361,29 @@
                     <p class="roommate-step-kicker">Step 4</p>
                     <h3 id="results-title">Result</h3>
                   </div>
+<p id="roommate-result-warning" class="roommate-validation" data-result-warning role="status" aria-live="polite" hidden></p>
 
                   <section class="roommate-result-block roommate-result-block--primary" aria-labelledby="settlement-title">
-                    <h4 id="settlement-title">Who owes whom</h4>
-                    <div class="roommate-settlement-list" data-settlement-list aria-live="polite"></div>
+                    <h4 id="settlement-title">Suggested settle-up</h4>
+                    <p class="roommate-small-copy">These suggested transfers settle the household’s net balances. They can differ from who paid each original bill.</p>
+<div class="roommate-settlement-list" data-settlement-list aria-live="polite"></div>
                   </section>
 
-                  <section class="roommate-result-block" aria-labelledby="bill-breakdown-title">
-                    <h4 id="bill-breakdown-title">Bill responsibility details</h4>
-                    <div class="roommate-bill-breakdown" data-bill-breakdown></div>
-                  </section>
-
-                  <section class="roommate-result-block" aria-labelledby="balance-summary-title">
-                    <h4 id="balance-summary-title">Roommate balance summary</h4>
-                    <div class="roommate-balance-grid" data-balance-summary></div>
-                  </section>
-
-                  <section class="roommate-result-block" aria-labelledby="monthly-summary-title">
+<section class="roommate-result-block" aria-labelledby="monthly-summary-title">
                     <h4 id="monthly-summary-title">Monthly bill summary</h4>
                     <div class="roommate-result-list" data-monthly-summary></div>
                   </section>
 
-                  <section class="roommate-result-block roommate-assumptions-result" aria-labelledby="assumptions-title">
-                    <h4 id="assumptions-title">Formula and assumptions</h4>
-                    <div data-assumptions></div>
-                  </section>
-
-                  <section class="roommate-result-block roommate-detailed-summary-result" aria-labelledby="detailed-summary-title">
+<section class="roommate-result-block roommate-detailed-summary-result" aria-labelledby="detailed-summary-title">
                     <h4 id="detailed-summary-title">Copyable detailed settle-up summary</h4>
-                    <pre class="roommate-detailed-summary" data-detailed-summary></pre>
+                    <pre class="roommate-detailed-summary" tabindex="0" data-detailed-summary></pre>
                     <div class="roommate-copy-row">
-                      <button type="button" class="roommate-small-button" data-action="copy-detailed-summary" aria-label="Copy detailed roommate settle-up summary">Copy detailed summary</button>
+                      <button type="button" class="roommate-small-button" data-action="copy-detailed-summary" aria-describedby="roommate-result-warning" aria-label="Copy detailed roommate settle-up summary">Copy detailed summary</button>
                       <span class="roommate-copy-status" data-detailed-copy-status aria-live="polite"></span>
                     </div>
                   </section>
 
-                  <section class="roommate-result-block roommate-message-result" aria-labelledby="copy-message-title">
+<section class="roommate-result-block roommate-message-result" aria-labelledby="copy-message-title">
                     <div class="roommate-message-toolbar">
                       <h4 id="copy-message-title">Copy a roommate settle-up message</h4>
                       <div class="roommate-field roommate-tone-field">
@@ -421,18 +397,40 @@
                     </div>
                     <p class="roommate-generated-message" data-generated-message></p>
                     <div class="roommate-copy-row">
-                      <button type="button" class="roommate-small-button" data-action="copy-generated-message" aria-label="Copy generated roommate settle-up message">Copy message</button>
+                      <button type="button" class="roommate-small-button" data-action="copy-generated-message" aria-describedby="roommate-result-warning" aria-label="Copy generated roommate settle-up message">Copy message</button>
                       <span class="roommate-copy-status" data-generated-copy-status aria-live="polite"></span>
                     </div>
                   </section>
+
+<details class="roommate-editorial-details roommate-audit-details"><summary>Check the bill shares, balances and assumptions</summary><section class="roommate-result-block" aria-labelledby="bill-breakdown-title">
+                    <h4 id="bill-breakdown-title">Bill responsibility details</h4>
+                    <div class="roommate-bill-breakdown" data-bill-breakdown></div>
+                  </section><section class="roommate-result-block" aria-labelledby="balance-summary-title">
+                    <h4 id="balance-summary-title">Roommate balance summary</h4>
+                    <div class="roommate-balance-grid" data-balance-summary></div>
+                  </section><section class="roommate-result-block roommate-assumptions-result" aria-labelledby="assumptions-title">
+                    <h4 id="assumptions-title">Formula and assumptions</h4>
+                    <div data-assumptions></div>
+                  </section></details>
                 </aside>
               </div>
             </div>
           </section>
 
+
+
+<details class="roommate-electricity-example roommate-editorial-details"><summary>Worked electricity example</summary><section id="electricity-example" aria-labelledby="electricity-example-title">
+                      <h4 id="electricity-example-title">How to split electricity when a roommate was away</h4>
+                      <p>Alex paid a <strong>$120 electricity bill</strong> for three roommates. They split the <strong>$30 fixed charge</strong> equally, at $10 each.</p>
+                      <p>They agree to divide the <strong>$90 usage charge</strong> using days at home as an estimate. Alex and Maya were home for 30 days each, and Sam for 10.</p>
+                      <p>Alex’s and Maya’s shares are <strong>$48.57 each</strong>, and Sam’s is <strong>$22.86</strong>. Maya and Sam would each reimburse Alex their share.</p>
+                      <p id="electricity-example-warning" class="roommate-small-copy">Loading this example replaces your current calculator inputs.</p>
+                      <button type="button" class="roommate-small-button" data-action="load-preset" data-preset="away" aria-describedby="electricity-example-warning">Load electricity example</button>
+                    </section></details>
+
           <section class="roommate-app-continuation" aria-labelledby="roommate-calculator-iphone-handoff-title">
             <h2 id="roommate-calculator-iphone-handoff-title">Keep the next bill and repayment together</h2>
-            <p>Keep adding shared costs and repayments in You Owe Me, so each roommate’s balance stays up to date between monthly settle-ups.</p>
+            <p>Record later costs and repayments in You Owe Me on iPhone, and review the balance with each roommate.</p>
             <p>Start a new record in the app. Your calculator result is not transferred.</p>
             <div data-app-language-support-anchor hidden></div>
             <a
@@ -480,27 +478,27 @@
 <section class="best-next-step best-next-step--tool best-next-step--custom" aria-labelledby="best-next-step-tools_roommate_bill_split_calculator-title" data-module="best-next-step" data-source-page="tools_roommate_bill_split_calculator" data-source-cluster="roommates" data-module-variant="tool" data-module-template="custom">
   <p class="best-next-step__eyebrow">Best next step</p>
   <h2 id="best-next-step-tools_roommate_bill_split_calculator-title">After the roommate balance is calculated</h2>
-  <p class="best-next-step__intro">Once the monthly settle-up is clear, review the rule, share the result, confirm any payment, or move to an ongoing record only if the household balance continues.</p>
+  <p class="best-next-step__intro">Check the rule, prepare a message, or keep the next month’s record.</p>
   <div class="best-next-step__grid">
     <a class="best-next-step__card" href="/blog/how-to-split-rent-utilities-and-groceries-with-roommates/" data-module="best-next-step" data-track-event="best_next_step_click" data-track-location="tools_roommate_bill_split_calculator_best_next_step_1" data-source-page="tools_roommate_bill_split_calculator" data-source-cluster="roommates" data-destination-cluster="roommates" data-step-type="guide" data-step-intent="choose_starting_point" data-step-destination="/blog/how-to-split-rent-utilities-and-groceries-with-roommates/" data-step-position="1" data-module-variant="tool" data-module-template="custom" data-step-analytics-id="roommate_calculator_guide">
       <span class="best-next-step__label">Check the rule</span>
       <strong>Read how to split rent, utilities, and groceries</strong>
-      <span>Use this to review fixed charges, usage assumptions, custom shares, and the household rule behind the estimate.</span>
+      <span>Check agreed shares, fixed charges and usage assumptions.</span>
     </a>
     <a class="best-next-step__card" href="/tools/polite-payback-reminder-generator/" data-module="best-next-step" data-track-event="best_next_step_click" data-track-location="tools_roommate_bill_split_calculator_best_next_step_2" data-source-page="tools_roommate_bill_split_calculator" data-source-cluster="roommates" data-destination-cluster="repayments" data-step-type="tool" data-step-intent="write_message" data-step-destination="/tools/polite-payback-reminder-generator/" data-step-position="2" data-module-variant="tool" data-module-template="custom" data-step-analytics-id="roommate_calculator_send">
       <span class="best-next-step__label">Send</span>
       <strong>Write a roommate-safe settle-up message</strong>
-      <span>Use this if the amount is clear but you want the wording to stay calm and specific.</span>
+      <span>Draft a message for the amounts you have checked.</span>
     </a>
     <a class="best-next-step__card" href="/tools/repayment-receipt-generator/" data-module="best-next-step" data-track-event="best_next_step_click" data-track-location="tools_roommate_bill_split_calculator_best_next_step_3" data-source-page="tools_roommate_bill_split_calculator" data-source-cluster="roommates" data-destination-cluster="repayments" data-step-type="tool" data-step-intent="confirm_payment" data-step-destination="/tools/repayment-receipt-generator/" data-step-position="3" data-module-variant="tool" data-module-template="custom" data-step-analytics-id="roommate_calculator_confirm">
       <span class="best-next-step__label">Confirm</span>
       <strong>Create a repayment receipt</strong>
-      <span>Use this after a roommate pays and you want to confirm what changed.</span>
+      <span>Confirm an actual payment and what remains.</span>
     </a>
     <a class="best-next-step__card" href="/solutions/roommate-expense-tracker/" data-module="best-next-step" data-track-event="best_next_step_click" data-track-location="tools_roommate_bill_split_calculator_best_next_step_4" data-source-page="tools_roommate_bill_split_calculator" data-source-cluster="roommates" data-destination-cluster="roommates" data-step-type="solution" data-step-intent="track_ongoing_balance" data-step-destination="/solutions/roommate-expense-tracker/" data-step-position="4" data-module-variant="tool" data-module-template="custom" data-step-analytics-id="roommate_calculator_track">
       <span class="best-next-step__label">Track</span>
       <strong>Track roommate expenses over time</strong>
-      <span>Use this if rent, utilities, groceries, repayments, or old balances keep changing.</span>
+      <span>Keep later bills, repayments and balances together.</span>
     </a>
   </div>
 </section>
@@ -513,7 +511,8 @@
               <p>Maya paid rent and cleaning supplies. Alex paid for internet. Sam paid for groceries. Alex also sent Maya a partial repayment before the final settle-up.</p>
             </div>
             <div class="roommate-example-grid">
-              <div class="roommate-table-wrap">
+              <div class="roommate-table-wrap" tabindex="0" role="region" aria-label="Worked roommate bill example" aria-describedby="roommate-table-hint">
+<p id="roommate-table-hint" class="roommate-small-copy">On a small screen, scroll the table to see each column.</p>
                 <table class="roommate-example-table">
                   <thead>
                     <tr>
@@ -572,145 +571,38 @@
           </section>
 
           <section class="lt-toolsSection" aria-labelledby="handles-title">
-            <div class="roommate-section-heading">
-              <p class="lt-sectionEyebrow">Household costs</p>
-              <h2 id="handles-title">What this calculator handles</h2>
-            </div>
-            <div class="roommate-card-grid">
-              <article class="roommate-info-card">
-                <h3>Rent and utilities</h3>
-                <p>Split rent, electricity, water, internet, and other monthly household bills.</p>
-              </article>
-              <article class="roommate-info-card">
-                <h3>Groceries and supplies</h3>
-                <p>Add shared groceries, cleaning supplies, repairs, and household purchases.</p>
-              </article>
-              <article class="roommate-info-card">
-                <h3>Different people paying</h3>
-                <p>Track bills even when one roommate pays rent, another pays internet, and another buys groceries.</p>
-              </article>
-              <article class="roommate-info-card">
-                <h3>Partial repayments</h3>
-                <p>Include money someone already sent so the final balance does not double-count it.</p>
-              </article>
-              <article class="roommate-info-card">
-                <h3>Previous balances</h3>
-                <p>Carry over an amount from last month when everyone did not fully settle up.</p>
-              </article>
-              <article class="roommate-info-card">
-                <h3>Uneven shares and partial participation</h3>
-                <p>Not every roommate bill has to include everyone equally. Use included roommates when only some people shared a cost, and use custom shares when rent, rooms, or household agreements are not equal.</p>
-              </article>
-              <article class="roommate-info-card">
-                <h3>Move-out settle-ups</h3>
-                <p>Use the calculator to estimate a final household balance when someone is moving out.</p>
-              </article>
-            </div>
-          </section>
+<h2 id="handles-title">What this calculator handles</h2>
+<ul class="roommate-editorial-list">
+<li><strong>Shared household costs:</strong> rent, utilities, groceries, supplies and repairs, even when different people pay.</li>
+<li><strong>Agreed shares:</strong> include only the roommates who shared each cost. Use equal or custom shares, or separate fixed and usage-based amounts.</li>
+<li><strong>Money already counted:</strong> record actual repayments and any unpaid previous balance once. You can review a month, a shorter period or a move-out estimate.</li>
+</ul></section>
 
           <section class="lt-toolsSection roommate-fair-section" aria-labelledby="fair-title">
-            <div class="roommate-section-heading">
-              <p class="lt-sectionEyebrow">Fair splitting</p>
-              <h2 id="fair-title">How to split roommate bills fairly</h2>
-              <p>Agree which costs are shared and how each one should be split before using the result. The calculator applies those choices; it cannot decide the household’s agreement.</p>
-              <p>Need help deciding which costs should be equal, custom, or excluded? Read the <a href="/blog/how-to-split-rent-utilities-and-groceries-with-roommates/">guide to splitting rent, utilities, and groceries with roommates</a> before calculating.</p>
-            </div>
-            <ol class="roommate-step-list">
-              <li>
-                <h3>List the people sharing the bills</h3>
-                <p>Include only the roommates who should be part of the calculation.</p>
-              </li>
-              <li>
-                <h3>Add each bill once</h3>
-                <p>Record the amount, who paid, and who should be included.</p>
-              </li>
-              <li>
-                <h3>Count repayments</h3>
-                <p>If someone already sent money, add it before calculating the final settle-up.</p>
-              </li>
-              <li>
-                <h3>Check the final balance</h3>
-                <p>The result should show who needs to pay whom, not just the total expenses.</p>
-              </li>
-              <li>
-                <h3>Keep a record</h3>
-                <p>For one month, keep the checked result. For an ongoing record, add later bills and repayments as they happen. If the idea is new, read <a href="/blog/what-is-a-running-balance-between-two-people/">what a running balance means</a> before deciding whether to settle once or track the balance over time.</p>
-              </li>
-            </ol>
-          </section>
+<h2 id="fair-title">Agree how to split the bills</h2>
+<p>Agree which costs are shared and how each one should be split. The calculator applies those choices; it cannot decide the household’s agreement.</p>
+<ol class="roommate-editorial-list"><li>Add each bill once, including its payer and agreed shares.</li><li>Enter actual repayments and only the unpaid amount carried from an earlier period.</li><li>Review the suggested transfers and the details behind them before sending the result.</li></ol>
+<p>For equal, custom or excluded costs, read the <a href="/blog/how-to-split-rent-utilities-and-groceries-with-roommates/">guide to splitting rent, utilities, and groceries with roommates</a>. If costs and repayments will continue, see <a href="/blog/what-is-a-running-balance-between-two-people/">what a running balance means</a>.</p>
+</section>
 
           <section class="lt-toolsSection roommate-fit-section" aria-labelledby="fit-title">
-            <div class="roommate-section-heading">
-              <p class="lt-sectionEyebrow">Best fit</p>
-              <h2 id="fit-title">Best for one monthly household settle-up</h2>
-              <p>Use this when you need a clear answer for a specific month, move-out estimate, or short household period.</p>
-            </div>
-            <div class="roommate-comparison-grid">
-              <div class="roommate-compare-card">
-                <h3>Best for:</h3>
-                <ul>
-                  <li>rent, utilities, groceries, supplies, and repayments in one month</li>
-                  <li>one roommate paid upfront and others need to settle</li>
-                  <li>a previous balance needs to be counted</li>
-                  <li>someone is moving out and needs a final estimate</li>
-                </ul>
-              </div>
-              <div class="roommate-compare-card">
-                <h3>Not for:</h3>
-                <ul>
-                  <li>legal disputes</li>
-                  <li>automatic payment collection</li>
-                  <li>long-term record keeping across many months</li>
-                  <li>replacing a clear household agreement</li>
-                </ul>
-              </div>
-            </div>
-            <p class="roommate-small-copy">For long-term roommate tracking, use the <a href="/solutions/roommate-expense-tracker/">Roommate Expense Tracker</a> in You Owe Me. If one roommate is temporarily covering another person’s share and repayment will happen later, see the <a href="/solutions/temporary-financial-support-tracker/">Temporary Financial Support Tracker</a>. If roommate bills keep repeating and you are <a href="/compare/splitwise-alternative/">comparing You Owe Me with Splitwise</a>, read the comparison before choosing a long-term system.</p>
-          </section>
+<h2 id="fit-title">Best for one monthly household settle-up</h2>
+<p>Use this for one period’s household costs, partial repayments or a move-out estimate. It does not collect money, decide lease responsibility or keep a lasting history.</p>
+<p>For a continuing record, see the <a href="/solutions/roommate-expense-tracker/">Roommate Expense Tracker</a>. When one roommate covers another’s costs for later repayment, see the <a href="/solutions/temporary-financial-support-tracker/">Temporary Financial Support Tracker</a>. You can also review the comparison if you are <a href="/compare/splitwise-alternative/">comparing You Owe Me with Splitwise</a>.</p>
+</section>
 
           <section class="lt-toolsSection roommate-comparison-section" aria-labelledby="comparison-title">
-            <div class="roommate-comparison-layout">
-              <div>
-                <p class="lt-sectionEyebrow">Calculator vs running balance</p>
-                <h2 id="comparison-title">One settle-up or an ongoing record?</h2>
-                <p>Use this calculator to settle a specific month. If you want to keep adding bills and repayments afterward, choose a spreadsheet or an app.</p>
-                <p>Only splitting one bill? Use the <a href="/tools/split-expense-calculator/">Split Expense Calculator</a>. For expenses and repayments between two people, use the <a href="/tools/running-balance-calculator/">Running Balance Calculator</a>. For an ongoing app record, see the <a href="/solutions/roommate-expense-tracker/">Roommate Expense Tracker</a>.</p>
-                <p>Prefer a manual file? Use the <a href="/tools/roommate-expense-tracker-template/">Roommate Expense Tracker Spreadsheet</a>. Prefer updating the record on your iPhone or iPad? You Owe Me keeps each person’s balance, payment history, and reminders together.</p>
-                <p>If your roommate record is becoming a spreadsheet that nobody wants to maintain, <a href="/compare/spreadsheet-vs-app-for-tracking-money-owed/">compare spreadsheet tracking with an app</a>.</p>
-                <p>Need a system for more than one monthly calculation? Read <a href="/blog/how-to-track-money-between-roommates/">how to track money between roommates</a> so rent, utilities, groceries, repayments, and old balances stay clear over time.</p>
-                <div class="roommate-comparison-grid">
-                  <div class="roommate-compare-card">
-                    <h3>A calculator is enough when:</h3>
-                    <ul>
-                      <li>you only need one monthly settle-up</li>
-                      <li>everyone pays quickly</li>
-                      <li>there are only a few bills</li>
-                      <li>you do not need a long-term history</li>
-                      <li>the same situation will not repeat often</li>
-                    </ul>
-                  </div>
-                  <div class="roommate-compare-card roommate-compare-card--accent">
-                    <h3>You Owe Me helps when:</h3>
-                    <ul>
-                      <li>bills keep changing every month</li>
-                      <li>roommates make partial repayments</li>
-                      <li>one person often pays first</li>
-                      <li>old balances carry over</li>
-                      <li>you need reminders or follow-up messages</li>
-                      <li>you want a clear history instead of rebuilding everything from chats</li>
-                    </ul>
-                  </div>
-                </div>
-                <div class="lt-ctaRow">
-                  <a
+<h2 id="comparison-title">One settle-up or an ongoing record?</h2>
+<p>A checked calculation may be enough for one period. A spreadsheet or an app can help you keep adding later costs and repayments.</p>
+<details class="roommate-editorial-details"><summary>Choose a record for what happens next</summary>
+<p>For one bill, use the <a href="/tools/split-expense-calculator/">Split Expense Calculator</a>. For two people’s changing expenses and repayments, use the <a href="/tools/running-balance-calculator/">Running Balance Calculator</a>. For an ongoing app record, see the <a href="/solutions/roommate-expense-tracker/">Roommate Expense Tracker</a>.</p>
+<p>Prefer a manual file? Use the <a href="/tools/roommate-expense-tracker-template/">Roommate Expense Tracker Spreadsheet</a>. You Owe Me on iPhone or iPad keeps each person’s balances, payments and reminders together.</p>
+<p>You can <a href="/compare/spreadsheet-vs-app-for-tracking-money-owed/">compare spreadsheet tracking with an app</a> or read <a href="/blog/how-to-track-money-between-roommates/">how to track money between roommates</a> before choosing a system.</p>
+<a
                     href="/solutions/roommate-expense-tracker/"
                     class="lt-primaryCta"
                     data-track-location="roommate_calculator_comparison_cta"
-                  >Track roommate expenses over time</a>
-                </div>
-                <p class="roommate-small-copy">Keep rent, utilities, groceries, repayments, and old balances in one clear record.</p>
-              </div>
-              <figure class="roommate-summary-visual">
+                  >Track roommate expenses over time</a><figure class="roommate-summary-visual">
                 <img
                   src="/images/tools/roommate-bill-split-calculator/roommate-bill-split-calculator-summary.webp"
                   alt="Illustration of a roommate monthly bill summary with shared expense cards and simplified balance cards."
@@ -719,9 +611,7 @@
                   width="1448"
                   height="1086"
                 />
-              </figure>
-            </div>
-          </section>
+              </figure></details></section>
 
           <section class="lt-toolsSection roommate-message-section" aria-labelledby="messages-title">
             <div class="roommate-section-heading">
@@ -786,56 +676,8 @@
             </div>
           </section>
 
-          <section class="lt-toolsSection" aria-labelledby="related-resources-title">
-            <div class="roommate-section-heading">
-              <p class="lt-sectionEyebrow">Related resources</p>
-              <h2 id="related-resources-title">Related tools and guides</h2>
-              <p>Choose the next step based on whether you need one quick calculation, broader shared-cost tracking, or a calmer message.</p>
-            </div>
-            <div class="lt-relatedGrid lt-readableGrid">
-              <article class="lt-toolCard">
-                <h3>How to Split Rent, Utilities, and Groceries With Roommates</h3>
-                <p>Use this guide before calculating when you need fair rules for rent, utilities, groceries, household supplies, custom shares, and repayments.</p>
-                <a href="/blog/how-to-split-rent-utilities-and-groceries-with-roommates/" class="lt-cardCta">Read the roommate splitting guide</a>
-              </article>
-              <article class="lt-toolCard">
-                <h3>How to Track Money Between Roommates</h3>
-                <p>Use this guide when you need a repeatable tracking system, not just one monthly calculator result.</p>
-                <a href="/blog/how-to-track-money-between-roommates/" class="lt-cardCta">Read the roommate tracking guide</a>
-              </article>
-              <article class="lt-toolCard">
-                <h3>Roommate Expense Tracker</h3>
-                <p>Use the calculator for one monthly settle-up. Use the Roommate Expense Tracker when rent, utilities, groceries, repayments, and old balances keep changing.</p>
-                <a href="/solutions/roommate-expense-tracker/" class="lt-cardCta">Track roommate expenses over time</a>
-              </article>
-              <article class="lt-toolCard">
-                <h3>Shared Expense Tracker</h3>
-                <p>For broader shared costs between friends, trips, households, and repeated expenses, see the Shared Expense Tracker.</p>
-                <a href="/solutions/shared-expense-tracker/" class="lt-cardCta">Open shared expense tracker</a>
-              </article>
-              <article class="lt-toolCard">
-                <h3>Split Expense Calculator</h3>
-                <p>Only splitting one bill, like one dinner, one grocery run, or one simple purchase? Use the Split Expense Calculator instead.</p>
-                <a href="/tools/split-expense-calculator/" class="lt-cardCta">Split one bill</a>
-              </article>
-              <article class="lt-toolCard">
-                <h3>Running Balance Calculator</h3>
-                <p>If this is a two-person balance that changes over time, calculate the running balance from expenses and repayments.</p>
-                <a href="/tools/running-balance-calculator/" class="lt-cardCta">Calculate a running balance</a>
-              </article>
-              <article class="lt-toolCard">
-                <h3>Repayment Receipt Generator</h3>
-                <p>Confirm a roommate repayment after money is sent, including what it covered and what remains.</p>
-                <a href="/tools/repayment-receipt-generator/" class="lt-cardCta">Create a repayment receipt</a>
-              </article>
-              <article class="lt-toolCard">
-                <h3>Repayment wording</h3>
-                <p>Once the roommate amount is clear, use a message generator or ready-made examples to keep the follow-up calm and specific.</p>
-                <a href="/tools/polite-payback-reminder-generator/" class="lt-cardCta">Generate a payback reminder</a>
-                <a href="/tools/repayment-reminder-text-examples/" class="lt-cardCta">Browse reminder examples</a>
-              </article>
-            </div>
-          </section>
+          <section class="lt-toolsSection" aria-labelledby="related-resources-title"><h2 id="related-resources-title">Related tools and guides</h2>
+<details class="roommate-editorial-details"><summary>Browse roommate tools and repayment guides</summary><ul class="roommate-related-links"><li><a href="/blog/how-to-split-rent-utilities-and-groceries-with-roommates/" class="lt-cardCta">How to Split Rent, Utilities, and Groceries With Roommates</a></li><li><a href="/blog/how-to-track-money-between-roommates/" class="lt-cardCta">How to Track Money Between Roommates</a></li><li><a href="/solutions/roommate-expense-tracker/" class="lt-cardCta">Roommate Expense Tracker</a></li><li><a href="/solutions/shared-expense-tracker/" class="lt-cardCta">Shared Expense Tracker</a></li><li><a href="/tools/split-expense-calculator/" class="lt-cardCta">Split Expense Calculator</a></li><li><a href="/tools/running-balance-calculator/" class="lt-cardCta">Running Balance Calculator</a></li><li><a href="/tools/repayment-receipt-generator/" class="lt-cardCta">Repayment Receipt Generator</a></li><li><a href="/tools/polite-payback-reminder-generator/" class="lt-cardCta">Generate a payback reminder</a></li><li><a href="/tools/repayment-reminder-text-examples/" class="lt-cardCta">Browse reminder examples</a></li></ul></details></section>
 
           <section class="lt-toolsSection faq-section roommate-faq-section" aria-labelledby="faq-title">
             <h2 id="faq-title">Roommate bill split calculator FAQ</h2>
@@ -902,7 +744,7 @@
             </p>
           </section>
 
-          <p class="lt-pageMeta">Updated <time datetime="2026-11-14">November 14, 2026</time></p>
+          <p class="lt-pageMeta">Updated <time datetime="2026-12-01">December 1, 2026</time></p>
         </article>
       </div>
 
@@ -924,8 +766,8 @@
     </div>
 
     <script src="../../scripts/sales.js?v=kohome20261106"></script>
-    <script src="../../scripts/roommate-bill-split-model.js"></script>
-    <script src="../../scripts/roommate-bill-split-calculator.js"></script>
+    <script src="../../scripts/roommate-bill-split-model.js?v=editorial20261201-10"></script>
+    <script src="../../scripts/roommate-bill-split-calculator.js?v=editorial20261201-10"></script>
     <script src="/scripts/anniversary-announcement.js?v=kohome20261106"></script>
     <script type="module" src="../../scripts/analytics.js?v=komoney20261106"></script>
     <script type="module" src="../../scripts/iphone-handoff.mjs?v=iphone-handoff-phase-d-20260914-1"></script>

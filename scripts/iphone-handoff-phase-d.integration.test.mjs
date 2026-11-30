@@ -65,7 +65,7 @@ test("Phase D adds four exact, bounded desktop QR handoffs without changing thei
       page: roommate,
       location: "roommate_calculator_iphone_handoff",
       heading: '<h2 id="roommate-calculator-iphone-handoff-title">Keep the next bill and repayment together</h2>',
-      benefit: "Keep adding shared costs and repayments in You Owe Me, so each roommate’s balance stays up to date between monthly settle-ups.",
+      benefit: "Record later costs and repayments in You Owe Me on iPhone, and review the balance with each roommate.",
       common: true,
       clarification: "Start a new record in the app. Your calculator result is not transferred.",
       pairing: "roommate-calculator-primary-download",
@@ -135,7 +135,7 @@ test("Phase D adds four exact, bounded desktop QR handoffs without changing thei
   const roommateRootIndex = roommate.indexOf('data-cta-location="roommate_calculator_iphone_handoff"');
   assert.ok(roommate.indexOf('id="calculator"') < roommateRootIndex);
   assert.ok(roommateRootIndex < roommate.indexOf("data-anniversary-announcement"));
-  assert.match(roommate, /<section\b[^>]*id="calculator"[\s\S]*?<\/section>\s*<section class="roommate-app-continuation"/);
+  assert.match(roommate, /<section\b[^>]*id="calculator"[\s\S]*?<\/section>\s*<details class="roommate-electricity-example roommate-editorial-details"><summary>Worked electricity example<\/summary><section id="electricity-example" aria-labelledby="electricity-example-title">[\s\S]*?<\/section><\/details>\s*<section class="roommate-app-continuation"/);
 
   const paymentRootIndex = paymentPlan.indexOf('data-cta-location="payment_plan_results_iphone_handoff"');
   assert.ok(paymentPlan.indexOf('class="pp-app-actions"') < paymentRootIndex);

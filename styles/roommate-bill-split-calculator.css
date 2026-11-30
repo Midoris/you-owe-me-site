@@ -1257,3 +1257,102 @@ body.tools-page article.post.featured .roommate-electricity-example p {
     min-width: 36rem;
   }
 }
+
+/* English editorial refinement only; existing calculator and localized rules stay intact. */
+html.roommate-calc-editorial-document[lang="en"] body.roommate-bill-page :is(.roommate-small-button, .roommate-secondary-button, .roommate-remove-button, .roommate-advanced-toggle, .lt-primaryCta, .lt-textCta, #nav a, #navPanelToggle) {
+  min-height: 44px;
+}
+html.roommate-calc-editorial-document[lang="en"] body.roommate-bill-page :is(.roommate-small-button, .roommate-secondary-button, .roommate-remove-button, .roommate-advanced-toggle) {
+  height: auto;
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: break-word;
+  line-height: 1.4;
+  font-size: max(14px, .86rem);
+}
+html.roommate-calc-editorial-document[lang="en"] body.roommate-bill-page :is(.roommate-pill span, .roommate-segmented span, .roommate-check-row) {
+  min-height: 44px;
+}
+html.roommate-calc-editorial-document[lang="en"] body.roommate-bill-page :is(.roommate-pill span, .roommate-segmented span) {
+  font-size: max(14px, .88rem);
+  white-space: normal;
+}
+html.roommate-calc-editorial-document[lang="en"] body.roommate-bill-page :is(.roommate-input, .roommate-select) {
+  min-height: 44px;
+  font-size: max(16px, 1rem);
+}
+html.roommate-calc-editorial-document[lang="en"] body.roommate-bill-page :is(.roommate-field label, .roommate-fieldset legend, .roommate-copy-status, .roommate-detailed-summary) {
+  font-size: max(14px, .88rem);
+  line-height: 1.5;
+}
+html.roommate-calc-editorial-document[lang="en"] body.roommate-bill-page :is(.roommate-small-button, .roommate-secondary-button, .roommate-remove-button, .roommate-advanced-toggle, .lt-primaryCta):is(:hover, :focus) {
+  color: #18212b !important;
+}
+html.roommate-calc-editorial-document[lang="en"] body.roommate-bill-page :is(button, summary, .lt-primaryCta, .lt-textCta, .roommate-table-wrap, .roommate-detailed-summary, #nav a, #navPanelToggle):focus-visible {
+  outline: 3px solid rgba(53, 84, 40, 0.32) !important;
+  outline-offset: 3px;
+}
+html.roommate-calc-editorial-document[lang="en"] body.roommate-bill-page :is(.roommate-editorial-details, .roommate-presets, .roommate-faq-section details) > summary {
+  box-sizing: border-box;
+  min-height: 44px;
+  padding: 12px 0;
+  color: #18212b;
+  font-weight: 700;
+  line-height: 1.5;
+  cursor: pointer;
+}
+html.roommate-calc-editorial-document[lang="en"] body.roommate-bill-page .roommate-editorial-details {
+  min-width: 0;
+  margin: .9rem 0;
+  padding: 0 1rem .2rem;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  border-radius: 20px;
+  background: rgba(255, 255, 255, .9);
+}
+html.roommate-calc-editorial-document[lang="en"] body.roommate-bill-page .roommate-editorial-details[open] > summary {
+  margin-bottom: .7rem;
+  border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+}
+html.roommate-calc-editorial-document[lang="en"] body.roommate-bill-page #main .roommate-related-links {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .15rem 1.4rem;
+  margin: .7rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+html.roommate-calc-editorial-document[lang="en"] body.roommate-bill-page .roommate-related-links > li {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+}
+html.roommate-calc-editorial-document[lang="en"] body.roommate-bill-page .roommate-related-links a {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  min-height: 44px;
+  padding: .4rem 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  transform: none;
+  white-space: normal;
+  line-height: 1.5;
+  text-align: left;
+}
+html.roommate-calc-editorial-document[lang="en"] body.roommate-bill-page .roommate-related-links a:focus-visible {
+  outline: 3px solid rgba(53, 84, 40, 0.32);
+  outline-offset: 2px;
+}
+@media (max-width: 736px) {
+  html.roommate-calc-editorial-document[lang="en"] body.roommate-bill-page #main .roommate-related-links {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html.roommate-calc-editorial-document[lang="en"] body.roommate-bill-page :is(.roommate-small-button, .roommate-secondary-button, .roommate-remove-button) {
+    transition: none;
+    transform: none;
+  }
+}

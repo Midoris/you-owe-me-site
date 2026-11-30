@@ -16,7 +16,9 @@
       if (!Number.isFinite(value) || value < 0) return NaN;
       value = String(value);
     }
-    const text = String(value == null ? "" : value).trim().replace(/,/g, "");
+    const entered = String(value == null ? "" : value).trim();
+    if (entered.includes(",") && !/^\d{1,3}(?:,\d{3})+(?:\.\d{0,2})?$/.test(entered)) return NaN;
+    const text = entered.replace(/,/g, "");
     if (!/^(?:\d+(?:\.\d{0,2})?|\.\d{1,2})$/.test(text)) return NaN;
     const parts = text.split(".");
     const cents = Number(parts[0] || 0) * 100 + Number((parts[1] || "").padEnd(2, "0"));
@@ -122,7 +124,7 @@
         const sum = shares.reduce((total, share) => total + share, 0);
         errors.push({
           field: "customShares",
-          message: `Custom shares currently add up to ${formatMoney(sum, "$")}. They need to add up to ${formatMoney(amountCents, "$")}.`,
+          message: `Custom shares currently add up to ${formatMoney(sum, "$").slice(1)}. They need to add up to ${formatMoney(amountCents, "$").slice(1)} in the selected currency.`,
         });
       }
     }
@@ -192,7 +194,7 @@
           } else if (shares.reduce((sum, share) => sum + share, 0) !== fixedCents) {
             errors.push({
               field: "fixedCustomShares",
-              message: `Custom fixed shares must add up to ${formatMoney(fixedCents, "$")}.`,
+              message: `Custom fixed shares must add up to ${formatMoney(fixedCents, "$").slice(1)} in the selected currency.`,
             });
           }
         }
@@ -515,6 +517,9 @@
   }
 
   function buildCopySummary(result) {
+    if ((result.errors || []).length || (result.adjustmentErrors || []).length) {
+      return "INCOMPLETE ROOMMATE CALCULATION\nFix the highlighted bills or adjustments before preparing a settle-up summary.";
+    }
     const money = (cents) => formatMoney(cents, result.currency);
     const lines = [
       "ROOMMATE SETTLE-UP SUMMARY",
@@ -563,6 +568,9 @@
     result.settlements.forEach((transfer) => lines.push(`${transfer.from} pays ${transfer.to} ${money(transfer.cents)}.`));
     const modes = new Set(result.bills.map((bill) => bill.mode));
     const assumptions = [];
+    if (!result.bills.length && !result.previousBalanceCount && result.repaymentCount > 0) {
+      assumptions.push("Without bills or a previous balance, these repayments create credits. They do not establish an earlier debt.");
+    }
     if (modes.has("simple")) assumptions.push("Simple splits divide each bill equally among the roommates included in that bill.");
     if (modes.has("custom")) assumptions.push("Custom allocations use the exact amounts entered for the included roommates.");
     if (modes.has("fixedUsage")) {
@@ -572,6 +580,7 @@
       assumptions.push("Usage portions use days present × agreed usage weight.");
       assumptions.push("Days and weights are agreed estimates, not meter readings or proof of exact consumption.");
     }
+    assumptions.push("Suggested transfers combine everyone's net balance. A transfer may go to someone who did not pay a bill directly for its sender.");
     assumptions.push("This estimate does not determine lease, contract, deposit, or legal responsibility.");
     lines.push("", "ASSUMPTIONS", ...assumptions);
     return lines.join("\n");

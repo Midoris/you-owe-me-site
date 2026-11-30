@@ -4,6 +4,7 @@ function readSeoAdmissions(change) {
   return JSON.parse(fs.readFileSync(new URL(`../fixtures/${change}-reviewed-admissions.json`, import.meta.url), "utf8"));
 }
 
+const roommateCalcEditorialAdmissions = readSeoAdmissions("roommate-calc-editorial");
 const familyHelpEditorialAdmissions = readSeoAdmissions("family-help-editorial");
 const moneyOwedEditorialAdmissions = readSeoAdmissions("money-owed-editorial");
 const paybackEditorialAdmissions = readSeoAdmissions("payback-editorial");
@@ -14,6 +15,7 @@ const borrowEditorialAdmissions = readSeoAdmissions("borrow-editorial");
 const reminderEditorialAdmissions = readSeoAdmissions("reminder-editorial");
 const splitEditorialAdmissions = readSeoAdmissions("split-editorial");
 const seoAdmissions = [
+  roommateCalcEditorialAdmissions,
   familyHelpEditorialAdmissions,
   moneyOwedEditorialAdmissions,
   paybackEditorialAdmissions,
@@ -49,8 +51,23 @@ const seoAdmissions = [
   readSeoAdmissions("borrowing-pdf"),
 ];
 
+// Exact approved roommate calculator page, scoped runtime/CSS and target metadata only.
+export function normalizeReviewedRoommateCalcEditorialSource(source, file) {
+  const bytes = Buffer.isBuffer(source);
+  const original = bytes ? source.toString("utf8") : source;
+  let text = original;
+  for (const [current, previous] of roommateCalcEditorialAdmissions[file] || []) {
+    const offset = text.indexOf(current);
+    if (offset !== -1 && offset === text.lastIndexOf(current)) {
+      text = text.slice(0, offset) + previous + text.slice(offset + current.length);
+    }
+  }
+  return text === original ? source : bytes ? Buffer.from(text) : text;
+}
+
 // Exact approved family-help page, bounded copy/handoff runtime and target metadata only.
 export function normalizeReviewedFamilyHelpEditorialSource(source, file) {
+  source = normalizeReviewedRoommateCalcEditorialSource(source, file);
   const bytes = Buffer.isBuffer(source);
   const original = bytes ? source.toString("utf8") : source;
   let text = original;
