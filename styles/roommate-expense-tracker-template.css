@@ -884,3 +884,94 @@ body.roommate-template-page .lt-pageMeta {
   font-size: .86rem;
   line-height: 1.55;
 }
+
+/* English editorial pass: fit the client width and preserve readable tables. */
+html.roommate-editorial-document[lang="en"],
+html.roommate-editorial-document[lang="en"] body.roommate-template-page {
+  min-width: 0;
+}
+html.roommate-editorial-document[lang="en"] body.roommate-template-page #main {
+  overflow: visible;
+}
+html.roommate-editorial-document[lang="en"] body.roommate-template-page #main > .post {
+  box-sizing: border-box;
+  min-width: 0;
+}
+html.roommate-editorial-document[lang="en"] body.roommate-template-page .lt-breadcrumb {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 76rem;
+  padding-right: 0;
+}
+html.roommate-editorial-document[lang="en"] body.roommate-template-page #nav ul.links li a,
+html.roommate-editorial-document[lang="en"] body.roommate-template-page #navPanelToggle {
+  box-sizing: border-box;
+  min-height: 44px;
+}
+html.roommate-editorial-document[lang="en"] body.roommate-template-page :is(.roommate-template-hero, .roommate-template-download-grid, .roommate-template-review-grid, .roommate-template-product-actions) > * {
+  min-width: 0;
+}
+html.roommate-editorial-document[lang="en"] body.roommate-template-page :is(.lt-primaryCta, .roommate-template-secondaryCta, .roommate-template-copy-button) {
+  box-sizing: border-box;
+  max-width: 100%;
+  min-height: 44px;
+  height: auto;
+  white-space: normal;
+  overflow-wrap: break-word;
+}
+html.roommate-editorial-document[lang="en"] body.roommate-template-page .roommate-template-download-grid {
+  align-items: start;
+}
+html.roommate-editorial-document[lang="en"] body.roommate-template-page .roommate-template-download-card {
+  min-height: 0;
+}
+html.roommate-editorial-document[lang="en"] body.roommate-template-page .roommate-template-copy-status {
+  flex-basis: 100%;
+  min-width: 0;
+  line-height: 1.5;
+  overflow-wrap: break-word;
+}
+html.roommate-editorial-document[lang="en"] body.roommate-template-page .roommate-template-table-scroll {
+  box-sizing: border-box;
+  max-width: 100%;
+  min-width: 0;
+}
+html.roommate-editorial-document[lang="en"] body.roommate-template-page .roommate-template-faq-list summary {
+  box-sizing: border-box;
+  min-height: 44px;
+}
+html.roommate-editorial-document[lang="en"] body.roommate-template-page :is(#nav a, #navPanelToggle, .roommate-template-table-scroll):focus-visible {
+  outline: 3px solid rgba(53, 84, 40, .32);
+  outline-offset: 3px;
+}
+@media (max-width: 736px) {
+  html.roommate-editorial-document[lang="en"] body.roommate-template-page #main > .post {
+    width: calc(100% - 1rem);
+    max-width: calc(100% - 1rem);
+  }
+  html.roommate-editorial-document[lang="en"] body.roommate-template-page .roommate-template-copy-row {
+    align-items: flex-start;
+  }
+}
+html.roommate-editorial-document[lang="en"] body.roommate-template-page .roommate-template-help-details {
+  margin-top: 1rem;
+  padding: 0 1rem;
+  border: 1px solid rgba(15, 23, 42, .08);
+  border-radius: 20px;
+  background: #ffffff;
+}
+html.roommate-editorial-document[lang="en"] body.roommate-template-page .roommate-template-help-details > summary {
+  box-sizing: border-box;
+  min-height: 44px;
+  padding: 12px 0;
+  color: #18212b;
+  font-weight: 800;
+  line-height: 1.4;
+  cursor: pointer;
+}
+html.roommate-editorial-document[lang="en"] body.roommate-template-page .roommate-template-help-details[open] > summary {
+  border-bottom: 1px solid rgba(15, 23, 42, .08);
+}
+html.roommate-editorial-document[lang="en"] body.roommate-template-page .roommate-template-iphone-handoff:not([hidden]) {
+  margin-bottom: 1.35rem;
+}

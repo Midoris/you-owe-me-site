@@ -3152,7 +3152,7 @@ export const contentRegistry = [
       "tracking payments with roommate spreadsheet",
       "shared expenses spreadsheet for roommates",
     ],
-    updated: "2026-10-27",
+    updated: "2026-11-30",
     status: "live",
     priority: "core",
     primaryCta: "Download the Excel template",
@@ -3164,12 +3164,12 @@ export const contentRegistry = [
       template: "custom",
       eyebrow: "Best next step",
       heading: "Choose the next step for your roommate record",
-      intro: "Keep the spreadsheet if it fits. Otherwise, choose the option that matches what is still unclear: this month’s total, the sharing rules, whether manual upkeep is enough, or how ongoing tracking works.",
+      intro: "Check this month’s total, agree the split, or choose how to keep the record.",
       steps: [
         {
           label: "One month",
           title: "Calculate this month's roommate bills",
-          description: "Use the calculator for one settle-up when you do not need a workbook that carries into the next month.",
+          description: "Calculate one month’s bills and repayments.",
           href: "/tools/roommate-bill-split-calculator/",
           type: "tool",
           intent: "roommate_settle_up",
@@ -3179,7 +3179,7 @@ export const contentRegistry = [
         {
           label: "Split rules",
           title: "Agree the household split first",
-          description: "Use the guide when equal shares, custom shares, exclusions, groceries, or move-out costs have not been agreed yet.",
+          description: "Agree who shares each cost before adding it.",
           href: "/blog/how-to-split-rent-utilities-and-groceries-with-roommates/",
           type: "guide",
           intent: "choose_starting_point",
@@ -3189,7 +3189,7 @@ export const contentRegistry = [
         {
           label: "Compare",
           title: "Compare a spreadsheet with app tracking",
-          description: "Use the comparison if you are unsure whether maintaining the file will stay simple as costs and repayments change.",
+          description: "Compare manual file upkeep with app tracking.",
           href: "/compare/spreadsheet-vs-app-for-tracking-money-owed/",
           type: "compare",
           intent: "compare_methods",
@@ -3199,7 +3199,7 @@ export const contentRegistry = [
         {
           label: "Ongoing",
           title: "See the roommate tracking workflow",
-          description: "Use the solution when one person needs a current balance, repayment history, reminders, and a shareable view between monthly reviews.",
+          description: "Keep ongoing costs, repayments and balances together.",
           href: "/solutions/roommate-expense-tracker/",
           type: "solution",
           intent: "track_ongoing_balance",

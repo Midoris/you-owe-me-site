@@ -4,6 +4,7 @@ import {readFileSync} from 'node:fs';
 import {execFileSync} from 'node:child_process';
 import {parseStaticPage} from '../tests/helpers/static-dom.mjs';
 import {renderLocaleHtml} from './sync-site-locales.mjs';
+import {normalizeReviewedRoommateEditorialSource} from '../tests/helpers/reviewed-language-copy.mjs';
 
 const base = 'f051d9e90efba8a06c9713b3269d25de7452ae29';
 const old = file => execFileSync('git', ['show', base + ':' + file], {encoding: 'utf8'});
@@ -126,9 +127,9 @@ test('the substantive update changes only the homepage registry date and its one
   const entry = previousRegistry.slice(start, end);
   assert.equal(entry.split('updated: "2026-10-30"').length, 2);
   const expected = previousRegistry.slice(0, start) + entry.replace('updated: "2026-10-30"', 'updated: "2026-11-30"') + previousRegistry.slice(end);
-  assert.equal(read('content/content-registry.mjs'), expected);
+  assert.equal(normalizeReviewedRoommateEditorialSource(read('content/content-registry.mjs'), 'content/content-registry.mjs'), expected);
   const previousSitemap = old('sitemap.xml');
   const exactEntry = '<loc>https://you-owe-me.com/</loc>\n    <lastmod>2026-10-30</lastmod>';
   assert.equal(previousSitemap.split(exactEntry).length, 2);
-  assert.equal(read('sitemap.xml'), previousSitemap.replace(exactEntry, exactEntry.replace('2026-10-30', '2026-11-30')));
+  assert.equal(normalizeReviewedRoommateEditorialSource(read('sitemap.xml'), 'sitemap.xml'), previousSitemap.replace(exactEntry, exactEntry.replace('2026-10-30', '2026-11-30')));
 });

@@ -17,9 +17,14 @@ const productionOrigin = "https://you-owe-me.com";
 const cppKey = "roommates-shared-household-costs";
 const cppUrl = "https://apps.apple.com/us/app/loan-tracker-you-owe-me/id1147058670?ppid=18039f2b-da9e-4d5f-9ba1-b60f117ecf12&pt=117888502&ct=website_cta&mt=8";
 const expectedUpdatedByUrl = new Map([
-  ["/find/", "2026-08-24"],
-  ["/compare/spreadsheet-vs-app-for-tracking-money-owed/", "2026-09-23"],
-  [route, "2026-09-10"],
+  ["/find/", "2026-10-18"],
+  ["/tools/", "2026-11-14"],
+  ["/blog/", "2026-10-27"],
+  ["/solutions/roommate-expense-tracker/", "2026-10-27"],
+  ["/tools/roommate-bill-split-calculator/", "2026-11-14"],
+  ["/blog/how-to-split-rent-utilities-and-groceries-with-roommates/", "2026-10-27"],
+  ["/compare/spreadsheet-vs-app-for-tracking-money-owed/", "2026-10-30"],
+  [route, "2026-11-30"],
 ]);
 
 function read(relativePath) {
@@ -70,7 +75,7 @@ assert.deepEqual(
     appStoreCpp: cppKey,
     appStoreDestinationState: "activeCpp",
     appStoreIntendedCluster: "roommates",
-    updated: "2026-09-10",
+    updated: "2026-11-30",
     status: "live",
     priority: "core",
   },
@@ -96,7 +101,7 @@ assert.equal(entry.nextStep, "Use the roommate bill calculator for one month. Ke
 assert.equal(entry.bestNextSteps.steps.length, 4);
 assert.equal(entry.bestNextSteps.placement, "after-product-bridge");
 assert.equal(entry.bestNextSteps.heading, "Choose the next step for your roommate record");
-assert.equal(entry.bestNextSteps.intro, "Keep the spreadsheet if it fits. Otherwise, choose the option that matches what is still unclear: this month’s total, the sharing rules, whether manual upkeep is enough, or how ongoing tracking works.");
+assert.equal(entry.bestNextSteps.intro, "Check this month’s total, agree the split, or choose how to keep the record.");
 assert.deepEqual(entry.bestNextSteps.steps.map((step) => step.href), [
   "/tools/roommate-bill-split-calculator/",
   "/blog/how-to-split-rent-utilities-and-groceries-with-roommates/",
@@ -156,7 +161,7 @@ const smartBanner = '<meta name="apple-itunes-app" content="app-id=1147058670, a
 assert.equal(occurrences(page, smartBanner), 1);
 assert.equal(occurrences(originalPage, "data-app-language-support-anchor hidden"), 1);
 assert.equal(occurrences(page, '<link rel="stylesheet" href="/styles/app-language-support.css" />'), 1);
-assert.equal(occurrences(page, '<script src="/scripts/app-language-support.js"></script>'), 1);
+assert.equal(occurrences(page, '<script src="/scripts/app-language-support.js?v=kohome20261106"></script>'), 1);
 const templateCppAnchors = anchorsWithHref(originalPage, cppUrl);
 assert.equal(templateCppAnchors.length, 2, "the original product badge and QR fallback preserve the same CPP");
 const originalProductBadge = templateCppAnchors.find((match) => match[0].includes('class="lt-appStoreBtn"'));
@@ -173,8 +178,8 @@ assert.equal(anchorsWithHref(story, cppUrl).length, 3, "story fallback, iPhone b
 assert.ok(story.includes('data-iphone-handoff-replaces="roommate-story-primary-download"'));
 assert.match(story, /class="iphone-handoff__fallback"[^>]*data-cta-location="roommate_expense_story_qr_fallback"/);
 
-const comparisonPosition = page.indexOf("When the spreadsheet is enough—and when it is not");
-const productPosition = page.indexOf("When the spreadsheet becomes hard to maintain");
+const comparisonPosition = page.indexOf("Choose how you want to keep the record");
+const productPosition = page.indexOf("Keep a record between monthly reviews");
 const bnsStart = page.indexOf("<!-- best-next-step:start -->");
 const bnsEnd = page.indexOf("<!-- best-next-step:end -->");
 const faqPosition = page.indexOf("Roommate spreadsheet questions");
@@ -203,13 +208,13 @@ for (const step of entry.bestNextSteps.steps) {
 }
 
 const approvedDownloads = new Map([
-  ["roommate_expense_spreadsheet_hero_excel_download", "/downloads/roommate-expense-tracker-template.xlsx"],
-  ["roommate_expense_spreadsheet_download_card_excel", "/downloads/roommate-expense-tracker-template.xlsx"],
+  ["roommate_expense_spreadsheet_hero_excel_download", "/downloads/roommate-expense-tracker-template.xlsx?v=editorial20261130-5"],
+  ["roommate_expense_spreadsheet_download_card_excel", "/downloads/roommate-expense-tracker-template.xlsx?v=editorial20261130-5"],
   ["roommate_expense_spreadsheet_download_card_csv", "/downloads/roommate-expense-tracker-template.csv"],
-  ["roommate_expense_spreadsheet_method_excel_download", "/downloads/roommate-expense-tracker-template.xlsx"],
-  ["roommate_expense_spreadsheet_final_excel_download", "/downloads/roommate-expense-tracker-template.xlsx"],
+  ["roommate_expense_spreadsheet_method_excel_download", "/downloads/roommate-expense-tracker-template.xlsx?v=editorial20261130-5"],
+  ["roommate_expense_spreadsheet_final_excel_download", "/downloads/roommate-expense-tracker-template.xlsx?v=editorial20261130-5"],
 ]);
-const downloadLinks = [...page.matchAll(/<a\b[^>]*href="(\/downloads\/roommate-expense-tracker-template\.(?:xlsx|csv))"[^>]*>/g)].map((match) => match[0]);
+const downloadLinks = [...page.matchAll(/<a\b[^>]*href="(\/downloads\/roommate-expense-tracker-template\.(?:xlsx(?:\?v=editorial20261130-5)?|csv))"[^>]*>/g)].map((match) => match[0]);
 assert.equal(downloadLinks.length, approvedDownloads.size);
 for (const [location, href] of approvedDownloads) {
   const link = downloadLinks.find((candidate) => candidate.includes(`data-track-location="${location}"`));
@@ -243,7 +248,7 @@ const inboundChecks = new Map([
   ["blog/how-to-track-money-between-roommates/index.html", ["If you want to use this method manually, open the"]],
   ["blog/how-to-split-rent-utilities-and-groceries-with-roommates/index.html", ["If the costs will repeat and one person wants to maintain a manual file, open the"]],
   ["solutions/roommate-expense-tracker/index.html", ["Open the spreadsheet template", "Need a manual starting point? Get the"]],
-  ["tools/roommate-bill-split-calculator/index.html", ["If the costs repeat but one person is comfortable maintaining a manual file, use the"]],
+  ["tools/roommate-bill-split-calculator/index.html", ["Prefer a manual file? Use the"]],
   ["compare/spreadsheet-vs-app-for-tracking-money-owed/index.html", ["For roommate bills, open the"]],
 ]);
 for (const [relativePath, fragments] of inboundChecks) {
@@ -253,7 +258,7 @@ for (const [relativePath, fragments] of inboundChecks) {
 }
 
 const sitemap = read("sitemap.xml");
-const sitemapBlock = `<loc>${productionOrigin}${route}</loc>\n    <lastmod>2026-09-10</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>0.88</priority>`;
+const sitemapBlock = `<loc>${productionOrigin}${route}</loc>\n    <lastmod>2026-11-30</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>0.88</priority>`;
 assert.equal(occurrences(sitemap, sitemapBlock), 1);
 for (const url of [...relationshipUrls, route]) {
   const block = sitemap.match(new RegExp(`<url>[\\s\\S]*?<loc>${productionOrigin}${url.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}</loc>[\\s\\S]*?</url>`))?.[0];

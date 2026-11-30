@@ -45,6 +45,8 @@ const COLORS = {
 };
 
 const amountFormat = '#,##0.00;[Red]-#,##0.00;0.00';
+const maxAmount = "9999999999.99";
+const amountError = "Enter a positive amount up to 9,999,999,999.99 with no more than two decimal places.";
 const dateFormat = "yyyy-mm-dd";
 const roommateSlots = Array.from({ length: 6 }, (_, index) => index);
 
@@ -186,9 +188,9 @@ const startSteps = googleSheetsEdition
       "The period and currency fields are labels. They do not filter entries or convert currencies.",
     ]
   : [
-      "Open Setup and enter two to six unique roommate names, one period, and one currency.",
+      "Open Setup: two to six unique names, one period and one currency. Use two decimal places, up to 9,999,999,999.99 per amount. No currency conversion.",
       "Enter opening positions only when they come from a previously checked closing summary.",
-      "Add each shared cost once on Expenses. Choose who paid, who was included, and equal or custom shares.",
+      "Add each shared cost once on Expenses. For equal splits, leftover cents go to the last included roommates in Setup order. Use custom shares for other agreed amounts.",
       "Add money sent between roommates on Repayments. Do not edit the original expense to show a repayment.",
       "Open Summary and resolve any checks before using the suggested settle-up.",
     ];
@@ -240,7 +242,7 @@ if (googleSheetsEdition) {
   start.getRange("A23").formulas = [[`=HYPERLINK("https://you-owe-me.com/solutions/roommate-expense-tracker/","Track roommate balances on iPhone")`]];
   start.getRange("A23:H23").format = {
     fill: COLORS.surface,
-    font: { bold: true, color: "#355428", underline: true },
+    font: { bold: true, color: "#355428", underline: "single" },
     verticalAlignment: "center",
   };
   mergeWrite(start, "A24:H24", "Start a separate record in You Owe Me; this spreadsheet is not imported.", {
@@ -330,12 +332,10 @@ const setupUnusedOpeningTerms = roommateSlots.map((index) => {
 }).join(",");
 const setupOpeningPrecisionTerms = roommateSlots.map((index) => {
   const row = 9 + index;
-  return `ROUND(C${row},2)<>C${row}`;
+  return googleSheetsEdition ? `ROUND(C${row},2)<>C${row}` : `OR(ROUND(C${row},2)<>C${row},ABS(C${row})>${maxAmount})`;
 }).join(",");
-setup.getRange("A17").formulas = [[googleSheetsEdition
-  ? `=IF(COUNTIF(B9:B14,"<>")<2,"Add at least two roommate names.",IF(OR(${setupWhitespaceTerms}),"Remove leading, trailing, or repeated spaces from roommate names.",IF(OR(${setupDuplicateTerms}),"Roommate names must be unique.",IF(OR(${setupOpeningTypeTerms}),"Opening positions must be numbers with no more than two decimal places.",IF(OR(${setupUnusedOpeningTerms}),"Set opening positions for unused roommate slots to 0.00.",IF(OR(${setupOpeningPrecisionTerms}),"Opening positions must be numbers with no more than two decimal places.",IF(ROUND(C16,2)<>0,"Opening positions do not balance. Check that the total is 0.00.","Ready: setup inputs are valid.")))))))`
-  : '=IF(COUNTIF(B9:B14,"<>")<2,"Add at least two roommate names.",IF(OR(AND(B9<>"",COUNTIF($B$9:$B$14,B9)>1),AND(B10<>"",COUNTIF($B$9:$B$14,B10)>1),AND(B11<>"",COUNTIF($B$9:$B$14,B11)>1),AND(B12<>"",COUNTIF($B$9:$B$14,B12)>1),AND(B13<>"",COUNTIF($B$9:$B$14,B13)>1),AND(B14<>"",COUNTIF($B$9:$B$14,B14)>1)),"Roommate names must be unique.",IF(ABS(C16)>0.01,"Opening positions do not balance. Check that the total is 0.00.","Ready: opening positions balance to 0.00.")))',
-]];
+const setupCheck = `=IF(COUNTIF(B9:B14,"<>")<2,"Add at least two roommate names.",IF(OR(${setupWhitespaceTerms}),"Remove leading, trailing, or repeated spaces from roommate names.",IF(OR(${setupDuplicateTerms}),"Roommate names must be unique.",IF(OR(${setupOpeningTypeTerms}),"Opening positions must be numbers with no more than two decimal places.",IF(OR(${setupUnusedOpeningTerms}),"Set opening positions for unused roommate slots to 0.00.",IF(OR(${setupOpeningPrecisionTerms}),"Opening positions must be numbers with no more than two decimal places.",IF(ROUND(C16,2)<>0,"Opening positions do not balance. Check that the total is 0.00.","Ready: setup inputs are valid.")))))))`;
+setup.getRange("A17").formulas = [[googleSheetsEdition ? setupCheck : setupCheck.replaceAll("Opening positions must be numbers with no more than two decimal places.", "Opening positions must be numbers from -9,999,999,999.99 to 9,999,999,999.99 with no more than two decimal places.").replace("Ready: setup inputs are valid.", "Ready: opening positions balance to 0.00.")]];
 setup.getRange("A17:F18").format = {
   fill: COLORS.yellowSoft,
   font: { bold: true, color: COLORS.ink },
@@ -407,22 +407,12 @@ for (let row = 5; row <= 204; row += 1) {
   const calculated = roommateSlots.map((index) => {
     const includedCol = col(7 + index);
     const customCol = col(13 + index);
-    const laterIncludedStart = col(8 + index);
-    const laterIncluded = index < 5 ? `COUNTIF($${laterIncludedStart}${row}:$L${row},"Yes")` : "0";
-    const previousCalculated = index === 0 ? "0" : `SUM($T${row}:${col(19 + index)}${row})`;
     const includedCount = `COUNTIF($G${row}:$L${row},"Yes")`;
     const includedOrdinal = `COUNTIF($G${row}:${includedCol}${row},"Yes")`;
     const totalCents = `ROUND($D${row}*100,0)`;
     const equalShare = `(QUOTIENT(${totalCents},${includedCount})+IF(${includedOrdinal}>${includedCount}-MOD(${totalCents},${includedCount}),1,0))/100`;
-    return googleSheetsEdition
-      ? `=IF($Z${row}<>"Ready","",IF(${includedCol}${row}<>"Yes",0,IF($F${row}="Equal among included roommates",${equalShare},${customCol}${row})))`
-      : `=IF(COUNTIF($A${row}:$S${row},"<>")=0,"",IF($F${row}="Equal among included roommates",IF(${includedCol}${row}<>"Yes",0,IF(${laterIncluded}=0,$D${row}-${previousCalculated},ROUND($D${row}/COUNTIF($G${row}:$L${row},"Yes"),2))),IF($F${row}="Custom agreed shares",IF(${includedCol}${row}="Yes",${customCol}${row},0),"")))`;
+    return `=IF($Z${row}<>"Ready","",IF(${includedCol}${row}<>"Yes",0,IF($F${row}="Equal among included roommates",${equalShare},${customCol}${row})))`;
   });
-  const missingCustomTerms = roommateSlots.map((index) => {
-    const includedCol = col(7 + index);
-    const customCol = col(13 + index);
-    return `AND(${includedCol}${row}="Yes",${customCol}${row}="")`;
-  }).join(",");
   const invalidIncludedChoices = `OR(${roommateSlots.map((index) => {
     const includedCol = col(7 + index);
     const setupRow = 9 + index;
@@ -435,7 +425,8 @@ for (let row = 5; row <= 204; row += 1) {
   const invalidCustomValues = `OR(${roommateSlots.map((index) => {
     const includedCol = col(7 + index);
     const customCol = col(13 + index);
-    return `IF(${includedCol}${row}="Yes",IF(${customCol}${row}="",TRUE,IF(NOT(ISNUMBER(${customCol}${row})),TRUE,IF(${customCol}${row}<0,TRUE,ROUND(${customCol}${row},2)<>${customCol}${row}))),IF(${customCol}${row}="",FALSE,IF(NOT(ISNUMBER(${customCol}${row})),TRUE,${customCol}${row}<>0)))`;
+    const rangeCheck = googleSheetsEdition ? `${customCol}${row}<0` : `OR(${customCol}${row}<0,${customCol}${row}>${maxAmount})`;
+    return `IF(${includedCol}${row}="Yes",IF(${customCol}${row}="",TRUE,IF(NOT(ISNUMBER(${customCol}${row})),TRUE,IF(${rangeCheck},TRUE,ROUND(${customCol}${row},2)<>${customCol}${row}))),IF(${customCol}${row}="",FALSE,IF(NOT(ISNUMBER(${customCol}${row})),TRUE,${customCol}${row}<>0)))`;
   }).join(",")})`;
   const googleSheetsCheck = [
     `=IF(COUNTIF($A${row}:$S${row},"<>")=0,"",`,
@@ -450,9 +441,10 @@ for (let row = 5; row <= 204; row += 1) {
     `IF(${invalidCustomValues},"Enter a numeric custom share for every included roommate; excluded roommates may only be blank or zero.",`,
     `IF(ROUND(SUM($M${row}:$R${row}),2)<>ROUND($D${row},2),"Custom shares must add up to the expense amount.","Ready")`,
   ].join("") + ")".repeat(10);
-  const check = googleSheetsEdition
-    ? googleSheetsCheck
-    : `=IF(COUNTIF($A${row}:$S${row},"<>")=0,"",IF(OR($D${row}="",$D${row}<=0),"Enter an amount greater than 0.",IF($E${row}="","Choose who paid.",IF(COUNTIF($G${row}:$L${row},"Yes")=0,"Choose at least one included roommate.",IF($F${row}="Equal among included roommates","Ready",IF($F${row}="Custom agreed shares",IF(OR(${missingCustomTerms}),"Enter custom shares that add up to the expense amount.",IF(ABS(SUM($M${row}:$R${row}))<0.005,"Enter custom shares that add up to the expense amount.",IF(SUM($M${row}:$R${row})<$D${row}-0.005,"Custom shares are short by "&ROUND($D${row}-SUM($M${row}:$R${row}),2)&".",IF(SUM($M${row}:$R${row})>$D${row}+0.005,"Custom shares are over by "&ROUND(SUM($M${row}:$R${row})-$D${row},2)&".","Ready")))),"Enter custom shares that add up to the expense amount."))))))`;
+  const check = googleSheetsEdition ? googleSheetsCheck : googleSheetsCheck
+    .replace(`IF($D${row}<=0,`, `IF(OR($D${row}<=0,$D${row}>${maxAmount}),`)
+    .replaceAll("Enter a positive amount with no more than two decimal places.", amountError)
+    .replace("Enter a numeric custom share for every included roommate; excluded roommates may only be blank or zero.", "Custom shares must be numbers from 0 to 9,999,999,999.99 with no more than two decimal places; excluded roommates may only be blank or zero.");
   expenseFormulaRows.push([...calculated, check]);
 }
 expenses.getRange("T5:Z204").formulas = expenseFormulaRows;
@@ -489,9 +481,10 @@ repayments.getRange("A5:A204").format.numberFormat = dateFormat;
 repayments.getRange("D5:D204").format.numberFormat = amountFormat;
 const repaymentChecks = [];
 for (let row = 5; row <= 204; row += 1) {
-  repaymentChecks.push([googleSheetsEdition
-    ? `=IF(COUNTIF($A${row}:$E${row},"<>")=0,"",IF(OR($B${row}="",$C${row}="",NOT(${setupNameIsExact(`$B${row}`)}),NOT(${setupNameIsExact(`$C${row}`)})),"Choose two named roommates for the repayment.",IF($B${row}=$C${row},"Choose two different roommates.",IF(OR($D${row}="",NOT(ISNUMBER($D${row}))),"Enter a positive amount with no more than two decimal places.",IF($D${row}<=0,"Enter a positive amount with no more than two decimal places.",IF(ROUND($D${row},2)<>$D${row},"Enter a positive amount with no more than two decimal places.","Ready"))))))`
-    : `=IF(COUNTIF($A${row}:$E${row},"<>")=0,"",IF(OR($B${row}="",$C${row}=""),"Choose who sent and who received the repayment.",IF($B${row}=$C${row},"Choose two different roommates.",IF(OR($D${row}="",$D${row}<=0),"Enter an amount greater than 0.","Ready"))))`]);
+  const repaymentCheck = `=IF(COUNTIF($A${row}:$E${row},"<>")=0,"",IF(OR($B${row}="",$C${row}="",NOT(${setupNameIsExact(`$B${row}`)}),NOT(${setupNameIsExact(`$C${row}`)})),"Choose two named roommates for the repayment.",IF($B${row}=$C${row},"Choose two different roommates.",IF(OR($D${row}="",NOT(ISNUMBER($D${row}))),"Enter a positive amount with no more than two decimal places.",IF($D${row}<=0,"Enter a positive amount with no more than two decimal places.",IF(ROUND($D${row},2)<>$D${row},"Enter a positive amount with no more than two decimal places.","Ready"))))))`;
+  repaymentChecks.push([googleSheetsEdition ? repaymentCheck : repaymentCheck
+    .replace(`IF($D${row}<=0,`, `IF(OR($D${row}<=0,$D${row}>${maxAmount}),`)
+    .replaceAll("Enter a positive amount with no more than two decimal places.", amountError)]);
 }
 repayments.getRange("F5:F204").formulas = repaymentChecks;
 repayments.getRange("B5:C204").dataValidation = { rule: { type: "list", formula1: quotedSheet("Setup", "$B$9:$B$14") } };
@@ -531,15 +524,15 @@ for (let index = 0; index < 6; index += 1) {
     : `=IF(A${row}="","",SUMIFS('Repayments'!$D$5:$D$204,'Repayments'!$C$5:$C$204,A${row},'Repayments'!$F$5:$F$204,"Ready"))`]];
   summary.getRange(`G${row}`).formulas = [[googleSheetsEdition
     ? `=IF(A${row}="","",IF('Settings'!$G$5<>"Ready","",ROUND(B${row}+C${row}-D${row}+E${row}-F${row},2)))`
-    : `=IF(A${row}="","",B${row}+C${row}-D${row}+E${row}-F${row})`]];
+    : `=IF(A${row}="","",ROUND(B${row}+C${row}-D${row}+E${row}-F${row},2))`]];
   summary.getRange(`H${row}`).formulas = [[googleSheetsEdition
     ? `=IF(A${row}="","",IF($B$17<>"Ready: current positions balance to 0.00.","Fix highlighted inputs before using the summary",IF(ROUND(G${row},2)=0,"Settled",IF(G${row}>0,"Should receive "&ROUND(G${row},2),"Owes "&ROUND(-G${row},2)))))`
-    : `=IF(A${row}="","",IF(ABS(G${row})<=0.01,"Settled",IF(G${row}>0,"Should receive "&ROUND(G${row},2),"Owes "&ROUND(-G${row},2))))`]];
+    : `=IF(A${row}="","",IF($B$17<>"Ready: current positions balance to 0.00.","Fix highlighted inputs before using the summary",IF(ROUND(G${row},2)=0,"Settled",IF(G${row}>0,"Should receive "&ROUND(G${row},2),"Owes "&ROUND(-G${row},2)))))`]];
 }
 styleDataArea(summary.getRange("A5:H10"));
 summary.getRange("B5:G10").format.numberFormat = amountFormat;
-summary.getRange("G5:G10").conditionalFormats.add("cellIs", { operator: "greaterThan", formula: googleSheetsEdition ? 0 : 0.01, format: { fill: COLORS.greenSoft, font: { bold: true, color: "#355428" } } });
-summary.getRange("G5:G10").conditionalFormats.add("cellIs", { operator: "lessThan", formula: googleSheetsEdition ? 0 : -0.01, format: { fill: COLORS.yellowSoft, font: { bold: true, color: COLORS.ink } } });
+summary.getRange("G5:G10").conditionalFormats.add("cellIs", { operator: "greaterThan", formula: 0, format: { fill: COLORS.greenSoft, font: { bold: true, color: "#355428" } } });
+summary.getRange("G5:G10").conditionalFormats.add("cellIs", { operator: "lessThan", formula: 0, format: { fill: COLORS.yellowSoft, font: { bold: true, color: COLORS.ink } } });
 
 sectionBand(summary, "A12:H12", "Totals and record check");
 summary.getRange("A13:A17").values = [["Expense total"], ["Assigned-share total"], ["Repayment total"], ["Position total"], ["Record check"]];
@@ -549,7 +542,7 @@ summary.getRange("B15").formulas = [[`=SUMIF('Repayments'!$F$5:$F$204,"Ready",'R
 summary.getRange("B16").formulas = [["=SUM(G5:G10)"]];
 summary.getRange("B17").formulas = [[googleSheetsEdition
   ? `=IF('Settings'!$G$5<>"Ready","Fix the highlighted inputs before using the summary",IF(ROUND(B16,2)<>0,"Current positions do not balance to 0.00. Check the opening positions and expense shares.","Ready: current positions balance to 0.00."))`
-  : `=IF('Setup'!A17<>"Ready: opening positions balance to 0.00.","Resolve the highlighted setup, expense, or repayment checks before settling.",IF(COUNTIFS('Expenses'!$Z$5:$Z$204,"<>",'Expenses'!$Z$5:$Z$204,"<>Ready")+COUNTIFS('Repayments'!$F$5:$F$204,"<>",'Repayments'!$F$5:$F$204,"<>Ready")>0,"Resolve the highlighted setup, expense, or repayment checks before settling.",IF(ABS(B16)>0.01,"Current positions do not balance to 0.00. Check the opening positions and expense shares.","Ready: current positions balance to 0.00.")))`]];
+  : `=IF('Setup'!A17<>"Ready: opening positions balance to 0.00.","Resolve the highlighted setup, expense, or repayment checks before settling.",IF(${notReadyInputRowCount("Expenses", Array.from({ length: 19 }, (_, index) => col(index + 1)), "Z")}+${notReadyInputRowCount("Repayments", ["A", "B", "C", "D", "E"], "F")}>0,"Resolve the highlighted setup, expense, or repayment checks before settling.",IF(ROUND(B16,2)<>0,"Current positions do not balance to 0.00. Check the opening positions and expense shares.","Ready: current positions balance to 0.00.")))`]];
 summary.getRange("A13:A17").format = { fill: COLORS.surfaceAlt, font: { bold: true, color: COLORS.ink } };
 summary.getRange("B13:B16").format.numberFormat = amountFormat;
 summary.getRange("B13:B17").format = {
@@ -564,7 +557,7 @@ addStatusFormatting(summary.getRange("B17:H18"));
 sectionBand(summary, "A20:H20", "Suggested settlement transfers");
 mergeWrite(summary, "A21:H21", googleSheetsEdition
   ? "Suggested transfers that settle the current balances. Check the entries before sending money."
-  : "These transfers settle the current positions with the fewest practical payments the workbook can calculate. Review the underlying entries before sending money.", {
+  : "Suggested transfers that settle the current balances. Check the entries before sending money.", {
   fill: COLORS.surfaceAlt,
   font: { color: COLORS.body, italic: true },
   wrapText: true,
@@ -581,7 +574,7 @@ summary.getRange("C23:C27").format.numberFormat = amountFormat;
 summary.getRange("A29:H30").merge();
 summary.getRange("A29").formulas = [[googleSheetsEdition
   ? `=IF($B$17<>"Ready: current positions balance to 0.00.","Fix the highlighted inputs before using the summary",IF(COUNTIF($G$5:$G$10,"<0")=0,"No settlement transfer is needed.",""))`
-  : `=IF($B$17<>"Ready: current positions balance to 0.00.","Settlement suggestions are unavailable until the current positions balance to 0.00.",IF(COUNTIF($G$5:$G$10,"<-0.01")=0,"No settlement transfer is needed.",""))`]];
+  : `=IF($B$17<>"Ready: current positions balance to 0.00.","Settlement suggestions are unavailable until the current positions balance to 0.00.",IF(COUNTIF($G$5:$G$10,"<0")=0,"No settlement transfer is needed.",""))`]];
 summary.getRange("A29:H30").format = { fill: COLORS.blueSoft, font: { bold: true, color: COLORS.ink }, wrapText: true, verticalAlignment: "center" };
 
 // Inspectable settlement engine. Each step applies one transfer and carries the six balances forward.
@@ -593,8 +586,8 @@ for (let step = 1; step <= 5; step += 1) {
   const row = 21 + step;
   const previous = row - 1;
   summary.getRange(`J${row}`).values = [[step]];
-  const negativeChoice = roommateSlots.map((index) => `IF(${col(14 + index)}${previous}<${googleSheetsEdition ? "0" : "-0.01"},$A${5 + index},`).join("") + '""' + ")".repeat(6);
-  const positiveChoice = roommateSlots.map((index) => `IF(${col(14 + index)}${previous}>${googleSheetsEdition ? "0" : "0.01"},$A${5 + index},`).join("") + '""' + ")".repeat(6);
+  const negativeChoice = roommateSlots.map((index) => `IF(${col(14 + index)}${previous}<0,$A${5 + index},`).join("") + '""' + ")".repeat(6);
+  const positiveChoice = roommateSlots.map((index) => `IF(${col(14 + index)}${previous}>0,$A${5 + index},`).join("") + '""' + ")".repeat(6);
   summary.getRange(`K${row}`).formulas = [[`=IF($B$17<>"Ready: current positions balance to 0.00.","",${negativeChoice})`]];
   summary.getRange(`L${row}`).formulas = [[`=IF($B$17<>"Ready: current positions balance to 0.00.","",${positiveChoice})`]];
   const debtorAmount = roommateSlots.map((index) => `IF($K${row}=$A${5 + index},-${col(14 + index)}${previous},`).join("") + "0" + ")".repeat(6);
@@ -603,9 +596,7 @@ for (let step = 1; step <= 5; step += 1) {
   roommateSlots.forEach((index) => {
     const stateCol = col(14 + index);
     const nameRow = 5 + index;
-    summary.getRange(`${stateCol}${row}`).formulas = [[googleSheetsEdition
-      ? `=IF(${stateCol}${previous}="","",ROUND(${stateCol}${previous}+IF($A${nameRow}=$K${row},$M${row},0)-IF($A${nameRow}=$L${row},$M${row},0),2))`
-      : `=IF(${stateCol}${previous}="","",${stateCol}${previous}+IF($A${nameRow}=$K${row},$M${row},0)-IF($A${nameRow}=$L${row},$M${row},0))`]];
+    summary.getRange(`${stateCol}${row}`).formulas = [[`=IF(${stateCol}${previous}="","",ROUND(${stateCol}${previous}+IF($A${nameRow}=$K${row},$M${row},0)-IF($A${nameRow}=$L${row},$M${row},0),2))`]];
   });
 }
 styleDataArea(summary.getRange("J21:S26"));
@@ -690,6 +681,7 @@ const sheetPreviewRanges = {
   Settings: "A1:D15",
 };
 
+workbook.recalculate();
 const keyInspection = await workbook.inspect({
   kind: "table",
   sheetId: "Example",

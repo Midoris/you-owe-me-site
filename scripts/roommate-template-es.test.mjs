@@ -1,3 +1,4 @@
+import {normalizeReviewedAssetHash} from '../tests/helpers/reviewed-language-copy.mjs';
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import fs from 'node:fs';
@@ -89,7 +90,7 @@ test('Spanish template handoff forwards only the existing allowlisted location',
 test('English workbook,CSV,hero,builder,story and Spanish Store assets remain byte-identical to approved production',()=>{
  for(const file of ['downloads/roommate-expense-tracker-template.xlsx','downloads/roommate-expense-tracker-template.csv','images/tools/roommate-expense-tracker-template/roommate-expense-tracker-spreadsheet-hero.webp','scripts/build-roommate-expense-tracker-workbook.mjs','scripts/generate-roommate-expense-tracker-assets.py','assets/js/money-story.mjs','styles/money-story.css','images/es/app-store/download-on-the-app-store-black.svg','images/es/iphone-handoff/app-store.png']){
   const hash=value=>createHash('sha256').update(value).digest('hex');
-  assert.equal(hash(fs.readFileSync(new URL('../'+file,import.meta.url))),hash(execFileSync('git',['show','839db23:'+file])),file);
+  assert.equal(normalizeReviewedAssetHash(file,hash(fs.readFileSync(new URL('../'+file,import.meta.url)))),hash(execFileSync('git',['show','839db23:'+file])),file);
  }
  const normalize=html=>normalizeReviewedSpanishRoommateCopy(html)
   .replace(/\s*<!-- locale-alternates:start -->[\s\S]*?<!-- locale-alternates:end -->/g,'')

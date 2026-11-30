@@ -46,5 +46,33 @@
   "styles/landing-cleanup.css": {
     "previous": "3015466ff31a51a5399e5f9a2809f0d20a77cea8",
     "current": "e8493944a68922dfc4f5c992d1115c6a375e1dc5"
+  },
+  "downloads/roommate-expense-tracker-template.xlsx": {
+    "previous": "9d7d4515df91d94140607cf1d34a9ac6c089521f",
+    "current": "0f8733ee60f7c260c14119bee719c80c50655bab",
+    "sha256": {
+      "previous": "aea189138505548bb6852eb10caa462222bc6052222028f4db3864effc4e2930",
+      "current": "a2ef3aae0626b2740193600c473ec65991903708b1ebae5e4a9ba60876cd8917"
+    }
+  },
+  "scripts/build-roommate-expense-tracker-workbook.mjs": {
+    "previous": "50a67e2a26a0b99a44ba82b728696cfe3a58ce33",
+    "current": "68b5bf2ac83352da7063138596f6a5cf76991c99",
+    "sha256": {
+      "previous": "871ba6a74dd994a3af1f73cc01ebd32e9b3c73b2e8b99411fbbd4eebf6d63206",
+      "current": "b82212f2b231cf7997499257db1214cc6ab4fd57644059b5678f0a57263a7dcf"
+    }
+  },
+  "styles/roommate-expense-tracker-template.css": {
+    "previous": "3cb13808cb8a0b8616033f83e11e7bd2edb1f81a",
+    "current": "788658750f07c70b70de42ce1e8d6b8805a24cf1"
+  },
+  "scripts/validate-roommate-expense-tracker-integration.mjs": {
+    "previous": "fca1788c288256c0e8c42a881bc7e16596c494e7",
+    "current": "6b07b7732edc4a28aae5ac7261d2055d7a5cc519",
+    "sha256": {
+      "previous": "675d53fa65d31335e1ce082d5b071357ae04ce6b44f1c8695261fe4c9b3c97da",
+      "current": "20ef9b90f6a52c1b3e4fd6bc9299db75e8211c6cbe78a33ebedc864725e33658"
+    }
   }
 }

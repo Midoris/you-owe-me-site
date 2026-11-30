@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {execFileSync} from 'node:child_process';
-import {normalizeReviewedSeoSource, normalizeReviewedHomeEditorialSource, normalizeReviewedKoreanMoneyOwedIntegration, normalizeReviewedAssetHash} from '../tests/helpers/reviewed-language-copy.mjs';
+import {normalizeReviewedRoommateEditorialSource, normalizeReviewedSeoSource, normalizeReviewedHomeEditorialSource, normalizeReviewedKoreanMoneyOwedIntegration, normalizeReviewedAssetHash} from '../tests/helpers/reviewed-language-copy.mjs';
 
 const read = file => readFileSync(new URL('../' + file, import.meta.url), 'utf8');
 const base = 'f051d9e90efba8a06c9713b3269d25de7452ae29';
@@ -13,7 +13,7 @@ test('editorial admissions reverse only unique literal fragments on the reviewed
   assert.deepEqual(Object.keys(admissions).sort(), [...allowed].sort());
   for (const [file, pairs] of Object.entries(admissions)) {
     assert.ok(allowed.has(file), file);
-    const current = read(file);
+    const current = normalizeReviewedRoommateEditorialSource(read(file), file);
     const previous = execFileSync('git', ['show', base + ':' + file], {encoding: 'utf8'});
     let restored = current;
     for (const [now, before] of pairs) {

@@ -9,6 +9,7 @@ import json
 import os
 import re
 import sys
+from decimal import Decimal
 from pathlib import Path
 from zipfile import ZipFile
 
@@ -59,20 +60,23 @@ CSV_HEADERS = [
 
 
 def settlement_transfers(names: list[str], positions: list[float], valid: bool = True):
-    if not valid or abs(sum(positions)) > 0.01:
+    cents = [Decimal(str(value)) * 100 for value in positions]
+    if not valid or any(value != value.to_integral_value() for value in cents):
         return None
-    balances = [round(value, 2) for value in positions]
+    balances = [int(value) for value in cents]
+    if sum(balances) != 0:
+        return None
     transfers = []
     for _ in range(max(0, len(names) - 1)):
-        debtor = next((index for index, value in enumerate(balances) if value < -0.01), None)
-        creditor = next((index for index, value in enumerate(balances) if value > 0.01), None)
+        debtor = next((index for index, value in enumerate(balances) if value < 0), None)
+        creditor = next((index for index, value in enumerate(balances) if value > 0), None)
         if debtor is None or creditor is None:
             break
-        amount = round(min(-balances[debtor], balances[creditor]), 2)
-        transfers.append((names[debtor], names[creditor], amount))
-        balances[debtor] = round(balances[debtor] + amount, 2)
-        balances[creditor] = round(balances[creditor] - amount, 2)
-    assert all(abs(value) <= 0.01 for value in balances), balances
+        amount = min(-balances[debtor], balances[creditor])
+        transfers.append((names[debtor], names[creditor], amount / 100))
+        balances[debtor] += amount
+        balances[creditor] -= amount
+    assert all(value == 0 for value in balances), balances
     return transfers
 
 
@@ -135,13 +139,22 @@ def validate_workbook() -> None:
     for state in [
         "Ready",
         "Choose at least one included roommate.",
-        "Choose who paid.",
-        "Enter an amount greater than 0.",
-        "Custom shares are short by ",
-        "Custom shares are over by ",
-        "Enter custom shares that add up to the expense amount.",
+        "Choose a named roommate who paid.",
+        "Enter a positive amount up to 9,999,999,999.99 with no more than two decimal places.",
+        "Custom shares must add up to the expense amount.",
+        "Custom shares must be numbers from 0 to 9,999,999,999.99",
     ]:
         assert state in check_formula
+    for column, included, custom in zip(range(20, 26), "GHIJKL", "MNOPQR"):
+        allocated = expenses.cell(5, column).value
+        assert 'IF($Z5<>"Ready"' in allocated
+        assert f'{included}5<>"Yes"' in allocated
+        assert f"{custom}5" in allocated
+        assert "QUOTIENT(ROUND($D5*100,0)" in allocated
+        assert "MOD(ROUND($D5*100,0)" in allocated
+        assert f'COUNTIF($G5:{included}5,"Yes")' in allocated
+    assert "ROUND($D5,2)<>$D5" in check_formula
+    assert "$D5>9999999999.99" in check_formula
 
     repayments = formulas["Repayments"]
     assert [repayments.cell(4, column).value for column in range(1, 7)] == [
@@ -158,10 +171,12 @@ def validate_workbook() -> None:
     for state in [
         "Ready",
         "Choose two different roommates.",
-        "Choose who sent and who received the repayment.",
-        "Enter an amount greater than 0.",
+        "Choose two named roommates for the repayment.",
+        "Enter a positive amount up to 9,999,999,999.99 with no more than two decimal places.",
     ]:
         assert state in repayment_formula
+    assert "ROUND($D5,2)<>$D5" in repayment_formula
+    assert "$D5>9999999999.99" in repayment_formula
 
     summary = formulas["Summary"]
     assert [summary.cell(4, column).value for column in range(1, 9)] == [
@@ -174,7 +189,11 @@ def validate_workbook() -> None:
         "Current position",
         "Status",
     ]
-    assert summary["G5"].value == "=IF(A5=\"\",\"\",B5+C5-D5+E5-F5)"
+    assert summary["G5"].value == '=IF(A5="","",ROUND(B5+C5-D5+E5-F5,2))'
+    assert 'ROUND(G5,2)=0,"Settled"' in summary["H5"].value
+    assert "<=0.01" not in summary["H5"].value
+    assert "N21<0" in summary["K22"].value
+    assert "N21>0" in summary["L22"].value
     assert all(values["Summary"].cell(row, 1).value in (None, "") for row in range(5, 11))
     assert all(summary.column_dimensions[column].hidden for column in "JKLMNOPQRS")
     record_formula = summary["B17"].value
@@ -242,6 +261,9 @@ def validate_workbook() -> None:
     ]
     assert settlement_transfers(["A", "B"], [10, -9]) is None
     assert settlement_transfers(["A", "B"], [10, -10], valid=False) is None
+    assert settlement_transfers(["A", "B"], [.01, -.01]) == [("B", "A", .01)]
+    assert settlement_transfers(["A", "B"], [.01, 0]) is None
+    assert settlement_transfers(["A", "B"], [.001, -.001]) is None
 
 
 def validate_csv() -> None:
@@ -272,7 +294,8 @@ def validate_page() -> None:
     assert "roommate-expense-tracker-spreadsheet-hero.webp" in html
     assert "Roommate expense tracker spreadsheet with shared bills, repayments, and a monthly settle-up summary." in html
     for filename in ["roommate-expense-tracker-template.xlsx", "roommate-expense-tracker-template.csv"]:
-        links = re.findall(rf'<a\b[^>]*href="[^"]*{re.escape(filename)}"[^>]*>', html, re.I | re.S)
+        version = r"(?:\?v=editorial20261130-5)?" if filename.endswith(".xlsx") else ""
+        links = re.findall(rf'<a\b[^>]*href="/downloads/{re.escape(filename)}{version}"[^>]*>', html, re.I | re.S)
         assert links, filename
         assert all("download" in link for link in links), filename
     sheets_copy_url = "https://docs.google.com/spreadsheets/d/1KZc83lodHIoj59chDqy2cgADRiScW4FrPBRwatUrekQ/copy"

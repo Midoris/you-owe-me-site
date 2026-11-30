@@ -1,3 +1,4 @@
+import {normalizeReviewedAssetHash} from '../tests/helpers/reviewed-language-copy.mjs';
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import fs from 'node:fs';
@@ -93,7 +94,7 @@ test('Arabic template handoff forwards only the existing allowlisted location',(
 test('English workbook,CSV,hero,builder,story and Arabic Store assets remain byte-identical to approved production',()=>{
  for(const file of ['downloads/roommate-expense-tracker-template.xlsx','downloads/roommate-expense-tracker-template.csv','images/tools/roommate-expense-tracker-template/roommate-expense-tracker-spreadsheet-hero.webp','scripts/build-roommate-expense-tracker-workbook.mjs','scripts/generate-roommate-expense-tracker-assets.py','assets/js/money-story.mjs','styles/money-story.css','images/es/app-store/download-on-the-app-store-black.svg','images/es/iphone-handoff/app-store.png','downloads/es/plantilla-gastos-piso-compartido.xlsx','downloads/es/plantilla-gastos-piso-compartido.csv','images/es/tools/plantilla-gastos-piso-compartido/plantilla-gastos-piso-compartido-hero.webp','images/de/app-store/download-on-the-app-store-black.svg','images/de/iphone-handoff/app-store.png','downloads/de/wg-kasse-vorlage.xlsx','downloads/de/wg-kasse-vorlage.csv','images/de/tools/wg-kasse-vorlage/wg-kasse-vorlage-hero.webp','images/ar/app-store/download-on-the-app-store-black.svg','images/ar/iphone-handoff/app-store.png']){
   const hash=value=>createHash('sha256').update(value).digest('hex');
-  assert.equal(hash(fs.readFileSync(new URL('../'+file,import.meta.url))),hash(execFileSync('git',['show','5d543c6:'+file])),file);
+  assert.equal(normalizeReviewedAssetHash(file,hash(fs.readFileSync(new URL('../'+file,import.meta.url)))),hash(execFileSync('git',['show','5d543c6:'+file])),file);
  }
  const normalize=html=>normalizeReviewedArabicRoommateCopy(html)
   .replace(/\s*<!-- locale-alternates:start -->[\s\S]*?<!-- locale-alternates:end -->/g,'')
