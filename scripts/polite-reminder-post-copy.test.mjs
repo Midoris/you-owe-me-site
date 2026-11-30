@@ -59,7 +59,8 @@ test("the old bridge is replaced by one initially visible tracking prompt after 
   assert.match(prompt, /aria-labelledby="polite-reminder-post-copy-title"/);
   assert.match(prompt, />After the reminder</);
   assert.match(prompt, />Know what’s left after each repayment<\/h3>/);
-  assert.match(prompt, /Lent \$120 and received \$40 back\? Record the payment in You Owe Me and keep the remaining \$80 beside the repayment history\. Add a reminder for the next follow-up\. Start a new record in the app; your message is not imported\./);
+  assert.match(prompt, /Record the amount and each repayment in You Owe Me on iPhone\. Add a reminder for your next follow-up\./);
+  assert.match(prompt, /Start a new record in the app; your message is not imported\./);
   assert.match(styles, /polite-reminder-post-copy\[hidden\]\s*\{\s*display:\s*none/);
 });
 
@@ -95,7 +96,7 @@ test("the page uses explicit eligibility and preserves one language-support anch
 
 test("the page-only controller is loaded after the shared copy script and is not loaded elsewhere", async () => {
   const sharedScriptIndex = page.indexOf('/scripts/repayment-reminder-text-examples.js');
-  const controllerIndex = page.indexOf('/scripts/polite-reminder-post-copy.js?v=organic-handoff-20261002');
+  const controllerIndex = page.indexOf('/scripts/polite-reminder-post-copy.js?v=editorial20261130-2');
 
   assert.ok(sharedScriptIndex >= 0 && controllerIndex > sharedScriptIndex);
   assert.ok(controllerIndex < page.indexOf('/scripts/analytics.js'));
@@ -120,7 +121,7 @@ test("the controller consumes only successful copy events and moves the existing
   assert.match(controller, /detail\.page !== targetPage/);
   assert.match(controller, /card\.hasAttribute\("data-post-copy-app-eligible"\)/);
   assert.match(controller, /promptHome\.appendChild\(postCopyPrompt\)/);
-  assert.match(controller, /button\.insertAdjacentElement\("afterend", postCopyPrompt\)/);
+  assert.match(controller, /card\.insertAdjacentElement\("afterend", postCopyPrompt\)/);
   assert.doesNotMatch(controller, /postCopyPrompt\.hidden = true/);
   assert.doesNotMatch(controller, /cloneNode|innerHTML|insertAdjacentHTML|navigator\.clipboard|copyText\(|addEventListener\("click"/);
 });
@@ -139,10 +140,10 @@ test("existing analytics and copy contracts remain intact", () => {
 test("search-facing article metadata preserves canonical and dates with approved copy", () => {
   assert.match(page, /<link rel="canonical" href="https:\/\/you-owe-me\.com\/blog\/how-to-remind-someone-they-owe-you-money-politely\/" \/>/);
   assert.match(page, /name="description"[\s\S]*Copy polite texts to ask for money back: friendly reminders, overdue repayments and partial payments\./);
-  assert.match(page, /"dateModified": "2026-10-27"/);
-  assert.match(page, /article:modified_time" content="2026-10-27T00:00:00\+07:00"/);
-  assert.match(page, /Updated <time datetime="2026-10-27">October 27, 2026<\/time>/);
-  assert.match(page, /href="\/styles\/polite-money-reminder-answer\.css\?v=partial-continuation-20261130-1"/);
+  assert.match(page, /"dateModified": "2026-11-30"/);
+  assert.match(page, /article:modified_time" content="2026-11-30T00:00:00\+07:00"/);
+  assert.match(page, /Updated <time datetime="2026-11-30">November 30, 2026<\/time>/);
+  assert.match(page, /href="\/styles\/polite-money-reminder-answer\.css\?v=editorial20261130-2"/);
 });
 
 
@@ -155,9 +156,9 @@ test("tracking stays visible and one prompt moves only for repayment copies", ()
     return {
       getAttribute: () => id,
       hasAttribute: () => eligible,
+      insertAdjacentElement(where, node) { assert.equal(where, "afterend"); node.location = id; },
       querySelector: () => ({
         getAttribute: () => buttonId,
-        insertAdjacentElement(where, node) { assert.equal(where, "afterend"); node.location = id; },
       }),
     };
   }

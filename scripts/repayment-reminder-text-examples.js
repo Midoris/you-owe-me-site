@@ -109,20 +109,21 @@
 
         if (!message) return;
 
+        var feedback = card.querySelector("[data-copy-feedback]") || status;
         var originalText = button.textContent;
         var textToCopy = message.textContent.trim();
 
         copyText(textToCopy).then(function () {
           button.textContent = "Copied";
-          if (status) status.textContent = "Copied " + (card.querySelector("h3") ? card.querySelector("h3").textContent : "message") + ".";
+          if (feedback) feedback.textContent = "Copied " + (card.querySelector("h3") ? card.querySelector("h3").textContent : "message") + ".";
           trackTemplateCopy(card);
 
           window.setTimeout(function () {
             button.textContent = originalText;
-            if (status) status.textContent = "";
+            if (feedback) feedback.textContent = "";
           }, 1800);
         }).catch(function () {
-          if (status) status.textContent = "Copy did not work. Select the message text and copy it manually.";
+          if (feedback) feedback.textContent = "Copy did not work. Select the message text and copy it manually.";
         });
       });
     });

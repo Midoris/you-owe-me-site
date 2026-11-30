@@ -47,7 +47,7 @@
       var button = card.querySelector("[data-copy-template]");
       if (!button || button.getAttribute("data-copy-template") !== detail.template_id) return;
 
-      button.insertAdjacentElement("afterend", postCopyPrompt);
+      card.insertAdjacentElement("afterend", postCopyPrompt);
       if (eyebrow) eyebrow.textContent = "Reminder copied";
     }
 

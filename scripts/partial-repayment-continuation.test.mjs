@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { parseStaticPage } from '../tests/helpers/static-dom.mjs';
 import { pageRuntime } from '../tests/helpers/additional-page-runtime.mjs';
-import { normalizeReviewedSeoSource } from '../tests/helpers/reviewed-language-copy.mjs';
+import { normalizeReviewedSeoSource, normalizeReviewedReminderEditorialSource } from '../tests/helpers/reviewed-language-copy.mjs';
 
 const base = '6fa28c172e835cf894b7417550caf7f0f5ca3e33';
 const read = path => readFileSync(new URL('../' + path, import.meta.url), 'utf8');
@@ -12,7 +12,7 @@ const old = path => execFileSync('git', ['show', base + ':' + path], { encoding:
 const articlePath = 'blog/how-to-remind-someone-they-owe-you-money-politely/index.html';
 const toolPath = 'tools/partial-repayment-calculator/index.html';
 const scriptPath = 'scripts/partial-repayment-calculator.js';
-const article = read(articlePath), tool = read(toolPath), script = read(scriptPath);
+const article = normalizeReviewedReminderEditorialSource(read(articlePath), articlePath), tool = read(toolPath), script = read(scriptPath);
 const cardSelector = '[data-template-id="partial-repayment-reminder"]';
 const route = '/tools/partial-repayment-calculator/#partial-repayment-calculator';
 const attrs = n => [...n.attributes];
@@ -111,7 +111,7 @@ test('literal admissions reverse exactly this diff and keep unrelated edits obse
   const fixture = JSON.parse(read('tests/fixtures/partial-repayment-continuation-reviewed-admissions.json'));
   assert.equal(Object.keys(fixture).length, 5);
   for (const [file, edits] of Object.entries(fixture)) {
-    const current = read(file); let restored = current;
+    const current = read(file); let restored = normalizeReviewedReminderEditorialSource(current, file);
     for (const [now, previous] of edits) {
       assert.equal(restored.split(now).length - 1, 1, file);
       restored = restored.replace(now, previous);

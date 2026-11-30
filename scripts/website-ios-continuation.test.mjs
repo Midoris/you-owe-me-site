@@ -62,8 +62,8 @@ test("reminder containment requires its unique document class and leaves other a
   assert.match(reminder, /<html lang="en" class="polite-reminder-document">/);
   const rules = [...reminderStyles.replace(/\/\*[\s\S]*?\*\//g, "").matchAll(/([^{}]+)\{([^{}]*)\}/g)]
     .filter(match => match[1].includes("html.polite-reminder-document"));
-  // Three containment rules plus three document-scoped partial-calculator action rules.
-  assert.equal(rules.length, 6);
+  // Six accepted containment/action rules plus31 reminder-only editorial layout rules.
+  assert.equal(rules.length, 37);
   for (const rule of rules) {
     for (const selector of rule[1].split(",")) assert.ok(selector.trim().startsWith("html.polite-reminder-document"));
   }
@@ -145,7 +145,8 @@ test("real successful reminder copies move the same prompt; gift/help restore it
     assert.equal(document.activeElement, button);
     assert.equal(document.querySelectorAll("[data-post-copy-app-prompt]").length, 1);
     assert.equal(document.querySelector("[data-post-copy-app-prompt]"), prompt);
-    assert.equal(prompt.parentNode, id.startsWith("promised-") ? home : button.parentNode);
+    assert.equal(prompt.parentNode, id.startsWith("promised-") ? home : button.parentNode.parentNode);
+    if (!id.startsWith("promised-")) assert.equal(prompt.parentNode.children.indexOf(prompt), prompt.parentNode.children.indexOf(button.parentNode) + 1);
     assert.equal(prompt.querySelector("[data-reminder-tracking-eyebrow]").textContent, id.startsWith("promised-") ? "After the reminder" : "Reminder copied");
   }
   assert.equal(copied.length, 5); assert.equal(events.length, 5);
