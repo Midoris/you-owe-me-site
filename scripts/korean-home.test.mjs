@@ -19,8 +19,8 @@ test('Korean discovery contains only completed home and app solution and exact f
  assert.equal(siteLocales.find(l=>l.code==='pl').pages.length,4);
  const nav=d.querySelectorAll('.site-locale-section');assert.equal(nav.length,1);assert.deepEqual(nav[0].querySelectorAll('a').map(n=>n.getAttribute('href')),['/ko/','/ko/solutions/app-to-track-money-owed/']);assert.equal(nav[0].querySelector('a').getAttribute('aria-current'),'page');assert.equal((page.match(/<!-- korean-section:start -->/g)||[]).length,1);
  assert.equal(renderLocaleHtml(page,'/','ko'),page);assert.equal(renderLocaleDiscovery(read('llms.txt')),read('llms.txt'));
- const entry=contentRegistry.find(p=>p.url==='/ko/');assert.equal(contentRegistry.length,152);for(const key of ['primaryAudience','problemSolved','useWhen','primaryCta','nextStep'])assert.equal(entry[key],koreanPages[0].registry[key]);assert.equal(entry.primaryAudience,koreanShared.primaryAudience);assert.equal(entry.appStoreCpp,'general');
- assert.equal((read('sitemap.xml').match(/<loc>/g)||[]).length,147);
+ const entry=contentRegistry.find(p=>p.url==='/ko/');assert.equal(contentRegistry.length,153);for(const key of ['primaryAudience','problemSolved','useWhen','primaryCta','nextStep'])assert.equal(entry[key],koreanPages[0].registry[key]);assert.equal(entry.primaryAudience,koreanShared.primaryAudience);assert.equal(entry.appStoreCpp,'general');
+ assert.equal((read('sitemap.xml').match(/<loc>/g)||[]).length,148);
 });
 
 test('Korean active page preserves sixteen source sections and honest English-only content links',()=>{

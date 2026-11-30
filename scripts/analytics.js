@@ -18,7 +18,7 @@ import {
   setUserProperties,
 } from "https://www.gstatic.com/firebasejs/12.10.0/firebase-analytics.js";
 import { createAppStoreCtaViewTracker } from "./app-store-cta-view-tracker.mjs";
-import { bindIphoneHandoffAnalytics } from "./iphone-handoff-analytics-bridge.mjs?v=plrepayment20261106";
+import { bindIphoneHandoffAnalytics } from "./iphone-handoff-analytics-bridge.mjs?v=coparent20261130";
 
 const APP_STORE_HOST_MATCH = "apps.apple.com";
 const APP_STORE_ID_MATCH = "id1147058670";
@@ -126,6 +126,7 @@ const PAGE_METADATA = {
   "/tools/repayment-receipt-generator/": { page_type: "tool", cluster: "money_owed_followups", app_store_cpp: "money_owed_followups" },
   "/tools/temporary-financial-support-record-template/": { page_type: "tool", cluster: "temporary_financial_support", app_store_cpp: "temporary_support" },
   "/tools/family-reimbursement-tracker-template/": { page_type: "tool", cluster: "family_reimbursements", app_store_cpp: "family_reimbursements" },
+  "/tools/co-parent-expense-reimbursement-tracker/": { page_type: "tool", cluster: "family_reimbursements", app_store_cpp: "family_reimbursements" },
   "/compare/best-way-to-track-ious-between-people/": { page_type: "comparison", cluster: "money_owed_followups", app_store_cpp: "money_owed_followups" },
   "/compare/splitwise-alternative/": { page_type: "comparison", cluster: "group_paybacks", app_store_cpp: "group_paybacks" },
   "/compare/spreadsheet-vs-app-for-tracking-money-owed/": { page_type: "comparison", cluster: "money_owed_followups", app_store_cpp: "money_owed_followups" },
@@ -443,7 +444,7 @@ function getAppStoreButtonVariant(link) {
 
 function getAppStoreCtaSurface(link) {
   if (link.closest('[data-module="best-next-step"]')) return "best_next_step";
-  if (link.closest(".lt-toolsHero") || link.closest(".lt-detailHero") || link.closest(".lt-hero")) return "hero";
+  if (link.closest(".lt-toolsHero") || link.closest(".lt-detailHero") || link.closest(".lt-hero") || link.closest(".cp-hero")) return "hero";
   if (link.closest("footer") || link.closest("#footer")) return "footer";
   if (link.closest(".lt-finalCta") || link.closest(".lt-bottomCta")) return "final_cta";
   if (link.closest("#main")) return "inline";

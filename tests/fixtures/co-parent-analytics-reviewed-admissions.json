@@ -1,0 +1,22 @@
+{
+  "scripts/analytics.js": [
+    [
+      "  \"/tools/co-parent-expense-reimbursement-tracker/\": { page_type: \"tool\", cluster: \"family_reimbursements\", app_store_cpp: \"family_reimbursements\" },\n",
+      ""
+    ],
+    [
+      "  if (link.closest(\".lt-toolsHero\") || link.closest(\".lt-detailHero\") || link.closest(\".lt-hero\") || link.closest(\".cp-hero\")) return \"hero\";",
+      "  if (link.closest(\".lt-toolsHero\") || link.closest(\".lt-detailHero\") || link.closest(\".lt-hero\")) return \"hero\";"
+    ],
+    [
+      "./iphone-handoff-analytics-bridge.mjs?v=coparent20261130",
+      "./iphone-handoff-analytics-bridge.mjs?v=plrepayment20261106"
+    ]
+  ],
+  "scripts/iphone-handoff-analytics-bridge.mjs": [
+    [
+      "  \"co_parent_tracker_iphone_handoff\",\n",
+      ""
+    ]
+  ]
+}
