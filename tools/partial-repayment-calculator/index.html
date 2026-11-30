@@ -165,7 +165,7 @@
     <link rel="stylesheet" href="../../styles/site-nav.css" />
     <link rel="stylesheet" href="../../styles/tools.css" />
     <link rel="stylesheet" href="../../styles/best-next-step.css" />
-    <link rel="stylesheet" href="../../styles/partial-repayment-calculator.css" />
+    <link rel="stylesheet" href="../../styles/partial-repayment-calculator.css?v=partial-continuation-20261130-1" />
     <link rel="stylesheet" href="/styles/app-language-support.css" />
       <link rel="stylesheet" href="/styles/loan-import-entry.css?v=20260925-mobile-layout-1" />
   </head>
@@ -259,7 +259,7 @@
           </div>
           <!-- loan-import-offer:end -->
 
-          <section class="lt-toolsSection prc-tool-section" id="partial-repayment-calculator" aria-labelledby="partial-repayment-calculator-title">
+          <section class="lt-toolsSection prc-tool-section" id="partial-repayment-calculator" tabindex="-1" aria-labelledby="partial-repayment-calculator-title">
             <div class="prc-tool-shell">
               <div class="prc-tool-heading">
                 <div>
@@ -445,11 +445,47 @@
 
                 <div class="prc-result-note" data-result-note aria-live="polite"></div>
 
+                <section class="prc-copy-panel" aria-labelledby="prc-copy-title">
+                  <div class="prc-copy-heading">
+                    <div>
+                      <h3 id="prc-copy-title">Copy your update</h3>
+                      <p>Copy a short message, a repayment history summary, or a note for your You Owe Me record.</p>
+                    </div>
+                    <span class="prc-copy-status" aria-live="polite" data-copy-status></span>
+                  </div>
+                  <div class="prc-output-grid">
+                    <article class="prc-output-card">
+                      <p class="prc-remaining-label">Remaining balance</p>
+                      <strong class="prc-remaining-amount" data-summary="remaining">&mdash;</strong>
+                      <h4>Short update message</h4>
+                      <p class="prc-output-text" data-output="message">Add a valid calculation to create a copyable update message.</p>
+                      <button type="button" class="prc-copy-button" data-copy-output="message" aria-label="Copy short update message" disabled>Copy message</button>
+                      <div class="prc-result-app" data-result-app hidden>
+                        <p>Track future repayments and what’s still owed in You Owe Me.</p>
+                        <a
+                          href="https://apps.apple.com/us/app/loan-tracker-you-owe-me/id1147058670?ppid=0ad25f49-9026-4d8b-99ea-9581a98702db&amp;pt=117888502&amp;ct=website_cta&amp;mt=8"
+                          class="lt-appStoreBtn"
+                          aria-label="Download You Owe Me on the App Store for tracking repayments and reminders"
+                        >
+                          <span class="sr-only">Download You Owe Me on the App Store</span>
+                          <img src="https://tools.applemediaservices.com/api/badges/download-on-the-app-store/black/en-us?size=250x83" alt="Download You Owe Me on the App Store" width="250" height="83" />
+                        </a>
+                      </div>
+                    </article>
+                    <article class="prc-output-card">
+                      <h4>Repayment history summary</h4>
+                      <pre class="prc-output-pre" data-output="summary">Add repayments to create a summary.</pre>
+                      <button type="button" class="prc-copy-button" data-copy-output="summary" aria-label="Copy repayment history summary" disabled>Copy summary</button>
+                    </article>
+                    <article class="prc-output-card">
+                      <h4>You Owe Me record note</h4>
+                      <p class="prc-output-text" data-output="record">Add a valid calculation to create a record note.</p>
+                      <button type="button" class="prc-copy-button" data-copy-output="record" aria-label="Copy You Owe Me record note" disabled>Copy record note</button>
+                    </article>
+                  </div>
+                </section>
+
                 <div class="prc-summary-grid">
-                  <article class="prc-summary-card">
-                    <p>Remaining balance</p>
-                    <strong data-summary="remaining">&mdash;</strong>
-                  </article>
                   <article class="prc-summary-card">
                     <p>Total repaid</p>
                     <strong data-summary="totalRepaid">&mdash;</strong>
@@ -492,33 +528,6 @@
                     </tbody>
                   </table>
                 </div>
-
-                <section class="prc-copy-panel" aria-labelledby="prc-copy-title">
-                  <div class="prc-copy-heading">
-                    <div>
-                      <h3 id="prc-copy-title">Copy your update</h3>
-                      <p>Copy a short message, a repayment history summary, or a note for your You Owe Me record.</p>
-                    </div>
-                    <span class="prc-copy-status" aria-live="polite" data-copy-status></span>
-                  </div>
-                  <div class="prc-output-grid">
-                    <article class="prc-output-card">
-                      <h4>Short update message</h4>
-                      <p class="prc-output-text" data-output="message">Add a valid calculation to create a copyable update message.</p>
-                      <button type="button" class="prc-copy-button" data-copy-output="message" aria-label="Copy short update message" disabled>Copy message</button>
-                    </article>
-                    <article class="prc-output-card">
-                      <h4>Repayment history summary</h4>
-                      <pre class="prc-output-pre" data-output="summary">Add repayments to create a summary.</pre>
-                      <button type="button" class="prc-copy-button" data-copy-output="summary" aria-label="Copy repayment history summary" disabled>Copy summary</button>
-                    </article>
-                    <article class="prc-output-card">
-                      <h4>You Owe Me record note</h4>
-                      <p class="prc-output-text" data-output="record">Add a valid calculation to create a record note.</p>
-                      <button type="button" class="prc-copy-button" data-copy-output="record" aria-label="Copy You Owe Me record note" disabled>Copy record note</button>
-                    </article>
-                  </div>
-                </section>
               </section>
             </div>
           </section>
@@ -656,16 +665,6 @@
               </ul>
               <p class="prc-muted">Download You Owe Me to track partial repayments and remaining balances.</p>
             </div>
-            <div class="prc-app-actions">
-              <a
-                href="https://apps.apple.com/us/app/loan-tracker-you-owe-me/id1147058670?ppid=0ad25f49-9026-4d8b-99ea-9581a98702db&amp;pt=117888502&amp;ct=website_cta&amp;mt=8"
-                class="lt-appStoreBtn"
-                aria-label="Download You Owe Me on the App Store for tracking repayments and reminders"
-              >
-                <span class="sr-only">Download You Owe Me on the App Store</span>
-                <img src="https://tools.applemediaservices.com/api/badges/download-on-the-app-store/black/en-us?size=250x83" alt="Download You Owe Me on the App Store" width="250" height="83" />
-              </a>
-            </div>
           </section>
 
           <section class="lt-toolsSection prc-content-section">
@@ -782,7 +781,7 @@
     <script src="../../assets/js/util.js"></script>
     <script src="../../assets/js/main.js?v=kohome20261106"></script>
     <script type="module" src="../../scripts/analytics.js?v=komoney20261106"></script>
-    <script src="../../scripts/partial-repayment-calculator.js"></script>
+    <script src="../../scripts/partial-repayment-calculator.js?v=partial-continuation-20261130-1"></script>
     <script src="/scripts/app-language-support.js?v=kohome20261106"></script>
       <script type="module" src="/scripts/loan-import-entry.mjs?v=20261018-review1"></script>
   </body>

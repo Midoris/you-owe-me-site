@@ -481,6 +481,7 @@
 
   function renderEmptyState() {
     hasRenderedResult = false;
+    if (els.resultApp) els.resultApp.hidden = true;
     lastOutput = {
       message: "",
       summary: "",
@@ -563,6 +564,7 @@
     var recordNote = buildRecordNote(state, result);
 
     hasRenderedResult = true;
+    if (els.resultApp) els.resultApp.hidden = result.amountStillOpenCents <= 0;
     lastOutput.message = shortMessage;
     lastOutput.summary = historySummary;
     lastOutput.record = recordNote;
@@ -781,7 +783,12 @@
 
   function fallbackCopyText(text) {
     return new Promise(function (resolve, reject) {
+      var activeElement = root.document.activeElement;
       var textarea = root.document.createElement("textarea");
+      function cleanup() {
+        if (textarea.parentNode) textarea.parentNode.removeChild(textarea);
+        if (activeElement && root.document.contains(activeElement)) activeElement.focus({ preventScroll: true });
+      }
       textarea.value = text;
       textarea.setAttribute("readonly", "");
       textarea.style.position = "fixed";
@@ -792,14 +799,14 @@
 
       try {
         if (root.document.execCommand("copy")) {
-          root.document.body.removeChild(textarea);
+          cleanup();
           resolve();
           return;
         }
-        root.document.body.removeChild(textarea);
+        cleanup();
         reject(new Error("Copy command failed"));
       } catch (error) {
-        root.document.body.removeChild(textarea);
+        cleanup();
         reject(error);
       }
     });
@@ -912,6 +919,7 @@
         formStatus: root.document.querySelector("[data-form-status]"),
         results: byId("partial-repayment-results"),
         resultNote: root.document.querySelector("[data-result-note]"),
+        resultApp: root.document.querySelector("[data-result-app]"),
         overpaymentCard: root.document.querySelector("[data-overpayment-card]"),
         progressLabel: root.document.querySelector("[data-progress-label]"),
         progressBar: root.document.querySelector("[data-progress-bar]"),

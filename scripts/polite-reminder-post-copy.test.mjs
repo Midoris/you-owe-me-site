@@ -142,7 +142,7 @@ test("search-facing article metadata preserves canonical and dates with approved
   assert.match(page, /"dateModified": "2026-10-27"/);
   assert.match(page, /article:modified_time" content="2026-10-27T00:00:00\+07:00"/);
   assert.match(page, /Updated <time datetime="2026-10-27">October 27, 2026<\/time>/);
-  assert.match(page, /href="\/styles\/polite-money-reminder-answer\.css\?v=conversion-continuation-20261011-2"/);
+  assert.match(page, /href="\/styles\/polite-money-reminder-answer\.css\?v=partial-continuation-20261130-1"/);
 });
 
 

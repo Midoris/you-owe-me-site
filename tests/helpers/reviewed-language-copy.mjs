@@ -5,6 +5,7 @@ function readSeoAdmissions(change) {
 }
 
 const seoAdmissions = [
+  readSeoAdmissions("partial-repayment-continuation"),
   readSeoAdmissions("personal-loan-sample-repayment"),
   readSeoAdmissions("shared-repayment-proposals"),
   readSeoAdmissions("portuguese-split-example-protection"),

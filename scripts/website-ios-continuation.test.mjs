@@ -62,7 +62,8 @@ test("reminder containment requires its unique document class and leaves other a
   assert.match(reminder, /<html lang="en" class="polite-reminder-document">/);
   const rules = [...reminderStyles.replace(/\/\*[\s\S]*?\*\//g, "").matchAll(/([^{}]+)\{([^{}]*)\}/g)]
     .filter(match => match[1].includes("html.polite-reminder-document"));
-  assert.equal(rules.length, 3);
+  // Three containment rules plus three document-scoped partial-calculator action rules.
+  assert.equal(rules.length, 6);
   for (const rule of rules) {
     for (const selector of rule[1].split(",")) assert.ok(selector.trim().startsWith("html.polite-reminder-document"));
   }

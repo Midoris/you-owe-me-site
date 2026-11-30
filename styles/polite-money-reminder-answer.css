@@ -300,6 +300,33 @@ body.blog-page.polite-reminder-answer-page article.post.featured .faq-section p 
   max-width: none;
 }
 
+/* Only the partial-repayment card on the English reminder page uses this action. */
+html.polite-reminder-document [data-template-id="partial-repayment-reminder"] > .copy-button {
+  min-height: 44px;
+  margin-top: 0;
+}
+
+html.polite-reminder-document .template-card__calculator-link {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: auto;
+  margin-bottom: 0.5rem;
+  padding: 0.4rem 0;
+  font-size: 0.95rem;
+  border-bottom: 1px solid currentColor;
+  color: #355428;
+  font-weight: 700;
+  line-height: 1.3;
+  text-decoration: none;
+}
+
+html.polite-reminder-document .template-card__calculator-link:focus-visible {
+  outline: 3px solid rgba(53, 84, 40, 0.32);
+  outline-offset: 3px;
+}
+
 body.polite-reminder-answer-page .template-card__message {
   overflow-wrap: anywhere;
 }

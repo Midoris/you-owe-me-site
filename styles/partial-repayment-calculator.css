@@ -108,6 +108,25 @@ body.partial-repayment-calculator-page #main article.post.featured header.major 
   scroll-margin-top: 1rem;
 }
 
+/* Native form entry stays below the mobile menu and iPhone safe area. */
+#partial-repayment-calculator,
+#partial-repayment-results {
+  scroll-margin-top: calc(4rem + env(safe-area-inset-top, 0px));
+}
+
+#partial-repayment-calculator:focus-visible {
+  outline: 3px solid rgba(53, 84, 40, 0.32);
+  outline-offset: 3px;
+}
+
+.prc-result-app[hidden] { display: none; }
+.prc-result-app { margin-top: 1rem; }
+.prc-result-app p { margin: 0 0 0.65rem; font-size: 0.95rem; line-height: 1.5; }
+.prc-result-app .lt-appStoreBtn { width: min(190px, 100%); }
+.prc-remaining-label { margin: 0 0 0.35rem; font-weight: 800; }
+.prc-remaining-amount { color: #18212b; font-size: 2rem; line-height: 1.2; margin-bottom: 1rem; }
+.prc-copy-panel [data-copy-output="message"] { min-height: 44px; }
+
 .prc-tool-shell {
   display: grid;
   gap: 1.15rem;
@@ -424,7 +443,8 @@ body.partial-repayment-calculator-page #main article.post.featured header.major 
 .prc-secondary-button:focus-visible,
 .prc-copy-button:focus-visible,
 .prc-icon-button:focus-visible,
-.prc-app-cta .lt-appStoreBtn:focus-visible {
+.prc-app-cta .lt-appStoreBtn:focus-visible,
+.prc-result-app .lt-appStoreBtn:focus-visible {
   outline: 3px solid rgba(53, 84, 40, 0.28) !important;
   outline-offset: 2px;
 }
@@ -493,7 +513,8 @@ body.partial-repayment-calculator-page #main article.post.featured header.major 
 }
 
 .prc-summary-grid {
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  margin-top: 1.15rem;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 
 .prc-summary-card {
