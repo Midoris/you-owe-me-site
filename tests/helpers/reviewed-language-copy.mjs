@@ -4,6 +4,7 @@ function readSeoAdmissions(change) {
   return JSON.parse(fs.readFileSync(new URL(`../fixtures/${change}-reviewed-admissions.json`, import.meta.url), "utf8"));
 }
 
+const moneyOwedEditorialAdmissions = readSeoAdmissions("money-owed-editorial");
 const paybackEditorialAdmissions = readSeoAdmissions("payback-editorial");
 const politeNoEditorialAdmissions = readSeoAdmissions("polite-no-editorial");
 const roommateEditorialAdmissions = readSeoAdmissions("roommate-editorial");
@@ -12,6 +13,7 @@ const borrowEditorialAdmissions = readSeoAdmissions("borrow-editorial");
 const reminderEditorialAdmissions = readSeoAdmissions("reminder-editorial");
 const splitEditorialAdmissions = readSeoAdmissions("split-editorial");
 const seoAdmissions = [
+  moneyOwedEditorialAdmissions,
   paybackEditorialAdmissions,
   politeNoEditorialAdmissions,
   roommateEditorialAdmissions,
@@ -45,8 +47,23 @@ const seoAdmissions = [
   readSeoAdmissions("borrowing-pdf"),
 ];
 
+// Exact approved English money-owed page, scoped CSS and target metadata only.
+export function normalizeReviewedMoneyOwedEditorialSource(source, file) {
+  const bytes = Buffer.isBuffer(source);
+  const original = bytes ? source.toString("utf8") : source;
+  let text = original;
+  for (const [current, previous] of moneyOwedEditorialAdmissions[file] || []) {
+    const offset = text.indexOf(current);
+    if (offset !== -1 && offset === text.lastIndexOf(current)) {
+      text = text.slice(0, offset) + previous + text.slice(offset + current.length);
+    }
+  }
+  return text === original ? source : bytes ? Buffer.from(text) : text;
+}
+
 // Exact first-request page, targeted metadata and standard handoff integration only.
 export function normalizeReviewedPaybackEditorialSource(source, file) {
+  source = normalizeReviewedMoneyOwedEditorialSource(source, file);
   const bytes = Buffer.isBuffer(source);
   const original = bytes ? source.toString("utf8") : source;
   let text = original;

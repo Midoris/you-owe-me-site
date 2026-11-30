@@ -1730,7 +1730,7 @@ export const contentRegistry = [
     relatedSolutions: ["/solutions/temporary-financial-support-tracker/", "/solutions/personal-loan-repayment-tracker/", "/solutions/shared-expense-tracker/", "/solutions/family-reimbursement-tracker/"],
     appStoreCpp: "money-owed-followups",
     tags: ["money-owed", "iou", "repayments", "running-balance", "simple-app", "who-owes-me", "money-owed-tracker", "spreadsheets", "personal-loan-repayments"],
-    updated: "2026-10-30",
+    updated: "2026-11-30",
     status: "live",
     priority: "core",
     primaryCta: "Download You Owe Me",
@@ -1741,12 +1741,12 @@ export const contentRegistry = [
       placement: "after-hero",
       template: "custom",
       heading: "Start with the part that is unclear",
-      intro: "If the balance is simple, a message may be enough. If the balance changes, You Owe Me helps keep the amount, history, repayments, and next message clear.",
+      intro: "Check an amount, prepare a message, or keep an ongoing record.",
       steps: [
         {
           label: "Calculate",
           title: "Calculate a changing balance",
-          description: "Use this if expenses and repayments happened over time and you need the current amount.",
+          description: "Check the amount after expenses and repayments.",
           href: "/tools/running-balance-calculator/",
           type: "tool",
           intent: "calculate_running_balance",
@@ -1756,7 +1756,7 @@ export const contentRegistry = [
         {
           label: "Message",
           title: "Generate a calm payback reminder",
-          description: "Use this if the amount is clear but the wording feels awkward.",
+          description: "Draft a message for the balance you have checked.",
           href: "/tools/polite-payback-reminder-generator/",
           type: "tool",
           intent: "write_message",
@@ -1766,7 +1766,7 @@ export const contentRegistry = [
         {
           label: "Partial repayment",
           title: "Handle a partial repayment",
-          description: "Use this if someone paid some of the balance and you need to clarify what remains.",
+          description: "Check what remains after an actual payment.",
           href: "/tools/partial-repayment-calculator/",
           type: "tool",
           intent: "handle_partial_repayment",
@@ -1776,7 +1776,7 @@ export const contentRegistry = [
         {
           label: "Use app",
           title: "Track money owed in You Owe Me",
-          description: "Use this if IOUs, repayments, reminders, or follow-up history will continue.",
+          description: "Keep ongoing IOUs, repayments and reminders together.",
           href: "app-store:self",
           type: "app",
           intent: "download_app",
