@@ -359,3 +359,214 @@ body.homepage-page .homepage-final-pricing {
     gap: .9rem;
   }
 }
+
+/* English editorial pass: fit the document client width without clipping content. */
+html.homepage-editorial-document[lang="en"],
+html.homepage-editorial-document[lang="en"] body.homepage-page {
+  min-width: 0;
+}
+html.homepage-editorial-document[lang="en"] body.homepage-page {
+  overflow-x: visible;
+}
+html.homepage-editorial-document[lang="en"] body.homepage-page #wrapper,
+html.homepage-editorial-document[lang="en"] body.homepage-page #main,
+html.homepage-editorial-document[lang="en"] body.homepage-page #main > article.post.featured {
+  box-sizing: border-box;
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0;
+  overflow: visible;
+}
+html.homepage-editorial-document[lang="en"] body.homepage-page #main :is(img, video, iframe, input, select, textarea) {
+  max-width: 100%;
+}
+html.homepage-editorial-document[lang="en"] body.homepage-page #main :is(input, select, textarea) {
+  min-width: 0;
+  box-sizing: border-box;
+}
+html.homepage-editorial-document[lang="en"] body.homepage-page #money-story .homepage-example-label {
+  margin: 0 0 12px;
+  color: rgba(33, 41, 49, .88);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+html.homepage-editorial-document[lang="en"] body.homepage-page #money-story :is(p.homepage-balance-example__period, p.homepage-balance-example__person, p.homepage-balance-example__totals) {
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+/* Native disclosures keep secondary proof available without a long initial read. */
+html.homepage-editorial-document[lang="en"] body.homepage-page :is(.homepage-more-reviews, .homepage-about-details) {
+  min-width: 0;
+  margin-top: 1.25rem;
+  padding: .25rem 1.1rem;
+  border: 1px solid rgba(15, 23, 42, .08);
+  border-radius: 20px;
+  background: rgba(255, 255, 255, .82);
+}
+html.homepage-editorial-document[lang="en"] body.homepage-page :is(.homepage-more-reviews, .homepage-about-details, .homepage-faq-item) > summary {
+  box-sizing: border-box;
+  min-height: 44px;
+  padding: 12px 0;
+  color: #18212b;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.4;
+  text-align: left;
+  cursor: pointer;
+}
+html.homepage-editorial-document[lang="en"] body.homepage-page :is(.homepage-more-reviews, .homepage-about-details)[open] > summary {
+  margin-bottom: 1rem;
+  border-bottom: 1px solid rgba(15, 23, 42, .08);
+}
+html.homepage-editorial-document[lang="en"] body.homepage-page .homepage-more-reviews :is(.lt-proofGrid, .lt-reviewRail) {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  margin-left: 0;
+  margin-right: 0;
+}
+html.homepage-editorial-document[lang="en"] body.homepage-page .homepage-about-details .lt-anniversaryCallout {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+  margin: 0 0 1rem;
+}
+html.homepage-editorial-document[lang="en"] body.homepage-page #main .lt-faqList > article {
+  padding: .2rem 1.15rem !important;
+  border-radius: 20px;
+}
+html.homepage-editorial-document[lang="en"] body.homepage-page .homepage-faq-item[open] > summary {
+  padding-bottom: .55rem;
+}
+html.homepage-editorial-document[lang="en"] body.homepage-page .homepage-faq-item > p {
+  margin: 0 0 1rem;
+  text-align: left;
+}
+
+/* Secondary routes keep their links but use a quieter, shorter hierarchy. */
+html.homepage-editorial-document[lang="en"] body.homepage-page .homepage-compact-situations .lt-situationGrid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+html.homepage-editorial-document[lang="en"] body.homepage-page .homepage-compact-situations .lt-situationCard {
+  min-width: 0;
+  min-height: 0;
+  padding: 1.1rem;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, .82);
+  box-shadow: none;
+}
+html.homepage-editorial-document[lang="en"] body.homepage-page .homepage-compact-situations .lt-situationCard p {
+  flex: 0 1 auto;
+}
+html.homepage-editorial-document[lang="en"] body.homepage-page .homepage-compact-situations .lt-situationCardActions {
+  gap: .3rem;
+  margin-top: .65rem;
+}
+html.homepage-editorial-document[lang="en"] body.homepage-page .homepage-compact-situations .lt-situationCardActions > a {
+  display: inline-flex;
+  align-items: center;
+  box-sizing: border-box;
+  min-height: 44px;
+  width: fit-content;
+  max-width: 100%;
+  margin: 0;
+  padding: .5rem 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  color: #18212b;
+  font-weight: 700;
+  line-height: 1.45;
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: .16em;
+  white-space: normal;
+}
+html.homepage-editorial-document[lang="en"] body.homepage-page #nav ul.links li a,
+html.homepage-editorial-document[lang="en"] body.homepage-page #navPanelToggle {
+  box-sizing: border-box;
+  min-height: 44px;
+}
+html.homepage-editorial-document[lang="en"] body.homepage-page :is(summary, #nav a, #navPanelToggle, .lt-situationCardActions a, .lt-resourceShelfLink):focus-visible {
+  outline: 3px solid rgba(53, 84, 40, .32);
+  outline-offset: 3px;
+}
+
+@media (max-width: 736px) {
+  html.homepage-editorial-document[lang="en"] body.homepage-page #main > article.post.featured > *:not(.lt-heroMedia):not(.lt-anniversaryCallout) {
+    width: calc(100% - 2.1rem) !important;
+    max-width: calc(100% - 2.1rem) !important;
+  }
+  html.homepage-editorial-document[lang="en"] body.homepage-page #main > article.post.featured > .lt-hero {
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+  html.homepage-editorial-document[lang="en"] body.homepage-page #money-story.homepage-balance-example {
+    padding: 24px 0;
+  }
+  html.homepage-editorial-document[lang="en"] body.homepage-page .homepage-balance-example__card {
+    min-height: 232px;
+    padding: 20px 14px;
+    border-radius: 20px;
+  }
+  html.homepage-editorial-document[lang="en"] body.homepage-page #money-story p.homepage-balance-example__period {
+    margin-bottom: 10px;
+  }
+  html.homepage-editorial-document[lang="en"] body.homepage-page #money-story p.homepage-balance-example__amount {
+    font-size: 68px;
+    margin-bottom: 10px;
+  }
+  html.homepage-editorial-document[lang="en"] body.homepage-page #money-story p.homepage-balance-example__totals {
+    padding-top: 12px;
+    margin-top: 10px;
+    letter-spacing: normal;
+  }
+  html.homepage-editorial-document[lang="en"] body.homepage-page .homepage-compact-situations .lt-situationGrid {
+    grid-template-columns: 1fr;
+  }
+  html.homepage-editorial-document[lang="en"] body.homepage-page .homepage-more-reviews .lt-reviewRail {
+    padding-left: 0;
+    scroll-padding-left: 0;
+  }
+  html.homepage-editorial-document[lang="en"] body.homepage-page .homepage-about-details .lt-anniversaryCallout {
+    padding: 1rem 0;
+    box-shadow: none;
+    background: transparent;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html.homepage-editorial-document[lang="en"] body.homepage-page :is(.homepage-compact-situations .lt-situationCard, .homepage-compact-situations .lt-situationCardActions a) {
+    transition: none;
+    transform: none;
+  }
+}
+html.homepage-editorial-document[lang="en"] body.homepage-page #main summary > h3 {
+  display: inline;
+  margin: 0;
+  font: inherit;
+  letter-spacing: inherit;
+  text-align: inherit;
+}
+@media (max-width: 736px) {
+  html.homepage-editorial-document[lang="en"] body.homepage-page #money-story.homepage-balance-example {
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
+/* Keep the resource heading in one reading flow rather than a narrow grid cell. */
+html.homepage-editorial-document[lang="en"] body.homepage-page .lt-resourceShelf .lt-sectionHeader {
+  display: block;
+}
+html.homepage-editorial-document[lang="en"] body.homepage-page .lt-resourceShelf .lt-sectionHeader h2 {
+  max-width: none;
+  margin: .35rem 0 .55rem;
+}
+html.homepage-editorial-document[lang="en"] body.homepage-page .lt-resourceShelf .lt-sectionHeader .lt-eyebrow {
+  margin: 0;
+}

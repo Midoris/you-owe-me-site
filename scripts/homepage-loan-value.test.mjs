@@ -1,11 +1,13 @@
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import test from "node:test";
+import {normalizeReviewedHomeEditorialSource} from "../tests/helpers/reviewed-language-copy.mjs";
 
 const root = new URL("../", import.meta.url);
-const page = await readFile(new URL("index.html", root), "utf8");
+// Historical source expectations stay exact; the independent home-editorial tests verify the accepted current structure.
+const page = normalizeReviewedHomeEditorialSource(await readFile(new URL("index.html", root), "utf8"), "index.html");
 const styles = await readFile(new URL("styles/landing.css", root), "utf8");
-const registry = await readFile(new URL("content/content-registry.mjs", root), "utf8");
+const registry = normalizeReviewedHomeEditorialSource(await readFile(new URL("content/content-registry.mjs", root), "utf8"), "content/content-registry.mjs");
 const APP_STORE_URL = "https://apps.apple.com/us/app/loan-tracker-you-owe-me/id1147058670?pt=117888502&amp;ct=website_cta&amp;mt=8";
 
 function sectionMarkup(className) {

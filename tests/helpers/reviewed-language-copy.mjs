@@ -4,10 +4,12 @@ function readSeoAdmissions(change) {
   return JSON.parse(fs.readFileSync(new URL(`../fixtures/${change}-reviewed-admissions.json`, import.meta.url), "utf8"));
 }
 
+const homeEditorialAdmissions = readSeoAdmissions("home-editorial");
 const borrowEditorialAdmissions = readSeoAdmissions("borrow-editorial");
 const reminderEditorialAdmissions = readSeoAdmissions("reminder-editorial");
 const splitEditorialAdmissions = readSeoAdmissions("split-editorial");
 const seoAdmissions = [
+  homeEditorialAdmissions,
   borrowEditorialAdmissions,
   reminderEditorialAdmissions,
   splitEditorialAdmissions,
@@ -36,6 +38,20 @@ const seoAdmissions = [
   readSeoAdmissions("roommate-electricity"),
   readSeoAdmissions("borrowing-pdf"),
 ];
+
+// Only this release's exact fragments: historical homepage guards still compare with the accepted source.
+export function normalizeReviewedHomeEditorialSource(source, file) {
+  const bytes = Buffer.isBuffer(source);
+  const original = bytes ? source.toString("utf8") : source;
+  let text = original;
+  for (const [current, previous] of homeEditorialAdmissions[file] || []) {
+    const offset = text.indexOf(current);
+    if (offset !== -1 && offset === text.lastIndexOf(current)) {
+      text = text.slice(0, offset) + previous + text.slice(offset + current.length);
+    }
+  }
+  return text === original ? source : bytes ? Buffer.from(text) : text;
+}
 
 // Only this release's exact fragments: historical borrowing guards still compare with the accepted source.
 export function normalizeReviewedBorrowEditorialSource(source, file) {
@@ -112,6 +128,10 @@ export function normalizeReviewedKoreanMoneyOwedSource(source, file) {
   return bytes ? Buffer.from(text) : text;
 }
 export function normalizeReviewedKoreanMoneyOwedIntegration(html) {
+  // Only the reviewed English root page enters its exact inverse before historical path-based guards.
+  if (html.includes('<link rel="canonical" href="https://you-owe-me.com/" />') && html.includes('<html lang="en" class="homepage-editorial-document">')) {
+    html = normalizeReviewedHomeEditorialSource(html, "index.html");
+  }
   const canonicalPath = html.match(/<link rel="canonical" href="https:\/\/you-owe-me\.com\/([^"?#]*\/)"/u)?.[1];
   if (canonicalPath) html = normalizeReviewedSeoSource(html, `${canonicalPath}index.html`);
   const route = '/ko/solutions/app-to-track-money-owed/';

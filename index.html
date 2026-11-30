@@ -1,5 +1,5 @@
 <!DOCTYPE HTML>
-<html lang="en">
+<html lang="en" class="homepage-editorial-document">
   <head>
     <title>Track Money Between People | IOU, Loan &amp; Repayment App | YouOweMe</title>
     <meta charset="utf-8" />
@@ -159,7 +159,7 @@
     <link rel="stylesheet" href="/styles/app-language-support.css" />
     <link rel="stylesheet" href="/styles/anniversary-signals.css?v=anniversary-signals-1" />
       <link rel="stylesheet" href="/styles/loan-import-entry.css?v=20260925-mobile-layout-1" />
-    <link rel="stylesheet" href="./styles/landing-cleanup.css?v=20261025-basics-1" />
+    <link rel="stylesheet" href="./styles/landing-cleanup.css?v=editorial20261130-4" />
     <link rel="stylesheet" href="/styles/stats-feature.css?v=20261030-screens" />
   </head>
 
@@ -238,6 +238,7 @@
           <section id="money-story" class="homepage-balance-example" aria-labelledby="homepage-balance-example-title">
             <h2 id="homepage-balance-example-title" class="sr-only">A clear balance across months of partial repayments</h2>
             <div class="homepage-balance-example__card">
+              <p class="homepage-example-label">Example balance</p>
               <p class="homepage-balance-example__period">May → August</p>
               <p class="homepage-balance-example__amount">$160</p>
               <p class="homepage-balance-example__person">Alex owes you</p>
@@ -249,7 +250,7 @@
 
           <section class="lt-pageSection lt-definitionPanel" aria-labelledby="what-is-youoweme">
             <h2 id="what-is-youoweme">From the first IOU to the last repayment</h2>
-            <p>You Owe Me keeps a separate balance and history for each person. Start with one amount, then update the record as money changes hands.</p>
+            <p>Keep a balance and history for each person. Add amounts and repayments as money changes hands.</p>
             <ol class="homepage-basics-steps">
               <li><strong>Add a person.</strong> Record what you lent, borrowed, or paid for them.</li>
               <li><strong>Record a repayment.</strong> See the remaining balance without changing the original amount.</li>
@@ -388,11 +389,155 @@
 <!-- best-next-step:end -->
           </div>
 
-          <section class="lt-pageSection lt-proofSection" aria-labelledby="proof-title">
+          <section class="lt-pageSection" aria-labelledby="core-capabilities-title">
             <div class="lt-sectionHeader">
-              <h2 id="proof-title">Real shared-money situations, not just one-time loans</h2>
+              <h2 id="core-capabilities-title">Simple for an IOU. Ready for a longer loan.</h2>
+            </div>
+            <div class="lt-coreFeatureGrid">
+              <article class="lt-coreFeatureCard">
+                <div>
+                  <p class="lt-kicker"><a href="./features/#loan-records">Loan Records</a></p>
+                  <h3>Separate important loans</h3>
+                  <p>Keep a separate name, balance and repayment history for each important loan.</p>
+                </div>
+                <picture>
+                  <img src="./images/shared/app-screenshots/EN_AppStore_Separate_Loan_Records.webp" alt="YouOweMe Loans screen showing separate moving deposit, laptop purchase, and bike repair loan records, with one active repayment plan" loading="lazy" decoding="async" width="1290" height="2796" />
+                </picture>
+              </article>
+
+              <article class="lt-coreFeatureCard">
+                <div>
+                  <p class="lt-kicker"><a href="./features/#repayment-plans">Repayment plans</a></p>
+                  <h3>Choose a realistic path to repayment</h3>
+                  <p>Choose an amount, target date or payment count. The plan updates as repayments are recorded.</p>
+                </div>
+                <picture>
+                  <img src="./images/shared/app-screenshots/EN_AppStore_Choose_a_Payback_Plan.webp" alt="YouOweMe repayment-plan builder comparing lower payment, balanced, and faster payoff options" loading="lazy" decoding="async" width="1290" height="2796" />
+                </picture>
+              </article>
+
+              <article class="lt-coreFeatureCard">
+                <div>
+                  <p class="lt-kicker">Live Link</p>
+                  <h3>They report a payment. You review it.</h3>
+                  <p>Share a balance through a Live Link. Enable payment reports so the other person can say what they paid, without an app or account. You decide what to record.</p>
+                  <a href="/live-link/" class="lt-cardCta">See Live Link and payment reports</a>
+                </div>
+                <picture>
+                  <source srcset="./images/shared/app-screenshots/6.8.5_share_live_balance.webp" type="image/webp" />
+                  <img src="./images/shared/app-screenshots/6.8.5_share_live_balance.png" alt="YouOweMe Live Link for sharing an always-current balance without requiring the other person to install the app" loading="lazy" decoding="async" width="1290" height="2796" />
+                </picture>
+              </article>
+            </div>
+          </section>
+
+          <!-- stats-overview:start -->
+          <section class="lt-pageSection stats-overview" aria-labelledby="home-stats-title">
+            <div class="stats-overview__copy">
+              <p class="lt-eyebrow">Stats</p>
+              <h2 id="home-stats-title">See your progress, not just your balance.</h2>
+              <p>See what has been repaid, what is still owed, and how the balance changed. Clear charts help you review the week, month, or year, with the details just a tap away.</p>
+              <a href="/features/#stats" class="lt-cardCta">Explore Stats</a>
+            </div>
+            <figure class="stats-product-composition" aria-labelledby="home-stats-caption">
+              <div class="stats-product-composition__phones">
+                <div class="stats-phone stats-phone--overview">
+                  <img src="/images/pages/features/stats-overview.webp" alt="You Owe Me Stats screen with repayment totals and changes in amounts owed" width="1206" height="2622" loading="lazy" decoding="async" />
+                </div>
+                <div class="stats-phone stats-phone--detail">
+                  <img src="/images/pages/features/stats-repayments.webp" alt="Repayments detail in You Owe Me showing recorded payments across the year" width="1206" height="2622" loading="lazy" decoding="async" />
+                </div>
+              </div>
+              <figcaption id="home-stats-caption">Actual app screens with sample data.</figcaption>
+            </figure>
+          </section>
+          <!-- stats-overview:end -->
+
+          <section class="lt-pageSection lt-includedSection" aria-labelledby="included-title">
+            <div class="lt-sectionHeader">
+              <h2 id="included-title">More tools, when you need them</h2>
             </div>
 
+            <ul class="lt-checkGrid">
+              <li>Recurring entries and multi-currency records</li>
+              <li>Reminders and Money Conversations for follow-ups</li>
+              <li><span><a href="/features/#spaces">Spaces</a> for separate contexts; <a href="/features/#groups">Groups</a> to organize people within one context. Optional device sync and Balance Sync between two users</span></li>
+              <li>Percentage or fixed interest, plus CSV export</li>
+            </ul>
+
+            <div class="lt-ctaRow">
+              <a href="./features/" class="lt-textCta" data-cta-location="features-link">View all features</a>
+              <a href="./quick-start/" class="lt-textCta" data-cta-location="quick-start-link">See how it works</a>
+            </div>
+          </section>
+
+          <!-- loan-import-offer:start -->
+          <div id="loan-import-offer" class="loan-import-entry" data-loan-offer="home">
+            <section class="loan-import-offer loan-import-offer--featured" aria-labelledby="loan-import-offer-title">
+              <div class="loan-import-offer__copy">
+                <p class="loan-import-offer__eyebrow">Start with what you already have</p>
+                <h2 id="loan-import-offer-title">Your loan history. Without starting over.</h2>
+                <p class="loan-import-offer__intro">Already keeping a loan in notes, a spreadsheet or on paper? Bring it here, check the details, and carry on in You Owe Me.</p>
+                <p class="loan-import-offer__formats">Text · CSV · Excel (.xlsx) · Word (.docx) · Photo</p>
+                <p class="loan-import-offer__limits">One loan at a time. Review and correct the details before saving. Import does not keep a spreadsheet in sync.</p>
+                <div class="loan-import-offer__actions">
+                  <button type="button" class="loan-import-offer__button" data-loan-import-open aria-expanded="false" aria-controls="loan-import-workspace" hidden>Import loan history</button>
+                  <a class="loan-import-offer__guide" href="/blog/how-to-import-loan-history/">How loan import works</a>
+                  <span class="loan-import-offer__reassurance">Review here. Keep tracking in You Owe Me on iPhone.</span>
+                </div>
+              </div>
+              <img class="loan-import-offer__image" src="/images/shared/loan-import-history.webp" width="640" height="427" alt="" loading="lazy" decoding="async" />
+            </section>
+            <div id="loan-import-workspace" hidden></div>
+          </div>
+          <!-- loan-import-offer:end -->
+
+          <section class="lt-pageSection lt-proofSection" aria-labelledby="proof-title">
+            <div class="lt-sectionHeader">
+              <h2 id="proof-title">See the app and read user reviews</h2>
+            </div>
+
+            <section class="lt-reviewVideoModule" aria-labelledby="lt-review-video-title">
+              <div class="lt-reviewVideoCopy">
+                <p class="lt-reviewVideoEyebrow">Why it works</p>
+                <h3 id="lt-review-video-title" class="lt-reviewVideoTitle">See You Owe Me in action</h3>
+                <p class="lt-reviewVideoBody">
+                  See balances, repayments and follow-up messages in the app.
+                </p>
+              </div>
+
+              <div class="lt-reviewVideoMedia">
+                <div class="lt-videoDevice" data-video-shell>
+                  <div class="lt-videoViewport">
+                    <a
+                      class="lt-videoPoster"
+                      href="https://www.youtube.com/shorts/vJlj6Duc2eI"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      data-youtube-embed="https://www.youtube-nocookie.com/embed/vJlj6Duc2eI?rel=0&playsinline=1"
+                      data-video-title="Short video showing how YouOweMe handles follow-ups, repayments, and shared expenses"
+                      aria-describedby="lt-review-video-caption"
+                      aria-label="Play short video showing how YouOweMe handles follow-ups, repayments, and shared expenses"
+                    >
+                      <picture>
+                        <source srcset="https://i.ytimg.com/vi_webp/vJlj6Duc2eI/maxresdefault.webp" type="image/webp" />
+                        <img src="https://i.ytimg.com/vi/vJlj6Duc2eI/hqdefault.jpg" alt="Preview image for a short video showing how YouOweMe works in real life" loading="lazy" decoding="async" width="480" height="360" />
+                      </picture>
+                      <span class="lt-videoPosterOverlay" aria-hidden="true">
+                        <span class="lt-videoPlayButton"></span>
+                        <span class="lt-videoPosterLabel">Play short</span>
+                      </span>
+                    </a>
+                  </div>
+                </div>
+                <p id="lt-review-video-caption" class="lt-reviewVideoCaption">
+                  Short video about You Owe Me.
+                </p>
+              </div>
+            </section>
+
+            <details class="homepage-more-reviews">
+              <summary>Read App Store reviews</summary>
             <div class="lt-proofGrid">
               <article class="lt-card">
                 <p class="lt-stars" aria-label="5 out of 5 stars"><span class="lt-star">&#9733;</span><span class="lt-star">&#9733;</span><span class="lt-star">&#9733;</span><span class="lt-star">&#9733;</span><span class="lt-star">&#9733;</span></p>
@@ -423,49 +568,7 @@
               </article>
             </div>
 
-            <section class="lt-reviewVideoModule" aria-labelledby="lt-review-video-title">
-              <div class="lt-reviewVideoCopy">
-                <p class="lt-reviewVideoEyebrow">Why it works</p>
-                <h3 id="lt-review-video-title" class="lt-reviewVideoTitle">See You Owe Me in action</h3>
-                <p class="lt-reviewVideoBody">
-                  Watch how the app keeps repayments, shared expenses and follow-ups together.
-                </p>
-                <ul class="lt-reviewVideoList">
-                  <li>Track who owes whom clearly</li>
-                  <li>Handle follow-ups without awkward wording</li>
-                  <li>Keep shared money organized in one place</li>
-                </ul>
-              </div>
 
-              <div class="lt-reviewVideoMedia">
-                <div class="lt-videoDevice" data-video-shell>
-                  <div class="lt-videoViewport">
-                    <a
-                      class="lt-videoPoster"
-                      href="https://www.youtube.com/shorts/vJlj6Duc2eI"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      data-youtube-embed="https://www.youtube-nocookie.com/embed/vJlj6Duc2eI?rel=0&playsinline=1"
-                      data-video-title="Short video showing how YouOweMe handles follow-ups, repayments, and shared expenses"
-                      aria-describedby="lt-review-video-caption"
-                      aria-label="Play short video showing how YouOweMe handles follow-ups, repayments, and shared expenses"
-                    >
-                      <picture>
-                        <source srcset="https://i.ytimg.com/vi_webp/vJlj6Duc2eI/maxresdefault.webp" type="image/webp" />
-                        <img src="https://i.ytimg.com/vi/vJlj6Duc2eI/hqdefault.jpg" alt="Preview image for a short video showing how YouOweMe works in real life" loading="lazy" decoding="async" width="480" height="360" />
-                      </picture>
-                      <span class="lt-videoPosterOverlay" aria-hidden="true">
-                        <span class="lt-videoPlayButton"></span>
-                        <span class="lt-videoPosterLabel">Play short</span>
-                      </span>
-                    </a>
-                  </div>
-                </div>
-                <p id="lt-review-video-caption" class="lt-reviewVideoCaption">
-                  See how the app handles follow-ups, repayments, and shared expenses.
-                </p>
-              </div>
-            </section>
 
             <div class="lt-reviewsHeader">
               <h3 class="lt-reviewsTitle">More real stories</h3>
@@ -621,9 +724,12 @@
                 <p class="lt-reviewAttribution">App Store review &middot; Mans18</p>
               </article>
             </div>
+                      </details>
           </section>
 
-          <section class="lt-anniversaryCallout" aria-labelledby="homepage-ten-years-title">
+          <details class="homepage-about-details">
+            <summary>About You Owe Me: since 2016</summary>
+            <section class="lt-anniversaryCallout" aria-labelledby="homepage-ten-years-title">
             <div class="lt-anniversaryCallout__copy">
               <p class="lt-eyebrow">2016–2026</p>
               <h2 id="homepage-ten-years-title">The ten-year story of You Owe Me.</h2>
@@ -638,111 +744,11 @@
               <img src="/images/pages/10-years/you-owe-me-10-years-hero-wide.webp" alt="Ten-year anniversary artwork showing a sculpted 10 made from people, records, and borrowed and lent indicators." loading="lazy" decoding="async" width="1920" height="1080" />
             </div>
           </section>
+          </details>
 
-          <section class="lt-pageSection" aria-labelledby="core-capabilities-title">
-            <div class="lt-sectionHeader">
-              <h2 id="core-capabilities-title">Simple for an IOU. Ready for a longer loan.</h2>
-            </div>
-            <div class="lt-coreFeatureGrid">
-              <article class="lt-coreFeatureCard">
-                <div>
-                  <p class="lt-kicker"><a href="./features/#loan-records">Loan Records</a></p>
-                  <h3>Separate important loans</h3>
-                  <p>Keep a separate name, balance and repayment history for each important loan.</p>
-                </div>
-                <picture>
-                  <img src="./images/shared/app-screenshots/EN_AppStore_Separate_Loan_Records.webp" alt="YouOweMe Loans screen showing separate moving deposit, laptop purchase, and bike repair loan records, with one active repayment plan" loading="lazy" decoding="async" width="1290" height="2796" />
-                </picture>
-              </article>
 
-              <article class="lt-coreFeatureCard">
-                <div>
-                  <p class="lt-kicker"><a href="./features/#repayment-plans">Repayment plans</a></p>
-                  <h3>Choose a realistic path to repayment</h3>
-                  <p>Choose an amount, target date or payment count. The plan updates as repayments are recorded.</p>
-                </div>
-                <picture>
-                  <img src="./images/shared/app-screenshots/EN_AppStore_Choose_a_Payback_Plan.webp" alt="YouOweMe repayment-plan builder comparing lower payment, balanced, and faster payoff options" loading="lazy" decoding="async" width="1290" height="2796" />
-                </picture>
-              </article>
 
-              <article class="lt-coreFeatureCard">
-                <div>
-                  <p class="lt-kicker">Live Link</p>
-                  <h3>They report a payment. You review it.</h3>
-                  <p>Share a balance through a Live Link. Enable payment reports so the other person can say what they paid, without an app or account. You decide what to record.</p>
-                  <a href="/live-link/" class="lt-cardCta">See Live Link and payment reports</a>
-                </div>
-                <picture>
-                  <source srcset="./images/shared/app-screenshots/6.8.5_share_live_balance.webp" type="image/webp" />
-                  <img src="./images/shared/app-screenshots/6.8.5_share_live_balance.png" alt="YouOweMe Live Link for sharing an always-current balance without requiring the other person to install the app" loading="lazy" decoding="async" width="1290" height="2796" />
-                </picture>
-              </article>
-            </div>
-          </section>
-
-          <!-- stats-overview:start -->
-          <section class="lt-pageSection stats-overview" aria-labelledby="home-stats-title">
-            <div class="stats-overview__copy">
-              <p class="lt-eyebrow">Stats</p>
-              <h2 id="home-stats-title">See your progress, not just your balance.</h2>
-              <p>See what has been repaid, what is still owed, and how the balance changed. Clear charts help you review the week, month, or year, with the details just a tap away.</p>
-              <a href="/features/#stats" class="lt-cardCta">Explore Stats</a>
-            </div>
-            <figure class="stats-product-composition" aria-labelledby="home-stats-caption">
-              <div class="stats-product-composition__phones">
-                <div class="stats-phone stats-phone--overview">
-                  <img src="/images/pages/features/stats-overview.webp" alt="You Owe Me Stats screen with repayment totals and changes in amounts owed" width="1206" height="2622" loading="lazy" decoding="async" />
-                </div>
-                <div class="stats-phone stats-phone--detail">
-                  <img src="/images/pages/features/stats-repayments.webp" alt="Repayments detail in You Owe Me showing recorded payments across the year" width="1206" height="2622" loading="lazy" decoding="async" />
-                </div>
-              </div>
-              <figcaption id="home-stats-caption">Actual app screens with sample data.</figcaption>
-            </figure>
-          </section>
-          <!-- stats-overview:end -->
-
-          <section class="lt-pageSection lt-includedSection" aria-labelledby="included-title">
-            <div class="lt-sectionHeader">
-              <h2 id="included-title">More tools, when you need them</h2>
-            </div>
-
-            <ul class="lt-checkGrid">
-              <li>Recurring entries and multi-currency records</li>
-              <li>Reminders and Money Conversations for follow-ups</li>
-              <li><span><a href="/features/#spaces">Spaces</a> for separate contexts; <a href="/features/#groups">Groups</a> to organize people within one context. Optional device sync and Balance Sync between two users</span></li>
-              <li>Percentage or fixed interest, plus CSV export</li>
-            </ul>
-
-            <div class="lt-ctaRow">
-              <a href="./features/" class="lt-textCta" data-cta-location="features-link">View all features</a>
-              <a href="./quick-start/" class="lt-textCta" data-cta-location="quick-start-link">See how it works</a>
-            </div>
-          </section>
-
-          <!-- loan-import-offer:start -->
-          <div id="loan-import-offer" class="loan-import-entry" data-loan-offer="home">
-            <section class="loan-import-offer loan-import-offer--featured" aria-labelledby="loan-import-offer-title">
-              <div class="loan-import-offer__copy">
-                <p class="loan-import-offer__eyebrow">Start with what you already have</p>
-                <h2 id="loan-import-offer-title">Your loan history. Without starting over.</h2>
-                <p class="loan-import-offer__intro">Already keeping a loan in notes, a spreadsheet or on paper? Bring it here, check the details, and carry on in You Owe Me.</p>
-                <p class="loan-import-offer__formats">Text · CSV · Excel (.xlsx) · Word (.docx) · Photo</p>
-                <p class="loan-import-offer__limits">One loan at a time. Review and correct the details before saving. Import does not keep a spreadsheet in sync.</p>
-                <div class="loan-import-offer__actions">
-                  <button type="button" class="loan-import-offer__button" data-loan-import-open aria-expanded="false" aria-controls="loan-import-workspace" hidden>Import loan history</button>
-                  <a class="loan-import-offer__guide" href="/blog/how-to-import-loan-history/">How loan import works</a>
-                  <span class="loan-import-offer__reassurance">Review here. Keep tracking in You Owe Me on iPhone.</span>
-                </div>
-              </div>
-              <img class="loan-import-offer__image" src="/images/shared/loan-import-history.webp" width="640" height="427" alt="" loading="lazy" decoding="async" />
-            </section>
-            <div id="loan-import-workspace" hidden></div>
-          </div>
-          <!-- loan-import-offer:end -->
-
-          <section id="more-situations" class="lt-pageSection lt-situationsSection" aria-labelledby="more-situations-title">
+          <section id="more-situations" class="lt-pageSection lt-situationsSection homepage-compact-situations" aria-labelledby="more-situations-title">
             <div class="lt-sectionHeader">
               <p class="lt-eyebrow">Other situations and tools</p>
               <h2 id="more-situations-title">More ways to use You Owe Me</h2>
@@ -757,63 +763,63 @@
             <div class="lt-situationGrid">
               <article class="lt-situationCard lt-situationCard--withMicro">
                 <h3>Someone owes me money</h3>
-                <p>Track IOUs, partial repayments, due dates, reminders, and calmer follow-ups when a friend, family member, client, or roommate still owes you.</p>
+                <p>Keep the amount, repayments and reminders together.</p>
                 <div class="lt-situationCardActions">
                   <a href="./solutions/app-to-track-money-owed/" class="lt-situationPrimaryCta" data-cta-location="situation-card">Track money owed</a>
-                  <a href="/blog/how-to-keep-track-of-who-owes-you-money/" class="lt-situationMicroLink">Need the simple record first? Set up a money-owed record.</a>
+                  <a href="/blog/how-to-keep-track-of-who-owes-you-money/" class="lt-situationMicroLink">Start a money-owed record.</a>
                 </div>
               </article>
 
               <article class="lt-situationCard lt-situationCard--withMicro">
                 <h3>Temporary support</h3>
-                <p>Keep covered rent, bills, groceries, repayment steps, timing changes, and check-ins clear without making the situation feel heavier than it needs to.</p>
+                <p>Record covered costs, repayments and check-ins.</p>
                 <div class="lt-situationCardActions">
                   <a href="./solutions/temporary-financial-support-tracker/" class="lt-situationPrimaryCta" data-cta-location="situation-card">Track temporary support</a>
-                  <a href="/tools/temporary-financial-support-record-template/" class="lt-situationMicroLink">Need to write it down first? Create a support record.</a>
+                  <a href="/tools/temporary-financial-support-record-template/" class="lt-situationMicroLink">Create a support record.</a>
                 </div>
               </article>
 
               <article class="lt-situationCard lt-situationCard--withMicro">
                 <h3>I pay for a parent or family member</h3>
-                <p>Track parent bills, subscriptions, groceries, pharmacy purchases, online orders, sibling reimbursements, recurring charges, and repayments.</p>
+                <p>Keep bills, purchases and reimbursements for family.</p>
                 <div class="lt-situationCardActions">
                   <a href="./solutions/elderly-parent-expense-tracker/" class="lt-situationPrimaryCta" data-cta-location="situation-card">Track parent expenses</a>
-                  <a href="./blog/how-to-track-subscriptions-and-bills-you-pay-for-family/" class="lt-situationMicroLink">Tracking recurring charges? See family subscriptions and bills.</a>
+                  <a href="./blog/how-to-track-subscriptions-and-bills-you-pay-for-family/" class="lt-situationMicroLink">Track family subscriptions and bills.</a>
                 </div>
               </article>
 
               <article class="lt-situationCard lt-situationCard--withMicro">
                 <h3>We split costs as a couple</h3>
-                <p>Keep groceries, travel, rent, subscriptions, uneven spending, and repayments clear without turning every purchase into a tense conversation.</p>
+                <p>Keep shared costs and repayments in one record.</p>
                 <div class="lt-situationCardActions">
                   <a href="./solutions/expense-tracker-for-couples/" class="lt-situationPrimaryCta" data-cta-location="situation-card">Track couple expenses</a>
-                  <a href="/tools/couple-shared-expense-balance-calculator/" class="lt-situationMicroLink">Need one quick partner balance? Calculate a couple balance.</a>
-                  <span class="lt-situationMicroCopy">Paying more often and not sure what should count? <a href="/blog/i-pay-more-than-my-partner/" class="lt-situationMicroLink">Decide what to split, ignore, or carry forward.</a></span>
-                  <span class="lt-situationMicroCopy">Keeping separate bank accounts? <a href="/blog/how-to-track-shared-expenses-without-a-joint-account/" class="lt-situationMicroLink">Build a shared-expense setup without a joint account</a>.</span>
+                  <a href="/tools/couple-shared-expense-balance-calculator/" class="lt-situationMicroLink">Calculate a couple balance.</a>
+                  <span class="lt-situationMicroCopy"><a href="/blog/i-pay-more-than-my-partner/" class="lt-situationMicroLink">Decide what to split, ignore, or carry forward.</a></span>
+                  <span class="lt-situationMicroCopy"><a href="/blog/how-to-track-shared-expenses-without-a-joint-account/" class="lt-situationMicroLink">Build a shared-expense setup without a joint account</a>.</span>
                 </div>
               </article>
 
               <article class="lt-situationCard lt-situationCard--withMicro">
                 <h3>Roommates and household bills</h3>
-                <p>Track rent, utilities, groceries, household supplies, recurring charges, repayments, and roommate settle-ups in one running balance.</p>
+                <p>Keep household costs and repayments with each roommate.</p>
                 <div class="lt-situationCardActions">
                   <a href="./solutions/roommate-expense-tracker/" class="lt-situationPrimaryCta" data-cta-location="situation-card">Track roommate expenses</a>
-                  <a href="/tools/roommate-bill-split-calculator/" class="lt-situationMicroLink">Need one monthly settle-up? Use the roommate bill calculator.</a>
+                  <a href="/tools/roommate-bill-split-calculator/" class="lt-situationMicroLink">Calculate one month’s roommate bills.</a>
                 </div>
               </article>
 
               <article class="lt-situationCard lt-situationCard--withMicro">
                 <h3>Shared expenses over time</h3>
-                <p>For friends, trips, groups, and repeated shared spending where one quick split is not enough.</p>
+                <p>Keep track when shared spending continues over time.</p>
                 <div class="lt-situationCardActions">
                   <a href="./solutions/shared-expense-tracker/" class="lt-situationPrimaryCta" data-cta-location="situation-card">Track shared expenses</a>
-                  <a href="/tools/group-payback-calculator/" class="lt-situationMicroLink">Paid first for a group cost? Check group payback status.</a>
+                  <a href="/tools/group-payback-calculator/" class="lt-situationMicroLink">Check group payback status.</a>
                 </div>
               </article>
 
               <article class="lt-situationCard">
                 <h3>Running balance calculator</h3>
-                <p>Add expenses and repayments over time to see the current balance between two people.</p>
+                <p>Calculate a changing balance between two people.</p>
                 <div class="lt-situationCardActions">
                   <a href="./tools/running-balance-calculator/" class="lt-situationPrimaryCta" data-cta-location="situation-card">Calculate a running balance</a>
                 </div>
@@ -821,7 +827,7 @@
 
               <article class="lt-situationCard">
                 <h3>One quick split</h3>
-                <p>Only need to divide one bill, meal, purchase, trip cost, or household expense?</p>
+                <p>Divide a bill, meal or other shared purchase.</p>
                 <div class="lt-situationCardActions">
                   <a href="./tools/split-expense-calculator/" class="lt-situationPrimaryCta" data-cta-location="situation-card">Split one bill</a>
                 </div>
@@ -833,7 +839,7 @@
             <div class="lt-sectionHeader">
               <p class="lt-eyebrow">Helpful specific paths</p>
               <h2 id="resource-shelf-title">Specific tools, records, and comparisons</h2>
-              <p>Use these when you need a narrower shortcut than the main situations above.</p>
+              <p>Choose a record, guide or comparison.</p>
             </div>
 
             <div class="lt-resourceShelfGrid">
@@ -841,15 +847,15 @@
                 <h3>Set up the record</h3>
                 <a href="/solutions/client-payment-records/" class="lt-resourceShelfLink">
                   <strong>Simple client payment records</strong>
-                  <span>For deposits, repeat charges, partial payments, and open client balances.</span>
+                  <span>For deposits, charges and partial payments.</span>
                 </a>
                 <a href="/blog/how-to-keep-track-of-who-owes-you-money/" class="lt-resourceShelfLink">
                   <strong>Money-owed record</strong>
-                  <span>Clarify the person, reason, repayments, and remaining balance before choosing a tool.</span>
+                  <span>Write down payments and what remains.</span>
                 </a>
                 <a href="/blog/how-to-track-who-paid-you-back-for-a-group-expense/" class="lt-resourceShelfLink">
                   <strong>Group payback guide</strong>
-                  <span>Use a step-by-step method when one shared cost has paid, partly paid, and unpaid statuses.</span>
+                  <span>Check who has repaid a shared cost.</span>
                 </a>
               </div>
 
@@ -857,15 +863,15 @@
                 <h3>Compare before choosing</h3>
                 <a href="/compare/best-way-to-track-ious-between-people/" class="lt-resourceShelfLink">
                   <strong>Best way to track IOUs between people</strong>
-                  <span>Compare notes, chat history, payment apps, spreadsheets, calculators, split apps, and You Owe Me.</span>
+                  <span>Compare notes, spreadsheets, payment apps and trackers.</span>
                 </a>
                 <a href="/compare/shared-expense-app-vs-running-balance-app/" class="lt-resourceShelfLink">
                   <strong>Shared expense app vs running balance app</strong>
-                  <span>Choose collaboration when everyone adds expenses; choose a running balance when the amount keeps changing.</span>
+                  <span>Compare group splitting with a changing balance.</span>
                 </a>
                 <a href="/compare/splitwise-alternative/" class="lt-resourceShelfLink">
                   <strong>Splitwise alternative for IOUs and running balances</strong>
-                  <span>Compare Splitwise-style group splitting with running balances, repayments, Live Links, and follow-ups.</span>
+                  <span>Compare shared-expense and repayment tracking.</span>
                 </a>
               </div>
             </div>
@@ -876,44 +882,64 @@
 
             <div class="lt-faqList">
               <article>
-                <h3>What is You Owe Me?</h3>
+                <details class="homepage-faq-item" open>
+                  <summary><h3>What is You Owe Me?</h3></summary>
                 <p>You Owe Me is an iPhone and iPad app for tracking money between people. It helps with IOUs, shared bills, separate informal loans, repayment plans that follow real payments, recurring costs, reminders, Live Links, PDF statements, and follow-up messages.</p>
+                </details>
               </article>
               <article id="platform-availability">
-                <h3>Is You Owe Me available on Android?</h3>
+                <details class="homepage-faq-item" open>
+                  <summary><h3>Is You Owe Me available on Android?</h3></summary>
                 <p>No. The You Owe Me app is available for iPhone and iPad. There is no Android app or full browser version of the app. On Android, someone can use the website’s <a href="/tools/">free browser tools</a> or open a <a href="/features/#live-link">Live Link</a> shared by an iPhone or iPad user. With a reporting invitation, they can also report a payment in the browser without an account; the owner reviews it before recording anything. Maintaining the ongoing record requires the iPhone or iPad app, and <a href="/features/#balance-sync">Balance Sync</a> is not available to an Android participant.</p>
+                </details>
               </article>
               <article id="pricing-and-upgrades">
-                <h3>Can I use You Owe Me for free, or do I need a subscription?</h3>
+                <details class="homepage-faq-item" open>
+                  <summary><h3>Can I use You Owe Me for free, or do I need a subscription?</h3></summary>
                 <p>You can start free within the included limits. Optional upgrades include a monthly subscription, a yearly subscription, or a one-time lifetime purchase. Spaces cloud storage is a separate one-time purchase.</p>
+                </details>
               </article>
               <article>
-                <h3>Is YouOweMe only for loans?</h3>
+                <details class="homepage-faq-item">
+                  <summary><h3>Is YouOweMe only for loans?</h3></summary>
                 <p>No. It can track informal loans, IOUs, shared expenses, temporary support, family reimbursements, roommate bills, partner spending, client balances, recurring costs, and repayments over time.</p>
+                </details>
               </article>
               <article>
-                <h3>Can it help me ask someone to pay me back politely?</h3>
+                <details class="homepage-faq-item">
+                  <summary><h3>Can it help me ask someone to pay me back politely?</h3></summary>
                 <p>Yes. Money Conversations can generate a follow-up message from the real balance and history, with a tone that fits the relationship. If you need a copyable message before opening the app, use these <a href="/blog/how-to-remind-someone-they-owe-you-money-politely/">polite reminder texts for money owed</a>.</p>
+                </details>
               </article>
               <article>
-                <h3>Does the other person need the app?</h3>
+                <details class="homepage-faq-item">
+                  <summary><h3>Does the other person need the app?</h3></summary>
                 <p>Not always. A Live Link lets the other person view the balance without an app or account. Enable payment reports to let them report what they paid for your review. Use Balance Sync when exactly two app users both want to update supported connected entries from their phones.</p>
+                </details>
               </article>
               <article>
-                <h3>Can I use it for family reimbursements?</h3>
+                <details class="homepage-faq-item">
+                  <summary><h3>Can I use it for family reimbursements?</h3></summary>
                 <p>Yes. You can track purchases, bills, subscriptions, recurring charges, and repayments for parents, siblings, children, or other family members. If the main job is paying for an elderly parent, start with the <a href="/solutions/elderly-parent-expense-tracker/">elderly parent expense tracker</a>.</p>
+                </details>
               </article>
               <article>
-                <h3>Can I split bills and shared expenses?</h3>
+                <details class="homepage-faq-item">
+                  <summary><h3>Can I split bills and shared expenses?</h3></summary>
                 <p>Yes. You can split expenses equally or with custom amounts, then keep the result in a running balance instead of recalculating every time.</p>
+                </details>
               </article>
               <article>
-                <h3>What languages is the You Owe Me app available in?</h3>
+                <details class="homepage-faq-item">
+                  <summary><h3>What languages is the You Owe Me app available in?</h3></summary>
                 <p>The You Owe Me app interface is thoughtfully localized in 10 languages: English, Arabic, French, German, Italian, Japanese, Korean, Polish, Portuguese, and Spanish. The full website is available in English, with selected pages also available in Spanish, German, Arabic, French, Japanese, Portuguese, Italian, Polish and Korean.</p>
+                </details>
               </article>
               <article>
-                <h3>Does it work offline?</h3>
+                <details class="homepage-faq-item">
+                  <summary><h3>Does it work offline?</h3></summary>
                 <p>Yes. YouOweMe can be used without mandatory sign-up and supports offline tracking.</p>
+                </details>
               </article>
             </div>
           </section>
