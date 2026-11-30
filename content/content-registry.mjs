@@ -4997,7 +4997,7 @@ export const contentRegistry = [
     relatedSolutions: ["/solutions/app-to-track-money-owed/", "/solutions/temporary-financial-support-tracker/"],
     appStoreCpp: "money-owed-followups",
     tags: ["guide", "payback", "messages", "repayment-reminders"],
-    updated: "2026-10-25",
+    updated: "2026-11-30",
     status: "live",
     priority: "high",
     primaryCta: "Generate a reminder",
@@ -5008,12 +5008,12 @@ export const contentRegistry = [
       placement: "after-direct-answer",
       template: "custom",
       heading: "Best next step for asking without making it heavy",
-      intro: "Start with the message if the amount is clear. If money has moved in pieces, calculate the current amount before you ask.",
+      intro: "Choose wording, check a partial repayment, or keep an ongoing record.",
       steps: [
         {
           label: "Write",
           title: "Generate a calm payback reminder",
-          description: "Use this when you know the amount but want the wording to sound clear and respectful.",
+          description: "Draft a message for the amount you have checked.",
           href: "/tools/polite-payback-reminder-generator/",
           type: "tool",
           intent: "write_message",
@@ -5023,7 +5023,7 @@ export const contentRegistry = [
         {
           label: "Examples",
           title: "Compare reminder text examples",
-          description: "Use this if you want a ready-made text for a friend, family member, partner, roommate, or client.",
+          description: "Browse texts by relationship and repayment situation.",
           href: "/tools/repayment-reminder-text-examples/",
           type: "tool",
           intent: "browse_examples",
@@ -5033,7 +5033,7 @@ export const contentRegistry = [
         {
           label: "Partial repayment",
           title: "Calculate what is still owed",
-          description: "Use this if they already paid part and the reminder needs the current remaining amount.",
+          description: "Check what remains after actual payments.",
           href: "/tools/partial-repayment-calculator/",
           type: "tool",
           intent: "handle_partial_repayment",
@@ -5043,7 +5043,7 @@ export const contentRegistry = [
         {
           label: "App Store",
           title: "Track the balance and follow-up history",
-          description: "Use You Owe Me if reminders, partial repayments, promised dates, or messages will continue.",
+          description: "Keep repayments, reminders and history together.",
           href: "app-store:self",
           type: "app",
           intent: "download_app",

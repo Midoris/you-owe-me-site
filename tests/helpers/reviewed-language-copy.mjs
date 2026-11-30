@@ -4,6 +4,7 @@ function readSeoAdmissions(change) {
   return JSON.parse(fs.readFileSync(new URL(`../fixtures/${change}-reviewed-admissions.json`, import.meta.url), "utf8"));
 }
 
+const paybackEditorialAdmissions = readSeoAdmissions("payback-editorial");
 const politeNoEditorialAdmissions = readSeoAdmissions("polite-no-editorial");
 const roommateEditorialAdmissions = readSeoAdmissions("roommate-editorial");
 const homeEditorialAdmissions = readSeoAdmissions("home-editorial");
@@ -11,6 +12,7 @@ const borrowEditorialAdmissions = readSeoAdmissions("borrow-editorial");
 const reminderEditorialAdmissions = readSeoAdmissions("reminder-editorial");
 const splitEditorialAdmissions = readSeoAdmissions("split-editorial");
 const seoAdmissions = [
+  paybackEditorialAdmissions,
   politeNoEditorialAdmissions,
   roommateEditorialAdmissions,
   homeEditorialAdmissions,
@@ -43,8 +45,23 @@ const seoAdmissions = [
   readSeoAdmissions("borrowing-pdf"),
 ];
 
+// Exact first-request page, targeted metadata and standard handoff integration only.
+export function normalizeReviewedPaybackEditorialSource(source, file) {
+  const bytes = Buffer.isBuffer(source);
+  const original = bytes ? source.toString("utf8") : source;
+  let text = original;
+  for (const [current, previous] of paybackEditorialAdmissions[file] || []) {
+    const offset = text.indexOf(current);
+    if (offset !== -1 && offset === text.lastIndexOf(current)) {
+      text = text.slice(0, offset) + previous + text.slice(offset + current.length);
+    }
+  }
+  return text === original ? source : bytes ? Buffer.from(text) : text;
+}
+
 // Exact approved refusal page, shared copy/CSS and target metadata fragments only.
 export function normalizeReviewedPoliteNoEditorialSource(source, file) {
+  source = normalizeReviewedPaybackEditorialSource(source, file);
   const bytes = Buffer.isBuffer(source);
   const original = bytes ? source.toString("utf8") : source;
   let text = original;
@@ -89,6 +106,7 @@ export function normalizeReviewedHomeEditorialSource(source, file) {
 
 // Only this release's exact fragments: historical borrowing guards still compare with the accepted source.
 export function normalizeReviewedBorrowEditorialSource(source, file) {
+  source = normalizeReviewedPaybackEditorialSource(source, file);
   const bytes = Buffer.isBuffer(source);
   const original = bytes ? source.toString("utf8") : source;
   let text = original;
@@ -165,6 +183,10 @@ export function normalizeReviewedKoreanMoneyOwedSource(source, file) {
   return bytes ? Buffer.from(text) : text;
 }
 export function normalizeReviewedKoreanMoneyOwedIntegration(html) {
+  // This reviewed English article uses a multiline canonical; only its exact identity enters the new inverse.
+  if (html.includes('<html lang="en" class="first-request-document first-request-editorial-document">') && html.includes('<link\n      rel="canonical"\n      href="https://you-owe-me.com/blog/how-to-ask-someone-to-pay-you-back-without-being-rude/"\n    />')) {
+    html = normalizeReviewedPaybackEditorialSource(html, "blog/how-to-ask-someone-to-pay-you-back-without-being-rude/index.html");
+  }
   // Only the reviewed English root page enters its exact inverse before historical path-based guards.
   if (html.includes('<link rel="canonical" href="https://you-owe-me.com/" />') && html.includes('<html lang="en" class="homepage-editorial-document">')) {
     html = normalizeReviewedHomeEditorialSource(html, "index.html");

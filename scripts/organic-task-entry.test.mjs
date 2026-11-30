@@ -239,7 +239,7 @@ test("three article messages are selectable before the image, with matching temp
   const cards = document.querySelectorAll(".template-card");
   assert.equal(cards.length, 3);
   assert.equal(document.querySelectorAll("[data-copy-status]").length, 1);
-  assert.equal((articlePage.match(/src="\/scripts\/repayment-reminder-text-examples.js"/g) || []).length, 1);
+  assert.equal((articlePage.match(/src="\/scripts\/repayment-reminder-text-examples.js\?v=editorial20261130-7"/g) || []).length, 1);
   assert.doesNotMatch(articlePage, /polite-reminder-post-copy.js|data-post-copy-app-prompt|repayment-customizer|data-filter=/);
   for (const card of cards) {
     const message = card.querySelector(".template-card__message");
@@ -287,7 +287,8 @@ test("article clipboard denial falls back; complete failure reports manual copyi
     assert.equal(env.document.querySelector("textarea"), null);
     assert.equal(env.events.length, fallbackFails ? 0 : 1);
     assert.equal(env.copied.length, fallbackFails ? 0 : 1);
-    assert.match(env.query("[data-copy-status]").textContent, fallbackFails ? /Select the message text/ : /Copied Money lent/);
+    assert.match(env.query('[data-template-id="first-request-loan-no-date"] [data-copy-feedback]').textContent, fallbackFails ? /Select the message text/ : /Copied Money lent/);
+    assert.equal(env.query("[data-copy-status]").textContent, "");
     assert.deepEqual(env.fetches, []);
     assert.deepEqual(env.navigations, []);
   }
