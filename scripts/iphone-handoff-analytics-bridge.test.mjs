@@ -148,3 +148,18 @@ test('the family help handoff keeps the existing event names and discards every 
     {name: 'uomi_web_iphone_qr_viewed', params: {cta_location: 'family_help_iphone_handoff'}},
   ]);
 });
+
+test('the running balance article handoff logs only its exact approved location and no ledger data', () => {
+  const eventTarget = createEventTarget(), logged = [];
+  bindIphoneHandoffAnalytics({eventTarget, trackEvent: (name, params) => logged.push({name, params})});
+  for (const event of [IPHONE_HANDOFF_OFFER_VIEWED_EVENT, IPHONE_HANDOFF_REQUESTED_EVENT, IPHONE_QR_VIEWED_EVENT]) {
+    eventTarget.emit(event, {cta_location: 'running_balance_article_iphone_handoff', amount: 60, balance: -16, name: 'Synthetic person', repayments: [25], ledger: [{private: 'not forwarded'}], event_name: 'caller-controlled'});
+  }
+  eventTarget.emit(IPHONE_QR_VIEWED_EVENT, {cta_location: 'running_balance_article_iphone_handoff_unapproved'});
+  eventTarget.emit('caller-controlled', {cta_location: 'running_balance_article_iphone_handoff'});
+  assert.deepEqual(logged, [
+    {name: 'uomi_web_iphone_handoff_offer_viewed', params: {cta_location: 'running_balance_article_iphone_handoff'}},
+    {name: 'uomi_web_iphone_handoff_requested', params: {cta_location: 'running_balance_article_iphone_handoff'}},
+    {name: 'uomi_web_iphone_qr_viewed', params: {cta_location: 'running_balance_article_iphone_handoff'}},
+  ]);
+});

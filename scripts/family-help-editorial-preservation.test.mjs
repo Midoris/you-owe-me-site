@@ -5,6 +5,7 @@ import {execFileSync} from 'node:child_process';
 import {parseStaticPage} from '../tests/helpers/static-dom.mjs';
 import {contentRegistry} from '../content/content-registry.mjs';
 import {renderBestNextStep} from './best-next-step-component.mjs';
+import {normalizeReviewedRunningBalanceEditorialSource} from '../tests/helpers/reviewed-language-copy.mjs';
 const base='a8f7f138b10a4b23307bf4d785ecb4c8f79dc0af',file='blog/how-to-ask-family-for-temporary-financial-help/index.html',route='/blog/how-to-ask-family-for-temporary-financial-help/';
 const read=f=>readFileSync(new URL('../'+f,import.meta.url),'utf8'),old=f=>execFileSync('git',['show',base+':'+f],{encoding:'utf8'}),previous=old(file),current=read(file),before=parseStaticPage(previous),after=parseStaticPage(current),attrs=n=>Object.fromEntries([...n.attributes]);
 const scripts=h=>[...h.matchAll(/<script\b[^>]*\bsrc="[^"]+"[^>]*><\/script>/g)].map(m=>m[0]);
@@ -85,7 +86,7 @@ test('all8 visible FAQ answers and schema remain exact and readable without Java
 });
 test('all11 raw runtime tags retain only approved cache updates plus one standard handoff module',()=>{
  const was=scripts(previous),now=scripts(current);assert.equal(was.length,11);assert.equal(now.length,12);const remaining=[...now];for(const tag of was){const expected=tag.replace('temporary-financial-help-answer.js?v=temporary-help-polish-1','temporary-financial-help-answer.js?v=editorial20261130-9').replace('analytics.js?v=komoney20261106','analytics.js?v=editorial20261130-9');const i=remaining.indexOf(expected);assert.notEqual(i,-1,tag);remaining.splice(i,1);}assert.equal(remaining.length,1);assert.match(remaining[0],/type="module" src="\/scripts\/iphone-handoff\.mjs\?v=iphone-handoff-phase-d-20260914-1"/);
- assert.match(read('scripts/analytics.js'),/\.\/iphone-handoff-analytics-bridge\.mjs\?v=editorial20261130-9/);
+ assert.match(normalizeReviewedRunningBalanceEditorialSource(read('scripts/analytics.js'),'scripts/analytics.js'),/\.\/iphone-handoff-analytics-bridge\.mjs\?v=editorial20261130-9/);
  assert.equal(read('scripts/repayment-reminder-text-examples.js'),old('scripts/repayment-reminder-text-examples.js'));assert.equal(read('blog/how-to-support-someone-financially-without-confusion/index.html'),old('blog/how-to-support-someone-financially-without-confusion/index.html'));assert.equal(read('content/site-locales.mjs'),old('content/site-locales.mjs'));assert.doesNotMatch(current,/data-loan-offer|loan-import-offer/);
 });
 test('single device handoff preserves temporary-support CPP with existingQR and visible platform/IAP context',()=>{

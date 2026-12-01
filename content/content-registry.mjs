@@ -4198,7 +4198,7 @@ export const contentRegistry = [
     relatedSolutions: ["/solutions/shared-expense-tracker/", "/solutions/app-to-track-money-owed/"],
     appStoreCpp: "shared-expenses-over-time",
     tags: ["guide", "running-balance", "shared-expenses", "repayments"],
-    updated: "2026-10-30",
+    updated: "2026-12-01",
     status: "live",
     priority: "core",
     primaryCta: "Use the running balance calculator",
@@ -4209,12 +4209,12 @@ export const contentRegistry = [
       placement: "after-direct-answer",
       template: "custom",
       heading: "Best next step for a running balance",
-      intro: "Start with the practical next action: calculate the balance, split one expense, track shared expenses over time, or keep a saved record when the balance continues.",
+      intro: "Check your own rows, split one bill, or choose an ongoing record.",
       steps: [
         {
           label: "Calculate",
           title: "Calculate a running balance",
-          description: "Use this if you have expenses, repayments, or partial repayments and need the current amount.",
+          description: "Calculate the balance after expenses and repayments.",
           href: "/tools/running-balance-calculator/",
           type: "tool",
           intent: "calculate_running_balance",
@@ -4224,7 +4224,7 @@ export const contentRegistry = [
         {
           label: "One split",
           title: "Split one shared expense",
-          description: "Use this if you only need to divide one bill, meal, trip cost, or purchase.",
+          description: "Divide one bill among the people sharing it.",
           href: "/tools/split-expense-calculator/",
           type: "tool",
           intent: "calculate_split",
@@ -4234,7 +4234,7 @@ export const contentRegistry = [
         {
           label: "Shared costs",
           title: "Track shared expenses over time",
-          description: "Use this when shared costs, repayments, or balances keep repeating.",
+          description: "Keep repeated shared costs and repayments together.",
           href: "/solutions/shared-expense-tracker/",
           type: "solution",
           intent: "track_ongoing_balance",
@@ -4244,7 +4244,7 @@ export const contentRegistry = [
         {
           label: "Money owed",
           title: "Use an app to track money owed",
-          description: "Use this if one person needs to keep the record and share a clear balance when needed.",
+          description: "Keep a private record and share the balance when needed.",
           href: "/solutions/app-to-track-money-owed/",
           type: "solution",
           intent: "track_ongoing_balance",

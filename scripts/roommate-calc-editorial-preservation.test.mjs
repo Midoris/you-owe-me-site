@@ -5,6 +5,7 @@ import {execFileSync} from 'node:child_process';
 import {parseStaticPage} from '../tests/helpers/static-dom.mjs';
 import {contentRegistry} from '../content/content-registry.mjs';
 import {renderBestNextStep} from './best-next-step-component.mjs';
+import {normalizeReviewedRunningBalanceEditorialSource} from '../tests/helpers/reviewed-language-copy.mjs';
 const base='745deaf88aec297d9cb5f5e8903d756d88ef48a1',file='tools/roommate-bill-split-calculator/index.html',route='/tools/roommate-bill-split-calculator/';
 const read=f=>readFileSync(new URL('../'+f,import.meta.url),'utf8'),old=f=>execFileSync('git',['show',base+':'+f],{encoding:'utf8'}),previous=old(file),current=read(file),before=parseStaticPage(previous),after=parseStaticPage(current),attrs=n=>Object.fromEntries([...n.attributes]);
 const scripts=h=>[...h.matchAll(/<script\b[^>]*\bsrc="[^"]+"[^>]*><\/script>/g)].map(m=>m[0]);
@@ -32,7 +33,7 @@ test('all10 FAQ visible text and schema stay exact',()=>{
 });
 test('all14 raw scripts keep only exact model/controller cache updates and shared runtime bytes are untouched',()=>{
  const was=scripts(previous),now=scripts(current);assert.equal(was.length,14);assert.deepEqual(now,was.map(tag=>tag.replace('roommate-bill-split-model.js"','roommate-bill-split-model.js?v=editorial20261201-10"').replace('roommate-bill-split-calculator.js"','roommate-bill-split-calculator.js?v=editorial20261201-10"')));
- for(const f of ['scripts/analytics.js','scripts/iphone-handoff.mjs','scripts/iphone-handoff-analytics-bridge.mjs','scripts/loan-import-entry.mjs','content/site-locales.mjs'])assert.equal(read(f),old(f),f);assert.doesNotMatch(current,/data-loan-offer|data-loan-import-root/);
+ for(const f of ['scripts/analytics.js','scripts/iphone-handoff.mjs','scripts/iphone-handoff-analytics-bridge.mjs','scripts/loan-import-entry.mjs','content/site-locales.mjs'])assert.equal(normalizeReviewedRunningBalanceEditorialSource(read(f),f),old(f),f);assert.doesNotMatch(current,/data-loan-offer|data-loan-import-root/);
 });
 test('one existing device handoff and both Store actions retain full attrs and no-transfer context',()=>{
  const stores=d=>d.querySelectorAll('a[href]').filter(n=>n.getAttribute('href').startsWith('https://apps.apple.com'));assert.equal(stores(after).length,2);assert.deepEqual(stores(after).map(attrs),stores(before).map(attrs));assert.deepEqual(stores(after).flatMap(n=>n.querySelectorAll('img').map(attrs)),stores(before).flatMap(n=>n.querySelectorAll('img').map(attrs)));

@@ -790,3 +790,204 @@ body.running-balance-answer-page .rb-answer-table--simple th:first-child {
     width: 100%;
   }
 }
+
+/* Editorial layout: English running-balance article only. */
+html.running-balance-editorial-document[lang="en"] {
+  min-width: 0;
+}
+html.running-balance-editorial-document[lang="en"] body.running-balance-answer-page {
+  min-width: 0;
+}
+html.running-balance-editorial-document[lang="en"] body.running-balance-answer-page :is(#wrapper, #main) {
+  min-width: 0;
+  overflow-x: visible;
+}
+html.running-balance-editorial-document[lang="en"] body.running-balance-answer-page :is(article.post.featured, .rb-tableWrap, .lt-bridgePanel, .rb-editorial-continuation-copy) {
+  min-width: 0;
+}
+html.running-balance-editorial-document[lang="en"] body.running-balance-answer-page #main > article.post.featured :is(header.major, h1, h2, h3) {
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  text-align: left !important;
+}
+html.running-balance-editorial-document[lang="en"] body.running-balance-answer-page :is(.lt-primaryCta, .lt-textCta, .lt-cardCta, #nav a, #navPanelToggle, summary) {
+  min-height: 44px;
+}
+html.running-balance-editorial-document[lang="en"] body.running-balance-answer-page :is(.lt-primaryCta, .lt-textCta, .lt-cardCta) {
+  height: auto;
+  max-width: 100%;
+  white-space: normal;
+  line-height: 1.5;
+}
+html.running-balance-editorial-document[lang="en"] body.running-balance-answer-page :is(.lt-primaryCta, .lt-cardCta):is(:hover, :focus) {
+  color: #18212b !important;
+}
+html.running-balance-editorial-document[lang="en"] body.running-balance-answer-page :is(.lt-primaryCta, .lt-textCta, .lt-cardCta, .lt-appStoreBtn, summary, .rb-tableWrap, #nav a, #navPanelToggle):focus-visible {
+  outline: 3px solid rgba(53, 84, 40, 0.32);
+  outline-offset: 3px;
+}
+html.running-balance-editorial-document[lang="en"] body.running-balance-answer-page .rb-answer-table :is(th, td, caption) {
+  font-size: max(14px, .96rem);
+  line-height: 1.5;
+}
+html.running-balance-editorial-document[lang="en"] body.running-balance-answer-page .rb-editorial-details {
+  min-width: 0;
+  margin: .9rem 0;
+  padding: 0 1rem .2rem;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  border-radius: 20px;
+  background: rgba(255, 255, 255, .9);
+}
+html.running-balance-editorial-document[lang="en"] body.running-balance-answer-page :is(.rb-editorial-details, .faq-list details) > summary {
+  box-sizing: border-box;
+  min-height: 44px;
+  padding: 12px 0;
+  color: #18212b;
+  font-weight: 700;
+  line-height: 1.5;
+  cursor: pointer;
+}
+html.running-balance-editorial-document[lang="en"] body.running-balance-answer-page .rb-editorial-details[open] > summary {
+  margin-bottom: .7rem;
+  border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+}
+html.running-balance-editorial-document[lang="en"] body.running-balance-answer-page #main .rb-editorial-glossary {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .9rem 1.4rem;
+  margin: 1rem 0;
+  padding: 0;
+}
+html.running-balance-editorial-document[lang="en"] body.running-balance-answer-page .rb-editorial-glossary > * {
+  min-width: 0;
+}
+html.running-balance-editorial-document[lang="en"] body.running-balance-answer-page #main .rb-editorial-links {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .15rem 1.4rem;
+  margin: .7rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+html.running-balance-editorial-document[lang="en"] body.running-balance-answer-page .rb-editorial-links > li {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+}
+html.running-balance-editorial-document[lang="en"] body.running-balance-answer-page .rb-editorial-links a {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  min-height: 44px;
+  padding: .4rem 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  transform: none;
+  white-space: normal;
+  line-height: 1.5;
+  text-align: left;
+}
+html.running-balance-editorial-document[lang="en"] body.running-balance-answer-page .rb-editorial-links a:focus-visible {
+  outline: 3px solid rgba(53, 84, 40, 0.32);
+  outline-offset: 2px;
+}
+html.running-balance-editorial-document[lang="en"] body.running-balance-answer-page .rb-desktop-store-label {
+  display: none;
+}
+html.running-balance-editorial-document[lang="en"] body.running-balance-answer-page:has(#running-balance-primary-download[hidden]) .rb-answer-finalCta .lt-appStoreBtn {
+  display: inline-flex;
+  align-items: center;
+  width: auto;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  color: #18212b;
+  line-height: 1.5;
+  overflow: visible;
+  transform: none;
+}
+html.running-balance-editorial-document[lang="en"] body.running-balance-answer-page:has(#running-balance-primary-download[hidden]) .rb-answer-finalCta .lt-appStoreBtn img {
+  display: none;
+}
+html.running-balance-editorial-document[lang="en"] body.running-balance-answer-page:has(#running-balance-primary-download[hidden]) .rb-desktop-store-label {
+  display: inline;
+  text-decoration: underline;
+}
+@media (max-width: 736px) {
+  html.running-balance-editorial-document[lang="en"] body.running-balance-answer-page #main :is(.rb-editorial-links, .rb-editorial-glossary, .rb-definitionGrid) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+html.running-balance-editorial-document[lang="en"] body.running-balance-answer-page .rb-editorial-glossary dt {
+  color: #18212b;
+  font-weight: 800;
+}
+html.running-balance-editorial-document[lang="en"] body.running-balance-answer-page .rb-editorial-glossary dd {
+  margin: .25rem 0 0;
+  line-height: 1.6;
+}
+html.running-balance-editorial-document[lang="en"] body.running-balance-answer-page .rb-answer-product .lt-bridgePanel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: 1rem;
+}
+html.running-balance-editorial-document[lang="en"] body.running-balance-answer-page #main .rb-editorial-continuation-copy :is(.rb-editorial-pricing, .rb-editorial-transfer-note) {
+  font-size: max(14px, .9rem);
+  line-height: 1.5;
+}
+html.running-balance-editorial-document[lang="en"] body.running-balance-answer-page .rb-editorial-iphone-handoff:not([hidden]) {
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+html.running-balance-editorial-document[lang="en"] body.running-balance-answer-page .rb-editorial-iphone-handoff .iphone-handoff__visible-layout {
+  grid-template-columns: minmax(0, 1fr);
+  gap: .6rem;
+}
+html.running-balance-editorial-document[lang="en"] body.running-balance-answer-page .rb-editorial-iphone-handoff .iphone-handoff__qr {
+  width: 200px;
+  max-width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+}
+html.running-balance-editorial-document[lang="en"] body.running-balance-answer-page #main .rb-editorial-iphone-handoff :is(.iphone-handoff__instruction, .iphone-handoff__fallback) {
+  font-size: 14px;
+  line-height: 1.45;
+}
+html.running-balance-editorial-document[lang="en"] body.running-balance-answer-page .rb-editorial-iphone-handoff .iphone-handoff__fallback {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+@media (min-width: 768px) {
+  html.running-balance-editorial-document[lang="en"] body.running-balance-answer-page .rb-answer-product .lt-bridgePanel:has(> .rb-editorial-iphone-handoff:not([hidden])) {
+    grid-template-columns: minmax(0, 1fr) 200px;
+    gap: 1.5rem;
+  }
+}
+/* Keep four real cash-ledger columns readable inside their named scroll region. */
+html.running-balance-editorial-document[lang="en"] body.running-balance-answer-page .rb-answer-table--simple {
+  min-width: 400px;
+}
+/* Inline references stay visibly distinct from surrounding prose. */
+html.running-balance-editorial-document[lang="en"] body.running-balance-answer-page :is(.rb-answer-section, .rb-editorial-continuation-copy) p a:not(.lt-primaryCta, .lt-textCta, .lt-cardCta, .lt-appStoreBtn) {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: .18em;
+}
+html.running-balance-editorial-document[lang="en"] body.running-balance-answer-page :is(.rb-answer-section, .rb-editorial-continuation-copy) p a:not(.lt-primaryCta, .lt-textCta, .lt-cardCta, .lt-appStoreBtn):focus-visible {
+  outline: 3px solid rgba(53, 84, 40, 0.32);
+  outline-offset: 2px;
+}

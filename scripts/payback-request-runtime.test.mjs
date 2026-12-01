@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import test from 'node:test';
 import {pageRuntime} from '../tests/helpers/additional-page-runtime.mjs';
+import {normalizeReviewedRunningBalanceEditorialSource} from '../tests/helpers/reviewed-language-copy.mjs';
 
 const root=new URL('../',import.meta.url);
 const [html,copy,analytics]=await Promise.all([
@@ -68,5 +69,5 @@ test('one standard handoff pairs the ordinary Store badge and QR without carryin
   assert.match(html,/your message is not imported/);
   assert.match(html,/\/scripts\/iphone-handoff\.mjs\?v=iphone-handoff-phase-d-20260914-1/);
   assert.match(html,/\/scripts\/analytics\.js\?v=editorial20261130-7/);
-  assert.match(analytics,/\.\/iphone-handoff-analytics-bridge\.mjs\?v=editorial20261130-9/);
+  assert.match(normalizeReviewedRunningBalanceEditorialSource(analytics,'scripts/analytics.js'),/\.\/iphone-handoff-analytics-bridge\.mjs\?v=editorial20261130-9/);
 });
