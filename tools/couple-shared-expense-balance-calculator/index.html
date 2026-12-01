@@ -1,9 +1,9 @@
 <!DOCTYPE HTML>
-<html lang="en">
+<html lang="en" class="couple-calc-editorial-document">
   <head>
     <title>Couple Shared Expense Balance Calculator | You Owe Me</title>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="apple-itunes-app" content="app-id=1147058670, affiliate-data=pt=117888502&amp;ct=website_smart_banner" />
     <meta name="robots" content="index, follow" />
 
@@ -43,7 +43,7 @@
           "name": "Couple Shared Expense Balance Calculator",
           "description": "A free browser calculator for partners to add shared expenses, choose 50/50, custom, income-proportional, category-based, or paid-total views, include transfers, and copy a calm settle-up summary.",
           "url": "https://you-owe-me.com/tools/couple-shared-expense-balance-calculator/",
-          "dateModified": "2026-11-14",
+          "dateModified": "2026-12-01",
           "isPartOf": {
             "@type": "CollectionPage",
             "name": "Money Tools and Templates",
@@ -85,7 +85,7 @@
               "name": "What is a couple shared expense balance calculator?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "It is a calculator that adds shared expenses between two partners, applies the split method you choose, includes any repayments or transfers, and shows whether one partner covered more than their share."
+                "text": "It adds up expenses paid by two partners. With a split selected, it includes actual transfers to show the balance under that rule. Paid totals only compares expenses paid; it does not calculate a settle-up."
               }
             },
             {
@@ -158,9 +158,11 @@
     <noscript><link rel="stylesheet" href="../../assets/css/noscript.css" /></noscript>
     <link rel="stylesheet" href="../../styles/site-nav.css" />
     <link rel="stylesheet" href="../../styles/tools.css" />
-    <link rel="stylesheet" href="../../styles/couple-shared-expense-balance-calculator.css" />
+    <link rel="stylesheet" href="../../styles/couple-shared-expense-balance-calculator.css?v=editorial20261201-19" />
     <link rel="stylesheet" href="../../styles/best-next-step.css" />
     <link rel="stylesheet" href="/styles/app-language-support.css" />
+    <link rel="stylesheet" href="/styles/iphone-handoff.css?v=iphone-handoff-phase-d-20260914-1" />
+    <noscript><style>html.couple-calc-editorial-document[lang="en"] body.couple-balance-page :is(.cb-editorial-workspace, .cb-exampleCta, button[data-action]) { display: none !important; }</style></noscript>
   </head>
 
   <body class="is-preload tools-page couple-balance-page site-nav-page">
@@ -197,15 +199,8 @@
               <header class="major">
                 <h1>Couple Shared Expense Balance Calculator</h1>
               </header>
-              <p class="lt-heroBody">
-                Add shared expenses, apply the split you and your partner already chose, and see who covered more than their share &mdash; without turning the relationship into scorekeeping.
-              </p>
-              <p class="lt-heroSupport">
-                Use it for groceries, rent, utilities, subscriptions, trips, household purchases, pet costs, and other shared spending between partners. Apply an equal, custom, income-proportional, or category-based split. Then copy a calm summary you can use for a check-in or settle-up.
-              </p>
-              <p class="lt-heroSupport">If your first question is not the math but whether the extra spending should count at all, read <a href="/blog/i-pay-more-than-my-partner/">what to do when you pay more than your partner</a> before calculating.</p>
-              <p class="lt-heroSupport">If you keep separate accounts and first need to decide which expenses belong in this balance, use the <a href="/blog/how-to-track-shared-expenses-without-a-joint-account/">guide to tracking shared expenses without a joint account</a> before doing the math.</p>
-              <p class="cb-privacyNote">This calculator runs in your browser. The values you enter are not sent anywhere or saved to an account.</p>
+              <p class="lt-heroBody">Choose a split for your shared expenses and see who covered more.</p>
+              <p class="lt-heroSupport">Add expenses and transfers already made, or compare paid totals without a settle-up rule.</p>
               <div class="lt-ctaRow">
                 <a href="#calculator" class="lt-primaryCta">Start calculating</a>
                 <a href="#worked-example" class="lt-textCta">See example</a>
@@ -225,34 +220,31 @@
             </figure>
           </section>
 
-          <p class="lt-note">Still choosing the rule? <a href="/tools/couple-expense-split-method-calculator/">Compare 50/50, income-based, equal-leftover, and custom outcomes</a> before adding actual expenses.</p>
-
           <section class="lt-toolsSection cb-calculator" id="calculator" aria-labelledby="calculator-title">
             <div class="cb-shell">
               <div class="cb-calculatorHeader">
                 <div>
                   <p class="lt-sectionEyebrow">Browser calculator</p>
                   <h2 id="calculator-title">Calculate your shared expense balance</h2>
-                  <p>Add the shared spending, pick the split you both agree on, include any transfers already made, and get one calm summary.</p>
+                  <p>Enter your shared costs and the rule you want to calculate with.</p>
+                  <p class="cb-privacyNote">This browser calculation is not saved. Reloading or closing the page clears it. Copy a text summary if you want to keep the result.</p>
+                  <noscript><p>Without JavaScript, read the worked $16 example below. You can select its text manually.</p></noscript>
                 </div>
-                <aside class="cb-exampleCard" aria-labelledby="cb-example-title">
-                  <p class="cb-cardLabel">Example result</p>
-                  <h3 id="cb-example-title">Mia covered $16.00 more than her share</h3>
-                  <p>Groceries, internet, dinner, a streaming subscription, and one $30 transfer from Alex.</p>
+
+              </div>
+
+              <div class="cb-editorial-workspace">
+              <div class="cb-actionCluster" aria-label="Calculator actions">
                   <button type="button" class="cb-secondaryButton" data-action="load-example">Load example</button>
-                </aside>
-                <div class="cb-actionCluster" aria-label="Calculator actions">
                   <button type="button" class="cb-secondaryButton" data-action="load-income-example">Load income split example</button>
                   <button type="button" class="cb-secondaryButton" data-action="clear-all">Clear all</button>
                 </div>
-              </div>
-
               <div class="cb-workspace">
                 <div class="cb-editor">
                   <section class="cb-panel" aria-labelledby="setup-title">
                     <div class="cb-panelHeader">
                       <div>
-                        <h3 id="setup-title">1. Setup</h3>
+                        <h3 id="setup-title">Setup</h3>
                         <p>Name both partners and choose the currency symbol for display.</p>
                       </div>
                     </div>
@@ -260,7 +252,7 @@
                       <div class="cb-field cb-field--compact">
                         <label for="cb-currency">Currency symbol</label>
                         <input id="cb-currency" class="cb-input" type="text" maxlength="6" inputmode="text" value="$" autocomplete="off" aria-describedby="cb-currency-help" />
-                        <p id="cb-currency-help" class="cb-fieldHint">Examples: $, &euro;, &pound;, &#3647;, Rp</p>
+
                       </div>
                       <div class="cb-field">
                         <label for="cb-partner-1">Partner 1 name</label>
@@ -268,12 +260,14 @@
                       </div>
                       <div class="cb-field">
                         <label for="cb-partner-2">Partner 2 name</label>
-                        <input id="cb-partner-2" class="cb-input" type="text" value="Alex" maxlength="40" autocomplete="off" />
+                        <input id="cb-partner-2" class="cb-input" type="text" value="Alex" maxlength="40" autocomplete="off" aria-describedby="cb-name-validation" />
+                        <p id="cb-name-validation" class="cb-validation" aria-live="polite"></p>
                       </div>
+                        <p id="cb-currency-help" class="cb-fieldHint">Examples: $, &euro;, &pound;, &#3647;, Rp. Display label only; amounts use two decimal places. No currency conversion.</p>
                     </div>
                     <details class="cb-details">
                       <summary>Optional starting balance</summary>
-                      <p class="cb-fieldHint">Use a starting balance if you already had a shared expense balance before the expenses you are adding here.</p>
+                      <p class="cb-fieldHint">Enter only an agreed amount that was already open before these expenses. Do not enter those earlier expenses or transfers again.</p>
                       <fieldset class="cb-radioGroup">
                         <legend class="sr-only">Starting balance direction</legend>
                         <label class="cb-radioCard">
@@ -291,7 +285,7 @@
                       </fieldset>
                       <div class="cb-field cb-startingAmount" data-starting-amount-wrap hidden>
                         <label for="cb-starting-amount">Starting balance amount</label>
-                        <input id="cb-starting-amount" class="cb-input" type="number" min="0" step="0.01" inputmode="decimal" autocomplete="off" />
+                        <input id="cb-starting-amount" class="cb-input" type="text" inputmode="decimal" autocomplete="off" />
                         <p class="cb-validation" id="cb-starting-validation" aria-live="polite"></p>
                       </div>
                     </details>
@@ -300,8 +294,8 @@
                   <section class="cb-panel" aria-labelledby="split-method-title">
                     <div class="cb-panelHeader">
                       <div>
-                        <h3 id="split-method-title">2. Split method</h3>
-                        <p>Choose the rule that matches what feels fair for your relationship.</p>
+                        <h3 id="split-method-title">Split method</h3>
+                        <p>Choose a rule to calculate with. Discuss whether it works for both of you.</p>
                       </div>
                     </div>
                     <fieldset class="cb-methodGrid">
@@ -324,7 +318,7 @@
                         <input type="radio" name="cb-method" value="income" />
                         <span>
                           <strong>Income-proportional</strong>
-                          <small>Use income amounts to calculate each partner's suggested share.</small>
+                          <small>Use monthly income amounts to calculate proportions.</small>
                         </span>
                       </label>
                       <label class="cb-methodCard">
@@ -338,21 +332,22 @@
                         <input type="radio" name="cb-method" value="paid-only" />
                         <span>
                           <strong>Just show who covered more</strong>
-                          <small>Ignore fair-share rules and simply compare how much each partner paid.</small>
+                          <small>Compare expense payments without a settle-up rule.</small>
                         </span>
                       </label>
                     </fieldset>
 
+                    <p class="cb-fieldHint" data-method-notice role="status" aria-live="polite"></p>
                     <div class="cb-methodOptions">
                       <div class="cb-optionPanel" data-method-panel="custom" hidden>
                         <div class="cb-twoColumn">
                           <div class="cb-field">
                             <label for="cb-custom-p1">Partner 1 share %</label>
-                            <input id="cb-custom-p1" class="cb-input" type="number" min="0" max="100" step="0.01" inputmode="decimal" value="60" />
+                            <input id="cb-custom-p1" class="cb-input" type="text" inputmode="decimal" value="60" />
                           </div>
                           <div class="cb-field">
                             <label for="cb-custom-p2">Partner 2 share %</label>
-                            <input id="cb-custom-p2" class="cb-input" type="number" min="0" max="100" step="0.01" inputmode="decimal" value="40" />
+                            <input id="cb-custom-p2" class="cb-input" type="text" inputmode="decimal" value="40" />
                           </div>
                         </div>
                         <p class="cb-validation" data-custom-validation aria-live="polite"></p>
@@ -363,11 +358,11 @@
                         <div class="cb-twoColumn">
                           <div class="cb-field">
                             <label for="cb-income-p1">Partner 1 monthly income</label>
-                            <input id="cb-income-p1" class="cb-input" type="number" min="0" step="0.01" inputmode="decimal" />
+                            <input id="cb-income-p1" class="cb-input" type="text" inputmode="decimal" />
                           </div>
                           <div class="cb-field">
                             <label for="cb-income-p2">Partner 2 monthly income</label>
-                            <input id="cb-income-p2" class="cb-input" type="number" min="0" step="0.01" inputmode="decimal" />
+                            <input id="cb-income-p2" class="cb-input" type="text" inputmode="decimal" />
                           </div>
                         </div>
                         <p class="cb-validation" data-income-validation aria-live="polite"></p>
@@ -375,7 +370,7 @@
                       </div>
 
                       <div class="cb-optionPanel" data-method-panel="category" hidden>
-                        <p class="cb-fieldHint">Set a default rule for each category. Expense-specific overrides still win when you add one below.</p>
+                        <p class="cb-fieldHint">Set each category's default split. An expense-specific override takes priority.</p>
                         <div class="cb-categoryRules" data-category-rules></div>
                       </div>
                     </div>
@@ -384,7 +379,7 @@
                   <section class="cb-panel" aria-labelledby="expenses-title">
                     <div class="cb-panelHeader cb-panelHeader--split">
                       <div>
-                        <h3 id="expenses-title">3. Shared expenses</h3>
+                        <h3 id="expenses-title">Shared expenses</h3>
                         <p>Add the shared spending you want included in this balance.</p>
                       </div>
                       <div class="cb-actionCluster">
@@ -393,47 +388,43 @@
                         <button type="button" class="cb-smallButton" data-action="clear-expenses">Clear expenses</button>
                       </div>
                     </div>
+                    <p class="cb-fieldHint" data-expense-limit-status role="status" aria-live="polite"></p>
                     <div class="cb-expenseList" data-expense-list></div>
                   </section>
 
                   <section class="cb-panel" aria-labelledby="transfers-title">
                     <div class="cb-panelHeader cb-panelHeader--split">
                       <div>
-                        <h3 id="transfers-title">4. Repayments or transfers</h3>
-                        <p>Add money one partner already sent to even things out. This is optional.</p>
+                        <h3 id="transfers-title">Actual transfers</h3>
+                        <p>Add money already sent between partners. Do not enter a suggested future transfer.</p>
                       </div>
                       <div class="cb-actionCluster">
                         <button type="button" class="cb-smallButton" data-action="add-transfer">Add transfer</button>
                         <button type="button" class="cb-smallButton" data-action="clear-transfers">Clear transfers</button>
                       </div>
                     </div>
+                    <p class="cb-fieldHint" data-transfer-limit-status role="status" aria-live="polite"></p>
                     <div class="cb-transferList" data-transfer-list></div>
                   </section>
 
-                  <p class="cb-privacyNote cb-calculatorNote">This calculator runs in your browser. The values you enter are not sent anywhere or saved to an account.</p>
                 </div>
 
                 <aside class="cb-results" aria-labelledby="result-title">
-                  <section class="cb-resultCard" aria-live="polite">
-                    <p class="cb-cardLabel">5. Result</p>
-                    <h3 id="result-title" data-result-title>Your shared expenses are balanced</h3>
-                    <p data-result-subtext>Based on the split method you selected, neither partner needs to settle up right now.</p>
+                  <section class="cb-resultCard">
+                    <p class="cb-cardLabel">Result</p>
+                    <h3 id="result-title" data-result-title role="status" aria-live="polite" aria-atomic="true">Add an entry</h3>
+                    <p data-result-subtext>Add a shared expense, starting balance or actual transfer to see the current result.</p>
                   </section>
 
                   <section class="cb-summaryGrid" data-breakdown></section>
 
-                  <section class="cb-explanationBox">
-                    <h4>This is clarity, not a judgment</h4>
-                    <p>This result is a calculation, not a judgment. It shows the balance based on the split you chose. Couples can settle it now, carry it forward, or use it as a starting point for a calmer check-in.</p>
-                  </section>
-
                   <section class="cb-copyPanel" aria-labelledby="copy-title">
                     <div class="cb-copyHeader">
                       <div>
-                        <p class="cb-cardLabel">6. Copyable calm summary</p>
+                        <p class="cb-cardLabel">Summary to review</p>
                         <h3 id="copy-title">Copy a summary</h3>
                       </div>
-                      <span class="cb-copyStatus" aria-live="polite" data-copy-status></span>
+                      <span class="cb-copyStatus" role="status" aria-live="polite" data-copy-status></span>
                     </div>
                     <fieldset class="cb-toneSelector">
                       <legend>Summary tone</legend>
@@ -450,154 +441,63 @@
                         <span>Very simple</span>
                       </label>
                     </fieldset>
-                    <button type="button" class="cb-primaryButton" data-action="copy-summary">Copy summary</button>
                     <div class="cb-copyPreview" aria-label="Copied summary preview">
-                      <h4>What the copied summary can look like</h4>
-                      <p data-summary-preview>I added up our shared expenses. Based on the 50/50 split, everything looks balanced right now.</p>
+                      <h4>Review the exact summary</h4>
+                      <pre data-summary-preview tabindex="0" aria-label="Shared expense summary preview">Add an entry to prepare a summary.</pre>
                     </div>
+                    <button type="button" class="cb-primaryButton" data-action="copy-summary">Copy summary</button>
+
                   </section>
+                  <p class="cb-fieldHint">Review the method and summary before sharing. Copying does not send a message or record a payment.</p>
                 </aside>
+              </div>
               </div>
             </div>
           </section>
 
-          <section class="lt-toolsSection cb-contentSection">
-            <h2>What this couples expense calculator does</h2>
-            <p>
-              This calculator helps two partners turn shared spending into one clear balance. Add expenses, choose how you split costs, include any transfers already made, and see whether one partner covered more than their share.
-            </p>
-            <p class="lt-paragraphGap">
-              It is useful when the hard part is not only the math, but the wording. The result gives you a clear number and a calmer way to talk about it.
-            </p>
-            <ul class="lt-valueList">
-              <li>groceries, dinners, and everyday purchases</li>
-              <li>rent, utilities, and household bills</li>
-              <li>subscriptions and recurring costs</li>
-              <li>trips and larger shared purchases</li>
-              <li>pet costs and household supplies</li>
-              <li>uneven spending from week to week</li>
-              <li>partial settle-ups or transfers</li>
-            </ul>
-          </section>
-
-          <section class="lt-toolsSection cb-contentSection">
-            <h2>Choose the split that matches your relationship</h2>
-            <p>
-              There is no single correct way for couples to split expenses. The best method is the one both partners understand and agree feels fair. If the conversation itself is the hard part, read how to <a href="/blog/how-to-split-expenses-in-a-relationship-without-fighting/">split expenses in a relationship without fighting</a> before choosing the rule.
-            </p>
-            <div class="cb-cardGrid">
-              <article>
-                <p class="cb-cardLabel">50/50</p>
-                <h3>Equal shares</h3>
-                <p>Best when both partners want equal shares for shared costs.</p>
-              </article>
-              <article>
-                <p class="cb-cardLabel">Custom percentage</p>
-                <h3>Agreed split</h3>
-                <p>Best when you already agreed on a different split, such as 60/40 or 70/30.</p>
-              </article>
-              <article>
-                <p class="cb-cardLabel">Income-proportional</p>
-                <h3>Income-aware</h3>
-                <p>Best when income differences make equal splitting feel unsustainable.</p>
-              </article>
-              <article>
-                <p class="cb-cardLabel">Category-based</p>
-                <h3>Different rules</h3>
-                <p>Best when one type of cost is handled differently from another, such as rent split by income but groceries split equally.</p>
-              </article>
-              <article>
-                <p class="cb-cardLabel">Paid totals</p>
-                <h3>Visibility first</h3>
-                <p>Best when you are not ready to define a rule yet, but want to see the paid totals clearly.</p>
-              </article>
-            </div>
-          </section>
-
-          <section class="lt-toolsSection cb-contentSection">
-            <h2>How this differs from nearby calculators</h2>
-            <p>
-              Use the <a href="/tools/split-expense-calculator/">Split Expense Calculator</a> for one bill, one trip cost, or one shared event. Use the <a href="/tools/running-balance-calculator/">Running Balance Calculator</a> when two people already have a sequence of expenses and repayments. Use the <a href="/tools/roommate-bill-split-calculator/">Roommate Bill Split Calculator</a> when a household needs one monthly settle-up across rent, utilities, groceries, repayments, and previous balances.
-            </p>
-            <p class="lt-paragraphGap">
-              This couples calculator sits between those tools: it is still quick, but it gives partners more relationship-specific split methods and calmer wording for a shared expense balance.
-            </p>
-          </section>
-
-          <section class="lt-toolsSection cb-contentSection">
-            <h2>When this calculator is enough</h2>
-            <p>A calculator may be enough when the situation is short, clear, and easy to settle.</p>
-            <ul class="lt-valueList">
-              <li>you are checking one month of expenses</li>
-              <li>you will settle up today</li>
-              <li>there is no ongoing balance</li>
-              <li>no one needs reminders</li>
-              <li>you do not need a history after this</li>
-            </ul>
-          </section>
-
-          <section class="lt-toolsSection cb-contentSection">
-            <h2>When You Owe Me helps more</h2>
-            <p>
-              If shared spending keeps happening, recalculating from scratch can become another source of friction. You Owe Me is better when you want to <a href="/solutions/expense-tracker-for-couples/">track couple expenses over time</a> and keep the balance visible with the same partner.
-            </p>
-            <p class="lt-paragraphGap">
-              If the idea of a <a href="/blog/what-is-a-running-balance-between-two-people/">running balance between two people</a> is new, that guide explains why one current amount can feel calmer than settling every small purchase separately.
-            </p>
-            <ul class="lt-valueList">
-              <li>one partner often pays first</li>
-              <li>shared expenses repeat every week or month</li>
-              <li>subscriptions or bills renew automatically</li>
-              <li>transfers happen later or in parts</li>
-              <li>you want a running balance instead of a one-time result</li>
-              <li>you want a clear history with the same person</li>
-              <li>you want reminders, notes, receipts, or calmer follow-up messages</li>
-            </ul>
-            <p class="cb-softCta">Use the calculator once. Use You Owe Me when couple expenses keep changing.</p>
+          <section class="lt-toolsSection cb-contentSection cb-editorial-app">
+            <div class="cb-editorial-product-copy">
+            <h2>Keep an ongoing record</h2>
+            <p>Keep expenses, repayments, history and reminders together. Use You Owe Me to <a href="/solutions/expense-tracker-for-couples/">track couple expenses over time</a>.</p>
+            <p class="cb-fieldHint">New to a <a href="/blog/what-is-a-running-balance-between-two-people/">running balance between two people</a>? Read how one current amount changes as entries are added.</p>
+            <p class="cb-fieldHint">For iPhone and iPad. Free with in-app purchases. Enter these expenses separately in the app; this calculation does not transfer. Payments happen separately.</p>
             <div data-app-language-support-anchor hidden></div>
             <div class="lt-ctaRow">
               <a
                 href="https://apps.apple.com/us/app/loan-tracker-you-owe-me/id1147058670?ppid=8e720a01-7489-4044-9f6a-0080793442a0&amp;pt=117888502&amp;ct=website_cta&amp;mt=8"
                 class="lt-appStoreBtn"
+                id="couple-calculator-primary-download"
+                data-iphone-handoff-replaceable
                 aria-label="Download You Owe Me on the App Store for tracking couple shared expenses"
                 data-track-location="couple_balance_calculator_mid_cta"
               >
                 <span class="sr-only">Download You Owe Me on the App Store</span>
-                <img src="https://tools.applemediaservices.com/api/badges/download-on-the-app-store/black/en-us?size=250x83" alt="Download You Owe Me on the App Store" />
+                <img src="https://tools.applemediaservices.com/api/badges/download-on-the-app-store/black/en-us?size=250x83" alt="Download You Owe Me on the App Store" width="250" height="83" />
               </a>
               <a href="/tools/running-balance-calculator/" class="lt-textCta">Keep a running balance instead of recalculating</a>
             </div>
-          </section>
-
-          <section class="lt-toolsSection cb-contentSection">
-            <h2>How to talk about the result without scorekeeping</h2>
-            <p>
-              The number is only useful if the conversation stays calm. Try to frame the result as shared clarity, not blame.
-            </p>
-            <div class="cb-doDontTable" role="table" aria-label="Calmer wording examples">
-              <div class="cb-doDontHeader" role="row">
-                <span role="columnheader">Do not say</span>
-                <span role="columnheader">Try instead</span>
-              </div>
-              <div class="cb-doDontRow" role="row">
-                <span role="cell" data-label="Do not say">You never pay for anything.</span>
-                <span role="cell" data-label="Try instead">I noticed I covered more of the shared costs this month. Can we look at the balance together?</span>
-              </div>
-              <div class="cb-doDontRow" role="row">
-                <span role="cell" data-label="Do not say">You owe me for everything.</span>
-                <span role="cell" data-label="Try instead">The calculator says I covered about $84 more than my share. Should we settle that now or carry it forward?</span>
-              </div>
-              <div class="cb-doDontRow" role="row">
-                <span role="cell" data-label="Do not say">I am tired of paying all the time.</span>
-                <span role="cell" data-label="Try instead">Can we choose a split that feels easier to maintain going forward?</span>
-              </div>
             </div>
+            <section class="iphone-handoff cb-editorial-iphone-handoff" data-iphone-handoff data-iphone-handoff-mode="visible" data-cta-location="couple_balance_calculator_iphone_handoff" data-iphone-handoff-replaces="couple-calculator-primary-download" aria-label="Get You Owe Me on iPhone" hidden>
+              <div class="iphone-handoff__visible-layout">
+                <div class="iphone-handoff__visible-copy">
+                  <p class="iphone-handoff__instruction" data-iphone-handoff-instruction>Scan with your iPhone camera to get You Owe Me.</p>
+                  <a class="iphone-handoff__fallback" href="https://apps.apple.com/us/app/loan-tracker-you-owe-me/id1147058670?ppid=8e720a01-7489-4044-9f6a-0080793442a0&amp;pt=117888502&amp;ct=website_cta&amp;mt=8">View app details on the App Store</a>
+                </div>
+                <img class="iphone-handoff__qr" data-iphone-handoff-qr src="/images/shared/iphone-handoff/couple-balance.png" width="472" height="472" alt="QR code to open You Owe Me on the App Store." loading="eager" />
+              </div>
+            </section>
           </section>
 
           <section class="lt-toolsSection cb-contentSection" id="worked-example" aria-labelledby="worked-example-title">
             <h2 id="worked-example-title">Example: groceries, bills, and a partial settle-up</h2>
-            <p>Mia paid for groceries, dinner, and a streaming subscription. Alex paid the internet bill and later sent Mia $30. After the calculator applies a 50/50 split, Mia has still covered $16 more than her share. Alex could send $16 now, or they could carry that amount forward into next month.</p>
-            <div class="cb-exampleTableWrap">
+                <aside class="cb-exampleCard" aria-labelledby="cb-example-title">
+                  <p class="cb-cardLabel">Fictional example</p>
+                  <h3 id="cb-example-title">Mia covered $16.00 more than her share</h3>
+                  <p>Groceries, internet, dinner, a streaming subscription, and one $30 transfer from Alex.</p>
+                </aside>
+            <p>The $212 total is $106 each. Mia paid $152, or $46 more than her share; Alex’s $30 transfer leaves $16. Alex could send $16 now, or they could carry that amount forward into next month.</p>
+            <div class="cb-exampleTableWrap" role="region" aria-label="Worked couple expense example" tabindex="0">
+              <p class="cb-fieldHint">If needed, scroll horizontally to read all columns.</p>
               <table class="cb-exampleTable">
                 <thead>
                   <tr>
@@ -653,32 +553,146 @@
             </div>
           </section>
 
+          <details class="cb-editorial-details"><summary>Before choosing a split</summary>
+              <p class="lt-heroSupport">If your first question is not the math but whether the extra spending should count at all, read <a href="/blog/i-pay-more-than-my-partner/">what to do when you pay more than your partner</a> before calculating.</p>
+              <p class="lt-heroSupport">If you keep separate accounts and first need to decide which expenses belong in this balance, use the <a href="/blog/how-to-track-shared-expenses-without-a-joint-account/">guide to tracking shared expenses without a joint account</a> before doing the math.</p>
+          <p class="lt-note">Still choosing the rule? <a href="/tools/couple-expense-split-method-calculator/">Compare 50/50, income-based, equal-leftover, and custom outcomes</a> before adding actual expenses.</p>
+          </details>
+
+          <section class="lt-toolsSection cb-contentSection">
+            <h2>What this couples expense calculator does</h2>
+            <p>
+              This calculator helps two partners turn shared spending into one clear balance. Add expenses, choose how you split costs, include any transfers already made, and see whether one partner covered more than their share.
+            </p>
+            <p class="lt-paragraphGap">
+              It is useful when the hard part is not only the math, but the wording. The result gives you a clear number and a calmer way to talk about it.
+            </p>
+            <ul class="lt-valueList">
+              <li>groceries, dinners, and everyday purchases</li>
+              <li>rent, utilities, and household bills</li>
+              <li>subscriptions and recurring costs</li>
+              <li>trips and larger shared purchases</li>
+              <li>pet costs and household supplies</li>
+              <li>uneven spending from week to week</li>
+              <li>partial settle-ups or transfers</li>
+            </ul>
+          </section>
+
+          <details class="cb-editorial-details"><summary>More about the five split methods</summary>
+<section class="lt-toolsSection cb-contentSection">
+            <h2>Choose the split that matches your relationship</h2>
+            <p>
+              There is no single correct way for couples to split expenses. The best method is the one both partners understand and agree feels fair. If the conversation itself is the hard part, read how to <a href="/blog/how-to-split-expenses-in-a-relationship-without-fighting/">split expenses in a relationship without fighting</a> before choosing the rule.
+            </p>
+            <div class="cb-cardGrid">
+              <article>
+                <p class="cb-cardLabel">50/50</p>
+                <h3>Equal shares</h3>
+                <p>Best when both partners want equal shares for shared costs.</p>
+              </article>
+              <article>
+                <p class="cb-cardLabel">Custom percentage</p>
+                <h3>Agreed split</h3>
+                <p>Best when you already agreed on a different split, such as 60/40 or 70/30.</p>
+              </article>
+              <article>
+                <p class="cb-cardLabel">Income-proportional</p>
+                <h3>Income-aware</h3>
+                <p>Best when income differences make equal splitting feel unsustainable.</p>
+              </article>
+              <article>
+                <p class="cb-cardLabel">Category-based</p>
+                <h3>Different rules</h3>
+                <p>Best when one type of cost is handled differently from another, such as rent split by income but groceries split equally.</p>
+              </article>
+              <article>
+                <p class="cb-cardLabel">Paid totals</p>
+                <h3>Visibility first</h3>
+                <p>Best when you are not ready to define a rule yet, but want to see the paid totals clearly.</p>
+              </article>
+            </div>
+          </section>
+          </details>
+
+          <details class="cb-editorial-details"><summary>When another calculator fits</summary>
+<section class="lt-toolsSection cb-contentSection">
+            <h2>How this differs from nearby calculators</h2>
+            <p>
+              Use the <a href="/tools/split-expense-calculator/">Split Expense Calculator</a> for one bill, one trip cost, or one shared event. Use the <a href="/tools/running-balance-calculator/">Running Balance Calculator</a> when two people already have a sequence of expenses and repayments. Use the <a href="/tools/roommate-bill-split-calculator/">Roommate Bill Split Calculator</a> when a household needs one monthly settle-up across rent, utilities, groceries, repayments, and previous balances.
+            </p>
+            <p class="lt-paragraphGap">
+              This couples calculator sits between those tools: it is still quick, but it gives partners more relationship-specific split methods and calmer wording for a shared expense balance.
+            </p>
+          </section>
+          </details>
+
+          <details class="cb-editorial-details"><summary>When a quick calculation is enough</summary>
+<section class="lt-toolsSection cb-contentSection">
+            <h2>When this calculator is enough</h2>
+            <p>A calculator may be enough when the situation is short, clear, and easy to settle.</p>
+            <ul class="lt-valueList">
+              <li>you are checking one month of expenses</li>
+              <li>you will settle up today</li>
+              <li>there is no ongoing balance</li>
+              <li>no one needs reminders</li>
+              <li>you do not need a history after this</li>
+            </ul>
+          </section>
+          </details>
+
+          <details class="cb-editorial-details"><summary>Wording for a check-in</summary>
+<section class="lt-toolsSection cb-contentSection">
+            <h2>How to talk about the result without scorekeeping</h2>
+            <p>
+              The number is only useful if the conversation stays calm. Try to frame the result as shared clarity, not blame.
+            </p>
+            <div class="cb-doDontTable" role="table" aria-label="Calmer wording examples">
+              <div class="cb-doDontHeader" role="row">
+                <span role="columnheader">Do not say</span>
+                <span role="columnheader">Try instead</span>
+              </div>
+              <div class="cb-doDontRow" role="row">
+                <span role="cell" data-label="Do not say">You never pay for anything.</span>
+                <span role="cell" data-label="Try instead">I noticed I covered more of the shared costs this month. Can we look at the balance together?</span>
+              </div>
+              <div class="cb-doDontRow" role="row">
+                <span role="cell" data-label="Do not say">You owe me for everything.</span>
+                <span role="cell" data-label="Try instead">The calculator says I covered about $84 more than my share. Should we settle that now or carry it forward?</span>
+              </div>
+              <div class="cb-doDontRow" role="row">
+                <span role="cell" data-label="Do not say">I am tired of paying all the time.</span>
+                <span role="cell" data-label="Try instead">Can we choose a split that feels easier to maintain going forward?</span>
+              </div>
+            </div>
+          </section>
+          </details>
+
           <!-- best-next-step:start -->
 <!-- Generated by scripts/build-best-next-steps.mjs. Edit content/content-registry.mjs instead. -->
 <section class="best-next-step best-next-step--tool best-next-step--custom" aria-labelledby="best-next-step-tools_couple_shared_expense_balance_calculator-title" data-module="best-next-step" data-source-page="tools_couple_shared_expense_balance_calculator" data-source-cluster="couples" data-module-variant="tool" data-module-template="custom">
   <p class="best-next-step__eyebrow">Best next step</p>
-  <h2 id="best-next-step-tools_couple_shared_expense_balance_calculator-title">After the balance is clear, choose the calm next step</h2>
-  <p class="best-next-step__intro">Once the couple balance is visible, the useful next step is deciding whether this is a one-time settle-up, an ongoing shared-expense pattern, or a conversation about the split itself.</p>
+  <h2 id="best-next-step-tools_couple_shared_expense_balance_calculator-title">Choose what comes next</h2>
+  <p class="best-next-step__intro">Choose an ongoing record, understand the balance, or revisit the split.</p>
   <div class="best-next-step__grid">
     <a class="best-next-step__card" href="/solutions/expense-tracker-for-couples/" data-module="best-next-step" data-track-event="best_next_step_click" data-track-location="tools_couple_shared_expense_balance_calculator_best_next_step_1" data-source-page="tools_couple_shared_expense_balance_calculator" data-source-cluster="couples" data-destination-cluster="couples" data-step-type="solution" data-step-intent="track_ongoing_balance" data-step-destination="/solutions/expense-tracker-for-couples/" data-step-position="1" data-module-variant="tool" data-module-template="custom" data-step-analytics-id="couple_balance_calculator_couples_solution">
       <span class="best-next-step__label">Couples</span>
       <strong>Track couple expenses over time</strong>
-      <span>Use this if groceries, rent, utilities, subscriptions, trips, or repayments will keep changing with the same partner.</span>
+      <span>Keep later shared costs and repayments in one record.</span>
     </a>
     <a class="best-next-step__card" href="/blog/what-is-a-running-balance-between-two-people/" data-module="best-next-step" data-track-event="best_next_step_click" data-track-location="tools_couple_shared_expense_balance_calculator_best_next_step_2" data-source-page="tools_couple_shared_expense_balance_calculator" data-source-cluster="couples" data-destination-cluster="running-balance" data-step-type="guide" data-step-intent="calculate_running_balance" data-step-destination="/blog/what-is-a-running-balance-between-two-people/" data-step-position="2" data-module-variant="tool" data-module-template="custom" data-step-analytics-id="couple_balance_calculator_running_balance_guide">
       <span class="best-next-step__label">Balance guide</span>
       <strong>Understand running balances</strong>
-      <span>Use this if you want the result to become one ongoing current balance instead of a new calculation each time.</span>
+      <span>See how expenses and repayments change one balance.</span>
     </a>
     <a class="best-next-step__card" href="/blog/how-to-split-expenses-in-a-relationship-without-fighting/" data-module="best-next-step" data-track-event="best_next_step_click" data-track-location="tools_couple_shared_expense_balance_calculator_best_next_step_3" data-source-page="tools_couple_shared_expense_balance_calculator" data-source-cluster="couples" data-destination-cluster="couples" data-step-type="guide" data-step-intent="choose_starting_point" data-step-destination="/blog/how-to-split-expenses-in-a-relationship-without-fighting/" data-step-position="3" data-module-variant="tool" data-module-template="custom" data-step-analytics-id="couple_balance_calculator_relationship_guide">
       <span class="best-next-step__label">Fair split</span>
       <strong>Choose a split that feels fair</strong>
-      <span>Use this if the harder part is agreeing on 50/50, income-based, category-based, or another relationship-safe split.</span>
+      <span>Agree on a split before applying it to shared costs.</span>
     </a>
     <a class="best-next-step__card" href="https://apps.apple.com/us/app/loan-tracker-you-owe-me/id1147058670?ppid=8e720a01-7489-4044-9f6a-0080793442a0&amp;pt=117888502&amp;ct=website_cta&amp;mt=8" data-module="best-next-step" data-track-location="tools_couple_shared_expense_balance_calculator_best_next_step_4" data-source-page="tools_couple_shared_expense_balance_calculator" data-source-cluster="couples" data-destination-cluster="app-store" data-step-type="app" data-step-intent="download_app" data-step-destination="app-store:couples-relationship-spending" data-step-position="4" data-module-variant="tool" data-module-template="custom" data-step-analytics-id="couple_balance_calculator_app">
       <span class="best-next-step__label">Use app</span>
       <strong>Keep tracking in You Owe Me</strong>
-      <span>Use this if both people need history, reminders, notes, recurring costs, and calmer follow-up context.</span>
+      <span>Keep the history and set reminders for later follow-ups.</span>
     </a>
   </div>
 </section>
@@ -687,47 +701,16 @@
           <section class="lt-toolsSection cb-contentSection" aria-labelledby="related-couple-title">
             <p class="lt-sectionEyebrow">Related resources</p>
             <h2 id="related-couple-title">Related tools and guides</h2>
-            <div class="lt-relatedGrid lt-readableGrid">
-              <article class="lt-toolCard">
-                <h3>I Pay More Than My Partner for Shared Expenses</h3>
-                <p>Use this decision guide before calculating if you need to decide what should be split, ignored, reimbursed, carried forward, or treated as temporary support.</p>
-                <a href="/blog/i-pay-more-than-my-partner/" class="lt-cardCta">Read the decision guide</a>
-              </article>
-              <article class="lt-toolCard">
-                <h3>Closing a relationship balance</h3>
-                <p>Using this calculator for a final balance after a breakup? First <a href="/blog/how-to-settle-shared-expenses-after-a-breakup/">decide which expenses belong in the closeout</a> and keep disputed rows outside the total.</p>
-              </article>
-              <article class="lt-toolCard">
-                <h3>Expense Tracker for Couples</h3>
-                <p>Handle groceries, rent, trips, subscriptions, and everyday shared spending with less tension.</p>
-                <a href="/solutions/expense-tracker-for-couples/" class="lt-cardCta">Open Expense Tracker for Couples</a>
-              </article>
-              <article class="lt-toolCard">
-                <h3>Split Expense Calculator</h3>
-                <p>Use this for one bill, one trip cost, or a simple shared purchase.</p>
-                <a href="/tools/split-expense-calculator/" class="lt-cardCta">Open Split Expense Calculator</a>
-              </article>
-              <article class="lt-toolCard">
-                <h3>Running Balance Calculator</h3>
-                <p>Use this when expenses and transfers keep happening over time between two people.</p>
-                <a href="/tools/running-balance-calculator/" class="lt-cardCta">Open Running Balance Calculator</a>
-              </article>
-              <article class="lt-toolCard">
-                <h3>How to Split Expenses in a Relationship</h3>
-                <p>A calmer way for couples to talk about shared spending, uneven payments, and recurring costs.</p>
-                <a href="/blog/how-to-split-expenses-in-a-relationship-without-fighting/" class="lt-cardCta">Read the relationship expense guide</a>
-              </article>
-              <article class="lt-toolCard">
-                <h3>Shared Expense Tracker</h3>
-                <p>Track shared costs, transfers, and running balances without recalculating everything from scratch.</p>
-                <a href="/solutions/shared-expense-tracker/" class="lt-cardCta">See shared expense tracking</a>
-              </article>
-              <article class="lt-toolCard">
-                <h3>How to Track Shared Expenses</h3>
-                <p>A practical guide for shared expenses when you do not want to reconcile every transaction from scratch.</p>
-                <a href="/blog/how-to-track-shared-expenses-without-constantly-reconciling-every-transaction/" class="lt-cardCta">Read the shared expense tracking guide</a>
-              </article>
-            </div>
+            <ul class="cb-editorial-links">
+              <li><strong>I Pay More Than My Partner for Shared Expenses</strong> <a href="/blog/i-pay-more-than-my-partner/" class="lt-cardCta">Read the decision guide</a></li>
+              <li><strong>Closing a relationship balance</strong> <a href="/blog/how-to-settle-shared-expenses-after-a-breakup/">decide which expenses belong in the closeout</a></li>
+              <li><strong>Expense Tracker for Couples</strong> <a href="/solutions/expense-tracker-for-couples/" class="lt-cardCta">Open Expense Tracker for Couples</a></li>
+              <li><strong>Split Expense Calculator</strong> <a href="/tools/split-expense-calculator/" class="lt-cardCta">Open Split Expense Calculator</a></li>
+              <li><strong>Running Balance Calculator</strong> <a href="/tools/running-balance-calculator/" class="lt-cardCta">Open Running Balance Calculator</a></li>
+              <li><strong>How to Split Expenses in a Relationship</strong> <a href="/blog/how-to-split-expenses-in-a-relationship-without-fighting/" class="lt-cardCta">Read the relationship expense guide</a></li>
+              <li><strong>Shared Expense Tracker</strong> <a href="/solutions/shared-expense-tracker/" class="lt-cardCta">See shared expense tracking</a></li>
+              <li><strong>How to Track Shared Expenses</strong> <a href="/blog/how-to-track-shared-expenses-without-constantly-reconciling-every-transaction/" class="lt-cardCta">Read the shared expense tracking guide</a></li>
+            </ul>
           </section>
 
           <section class="lt-toolsSection faq-section">
@@ -735,7 +718,7 @@
             <div class="faq-list">
               <details>
                 <summary>What is a couple shared expense balance calculator?</summary>
-                <p>It is a calculator that adds shared expenses between two partners, applies the split method you choose, includes any repayments or transfers, and shows whether one partner covered more than their share.</p>
+                <p>It adds up expenses paid by two partners. With a split selected, it includes actual transfers to show the balance under that rule. Paid totals only compares expenses paid; it does not calculate a settle-up.</p>
               </details>
               <details>
                 <summary>Is this only for 50/50 couples?</summary>
@@ -781,7 +764,8 @@
                 data-track-location="couple_balance_calculator_final_primary_cta"
               >
                 <span class="sr-only">Download You Owe Me on the App Store</span>
-                <img src="https://tools.applemediaservices.com/api/badges/download-on-the-app-store/black/en-us?size=250x83" alt="Download You Owe Me on the App Store" />
+                <span class="cb-desktop-store-label" aria-hidden="true">App Store details</span>
+                <img src="https://tools.applemediaservices.com/api/badges/download-on-the-app-store/black/en-us?size=250x83" alt="Download You Owe Me on the App Store" width="250" height="83" />
               </a>
               <a href="/solutions/expense-tracker-for-couples/" class="lt-textCta" data-track-location="couple_balance_calculator_final_secondary_cta">See the couples expense workflow</a>
               <a href="/tools/running-balance-calculator/" class="lt-textCta">Keep a running balance instead of recalculating</a>
@@ -789,7 +773,7 @@
             </div>
           </section>
 
-          <p class="lt-pageMeta">Updated <time datetime="2026-11-14">November 14, 2026</time></p>
+          <p class="lt-pageMeta">Updated <time datetime="2026-12-01">December 1, 2026</time></p>
         </article>
       </div>
 
@@ -811,8 +795,8 @@
     </div>
 
     <script src="../../scripts/sales.js?v=kohome20261106"></script>
-    <script src="../../scripts/couple-shared-expense-balance-calculator.js?v=examples20261114"></script>
-    <script type="module" src="../../scripts/analytics.js?v=komoney20261106"></script>
+    <script src="../../scripts/couple-shared-expense-balance-calculator.js?v=editorial20261201-19"></script>
+    <script type="module" src="../../scripts/analytics.js?v=editorial20261201-19"></script>
     <script src="../../assets/js/jquery.min.js"></script>
     <script src="../../assets/js/jquery.scrollex.min.js"></script>
     <script src="../../assets/js/jquery.scrolly.min.js"></script>
@@ -821,5 +805,6 @@
     <script src="../../assets/js/util.js"></script>
     <script src="../../assets/js/main.js?v=kohome20261106"></script>
     <script src="/scripts/app-language-support.js?v=kohome20261106"></script>
+    <script type="module" src="/scripts/iphone-handoff.mjs?v=iphone-handoff-phase-d-20260914-1"></script>
   </body>
 </html>

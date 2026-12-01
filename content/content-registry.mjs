@@ -2802,7 +2802,7 @@ export const contentRegistry = [
     relatedSolutions: ["/solutions/expense-tracker-for-couples/", "/solutions/shared-expense-tracker/"],
     appStoreCpp: "couples-relationship-spending",
     tags: ["couples", "partners", "shared-expenses", "expense-split", "running-balance", "income-split", "custom-split", "settle-up", "relationship-spending"],
-    updated: "2026-11-14",
+    updated: "2026-12-01",
     status: "live",
     priority: "high",
     primaryCta: "Calculate couple balance",
@@ -2812,13 +2812,13 @@ export const contentRegistry = [
       variant: "tool",
       placement: "after-guidance",
       template: "custom",
-      heading: "After the balance is clear, choose the calm next step",
-      intro: "Once the couple balance is visible, the useful next step is deciding whether this is a one-time settle-up, an ongoing shared-expense pattern, or a conversation about the split itself.",
+      heading: "Choose what comes next",
+      intro: "Choose an ongoing record, understand the balance, or revisit the split.",
       steps: [
         {
           label: "Couples",
           title: "Track couple expenses over time",
-          description: "Use this if groceries, rent, utilities, subscriptions, trips, or repayments will keep changing with the same partner.",
+          description: "Keep later shared costs and repayments in one record.",
           href: "/solutions/expense-tracker-for-couples/",
           type: "solution",
           intent: "track_ongoing_balance",
@@ -2828,7 +2828,7 @@ export const contentRegistry = [
         {
           label: "Balance guide",
           title: "Understand running balances",
-          description: "Use this if you want the result to become one ongoing current balance instead of a new calculation each time.",
+          description: "See how expenses and repayments change one balance.",
           href: "/blog/what-is-a-running-balance-between-two-people/",
           type: "guide",
           intent: "calculate_running_balance",
@@ -2838,7 +2838,7 @@ export const contentRegistry = [
         {
           label: "Fair split",
           title: "Choose a split that feels fair",
-          description: "Use this if the harder part is agreeing on 50/50, income-based, category-based, or another relationship-safe split.",
+          description: "Agree on a split before applying it to shared costs.",
           href: "/blog/how-to-split-expenses-in-a-relationship-without-fighting/",
           type: "guide",
           intent: "choose_starting_point",
@@ -2848,7 +2848,7 @@ export const contentRegistry = [
         {
           label: "Use app",
           title: "Keep tracking in You Owe Me",
-          description: "Use this if both people need history, reminders, notes, recurring costs, and calmer follow-up context.",
+          description: "Keep the history and set reminders for later follow-ups.",
           href: "app-store:self",
           type: "app",
           intent: "download_app",

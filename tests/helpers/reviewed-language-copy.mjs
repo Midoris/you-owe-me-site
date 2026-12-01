@@ -4,6 +4,7 @@ function readSeoAdmissions(change) {
   return JSON.parse(fs.readFileSync(new URL(`../fixtures/${change}-reviewed-admissions.json`, import.meta.url), "utf8"));
 }
 
+const coupleCalcEditorialAdmissions = readSeoAdmissions("couple-calc-editorial");
 const runningCalcEditorialAdmissions = readSeoAdmissions("running-calc-editorial");
 const keepTrackEditorialAdmissions = readSeoAdmissions("keep-track-editorial");
 const groupPaybackEditorialAdmissions = readSeoAdmissions("group-payback-editorial");
@@ -23,6 +24,7 @@ const borrowEditorialAdmissions = readSeoAdmissions("borrow-editorial");
 const reminderEditorialAdmissions = readSeoAdmissions("reminder-editorial");
 const splitEditorialAdmissions = readSeoAdmissions("split-editorial");
 const seoAdmissions = [
+  coupleCalcEditorialAdmissions,
   runningCalcEditorialAdmissions,
   keepTrackEditorialAdmissions,
   groupPaybackEditorialAdmissions,
@@ -67,8 +69,23 @@ const seoAdmissions = [
   readSeoAdmissions("borrowing-pdf"),
 ];
 
+// Exact couple calculator, its dedicated runtime and one existing-CPP stock QR addition only.
+export function normalizeReviewedCoupleCalcEditorialSource(source, file) {
+  const bytes = Buffer.isBuffer(source);
+  const original = bytes ? source.toString("utf8") : source;
+  let text = original;
+  for (const [current, previous] of coupleCalcEditorialAdmissions[file] || []) {
+    const offset = text.indexOf(current);
+    if (offset !== -1 && offset === text.lastIndexOf(current)) {
+      text = text.slice(0, offset) + previous + text.slice(offset + current.length);
+    }
+  }
+  return text === original ? source : bytes ? Buffer.from(text) : text;
+}
+
 // Exact two-person calculator, its dedicated runtime and existing stock handoff values only.
 export function normalizeReviewedRunningCalcEditorialSource(source, file) {
+  source = normalizeReviewedCoupleCalcEditorialSource(source, file);
   const bytes = Buffer.isBuffer(source);
   const original = bytes ? source.toString("utf8") : source;
   let text = original;

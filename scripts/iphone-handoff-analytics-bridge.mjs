@@ -50,6 +50,7 @@ const LOCATION_VALUES = new Set([
   "group_payback_iphone_handoff",
   "keep_track_money_iphone_handoff",
   "running_balance_calculator_iphone_handoff",
+  "couple_balance_calculator_iphone_handoff",
 ]);
 
 const FIREBASE_EVENTS = {
