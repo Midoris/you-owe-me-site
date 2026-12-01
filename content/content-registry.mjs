@@ -5908,7 +5908,7 @@ export const contentRegistry = [
     relatedSolutions: ["/solutions/app-to-track-money-owed/", "/solutions/temporary-financial-support-tracker/"],
     appStoreCpp: "money-owed-followups",
     tags: ["guide", "direct-message", "repayments", "relationship-safe", "no-shaming", "ignored-reminders", "private-boundaries"],
-    updated: "2026-11-14",
+    updated: "2026-12-01",
     status: "live",
     priority: "high",
     primaryCta: "Generate a reminder",
@@ -5919,12 +5919,12 @@ export const contentRegistry = [
       placement: "after-direct-answer",
       template: "custom",
       heading: "Choose the right next step before the conversation",
-      intro: "If the amount is unclear, rebuild the balance first. If the amount is clear, choose the message style that fits how serious the situation has become.",
+      intro: "Check the amount, choose a message, or discuss a repayment plan.",
       steps: [
         {
           label: "Start calmer",
           title: "Try a polite reminder first",
-          description: "Use this if this is still a normal follow-up and the relationship is not badly strained.",
+          description: "Start with a lighter first follow-up.",
           href: "/blog/how-to-remind-someone-they-owe-you-money-politely/",
           type: "guide",
           intent: "write_message",
@@ -5934,7 +5934,7 @@ export const contentRegistry = [
         {
           label: "Write",
           title: "Generate a direct but calm message",
-          description: "Use this if you know the amount but need wording that does not sound aggressive.",
+          description: "Write a direct message about a known balance.",
           href: "/tools/polite-payback-reminder-generator/",
           type: "tool",
           intent: "write_message",
@@ -5944,7 +5944,7 @@ export const contentRegistry = [
         {
           label: "Plan",
           title: "Create a repayment plan",
-          description: "Use this if they cannot repay everything at once but both people need clear timing.",
+          description: "Discuss smaller payments if repayment at once is not possible.",
           href: "/tools/payment-plan-calculator/",
           type: "tool",
           intent: "plan_repayment",
@@ -5954,7 +5954,7 @@ export const contentRegistry = [
         {
           label: "Track",
           title: "Track the balance and follow-up history",
-          description: "Use this if reminders, partial repayments, or promised dates keep changing.",
+          description: "Keep repayments and follow-up dates with the balance.",
           href: "/solutions/app-to-track-money-owed/",
           type: "solution",
           intent: "track_ongoing_balance",

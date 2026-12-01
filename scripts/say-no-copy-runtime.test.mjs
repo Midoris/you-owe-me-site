@@ -14,7 +14,7 @@ const consumers = [
   ['blog/how-to-ask-someone-to-pay-you-back-without-being-rude/index.html',3,'blog_how_to_ask_someone_to_pay_you_back_without_being_rude'],
   ['blog/how-to-remind-a-group-to-pay-you-back-without-spamming-everyone/index.html',8,'group_payback_reminder_workflow'],
   ['blog/how-to-remind-someone-they-owe-you-money-politely/index.html',8,'blog_how_to_remind_someone_they_owe_you_money_politely'],
-  ['blog/how-do-you-confront-someone-who-owes-you-money-without-ruining-the-relationship/index.html',8,'repayment_reminder_text_examples'],
+  ['blog/how-do-you-confront-someone-who-owes-you-money-without-ruining-the-relationship/index.html',8,'confront_money_answer'],
   ['blog/how-to-track-who-paid-you-back-for-a-group-expense/index.html',4,'group_payback_guide'],
   ['blog/how-to-keep-track-of-who-owes-you-money/index.html',3,'money_owed_record'],
   ['blog/can-one-person-track-shared-money-without-everyone-installing-an-app/index.html',3,'one_person_app_answer'],
@@ -100,6 +100,6 @@ test('two pending clipboard requests resolving out of order cannot replace the o
   env.run(script);const button=env.query(selector('polite-no-template')),original=button.textContent;
   await env.click(selector('polite-no-template'));await env.click(selector('polite-no-template'));assert.equal(pending.length,2);
   pending[1]();await flush();pending[0]();await flush();timers(env);
-  assert.equal(button.textContent,original);assert.equal(env.events.length,2);
+  assert.equal(button.textContent,original);assert.equal(env.copied.length,2,'native completions are not retried or undone');assert.equal(env.events.length,1,'only the current operation updates analytics/UI');
   for(const event of env.events){assert.deepEqual(Object.keys(event.detail).sort(),['page','template_id','tone','category'].sort());assert.equal(event.detail.page,'repayment_reminder_text_examples');}
 });

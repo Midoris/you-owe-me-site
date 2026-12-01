@@ -20,14 +20,25 @@ const flush = () => new Promise(resolve => setImmediate(resolve));
 function runtime(html, options = {}) {
   const document = parseStaticPage(html);
   const events = [], copied = [], fetches = [], navigations = [], timers = [];
+  const pendingTimers = new Map();
+  let nextTimer = 0;
   const storage = new Map(options.storage || []);
+  const decorate = node => { node.focus = () => { document.activeElement = node; }; };
+  [document, ...document.querySelectorAll("*")].forEach(decorate);
+  const createElement = document.createElement;
+  document.createElement = tag => { const node = createElement(tag); decorate(node); return node; };
   const window = {
     isSecureContext: true,
     confirm: () => true,
     UomiToolTransfer: transfer,
     matchMedia: () => ({ matches: false, addEventListener() {} }),
-    setTimeout(callback) { timers.push(callback); return timers.length; },
-    clearTimeout() {},
+    setTimeout(callback) {
+      const id = ++nextTimer;
+      pendingTimers.set(id, callback);
+      timers.push(() => { const active = pendingTimers.get(id); if (active) { pendingTimers.delete(id); active(); } });
+      return id;
+    },
+    clearTimeout(id) { pendingTimers.delete(id); },
     dispatchEvent(event) { events.push(plain(event)); },
   };
   const navigator = {

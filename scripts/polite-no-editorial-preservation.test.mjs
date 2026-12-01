@@ -1,3 +1,4 @@
+import {normalizeReviewedConfrontEditorialSource} from '../tests/helpers/reviewed-language-copy.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
@@ -169,7 +170,7 @@ test('generated four-step boundary paths preserve full measured semantics with r
 });
 
 test('all new shared refusal CSS is appended under the English document class', () => {
-  const css = read('styles/polite-money-reminder-answer.css'), previousCss = old('styles/polite-money-reminder-answer.css');
+  const css = normalizeReviewedConfrontEditorialSource(read('styles/polite-money-reminder-answer.css'),'styles/polite-money-reminder-answer.css'), previousCss = old('styles/polite-money-reminder-answer.css');
   assert.ok(css.startsWith(previousCss));
   const added = css.slice(previousCss.length).replace(/\/\*[\s\S]*?\*\//g, '');
   const rules = [...added.matchAll(/([^{}]+)\{([^{}]*)\}/g)];

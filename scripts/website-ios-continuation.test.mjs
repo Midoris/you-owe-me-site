@@ -27,6 +27,8 @@ function documentFor(html) {
     constructor(type, init) { this.type = type; this.detail = init.detail; }
   } };
   for (const node of [document, ...document.querySelectorAll("*")]) decorate(node);
+  const createElement = document.createElement;
+  document.createElement = tag => { const node = createElement(tag); decorate(node); return node; };
   function decorate(node) {
     const matches = node.matches.bind(node);
     node.matches = selector => selector.split(",").some(part => {
@@ -125,9 +127,13 @@ test("supported and unsupported local language previews use the relocated common
 
 test("real successful reminder copies move the same prompt; gift/help restore its new home; failure and focus stay put", async () => {
   const document = documentFor(reminder), listeners = new Map(), copied = [], events = [];
+  const timers = new Map();
+  let nextTimer = 0;
   let fail = false;
   const window = {
-    isSecureContext: true, setTimeout() {},
+    isSecureContext: true,
+    setTimeout(callback) { const id = ++nextTimer; timers.set(id, callback); return id; },
+    clearTimeout(id) { timers.delete(id); },
     addEventListener(type, callback) { listeners.set(type, callback); },
     dispatchEvent(event) { events.push(event); listeners.get(event.type)?.(event); },
   };

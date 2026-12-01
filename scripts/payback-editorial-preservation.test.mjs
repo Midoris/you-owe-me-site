@@ -1,3 +1,4 @@
+import {normalizeReviewedConfrontEditorialSource} from '../tests/helpers/reviewed-language-copy.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
@@ -46,7 +47,7 @@ test('runtime raw tags are nonempty and retain all11 old dependencies with only 
  const was=scriptTags(previous),now=scriptTags(current);assert.equal(was.length,11);assert.equal(now.length,12);
  const remaining=[...now];for(const tag of was){const expected=tag.replace('/scripts/analytics.js?v=komoney20261106','/scripts/analytics.js?v=editorial20261130-7').replace('/scripts/repayment-reminder-text-examples.js"','/scripts/repayment-reminder-text-examples.js?v=editorial20261130-7"');const i=remaining.indexOf(expected);assert.notEqual(i,-1,tag);remaining.splice(i,1);}
  assert.equal(remaining.length,1);assert.match(remaining[0],/type="module" src="\/scripts\/iphone-handoff\.mjs\?v=iphone-handoff-phase-d-20260914-1"/);
- assert.equal(read('scripts/repayment-reminder-text-examples.js'),old('scripts/repayment-reminder-text-examples.js'));
+ assert.equal(normalizeReviewedConfrontEditorialSource(read('scripts/repayment-reminder-text-examples.js'),'scripts/repayment-reminder-text-examples.js'),old('scripts/repayment-reminder-text-examples.js'));
  assert.doesNotMatch(current,/data-loan-offer|loan-import-offer/);
 });
 test('one device handoff preserves money-owed CPP, normal fallback and universal price context',()=>{

@@ -7,6 +7,8 @@
     "[Name]",
     "[date]",
   ];
+  var latestOperation = null;
+  var feedbackOwners = new WeakMap();
 
   function ready(callback) {
     if (document.readyState === "loading") {
@@ -48,36 +50,44 @@
     });
   }
 
-  function copyTextWithTextarea(text) {
+  function copyTextWithTextarea(text, sourceButton, isCurrent) {
     return new Promise(function (resolve, reject) {
+      if (!isCurrent()) { reject(new Error("Copy request superseded")); return; }
+      var previousFocus = document.activeElement;
       var textarea = document.createElement("textarea");
-      textarea.value = text;
-      textarea.setAttribute("readonly", "");
-      textarea.style.position = "fixed";
-      textarea.style.top = "-9999px";
-      textarea.style.left = "-9999px";
-      document.body.appendChild(textarea);
-      textarea.select();
-
       try {
+        textarea.value = text;
+        textarea.setAttribute("readonly", "");
+        textarea.style.position = "fixed";
+        textarea.style.top = "-9999px";
+        textarea.style.left = "-9999px";
+        document.body.appendChild(textarea);
+        textarea.focus();
+        textarea.select();
         var success = document.execCommand("copy");
-        document.body.removeChild(textarea);
         success ? resolve() : reject(new Error("Copy command failed"));
       } catch (error) {
-        document.body.removeChild(textarea);
         reject(error);
+      } finally {
+        var restoreFocus = document.activeElement === textarea;
+        if (textarea.parentNode) textarea.parentNode.removeChild(textarea);
+        var focusTarget = previousFocus && previousFocus !== document.body && previousFocus !== document.documentElement && previousFocus.isConnected !== false && typeof previousFocus.focus === "function" ? previousFocus : sourceButton;
+        if (restoreFocus && focusTarget && focusTarget.isConnected !== false && typeof focusTarget.focus === "function") {
+          try { focusTarget.focus({ preventScroll: true }); } catch (focusError) { focusTarget.focus(); }
+        }
       }
     });
   }
 
-  function copyText(text) {
+  function copyText(text, sourceButton, isCurrent) {
     if (navigator.clipboard && window.isSecureContext) {
       return navigator.clipboard.writeText(text).catch(function () {
-        return copyTextWithTextarea(text);
+        if (!isCurrent()) throw new Error("Copy request superseded");
+        return copyTextWithTextarea(text, sourceButton, isCurrent);
       });
     }
 
-    return copyTextWithTextarea(text);
+    return copyTextWithTextarea(text, sourceButton, isCurrent);
   }
 
   function getCopyPage(card) {
@@ -101,6 +111,8 @@
 
     buttons.forEach(function (button) {
       var originalText = button.textContent;
+      var buttonOperation = null;
+      var resetTimer = null;
       button.addEventListener("click", function () {
         var templateId = button.getAttribute("data-copy-template");
         var card = cards.find(function (item) {
@@ -112,18 +124,31 @@
 
         var feedback = card.querySelector("[data-copy-feedback]") || status;
         var textToCopy = message.textContent.trim();
+        var operation = {};
+        latestOperation = operation;
+        buttonOperation = operation;
+        window.clearTimeout(resetTimer);
+        button.textContent = originalText;
+        if (feedback) {
+          feedbackOwners.set(feedback, operation);
+          feedback.textContent = "";
+        }
+        function isCurrent() { return latestOperation === operation && buttonOperation === operation; }
 
-        copyText(textToCopy).then(function () {
+        copyText(textToCopy, button, isCurrent).then(function () {
+          if (!isCurrent()) return;
           button.textContent = "Copied";
-          if (feedback) feedback.textContent = "Copied " + (card.querySelector("h3") ? card.querySelector("h3").textContent : "message") + ".";
+          if (feedback && feedbackOwners.get(feedback) === operation) feedback.textContent = "Copied " + (card.querySelector("h3") ? card.querySelector("h3").textContent : "message") + ".";
           trackTemplateCopy(card);
 
-          window.setTimeout(function () {
-            button.textContent = originalText;
-            if (feedback) feedback.textContent = "";
+          resetTimer = window.setTimeout(function () {
+            if (buttonOperation === operation) button.textContent = originalText;
+            if (feedback && feedbackOwners.get(feedback) === operation) feedback.textContent = "";
           }, 1800);
         }).catch(function () {
-          if (feedback) feedback.textContent = "Copy did not work. Select the message text and copy it manually.";
+          if (!isCurrent()) return;
+          button.textContent = originalText;
+          if (feedback && feedbackOwners.get(feedback) === operation) feedback.textContent = "Copy did not work. Select the message text and copy it manually.";
         });
       });
     });

@@ -177,3 +177,17 @@ test('the personal loan tracker handoff discards private record fields and permi
     {name: 'uomi_web_iphone_qr_viewed', params: {cta_location: 'personal_loan_tracker_iphone_handoff'}},
   ]);
 });
+
+test('the confrontation article handoff keeps existing event names and rejects private copied details', () => {
+  const eventTarget = createEventTarget(), logged = [];
+  bindIphoneHandoffAnalytics({eventTarget, trackEvent: (name, params) => logged.push({name, params})});
+  for (const event of [IPHONE_HANDOFF_OFFER_VIEWED_EVENT, IPHONE_HANDOFF_REQUESTED_EVENT, IPHONE_QR_VIEWED_EVENT]) {
+    eventTarget.emit(event, {cta_location: 'confront_money_iphone_handoff', name: 'Synthetic private person', amount: 80, paid: 25, message: 'Private draft not logged', template_id: 'private-id', event_name: 'caller-controlled'});
+  }
+  eventTarget.emit(IPHONE_QR_VIEWED_EVENT, {cta_location: 'confront_money_iphone_handoff_unapproved'});
+  assert.deepEqual(logged, [
+    {name: 'uomi_web_iphone_handoff_offer_viewed', params: {cta_location: 'confront_money_iphone_handoff'}},
+    {name: 'uomi_web_iphone_handoff_requested', params: {cta_location: 'confront_money_iphone_handoff'}},
+    {name: 'uomi_web_iphone_qr_viewed', params: {cta_location: 'confront_money_iphone_handoff'}},
+  ]);
+});

@@ -1,3 +1,4 @@
+import {normalizeReviewedConfrontEditorialSource} from '../tests/helpers/reviewed-language-copy.mjs';
 import assert from "node:assert/strict";
 import { readdir, readFile } from "node:fs/promises";
 import path from "node:path";
@@ -10,7 +11,7 @@ const rootPath = fileURLToPath(root);
 const routePath = "blog/how-to-remind-someone-they-owe-you-money-politely/index.html";
 const page = await readFile(new URL(routePath, root), "utf8");
 const controller = await readFile(new URL("scripts/polite-reminder-post-copy.js", root), "utf8");
-const sharedCopyScript = await readFile(new URL("scripts/repayment-reminder-text-examples.js", root), "utf8");
+const sharedCopyScript = normalizeReviewedConfrontEditorialSource(await readFile(new URL("scripts/repayment-reminder-text-examples.js", root), "utf8"), "scripts/repayment-reminder-text-examples.js");
 const analytics = await readFile(new URL("scripts/analytics.js", root), "utf8");
 const styles = await readFile(new URL("styles/polite-money-reminder-answer.css", root), "utf8");
 

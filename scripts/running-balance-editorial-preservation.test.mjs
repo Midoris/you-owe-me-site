@@ -1,3 +1,4 @@
+import {normalizeReviewedConfrontEditorialSource} from '../tests/helpers/reviewed-language-copy.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
@@ -44,7 +45,7 @@ test('all10 FAQ questions and9answers remain exact with one factual comparison p
 test('all12 original raw scripts retain only analytics query11 and one standard handoff module',()=>{
  const was=scripts(previous),now=scripts(current);assert.equal(was.length,12);assert.equal(now.length,13);const remaining=[...now];for(const tag of was){const expected=tag.replace('analytics.js?v=komoney20261106','analytics.js?v=editorial20261201-11');const i=remaining.indexOf(expected);assert.notEqual(i,-1,tag);remaining.splice(i,1);}assert.equal(remaining.length,1);assert.match(remaining[0],/type="module" src="\/scripts\/iphone-handoff\.mjs\?v=iphone-handoff-phase-d-20260914-1"/);
  assert.match(normalizeReviewedLoanTrackerEditorialSource(read('scripts/analytics.js'),'scripts/analytics.js'),/\.\/iphone-handoff-analytics-bridge\.mjs\?v=editorial20261201-11/);
- for(const f of ['scripts/loan-import-entry.mjs','scripts/iphone-handoff.mjs','scripts/repayment-reminder-text-examples.js','content/site-locales.mjs'])assert.equal(read(f),old(f),f);
+ for(const f of ['scripts/loan-import-entry.mjs','scripts/iphone-handoff.mjs','scripts/repayment-reminder-text-examples.js','content/site-locales.mjs'])assert.equal(normalizeReviewedConfrontEditorialSource(read(f),f),old(f),f);
 });
 test('one-loan import offer and private workspace stay exact with no new article calculator or copy engine',()=>{
  const block=h=>h.match(/^([ \t]*)<!-- loan-import-offer:start -->[\s\S]*?^\1<!-- loan-import-offer:end -->/m)?.[0];assert.ok(block(previous));assert.equal(block(current),block(previous));assert.equal(after.querySelectorAll('[data-loan-offer]').length,1);assert.equal(after.querySelectorAll('[data-copy-template]').length,0);assert.equal(after.querySelectorAll('input,select,textarea,form').length,0);
