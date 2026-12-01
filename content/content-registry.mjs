@@ -3681,7 +3681,7 @@ export const contentRegistry = [
     relatedSolutions: ["/solutions/shared-expense-tracker/", "/solutions/group-payback-tracker/", "/solutions/app-to-track-money-owed/", "/solutions/personal-loan-repayment-tracker/", "/solutions/family-reimbursement-tracker/"],
     appStoreCpp: "shared-expenses-over-time",
     tags: ["calculator", "running-balance", "repayments", "shared-expenses"],
-    updated: "2026-10-18",
+    updated: "2026-12-01",
     status: "live",
     priority: "core",
     primaryCta: "Calculate a running balance",
@@ -3692,12 +3692,12 @@ export const contentRegistry = [
       placement: "after-tool-result",
       template: "custom",
       heading: "After you see the running balance",
-      intro: "A running balance is useful because the next message should be based on the current amount, not memory.",
+      intro: "Use the result in a message, or choose a way to keep a record.",
       steps: [
         {
           label: "Message",
           title: "Send a repayment update or reminder",
-          description: "Use this if the current balance is clear and you need to communicate it.",
+          description: "Write a message based on the current amount.",
           href: "/blog/when-to-ask-for-money-back-or-send-a-repayment-update/",
           type: "guide",
           intent: "send_update",
@@ -3707,7 +3707,7 @@ export const contentRegistry = [
         {
           label: "Compare",
           title: "Compare a calculator, spreadsheet, and app",
-          description: "Use this if you are deciding whether a one-time calculation is enough.",
+          description: "Decide whether a one-time calculation is enough.",
           href: "/compare/best-way-to-track-ious-between-people/",
           type: "compare",
           intent: "compare_methods",

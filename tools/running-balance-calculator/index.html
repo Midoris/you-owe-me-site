@@ -1,9 +1,9 @@
 <!DOCTYPE HTML>
-<html lang="en">
+<html lang="en" class="running-calc-editorial-document">
   <head>
     <title>Running Balance Calculator for Money Between Two People | You Owe Me</title>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="apple-itunes-app" content="app-id=1147058670, affiliate-data=pt=117888502&amp;ct=website_smart_banner" />
     <meta name="robots" content="index, follow" />
 
@@ -43,7 +43,7 @@
           "name": "Running Balance Calculator",
           "description": "A free running balance calculator for money between two people, including shared expenses, direct expenses, repayments, partial repayments, starting balances, and balance history.",
           "url": "https://you-owe-me.com/tools/running-balance-calculator/",
-          "dateModified": "2026-10-18",
+          "dateModified": "2026-12-01",
           "isPartOf": {
             "@type": "CollectionPage",
             "name": "Money Tools and Templates",
@@ -158,9 +158,11 @@
     <noscript><link rel="stylesheet" href="../../assets/css/noscript.css" /></noscript>
     <link rel="stylesheet" href="../../styles/site-nav.css" />
     <link rel="stylesheet" href="../../styles/tools.css" />
-    <link rel="stylesheet" href="../../styles/running-balance-calculator.css" />
+    <link rel="stylesheet" href="../../styles/running-balance-calculator.css?v=editorial20261201-18" />
     <link rel="stylesheet" href="../../styles/best-next-step.css" />
     <link rel="stylesheet" href="/styles/app-language-support.css" />
+    <link rel="stylesheet" href="/styles/iphone-handoff.css?v=iphone-handoff-phase-d-20260914-1" />
+    <noscript><style>html.running-calc-editorial-document[lang="en"] body.running-balance-page :is(.rb-editorial-workspace, .rb-exampleCta, button[data-action]) { display: none !important; }</style></noscript>
     <link rel="stylesheet" href="/styles/anniversary-signals.css?v=anniversary-signals-1" />
   </head>
 
@@ -198,42 +200,14 @@
               <header class="major">
                 <h1>Running Balance Calculator</h1>
               </header>
-              <p class="lt-heroBody">Add expenses and repayments over time to see the current balance between two people.</p>
-              <p class="lt-heroSupport">
-                Use this when money keeps moving back and forth &mdash; groceries, rides, subscriptions, rent extras, partial repayments, or old IOUs &mdash; and you need to know what is still open.
-              </p>
-              <div class="rb-badgeRow" aria-label="Tool highlights">
-                <span>Free browser tool</span>
-                <span>Two people</span>
-                <span>Expenses + repayments</span>
-                <span>Balance after each row</span>
-                <span>No sign-up needed</span>
-              </div>
-              <div class="rb-clarityBox">
-                <strong>Need to split one bill or one event?</strong>
-                <span>Use a <a href="/tools/split-expense-calculator/">split expense calculator</a>. This page is for an ongoing balance between two people, where expenses and repayments happen over time. If you are splitting rent, utilities, groceries, and repayments between three or more roommates, use the <a href="/tools/roommate-bill-split-calculator/">Roommate Bill Split Calculator</a> instead. If the term is new, start with the guide to <a href="/blog/what-is-a-running-balance-between-two-people/">what a running balance between two people means</a>.</span>
-                <span>Comparing this approach with Splitwise-style group splitting? Read <a href="/compare/splitwise-alternative/">when a running-balance app is a better fit than a group expense app</a>.</span>
-                <span>If you already received a payment and only need to confirm what it covered, use the <a href="/tools/repayment-receipt-generator/">Repayment Receipt Generator</a> instead.</span>
-                <span>If you have one original amount and only need to subtract partial repayments from it, use the <a href="/tools/partial-repayment-calculator/">Partial Repayment Calculator</a> instead.</span>
-                <span>If the current balance is clear and you need to split repayment into weekly or monthly steps, use the <a href="/tools/payment-plan-calculator/" data-track-event="inbound_payment_plan_from_running_balance" data-track-location="running_balance_hero_payment_plan">Payment Plan Calculator</a> instead.</span>
-                <span>If the record is not clear yet, start with <a href="/blog/how-to-keep-track-of-who-owes-you-money/">how to keep track of who owes you money</a> before adding rows.</span>
-              </div>
+              <p class="lt-heroBody">Add shared expenses and actual repayments to see who owes whom now.</p>
+              <p class="lt-heroSupport">For expenses, direct costs and repayments between two people.</p>
               <div class="lt-ctaRow">
                 <a href="#calculator" class="lt-primaryCta">Start with a running balance</a>
                 <a href="/tools/" class="lt-textCta">Back to tools</a>
               </div>
             </div>
-            <figure class="rb-heroVisual">
-              <img
-                src="/images/tools/running-balance-calculator/running-balance-calculator-hero.webp"
-                alt="Illustration of a running balance timeline with expenses and repayments between two people."
-                loading="eager"
-                fetchpriority="high"
-                decoding="async"
-                width="1024"
-                height="1536"
-              />
-            </figure>
+
           </section>
 
           <section class="lt-toolsSection rb-calculator" id="calculator" aria-labelledby="calculator-title">
@@ -242,31 +216,27 @@
                 <div class="rb-calculatorIntro">
                   <p class="lt-sectionEyebrow">Browser calculator</p>
                   <h2 id="calculator-title">Current balance between two people</h2>
-                  <p>This calculator runs in your browser. The values you enter are not sent anywhere or saved to an account.</p>
+                  <p>No account needed. This tool does not save your calculation; reloading or closing the page clears it. Copy a text summary if you want to keep the result.</p>
+                  <noscript><p>Without JavaScript, read the worked $8 example below. You can select its example summary text manually.</p></noscript>
                 </div>
-                <aside class="rb-exampleResultCard" aria-labelledby="example-result-title">
-                  <p class="rb-exampleLabel">Example result</p>
-                  <h3 id="example-result-title">Alex owes you $8.00</h3>
-                  <p>You paid $42 for groceries. Alex paid $18 for Uber. You paid $12 for a subscription. Alex sent back $10.</p>
-                  <button type="button" class="rb-secondaryButton" data-action="load-example" aria-label="Load the example result into the calculator">Load this example</button>
-                </aside>
-                <div class="rb-actionCluster" aria-label="Example scenarios">
+
+              </div>
+
+              <div class="rb-editorial-workspace">
+              <div class="rb-actionCluster" aria-label="Example scenarios">
                   <button type="button" class="rb-secondaryButton" data-action="load-example" aria-label="Load groceries, Uber, subscription, and repayment example">Load example</button>
                   <button type="button" class="rb-secondaryButton" data-action="load-couple" aria-label="Load couple running balance example">Couple example</button>
                   <button type="button" class="rb-secondaryButton" data-action="load-roommate" aria-label="Load roommate running balance example">Roommate example</button>
                   <button type="button" class="rb-secondaryButton" data-action="clear-all">Clear all</button>
                 </div>
-              </div>
-
               <section class="rb-panel rb-setupPanel" aria-labelledby="setup-title">
                 <div class="rb-panelHeader">
-                  <h3 id="setup-title">1. Setup</h3>
+                  <h3 id="setup-title">Setup</h3>
                 </div>
                 <div class="rb-setupGrid">
                   <div class="rb-field rb-field--compact">
                     <label for="rb-currency">Currency symbol</label>
                     <input id="rb-currency" class="rb-input" type="text" maxlength="6" inputmode="text" value="$" autocomplete="off" aria-describedby="rb-currency-help" />
-                    <p id="rb-currency-help" class="rb-fieldHint">Examples: $, &euro;, &pound;, &#3647;, Rp</p>
                   </div>
                   <div class="rb-field">
                     <label for="rb-person-1">Person 1 name</label>
@@ -276,11 +246,12 @@
                     <label for="rb-person-2">Person 2 name</label>
                     <input id="rb-person-2" class="rb-input" type="text" value="Alex" autocomplete="off" maxlength="40" />
                   </div>
+                    <p id="rb-currency-help" class="rb-fieldHint">Examples: $, &euro;, &pound;, &#3647;, Rp. Display label only; amounts use two decimal places. No currency conversion.</p>
                 </div>
 
                 <fieldset class="rb-startingBalance">
                   <legend>Optional starting balance</legend>
-                  <p class="rb-fieldHint rb-startingHelp">Use a starting balance if one person already owed money before the rows you are about to enter. For example, if Alex already owed you $25 before this week, start from that amount and then add new expenses or repayments.</p>
+                  <p class="rb-fieldHint rb-startingHelp">Use only an amount already open before these rows. Do not enter it again as an expense.</p>
                   <label class="rb-radioCard">
                     <input type="radio" name="rb-starting-direction" value="none" checked />
                     <span data-starting-label="none">No starting balance</span>
@@ -297,7 +268,7 @@
 
                 <div class="rb-field rb-startingAmount" data-starting-amount-wrap hidden>
                   <label for="rb-starting-amount">Starting balance amount</label>
-                  <input id="rb-starting-amount" class="rb-input" type="number" min="0" step="0.01" inputmode="decimal" autocomplete="off" />
+                  <input id="rb-starting-amount" class="rb-input" type="text" inputmode="decimal" autocomplete="off" />
                   <p class="rb-validation" id="rb-starting-validation" aria-live="polite"></p>
                 </div>
               </section>
@@ -305,7 +276,7 @@
               <section class="rb-panel rb-transactionsPanel" aria-labelledby="transactions-title">
                 <div class="rb-panelHeader rb-panelHeader--split">
                   <div>
-                    <h3 id="transactions-title">2. Transactions</h3>
+                    <h3 id="transactions-title">Transactions</h3>
                     <p>Add shared expenses, repayments, or one person paying directly for the other.</p>
                   </div>
                   <div class="rb-actionCluster">
@@ -314,7 +285,8 @@
                     <button type="button" class="rb-smallButton" data-action="add-direct">Add direct expense</button>
                   </div>
                 </div>
-                <div class="rb-typeGuide" aria-labelledby="row-type-guide-title">
+                <details class="rb-editorial-details"><summary>Which row type should I use?</summary>
+<div class="rb-typeGuide" aria-labelledby="row-type-guide-title">
                   <div class="rb-typeGuideIntro">
                     <h4 id="row-type-guide-title">Choose the row type</h4>
                     <p>Use shared expense when both people should cover part of the cost. Use repayment when someone sends money back. Use direct expense when one person paid something entirely for the other person.</p>
@@ -326,7 +298,7 @@
                     </article>
                     <article>
                       <h5>Repayment</h5>
-                      <p>Someone sent money back. This reduces the current balance and can even flip the balance if they overpay.</p>
+                      <p>A repayment changes the balance in the direction of the payment and can reverse who owes whom.</p>
                     </article>
                     <article>
                       <h5>Direct expense</h5>
@@ -334,26 +306,52 @@
                     </article>
                   </div>
                 </div>
+          </details>
+                <p class="rb-fieldHint" data-row-limit-status role="status" aria-live="polite"></p>
+                <p class="rb-fieldHint">Dates are optional (years 0100&ndash;9999). Rows stay in the order entered; dates do not reorder them.</p>
                 <div class="rb-transactionList" data-transaction-list></div>
               </section>
 
               <section class="rb-panel rb-currentBalancePanel" aria-labelledby="current-balance-title">
                 <div class="rb-panelHeader">
-                  <h3 id="current-balance-title">3. Current balance</h3>
+                  <h3 id="current-balance-title">Current balance</h3>
                 </div>
-                <div class="rb-resultCard" aria-live="polite" data-current-balance>
+                <div class="rb-resultCard" data-current-balance>
                   <p class="rb-resultEyebrow">Current balance</p>
-                  <p class="rb-resultText" data-result-text>All settled</p>
-                  <p class="rb-resultSupport" data-result-support>The expenses and repayments currently balance out.</p>
+                  <p class="rb-resultText" data-result-text role="status" aria-live="polite" aria-atomic="true">Add a transaction</p>
+                  <p class="rb-resultSupport" data-result-support>Enter an expense, repayment or starting balance to see the current direction.</p>
                 </div>
                 <div class="rb-summaryGrid" data-summary-cards></div>
               </section>
 
-              <section class="rb-panel rb-timelinePanel" aria-labelledby="timeline-title">
-                <div class="rb-panelHeader">
-                  <h3 id="timeline-title">4. Balance timeline</h3>
-                  <p>Each row shows what happened, how it changed the balance, and the balance after that row.</p>
+              <section class="rb-panel rb-copyPanel" aria-labelledby="copy-title">
+                <div class="rb-copyHeader">
+                <div>
+                  <h3 id="copy-title">Copy summary</h3>
+                  <p>Copy a clear message-ready summary of the current balance and the rows behind it.</p>
                 </div>
+                  <pre class="rb-editorial-copy-preview" data-copy-preview tabindex="0" aria-label="Current balance summary preview">Enter an expense, repayment or starting balance to prepare a summary.</pre>
+                  <div class="rb-copyActions">
+                    <button type="button" class="rb-primaryButton" data-action="copy-summary">Copy summary</button>
+                    <span class="rb-copyStatus" role="status" aria-live="polite" data-copy-status></span>
+                  </div>
+                </div>
+                <div class="rb-editorial-copy-links">
+                  <p class="lt-paragraphGap">If the payment already happened and you want a shorter receipt-style confirmation instead of a full balance summary, <a href="/tools/repayment-receipt-generator/">create a repayment receipt</a>.</p>
+                  <p class="lt-paragraphGap">Once the remaining balance is clear, you can <a href="/tools/payment-plan-calculator/" data-track-event="inbound_payment_plan_from_running_balance" data-track-location="running_balance_copy_payment_plan">turn it into a repayment schedule</a>.</p>
+                  <p class="lt-paragraphGap">Tracking one separate personal loan rather than mixed expenses? Use the Personal Loan Payment Tracker to keep the loan&rsquo;s actual payments and installment schedule distinct.</p>
+                  <p><a href="/tools/personal-loan-payment-tracker/">Track one loan against its repayment plan</a></p>
+                </div>
+              </section>
+
+              <details class="rb-editorial-details"><summary>See every change in the balance</summary>
+<section class="rb-panel rb-timelinePanel" aria-labelledby="timeline-title">
+                <div class="rb-panelHeader">
+                  <h3 id="timeline-title">Balance timeline</h3>
+                  <p data-sign-legend>Positive changes move the balance toward Alex owing You; negative changes move it the other way.</p>
+                  <p>Rows stay in the order entered; dates do not reorder them.</p>
+                </div>
+                <div class="rb-editorial-timeline-region" role="region" aria-label="Full balance timeline" tabindex="0">
                 <div class="rb-timelineTable" role="table" aria-label="Balance timeline">
                   <div class="rb-timelineHeader" role="row">
                     <span role="columnheader">Date</span>
@@ -363,47 +361,26 @@
                   </div>
                   <div class="rb-timelineRows" data-timeline-rows role="rowgroup"></div>
                 </div>
+              </div>
               </section>
+          </details>
 
-              <section class="rb-panel rb-copyPanel" aria-labelledby="copy-title">
-                <div class="rb-copyHeader">
-                <div>
-                  <h3 id="copy-title">5. Copy summary</h3>
-                  <p>Copy a clear message-ready summary of the current balance and the rows behind it.</p>
-                  <p class="lt-paragraphGap">If the payment already happened and you want a shorter receipt-style confirmation instead of a full balance summary, <a href="/tools/repayment-receipt-generator/">create a repayment receipt</a>.</p>
-                  <p class="lt-paragraphGap">Once the remaining balance is clear, you can <a href="/tools/payment-plan-calculator/" data-track-event="inbound_payment_plan_from_running_balance" data-track-location="running_balance_copy_payment_plan">turn it into a repayment schedule</a>.</p>
-                  <p class="lt-paragraphGap">Tracking one separate personal loan rather than mixed expenses? Use the Personal Loan Payment Tracker to keep the loan&rsquo;s actual payments and installment schedule distinct.</p>
-                  <p><a href="/tools/personal-loan-payment-tracker/">Track one loan against its repayment plan</a></p>
-                </div>
-                  <div class="rb-copyActions">
-                    <button type="button" class="rb-primaryButton" data-action="copy-summary">Copy summary</button>
-                    <span class="rb-copyStatus" aria-live="polite" data-copy-status></span>
-                  </div>
-                </div>
-                <div class="rb-copyExample" aria-label="Example copied summary">
-                  <h4>What the copied summary can look like</h4>
-                  <p>Current balance: Alex owes you $8.00.</p>
-                  <p>Based on:</p>
-                  <ul>
-                    <li>You paid $42.00 for groceries. Alex's share was $21.00.</li>
-                    <li>Alex paid $18.00 for Uber. Your share was $9.00.</li>
-                    <li>You paid $12.00 for a subscription. Alex's share was $6.00.</li>
-                    <li>Alex repaid $10.00.</li>
-                  </ul>
-                  <p>Remaining balance: Alex owes you $8.00.</p>
-                </div>
-              </section>
+              </div>
+            </div>
+          </section>
 
-              <aside class="lt-appContinuation" aria-labelledby="running-balance-result-app-title" data-app-continuation hidden>
-                <div class="lt-appContinuation__copy">
+          <aside class="lt-appContinuation" aria-labelledby="running-balance-result-app-title" data-app-continuation>
+                <div class="lt-appContinuation__copy rb-editorial-product-copy">
                   <p class="lt-appContinuation__eyebrow">Optional next step</p>
-                  <h3 id="running-balance-result-app-title">Keep this balance current</h3>
-                  <p>If new expenses and repayments will continue, save the ongoing balance, history, reminders, and updates in You Owe Me.</p>
-                </div>
+                  <h3 id="running-balance-result-app-title">Keep an ongoing record</h3>
+                  <p>Keep ongoing expenses, actual repayments, history and reminders in You Owe Me.</p>
+                <p class="rb-editorial-note">For iPhone and iPad. Free with in-app purchases. Start a separate record in the app; this calculation does not transfer. Payments happen separately.</p>
                 <div class="lt-ctaRow">
                   <a
                     href="https://apps.apple.com/us/app/loan-tracker-you-owe-me/id1147058670?ppid=7f9074ac-4090-4e07-aebe-c5722e76eedc&amp;pt=117888502&amp;ct=website_cta&amp;mt=8"
                     class="lt-appStoreBtn"
+                    id="running-calculator-primary-download"
+                    data-iphone-handoff-replaceable
                     aria-label="Download You Owe Me on the App Store for tracking running balances"
                     data-track-location="running_balance_result_app_store_cta"
                     data-source-cluster="running-balance"
@@ -417,9 +394,106 @@
                   <span class="lt-maintenanceProof__text">Actively maintained and improving.</span>
                   <a class="lt-maintenanceProof__link" href="/10-years/" data-track-event="site_link_click" data-track-location="running_balance_calculator_maintenance_proof">Explore the ten-year story</a>
                 </p>
+                </div>
+                <section class="iphone-handoff rb-editorial-iphone-handoff" data-iphone-handoff data-iphone-handoff-mode="visible" data-cta-location="running_balance_calculator_iphone_handoff" data-iphone-handoff-replaces="running-calculator-primary-download" aria-label="Get You Owe Me on iPhone" hidden>
+                  <div class="iphone-handoff__visible-layout">
+                    <div class="iphone-handoff__visible-copy">
+                      <p class="iphone-handoff__instruction" data-iphone-handoff-instruction>Scan with your iPhone camera to get You Owe Me.</p>
+                      <a class="iphone-handoff__fallback" href="https://apps.apple.com/us/app/loan-tracker-you-owe-me/id1147058670?ppid=7f9074ac-4090-4e07-aebe-c5722e76eedc&amp;pt=117888502&amp;ct=website_cta&amp;mt=8">View app details on the App Store</a>
+                    </div>
+                    <img class="iphone-handoff__qr" data-iphone-handoff-qr src="/images/shared/iphone-handoff/split.png" width="472" height="472" alt="QR code to open You Owe Me on the App Store." loading="eager" />
+                  </div>
+                </section>
               </aside>
+
+          <section class="lt-toolsSection rb-contentSection">
+            <h2>Example: expenses and a partial repayment</h2>
+            <aside class="rb-exampleResultCard" aria-labelledby="example-result-title">
+                  <p class="rb-exampleLabel">Example result</p>
+                  <h3 id="example-result-title">Alex owes you $8.00</h3>
+                  <p>Fictional example showing the four entries behind the $8 balance.</p>
+                  <button type="button" class="rb-secondaryButton" data-action="load-example" aria-label="Load the example result into the calculator">Load this example</button>
+                </aside>
+            <p>
+              Imagine you paid $42 for groceries. Alex's half is $21. Then Alex paid $18 for Uber, so your half is $9. Now Alex owes you $12. Later, you pay $12 for a subscription, so Alex's half adds $6. Alex sends $10 back. The remaining balance is $8.
+            </p>
+            <p class="rb-fieldHint">Fictional example. Positive changes move the balance toward Alex owing you; negative changes move it the other way.</p>
+            <div class="rb-exampleTableWrap" role="region" aria-label="Worked running balance example" tabindex="0">
+              <p class="rb-fieldHint">If needed, scroll horizontally to read all columns.</p>
+              <table class="rb-exampleTable">
+                <thead>
+                  <tr>
+                    <th scope="col">Event</th>
+                    <th scope="col">Change</th>
+                    <th scope="col">Balance after</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>You paid $42 groceries</td>
+                    <td>+$21</td>
+                    <td>Alex owes $21</td>
+                  </tr>
+                  <tr>
+                    <td>Alex paid $18 Uber</td>
+                    <td>&minus;$9</td>
+                    <td>Alex owes $12</td>
+                  </tr>
+                  <tr>
+                    <td>You paid $12 subscription</td>
+                    <td>+$6</td>
+                    <td>Alex owes $18</td>
+                  </tr>
+                  <tr>
+                    <td>Alex repaid $10</td>
+                    <td>&minus;$10</td>
+                    <td>Alex owes $8</td>
+                  </tr>
+                </tbody>
+              </table>
             </div>
+            <div class="rb-exampleCta">
+              <p>Want to try this exact situation? Load the example in the calculator above.</p>
+              <button type="button" class="rb-secondaryButton" data-action="load-example" data-scroll-to-calculator aria-label="Load groceries, Uber, subscription, and repayment example and return to the calculator">Load example</button>
+            </div>
+          <details class="rb-editorial-details"><summary>Example summary text</summary>
+                <div class="rb-copyExample" aria-label="Example copied summary">
+                  <h4>Fictional example summary</h4>
+                  <p>Current balance: Alex owes you $8.00.</p>
+                  <p>Based on:</p>
+                  <ul>
+                    <li>You paid $42.00 for groceries. Alex's share was $21.00.</li>
+                    <li>Alex paid $18.00 for Uber. Your share was $9.00.</li>
+                    <li>You paid $12.00 for a subscription. Alex's share was $6.00.</li>
+                    <li>Alex repaid $10.00.</li>
+                  </ul>
+                  <p>Remaining balance: Alex owes you $8.00.</p>
+                </div>
+
+<figure class="rb-heroVisual">
+              <img
+                src="/images/tools/running-balance-calculator/running-balance-calculator-hero.webp"
+                alt="Illustration of a running balance timeline with expenses and repayments between two people."
+                loading="lazy"
+                decoding="async"
+                width="1024"
+                height="1536"
+              />
+            </figure>
+            </details>
           </section>
+
+          <details class="rb-editorial-details"><summary>Which tool fits this situation?</summary>
+<div class="rb-clarityBox">
+                <strong>Need to split one bill or one event?</strong>
+                <span>Use a <a href="/tools/split-expense-calculator/">split expense calculator</a>. This page is for an ongoing balance between two people, where expenses and repayments happen over time. If you are splitting rent, utilities, groceries, and repayments between three or more roommates, use the <a href="/tools/roommate-bill-split-calculator/">Roommate Bill Split Calculator</a> instead. If the term is new, start with the guide to <a href="/blog/what-is-a-running-balance-between-two-people/">what a running balance between two people means</a>.</span>
+                <span>Comparing this approach with Splitwise-style group splitting? Read <a href="/compare/splitwise-alternative/">when a running-balance app is a better fit than a group expense app</a>.</span>
+                <span>If you already received a payment and only need to confirm what it covered, use the <a href="/tools/repayment-receipt-generator/">Repayment Receipt Generator</a> instead.</span>
+                <span>If you have one original amount and only need to subtract partial repayments from it, use the <a href="/tools/partial-repayment-calculator/">Partial Repayment Calculator</a> instead.</span>
+                <span>If the current balance is clear and you need to split repayment into weekly or monthly steps, use the <a href="/tools/payment-plan-calculator/" data-track-event="inbound_payment_plan_from_running_balance" data-track-location="running_balance_hero_payment_plan">Payment Plan Calculator</a> instead.</span>
+                <span>If the record is not clear yet, start with <a href="/blog/how-to-keep-track-of-who-owes-you-money/">how to keep track of who owes you money</a> before adding rows.</span>
+              </div>
+          </details>
 
           <aside
             class="lt-anniversaryNotice"
@@ -443,17 +517,17 @@
 <section class="best-next-step best-next-step--tool best-next-step--custom" aria-labelledby="best-next-step-tools_running_balance_calculator-title" data-module="best-next-step" data-source-page="tools_running_balance_calculator" data-source-cluster="running-balance" data-module-variant="tool" data-module-template="custom">
   <p class="best-next-step__eyebrow">Best next step</p>
   <h2 id="best-next-step-tools_running_balance_calculator-title">After you see the running balance</h2>
-  <p class="best-next-step__intro">A running balance is useful because the next message should be based on the current amount, not memory.</p>
+  <p class="best-next-step__intro">Use the result in a message, or choose a way to keep a record.</p>
   <div class="best-next-step__grid">
     <a class="best-next-step__card" href="/blog/when-to-ask-for-money-back-or-send-a-repayment-update/" data-module="best-next-step" data-track-event="best_next_step_click" data-track-location="tools_running_balance_calculator_best_next_step_1" data-source-page="tools_running_balance_calculator" data-source-cluster="running-balance" data-destination-cluster="repayments" data-step-type="guide" data-step-intent="send_update" data-step-destination="/blog/when-to-ask-for-money-back-or-send-a-repayment-update/" data-step-position="1" data-module-variant="tool" data-module-template="custom" data-step-analytics-id="running_balance_calculator_message">
       <span class="best-next-step__label">Message</span>
       <strong>Send a repayment update or reminder</strong>
-      <span>Use this if the current balance is clear and you need to communicate it.</span>
+      <span>Write a message based on the current amount.</span>
     </a>
     <a class="best-next-step__card" href="/compare/best-way-to-track-ious-between-people/" data-module="best-next-step" data-track-event="best_next_step_click" data-track-location="tools_running_balance_calculator_best_next_step_2" data-source-page="tools_running_balance_calculator" data-source-cluster="running-balance" data-destination-cluster="compare" data-step-type="compare" data-step-intent="compare_methods" data-step-destination="/compare/best-way-to-track-ious-between-people/" data-step-position="2" data-module-variant="tool" data-module-template="custom" data-step-analytics-id="running_balance_calculator_compare">
       <span class="best-next-step__label">Compare</span>
       <strong>Compare a calculator, spreadsheet, and app</strong>
-      <span>Use this if you are deciding whether a one-time calculation is enough.</span>
+      <span>Decide whether a one-time calculation is enough.</span>
     </a>
   </div>
 </section>
@@ -469,7 +543,8 @@
             </p>
           </section>
 
-          <section class="lt-toolsSection rb-contentSection">
+          <details class="rb-editorial-details"><summary>Expenses, repayments and custom percentages</summary>
+<section class="lt-toolsSection rb-contentSection">
             <h2>What you can include</h2>
             <p>The calculator is built for short real-life histories, not just one bill.</p>
             <ul class="lt-valueList">
@@ -485,8 +560,10 @@
               Use custom shares when the expense is not split 50/50. For example, if one person should cover 70% and the other 30%, the balance updates only by the other person's share.
             </p>
           </section>
+          </details>
 
-          <section class="lt-toolsSection rb-contentSection">
+          <details class="rb-editorial-details"><summary>Running balance or a single bill split?</summary>
+<section class="lt-toolsSection rb-contentSection">
             <h2>Running balance vs. splitting one bill</h2>
             <div class="rb-comparisonGrid">
               <article class="rb-comparisonCard">
@@ -514,52 +591,10 @@
               A split calculator answers: "How should we divide this cost?" A running balance answers: "After everything that happened, what is still open?"
             </p>
           </section>
+          </details>
 
-          <section class="lt-toolsSection rb-contentSection">
-            <h2>Example: expenses and a partial repayment</h2>
-            <p>
-              Imagine you paid $42 for groceries. Alex's half is $21. Then Alex paid $18 for Uber, so your half is $9. Now Alex owes you $12. Later, you pay $12 for a subscription, so Alex's half adds $6. Alex sends $10 back. The remaining balance is $8.
-            </p>
-            <div class="rb-exampleTableWrap">
-              <table class="rb-exampleTable">
-                <thead>
-                  <tr>
-                    <th scope="col">Event</th>
-                    <th scope="col">Change</th>
-                    <th scope="col">Balance after</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td>You paid $42 groceries</td>
-                    <td>Alex owes +$21</td>
-                    <td>Alex owes $21</td>
-                  </tr>
-                  <tr>
-                    <td>Alex paid $18 Uber</td>
-                    <td>You owe -$9</td>
-                    <td>Alex owes $12</td>
-                  </tr>
-                  <tr>
-                    <td>You paid $12 subscription</td>
-                    <td>Alex owes +$6</td>
-                    <td>Alex owes $18</td>
-                  </tr>
-                  <tr>
-                    <td>Alex repaid $10</td>
-                    <td>Alex owes -$10</td>
-                    <td>Alex owes $8</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-            <div class="rb-exampleCta">
-              <p>Want to try this exact situation? Load the example in the calculator above.</p>
-              <button type="button" class="rb-secondaryButton" data-action="load-example" data-scroll-to-calculator aria-label="Load groceries, Uber, subscription, and repayment example and return to the calculator">Load example</button>
-            </div>
-          </section>
-
-          <section class="lt-toolsSection rb-contentSection">
+          <details class="rb-editorial-details"><summary>When this calculator can help</summary>
+<section class="lt-toolsSection rb-contentSection">
             <h2>When this calculator is useful</h2>
             <ul class="lt-valueList">
               <li>a friend sends a partial repayment, but the balance also includes other expenses, shared costs, or old IOUs</li>
@@ -572,8 +607,10 @@
             <p>If this is specifically a partner situation and you are not sure whether extra payments should be ignored, split, or carried forward, read the <a href="/blog/i-pay-more-than-my-partner/">guide for paying more than your partner</a> before turning it into a running balance.</p>
             <p class="lt-paragraphGap">If the two-person balance is for partners and you need 50/50, custom, income-based, or category split rules, use the <a href="/tools/couple-shared-expense-balance-calculator/">Couple Shared Expense Balance Calculator</a>. Need a full household settle-up with several roommates? Open the <a href="/tools/roommate-bill-split-calculator/">Roommate Bill Split Calculator</a>. If you are managing a shared household instead of a two-person balance, read the <a href="/blog/how-to-track-money-between-roommates/">roommate tracking guide</a> first.</p>
           </section>
+          </details>
 
-          <section class="lt-toolsSection rb-contentSection">
+          <details class="rb-editorial-details"><summary>When a quick calculation is enough</summary>
+<section class="lt-toolsSection rb-contentSection">
             <h2>When a simple calculator is enough</h2>
             <p>A calculator is enough when you only need a quick answer, the history is short, and both people will settle soon.</p>
             <ul class="lt-valueList">
@@ -584,8 +621,10 @@
               <li>no need to save the record</li>
             </ul>
           </section>
+          </details>
 
-          <section class="lt-toolsSection rb-contentSection">
+          <details class="rb-editorial-details"><summary>When an ongoing app record helps</summary>
+<section class="lt-toolsSection rb-contentSection">
             <h2>When You Owe Me is better</h2>
             <p>If the same balance keeps changing, it is usually easier to track it in an app instead of rebuilding the history each time.</p>
             <p class="lt-paragraphGap">If the changing balance belongs to a client, project, lesson package, or small service record, see <a href="/solutions/client-payment-records/">Simple Client Payment Records</a> for the ongoing app workflow.</p>
@@ -603,8 +642,10 @@
               You Owe Me keeps a running balance, repayment history, recurring entries, reminders, Money Conversations, Live Link, and PDF statements in one place. That makes the next money conversation easier because the history is clear enough to talk about calmly.
             </p>
           </section>
+          </details>
 
-          <section class="lt-toolsSection rb-ctaSection">
+          <details class="rb-editorial-details"><summary>Sharing the app record: Live Link or Balance Sync?</summary>
+<section class="lt-toolsSection rb-ctaSection">
             <div class="lt-bridgePanel">
               <h2>Need to keep this balance clear over time?</h2>
               <p>
@@ -630,102 +671,31 @@
               </div>
             </div>
           </section>
+          </details>
 
           <section class="lt-toolsSection rb-contentSection" aria-labelledby="related-running-balance-title">
             <p class="lt-sectionEyebrow">Related resources</p>
             <h2 id="related-running-balance-title">Related tools and guides</h2>
-            <div class="lt-relatedGrid lt-readableGrid">
-              <article class="lt-toolCard">
-                <h3>Split Expense Calculator</h3>
-                <p>Use the <a href="/tools/split-expense-calculator/">Split Expense Calculator</a> when you need to divide one bill, one trip cost, or one shared event.</p>
-                <a href="/tools/split-expense-calculator/" class="lt-cardCta">Open split calculator</a>
-              </article>
-              <article class="lt-toolCard">
-                <h3>Group Payback Tracker</h3>
-                <p>Use this when one shared cost has already been split and you need to track who paid, partly paid, and still owes. If your situation is one group cost you paid for first, start with the <a href="/blog/how-to-track-who-paid-you-back-for-a-group-expense/">group expense payback guide</a> instead of this two-person running balance calculator.</p>
-                <a href="/solutions/group-payback-tracker/" class="lt-cardCta">Open group payback tracker</a>
-              </article>
-              <article class="lt-toolCard">
-                <h3>Roommate Bill Split Calculator</h3>
-                <p>Split monthly household bills between roommates, including rent, utilities, groceries, repayments, and previous balances.</p>
-                <a href="/tools/roommate-bill-split-calculator/" class="lt-cardCta">Open roommate calculator</a>
-              </article>
-              <article class="lt-toolCard">
-                <h3>Roommate Tracking Guide</h3>
-                <p>Read the tracking method for rent, utilities, groceries, repayments, previous balances, and monthly settle-ups.</p>
-                <a href="/blog/how-to-track-money-between-roommates/" class="lt-cardCta">Read roommate guide</a>
-              </article>
-              <article class="lt-toolCard">
-                <h3>Polite Payback Reminder Generator</h3>
-                <p>Once you know the balance, use the <a href="/tools/polite-payback-reminder-generator/">Polite Payback Reminder Generator</a> to create a calm message to send.</p>
-                <a href="/tools/polite-payback-reminder-generator/" class="lt-cardCta">Generate a message</a>
-              </article>
-              <article class="lt-toolCard">
-                <h3>How to Confront Someone Who Owes You Money Without Ruining the Relationship</h3>
-                <p>If the balance is clear but reminders have been ignored, use the confrontation guide for firmer wording that stays calm.</p>
-                <a href="/blog/how-do-you-confront-someone-who-owes-you-money-without-ruining-the-relationship/" class="lt-cardCta">Read the confrontation guide</a>
-              </article>
-              <article class="lt-toolCard">
-                <h3>Payment Plan Calculator</h3>
-                <p>Use this after you know the remaining balance and want to plan repayments in steps.</p>
-                <a href="/tools/payment-plan-calculator/" class="lt-cardCta" data-track-event="inbound_payment_plan_from_running_balance" data-track-location="running_balance_related_payment_plan">Create a repayment plan</a>
-              </article>
-              <article class="lt-toolCard">
-                <h3>Partial Repayment Calculator</h3>
-                <p>Use this when one known amount was repaid in parts and you need the remaining balance, not a full running balance.</p>
-                <a href="/tools/partial-repayment-calculator/" class="lt-cardCta">Calculate what remains</a>
-              </article>
-              <article class="lt-toolCard">
-                <h3>Repayment Receipt Generator</h3>
-                <p>Use this after someone pays you back and you want to confirm the amount received, what it covered, and what remains.</p>
-                <a href="/tools/repayment-receipt-generator/" class="lt-cardCta">Create a receipt</a>
-              </article>
-              <article class="lt-toolCard">
-                <h3>Shared Expense Tracker</h3>
-                <p>For ongoing shared expenses, the <a href="/solutions/shared-expense-tracker/">Shared Expense Tracker</a> shows how You Owe Me keeps the balance and history clear over time.</p>
-                <a href="/solutions/shared-expense-tracker/" class="lt-cardCta">See shared expense tracking</a>
-              </article>
-              <article class="lt-toolCard">
-                <h3>Before you use a running balance</h3>
-                <p>Use this guide if you are still deciding between one split, a running balance, group payback status, or a partial repayment check.</p>
-                <p>Do not calculate a disputed history as though it were agreed. If your versions do not match, use the <a href="/blog/what-to-do-when-you-disagree-about-how-much-money-is-still-owed/">balance-reconciliation worksheet</a> first.</p>
-                <a href="/blog/how-to-split-costs-when-people-pay-at-different-times/" class="lt-cardCta">Split costs when people paid at different times</a>
-              </article>
-              <article class="lt-toolCard">
-                <h3>Final relationship closeout</h3>
-                <p>Closing a relationship balance? <a href="/blog/how-to-settle-shared-expenses-after-a-breakup/">Set the cutoff and choose the accepted rows</a> before entering the final expenses, credits, and repayments here.</p>
-              </article>
-              <article class="lt-toolCard">
-                <h3>Shared Expense App vs Running Balance App</h3>
-                <p>Use this if you are deciding between a collaborative shared ledger and one running balance that changes after repayments and recurring costs.</p>
-                <a href="/compare/shared-expense-app-vs-running-balance-app/" class="lt-cardCta">Compare the models</a>
-              </article>
-              <article class="lt-toolCard">
-                <h3>Partial repayment guide</h3>
-                <p>If the balance is partly paid, read <a href="/blog/how-to-follow-up-after-a-partial-repayment/">how to follow up after a partial repayment</a> with a clear remaining-balance message.</p>
-                <a href="/blog/how-to-follow-up-after-a-partial-repayment/" class="lt-cardCta">Read the guide</a>
-              </article>
-              <article class="lt-toolCard">
-                <h3>Family Reimbursement Tracker Template</h3>
-                <p>For family purchases and parent-related reimbursements, use the <a href="/tools/family-reimbursement-tracker-template/">Family Reimbursement Tracker Template</a> for a longer manual record.</p>
-                <a href="/tools/family-reimbursement-tracker-template/" class="lt-cardCta">Open family template</a>
-              </article>
-              <article class="lt-toolCard">
-                <h3>Couple Shared Expense Balance Calculator</h3>
-                <p>Use this when the balance is between partners and you need relationship-specific split methods, transfers, and calmer settle-up wording.</p>
-                <a href="/tools/couple-shared-expense-balance-calculator/" class="lt-cardCta">Calculate couple balance</a>
-              </article>
-              <article class="lt-toolCard">
-                <h3>Expense Tracker for Couples</h3>
-                <p>The <a href="/solutions/expense-tracker-for-couples/">Expense Tracker for Couples</a> is for partners who share costs over time and want less tension around the balance.</p>
-                <a href="/solutions/expense-tracker-for-couples/" class="lt-cardCta">Open couples solution</a>
-              </article>
-              <article class="lt-toolCard">
-                <h3>Roommate Expense Tracker</h3>
-                <p>The <a href="/solutions/roommate-expense-tracker/">Roommate Expense Tracker</a> helps with rent, utilities, household costs, and monthly settle-ups.</p>
-                <a href="/solutions/roommate-expense-tracker/" class="lt-cardCta">Open roommate solution</a>
-              </article>
-            </div>
+            <ul class="rb-editorial-links">
+              <li><strong>Split Expense Calculator</strong> <a href="/tools/split-expense-calculator/">Split Expense Calculator</a> <a href="/tools/split-expense-calculator/" class="lt-cardCta">Open split calculator</a></li>
+              <li><strong>Group Payback Tracker</strong> <a href="/blog/how-to-track-who-paid-you-back-for-a-group-expense/">group expense payback guide</a> <a href="/solutions/group-payback-tracker/" class="lt-cardCta">Open group payback tracker</a></li>
+              <li><strong>Roommate Bill Split Calculator</strong> <a href="/tools/roommate-bill-split-calculator/" class="lt-cardCta">Open roommate calculator</a></li>
+              <li><strong>Roommate Tracking Guide</strong> <a href="/blog/how-to-track-money-between-roommates/" class="lt-cardCta">Read roommate guide</a></li>
+              <li><strong>Polite Payback Reminder Generator</strong> <a href="/tools/polite-payback-reminder-generator/">Polite Payback Reminder Generator</a> <a href="/tools/polite-payback-reminder-generator/" class="lt-cardCta">Generate a message</a></li>
+              <li><strong>How to Confront Someone Who Owes You Money Without Ruining the Relationship</strong> <a href="/blog/how-do-you-confront-someone-who-owes-you-money-without-ruining-the-relationship/" class="lt-cardCta">Read the confrontation guide</a></li>
+              <li><strong>Payment Plan Calculator</strong> <a href="/tools/payment-plan-calculator/" class="lt-cardCta" data-track-event="inbound_payment_plan_from_running_balance" data-track-location="running_balance_related_payment_plan">Create a repayment plan</a></li>
+              <li><strong>Partial Repayment Calculator</strong> <a href="/tools/partial-repayment-calculator/" class="lt-cardCta">Calculate what remains</a></li>
+              <li><strong>Repayment Receipt Generator</strong> <a href="/tools/repayment-receipt-generator/" class="lt-cardCta">Create a receipt</a></li>
+              <li><strong>Shared Expense Tracker</strong> <a href="/solutions/shared-expense-tracker/">Shared Expense Tracker</a> <a href="/solutions/shared-expense-tracker/" class="lt-cardCta">See shared expense tracking</a></li>
+              <li><strong>Before you use a running balance</strong> <a href="/blog/what-to-do-when-you-disagree-about-how-much-money-is-still-owed/">balance-reconciliation worksheet</a> <a href="/blog/how-to-split-costs-when-people-pay-at-different-times/" class="lt-cardCta">Split costs when people paid at different times</a></li>
+              <li><strong>Final relationship closeout</strong> <a href="/blog/how-to-settle-shared-expenses-after-a-breakup/">Set the cutoff and choose the accepted rows</a></li>
+              <li><strong>Shared Expense App vs Running Balance App</strong> <a href="/compare/shared-expense-app-vs-running-balance-app/" class="lt-cardCta">Compare the models</a></li>
+              <li><strong>Partial repayment guide</strong> <a href="/blog/how-to-follow-up-after-a-partial-repayment/">how to follow up after a partial repayment</a> <a href="/blog/how-to-follow-up-after-a-partial-repayment/" class="lt-cardCta">Read the guide</a></li>
+              <li><strong>Family Reimbursement Tracker Template</strong> <a href="/tools/family-reimbursement-tracker-template/">Family Reimbursement Tracker Template</a> <a href="/tools/family-reimbursement-tracker-template/" class="lt-cardCta">Open family template</a></li>
+              <li><strong>Couple Shared Expense Balance Calculator</strong> <a href="/tools/couple-shared-expense-balance-calculator/" class="lt-cardCta">Calculate couple balance</a></li>
+              <li><strong>Expense Tracker for Couples</strong> <a href="/solutions/expense-tracker-for-couples/">Expense Tracker for Couples</a> <a href="/solutions/expense-tracker-for-couples/" class="lt-cardCta">Open couples solution</a></li>
+              <li><strong>Roommate Expense Tracker</strong> <a href="/solutions/roommate-expense-tracker/">Roommate Expense Tracker</a> <a href="/solutions/roommate-expense-tracker/" class="lt-cardCta">Open roommate solution</a></li>
+            </ul>
           </section>
 
           <section class="lt-toolsSection rb-contentSection rb-faqSection">
@@ -766,7 +736,7 @@
             </div>
           </section>
 
-          <p class="lt-pageMeta">Updated <time datetime="2026-10-18">October 18, 2026</time></p>
+          <p class="lt-pageMeta">Updated <time datetime="2026-12-01">December 1, 2026</time></p>
         </article>
       </div>
 
@@ -788,9 +758,9 @@
     </div>
 
     <script src="../../scripts/sales.js?v=kohome20261106"></script>
-    <script src="../../scripts/running-balance-calculator.js"></script>
+    <script src="../../scripts/running-balance-calculator.js?v=editorial20261201-18"></script>
     <script src="/scripts/anniversary-announcement.js?v=kohome20261106"></script>
-    <script type="module" src="../../scripts/analytics.js?v=komoney20261106"></script>
+    <script type="module" src="../../scripts/analytics.js?v=editorial20261201-18"></script>
     <script src="../../assets/js/jquery.min.js"></script>
     <script src="../../assets/js/jquery.scrollex.min.js"></script>
     <script src="../../assets/js/jquery.scrolly.min.js"></script>
@@ -799,5 +769,6 @@
     <script src="../../assets/js/util.js"></script>
     <script src="../../assets/js/main.js?v=kohome20261106"></script>
     <script src="/scripts/app-language-support.js?v=kohome20261106"></script>
+    <script type="module" src="/scripts/iphone-handoff.mjs?v=iphone-handoff-phase-d-20260914-1"></script>
   </body>
 </html>

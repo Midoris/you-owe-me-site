@@ -4,6 +4,7 @@ function readSeoAdmissions(change) {
   return JSON.parse(fs.readFileSync(new URL(`../fixtures/${change}-reviewed-admissions.json`, import.meta.url), "utf8"));
 }
 
+const runningCalcEditorialAdmissions = readSeoAdmissions("running-calc-editorial");
 const keepTrackEditorialAdmissions = readSeoAdmissions("keep-track-editorial");
 const groupPaybackEditorialAdmissions = readSeoAdmissions("group-payback-editorial");
 const repeatBorrowEditorialAdmissions = readSeoAdmissions("repeat-borrowing-editorial");
@@ -22,6 +23,7 @@ const borrowEditorialAdmissions = readSeoAdmissions("borrow-editorial");
 const reminderEditorialAdmissions = readSeoAdmissions("reminder-editorial");
 const splitEditorialAdmissions = readSeoAdmissions("split-editorial");
 const seoAdmissions = [
+  runningCalcEditorialAdmissions,
   keepTrackEditorialAdmissions,
   groupPaybackEditorialAdmissions,
   repeatBorrowEditorialAdmissions,
@@ -65,8 +67,23 @@ const seoAdmissions = [
   readSeoAdmissions("borrowing-pdf"),
 ];
 
+// Exact two-person calculator, its dedicated runtime and existing stock handoff values only.
+export function normalizeReviewedRunningCalcEditorialSource(source, file) {
+  const bytes = Buffer.isBuffer(source);
+  const original = bytes ? source.toString("utf8") : source;
+  let text = original;
+  for (const [current, previous] of runningCalcEditorialAdmissions[file] || []) {
+    const offset = text.indexOf(current);
+    if (offset !== -1 && offset === text.lastIndexOf(current)) {
+      text = text.slice(0, offset) + previous + text.slice(offset + current.length);
+    }
+  }
+  return text === original ? source : bytes ? Buffer.from(text) : text;
+}
+
 // Exact record guide, its English-only cache metadata and existing handoff values only.
 export function normalizeReviewedKeepTrackEditorialSource(source, file) {
+  source = normalizeReviewedRunningCalcEditorialSource(source, file);
   const bytes = Buffer.isBuffer(source);
   const original = bytes ? source.toString("utf8") : source;
   let text = original;

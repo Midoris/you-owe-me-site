@@ -13,7 +13,12 @@
   };
 
   const els = {};
-  let hasExplicitInteraction = false;
+  let baselineSnapshot = "";
+  let resultRevision = 0;
+  let copyOperation = 0;
+  const copyState = {};
+  const moneyError = "Enter an amount greater than zero with at most two decimal places, up to 90,071,992,547,409.91.";
+  const maxCents = BigInt(Number.MAX_SAFE_INTEGER);
 
   function makeId() {
     return `rb-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`;
@@ -66,29 +71,31 @@
   }
 
   function parseAmountToCents(value) {
-    const normalized = String(value || "").trim().replace(/,/g, "");
-    if (!normalized) return null;
-    if (!/^\d+(\.\d{0,2})?$/.test(normalized)) return null;
-    const parts = normalized.split(".");
-    const dollars = Number(parts[0] || "0");
-    const cents = Number(((parts[1] || "") + "00").slice(0, 2));
-    const total = dollars * 100 + cents;
-    return total > 0 ? total : null;
+    let text = String(value ?? "").trim();
+    if (!text) return null;
+    if (text.includes(",") && !/^\d{1,3}(?:,\d{3})+(?:\.\d{1,2})?$/.test(text)) return NaN;
+    text = text.replace(/,/g, "");
+    if (!/^(?:\d+|\d*\.\d{1,2})$/.test(text)) return NaN;
+    const parts = text.split(".");
+    const cents = BigInt(parts[0] || "0") * 100n + BigInt((parts[1] || "").padEnd(2, "0"));
+    return cents <= maxCents ? Number(cents) : NaN;
   }
 
   function parsePercent(value) {
-    const normalized = String(value || "").trim();
-    if (!normalized) return null;
-    const number = Number(normalized);
-    if (!Number.isFinite(number) || number < 0 || number > 100) return null;
-    return number;
+    const text = String(value ?? "").trim();
+    if (!text) return null;
+    if (!/^(?:\d+|\d*\.\d{1,2})$/.test(text)) return NaN;
+    const parts = text.split(".");
+    const bps = BigInt(parts[0] || "0") * 100n + BigInt((parts[1] || "").padEnd(2, "0"));
+    return bps <= 10000n ? Number(bps) : NaN;
   }
 
   function formatMoney(cents) {
+    if (!Number.isSafeInteger(cents)) return "";
     const symbol = sanitizeCurrency(state.currency);
     const space = symbol.length > 1 ? " " : "";
-    const amount = (Math.abs(cents) / 100).toFixed(2);
-    return `${symbol}${space}${amount}`;
+    const value = BigInt(Math.abs(cents));
+    return `${symbol}${space}${value / 100n}.${String(value % 100n).padStart(2,"0")}`;
   }
 
   function signedMoney(cents) {
@@ -106,11 +113,16 @@
     return "All settled";
   }
 
+  function validCalendarDate(value) {
+    if (!value) return true;
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
+    const [year, month, day] = value.split("-").map(Number);
+    const date = new Date(Date.UTC(year, month - 1, day));
+    return year >= 100 && year <= 9999 && date.getUTCFullYear() === year && date.getUTCMonth() === month - 1 && date.getUTCDate() === day;
+  }
+
   function formatDate(value) {
-    if (!value) return "No date";
-    const date = new Date(`${value}T00:00:00`);
-    if (Number.isNaN(date.getTime())) return value;
-    return date.toLocaleDateString(undefined, { month: "short", day: "numeric" });
+    return value || "No date";
   }
 
   function escapeHtml(value) {
@@ -138,7 +150,9 @@
       p1Share: "50",
       p2Share: "50",
       note: "",
-      touchedAmount: false
+      touchedAmount: false,
+      touchedShares: false,
+      dateInvalid: false
     };
   }
 
@@ -146,60 +160,58 @@
     state.transactions = [createTransaction("shared"), createTransaction("repayment")];
   }
 
+  function startingErrors() {
+    if (state.startingDirection === "none") return [];
+    if (!["p2-owes-p1","p1-owes-p2"].includes(state.startingDirection)) return [{ field:"startingDirection", message:"Choose a supported starting-balance direction." }];
+    const amount = parseAmountToCents(state.startingAmount);
+    return Number.isSafeInteger(amount) && amount > 0 ? [] : [{field:"startingAmount",message:`Starting balance: ${moneyError}`}];
+  }
+
   function getStartingBalanceCents() {
     if (state.startingDirection === "none") return 0;
     const amount = parseAmountToCents(state.startingAmount);
-    if (!amount) return 0;
     return state.startingDirection === "p2-owes-p1" ? amount : -amount;
   }
 
   function getShareData(transaction) {
     const amountCents = parseAmountToCents(transaction.amount);
-    if (!amountCents) {
-      return { valid: false, message: "Enter an amount greater than 0 to include this row." };
-    }
-
+    if (!Number.isSafeInteger(amountCents) || amountCents <= 0) return {valid:false,field:"amount",message:moneyError};
+    let p1Bps = 5000;
     if (transaction.split === "custom") {
-      const p1Percent = parsePercent(transaction.p1Share);
-      const p2Percent = parsePercent(transaction.p2Share);
-      if (p1Percent === null || p2Percent === null || Math.abs(p1Percent + p2Percent - 100) > 0.01) {
-        return { valid: false, message: "Shares should add up to 100%." };
-      }
-      const p1ShareCents = Math.round(amountCents * p1Percent / 100);
-      return {
-        valid: true,
-        amountCents,
-        p1ShareCents,
-        p2ShareCents: amountCents - p1ShareCents
-      };
+      p1Bps = parsePercent(transaction.p1Share);
+      const p2Bps = parsePercent(transaction.p2Share);
+      if (!Number.isInteger(p1Bps) || !Number.isInteger(p2Bps)) return {valid:false,field:"shares",message:"Use percentages from 0 to 100 with at most two decimal places."};
+      if (p1Bps + p2Bps !== 10000) return {valid:false,field:"shares",message:"Both shares must add up to exactly 100%."};
     }
-
-    const p1ShareCents = Math.round(amountCents / 2);
-    return {
-      valid: true,
-      amountCents,
-      p1ShareCents,
-      p2ShareCents: amountCents - p1ShareCents
-    };
+    const p1ShareCents = Number((BigInt(amountCents) * BigInt(p1Bps) + 5000n) / 10000n);
+    return {valid:true,amountCents,p1ShareCents,p2ShareCents:amountCents-p1ShareCents};
   }
 
   function transactionHasUserInput(transaction) {
-    return Boolean(
-      String(transaction.amount || "").trim() ||
-      String(transaction.date || "").trim() ||
-      String(transaction.note || "").trim() ||
-      transaction.touchedAmount
-    );
+    return Boolean(String(transaction.amount || "").trim() || String(transaction.date || "").trim() || String(transaction.note || "").trim() || transaction.touchedAmount || transaction.touchedShares || transaction.dateInvalid);
+  }
+
+  function transactionErrors(transaction) {
+    const errors = [];
+    if (!["shared","direct","repayment"].includes(transaction.type)) errors.push({field:"type",message:"Choose shared expense, direct expense, or repayment."});
+    if (!["p1","p2"].includes(transaction.person)) errors.push({field:"person",message:"Choose which person paid."});
+    if (transaction.type === "shared" && !["equal","custom"].includes(transaction.split)) errors.push({field:"split",message:"Choose equal or custom percentage shares."});
+    if (!transactionHasUserInput(transaction)) return errors;
+    const amount = parseAmountToCents(transaction.amount);
+    if (!Number.isSafeInteger(amount) || amount <= 0) errors.push({field:"amount",message:moneyError});
+    if (transaction.dateInvalid || !validCalendarDate(transaction.date)) errors.push({field:"date",message:"Use a valid date in YYYY-MM-DD format, from year 0100 through 9999."});
+    if (transaction.type === "shared" && transaction.split === "custom" && Number.isSafeInteger(amount) && amount > 0) {
+      const share = getShareData(transaction);
+      if (!share.valid) errors.push({field:share.field,message:share.message});
+    }
+    return errors;
   }
 
   function getTransactionEffect(transaction) {
+    const errors = transactionErrors(transaction);
+    if (errors.length) return {valid:false,errors};
+    if (!transactionHasUserInput(transaction)) return {valid:false,errors:[],empty:true};
     const amountCents = parseAmountToCents(transaction.amount);
-    if (!amountCents) {
-      return {
-        valid: false,
-        validation: transactionHasUserInput(transaction) ? "Enter an amount greater than 0 to include this row." : ""
-      };
-    }
 
     const note = String(transaction.note || "").trim();
     const paidBy = transaction.person === "p2" ? "p2" : "p1";
@@ -208,7 +220,7 @@
     if (transaction.type === "shared") {
       const share = getShareData(transaction);
       if (!share.valid) {
-        return { valid: false, validation: share.message };
+        return { valid: false, errors: [{field:share.field,message:share.message}] };
       }
       const changeCents = paidBy === "p1" ? share.p2ShareCents : -share.p1ShareCents;
       const shareCents = paidBy === "p1" ? share.p2ShareCents : share.p1ShareCents;
@@ -220,8 +232,8 @@
         changeCents,
         date: transaction.date,
         what: `${subjectName(paidBy)} paid ${formatMoney(amountCents)}${notePhrase(note) || " for a shared expense"}`,
-        changeText: `${subjectName(owedBy)} ${owesVerb(owedBy)} ${objectName(paidBy)} ${signedMoney(changeCents)}`,
-        changeClass: changeCents > 0 ? "rb-changePositive" : "rb-changeNegative",
+        changeText: signedMoney(changeCents),
+        changeClass: changeCents > 0 ? "rb-changePositive" : changeCents < 0 ? "rb-changeNegative" : "rb-changeNeutral",
         copyLine: `${subjectName(paidBy)} paid ${formatMoney(amountCents)}${notePhrase(note) || " for a shared expense"}. ${possessiveName(owedBy)} share was ${formatMoney(shareCents)}.`
       };
     }
@@ -235,8 +247,8 @@
         changeCents,
         date: transaction.date,
         what: `${subjectName(paidBy)} paid ${formatMoney(amountCents)} directly for ${objectName(other)}${note ? ` (${note})` : ""}`,
-        changeText: `${subjectName(other)} ${owesVerb(other)} ${objectName(paidBy)} ${signedMoney(changeCents)}`,
-        changeClass: changeCents > 0 ? "rb-changePositive" : "rb-changeNegative",
+        changeText: signedMoney(changeCents),
+        changeClass: changeCents > 0 ? "rb-changePositive" : changeCents < 0 ? "rb-changeNegative" : "rb-changeNeutral",
         copyLine: `${subjectName(paidBy)} paid ${formatMoney(amountCents)} directly for ${objectName(other)}${note ? ` (${note})` : ""}.`
       };
     }
@@ -249,56 +261,38 @@
       changeCents,
       date: transaction.date,
       what: `${subjectName(paidBy)} repaid ${formatMoney(amountCents)}${note ? ` (${note})` : ""}`,
-      changeText: `${possessiveName(paidBy)} balance ${signedMoney(changeCents)}`,
-      changeClass: changeCents > 0 ? "rb-changePositive" : "rb-changeNegative",
+      changeText: signedMoney(changeCents),
+      changeClass: changeCents > 0 ? "rb-changePositive" : changeCents < 0 ? "rb-changeNegative" : "rb-changeNeutral",
       copyLine: `${subjectName(paidBy)} repaid ${formatMoney(amountCents)}${note ? ` (${note})` : ""}.`
     };
   }
 
   function calculate() {
-    let balanceCents = getStartingBalanceCents();
-    let totalSharedCents = 0;
-    let totalRepaymentCents = 0;
-    let validTransactions = 0;
+    const errors = startingErrors();
+    let balance = errors.length ? 0n : BigInt(getStartingBalanceCents());
+    let shared = 0n, repayments = 0n, validTransactions = 0;
     const rows = [];
-
-    if (balanceCents !== 0) {
-      rows.push({
-        date: "Start",
-        what: "Starting balance",
-        changeText: formatBalance(balanceCents),
-        changeClass: "rb-changeNeutral",
-        balanceAfter: formatBalance(balanceCents),
-        copyLine: `Starting balance: ${formatBalance(balanceCents)}.`
-      });
-    }
-
-    state.transactions.forEach((transaction) => {
+    let hasExpense = false;
+    if (balance !== 0n) rows.push({date:"Start",what:"Starting balance",changeText:formatBalance(Number(balance)),changeClass:"rb-changeNeutral",balanceAfter:formatBalance(Number(balance)),copyLine:`Starting balance: ${formatBalance(Number(balance))}.`});
+    if (state.transactions.length > MAX_TRANSACTIONS) errors.push({field:"transactions",message:"This calculator supports up to 40 transactions."});
+    state.transactions.forEach(transaction => {
       const effect = getTransactionEffect(transaction);
-      if (!effect.valid) return;
-
+      if (!effect.valid) {
+        errors.push(...effect.errors.map(error=>({...error,transactionId:transaction.id})));
+        return;
+      }
       validTransactions += 1;
-      if (effect.type === "shared") totalSharedCents += effect.amountCents;
-      if (effect.type === "repayment") totalRepaymentCents += effect.amountCents;
-      balanceCents += effect.changeCents;
-
-      rows.push({
-        date: formatDate(effect.date),
-        what: effect.what,
-        changeText: effect.changeText,
-        changeClass: effect.changeClass,
-        balanceAfter: formatBalance(balanceCents),
-        copyLine: effect.copyLine
-      });
+      if (effect.type === "shared") shared += BigInt(effect.amountCents);
+      if (effect.type === "repayment") repayments += BigInt(effect.amountCents);
+      else hasExpense = true;
+      balance += BigInt(effect.changeCents);
+      if (shared > maxCents || repayments > maxCents || balance > maxCents || balance < -maxCents) {
+        errors.push({field:"amount",transactionId:transaction.id,message:"The combined amounts exceed the supported limit of 90,071,992,547,409.91. Check the entries before using this calculation."});
+        return;
+      }
+      rows.push({date:formatDate(effect.date),what:effect.what,changeText:effect.changeText,changeClass:effect.changeClass,balanceAfter:formatBalance(Number(balance)),copyLine:(effect.date ? `${effect.date}: ` : "")+effect.copyLine});
     });
-
-    return {
-      balanceCents,
-      totalSharedCents,
-      totalRepaymentCents,
-      validTransactions,
-      rows
-    };
+    return {valid:errors.length===0,errors,balanceCents:errors.length?null:Number(balance),totalSharedCents:errors.length?null:Number(shared),totalRepaymentCents:errors.length?null:Number(repayments),validTransactions,rows:errors.length?[]:rows,repaymentOnly:!hasExpense && state.startingDirection==="none" && repayments>0n};
   }
 
   function renderStartingLabels() {
@@ -308,21 +302,20 @@
     if (labelNone) labelNone.textContent = "No starting balance";
     if (labelP2) labelP2.textContent = `${subjectName("p2")} already ${owesVerb("p2")} ${objectName("p1")}`;
     if (labelP1) labelP1.textContent = `${subjectName("p1")} already ${owesVerb("p1")} ${objectName("p2")}`;
+    const legend = document.querySelector("[data-sign-legend]");
+    if (legend) legend.textContent = `Positive changes move the balance toward ${getName("p2")} owing ${getName("p1")}; negative changes move it the other way.`;
   }
 
-  function renderStartingAmount() {
+  function renderStartingAmount(result) {
     els.startingAmountWrap.hidden = state.startingDirection === "none";
-    if (state.startingDirection === "none") {
-      els.startingValidation.textContent = "";
-      return;
-    }
-    const amount = parseAmountToCents(state.startingAmount);
-    els.startingValidation.textContent = amount ? "" : "Enter a starting balance amount greater than 0.";
+    const error = result.errors.find(error=>error.field === "startingAmount" || error.field === "startingDirection");
+    els.startingValidation.textContent = error ? error.message : "";
+    els.startingAmount.setAttribute("aria-invalid",error ? "true" : "false");
+    els.startingAmount.setAttribute("aria-describedby","rb-starting-validation");
   }
 
   function renderTransactions() {
     els.transactionList.innerHTML = state.transactions.map((transaction, index) => transactionTemplate(transaction, index)).join("");
-    state.transactions.forEach((transaction) => renderTransactionValidation(transaction));
   }
 
   function transactionTemplate(transaction, index) {
@@ -352,7 +345,7 @@
           </div>
           <div class="rb-transactionField">
             <label for="rb-date-${id}">Date <span class="sr-only">(optional)</span></label>
-            <input id="rb-date-${id}" class="rb-input" type="date" data-field="date" value="${escapeHtml(transaction.date)}" />
+            <input id="rb-date-${id}" class="rb-input" type="date" data-field="date" aria-describedby="rb-validation-${id}" value="${escapeHtml(transaction.date)}" />
           </div>
           <div class="rb-transactionField">
             <label for="rb-person-${id}">${escapeHtml(personLabel)}</label>
@@ -363,7 +356,7 @@
           </div>
           <div class="rb-transactionField">
             <label for="rb-amount-${id}">Amount</label>
-            <input id="rb-amount-${id}" class="rb-input" type="number" min="0" step="0.01" inputmode="decimal" data-field="amount" value="${escapeHtml(transaction.amount)}" aria-describedby="rb-validation-${id}" />
+            <input id="rb-amount-${id}" class="rb-input" type="text" inputmode="decimal" data-field="amount" value="${escapeHtml(transaction.amount)}" aria-describedby="rb-validation-${id}" />
           </div>
           <div class="rb-transactionField">
             <label for="rb-note-${id}">Note <span class="sr-only">(optional)</span></label>
@@ -390,14 +383,14 @@
         <div class="rb-shareGrid"${transaction.split === "custom" ? "" : " hidden"}>
           <div class="rb-transactionField">
             <label for="rb-p1-share-${id}">${escapeHtml(getName("p1"))} share %</label>
-            <input id="rb-p1-share-${id}" class="rb-input" type="number" min="0" max="100" step="0.01" inputmode="decimal" data-field="p1Share" value="${escapeHtml(transaction.p1Share)}" />
+            <input id="rb-p1-share-${id}" class="rb-input" type="text" inputmode="decimal" data-field="p1Share" aria-describedby="rb-share-warning-${id}" value="${escapeHtml(transaction.p1Share)}" />
           </div>
           <div class="rb-transactionField">
             <label for="rb-p2-share-${id}">${escapeHtml(getName("p2"))} share %</label>
-            <input id="rb-p2-share-${id}" class="rb-input" type="number" min="0" max="100" step="0.01" inputmode="decimal" data-field="p2Share" value="${escapeHtml(transaction.p2Share)}" />
+            <input id="rb-p2-share-${id}" class="rb-input" type="text" inputmode="decimal" data-field="p2Share" aria-describedby="rb-share-warning-${id}" value="${escapeHtml(transaction.p2Share)}" />
           </div>
         </div>
-        <p class="rb-shareWarning" data-share-warning aria-live="polite"></p>
+        <p class="rb-shareWarning" id="rb-share-warning-${id}" data-share-warning aria-live="polite"></p>
       </div>
     `;
   }
@@ -408,53 +401,44 @@
     return "Shared expense";
   }
 
-  function renderTransactionValidation(transaction) {
-    const row = Array.from(els.transactionList.querySelectorAll("[data-transaction-id]"))
-      .find((item) => item.getAttribute("data-transaction-id") === transaction.id);
+  function renderTransactionValidation(transaction,result) {
+    const row = Array.from(els.transactionList.querySelectorAll("[data-transaction-id]")).find(item=>item.getAttribute("data-transaction-id")===transaction.id);
     if (!row) return;
-    const validation = row.querySelector(".rb-rowValidation");
+    const errors = result.errors.filter(error=>error.transactionId===transaction.id);
+    row.querySelector(".rb-rowValidation").textContent = errors.filter(error=>error.field!=="shares").map(error=>error.message).join(" ");
     const warning = row.querySelector("[data-share-warning]");
-    const amountInput = row.querySelector('[data-field="amount"]');
-    const p1ShareInput = row.querySelector('[data-field="p1Share"]');
-    const p2ShareInput = row.querySelector('[data-field="p2Share"]');
-    const effect = getTransactionEffect(transaction);
-
-    if (validation) validation.textContent = effect.validation && effect.validation !== "Shares should add up to 100%." ? effect.validation : "";
-    if (amountInput) amountInput.setAttribute("aria-invalid", effect.validation && effect.validation !== "Shares should add up to 100%." ? "true" : "false");
-
-    const shareMessage = transaction.type === "shared" && transaction.split === "custom" && !getShareData(transaction).valid
-      ? "Shares should add up to 100%."
-      : "";
-    if (warning) warning.textContent = shareMessage;
-    if (p1ShareInput) p1ShareInput.setAttribute("aria-invalid", shareMessage ? "true" : "false");
-    if (p2ShareInput) p2ShareInput.setAttribute("aria-invalid", shareMessage ? "true" : "false");
+    if (warning) warning.textContent = errors.filter(error=>error.field==="shares").map(error=>error.message).join(" ");
+    Array.from(row.querySelectorAll("[data-field]")).forEach(input=>{
+      const field = input.getAttribute("data-field");
+      input.setAttribute("aria-invalid", errors.some(error=>error.field===field || error.field==="shares" && ["p1Share","p2Share"].includes(field)) ? "true" : "false");
+    });
   }
 
-  function renderResults() {
-    const result = calculate();
-    els.resultText.textContent = formatBalance(result.balanceCents);
-    els.resultSupport.textContent = result.balanceCents === 0
-      ? "The expenses and repayments currently balance out."
-      : "This is the current balance after the expenses and repayments listed below.";
-
+  function renderResults(result) {
+    const empty = result.valid && result.rows.length===0;
+    els.resultText.textContent = !result.valid ? "Check fields" : empty ? "Add a transaction" : formatBalance(result.balanceCents);
+    els.resultSupport.textContent = !result.valid ? result.errors[0].message : empty ? "Enter a shared expense, repayment, direct expense or starting balance." : result.repaymentOnly ? creditNote : result.balanceCents===0 ? "The entries currently balance to zero." : "This is the current balance after the entries below.";
     renderSummaryCards(result);
     renderTimeline(result);
-    renderAppContinuation(result);
+    const text = buildSummaryText(result);
+    if (els.copyPreview) els.copyPreview.textContent = text || (!result.valid ? "Check the highlighted fields before copying a summary." : "Add a transaction or starting balance to prepare a summary.");
+    if (els.copyButton) {
+      els.copyButton.disabled = !result.valid || empty;
+      els.copyButton.setAttribute("aria-disabled",els.copyButton.disabled ? "true" : "false");
+    }
+    if (els.appContinuation) els.appContinuation.hidden = false;
   }
 
-  function renderAppContinuation(result) {
-    if (!els.appContinuation) return;
-    els.appContinuation.hidden = !(hasExplicitInteraction && result.rows.length > 0);
-  }
+  const creditNote = "These repayments are shown without earlier expenses or a starting balance. The result does not establish whether an earlier debt existed.";
 
   function renderSummaryCards(result) {
-    const currentValue = result.balanceCents === 0 ? "All settled" : formatMoney(result.balanceCents);
+    const currentValue = !result.valid ? "Check fields" : !result.rows.length ? "No entries yet" : result.balanceCents === 0 ? "All settled" : formatMoney(result.balanceCents);
     els.summaryCards.innerHTML = "";
     [
-      ["Total shared expenses", formatMoney(result.totalSharedCents)],
-      ["Total repayments", formatMoney(result.totalRepaymentCents)],
+      ["Total shared expenses", result.valid ? formatMoney(result.totalSharedCents) : "Check fields"],
+      ["Total repayments", result.valid ? formatMoney(result.totalRepaymentCents) : "Check fields"],
       ["Current balance", currentValue],
-      ["Transactions", String(result.validTransactions)]
+      ["Transactions", result.valid ? String(result.validTransactions) : "—"]
     ].forEach(([label, value]) => {
       const card = document.createElement("div");
       card.className = "rb-summaryCard";
@@ -472,7 +456,7 @@
     if (result.rows.length === 0) {
       const empty = document.createElement("p");
       empty.className = "rb-emptyTimeline";
-      empty.textContent = "Add a transaction or load an example to see the balance after each row.";
+      empty.textContent = result.valid ? "Add a transaction or load an example to see the balance after each row." : "Check the highlighted fields before using a balance timeline.";
       els.timelineRows.appendChild(empty);
       return;
     }
@@ -507,10 +491,38 @@
   }
 
   function renderAll() {
+    resultRevision += 1;
+    resetCopyState();
+    const result = calculate();
     renderStartingLabels();
-    renderStartingAmount();
-    state.transactions.forEach((transaction) => renderTransactionValidation(transaction));
-    renderResults();
+    renderStartingAmount(result);
+    state.transactions.forEach(transaction=>renderTransactionValidation(transaction,result));
+    renderResults(result);
+    const atLimit = state.transactions.length >= MAX_TRANSACTIONS;
+    document.querySelectorAll("[data-action='add-shared'], [data-action='add-repayment'], [data-action='add-direct']").forEach(button=>{ button.disabled=atLimit; button.setAttribute("aria-disabled",atLimit ? "true" : "false"); });
+    if (els.rowLimitStatus) els.rowLimitStatus.textContent = atLimit ? "This calculator supports up to 40 transactions. Remove a row before adding another." : "";
+    return result;
+  }
+
+  function snapshot() {
+    return JSON.stringify({...state,transactions:state.transactions.map(({id,...transaction})=>transaction)});
+  }
+
+  function confirmReplacement() {
+    return snapshot()===baselineSnapshot || window.confirm("Replace the entries in this calculator? This cannot be undone.");
+  }
+
+  function focusSafely(element) {
+    if (!element || !element.isConnected || typeof element.focus!=="function") return;
+    try { element.focus({preventScroll:true}); } catch(error) { element.focus(); }
+  }
+
+  function focusFirstError(result) {
+    const error = result.errors[0];
+    if (!error) return;
+    if (!error.transactionId) { focusSafely(els.startingAmount); return; }
+    const row = Array.from(els.transactionList.querySelectorAll("[data-transaction-id]")).find(item=>item.getAttribute("data-transaction-id")===error.transactionId);
+    focusSafely(row && row.querySelector(`[data-field="${error.field==="shares" ? "p1Share" : error.field}"]`));
   }
 
   function syncSetupInputs() {
@@ -531,14 +543,17 @@
   }
 
   function removeTransaction(id) {
+    const transaction = state.transactions.find(item=>item.id===id);
+    if (transaction && transactionHasUserInput(transaction) && !window.confirm("Remove this transaction? This cannot be undone.")) return;
     state.transactions = state.transactions.filter((transaction) => transaction.id !== id);
     if (state.transactions.length === 0) setStarterRows();
     renderTransactions();
     renderAll();
+    focusSafely(document.querySelector("[data-action='add-shared']"));
   }
 
   function clearAll() {
-    hasExplicitInteraction = false;
+    if (!confirmReplacement()) return false;
     state.currency = "$";
     state.person1 = "You";
     state.person2 = "Alex";
@@ -548,10 +563,12 @@
     syncSetupInputs();
     renderTransactions();
     renderAll();
+    baselineSnapshot = snapshot();
+    return true;
   }
 
   function loadScenario(scenario) {
-    hasExplicitInteraction = true;
+    if (!confirmReplacement()) return false;
     state.currency = "$";
     state.startingDirection = "none";
     state.startingAmount = "";
@@ -588,6 +605,8 @@
     syncSetupInputs();
     renderTransactions();
     renderAll();
+    baselineSnapshot = snapshot();
+    return true;
   }
 
   function makeScenarioRow(type, person, amount, note) {
@@ -599,56 +618,68 @@
   }
 
   function buildSummaryText(result) {
-    if (result.rows.length === 0) return "";
-
-    const currentBalance = formatBalance(result.balanceCents);
-    if (result.balanceCents === 0) {
-      return [
-        "Current balance: all settled.",
-        "",
-        "Based on the expenses and repayments entered, neither person currently owes the other."
-      ].join("\n");
-    }
-
-    const lines = [`Current balance: ${currentBalance}.`, "", "Based on:"];
-    result.rows.forEach((row) => {
-      lines.push(`- ${row.copyLine}`);
-    });
-    lines.push("", `Remaining balance: ${currentBalance}.`);
+    if (!result.valid || !result.rows.length) return "";
+    const balance = formatBalance(result.balanceCents);
+    const lines = [`Current balance: ${balance}.`,"","Based on entries in the order entered:"];
+    result.rows.forEach(row=>lines.push(`- ${row.copyLine}`));
+    lines.push("",`Remaining balance: ${balance}.`);
+    if (result.repaymentOnly) lines.push("",creditNote);
     return lines.join("\n");
   }
 
-  async function copySummary() {
-    const result = calculate();
-    const text = buildSummaryText(result);
-    if (!text) {
-      setCopyStatus("Add a transaction before copying a summary.");
-      return;
-    }
+  function resetCopyState() {
+    window.clearTimeout(copyState.timer);
+    if (els.copyButton && copyState.label!==undefined) els.copyButton.textContent = copyState.label;
+    if (els.copyStatus) els.copyStatus.textContent="";
+  }
 
+  function legacyCopy(text,current) {
+    if (!current()) return Promise.resolve(false);
+    const previous = document.activeElement;
+    const textarea = document.createElement("textarea");
+    textarea.value=text; textarea.setAttribute("readonly","");
+    textarea.style.position="fixed"; textarea.style.top="-9999px";
+    document.body.appendChild(textarea);
     try {
-      await navigator.clipboard.writeText(text);
-      setCopyStatus("Summary copied.");
-    } catch (error) {
-      const textarea = document.createElement("textarea");
-      textarea.value = text;
-      textarea.setAttribute("readonly", "");
-      textarea.style.position = "fixed";
-      textarea.style.left = "-9999px";
-      document.body.appendChild(textarea);
-      textarea.select();
-      const copied = document.execCommand("copy");
+      textarea.focus(); textarea.select();
+      if (!document.execCommand("copy")) throw new Error("Copy unavailable");
+      return Promise.resolve(true);
+    } catch(error) { return Promise.reject(error); }
+    finally {
+      const ownsFocus = document.activeElement===textarea;
       document.body.removeChild(textarea);
-      setCopyStatus(copied ? "Summary copied." : "Copy failed.");
+      if (ownsFocus) focusSafely(previous && previous!==document.body && previous!==document.documentElement && previous.isConnected && typeof previous.focus==="function" ? previous : els.copyButton);
     }
   }
 
+  function copyText(text,current) {
+    if (navigator.clipboard && typeof navigator.clipboard.writeText==="function") {
+      return Promise.resolve().then(()=>current() ? navigator.clipboard.writeText(text) : false).then(value=>value!==false,()=>current() ? legacyCopy(text,current) : false);
+    }
+    return legacyCopy(text,current);
+  }
+
+  function copySummary() {
+    const result = calculate();
+    if (!result.valid) { setCopyStatus("Check the highlighted fields before copying a summary."); focusFirstError(result); return; }
+    const text = buildSummaryText(result);
+    if (!text) { setCopyStatus("Add a transaction or starting balance before copying a summary."); return; }
+    const operation=++copyOperation, revision=resultRevision;
+    if (copyState.label===undefined) copyState.label=els.copyButton.textContent;
+    resetCopyState();
+    const current=()=>operation===copyOperation && revision===resultRevision;
+    function finish(success) {
+      if (!current()) return;
+      els.copyButton.textContent=success ? "Copied" : copyState.label;
+      setCopyStatus(success ? "Summary copied." : "Copy did not work. Select the visible summary and copy it manually.");
+      if (success) window.dispatchEvent(new CustomEvent("youoweme:tool-template-copy",{detail:{page:"running_balance_calculator",template_id:"balance_summary",tone:"neutral",category:"running_balance"}}));
+      copyState.timer=window.setTimeout(()=>{ if(current()) { els.copyButton.textContent=copyState.label; els.copyStatus.textContent=""; } },2800);
+    }
+    return copyText(text,current).then(success=>{if(success)finish(true);},()=>finish(false));
+  }
+
   function setCopyStatus(message) {
-    els.copyStatus.textContent = message;
-    window.clearTimeout(setCopyStatus.timer);
-    setCopyStatus.timer = window.setTimeout(() => {
-      if (els.copyStatus.textContent === message) els.copyStatus.textContent = "";
-    }, 2800);
+    els.copyStatus.textContent=message;
   }
 
   function scrollCalculatorIntoView() {
@@ -681,14 +712,19 @@
     const field = event.target.getAttribute("data-field");
     if (!field) return;
 
+    if (!["type","date","person","amount","note","split","p1Share","p2Share"].includes(field)) return;
     transaction[field] = event.target.value;
     if (field === "amount") transaction.touchedAmount = true;
+    if (["p1Share","p2Share"].includes(field)) transaction.touchedShares = true;
+    if (field === "date") transaction.dateInvalid = Boolean(event.target.validity && event.target.validity.badInput);
 
     if (field === "type" || field === "split") {
-      if (field === "type" && transaction.type === "repayment" && transaction.person === "p1") {
-        transaction.person = "p2";
-      }
+      const ownedFocus=document.activeElement===event.target;
       renderTransactions();
+      if (ownedFocus) {
+        const currentRow=Array.from(els.transactionList.querySelectorAll("[data-transaction-id]")).find(item=>item.getAttribute("data-transaction-id")===transaction.id);
+        focusSafely(currentRow && currentRow.querySelector(`[data-field="${field}"]`));
+      }
     }
     renderAll();
   }
@@ -716,27 +752,16 @@
       if (action === "add-repayment") addTransaction("repayment");
       if (action === "add-direct") addTransaction("direct");
       if (action === "remove-row" && row) removeTransaction(row.getAttribute("data-transaction-id"));
-      if (action === "clear-all") clearAll();
-      if (action === "load-example") loadScenario("default");
-      if (action === "load-couple") loadScenario("couple");
-      if (action === "load-roommate") loadScenario("roommate");
+      if (action === "clear-all" && !clearAll()) return;
+      if (action === "load-example" && !loadScenario("default")) return;
+      if (action === "load-couple" && !loadScenario("couple")) return;
+      if (action === "load-roommate" && !loadScenario("roommate")) return;
       if (action === "copy-summary") copySummary();
       if (shouldScrollToCalculator) scrollCalculatorIntoView();
     });
   }
 
-  function bindExplicitInteractionGate(root) {
-    const markInteraction = function () {
-      hasExplicitInteraction = true;
-    };
 
-    root.addEventListener("input", markInteraction, true);
-    root.addEventListener("change", markInteraction, true);
-    root.addEventListener("click", function (event) {
-      const control = event.target && event.target.closest("button, input, select, textarea");
-      if (control && root.contains(control)) markInteraction();
-    }, true);
-  }
 
   function init() {
     const root = document.querySelector(".rb-calculator");
@@ -754,14 +779,17 @@
     els.summaryCards = document.querySelector("[data-summary-cards]");
     els.timelineRows = document.querySelector("[data-timeline-rows]");
     els.copyStatus = document.querySelector("[data-copy-status]");
+    els.copyPreview = document.querySelector("[data-copy-preview]");
+    els.copyButton = document.querySelector("[data-action='copy-summary']");
+    els.rowLimitStatus = document.querySelector("[data-row-limit-status]");
     els.appContinuation = document.querySelector("[data-app-continuation]");
 
     setStarterRows();
     syncSetupInputs();
     renderTransactions();
-    bindExplicitInteractionGate(root);
     bindEvents();
     renderAll();
+    baselineSnapshot = snapshot();
 
   }
 

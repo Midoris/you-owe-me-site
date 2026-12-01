@@ -237,3 +237,19 @@ test('the record guide handoff forwards only its fixed location and no copied re
     {name: 'uomi_web_iphone_qr_viewed', params: {cta_location: 'keep_track_money_iphone_handoff'}},
   ]);
 });
+
+
+test('the running balance calculator handoff retains only its fixed location and no ledger entries', () => {
+  const eventTarget = createEventTarget(), logged = [];
+  bindIphoneHandoffAnalytics({eventTarget, trackEvent: (name, params) => logged.push({name, params})});
+  for (const event of [IPHONE_HANDOFF_OFFER_VIEWED_EVENT, IPHONE_HANDOFF_REQUESTED_EVENT, IPHONE_QR_VIEWED_EVENT]) {
+    eventTarget.emit(event, {cta_location: 'running_balance_calculator_iphone_handoff', person: 'Synthetic private person', amount: 42, balance: 8, percent: 50, entries: [{note: 'Private record', amount: 42}], currency: '$', summary: 'Private copied summary', event_name: 'caller-controlled'});
+  }
+  eventTarget.emit(IPHONE_QR_VIEWED_EVENT, {cta_location: 'running_balance_calculator_iphone_handoff_unapproved'});
+  eventTarget.emit('caller-controlled', {cta_location: 'running_balance_calculator_iphone_handoff'});
+  assert.deepEqual(logged, [
+    {name: 'uomi_web_iphone_handoff_offer_viewed', params: {cta_location: 'running_balance_calculator_iphone_handoff'}},
+    {name: 'uomi_web_iphone_handoff_requested', params: {cta_location: 'running_balance_calculator_iphone_handoff'}},
+    {name: 'uomi_web_iphone_qr_viewed', params: {cta_location: 'running_balance_calculator_iphone_handoff'}},
+  ]);
+});
