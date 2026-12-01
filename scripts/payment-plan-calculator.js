@@ -255,7 +255,7 @@
     } else {
       if (!supportedDate(values.firstPaymentDate)) errors.push({ field: "firstDate", message: "Choose a valid first payment date from year 0100 through 9999." });
       if (!supportedDate(values.targetDate)) errors.push({ field: "target", message: "Choose a valid target date from year 0100 through 9999." });
-      if (values.targetDate && values.firstPaymentDate && values.targetDate < values.firstPaymentDate) errors.push({ field: "target", message: "Choose a target date on or after the first payment date." });
+      if (values.targetDate && values.firstPaymentDate && calendarDayKey(values.targetDate) < calendarDayKey(values.firstPaymentDate)) errors.push({ field: "target", message: "Choose a target date on or after the first payment date." });
     }
     return errors;
   }
@@ -271,14 +271,19 @@
   var planLimitMessage = "This calculator supports up to 5,000 regular payments. Use a different schedule only if it is realistic and agreed.";
   var dateRangeMessage = "The projected payment dates are outside the supported years 0100 through 9999. Change the dates or review the proposed schedule.";
 
+  function calendarDayKey(date) {
+    return Date.UTC(date.getFullYear(), date.getMonth(), date.getDate());
+  }
+
   function buildDatesThroughTarget(firstDate, targetDate, frequency) {
     var dates = [], count = 0, current = firstDate;
-    while (current <= targetDate && count < maxPlanPayments) {
+    var targetDay = calendarDayKey(targetDate);
+    while (calendarDayKey(current) <= targetDay && count < maxPlanPayments) {
       if (dates.length < maxRenderedRows) dates.push(current);
       count += 1;
       current = advanceByFrequency(firstDate, frequency, count);
     }
-    return { dates: dates, numberOfPayments: count, beyondLimit: current <= targetDate };
+    return { dates: dates, numberOfPayments: count, beyondLimit: calendarDayKey(current) <= targetDay };
   }
 
   function buildRegularPlan(values, amounts, regularCents, count, frequency, firstDate) {

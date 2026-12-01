@@ -4,6 +4,7 @@ function readSeoAdmissions(change) {
   return JSON.parse(fs.readFileSync(new URL(`../fixtures/${change}-reviewed-admissions.json`, import.meta.url), "utf8"));
 }
 
+const repeatBorrowEditorialAdmissions = readSeoAdmissions("repeat-borrowing-editorial");
 const paymentPlanEditorialAdmissions = readSeoAdmissions("payment-plan-editorial");
 const confrontEditorialAdmissions = readSeoAdmissions("confront-editorial");
 const loanTrackerEditorialAdmissions = readSeoAdmissions("loan-tracker-editorial");
@@ -19,6 +20,7 @@ const borrowEditorialAdmissions = readSeoAdmissions("borrow-editorial");
 const reminderEditorialAdmissions = readSeoAdmissions("reminder-editorial");
 const splitEditorialAdmissions = readSeoAdmissions("split-editorial");
 const seoAdmissions = [
+  repeatBorrowEditorialAdmissions,
   paymentPlanEditorialAdmissions,
   confrontEditorialAdmissions,
   loanTrackerEditorialAdmissions,
@@ -59,8 +61,23 @@ const seoAdmissions = [
   readSeoAdmissions("borrowing-pdf"),
 ];
 
+// Exact repeat-borrowing article, static handoff values and bounded prior calendar repair only.
+export function normalizeReviewedRepeatBorrowEditorialSource(source, file) {
+  const bytes = Buffer.isBuffer(source);
+  const original = bytes ? source.toString("utf8") : source;
+  let text = original;
+  for (const [current, previous] of repeatBorrowEditorialAdmissions[file] || []) {
+    const offset = text.indexOf(current);
+    if (offset !== -1 && offset === text.lastIndexOf(current)) {
+      text = text.slice(0, offset) + previous + text.slice(offset + current.length);
+    }
+  }
+  return text === original ? source : bytes ? Buffer.from(text) : text;
+}
+
 // Exact approved payment-plan calculator, its dedicated runtime and target metadata only.
 export function normalizeReviewedPaymentPlanEditorialSource(source, file) {
+  source = normalizeReviewedRepeatBorrowEditorialSource(source, file);
   const bytes = Buffer.isBuffer(source);
   const original = bytes ? source.toString("utf8") : source;
   let text = original;

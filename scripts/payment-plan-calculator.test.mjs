@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {createRequire} from 'node:module';
+import {execFileSync} from 'node:child_process';
 import test from 'node:test';
 import {pageRuntime} from '../tests/helpers/additional-page-runtime.mjs';
 const read=p=>readFileSync(new URL('../'+p,import.meta.url),'utf8');
@@ -134,4 +135,16 @@ test('local feedback is optional: older markup uses the existing global status',
 });
 test('receiving-only name means the recipient, and one-payment copy has a single actual payment amount',()=>{
   const r=calc({perspective:'receiving',receivingPerson:'Sam',total:'100',repaid:'0',regularPayment:'200'});assert.match(output(r,'buildMessage'),/the person repaying Sam/);assert.doesNotMatch(output(r),/Final smaller payment/);assert.match(output(r),/Single payment: \$100\.00/);
+});
+
+
+for(const [timezone,first,weeklyTarget,biweeklyTarget,monthlyBetween,monthlyTarget] of [
+  ['America/Santiago','2026-09-06','2026-09-20','2026-10-04','2026-11-05','2026-11-06'],
+  ['America/New_York','2026-03-08','2026-03-22','2026-04-05','2026-05-07','2026-05-08'],
+])test(`date-mode deadlines compare calendar days across DST in ${timezone}`,()=>{
+  const sourcePath=new URL('./payment-plan-calculator.js',import.meta.url).pathname;
+  const cases=[['weekly',weeklyTarget,3],['biweekly',biweeklyTarget,3],['monthly',monthlyBetween,2],['monthly',monthlyTarget,3]];
+  const program=`const m=require(${JSON.stringify(sourcePath)});const cases=${JSON.stringify(cases)};console.log(JSON.stringify(cases.map(([frequency,target,count])=>{const r=m.calculate({mode:'date',total:'300',repaid:'0',extra:'0',firstPaymentDate:${JSON.stringify(first)},targetDate:target,frequencyDate:frequency});return{state:r.state,count:r.plan?.numberOfPayments,payment:r.plan?.paymentCents,final:r.plan&&m.inputValueFromDate(r.plan.finalDate),dates:r.schedule.map(row=>m.inputValueFromDate(row.date))};})));`;
+  const results=JSON.parse(execFileSync(process.execPath,['-e',program],{encoding:'utf8',env:{...process.env,TZ:timezone}}));
+  for(let i=0;i<cases.length;i++){const[frequency,target,count]=cases[i],r=results[i];assert.equal(r.state,'plan');assert.equal(r.count,count,frequency+' target '+target);assert.equal(r.payment,30000/count);assert.equal(r.dates[0],first);assert.ok(r.dates.every(date=>date<=target));if(frequency!=='monthly'||target===monthlyTarget)assert.equal(r.final,target);else assert.equal(r.final,timezone==='America/Santiago'?'2026-10-06':'2026-04-08');}
 });

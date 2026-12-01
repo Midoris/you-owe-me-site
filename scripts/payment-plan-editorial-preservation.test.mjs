@@ -1,4 +1,5 @@
 import test from 'node:test';
+import {normalizeReviewedRepeatBorrowEditorialSource} from '../tests/helpers/reviewed-language-copy.mjs';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {execFileSync} from 'node:child_process';
@@ -6,7 +7,7 @@ import {parseStaticPage} from '../tests/helpers/static-dom.mjs';
 import {contentRegistry} from '../content/content-registry.mjs';
 import {renderBestNextStep} from './best-next-step-component.mjs';
 const base='5adcfccc3fc7925ac171b00ab9c73fc57ace3642',file='tools/payment-plan-calculator/index.html',route='/tools/payment-plan-calculator/';
-const read=f=>readFileSync(new URL('../'+f,import.meta.url),'utf8'),old=f=>execFileSync('git',['show',base+':'+f],{encoding:'utf8'}),previous=old(file),current=read(file),before=parseStaticPage(previous),after=parseStaticPage(current),attrs=n=>Object.fromEntries([...n.attributes]);
+const read=f=>readFileSync(new URL('../'+f,import.meta.url),'utf8'),old=f=>execFileSync('git',['show',base+':'+f],{encoding:'utf8'}),previous=old(file),current=normalizeReviewedRepeatBorrowEditorialSource(read(file),file),before=parseStaticPage(previous),after=parseStaticPage(current),attrs=n=>Object.fromEntries([...n.attributes]);
 const scripts=h=>[...h.matchAll(/<script\b[^>]*\bsrc="[^"]+"[^>]*><\/script>/g)].map(m=>m[0]);
 const text=n=>n.textContent.replace(/\s+/g,' ').trim();
 test('payment plan full search-facing head retains only approved zoom Dec1 date stylesheet cache and no-JS integration',()=>{
@@ -37,7 +38,7 @@ test('full standard importer block retains both marker indents content and hidde
 });
 test('all14 raw scripts preserve only target calculator and analytics query14 with unchanged shared runtime graph',()=>{
  const was=scripts(previous),now=scripts(current);assert.equal(was.length,14);assert.equal(now.length,14);assert.deepEqual(now,was.map(tag=>tag.replace('payment-plan-calculator.js"','payment-plan-calculator.js?v=editorial20261201-14"').replace('analytics.js?v=komoney20261106','analytics.js?v=editorial20261201-14')));
- for(const f of ['scripts/analytics.js','scripts/iphone-handoff-analytics-bridge.mjs','scripts/iphone-handoff.mjs','scripts/repayment-reminder-text-examples.js','scripts/loan-import-entry.mjs','scripts/loan-import.mjs','content/site-locales.mjs','scripts/personal-loan-payment-tracker.js'])assert.equal(read(f),old(f),f);
+ for(const f of ['scripts/analytics.js','scripts/iphone-handoff-analytics-bridge.mjs','scripts/iphone-handoff.mjs','scripts/repayment-reminder-text-examples.js','scripts/loan-import-entry.mjs','scripts/loan-import.mjs','content/site-locales.mjs','scripts/personal-loan-payment-tracker.js'])assert.equal(normalizeReviewedRepeatBorrowEditorialSource(read(f),f),old(f),f);
 });
 test('three existing Store anchors and stock handoff retain exact attrs CPP and device pairing',()=>{
  const stores=d=>d.querySelectorAll('a[href]').filter(n=>n.getAttribute('href').startsWith('https://apps.apple.com'));assert.equal(stores(after).length,3);assert.deepEqual(stores(after).map(attrs),stores(before).map(attrs));for(const selector of ['[data-iphone-handoff]','[data-iphone-handoff-qr]'])assert.deepEqual(after.querySelectorAll(selector).map(attrs),before.querySelectorAll(selector).map(attrs));assert.equal(after.querySelectorAll('[data-iphone-handoff]').length,1);assert.equal(after.querySelector('[data-iphone-handoff]').getAttribute('data-cta-location'),'payment_plan_results_iphone_handoff');assert.equal(after.querySelector('[data-iphone-handoff-qr]').getAttribute('src'),'/images/shared/iphone-handoff/repayment-plan.png');for(const n of stores(after)){assert.match(n.getAttribute('href'),/ppid=d845bed2-b88d-47a2-854a-9aa0c35eb049/);assert.match(n.getAttribute('href'),/ct=website_cta/);}

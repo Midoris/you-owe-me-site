@@ -6776,7 +6776,7 @@ export const contentRegistry = [
       "scripts",
       "running-balance",
     ],
-    updated: "2026-07-07",
+    updated: "2026-12-01",
     status: "live",
     priority: "high",
     primaryCta: "Track the open balance clearly",
@@ -6787,12 +6787,12 @@ export const contentRegistry = [
       placement: "after-product-bridge",
       template: "custom",
       heading: "Best next step if a friend keeps borrowing money",
-      intro: "Choose the next step based on whether you need a boundary, a repayment plan, a clear record, or the app when the same person keeps changing the balance over time.",
+      intro: "Choose a boundary, check an old balance, or keep an ongoing record.",
       steps: [
         {
           label: "Boundary scripts",
           title: "Say no politely",
-          description: "Use this if the healthiest answer is a clear no.",
+          description: "Use a short, respectful refusal.",
           href: "/blog/how-to-politely-say-no-when-people-ask-for-money/",
           type: "guide",
           intent: "set_boundary",
@@ -6802,7 +6802,7 @@ export const contentRegistry = [
         {
           label: "Plan",
           title: "Create a repayment plan",
-          description: "Use this if there is already an open amount and one payment is not realistic.",
+          description: "Discuss smaller payments for an amount already owed.",
           href: "/tools/payment-plan-calculator/",
           type: "tool",
           intent: "plan_repayment",
@@ -6812,7 +6812,7 @@ export const contentRegistry = [
         {
           label: "Track",
           title: "Track money owed clearly",
-          description: "Use this if money with the same person has become repeated or unclear.",
+          description: "Keep actual loans and repayments in one record.",
           href: "/solutions/app-to-track-money-owed/",
           type: "solution",
           intent: "track_ongoing_balance",
@@ -6822,7 +6822,7 @@ export const contentRegistry = [
         {
           label: "App Store",
           title: "Keep the balance in You Owe Me",
-          description: "Use the app when the same person has expenses, repayments, notes, and reminders over time.",
+          description: "Keep later repayments and reminders in You Owe Me.",
           href: "app-store:self",
           type: "app",
           intent: "download_app",

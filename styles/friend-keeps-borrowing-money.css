@@ -263,3 +263,228 @@ body.blog-page.friend-borrowing-page article.post.featured .template-card h3 {
     width: 100%;
   }
 }
+
+/* English repeat-borrowing article: clear boundaries and a readable real balance. */
+html.repeat-borrowing-editorial-document[lang="en"],
+html.repeat-borrowing-editorial-document[lang="en"] body.friend-borrowing-page {
+  min-width: 0;
+}
+html.repeat-borrowing-editorial-document[lang="en"] body.friend-borrowing-page {
+  overflow-x: visible;
+  font-size: 16px;
+}
+html.repeat-borrowing-editorial-document[lang="en"] body.friend-borrowing-page #main :is(header.major, h1, h2, h3) {
+  max-width: none;
+  margin-left: 0;
+  margin-right: 0;
+  text-align: left;
+}
+html.repeat-borrowing-editorial-document[lang="en"] body.friend-borrowing-page #main article.post.featured :is(p, li, blockquote, td, th) {
+  font-size: max(16px, 1rem);
+  line-height: 1.6;
+}
+html.repeat-borrowing-editorial-document[lang="en"] body.friend-borrowing-page #main :is(.lt-toolsHeroCopy, .template-card, .repayment-template-grid, .friend-pushback-grid, .friend-table-panel, .friend-table-wrap, .friend-editorial-product-copy, .friend-editorial-details) {
+  min-width: 0;
+  max-width: 100%;
+}
+html.repeat-borrowing-editorial-document[lang="en"] body.friend-borrowing-page .friend-borrowing-hero .lt-ctaRow a {
+  min-height: 44px;
+  height: auto;
+  line-height: 1.4;
+  white-space: normal;
+}
+html.repeat-borrowing-editorial-document[lang="en"] body.friend-borrowing-page .friend-borrowing-hero a[href="#friend-borrowing-scripts"] {
+  border: 1px solid rgba(107, 161, 69, .22);
+  background: #afe67e;
+  color: #18212b;
+}
+html.repeat-borrowing-editorial-document[lang="en"] body.friend-borrowing-page .friend-borrowing-hero a[href="#friend-borrowing-scripts"]:hover {
+  background: #bcf18c;
+}
+html.repeat-borrowing-editorial-document[lang="en"] body.friend-borrowing-page .friend-borrowing-hero a[href="#friend-borrowing-decision-table"] {
+  border: 1px solid rgba(15, 23, 42, .08);
+  background: rgba(255, 255, 255, .92);
+  color: #18212b;
+}
+html.repeat-borrowing-editorial-document[lang="en"] body.friend-borrowing-page #main :is(.repayment-template-grid, .friend-pushback-grid) {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+}
+html.repeat-borrowing-editorial-document[lang="en"] body.friend-borrowing-page #main .template-card {
+  min-height: 0;
+  height: auto;
+}
+html.repeat-borrowing-editorial-document[lang="en"] body.friend-borrowing-page #main .template-card h3 {
+  width: auto;
+  margin: 0 0 .5rem;
+}
+html.repeat-borrowing-editorial-document[lang="en"] body.friend-borrowing-page #main :is(.template-card__message, .polite-answer-quote) {
+  overflow-wrap: break-word;
+  text-align: left;
+  user-select: text;
+}
+html.repeat-borrowing-editorial-document[lang="en"] body.friend-borrowing-page #main .template-card__best {
+  font-size: max(14px, .95rem) !important;
+  line-height: 1.5 !important;
+}
+html.repeat-borrowing-editorial-document[lang="en"] body.friend-borrowing-page .copy-button {
+  min-height: 44px;
+  max-width: 100%;
+  height: auto;
+  margin-top: .25rem;
+  padding: .7rem 1rem;
+  font-size: 14px;
+  line-height: 1.35;
+  white-space: normal;
+}
+html.repeat-borrowing-editorial-document[lang="en"] body.friend-borrowing-page .copy-button:focus {
+  color: #18212b !important;
+}
+html.repeat-borrowing-editorial-document[lang="en"] body.friend-borrowing-page #main .friend-editorial-copy-feedback {
+  margin: .6rem 0 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  color: rgba(33, 41, 49, .88);
+  font-size: 14px;
+  line-height: 1.5;
+}
+html.repeat-borrowing-editorial-document[lang="en"] body.friend-borrowing-page #main .friend-editorial-copy-feedback:empty {
+  margin: 0;
+}
+html.repeat-borrowing-editorial-document[lang="en"] body.friend-borrowing-page .friend-editorial-details {
+  margin: 1rem 0;
+  padding: 0 1rem;
+  border: 1px solid rgba(15, 23, 42, .08);
+  border-radius: 20px;
+  background: rgba(255, 255, 255, .94);
+}
+html.repeat-borrowing-editorial-document[lang="en"] body.friend-borrowing-page :is(.friend-editorial-details, .faq-list details) > summary {
+  min-height: 44px;
+  padding: 12px 0;
+  color: #18212b;
+  font-size: 16px;
+  font-weight: 800;
+  line-height: 1.45;
+  cursor: pointer;
+}
+html.repeat-borrowing-editorial-document[lang="en"] body.friend-borrowing-page .friend-editorial-details[open] > summary {
+  margin-bottom: 1rem;
+  border-bottom: 1px solid rgba(15, 23, 42, .08);
+}
+html.repeat-borrowing-editorial-document[lang="en"] body.friend-borrowing-page .friend-editorial-details > :last-child {
+  margin-bottom: 1rem;
+}
+html.repeat-borrowing-editorial-document[lang="en"] body.friend-borrowing-page #main .friend-editorial-table-hint {
+  font-size: 14px;
+  line-height: 1.5;
+}
+html.repeat-borrowing-editorial-document[lang="en"] body.friend-borrowing-page .friend-record-bridge {
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+}
+html.repeat-borrowing-editorial-document[lang="en"] body.friend-borrowing-page #main .friend-editorial-product-copy > h2 {
+  margin-top: 0;
+}
+html.repeat-borrowing-editorial-document[lang="en"] body.friend-borrowing-page #main .friend-editorial-product-copy > p + p {
+  margin-top: .65rem;
+}
+html.repeat-borrowing-editorial-document[lang="en"] body.friend-borrowing-page .friend-editorial-product-copy .lt-ctaRow {
+  align-items: flex-start;
+  flex-wrap: wrap;
+}
+html.repeat-borrowing-editorial-document[lang="en"] body.friend-borrowing-page .friend-editorial-product-copy .lt-ctaRow > a {
+  min-height: 44px;
+  height: auto;
+  white-space: normal;
+}
+html.repeat-borrowing-editorial-document[lang="en"] body.friend-borrowing-page .friend-editorial-product-copy .lt-appStoreBtn:not([hidden]) {
+  width: 180px;
+  max-width: 100%;
+}
+html.repeat-borrowing-editorial-document[lang="en"] body.friend-borrowing-page .friend-editorial-iphone-handoff[data-iphone-handoff-mode="visible"] {
+  grid-column: auto;
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+html.repeat-borrowing-editorial-document[lang="en"] body.friend-borrowing-page .friend-editorial-iphone-handoff .iphone-handoff__visible-layout {
+  grid-template-columns: minmax(0, 1fr);
+  gap: .65rem;
+  align-items: start;
+}
+html.repeat-borrowing-editorial-document[lang="en"] body.friend-borrowing-page .friend-editorial-iphone-handoff .iphone-handoff__qr {
+  justify-self: start;
+  width: 200px;
+  max-width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+}
+html.repeat-borrowing-editorial-document[lang="en"] body.friend-borrowing-page #main .friend-editorial-iphone-handoff :is(.iphone-handoff__instruction, .iphone-handoff__fallback) {
+  font-size: 14px;
+  line-height: 1.45;
+}
+html.repeat-borrowing-editorial-document[lang="en"] body.friend-borrowing-page #main .friend-editorial-links {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .25rem 1.5rem;
+  margin: 1rem 0;
+  padding: 0;
+  list-style: none;
+}
+html.repeat-borrowing-editorial-document[lang="en"] body.friend-borrowing-page #main .friend-editorial-links li {
+  min-width: 0;
+  padding: 0;
+  border-top: 1px solid rgba(15, 23, 42, .08);
+}
+html.repeat-borrowing-editorial-document[lang="en"] body.friend-borrowing-page #main .friend-editorial-links a {
+  display: flex;
+  align-items: center;
+  width: auto;
+  min-height: 44px;
+  margin: 0;
+  padding: .6rem 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  color: #18212b;
+  line-height: 1.45;
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: .16em;
+  transform: none;
+}
+html.repeat-borrowing-editorial-document[lang="en"] body.friend-borrowing-page :is(.copy-button, summary, .friend-table-wrap, .friend-editorial-links a, .iphone-handoff__fallback, .lt-ctaRow a, #nav a, #navPanelToggle):focus-visible {
+  outline: 3px solid rgba(53, 84, 40, .32);
+  outline-offset: 3px;
+}
+@media (min-width: 768px) {
+  html.repeat-borrowing-editorial-document[lang="en"] body.friend-borrowing-page .friend-record-bridge:has(> .friend-editorial-iphone-handoff:not([hidden])) {
+    grid-template-columns: minmax(0, 1fr) 200px;
+    column-gap: 1.5rem;
+  }
+}
+@media (max-width: 980px) {
+  html.repeat-borrowing-editorial-document[lang="en"] body.friend-borrowing-page #main .lt-breadcrumb {
+    padding-right: 5.25rem;
+  }
+}
+@media (max-width: 736px) {
+  html.repeat-borrowing-editorial-document[lang="en"] body.friend-borrowing-page #main :is(.repayment-template-grid, .friend-pushback-grid, .friend-editorial-links) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  html.repeat-borrowing-editorial-document[lang="en"] body.friend-borrowing-page #main :is(.friend-decision-table, .friend-ledger-table) td::before {
+    font-size: 14px;
+    line-height: 1.4;
+    letter-spacing: 0;
+    text-transform: none;
+  }
+}

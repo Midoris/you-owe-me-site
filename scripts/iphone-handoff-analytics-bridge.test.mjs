@@ -191,3 +191,17 @@ test('the confrontation article handoff keeps existing event names and rejects p
     {name: 'uomi_web_iphone_qr_viewed', params: {cta_location: 'confront_money_iphone_handoff'}},
   ]);
 });
+
+test('the repeated borrowing article handoff retains only its approved location', () => {
+  const eventTarget = createEventTarget(), logged = [];
+  bindIphoneHandoffAnalytics({eventTarget, trackEvent: (name, params) => logged.push({name, params})});
+  for (const event of [IPHONE_HANDOFF_OFFER_VIEWED_EVENT, IPHONE_HANDOFF_REQUESTED_EVENT, IPHONE_QR_VIEWED_EVENT]) {
+    eventTarget.emit(event, {cta_location: 'friend_borrowing_iphone_handoff', name: 'Synthetic private person', amount: 65, requested: 50, message: 'Private boundary draft', template_id: 'private-id', event_name: 'caller-controlled'});
+  }
+  eventTarget.emit(IPHONE_QR_VIEWED_EVENT, {cta_location: 'friend_borrowing_iphone_handoff_unapproved'});
+  assert.deepEqual(logged, [
+    {name: 'uomi_web_iphone_handoff_offer_viewed', params: {cta_location: 'friend_borrowing_iphone_handoff'}},
+    {name: 'uomi_web_iphone_handoff_requested', params: {cta_location: 'friend_borrowing_iphone_handoff'}},
+    {name: 'uomi_web_iphone_qr_viewed', params: {cta_location: 'friend_borrowing_iphone_handoff'}},
+  ]);
+});

@@ -20,7 +20,7 @@ const consumers = [
   ['blog/can-one-person-track-shared-money-without-everyone-installing-an-app/index.html',3,'one_person_app_answer'],
   ['blog/how-to-split-costs-when-people-pay-at-different-times/index.html',3,'split_timing_answer'],
   ['blog/am-i-wrong-for-asking-for-my-money-back/index.html',6,'am_i_wrong_money_back_article'],
-  ['blog/how-to-handle-a-friend-who-keeps-borrowing-money/index.html',8,'repayment_reminder_text_examples'],
+  ['blog/how-to-handle-a-friend-who-keeps-borrowing-money/index.html',8,'friend_keeps_borrowing_money'],
 ];
 const selector = id => `[data-copy-template="${id}"]`;
 const timers = env => {for(const timer of env.timers.splice(0))timer();};
