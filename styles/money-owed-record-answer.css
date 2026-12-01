@@ -228,3 +228,249 @@ body.blog-page #simple-record .template-card__message {
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
+
+/* PAGE17: English record-first reading flow, isolated from shared answer pages. */
+html.keep-track-editorial-document[lang="en"],
+html.keep-track-editorial-document[lang="en"] body.money-owed-record-page {
+  min-width: 0;
+}
+html.keep-track-editorial-document[lang="en"] body.money-owed-record-page {
+  font-size: 16px;
+}
+html.keep-track-editorial-document[lang="en"] body.money-owed-record-page :is(#wrapper, #main, article.post.featured) {
+  min-width: 0;
+  max-width: 100% !important;
+  overflow: visible;
+}
+html.keep-track-editorial-document[lang="en"] body.money-owed-record-page #main article.post.featured :is(header.major, h1, h2, h3, h4) {
+  text-align: left;
+  margin-left: 0;
+  margin-right: 0;
+  max-width: none;
+  letter-spacing: -0.02em;
+  text-transform: none;
+}
+html.keep-track-editorial-document[lang="en"] body.money-owed-record-page #main article.post.featured .mow-hero h1 {
+  max-width: none;
+  width: auto;
+  line-height: 1.12;
+}
+html.keep-track-editorial-document[lang="en"] body.money-owed-record-page :is(.lt-toolsHero, .lt-toolsSection, .lt-finalCta, .mow-editorial-details) {
+  width: 100%;
+  max-width: 100%;
+  margin-left: 0;
+  margin-right: 0;
+}
+html.keep-track-editorial-document[lang="en"] body.money-owed-record-page :is(.lt-toolsHeroCopy, .mow-message-grid, .mow-message-card, .mow-editorial-product-copy, .rb-answer-section, .mow-editorial-details, .rb-tableWrap) {
+  min-width: 0;
+}
+html.keep-track-editorial-document[lang="en"] body.money-owed-record-page :is(p, li, td, th, blockquote) {
+  font-size: 16px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+html.keep-track-editorial-document[lang="en"] body.money-owed-record-page :is(.mow-editorial-note, .mow-status, .mow-copy-status, [data-copy-feedback]) {
+  font-size: 14px !important;
+  line-height: 1.5 !important;
+}
+html.keep-track-editorial-document[lang="en"] body.money-owed-record-page :is(.copy-button, .lt-primaryCta, .lt-textCta, .lt-appStoreBtn, summary, #nav a, #navPanel a, .navPanelToggle) {
+  min-height: 44px;
+}
+html.keep-track-editorial-document[lang="en"] body.money-owed-record-page :is(.copy-button, .lt-primaryCta, .lt-textCta) {
+  font-size: 16px;
+  line-height: 1.35;
+  height: auto;
+  white-space: normal;
+}
+html.keep-track-editorial-document[lang="en"] body.money-owed-record-page :is(a, button, input, select, summary, [tabindex]):focus-visible {
+  outline: 3px solid rgba(53, 84, 40, 0.32) !important;
+  outline-offset: 3px;
+}
+html.keep-track-editorial-document[lang="en"] body.money-owed-record-page .mow-hero {
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
+  align-items: center;
+}
+html.keep-track-editorial-document[lang="en"] body.money-owed-record-page .mow-hero-visual {
+  width: 100%;
+  max-width: 430px;
+  justify-self: end;
+}
+html.keep-track-editorial-document[lang="en"] body.money-owed-record-page .mow-message-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+}
+html.keep-track-editorial-document[lang="en"] body.money-owed-record-page .mow-message-card {
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+}
+html.keep-track-editorial-document[lang="en"] body.money-owed-record-page .template-card__message {
+  font-size: 16px !important;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  max-width: 100%;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+}
+html.keep-track-editorial-document[lang="en"] body.money-owed-record-page :is(.mow-editorial-copy-feedback, [data-copy-feedback]) {
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  padding: 0;
+  margin: 0 !important;
+  color: #355428;
+  font-weight: 700;
+}
+html.keep-track-editorial-document[lang="en"] body.money-owed-record-page :is([data-copy-feedback], [data-copy-status]):empty {
+  display: none;
+}
+html.keep-track-editorial-document[lang="en"] body.money-owed-record-page .rb-tableWrap {
+  max-width: 100%;
+  overflow-x: auto;
+}
+html.keep-track-editorial-document[lang="en"] body.money-owed-record-page .mow-editorial-details {
+  margin-top: 20px;
+  margin-bottom: 20px;
+  padding: 0 18px;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.94);
+}
+html.keep-track-editorial-document[lang="en"] body.money-owed-record-page .mow-editorial-details > summary {
+  display: list-item;
+  padding: 12px 0;
+  color: #18212b;
+  font-size: 16px;
+  line-height: 1.45;
+  font-weight: 800;
+  cursor: pointer;
+}
+html.keep-track-editorial-document[lang="en"] body.money-owed-record-page .mow-editorial-details > :not(summary) {
+  margin-top: 8px;
+  margin-bottom: 18px;
+}
+html.keep-track-editorial-document[lang="en"] body.money-owed-record-page .mow-editorial-details .lt-toolsSection {
+  padding-left: 0;
+  padding-right: 0;
+}
+html.keep-track-editorial-document[lang="en"] body.money-owed-record-page .mow-editorial-links {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  list-style: none;
+  gap: 4px 24px;
+  margin: 18px 0;
+  padding: 0;
+}
+html.keep-track-editorial-document[lang="en"] body.money-owed-record-page .mow-editorial-links li {
+  padding: 0;
+}
+html.keep-track-editorial-document[lang="en"] body.money-owed-record-page .mow-editorial-links .lt-cardCta {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 7px 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  transform: none;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+html.keep-track-editorial-document[lang="en"] body.money-owed-record-page :is(.rb-answer-section, .mow-editorial-product-copy) p a:not(.lt-primaryCta, .lt-textCta, .lt-appStoreBtn) {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+html.keep-track-editorial-document[lang="en"] body.money-owed-record-page .mow-product-section .lt-bridgePanel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+html.keep-track-editorial-document[lang="en"] body.money-owed-record-page .mow-product-section .lt-bridgePanel:has(.mow-editorial-iphone-handoff:not([hidden])) {
+  grid-template-columns: minmax(0, 1fr) 200px;
+}
+html.keep-track-editorial-document[lang="en"] body.money-owed-record-page .mow-editorial-iphone-handoff:not([hidden]) {
+  grid-column: auto;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+  border: 0;
+  box-shadow: none;
+  background: transparent;
+}
+html.keep-track-editorial-document[lang="en"] body.money-owed-record-page .mow-editorial-iphone-handoff .iphone-handoff__visible-layout {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 12px;
+}
+html.keep-track-editorial-document[lang="en"] body.money-owed-record-page .mow-editorial-iphone-handoff .iphone-handoff__qr {
+  width: 200px;
+  height: 200px;
+  max-width: 100%;
+}
+html.keep-track-editorial-document[lang="en"] body.money-owed-record-page .mow-desktop-store-label {
+  display: none;
+}
+html.keep-track-editorial-document[lang="en"] body.money-owed-record-page:has(#keep-track-primary-download[hidden]) .mow-final-cta .lt-appStoreBtn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  width: auto;
+  padding: 8px 14px;
+  border: 1px solid rgba(15, 23, 42, 0.14);
+  border-radius: 12px;
+  color: #18212b;
+  text-decoration: underline;
+}
+html.keep-track-editorial-document[lang="en"] body.money-owed-record-page:has(#keep-track-primary-download[hidden]) .mow-final-cta .lt-appStoreBtn img {
+  display: none;
+}
+html.keep-track-editorial-document[lang="en"] body.money-owed-record-page:has(#keep-track-primary-download[hidden]) .mow-desktop-store-label {
+  display: inline;
+}
+@media (max-width: 980px) {
+  html.keep-track-editorial-document[lang="en"] body.money-owed-record-page .mow-hero {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  html.keep-track-editorial-document[lang="en"] body.money-owed-record-page .mow-hero-visual {
+    justify-self: start;
+  }
+  html.keep-track-editorial-document[lang="en"] body.money-owed-record-page .mow-editorial-links {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 736px) {
+  html.keep-track-editorial-document[lang="en"] body.money-owed-record-page :is(.mow-message-grid, .mow-editorial-links) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  html.keep-track-editorial-document[lang="en"] body.money-owed-record-page .mow-editorial-details {
+    padding: 0 12px;
+  }
+  html.keep-track-editorial-document[lang="en"] body.money-owed-record-page .mow-product-section .lt-bridgePanel:has(.mow-editorial-iphone-handoff:not([hidden])) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html.keep-track-editorial-document[lang="en"] body.money-owed-record-page :is(a, button, summary) {
+    transition: none !important;
+  }
+}
+/* Author screenshots: remove legacy paragraph margins inside compact cards. */
+html.keep-track-editorial-document[lang="en"] body.money-owed-record-page .mow-message-card > p {
+  margin: 0 !important;
+}
+html.keep-track-editorial-document[lang="en"] body.money-owed-record-page .mow-editorial-product-copy > h2 {
+  margin: 0 0 12px !important;
+}
+html.keep-track-editorial-document[lang="en"] body.money-owed-record-page .mow-editorial-product-copy > p {
+  margin: 0 0 16px !important;
+}
+/* Narrow scrolling ledger: wrap header phrases at words, not inside labels. */
+html.keep-track-editorial-document[lang="en"] body.money-owed-record-page .rb-answer-table thead th {
+  font-size: 14px;
+  letter-spacing: 0;
+  text-transform: none;
+  overflow-wrap: normal;
+  word-break: normal;
+}

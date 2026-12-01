@@ -221,3 +221,19 @@ test('the group payback handoff forwards only its approved location and no group
     {name: 'uomi_web_iphone_qr_viewed', params: {cta_location: 'group_payback_iphone_handoff'}},
   ]);
 });
+
+
+test('the record guide handoff forwards only its fixed location and no copied record fields', () => {
+  const eventTarget = createEventTarget(), logged = [];
+  bindIphoneHandoffAnalytics({eventTarget, trackEvent: (name, params) => logged.push({name, params})});
+  for (const event of [IPHONE_HANDOFF_OFFER_VIEWED_EVENT, IPHONE_HANDOFF_REQUESTED_EVENT, IPHONE_QR_VIEWED_EVENT]) {
+    eventTarget.emit(event, {cta_location: 'keep_track_money_iphone_handoff', person: 'Synthetic private name', amount: 80, repaid: 30, currency: '$', record: 'Private copied note', message: 'Private confirmation', template_id: 'caller-controlled', event_name: 'caller-controlled'});
+  }
+  eventTarget.emit(IPHONE_QR_VIEWED_EVENT, {cta_location: 'keep_track_money_iphone_handoff_unapproved'});
+  eventTarget.emit('caller-controlled', {cta_location: 'keep_track_money_iphone_handoff'});
+  assert.deepEqual(logged, [
+    {name: 'uomi_web_iphone_handoff_offer_viewed', params: {cta_location: 'keep_track_money_iphone_handoff'}},
+    {name: 'uomi_web_iphone_handoff_requested', params: {cta_location: 'keep_track_money_iphone_handoff'}},
+    {name: 'uomi_web_iphone_qr_viewed', params: {cta_location: 'keep_track_money_iphone_handoff'}},
+  ]);
+});

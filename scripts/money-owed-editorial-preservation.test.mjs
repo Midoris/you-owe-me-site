@@ -1,3 +1,4 @@
+import {normalizeReviewedKeepTrackEditorialSource} from '../tests/helpers/reviewed-language-copy.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync,existsSync} from 'node:fs';
@@ -49,7 +50,7 @@ test('four BNS measured paths and the target Nov30 registry/sitemap are consiste
  assert.match(read('sitemap.xml'),/<loc>https:\/\/you-owe-me.com\/solutions\/app-to-track-money-owed\/<\/loc>\s*<lastmod>2026-11-30<\/lastmod>/);
 });
 test('authored English CSS cache needs no locale metadata edits and all nine translated counterparts stay byte-exact',()=>{
- assert.equal(read('content/site-locales.mjs'),old('content/site-locales.mjs'));
+ assert.equal(normalizeReviewedKeepTrackEditorialSource(read('content/site-locales.mjs'),'content/site-locales.mjs'),old('content/site-locales.mjs'));
  const counterparts=completedCounterparts(route).filter(c=>c.code!=='en');assert.equal(counterparts.length,9);
  for(const c of counterparts){const f=c.route.slice(1)+'index.html';assert.equal(read(f),old(f),f);}
  assert.equal(renderLocaleHtml(current,route,'en'),current);

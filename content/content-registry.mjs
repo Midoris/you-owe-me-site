@@ -5994,7 +5994,7 @@ export const contentRegistry = [
     appStoreCpp: "money-owed-followups",
     conversionRole: "answer_search_entry_to_money_owed_cpp",
     tags: ["money-owed", "iou-tracking", "who-owes-whom", "repayments", "partial-repayments", "remaining-balance", "running-balance", "payback-records", "money-between-people", "follow-ups"],
-    updated: "2026-11-14",
+    updated: "2026-12-01",
     status: "live",
     priority: "high",
     primaryCta: "Track money owed clearly",
@@ -6005,12 +6005,12 @@ export const contentRegistry = [
       placement: "after-record-confirmation",
       template: "custom",
       heading: "Best next step: start with what is unclear",
-      intro: "Pick the next action based on what made the record hard to trust: a partial repayment, a changing balance, choosing a method, or a pattern that keeps repeating.",
+      intro: "Choose the next step for this record.",
       steps: [
         {
           label: "Partial repayment",
           title: "One amount was partly repaid",
-          description: "Use the Partial Repayment Calculator to calculate the remaining amount after someone has already paid part of what they owe.",
+          description: "Check what remains after actual repayments.",
           href: "/tools/partial-repayment-calculator/",
           type: "tool",
           intent: "handle_partial_repayment",
@@ -6020,7 +6020,7 @@ export const contentRegistry = [
         {
           label: "Running balance",
           title: "Money moved back and forth",
-          description: "Use the Running Balance Calculator when expenses and repayments keep changing the current balance.",
+          description: "Add back-and-forth expenses and repayments.",
           href: "/tools/running-balance-calculator/",
           type: "tool",
           intent: "calculate_running_balance",
@@ -6030,7 +6030,7 @@ export const contentRegistry = [
         {
           label: "Method choice",
           title: "You are still choosing a method",
-          description: "Compare notes, spreadsheets, payment history, calculators, split apps, and You Owe Me before choosing a long-term setup.",
+          description: "Compare a note, spreadsheet, calculator, or app.",
           href: "/compare/best-way-to-track-ious-between-people/",
           type: "compare",
           intent: "compare_methods",
@@ -6040,7 +6040,7 @@ export const contentRegistry = [
         {
           label: "Keeps happening",
           title: "This keeps happening",
-          description: "Track money owed in You Owe Me when repayments, reminders, receipts, and history need to stay connected.",
+          description: "Keep later repayments, history, and reminders together.",
           href: "app-store:self",
           type: "app",
           intent: "download_app",
