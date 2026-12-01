@@ -1045,3 +1045,324 @@ body.group-payback-calculator-page #main article.post.featured header.major > h1
     margin-bottom: 0.5rem;
   }
 }
+
+/* PAGE16 English editorial layout. Preserve all earlier/shared route rules. */
+html.group-payback-editorial-document[lang="en"],
+html.group-payback-editorial-document[lang="en"] body.group-payback-calculator-page {
+  min-width: 0;
+}
+html.group-payback-editorial-document[lang="en"] body.group-payback-calculator-page {
+  overflow-x: visible;
+  font-size: 16px;
+}
+html.group-payback-editorial-document[lang="en"] body.group-payback-calculator-page :is(#wrapper, #main, article.post.featured) {
+  min-width: 0;
+  max-width: 100% !important;
+  overflow: visible;
+}
+html.group-payback-editorial-document[lang="en"] body.group-payback-calculator-page #main article.post.featured :is(header.major, h1, h2, h3, h4) {
+  text-align: left;
+  margin-left: 0;
+  margin-right: 0;
+  max-width: none;
+}
+html.group-payback-editorial-document[lang="en"] body.group-payback-calculator-page :is(.lt-toolsHero, .lt-toolsSection, .lt-finalCta, .gpc-app-cta, .gpc-editorial-details) {
+  width: 100%;
+  max-width: 100%;
+}
+html.group-payback-editorial-document[lang="en"] body.group-payback-calculator-page :is(.gpc-tool-shell, .gpc-form, .gpc-results, .gpc-copy-panel, .gpc-tool-heading, .gpc-copy-heading) {
+  grid-template-columns: minmax(0, 1fr);
+  min-width: 0;
+}
+html.group-payback-editorial-document[lang="en"] body.group-payback-calculator-page :is(.gpc-field, .gpc-person-row, .gpc-person-row > *, .gpc-output-card, .gpc-output-card-heading, .gpc-summary-card, .gpc-editorial-product-copy, .gpc-radio-card > span, .gpc-payer-radio > span) {
+  min-width: 0;
+}
+html.group-payback-editorial-document[lang="en"] body.group-payback-calculator-page :is(p, li, td, th, label, legend, .gpc-output-pre) {
+  font-size: 16px;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+html.group-payback-editorial-document[lang="en"] body.group-payback-calculator-page :is(.gpc-field-hint, .gpc-validation, .gpc-copy-status, .gpc-privacy-note, .gpc-result-support, .gpc-soft-note, .gpc-example-card p, .gpc-radio-card small, .gpc-payer-radio small, .gpc-editorial-copy-feedback, [data-copy-feedback], .gpc-status-pill, .gpc-status-chip) {
+  font-size: 14px !important;
+  line-height: 1.5 !important;
+}
+html.group-payback-editorial-document[lang="en"] body.group-payback-calculator-page :is(.gpc-step-kicker, .gpc-example-label) {
+  font-size: 14px !important;
+}
+html.group-payback-editorial-document[lang="en"] body.group-payback-calculator-page :is(.gpc-field label, .gpc-radio-panel legend, .gpc-radio-card strong, .gpc-payer-radio strong, .gpc-output-card-heading label) {
+  font-size: 16px;
+}
+html.group-payback-editorial-document[lang="en"] body.group-payback-calculator-page :is(input:not([type="radio"]), select) {
+  min-width: 0;
+  min-height: 44px;
+  height: 44px;
+  max-width: 100%;
+  font-size: 16px;
+}
+html.group-payback-editorial-document[lang="en"] body.group-payback-calculator-page :is(button, .lt-primaryCta, .lt-textCta, .lt-appStoreBtn, summary, .gpc-payer-radio, #nav a, #navPanel a, .navPanelToggle) {
+  min-height: 44px;
+}
+html.group-payback-editorial-document[lang="en"] body.group-payback-calculator-page :is(button, .lt-primaryCta, .lt-textCta) {
+  height: auto;
+  white-space: normal;
+  font-size: 16px;
+  line-height: 1.35;
+}
+html.group-payback-editorial-document[lang="en"] body.group-payback-calculator-page :is(a, button, input, select, summary, [tabindex]):focus-visible {
+  outline: 3px solid rgba(53, 84, 40, 0.32) !important;
+  outline-offset: 3px;
+}
+html.group-payback-editorial-document[lang="en"] body.group-payback-calculator-page :is(.gpc-radio-card, .gpc-payer-radio):focus-within {
+  outline: 3px solid rgba(53, 84, 40, 0.32);
+  outline-offset: 2px;
+}
+html.group-payback-editorial-document[lang="en"] body.group-payback-calculator-page :is(.gpc-radio-card input, .gpc-payer-radio input) {
+  appearance: auto;
+  opacity: 1;
+  position: static;
+  z-index: auto;
+  float: none;
+  margin: 3px 0 0;
+  width: 20px;
+  height: 20px;
+  accent-color: #355428;
+}
+html.group-payback-editorial-document[lang="en"] body.group-payback-calculator-page :is(.gpc-radio-card input, .gpc-payer-radio input) + span::before {
+  content: none;
+}
+html.group-payback-editorial-document[lang="en"] body.group-payback-calculator-page .gpc-hero {
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+}
+html.group-payback-editorial-document[lang="en"] body.group-payback-calculator-page .gpc-hero-visual {
+  max-width: 430px;
+}
+html.group-payback-editorial-document[lang="en"] body.group-payback-calculator-page :is(.gpc-hero-visual img, .gpc-support-visual img) {
+  background: #fff;
+}
+html.group-payback-editorial-document[lang="en"] body.group-payback-calculator-page .gpc-tool-shell {
+  background: #fff;
+  box-shadow: 0 14px 36px rgba(15, 23, 42, 0.08);
+}
+html.group-payback-editorial-document[lang="en"] body.group-payback-calculator-page :is(.gpc-step-card, .gpc-summary-card, .gpc-output-card) {
+  background: #fff;
+  box-shadow: none;
+}
+html.group-payback-editorial-document[lang="en"] body.group-payback-calculator-page .gpc-summary-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+html.group-payback-editorial-document[lang="en"] body.group-payback-calculator-page .gpc-summary-card {
+  padding: 12px;
+}
+html.group-payback-editorial-document[lang="en"] body.group-payback-calculator-page .gpc-summary-card p {
+  font-size: 14px !important;
+}
+html.group-payback-editorial-document[lang="en"] body.group-payback-calculator-page .gpc-summary-card strong {
+  font-size: 18px;
+  overflow-wrap: anywhere;
+}
+html.group-payback-editorial-document[lang="en"] body.group-payback-calculator-page :is(.gpc-table-wrap, .gpc-static-table-wrap, .gpc-decision-table-wrap) {
+  min-width: 0;
+  max-width: 100%;
+  overflow-x: auto;
+}
+html.group-payback-editorial-document[lang="en"] body.group-payback-calculator-page .gpc-copy-status {
+  text-align: left !important;
+  justify-self: start;
+  min-height: 0;
+}
+html.group-payback-editorial-document[lang="en"] body.group-payback-calculator-page :is(.gpc-editorial-copy-feedback, [data-copy-feedback]) {
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  padding: 0;
+  margin: 8px 0 0 !important;
+  color: #355428;
+  font-weight: 700;
+}
+html.group-payback-editorial-document[lang="en"] body.group-payback-calculator-page :is(.gpc-copy-status, [data-copy-feedback]):empty {
+  display: none;
+}
+html.group-payback-editorial-document[lang="en"] body.group-payback-calculator-page .gpc-output-card > .gpc-field-hint {
+  margin: 0 0 12px;
+}
+html.group-payback-editorial-document[lang="en"] body.group-payback-calculator-page :is(.gpc-output-text, .gpc-output-pre) {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-size: 16px !important;
+}
+html.group-payback-editorial-document[lang="en"] body.group-payback-calculator-page .gpc-output-card-heading {
+  grid-template-columns: minmax(0, 1fr);
+}
+html.group-payback-editorial-document[lang="en"] body.group-payback-calculator-page .gpc-output-card-heading select {
+  margin-bottom: 8px;
+}
+html.group-payback-editorial-document[lang="en"] body.group-payback-calculator-page .gpc-editorial-details {
+  margin: 20px 0;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  border-radius: 20px;
+  padding: 0 18px;
+  background: rgba(255, 255, 255, 0.94);
+}
+html.group-payback-editorial-document[lang="en"] body.group-payback-calculator-page .gpc-editorial-details > summary {
+  display: list-item;
+  padding: 12px 0;
+  font-size: 16px;
+  line-height: 1.45;
+  font-weight: 800;
+  color: #18212b;
+  cursor: pointer;
+}
+html.group-payback-editorial-document[lang="en"] body.group-payback-calculator-page .gpc-editorial-details > :not(summary) {
+  margin-top: 8px;
+  margin-bottom: 18px;
+}
+html.group-payback-editorial-document[lang="en"] body.group-payback-calculator-page .gpc-editorial-output-details {
+  grid-column: 1 / -1;
+  margin: 0;
+}
+html.group-payback-editorial-document[lang="en"] body.group-payback-calculator-page .gpc-editorial-output-details .gpc-output-card {
+  border: 0;
+  padding: 0;
+  min-height: 0;
+}
+html.group-payback-editorial-document[lang="en"] body.group-payback-calculator-page .gpc-editorial-details .lt-toolsSection {
+  padding: 0;
+  margin-left: 0;
+  margin-right: 0;
+}
+html.group-payback-editorial-document[lang="en"] body.group-payback-calculator-page .gpc-faq-list summary {
+  padding: 8px 0;
+}
+html.group-payback-editorial-document[lang="en"] body.group-payback-calculator-page .gpc-editorial-links {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 4px 24px;
+  margin: 18px 0 0;
+  padding: 0;
+  list-style: none;
+}
+html.group-payback-editorial-document[lang="en"] body.group-payback-calculator-page .gpc-editorial-links li {
+  padding: 0;
+}
+html.group-payback-editorial-document[lang="en"] body.group-payback-calculator-page .gpc-editorial-links .lt-cardCta {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 7px 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  transform: none;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+html.group-payback-editorial-document[lang="en"] body.group-payback-calculator-page .gpc-app-cta {
+  margin-top: 28px;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+}
+html.group-payback-editorial-document[lang="en"] body.group-payback-calculator-page .gpc-app-cta:has(.gpc-editorial-iphone-handoff:not([hidden])) {
+  grid-template-columns: minmax(0, 1fr) 200px;
+  gap: 32px;
+}
+html.group-payback-editorial-document[lang="en"] body.group-payback-calculator-page .gpc-editorial-iphone-handoff:not([hidden]) {
+  grid-column: auto;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  min-width: 0;
+}
+html.group-payback-editorial-document[lang="en"] body.group-payback-calculator-page .gpc-editorial-iphone-handoff .iphone-handoff__visible-layout {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 12px;
+}
+html.group-payback-editorial-document[lang="en"] body.group-payback-calculator-page .gpc-editorial-iphone-handoff .iphone-handoff__qr {
+  width: 200px;
+  height: 200px;
+  max-width: 100%;
+}
+html.group-payback-editorial-document[lang="en"] body.group-payback-calculator-page .gpc-editorial-iphone-handoff .iphone-handoff__visible-copy {
+  gap: 8px;
+}
+html.group-payback-editorial-document[lang="en"] body.group-payback-calculator-page .gpc-app-actions {
+  margin-top: 18px;
+}
+html.group-payback-editorial-document[lang="en"] body.group-payback-calculator-page .gpc-desktop-store-label {
+  display: none;
+}
+html.group-payback-editorial-document[lang="en"] body.group-payback-calculator-page:has(#group-payback-primary-download[hidden]) .lt-finalCta .lt-appStoreBtn {
+  display: inline-flex;
+  width: auto;
+  min-height: 44px;
+  align-items: center;
+  padding: 8px 14px;
+  border: 1px solid rgba(15, 23, 42, 0.14);
+  border-radius: 12px;
+  color: #18212b;
+  text-decoration: underline;
+}
+html.group-payback-editorial-document[lang="en"] body.group-payback-calculator-page:has(#group-payback-primary-download[hidden]) .lt-finalCta .lt-appStoreBtn img {
+  display: none;
+}
+html.group-payback-editorial-document[lang="en"] body.group-payback-calculator-page:has(#group-payback-primary-download[hidden]) .gpc-desktop-store-label {
+  display: inline;
+}
+@media (max-width: 980px) {
+  html.group-payback-editorial-document[lang="en"] body.group-payback-calculator-page :is(.gpc-hero, .gpc-field-grid--cost, .gpc-option-grid, .gpc-person-row, .gpc-results-heading, .gpc-app-explainer) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  html.group-payback-editorial-document[lang="en"] body.group-payback-calculator-page .gpc-hero-visual {
+    width: 100%;
+    max-width: 430px;
+    justify-self: start;
+  }
+  html.group-payback-editorial-document[lang="en"] body.group-payback-calculator-page .gpc-summary-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  html.group-payback-editorial-document[lang="en"] body.group-payback-calculator-page .gpc-editorial-links {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 600px) {
+  html.group-payback-editorial-document[lang="en"] body.group-payback-calculator-page :is(.gpc-output-grid, .gpc-editorial-links) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  html.group-payback-editorial-document[lang="en"] body.group-payback-calculator-page :is(.gpc-tool-shell, .gpc-step-card, .gpc-radio-panel, .gpc-output-card, .gpc-editorial-details) {
+    padding: 12px;
+  }
+  html.group-payback-editorial-document[lang="en"] body.group-payback-calculator-page .gpc-editorial-details > summary {
+    padding: 8px 0;
+  }
+  html.group-payback-editorial-document[lang="en"] body.group-payback-calculator-page .gpc-person-row .gpc-field-hint {
+    min-height: 0;
+  }
+  html.group-payback-editorial-document[lang="en"] body.group-payback-calculator-page .gpc-app-cta:has(.gpc-editorial-iphone-handoff:not([hidden])) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html.group-payback-editorial-document[lang="en"] body.group-payback-calculator-page :is(a, button, input, select, summary) {
+    transition: none !important;
+  }
+}
+/* Author desktop check: full-width currency help and ordinary readable labels. */
+html.group-payback-editorial-document[lang="en"] body.group-payback-calculator-page :is(.gpc-field label, .gpc-radio-card, .gpc-payer-radio, .gpc-output-card-heading label) {
+  text-transform: none;
+  letter-spacing: 0;
+}
+html.group-payback-editorial-document[lang="en"] body.group-payback-calculator-page #gpc-currency-help {
+  margin-top: 12px;
+}
+@media (min-width: 981px) {
+  html.group-payback-editorial-document[lang="en"] body.group-payback-calculator-page .gpc-field-grid--cost {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+html.group-payback-editorial-document[lang="en"] body.group-payback-calculator-page #gpc-currency-help {
+  grid-column: 1 / -1;
+}

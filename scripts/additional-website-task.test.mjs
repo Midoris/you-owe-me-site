@@ -82,24 +82,39 @@ async function checkOutputs(env) {
   const api = env.context.GroupPaybackCalculator, calc = api.calculate();
   const selected = calc.peopleWithOpen.find(row => row.id === env.query('[data-reminder-select]').value) || calc.peopleWithOpen[0] || null;
   const expected = [api.buildGroupUpdate(calc), api.buildIndividualReminder(selected, calc), api.buildPartialAcknowledgment(calc), api.buildClosingMessage(calc), api.buildRecordNote(calc)];
+  const valid = calc.hardMessages.length === 0;
   for (let index = 0; index < keys.length; index++) {
-    const key = keys[index];
+    const key = keys[index], button = env.query(`[data-copy-output="${key}"]`);
+    const available = valid && (key !== 'individualReminder' || Boolean(selected)) && (key !== 'partialAcknowledgment' || calc.partialRows.length > 0) && (key !== 'closingMessage' || calc.peopleWithOpen.length === 0 && calc.overpaidRows.length === 0);
     assert.equal(env.query(`[data-output="${key}"]`).textContent, expected[index]);
+    assert.equal(button.disabled, !available, key + ' availability matches current entered state');
+    const copied = env.copied.length, events = env.events.length;
     await env.click(`[data-copy-output="${key}"]`);
-    assert.equal(env.copied.at(-1), expected[index]);
+    assert.equal(env.copied.length, copied + Number(available));
+    assert.equal(env.events.length, events + Number(available));
+    if (available) {
+      assert.equal(env.copied.at(-1), expected[index]);
+      assert.match(button.closest('.gpc-output-card').querySelector('[data-copy-feedback]').textContent, /^Copied/);
+      assert.deepEqual(env.events.at(-1), { type: 'youoweme:tool-template-copy', detail: {
+        page: 'group_payback_calculator', template_id: key, tone: 'neutral', category: 'group_payback',
+      } });
+    }
   }
-  assert.match(env.query('[data-copy-status]').textContent, /^Copied/);
   return calc;
 }
 
-test('static group results order retains all five full-controller outputs through selection, partial repayment, settlement and reset', async () => {
-  const env = pageRuntime(group); env.run(groupController);
-  const results = env.query('.gpc-results');
-  const sections = results.children.filter(node => node.tagName !== '#text');
-  const copyIndex = sections.indexOf(env.query('.gpc-copy-panel'));
-  const appIndex = sections.indexOf(env.query('.gpc-app-cta'));
-  assert.ok(copyIndex >= 0 && appIndex === copyIndex + 1);
-  assert.match(sections[appIndex + 1].textContent, /booked yet/);
+test('group status retains all five previews and truthful Copy availability through selection, repayment, settlement and reset', async () => {
+  const env = pageRuntime(group);
+  // Native globals used by the approved existing-event producer and explicit reset.
+  env.context.dispatchEvent = env.window.dispatchEvent;
+  env.context.confirm = () => true;
+  env.run(groupController);
+  const results = env.query('.gpc-results'), copyPanel = env.query('.gpc-copy-panel');
+  const tool = env.query('#group-payback-calculator'), app = env.query('.gpc-app-cta');
+  assert.ok(results.contains(copyPanel));
+  assert.equal(results.contains(app), false, 'optional continuation is outside the live result');
+  assert.equal(app.parentNode, tool.parentNode);
+  assert.ok(tool.parentNode.children.indexOf(app) > tool.parentNode.children.indexOf(tool));
   assert.equal(env.document.querySelectorAll('[data-copy-output]').length, 5);
   let calc = await checkOutputs(env);
   assert.equal(calc.stillOpenCents, 15000);
@@ -113,13 +128,14 @@ test('static group results order retains all five full-controller outputs throug
   for (const row of calc.rows.filter(row => !row.isPayer)) env.edit(`[data-person-id="${row.id}"] [data-person-paid-back]`, '60');
   calc = await checkOutputs(env);
   assert.equal(calc.stillOpenCents, 0);
-  assert.match(env.query('[data-output="closingMessage"]').textContent, /settled/i);
+  assert.match(env.query('[data-output="closingMessage"]').textContent, /Based on the amounts entered, there are no open shares/);
   await env.click('[data-action="start-blank"]');
   calc = await checkOutputs(env);
   assert.equal(calc.totalCents, 0);
-  assert.equal(calc.rows.length, 2);
+  assert.equal(calc.rows.length, 0, 'invalid blank calculation has no derived settlement rows');
+  assert.equal(env.document.querySelectorAll('[data-person-row]').length, 2, 'editable blank roster remains');
   await env.click('[data-action="load-example"]');
   calc = await checkOutputs(env);
   assert.equal(calc.stillOpenCents, 15000);
-  assert.equal(results.children.filter(node => node.tagName !== '#text')[copyIndex], env.query('.gpc-copy-panel'));
+  assert.equal(env.query('.gpc-copy-panel'), copyPanel);
 });

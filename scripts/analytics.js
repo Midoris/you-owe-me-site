@@ -18,7 +18,7 @@ import {
   setUserProperties,
 } from "https://www.gstatic.com/firebasejs/12.10.0/firebase-analytics.js";
 import { createAppStoreCtaViewTracker } from "./app-store-cta-view-tracker.mjs";
-import { bindIphoneHandoffAnalytics } from "./iphone-handoff-analytics-bridge.mjs?v=editorial20261201-15";
+import { bindIphoneHandoffAnalytics } from "./iphone-handoff-analytics-bridge.mjs?v=editorial20261201-16";
 
 const APP_STORE_HOST_MATCH = "apps.apple.com";
 const APP_STORE_ID_MATCH = "id1147058670";

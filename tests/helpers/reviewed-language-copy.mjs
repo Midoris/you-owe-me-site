@@ -4,6 +4,7 @@ function readSeoAdmissions(change) {
   return JSON.parse(fs.readFileSync(new URL(`../fixtures/${change}-reviewed-admissions.json`, import.meta.url), "utf8"));
 }
 
+const groupPaybackEditorialAdmissions = readSeoAdmissions("group-payback-editorial");
 const repeatBorrowEditorialAdmissions = readSeoAdmissions("repeat-borrowing-editorial");
 const paymentPlanEditorialAdmissions = readSeoAdmissions("payment-plan-editorial");
 const confrontEditorialAdmissions = readSeoAdmissions("confront-editorial");
@@ -20,6 +21,7 @@ const borrowEditorialAdmissions = readSeoAdmissions("borrow-editorial");
 const reminderEditorialAdmissions = readSeoAdmissions("reminder-editorial");
 const splitEditorialAdmissions = readSeoAdmissions("split-editorial");
 const seoAdmissions = [
+  groupPaybackEditorialAdmissions,
   repeatBorrowEditorialAdmissions,
   paymentPlanEditorialAdmissions,
   confrontEditorialAdmissions,
@@ -61,8 +63,23 @@ const seoAdmissions = [
   readSeoAdmissions("borrowing-pdf"),
 ];
 
+// Exact one-cost group-payback tool, its dedicated runtime and one stock QR addition only.
+export function normalizeReviewedGroupPaybackEditorialSource(source, file) {
+  const bytes = Buffer.isBuffer(source);
+  const original = bytes ? source.toString("utf8") : source;
+  let text = original;
+  for (const [current, previous] of groupPaybackEditorialAdmissions[file] || []) {
+    const offset = text.indexOf(current);
+    if (offset !== -1 && offset === text.lastIndexOf(current)) {
+      text = text.slice(0, offset) + previous + text.slice(offset + current.length);
+    }
+  }
+  return text === original ? source : bytes ? Buffer.from(text) : text;
+}
+
 // Exact repeat-borrowing article, static handoff values and bounded prior calendar repair only.
 export function normalizeReviewedRepeatBorrowEditorialSource(source, file) {
+  source = normalizeReviewedGroupPaybackEditorialSource(source, file);
   const bytes = Buffer.isBuffer(source);
   const original = bytes ? source.toString("utf8") : source;
   let text = original;

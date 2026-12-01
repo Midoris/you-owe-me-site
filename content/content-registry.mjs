@@ -2635,7 +2635,7 @@ export const contentRegistry = [
     analyticsCluster: "group_paybacks",
     conversionRole: "utility",
     tags: ["group-paybacks", "calculator", "paid-first", "split-expense", "partial-paybacks", "still-owes", "group-gift", "tickets", "dinner", "deposit", "booking"],
-    updated: "2026-06-23",
+    updated: "2026-12-01",
     status: "live",
     priority: "high",
     primaryCta: "Calculate group payback status",
@@ -2646,12 +2646,12 @@ export const contentRegistry = [
       placement: "after-tool-result",
       template: "custom",
       heading: "After you calculate, choose what happens next",
-      intro: "Once the paid, partly paid, and still-open amounts are clear, the next step is usually a message, an updated record, the original split, or a running balance.",
+      intro: "Choose a message, an ongoing record, or a tool for a different kind of balance.",
       steps: [
         {
           label: "Message",
           title: "Need the message?",
-          description: "Send one group update first, then private reminders for open balances.",
+          description: "Choose a group update or a private follow-up.",
           href: "/blog/how-to-remind-a-group-to-pay-you-back-without-spamming-everyone/",
           type: "guide",
           intent: "write_message",
@@ -2661,7 +2661,7 @@ export const contentRegistry = [
         {
           label: "Track",
           title: "Keep the payback list updated",
-          description: "Use this if people will keep paying later or partial paybacks need history.",
+          description: "Keep later paybacks and partial-payment history.",
           href: "/solutions/group-payback-tracker/",
           type: "solution",
           intent: "track_ongoing_balance",
@@ -2671,7 +2671,7 @@ export const contentRegistry = [
         {
           label: "Split",
           title: "Calculate the original split",
-          description: "Use this if you still need to divide the first shared cost before tracking paybacks.",
+          description: "Divide the original shared cost.",
           href: "/tools/split-expense-calculator/",
           type: "tool",
           intent: "calculate_split",
@@ -2681,7 +2681,7 @@ export const contentRegistry = [
         {
           label: "Balance",
           title: "Use a running balance instead",
-          description: "Use this if the same people have several expenses and repayments over time.",
+          description: "Follow several expenses and repayments between two people.",
           href: "/tools/running-balance-calculator/",
           type: "tool",
           intent: "calculate_running_balance",

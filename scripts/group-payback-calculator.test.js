@@ -156,7 +156,7 @@ assert(Number.isNaN(calculator.parseAmount("10abc")), "parse rejects mixed text"
       person("Maya", { customShare: 100 }),
     ],
   });
-  assert(short.warnings.some((message) => message.includes("$25.00 short")), "custom short warning");
+  assert(short.hardMessages.some((message) => message.includes("custom shares must add up to the total exactly")), "custom short blocks the result");
 
   const over = calculate({
     splitMode: "custom",
@@ -167,7 +167,7 @@ assert(Number.isNaN(calculator.parseAmount("10abc")), "parse rejects mixed text"
       person("Maya", { customShare: 75 }),
     ],
   });
-  assert(over.warnings.some((message) => message.includes("$25.00 over")), "custom over warning");
+  assert(over.hardMessages.some((message) => message.includes("custom shares must add up to the total exactly")), "custom over blocks the result");
 }
 
 {
@@ -196,9 +196,9 @@ assert(Number.isNaN(calculator.parseAmount("10abc")), "parse rejects mixed text"
     ],
   });
 
-  assert(calc.hardMessages.includes("Enter a total amount greater than 0."), "invalid total hard message");
+  assert(calc.hardMessages.some(message => message.startsWith("Enter a total amount greater than zero.")), "invalid total hard message");
   assert(!calc.warnings.some((message) => message.includes("more than their share")), "invalid total suppresses derived overpayment warnings");
-  assert.strictEqual(calculator.buildRecordNote(calc), "Group Payback: add a total and people first.", "invalid record note");
+  assert.strictEqual(calculator.buildRecordNote(calc), "Check the highlighted fields before copying a payback update.", "invalid record note");
 }
 
 {
@@ -221,8 +221,8 @@ assert(Number.isNaN(calculator.parseAmount("10abc")), "parse rejects mixed text"
     ],
   });
 
-  assert(calc.warnings.some((message) => message.includes("Alex has an invalid custom share")), "invalid custom share warning");
-  assert(calc.warnings.some((message) => message.includes("Alex has an invalid paid-back amount")), "invalid paid-back warning");
+  assert(calc.hardMessages.some((message) => message.includes("Alex: enter a valid custom share")), "invalid custom share blocks copying");
+  assert(calc.hardMessages.some((message) => message.includes("Alex: enter a valid paid-back amount")), "invalid paid-back blocks copying");
 }
 
 console.log("group-payback-calculator tests passed");

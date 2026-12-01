@@ -205,3 +205,19 @@ test('the repeated borrowing article handoff retains only its approved location'
     {name: 'uomi_web_iphone_qr_viewed', params: {cta_location: 'friend_borrowing_iphone_handoff'}},
   ]);
 });
+
+
+test('the group payback handoff forwards only its approved location and no group or financial data', () => {
+  const eventTarget = createEventTarget(), logged = [];
+  bindIphoneHandoffAnalytics({eventTarget, trackEvent: (name, params) => logged.push({name, params})});
+  for (const event of [IPHONE_HANDOFF_OFFER_VIEWED_EVENT, IPHONE_HANDOFF_REQUESTED_EVENT, IPHONE_QR_VIEWED_EVENT]) {
+    eventTarget.emit(event, {cta_location: 'group_payback_iphone_handoff', name: 'Synthetic private person', amount: 360, paid: 150, people: ['Private name'], message: 'Private copied update', template_id: 'caller-controlled', event_name: 'caller-controlled'});
+  }
+  eventTarget.emit(IPHONE_QR_VIEWED_EVENT, {cta_location: 'group_payback_iphone_handoff_unapproved'});
+  eventTarget.emit('caller-controlled', {cta_location: 'group_payback_iphone_handoff'});
+  assert.deepEqual(logged, [
+    {name: 'uomi_web_iphone_handoff_offer_viewed', params: {cta_location: 'group_payback_iphone_handoff'}},
+    {name: 'uomi_web_iphone_handoff_requested', params: {cta_location: 'group_payback_iphone_handoff'}},
+    {name: 'uomi_web_iphone_qr_viewed', params: {cta_location: 'group_payback_iphone_handoff'}},
+  ]);
+});
