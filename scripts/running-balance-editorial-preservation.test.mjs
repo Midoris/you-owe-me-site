@@ -5,6 +5,7 @@ import {execFileSync} from 'node:child_process';
 import {parseStaticPage} from '../tests/helpers/static-dom.mjs';
 import {contentRegistry} from '../content/content-registry.mjs';
 import {renderBestNextStep} from './best-next-step-component.mjs';
+import {normalizeReviewedLoanTrackerEditorialSource} from '../tests/helpers/reviewed-language-copy.mjs';
 const base='e24f5527eea2e786febf4886f3391c5b469cbb8a',file='blog/what-is-a-running-balance-between-two-people/index.html',route='/blog/what-is-a-running-balance-between-two-people/';
 const read=f=>readFileSync(new URL('../'+f,import.meta.url),'utf8'),old=f=>execFileSync('git',['show',base+':'+f],{encoding:'utf8'}),previous=old(file),current=read(file),before=parseStaticPage(previous),after=parseStaticPage(current),attrs=n=>Object.fromEntries([...n.attributes]);
 const scripts=h=>[...h.matchAll(/<script\b[^>]*\bsrc="[^"]+"[^>]*><\/script>/g)].map(m=>m[0]);
@@ -42,7 +43,7 @@ test('all10 FAQ questions and9answers remain exact with one factual comparison p
 });
 test('all12 original raw scripts retain only analytics query11 and one standard handoff module',()=>{
  const was=scripts(previous),now=scripts(current);assert.equal(was.length,12);assert.equal(now.length,13);const remaining=[...now];for(const tag of was){const expected=tag.replace('analytics.js?v=komoney20261106','analytics.js?v=editorial20261201-11');const i=remaining.indexOf(expected);assert.notEqual(i,-1,tag);remaining.splice(i,1);}assert.equal(remaining.length,1);assert.match(remaining[0],/type="module" src="\/scripts\/iphone-handoff\.mjs\?v=iphone-handoff-phase-d-20260914-1"/);
- assert.match(read('scripts/analytics.js'),/\.\/iphone-handoff-analytics-bridge\.mjs\?v=editorial20261201-11/);
+ assert.match(normalizeReviewedLoanTrackerEditorialSource(read('scripts/analytics.js'),'scripts/analytics.js'),/\.\/iphone-handoff-analytics-bridge\.mjs\?v=editorial20261201-11/);
  for(const f of ['scripts/loan-import-entry.mjs','scripts/iphone-handoff.mjs','scripts/repayment-reminder-text-examples.js','content/site-locales.mjs'])assert.equal(read(f),old(f),f);
 });
 test('one-loan import offer and private workspace stay exact with no new article calculator or copy engine',()=>{

@@ -614,3 +614,317 @@ body.personal-loan-payment-tracker-page article.post.featured h4 {
   .plpt-app-shot { display: none; }
   .plpt-rule-list { max-width: none; }
 }
+
+/* English editorial page only. Keep legacy/localized styling and print rules intact. */
+html.loan-tracker-editorial-document[lang="en"] {
+  min-width: 0;
+}
+html.loan-tracker-editorial-document[lang="en"] body.personal-loan-payment-tracker-page {
+  min-width: 0;
+  overflow-x: visible;
+}
+@media screen {
+  html.loan-tracker-editorial-document[lang="en"] body.personal-loan-payment-tracker-page :is(#wrapper, #main, article.post.featured, .plpt-workspace, .plpt-tool-shell, .plpt-snapshot, .plpt-result-card, .plpt-table-wrap, .plpt-summary-wrap, .plpt-product-proof) {
+    min-width: 0;
+  }
+  html.loan-tracker-editorial-document[lang="en"] body.personal-loan-payment-tracker-page #main :is(.plpt-hero, .plpt-tool-shell, .plpt-example-section, .plpt-content-section, .plpt-output-section, .plpt-next-step, .plpt-snapshot, .plpt-product-proof, .plpt-faq-section, .plpt-final-cta) :is(header.major, h1, h2, h3) {
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    text-align: left !important;
+  }
+  html.loan-tracker-editorial-document[lang="en"] body.personal-loan-payment-tracker-page :is(.plpt-text-button, .plpt-primary-button, .plpt-secondary-button, .plpt-danger-button, .plpt-inline-button, .lt-primaryCta, .lt-textCta, #nav a, #navPanelToggle, .plpt-editorial-details > summary, .plpt-faq-section summary, #worked-example summary) {
+    min-height: 44px;
+  }
+  html.loan-tracker-editorial-document[lang="en"] body.personal-loan-payment-tracker-page :is(.plpt-text-button, .plpt-primary-button, .plpt-secondary-button, .plpt-danger-button, .plpt-inline-button, .lt-primaryCta, .lt-textCta) {
+    height: auto;
+    max-width: 100%;
+    white-space: normal;
+    overflow-wrap: break-word;
+    line-height: 1.5;
+  }
+  html.loan-tracker-editorial-document[lang="en"] body.personal-loan-payment-tracker-page :is(.plpt-primary-button, .plpt-secondary-button, .plpt-text-button, .plpt-inline-button, .lt-primaryCta):is(:hover, :focus) {
+    color: #18212b !important;
+  }
+  html.loan-tracker-editorial-document[lang="en"] body.personal-loan-payment-tracker-page :is(.plpt-field input, .plpt-field select) {
+    min-height: 44px;
+    font-size: max(16px, 1rem);
+  }
+  html.loan-tracker-editorial-document[lang="en"] body.personal-loan-payment-tracker-page :is(.plpt-field label, .plpt-field > p, .plpt-validation, .plpt-live-status, .plpt-output-status, #plpt-saved-status, .plpt-choice small, .plpt-optional, .plpt-result-card dt, .plpt-context-list dt) {
+    font-size: max(14px, .88rem) !important;
+    line-height: 1.5 !important;
+  }
+  html.loan-tracker-editorial-document[lang="en"] body.personal-loan-payment-tracker-page :is(.plpt-result-card dd, .plpt-context-list dd, .plpt-summary, .plpt-table-wrap th, .plpt-table-wrap td) {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  html.loan-tracker-editorial-document[lang="en"] body.personal-loan-payment-tracker-page :is(.plpt-text-button, .plpt-primary-button, .plpt-secondary-button, .plpt-danger-button, .plpt-inline-button, .lt-primaryCta, .lt-textCta, .lt-appStoreBtn, .plpt-table-wrap, .plpt-editorial-details > summary, .plpt-faq-section summary, #worked-example summary, #nav a, #navPanelToggle):focus-visible {
+    outline: 3px solid rgba(53, 84, 40, 0.32);
+    outline-offset: 3px;
+  }
+  html.loan-tracker-editorial-document[lang="en"] body.personal-loan-payment-tracker-page :is(.plpt-editorial-details, .plpt-faq-section details) > summary {
+    box-sizing: border-box;
+    min-height: 44px;
+    padding: 12px 0;
+    color: #18212b;
+    font-weight: 700;
+    line-height: 1.5;
+    cursor: pointer;
+  }
+  html.loan-tracker-editorial-document[lang="en"] body.personal-loan-payment-tracker-page .plpt-editorial-details {
+    min-width: 0;
+    margin: .9rem 0;
+    padding: 0 1rem .2rem;
+    border: 1px solid rgba(15, 23, 42, 0.08);
+    border-radius: 20px;
+    background: rgba(255, 255, 255, .9);
+  }
+  html.loan-tracker-editorial-document[lang="en"] body.personal-loan-payment-tracker-page .plpt-editorial-details[open] > summary {
+    margin-bottom: .7rem;
+    border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+  }
+  html.loan-tracker-editorial-document[lang="en"] body.personal-loan-payment-tracker-page .plpt-dialog {
+    min-width: 0;
+    max-width: calc(100% - 1.5rem);
+    max-height: calc(100dvh - 1.5rem);
+    overflow: auto;
+  }
+  html.loan-tracker-editorial-document[lang="en"] body.personal-loan-payment-tracker-page .plpt-choice {
+    min-width: 0;
+    min-height: 44px;
+  }
+  html.loan-tracker-editorial-document[lang="en"] body.personal-loan-payment-tracker-page .plpt-table-wrap :is(th, td, caption) {
+    font-size: max(14px, .9rem);
+    line-height: 1.5;
+  }
+}
+@media screen {
+  html.loan-tracker-editorial-document[lang="en"] body.personal-loan-payment-tracker-page .plpt-editorial-product-copy {
+    min-width: 0;
+  }
+  html.loan-tracker-editorial-document[lang="en"] body.personal-loan-payment-tracker-page .plpt-editorial-iphone-handoff:not([hidden]) {
+    width: 100%;
+    max-width: 100%;
+    margin: 1rem 0 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+  html.loan-tracker-editorial-document[lang="en"] body.personal-loan-payment-tracker-page .plpt-editorial-iphone-handoff .iphone-handoff__visible-layout {
+    grid-template-columns: minmax(0, 1fr) 200px;
+    gap: 1rem;
+  }
+  html.loan-tracker-editorial-document[lang="en"] body.personal-loan-payment-tracker-page .plpt-editorial-iphone-handoff .iphone-handoff__qr {
+    width: 200px;
+    max-width: 100%;
+    height: auto;
+    aspect-ratio: 1;
+  }
+  html.loan-tracker-editorial-document[lang="en"] body.personal-loan-payment-tracker-page #main .plpt-editorial-iphone-handoff :is(.iphone-handoff__instruction, .iphone-handoff__fallback) {
+    font-size: 14px;
+    line-height: 1.45;
+  }
+  html.loan-tracker-editorial-document[lang="en"] body.personal-loan-payment-tracker-page .plpt-editorial-iphone-handoff .iphone-handoff__fallback {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+  html.loan-tracker-editorial-document[lang="en"] body.personal-loan-payment-tracker-page .plpt-table-wrap :is(th, td)::before {
+    font-size: max(14px, .85rem);
+    line-height: 1.4;
+  }
+}
+@media screen {
+  html.loan-tracker-editorial-document[lang="en"] body.personal-loan-payment-tracker-page .plpt-editorial-details .plpt-boundary {
+    margin: .7rem 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    font-size: max(14px, .96rem) !important;
+    line-height: 1.55 !important;
+  }
+}
+@media screen {
+  html.loan-tracker-editorial-document[lang="en"] body.personal-loan-payment-tracker-page .plpt-dialog p {
+    text-align: left;
+    font-size: max(14px, 1rem);
+    line-height: 1.6;
+  }
+  html.loan-tracker-editorial-document[lang="en"] body.personal-loan-payment-tracker-page .plpt-dialog h2 {
+    color: #18212b;
+    letter-spacing: -.02em;
+    text-transform: none;
+    text-align: left;
+  }
+}
+@media screen and (max-width: 780px) {
+  html.loan-tracker-editorial-document[lang="en"] body.personal-loan-payment-tracker-page .lt-breadcrumb {
+    flex-wrap: wrap;
+    padding-right: 5rem;
+  }
+  html.loan-tracker-editorial-document[lang="en"] body.personal-loan-payment-tracker-page .lt-breadcrumb a {
+    white-space: nowrap;
+  }
+}
+@media screen {
+  html.loan-tracker-editorial-document[lang="en"] body.personal-loan-payment-tracker-page .plpt-table-wrap thead th {
+    overflow-wrap: normal;
+    word-break: normal;
+  }
+}
+
+/* Print the current loan record, without the surrounding guide or entry UI. */
+@media print {
+  html.loan-tracker-editorial-document[lang="en"] body.personal-loan-payment-tracker-page {
+    font-size: 10.5pt;
+    line-height: 1.4;
+    color: #111;
+    background: #fff;
+  }
+  html.loan-tracker-editorial-document[lang="en"] body.personal-loan-payment-tracker-page #main > article.post.featured > :not(.plpt-hero):not(.plpt-tool-section):not(#plpt-result-content) {
+    display: none !important;
+  }
+  html.loan-tracker-editorial-document[lang="en"] body.personal-loan-payment-tracker-page :is(dialog, .plpt-tool-intro, .plpt-live-status, .plpt-error-summary, .plpt-form-column, .plpt-output-actions, .plpt-next-step, .best-next-step) {
+    display: none !important;
+  }
+  html.loan-tracker-editorial-document[lang="en"] body.personal-loan-payment-tracker-page .plpt-hero > :not(.lt-toolsHeroCopy) {
+    display: none !important;
+  }
+  html.loan-tracker-editorial-document[lang="en"] body.personal-loan-payment-tracker-page .plpt-hero .lt-toolsHeroCopy > :not(header.major) {
+    display: none !important;
+  }
+  html.loan-tracker-editorial-document[lang="en"] body.personal-loan-payment-tracker-page :is(.plpt-hero, .plpt-hero .lt-toolsHeroCopy, .plpt-hero header.major, .plpt-tool-section, .plpt-tool-shell, #plpt-result-content, .plpt-content-section, .plpt-output-section, .plpt-snapshot) {
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+  }
+  html.loan-tracker-editorial-document[lang="en"] body.personal-loan-payment-tracker-page #main article.post.featured :is(h1, h2, h3) {
+    width: auto !important;
+    max-width: none !important;
+    margin: 10pt 0 5pt !important;
+    font-size: 12pt !important;
+    line-height: 1.3 !important;
+    text-align: left !important;
+    break-after: avoid;
+  }
+  html.loan-tracker-editorial-document[lang="en"] body.personal-loan-payment-tracker-page #main article.post.featured h1 {
+    margin: 0 0 9pt !important;
+    font-size: 20pt !important;
+    line-height: 1.2 !important;
+  }
+  html.loan-tracker-editorial-document[lang="en"] body.personal-loan-payment-tracker-page #main article.post.featured :is(p, dt, dd, th, td) {
+    font-size: 10.5pt !important;
+    line-height: 1.4 !important;
+    text-align: left;
+  }
+  html.loan-tracker-editorial-document[lang="en"] body.personal-loan-payment-tracker-page #main article.post.featured p {
+    margin: 0 0 6pt !important;
+  }
+  html.loan-tracker-editorial-document[lang="en"] body.personal-loan-payment-tracker-page :is(.plpt-tool-shell, .plpt-workspace:not([hidden]), .plpt-result-grid, .plpt-context-list, #plpt-print-details) {
+    display: block !important;
+  }
+  html.loan-tracker-editorial-document[lang="en"] body.personal-loan-payment-tracker-page :is(.plpt-result-grid, .plpt-context-list, #plpt-print-details) {
+    margin: 5pt 0 8pt !important;
+    padding: 0 !important;
+  }
+  html.loan-tracker-editorial-document[lang="en"] body.personal-loan-payment-tracker-page :is(.plpt-result-card, .plpt-context-list > div, #plpt-print-details > div) {
+    display: table !important;
+    table-layout: fixed;
+    width: 100%;
+    margin: 0;
+    padding: 3pt 0;
+    border: 0 !important;
+    border-bottom: 1px solid #d8dde2 !important;
+    border-radius: 0;
+    background: transparent !important;
+    box-shadow: none;
+    break-inside: avoid;
+  }
+  html.loan-tracker-editorial-document[lang="en"] body.personal-loan-payment-tracker-page :is(.plpt-result-card, .plpt-context-list > div, #plpt-print-details > div) > :is(dt, dd) {
+    display: table-cell !important;
+    width: 58%;
+    margin: 0;
+    padding: 0 5pt;
+    vertical-align: top;
+    overflow-wrap: anywhere;
+    text-transform: none;
+    letter-spacing: 0;
+  }
+  html.loan-tracker-editorial-document[lang="en"] body.personal-loan-payment-tracker-page :is(.plpt-result-card, .plpt-context-list > div, #plpt-print-details > div) > dt {
+    width: 42%;
+    font-weight: 700;
+  }
+  html.loan-tracker-editorial-document[lang="en"] body.personal-loan-payment-tracker-page #plpt-snapshot-data .plpt-result-card--primary > dd:last-child {
+    display: none !important;
+  }
+  html.loan-tracker-editorial-document[lang="en"] body.personal-loan-payment-tracker-page .plpt-output-section > :not(.plpt-summary-wrap) {
+    display: none !important;
+  }
+  html.loan-tracker-editorial-document[lang="en"] body.personal-loan-payment-tracker-page .plpt-summary-wrap {
+    margin: 8pt 0 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+  }
+  html.loan-tracker-editorial-document[lang="en"] body.personal-loan-payment-tracker-page .plpt-table-wrap {
+    width: 100%;
+    margin: 5pt 0 9pt;
+    overflow: visible;
+  }
+  html.loan-tracker-editorial-document[lang="en"] body.personal-loan-payment-tracker-page .plpt-table-wrap table {
+    display: table;
+    width: 100%;
+    min-width: 0 !important;
+    table-layout: fixed;
+  }
+  html.loan-tracker-editorial-document[lang="en"] body.personal-loan-payment-tracker-page .plpt-table-wrap thead {
+    display: table-header-group;
+  }
+  html.loan-tracker-editorial-document[lang="en"] body.personal-loan-payment-tracker-page .plpt-table-wrap tr {
+    break-inside: avoid;
+  }
+  html.loan-tracker-editorial-document[lang="en"] body.personal-loan-payment-tracker-page .plpt-table-wrap :is(th, td) {
+    padding: 4pt 5pt;
+    vertical-align: top;
+    overflow-wrap: anywhere;
+  }
+}
+@media print {
+  html.loan-tracker-editorial-document[lang="en"] body.personal-loan-payment-tracker-page:has(#plpt-snapshot-data[hidden]) #plpt-print-details {
+    display: none !important;
+  }
+}
+@media print {
+  html.loan-tracker-editorial-document[lang="en"] body.personal-loan-payment-tracker-page .plpt-table-wrap thead th {
+    text-transform: none;
+    letter-spacing: 0;
+    overflow-wrap: normal;
+    word-break: normal;
+  }
+}
+@media print {
+  html.loan-tracker-editorial-document[lang="en"] body.personal-loan-payment-tracker-page #main .plpt-table-wrap thead th {
+    font-size: 9pt !important;
+  }
+  html.loan-tracker-editorial-document[lang="en"] body.personal-loan-payment-tracker-page .plpt-table-wrap caption.sr-only {
+    display: none !important;
+  }
+}
+@media print {
+  html.loan-tracker-editorial-document[lang="en"] body.personal-loan-payment-tracker-page:has(#plpt-no-plan-schedule:not([hidden])) section[aria-labelledby="plpt-schedule-title"] {
+    display: none !important;
+  }
+}
+@media print {
+  html.loan-tracker-editorial-document[lang="en"] body.personal-loan-payment-tracker-page #plpt-snapshot-data > h2 + p {
+    display: none !important;
+  }
+}

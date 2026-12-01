@@ -15,6 +15,9 @@
 
   var STORAGE_KEY = "uomi_personal_loan_payment_tracker_v1";
   var STORAGE_VERSION = 1;
+  var MAX_SCHEDULE_ROWS = 10000;
+  var MAX_CENTS = Number.MAX_SAFE_INTEGER;
+  var SCHEDULE_LIMIT_MESSAGE = "This tracker supports up to 10,000 installments. Track the balance without a regular plan, or enter a different plan only if you have agreed it.";
   var frequencyLabels = {
     weekly: "weekly",
     biweekly: "every two weeks",
@@ -25,6 +28,13 @@
   var resultState = null;
   var editingActivityId = null;
   var storageAvailable = null;
+  var replacementBaseline = "";
+
+  function calculationError(code, message) {
+    var error = new RangeError(message);
+    error.code = code;
+    throw error;
+  }
 
   function cleanText(value, maxLength) {
     return String(value || "")
@@ -37,24 +47,26 @@
 
   function parseMoney(value) {
     if (value === "" || value === null || typeof value === "undefined") return null;
-    var text = String(value).replace(/[\s,]/g, "");
-    if (!text || /[-+]/.test(text) || !/^(?:\d+|\d*\.\d+)$/.test(text)) return NaN;
+    var entered = String(value).trim();
+    if (!entered) return null;
+    if (entered.includes(",") && !/^\d{1,3}(?:,\d{3})+(?:\.\d{1,2})?$/.test(entered)) return NaN;
+    var text = entered.replace(/,/g, "");
+    if (!/^(?:\d+|\d*\.\d{1,2})$/.test(text)) return NaN;
     var pieces = text.split(".");
     if (pieces[1] && pieces[1].length > 2) return NaN;
-    var whole = Number(pieces[0] || "0");
-    var fraction = (pieces[1] || "").padEnd(2, "0");
-    var minor = Number(fraction || "0");
-    if (!Number.isSafeInteger(whole) || !Number.isSafeInteger(minor)) return NaN;
-    return whole * 100 + minor;
+    var cents = BigInt(pieces[0] || "0") * 100n + BigInt((pieces[1] || "").padEnd(2, "0"));
+    return cents <= BigInt(MAX_CENTS) ? Number(cents) : NaN;
+  }
+
+  function centsToInput(cents) {
+    var value = BigInt(Math.abs(cents));
+    return (value / 100n).toString() + "." + (value % 100n).toString().padStart(2, "0");
   }
 
   function formatMoney(cents, currency) {
-    var value = Math.abs(Number(cents || 0)) / 100;
+    var parts = centsToInput(Number(cents || 0)).split(".");
     var symbol = cleanText(currency, 8) || "$";
-    return symbol + value.toLocaleString("en-US", {
-      minimumFractionDigits: 2,
-      maximumFractionDigits: 2,
-    });
+    return symbol + Number(parts[0]).toLocaleString("en-US") + "." + parts[1];
   }
 
   function parseDate(value) {
@@ -110,14 +122,24 @@
     return addMonthsFromAnchor(firstDate, index);
   }
 
+  function scheduledDate(firstDueDate, frequency, index) {
+    var date = addFrequencyFromAnchor(firstDueDate, frequency, index);
+    if (!parseDate(date)) calculationError("date-range", "The projected dates are outside this tracker’s supported date range. Change the date or plan.");
+    return date;
+  }
+
+  function nextDueIndex(afterDate, frequency, firstDueDate) {
+    var after = parseDate(afterDate), first = parseDate(firstDueDate);
+    if (!after || !first) calculationError("date-range", "Choose a valid date within the supported four-digit year range.");
+    var index;
+    if (frequency === "monthly") index = Math.max(0, (after.year - first.year) * 12 + after.month - first.month);
+    else index = Math.max(0, Math.floor((Date.UTC(after.year, after.month - 1, after.day) - Date.UTC(first.year, first.month - 1, first.day)) / (86400000 * (frequency === "weekly" ? 7 : 14))));
+    if (scheduledDate(firstDueDate, frequency, index) <= afterDate) index += 1;
+    return index;
+  }
+
   function nextDueAfter(afterDate, frequency, firstDueDate) {
-    var index = 0;
-    var candidate = firstDueDate;
-    while (candidate <= afterDate && index < 10000) {
-      index += 1;
-      candidate = addFrequencyFromAnchor(firstDueDate, frequency, index);
-    }
-    return candidate;
+    return scheduledDate(firstDueDate, frequency, nextDueIndex(afterDate, frequency, firstDueDate));
   }
 
   function formatDate(dateString) {
@@ -153,14 +175,15 @@
   }
 
   function makeSchedule(principalCents, regularPaymentCents, frequency, firstDueDate, startNumber) {
+    if (BigInt(principalCents) > BigInt(regularPaymentCents) * BigInt(MAX_SCHEDULE_ROWS)) calculationError("schedule-limit", SCHEDULE_LIMIT_MESSAGE);
     var schedule = [];
     var remaining = principalCents;
     var index = startNumber || 0;
-    while (remaining > 0 && schedule.length < 10000) {
+    while (remaining > 0) {
       var planned = Math.min(regularPaymentCents, remaining);
       schedule.push({
         number: index + 1,
-        dueDate: addFrequencyFromAnchor(firstDueDate, frequency, index),
+        dueDate: scheduledDate(firstDueDate, frequency, index),
         plannedCents: planned,
         appliedCents: 0,
         original: startNumber === 0,
@@ -173,27 +196,23 @@
 
   function appendPrincipal(schedule, principalCents, state, afterDate) {
     if (principalCents <= 0) return;
+    if (BigInt(principalCents) > BigInt(state.regularPaymentCents) * BigInt(MAX_SCHEDULE_ROWS - schedule.length)) calculationError("schedule-limit", SCHEDULE_LIMIT_MESSAGE);
     var last = schedule[schedule.length - 1];
     var lastDue = last ? last.dueDate : "";
     var threshold = afterDate && (!lastDue || afterDate > lastDue) ? afterDate : (lastDue || state.firstDueDate);
-    var firstNewDue = nextDueAfter(threshold, state.frequency, state.firstDueDate);
-    var index = 0;
-    var due = firstNewDue;
+    var index = nextDueIndex(threshold, state.frequency, state.firstDueDate);
     var remaining = principalCents;
-    while (remaining > 0 && index < 10000) {
+    while (remaining > 0) {
       var planned = Math.min(state.regularPaymentCents, remaining);
       schedule.push({
         number: schedule.length + 1,
-        dueDate: due,
+        dueDate: scheduledDate(state.firstDueDate, state.frequency, index),
         plannedCents: planned,
         appliedCents: 0,
         original: false,
       });
       remaining -= planned;
       index += 1;
-      due = state.frequency === "monthly"
-        ? addMonthsFromAnchor(firstNewDue, index)
-        : addDays(firstNewDue, state.frequency === "weekly" ? index * 7 : index * 14);
     }
   }
 
@@ -212,10 +231,21 @@
     var state = inputState || {};
     var asOfDate = (options && options.asOfDate) || localToday();
     var planEnabled = !!state.planEnabled;
-    var startBalanceCents = Number.isSafeInteger(state.startBalanceCents) ? state.startBalanceCents : 0;
+    var startBalanceCents = state.startBalanceCents === undefined ? 0 : state.startBalanceCents;
     var regularPaymentCents = Number.isSafeInteger(state.regularPaymentCents) ? state.regularPaymentCents : 0;
     var frequency = state.frequency || "monthly";
     var firstDueDate = state.firstDueDate || "";
+    if (!Number.isSafeInteger(startBalanceCents) || startBalanceCents < 0) calculationError("amount-total", "Amounts must be safe whole cents from zero through 90,071,992,547,409.91.");
+    if (state.paidBeforeCents != null && (!Number.isSafeInteger(state.paidBeforeCents) || state.paidBeforeCents < 0)) calculationError("amount-total", "Paid before tracking must be safe non-negative whole cents.");
+    if (planEnabled && (!Number.isSafeInteger(regularPaymentCents) || regularPaymentCents <= 0 || !parseDate(firstDueDate) || ["weekly", "biweekly", "monthly"].indexOf(frequency) < 0)) calculationError("plan", "Enter a valid agreed payment amount, frequency and first unpaid due date.");
+    if (!Array.isArray(state.activities || [])) calculationError("activity", "The activity record is not valid.");
+    var gross = BigInt(startBalanceCents), payments = 0n;
+    (state.activities || []).forEach(function (activity) {
+      if (!activity || !Number.isSafeInteger(activity.amountCents) || activity.amountCents <= 0 || !parseDate(activity.date) || ["payment", "borrowing"].indexOf(activity.type) < 0) calculationError("activity", "Every activity must have a valid date, type and positive amount in whole cents.");
+      if (activity.type === "borrowing") gross += BigInt(activity.amountCents);
+      else payments += BigInt(activity.amountCents);
+    });
+    if (gross > BigInt(MAX_CENTS) || payments > BigInt(MAX_CENTS)) calculationError("amount-total", "The starting balance plus borrowing, and total payments, must each be no more than 90,071,992,547,409.91 in the selected currency.");
     var activities = sortedActivities(state.activities);
     var rawBalanceCents = startBalanceCents;
     var paidSinceCents = 0;
@@ -261,14 +291,7 @@
               frequency: frequency,
               firstDueDate: firstDueDate,
             };
-            if (schedule.length) {
-              appendPrincipal(schedule, newPrincipal, appendState, comparisonDate);
-            } else {
-              var firstDue = nextDueAfter(comparisonDate, frequency, firstDueDate);
-              var generated = makeSchedule(newPrincipal, regularPaymentCents, frequency, firstDue, 0);
-              generated.forEach(function (row, index) { row.number = index + 1; row.original = false; });
-              schedule = generated;
-            }
+            appendPrincipal(schedule, newPrincipal, appendState, comparisonDate);
           }
         }
       }
@@ -280,7 +303,9 @@
         note: activity.note,
         order: activity.order,
         allocations: allocations,
-        appliedToText: activity.type === "payment" ? allocationText(allocations, state.currency) : "Added to the remaining loan balance and future projection",
+        appliedToText: activity.type === "payment"
+          ? (planEnabled ? allocationText(allocations, state.currency) : "Applied to the loan balance")
+          : (planEnabled ? "Added to the remaining loan balance and future projection" : "Added to the loan balance"),
         balanceAfterCents: rawBalanceCents,
       });
     });
@@ -380,7 +405,9 @@
       ? "The agreed plan is " + formatMoney(state.regularPaymentCents, state.currency) + " " + frequencyPhrase(state.frequency) + "."
       : "No regular repayment plan is attached.";
     var next;
-    if (result.planStatus === "Paid in full") next = "The loan is recorded as paid in full.";
+    if (result.overpaymentCents > 0) next = "Check the recorded amounts before using this snapshot.";
+    else if (!state.planEnabled) next = result.remainingBalanceCents === 0 ? "The recorded balance is zero." : "No next payment date is set.";
+    else if (result.planStatus === "Paid in full") next = "The loan is recorded as paid in full.";
     else if (result.nextInstallment && result.nextInstallment.dueDate < result.asOfDate) next = "The next unpaid amount is " + formatMoney(result.nextInstallment.plannedCents - result.nextInstallment.appliedCents, state.currency) + ", due " + formatDate(result.nextInstallment.dueDate) + ".";
     else if (result.nextInstallment) next = "The next payment is " + formatMoney(result.nextInstallment.plannedCents - result.nextInstallment.appliedCents, state.currency) + " on " + formatDate(result.nextInstallment.dueDate) + ".";
     else next = "Check the recorded amounts before using this snapshot.";
@@ -407,13 +434,18 @@
 
   function clearErrors() {
     root.document.querySelectorAll("[data-error-for]").forEach(function (node) { node.textContent = ""; });
+    root.document.querySelectorAll('.plpt-workspace [aria-invalid="true"]').forEach(function (node) { node.setAttribute("aria-invalid", "false"); });
     if (els.errorSummary) { els.errorSummary.hidden = true; els.errorSummary.replaceChildren(); }
   }
 
   function showErrors(errors) {
     clearErrors();
     if (!errors.length) return;
-    errors.forEach(function (error) { showError(error.field, error.message); });
+    errors.forEach(function (error) {
+      showError(error.field, error.message);
+      var input = byId("plpt-" + error.field);
+      if (input) input.setAttribute("aria-invalid", "true");
+    });
     var heading = root.document.createElement("p");
     heading.textContent = "Check the highlighted fields:";
     var list = root.document.createElement("ul");
@@ -427,6 +459,8 @@
     });
     els.errorSummary.replaceChildren(heading, list);
     els.errorSummary.hidden = false;
+    var first = byId("plpt-" + errors[0].field) || root.document.querySelector('input[name="' + errors[0].field + '"]');
+    if (first) first.focus();
   }
 
   function selected(name) {
@@ -444,7 +478,7 @@
       inProgress: inProgress,
       startBalanceCents: parseMoney(els.startBalance.value),
       trackingStartDate: els.trackingStart.value,
-      paidBeforeCents: inProgress ? parseMoney(els.paidBefore.value) : 0,
+      paidBeforeCents: inProgress ? (parseMoney(els.paidBefore.value) === null ? 0 : parseMoney(els.paidBefore.value)) : 0,
       planEnabled: selected("plan-mode") === "regular",
       regularPaymentCents: parseMoney(els.regularPayment.value),
       frequency: els.frequency.value,
@@ -458,16 +492,51 @@
     if (!state.perspective) errors.push({ field: "perspective", message: "Choose whether you lent or borrowed the money." });
     if (!state.currency) errors.push({ field: "currency", message: "Choose a currency." });
     if (state.startBalanceCents === null) errors.push({ field: "start-balance", message: "Enter the amount owed when tracking begins." });
-    else if (!Number.isSafeInteger(state.startBalanceCents) || state.startBalanceCents <= 0) errors.push({ field: "start-balance", message: "Enter an amount greater than zero." });
+    else if (!Number.isSafeInteger(state.startBalanceCents) || state.startBalanceCents <= 0) errors.push({ field: "start-balance", message: "Enter an amount greater than zero with at most two decimal places, no more than 90,071,992,547,409.91." });
     if (!parseDate(state.trackingStartDate)) errors.push({ field: "tracking-start", message: "Choose a valid tracking start date." });
-    if (state.inProgress && (state.paidBeforeCents === null || !Number.isSafeInteger(state.paidBeforeCents) || state.paidBeforeCents < 0)) errors.push({ field: "paid-before", message: "Enter zero or a positive amount." });
+    if (state.inProgress && (!Number.isSafeInteger(state.paidBeforeCents) || state.paidBeforeCents < 0)) errors.push({ field: "paid-before", message: "Enter zero or a positive amount with at most two decimal places, no more than 90,071,992,547,409.91." });
     if (state.planEnabled) {
       if (state.regularPaymentCents === null) errors.push({ field: "regular-payment", message: "Enter the agreed regular payment amount." });
-      else if (!Number.isSafeInteger(state.regularPaymentCents) || state.regularPaymentCents <= 0) errors.push({ field: "regular-payment", message: "Enter a payment amount greater than zero." });
-      if (!state.frequency) errors.push({ field: "frequency", message: "Choose how often payments are due." });
+      else if (!Number.isSafeInteger(state.regularPaymentCents) || state.regularPaymentCents <= 0) errors.push({ field: "regular-payment", message: "Enter a payment greater than zero with at most two decimal places, no more than 90,071,992,547,409.91." });
+      if (["weekly", "biweekly", "monthly"].indexOf(state.frequency) < 0) errors.push({ field: "frequency", message: "Choose how often payments are due." });
       if (!parseDate(state.firstDueDate)) errors.push({ field: "first-due", message: "Choose the first unpaid due date." });
     }
     return errors;
+  }
+
+  function validateCandidate(state, engineField) {
+    var errors = validateStartingState(state);
+    var ids = new Set();
+    if (!Array.isArray(state.activities)) errors.push({ field: "activity-amount", message: "The activity record is not valid." });
+    else state.activities.forEach(function (activity) {
+      if (!activity || !activity.id || ids.has(activity.id) || ["payment", "borrowing"].indexOf(activity.type) < 0 || !Number.isSafeInteger(activity.amountCents) || activity.amountCents <= 0 || !Number.isSafeInteger(activity.order) || activity.order < 0) {
+        errors.push({ field: "activity-amount", message: "Every activity needs a unique ID, a valid type and a positive amount in whole cents." });
+        return;
+      }
+      ids.add(activity.id);
+      if (!parseDate(activity.date)) errors.push({ field: "activity-date", message: "Every activity needs a valid date." });
+      else if (activity.date < state.trackingStartDate) errors.push({ field: "tracking-start", message: "An existing entry is before this date. Choose an earlier tracking start date or correct the entry first." });
+    });
+    if (!errors.length) {
+      try { calculateTracker(state); } catch (error) {
+        var field = engineField || "regular-payment";
+        if (error.code === "date-range") field = engineField === "activity-amount" ? "activity-date" : "first-due";
+        if (error.code === "amount-total" && !engineField) field = "start-balance";
+        errors.push({ field: field, message: error.message });
+      }
+    }
+    return errors;
+  }
+
+  function tabSnapshot() {
+    var fields = Array.prototype.map.call(root.document.querySelectorAll(".plpt-workspace input, .plpt-workspace select"), function (node) {
+      return [node.id, node.name, node.value, node.type === "radio" ? node.checked : null];
+    });
+    return JSON.stringify({ state: trackerState, fields: fields, editing: editingActivityId });
+  }
+
+  function confirmTabReplacement() {
+    return !replacementBaseline || tabSnapshot() === replacementBaseline || root.confirm("Replace the current tracker and any unsaved entries in this tab? The saved browser copy will not be changed.");
   }
 
   function updateDynamicFields() {
@@ -635,14 +704,14 @@
 
   function createOrUpdateTracker() {
     var nextState = collectStartingState();
-    var errors = validateStartingState(nextState);
+    var errors = validateCandidate(nextState);
     if (errors.length) { showErrors(errors); return; }
     clearErrors();
     trackerState = nextState;
-    editingActivityId = null;
     els.createTracker.textContent = "Update payment tracker";
     setHidden(els.updateWarning, true);
     renderTracker("Payment tracker created. Current remaining balance is " + formatMoney(resultState ? calculateTracker(trackerState).remainingBalanceCents : trackerState.startBalanceCents, trackerState.currency) + ".");
+    updateSavedControls();
   }
 
   function onStartingInput() {
@@ -661,7 +730,7 @@
     if (!parseDate(date)) errors.push({ field: "activity-date", message: "Choose the activity date." });
     else if (date < trackerState.trackingStartDate) errors.push({ field: "activity-date", message: "Choose a date on or after the tracking start date." });
     if (amountCents === null) errors.push({ field: "activity-amount", message: "Enter the activity amount." });
-    else if (!Number.isSafeInteger(amountCents) || amountCents <= 0) errors.push({ field: "activity-amount", message: "Enter an amount greater than zero." });
+    else if (!Number.isSafeInteger(amountCents) || amountCents <= 0) errors.push({ field: "activity-amount", message: "Enter an amount greater than zero with at most two decimal places, no more than 90,071,992,547,409.91." });
     return { errors: errors, type: type, date: date, amountCents: amountCents };
   }
 
@@ -684,7 +753,6 @@
   function submitActivity() {
     var check = validateActivity();
     if (check.errors.length) { showErrors(check.errors); return; }
-    clearErrors();
     var activity = {
       id: editingActivityId || "activity-" + Date.now() + "-" + Math.random().toString(36).slice(2, 8),
       type: check.type,
@@ -694,8 +762,13 @@
       order: editingActivityId ? trackerState.activities.find(function (item) { return item.id === editingActivityId; }).order : (trackerState.activities.reduce(function (max, item) { return Math.max(max, item.order || 0); }, -1) + 1),
     };
     var wasEditing = !!editingActivityId;
-    if (wasEditing) trackerState.activities = trackerState.activities.map(function (item) { return item.id === activity.id ? activity : item; });
-    else trackerState.activities.push(activity);
+    var nextState = Object.assign({}, trackerState, { activities: wasEditing
+      ? trackerState.activities.map(function (item) { return item.id === activity.id ? activity : item; })
+      : trackerState.activities.concat(activity) });
+    var errors = validateCandidate(nextState, "activity-amount");
+    if (errors.length) { showErrors(errors); return; }
+    clearErrors();
+    trackerState = nextState;
     resetActivityForm();
     renderTracker((wasEditing ? "Activity updated. " : (activity.type === "borrowing" ? "Additional borrowing added. " : "Payment added. ")) + "Current remaining balance is " + formatMoney(calculateTracker(trackerState).remainingBalanceCents, trackerState.currency) + ".");
   }
@@ -706,7 +779,7 @@
     editingActivityId = id;
     els.activityType.value = activity.type;
     els.activityDate.value = activity.date;
-    els.activityAmount.value = (activity.amountCents / 100).toFixed(2);
+    els.activityAmount.value = centsToInput(activity.amountCents);
     els.activityNote.value = activity.note;
     els.cancelEdit.hidden = false;
     updateActivityHelper();
@@ -733,13 +806,24 @@
 
   function confirmDeleteActivity() {
     var id = els.deleteDialog.dataset.id;
-    trackerState.activities = trackerState.activities.filter(function (item) { return item.id !== id; });
+    var nextState = Object.assign({}, trackerState, { activities: trackerState.activities.filter(function (item) { return item.id !== id; }) });
+    var errors = validateCandidate(nextState, "regular-payment");
+    if (errors.length) {
+      closeDialog(els.deleteDialog);
+      showErrors(errors);
+      setText("plpt-live-status", "No entries were changed. " + errors[0].message);
+      return;
+    }
+    clearErrors();
+    trackerState = nextState;
     if (editingActivityId === id) resetActivityForm();
     closeDialog(els.deleteDialog);
     renderTracker("Activity deleted. Current remaining balance is " + formatMoney(calculateTracker(trackerState).remainingBalanceCents, trackerState.currency) + ".");
+    els.addActivity.focus();
   }
 
   function loadExample() {
+    if (!confirmTabReplacement()) return;
     var today = localToday();
     var start = addDays(today, -30);
     var firstDue = addDays(today, 10);
@@ -766,6 +850,7 @@
     els.createTracker.textContent = "Update payment tracker";
     resetActivityForm();
     renderTracker("Worked example loaded. The current remaining balance is " + formatMoney(85000, trackerState.currency) + ".");
+    replacementBaseline = tabSnapshot();
     var target = byId("current-loan-snapshot");
     if (target) {
       target.focus({ preventScroll: true });
@@ -773,26 +858,36 @@
     }
   }
 
-  function copyText(text) {
+  function copyText(text, sourceButton) {
     if (root.navigator && root.navigator.clipboard && root.navigator.clipboard.writeText) return root.navigator.clipboard.writeText(text);
     return new Promise(function (resolve, reject) {
+      var previousFocus = root.document.activeElement;
+      var textarea = root.document.createElement("textarea");
       try {
-        var textarea = root.document.createElement("textarea");
         textarea.value = text;
         textarea.setAttribute("readonly", "");
         textarea.style.position = "fixed";
         textarea.style.opacity = "0";
         root.document.body.appendChild(textarea);
+        textarea.focus();
         textarea.select();
         var copied = root.document.execCommand("copy");
-        textarea.remove();
         if (copied) resolve(); else reject(new Error("copy failed"));
       } catch (error) { reject(error); }
+      finally {
+        var restoreFocus = root.document.activeElement === textarea;
+        if (textarea.parentNode) textarea.parentNode.removeChild(textarea);
+        var focusTarget = previousFocus && previousFocus !== root.document.body && previousFocus !== root.document.documentElement && previousFocus.isConnected !== false && typeof previousFocus.focus === "function" ? previousFocus : sourceButton;
+        if (restoreFocus && focusTarget && typeof focusTarget.focus === "function") {
+          try { focusTarget.focus({ preventScroll: true }); } catch (focusError) { focusTarget.focus(); }
+        }
+      }
     });
   }
 
   function csvValue(value) {
     var text = String(value === null || typeof value === "undefined" ? "" : value);
+    if (/^\s*[=+\-@]|^[\t\r\n]/.test(text)) text = "'" + text;
     return /[",\r\n]/.test(text) ? '"' + text.replace(/"/g, '""') + '"' : text;
   }
 
@@ -859,19 +954,31 @@
   }
 
   function readSaved() {
-    if (!canUseStorage()) return null;
     try {
       var saved = root.localStorage.getItem(STORAGE_KEY);
-      if (!saved) return null;
+      if (saved === null) return { exists: false, state: null, error: "" };
       var payload = JSON.parse(saved);
-      if (!payload || payload.version !== STORAGE_VERSION || !payload.data) return null;
-      return normalizeSavedState(payload.data);
-    } catch (error) { return null; }
+      if (!payload || payload.version !== STORAGE_VERSION || !payload.data) return { exists: true, state: null, error: "The saved tracker format is not supported. The saved copy has not been changed." };
+      var state = normalizeSavedState(payload.data);
+      if (!state) return { exists: true, state: null, error: "The saved tracker contains invalid entries. The saved copy has not been changed." };
+      var errors = validateCandidate(state);
+      return errors.length ? { exists: true, state: null, error: errors[0].message + " The saved copy has not been changed." }
+        : { exists: true, state: state, error: "" };
+    } catch (error) {
+      return { exists: typeof saved === "string" ? true : null, state: null, error: typeof saved === "string"
+        ? "The saved tracker could not be read safely. The saved copy has not been changed."
+        : "This browser is not allowing the saved tracker to be read. Try again; no saved copy has been replaced." };
+    }
   }
 
   function normalizeSavedState(data) {
-    if (!data || !Number.isSafeInteger(data.startBalanceCents) || data.startBalanceCents <= 0 || !parseDate(data.trackingStartDate)) return null;
+    if (!data || ["lent", "borrowed"].indexOf(data.perspective) < 0 || typeof data.inProgress !== "boolean" || typeof data.planEnabled !== "boolean" || !cleanText(data.currency, 8) || !Number.isSafeInteger(data.startBalanceCents) || data.startBalanceCents <= 0 || !parseDate(data.trackingStartDate) || !Array.isArray(data.activities)) return null;
     if (data.planEnabled && (!Number.isSafeInteger(data.regularPaymentCents) || data.regularPaymentCents <= 0 || !parseDate(data.firstDueDate))) return null;
+    if (data.paidBeforeCents != null && (!Number.isSafeInteger(data.paidBeforeCents) || data.paidBeforeCents < 0)) return null;
+    if (data.planEnabled && ["weekly", "biweekly", "monthly"].indexOf(data.frequency) < 0) return null;
+    if (data.activities.some(function (item) {
+      return !item || typeof item.id !== "string" || !item.id || ["payment", "borrowing"].indexOf(item.type) < 0 || !parseDate(item.date) || !Number.isSafeInteger(item.amountCents) || item.amountCents <= 0 || !Number.isSafeInteger(item.order) || item.order < 0;
+    })) return null;
     var safe = {
       perspective: data.perspective === "borrowed" ? "borrowed" : "lent",
       personName: cleanText(data.personName, 60),
@@ -885,7 +992,7 @@
       regularPaymentCents: Number.isSafeInteger(data.regularPaymentCents) ? data.regularPaymentCents : 0,
       frequency: ["weekly", "biweekly", "monthly"].indexOf(data.frequency) >= 0 ? data.frequency : "monthly",
       firstDueDate: parseDate(data.firstDueDate) ? data.firstDueDate : "",
-      activities: (data.activities || []).map(cloneActivity).filter(function (item) { return parseDate(item.date) && item.amountCents > 0; }),
+      activities: data.activities.map(cloneActivity),
     };
     return safe;
   }
@@ -897,10 +1004,10 @@
     els.personName.value = state.personName;
     els.loanName.value = state.loanName;
     els.currency.value = state.currency;
-    els.startBalance.value = (state.startBalanceCents / 100).toFixed(2);
+    els.startBalance.value = centsToInput(state.startBalanceCents);
     els.trackingStart.value = state.trackingStartDate;
-    els.paidBefore.value = state.inProgress ? (state.paidBeforeCents / 100).toFixed(2) : "";
-    els.regularPayment.value = state.planEnabled ? (state.regularPaymentCents / 100).toFixed(2) : "";
+    els.paidBefore.value = state.inProgress ? centsToInput(state.paidBeforeCents) : "";
+    els.regularPayment.value = state.planEnabled ? centsToInput(state.regularPaymentCents) : "";
     els.frequency.value = state.frequency;
     els.firstDue.value = state.firstDueDate;
     updateDynamicFields();
@@ -908,9 +1015,14 @@
 
   function updateSavedControls() {
     var saved = readSaved();
-    setHidden(els.savedFound, !saved || !!trackerState);
-    setHidden(els.removeSaved, !saved || !trackerState);
-    els.saveTracker.textContent = saved ? "Update saved tracker" : "Save this tracker on this device";
+    setHidden(els.savedFound, (!saved.exists && !saved.error) || !!trackerState);
+    setHidden(els.removeSaved, saved.exists !== true || !trackerState);
+    setHidden(byId("plpt-delete-saved-from-notice"), saved.exists !== true);
+    byId("plpt-restore-saved").disabled = saved.exists === true && !saved.state;
+    setText("plpt-saved-status", saved.error);
+    els.saveTracker.textContent = saved.exists ? "Update saved tracker" : "Save this tracker on this device";
+    els.saveTracker.disabled = !canUseStorage();
+    setHidden(els.storageUnavailable, canUseStorage());
     if (!canUseStorage()) {
       setHidden(els.storageUnavailable, false);
       els.saveTracker.disabled = true;
@@ -920,28 +1032,38 @@
   function saveTracker() {
     if (!trackerState || !canUseStorage()) return;
     var existing = readSaved();
-    if (existing) { openDialog(els.replaceDialog, root.document.activeElement); return; }
+    if (existing.exists === null) { storageMessage(existing.error); return; }
+    if (existing.exists) { openDialog(els.replaceDialog, root.document.activeElement); return; }
     persistTracker();
+  }
+
+  function storageMessage(message) {
+    setText("plpt-output-status", message);
+    setText("plpt-saved-status", message);
+    setText("plpt-live-status", message);
   }
 
   function persistTracker() {
     try {
       root.localStorage.setItem(STORAGE_KEY, JSON.stringify(savedPayload()));
       closeDialog(els.replaceDialog);
-      setText("plpt-output-status", "Saved on this device.");
-      setText("plpt-live-status", "Saved on this device.");
       updateSavedControls();
+      storageMessage("Saved on this device.");
     } catch (error) {
       storageAvailable = false;
-      setHidden(els.storageUnavailable, false);
-      setText("plpt-output-status", "This browser is not allowing local saving. You can still copy, print, or export the record.");
+      closeDialog(els.replaceDialog);
+      updateSavedControls();
+      storageMessage("This browser is not allowing local saving. You can still copy, print, or export the record.");
     }
   }
 
   function restoreSaved() {
-    var saved = readSaved();
-    if (!saved) return;
+    var record = readSaved();
+    if (!record.state) { updateSavedControls(); storageMessage(record.error || "No saved tracker was found."); return; }
+    if (!confirmTabReplacement()) return;
+    var saved = record.state;
     trackerState = saved;
+    clearErrors();
     syncFormFromState(saved);
     els.createTracker.textContent = "Update payment tracker";
     resetActivityForm();
@@ -952,10 +1074,16 @@
   function removeSaved() { openDialog(els.removeSavedDialog, root.document.activeElement); }
 
   function confirmRemoveSaved() {
-    try { root.localStorage.removeItem(STORAGE_KEY); } catch (error) { /* no-op */ }
+    try { root.localStorage.removeItem(STORAGE_KEY); } catch (error) {
+      closeDialog(els.removeSavedDialog);
+      updateSavedControls();
+      storageMessage("The saved tracker could not be removed. The saved copy has not been changed.");
+      return;
+    }
     closeDialog(els.removeSavedDialog);
-    setText("plpt-output-status", "Saved tracker removed from this device.");
+    storageAvailable = null;
     updateSavedControls();
+    storageMessage("Saved tracker removed from this device.");
   }
 
   function startOver() { openDialog(els.startOverDialog, root.document.activeElement); }
@@ -976,7 +1104,9 @@
     resetActivityForm();
     updateDynamicFields();
     renderPlaceholder();
+    clearErrors();
     updateSavedControls();
+    replacementBaseline = tabSnapshot();
     setText("plpt-live-status", "Tracker cleared from this tab.");
   }
 
@@ -990,6 +1120,7 @@
       updateDynamicFields();
       renderPlaceholder();
       updateSavedControls();
+      replacementBaseline = tabSnapshot();
       els.startingForm.addEventListener("submit", function (event) { event.preventDefault(); createOrUpdateTracker(); });
       els.startingForm.addEventListener("input", onStartingInput);
       els.startingForm.addEventListener("change", onStartingInput);
@@ -1004,7 +1135,7 @@
       });
       els.showSchedule.addEventListener("click", function () { els.showSchedule.dataset.expanded = els.showSchedule.dataset.expanded === "true" ? "false" : "true"; renderSchedule(resultState, trackerState); });
       root.document.querySelectorAll('[data-action="load-example"]').forEach(function (button) { button.addEventListener("click", loadExample); button.hidden = false; });
-      byId("plpt-copy-summary").addEventListener("click", function () { if (!trackerState || !resultState) return; copyText(els.summary.textContent).then(function () { setText("plpt-output-status", "Loan summary copied."); }).catch(function () { setText("plpt-output-status", "The summary could not be copied automatically. Select the summary text and copy it manually."); }); });
+      byId("plpt-copy-summary").addEventListener("click", function () { if (!trackerState || !resultState) return; copyText(els.summary.textContent, byId("plpt-copy-summary")).then(function () { setText("plpt-output-status", "Loan summary copied."); }).catch(function () { setText("plpt-output-status", "The summary could not be copied automatically. Select the summary text and copy it manually."); }); });
       byId("plpt-print").addEventListener("click", function () { root.print(); });
       byId("plpt-export").addEventListener("click", downloadCsv);
       els.saveTracker.addEventListener("click", saveTracker);

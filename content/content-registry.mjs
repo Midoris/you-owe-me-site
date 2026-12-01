@@ -3468,7 +3468,7 @@ export const contentRegistry = [
       "friend loan payment tracker",
       "family loan payment tracker",
     ],
-    updated: "2026-10-27",
+    updated: "2026-12-01",
     status: "live",
     priority: "core",
     primaryCta: "Create an ongoing loan record in You Owe Me",
@@ -3479,12 +3479,12 @@ export const contentRegistry = [
       placement: "after-tool-result",
       template: "custom",
       heading: "Choose the next step that matches the record",
-      intro: "Use a focused browser tool or guide when the next job is confirmation, communication, or reconstruction. Use the ongoing workflow when future payments and changes need to stay connected.",
+      intro: "Confirm a payment, write a follow-up, or choose a record for later changes.",
       steps: [
         {
           label: "Confirmation",
           title: "You need to confirm one payment",
-          description: "Create a clear repayment confirmation with the amount paid, what remains, and an optional note.",
+          description: "Record the amount paid and what remains.",
           href: "/tools/repayment-receipt-generator/",
           type: "tool",
           intent: "confirm_payment",
@@ -3494,7 +3494,7 @@ export const contentRegistry = [
         {
           label: "Communication",
           title: "A partial payment changed the conversation",
-          description: "Use calm wording to confirm what was paid, what remains, and what happens next.",
+          description: "Acknowledge a partial payment and discuss what comes next.",
           href: "/blog/how-to-follow-up-after-a-partial-repayment/",
           type: "guide",
           intent: "handle_partial_repayment",
@@ -3504,7 +3504,7 @@ export const contentRegistry = [
         {
           label: "Mixed history",
           title: "The record includes other expenses too",
-          description: "Reconstruct expenses and repayments across the whole relationship instead of keeping one loan separate.",
+          description: "Calculate expenses and repayments across the relationship.",
           href: "/tools/running-balance-calculator/",
           type: "tool",
           intent: "calculate_running_balance",
@@ -3514,7 +3514,7 @@ export const contentRegistry = [
         {
           label: "Ongoing record",
           title: "The loan will keep changing",
-          description: "See how You Owe Me keeps future payments, reminders, corrections, and plan changes connected to the same named loan.",
+          description: "Keep later payments and plan changes with the same named loan.",
           href: "/solutions/personal-loan-repayment-tracker/",
           type: "solution",
           intent: "track_ongoing_balance",

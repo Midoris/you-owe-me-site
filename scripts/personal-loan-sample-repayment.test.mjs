@@ -33,13 +33,15 @@ function runtime(saved) {
     node.focus = () => { document.activeElement = node; };
     node.scrollIntoView = () => {};
     node.reset = () => node.querySelectorAll('input, select').forEach(input => { delete input._value; });
+    node.showModal = () => { node.open = true; };
+    node.close = () => { node.open = false; };
   };
   [document, ...document.querySelectorAll('*')].forEach(decorate);
   document.getElementById = id => document.querySelector('#' + id);
   const create = document.createElement;
   document.createElement = tag => { const node = create(tag); decorate(node); return node; };
   const context = vm.createContext({ document, location: { hash: '#worked-example' },
-    addEventListener() {}, matchMedia: () => ({ matches: true }),
+    addEventListener() {}, matchMedia: () => ({ matches: true }), confirm: () => true,
     localStorage: { getItem: key => storage.get(key) || null,
       setItem: (key, value) => { storage.set(key, value); writes.push([key, value]); },
       removeItem: key => storage.delete(key) },

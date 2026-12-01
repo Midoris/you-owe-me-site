@@ -163,3 +163,17 @@ test('the running balance article handoff logs only its exact approved location 
     {name: 'uomi_web_iphone_qr_viewed', params: {cta_location: 'running_balance_article_iphone_handoff'}},
   ]);
 });
+
+test('the personal loan tracker handoff discards private record fields and permits only the exact location', () => {
+  const eventTarget = createEventTarget(), logged = [];
+  bindIphoneHandoffAnalytics({eventTarget, trackEvent: (name, params) => logged.push({name, params})});
+  for (const event of [IPHONE_HANDOFF_OFFER_VIEWED_EVENT, IPHONE_HANDOFF_REQUESTED_EVENT, IPHONE_QR_VIEWED_EVENT]) {
+    eventTarget.emit(event, {cta_location: 'personal_loan_tracker_iphone_handoff', amount: 850, note: 'Synthetic private note', name: 'Private person', repayments: [150,300], loan: 'Private loan', event_name: 'caller-controlled'});
+  }
+  eventTarget.emit(IPHONE_QR_VIEWED_EVENT, {cta_location: 'personal_loan_tracker_iphone_handoff_unapproved'});
+  assert.deepEqual(logged, [
+    {name: 'uomi_web_iphone_handoff_offer_viewed', params: {cta_location: 'personal_loan_tracker_iphone_handoff'}},
+    {name: 'uomi_web_iphone_handoff_requested', params: {cta_location: 'personal_loan_tracker_iphone_handoff'}},
+    {name: 'uomi_web_iphone_qr_viewed', params: {cta_location: 'personal_loan_tracker_iphone_handoff'}},
+  ]);
+});

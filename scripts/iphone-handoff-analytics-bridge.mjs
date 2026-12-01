@@ -44,6 +44,7 @@ const LOCATION_VALUES = new Set([
   "payback_request_iphone_handoff",
   "family_help_iphone_handoff",
   "running_balance_article_iphone_handoff",
+  "personal_loan_tracker_iphone_handoff",
 ]);
 
 const FIREBASE_EVENTS = {
