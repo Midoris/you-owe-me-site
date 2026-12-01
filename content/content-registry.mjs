@@ -1811,7 +1811,7 @@ export const contentRegistry = [
     relatedSolutions: ["/solutions/app-to-track-money-owed/", "/solutions/temporary-financial-support-tracker/", "/solutions/debt-repayment-tracker/"],
     appStoreCpp: "general",
     tags: ["personal-loan", "loan-repayment", "repayment-plan", "friends-and-family", "family-loan-tracker", "friend-loan-tracker", "loan-payment-history", "remaining-loan-balance", "partial-payment", "extra-payment", "loan-already-in-progress", "projected-payoff", "money-between-people"],
-    updated: "2026-10-27",
+    updated: "2026-12-01",
     status: "live",
     priority: "core",
     primaryCta: "Track a personal loan in You Owe Me",
@@ -1822,12 +1822,12 @@ export const contentRegistry = [
       placement: "before-final-cta",
       template: "custom",
       heading: "Choose the next step that matches the problem",
-      intro: "Start with the part that is unclear now. Move to an ongoing app record only when the loan will continue changing.",
+      intro: "Plan a schedule, check earlier payments, or clarify whether repayment was agreed.",
       steps: [
         {
           label: "Schedule",
           title: "The amount is agreed, but the schedule is not",
-          description: "Compare payment amounts, payoff dates, and installment counts without creating an ongoing record.",
+          description: "Compare payment amounts, dates, and installment counts.",
           href: "/tools/payment-plan-calculator/",
           type: "tool",
           intent: "plan_repayment",
@@ -1837,7 +1837,7 @@ export const contentRegistry = [
         {
           label: "Current balance",
           title: "Earlier repayments already happened",
-          description: "Enter the payments you know and calculate the amount that should remain.",
+          description: "Check the remaining balance from the payments you know.",
           href: "/tools/partial-repayment-calculator/",
           type: "tool",
           intent: "handle_partial_repayment",
@@ -1847,7 +1847,7 @@ export const contentRegistry = [
         {
           label: "Expectation",
           title: "It is unclear whether repayment was agreed",
-          description: "Clarify the difference between a gift, temporary help, and money that was expected to be repaid.",
+          description: "Clarify whether the money was a gift, help, or an agreed loan.",
           href: "/blog/how-to-clarify-if-money-was-a-gift-or-a-loan/",
           type: "guide",
           intent: "create_record",
@@ -1857,7 +1857,7 @@ export const contentRegistry = [
         {
           label: "Ongoing record",
           title: "The loan and payments will continue",
-          description: "Use You Owe Me when payments, reminders, corrections, and plan changes should stay connected to the same loan.",
+          description: "Keep actual payments and plan changes connected to the same loan.",
           href: "app-store:self",
           type: "app",
           intent: "download_app",

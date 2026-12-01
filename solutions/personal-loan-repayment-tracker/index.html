@@ -1,9 +1,9 @@
 <!DOCTYPE HTML>
-<html lang="en">
+<html lang="en" class="loan-solution-editorial-document">
   <head>
     <title>Personal Loan Repayment Tracker for Friends &amp; Family | You Owe Me</title>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="apple-itunes-app" content="app-id=1147058670, affiliate-data=pt=117888502&amp;ct=website_smart_banner" />
     <meta name="robots" content="index, follow" />
 
@@ -41,7 +41,7 @@
       "description": "Keep each personal loan and its real repayments clear. Follow the balance and plan, then see upcoming payments across loans with Loan Outlook on iPhone.",
       "url": "https://you-owe-me.com/solutions/personal-loan-repayment-tracker/",
       "isPartOf": "https://you-owe-me.com/solutions/",
-      "dateModified": "2026-10-27",
+      "dateModified": "2026-12-01",
       "publisher": {
         "@type": "Organization",
         "name": "You Owe Me"
@@ -85,7 +85,7 @@
     <link rel="stylesheet" href="../../styles/solutions.css" />
     <link rel="stylesheet" href="../../styles/solution-detail.css" />
     <link rel="stylesheet" href="../../styles/best-next-step.css" />
-    <link rel="stylesheet" href="../../styles/personal-loan-repayment-tracker.css?v=sample-repayment-20261130-1" />
+    <link rel="stylesheet" href="../../styles/personal-loan-repayment-tracker.css?v=editorial20261201-20" />
     <link rel="stylesheet" href="/styles/app-language-support.css" />
     <link rel="stylesheet" href="../../styles/iphone-handoff.css?v=iphone-handoff-phase-d-20260914-1" />
       <link rel="stylesheet" href="/styles/loan-import-entry.css?v=20260925-mobile-layout-1" />
@@ -121,47 +121,101 @@
 
           <section class="plrt-hero" aria-labelledby="page-title">
             <div class="plrt-hero__content">
-              <p class="plrt-eyebrow">Personal loan repayment tracker for people you know</p>
+              <p class="plrt-eyebrow">For loans between people you know</p>
               <header class="major">
                 <h1 id="page-title">Track a Personal Loan and Keep the Repayment Plan Current</h1>
               </header>
-              <p class="plrt-hero__answer">Create a named loan, choose a realistic way to repay it, and record what actually happens.</p>
+              <p class="plrt-hero__answer">Keep a personal loan, its repayment plan, and actual payments together.</p>
               <div class="plrt-actions">
                 <a class="lt-appStoreBtn" href="https://apps.apple.com/us/app/loan-tracker-you-owe-me/id1147058670?pt=117888502&amp;ct=website_cta&amp;mt=8" aria-label="Download You Owe Me on the App Store">
                   <span class="sr-only">Download You Owe Me on the App Store</span>
+                  <span class="plrt-desktop-store-label" aria-hidden="true">App Store details</span>
                   <img src="https://tools.applemediaservices.com/api/badges/download-on-the-app-store/black/en-us?size=250x83" alt="Download You Owe Me on the App Store" width="250" height="83" />
                 </a>
                 <a class="plrt-button plrt-button--secondary" href="/tools/personal-loan-payment-tracker/#worked-example">See a sample repayment</a>
               </div>
-              <p class="plrt-qualifier">You Owe Me keeps the remaining balance, next payment, reminder, and projected payoff current after partial, extra, early, or late payments—whether you lent the money or borrowed it.</p>
-              <p class="plrt-qualifier">For personal loans between friends, family members, partners, or roommates—not bank loans or automatic payment collection.</p>
-              <p class="plrt-qualifier">Repaying a bank, credit union, vehicle-finance provider, or another formal lender? Use the <a href="/solutions/debt-repayment-tracker/">Debt Repayment Tracker</a> for a manual working record that is reconciled with official lender statements.</p>
+              <p class="plrt-qualifier">Record payments after they happen to update the balance and plan. You make payments separately.</p>
+
               <div data-app-language-support-anchor hidden></div>
               <p class="plrt-qualifier"><a href="#loan-example">See how the plan stays current</a> in the illustrated example below.</p>
               <p class="loan-import-hero-link"><a href="#loan-import-offer">Already tracking this loan? See import options</a></p>
-              <p class="plrt-support-line">One active repayment plan is available free. iPhone app.</p>
+              <p class="plrt-support-line">One active repayment plan free. For iPhone and iPad; in-app purchases available.</p>
             </div>
             <figure class="plrt-hero__visual">
-              <img src="../../images/shared/app-screenshots/EN_AppStore_Separate_Loan_Records.webp" alt="You Owe Me Loans screen showing a laptop loan with its remaining balance, active repayment plan, and next payment." width="1290" height="2796" fetchpriority="high" />
+              <img src="../../images/shared/app-screenshots/EN_AppStore_Separate_Loan_Records.webp" alt="You Owe Me Loans list showing separate balances, a repayment plan, and a settled loan." width="1290" height="2796" fetchpriority="high" />
+              <figcaption>App screen with separate sample data.</figcaption>
             </figure>
           </section>
 
+          <section class="plrt-section plrt-section--artifact plrt-record-once" id="loan-example" aria-labelledby="demo-heading">
+            <div class="plrt-record-once__grid">
+              <div class="plrt-record-once__copy">
+                <p class="plrt-eyebrow">Fictional payment example</p>
+                <h2 id="demo-heading">Record the payment.<br>Keep the loan current.</h2>
+                <p>Record a payment you made or received. You Owe Me updates the loan, plan and enabled reminder together.</p>
+              </div>
+              <div class="plrt-record-once__connected" role="group" aria-label="One recorded payment and its connected updates">
+                <div class="plrt-record-once__event">
+                  <span>You recorded a payment</span>
+                  <strong>$150 received</strong>
+                </div>
+                <p class="plrt-record-once__loan">Laptop loan &middot; $200 monthly installment</p>
+                <dl class="plrt-record-once__results">
+                  <div><dt>Whole loan left<span>From $1,200</span></dt><dd>$1,050</dd></div>
+                  <div><dt>Unpaid installment</dt><dd>$50</dd></div>
+                  <div><dt>Enabled plan reminder</dt><dd>$50<span>Due 1 November</span></dd></div>
+                </dl>
+              </div>
+              <div class="plrt-record-once__handoff">
+                <div class="iphone-handoff plrt-record-once__qr" data-iphone-handoff data-iphone-handoff-mode="visible" data-cta-location="personal_loan_example_iphone_handoff" data-iphone-handoff-replaces="personal-loan-solution-primary-download" aria-label="Get You Owe Me on your iPhone" hidden>
+                  <div class="iphone-handoff__visible-layout">
+                    <img class="iphone-handoff__qr" data-iphone-handoff-qr src="/images/shared/iphone-handoff/home.png" width="408" height="408" alt="QR code to open You Owe Me on the App Store." loading="eager" />
+                    <div class="iphone-handoff__visible-copy">
+                      <p class="iphone-handoff__instruction" data-iphone-handoff-instruction>Scan with your iPhone camera.</p>
+                      <a class="iphone-handoff__fallback" href="https://apps.apple.com/us/app/loan-tracker-you-owe-me/id1147058670?pt=117888502&amp;ct=website_cta&amp;mt=8">View app details on the App Store</a>
+                    </div>
+                  </div>
+                </div>
+                <div class="plrt-record-once__download">
+                  <a id="personal-loan-solution-primary-download" data-iphone-handoff-replaceable class="lt-appStoreBtn" href="https://apps.apple.com/us/app/loan-tracker-you-owe-me/id1147058670?pt=117888502&amp;ct=website_cta&amp;mt=8" aria-label="Download You Owe Me on the App Store" data-track-location="personal_loan_example_app_store">
+                    <span class="sr-only">Download You Owe Me on the App Store</span>
+                    <img src="https://tools.applemediaservices.com/api/badges/download-on-the-app-store/black/en-us?size=250x83" alt="Download You Owe Me on the App Store" width="250" height="83" loading="lazy" />
+                  </a>
+                </div>
+              </div>
+            </div>
+            <p class="plrt-support-line plrt-editorial-price">One active repayment plan free. For iPhone and iPad; in-app purchases available. Browser calculations are separate from the app. Payments happen separately.</p>
+            <p class="plrt-record-once__context">Fictional example &middot; USD &middot; No interest &middot; As of 1 Nov 2026</p>
+            <details class="plrt-editorial-details"><summary>After another payment or additional borrowing</summary>
+<div class="plrt-record-once__continuation">
+              <h3>When more happens</h3>
+              <ul role="list">
+                <li><strong>Jordan later pays $300.</strong> The unpaid $50 is completed, $200 covers the next installment, and $50 moves forward. The whole loan has $750 left.</li>
+                <li><strong>Another $100 is borrowed.</strong> The balance becomes $850. Earlier payments stay in history; the future schedule, enabled reminder, and projected payoff recalculate.</li>
+              </ul>
+            </div>
+          </details>
+            <p class="plrt-record-once__tools"><a href="/tools/personal-loan-payment-tracker/#worked-example">Try a worked example</a> in the browser: load fictional payments, then add one repayment and see the balance change. This browser calculation does not set app reminders. Or <a href="/tools/payment-plan-calculator/">create a one-time plan</a>.</p>
+          </section>
+
           <section class="plrt-section" aria-labelledby="loan-fit-heading">
-            <h2 id="loan-fit-heading">Is this the kind of loan you need to track?</h2>
-            <p>This page is for one identifiable personal loan that will be repaid over time. The arrangement can be informal, but repayment should already be understood.</p>
+            <h2 id="loan-fit-heading">A record for lending or borrowing</h2>
+            <p>Use a named record for a personal loan where repayment is understood. A request for money is not a loan or an agreement.</p>
             <div class="plrt-role-grid">
               <article class="plrt-card">
                 <p class="plrt-card__eyebrow">Lender view</p>
                 <h3>Someone is repaying me</h3>
-                <p>I lent one meaningful amount and expect repayment over time. I need to see what has actually been paid, what remains, what is needed next, and when a calm follow-up may be appropriate.</p>
+                <p>Record what you received, see what remains, and follow the agreed next payment.</p>
 </article>
               <article class="plrt-card">
                 <p class="plrt-card__eyebrow">Borrower view</p>
                 <h3>I am repaying someone</h3>
-                <p>I borrowed one meaningful amount and want to keep my progress clear. I need to record what I actually paid, see what remains, and communicate the next step responsibly.</p>
+                <p>Record what you paid and keep the remaining balance and next step clear.</p>
               </article>
             </div>
-            <aside class="plrt-routing" aria-labelledby="simpler-route-heading">
+            <details class="plrt-editorial-details"><summary>When another route fits</summary>
+              <p class="plrt-qualifier">Repaying a bank, credit union, vehicle-finance provider, or another formal lender? Use the <a href="/solutions/debt-repayment-tracker/">Debt Repayment Tracker</a> for a manual working record that is reconciled with official lender statements.</p>
+<aside class="plrt-routing" aria-labelledby="simpler-route-heading">
               <h3 id="simpler-route-heading">Use a simpler route when…</h3>
               <ul>
                 <li>Repayment was never clearly agreed. <a href="/blog/how-to-clarify-if-money-was-a-gift-or-a-loan/">Clarify whether it was a gift or a loan</a> first.</li>
@@ -170,6 +224,7 @@
                 <li>Several known repayments already happened and you only need the current remainder. <a href="/tools/partial-repayment-calculator/">Calculate what remains after known payments</a>.</li>
               </ul>
             </aside>
+            </details>
             <p class="plrt-concept-line">Loans organize what is owed. Repayment plans organize how it gets paid back.</p>
           </section>
 
@@ -193,64 +248,20 @@
           </div>
           <!-- loan-import-offer:end -->
 
-          <section class="plrt-section plrt-section--artifact plrt-record-once" id="loan-example" aria-labelledby="demo-heading">
-            <div class="plrt-record-once__grid">
-              <div class="plrt-record-once__copy">
-                <p class="plrt-eyebrow">Repayments in real life</p>
-                <h2 id="demo-heading">Record the payment.<br>Keep the loan current.</h2>
-                <p>Log what you actually received. You Owe Me updates the loan, plan and enabled reminder together.</p>
-              </div>
-              <div class="plrt-record-once__connected" role="group" aria-label="One recorded payment and its connected updates">
-                <div class="plrt-record-once__event">
-                  <span>You recorded a payment</span>
-                  <strong>$150 received</strong>
-                </div>
-                <p class="plrt-record-once__loan">Laptop loan &middot; $200 monthly installment</p>
-                <dl class="plrt-record-once__results">
-                  <div><dt>Whole loan left<span>From $1,200</span></dt><dd>$1,050</dd></div>
-                  <div><dt>Unpaid installment</dt><dd>$50</dd></div>
-                  <div><dt>Enabled plan reminder</dt><dd>$50<span>Due 1 November</span></dd></div>
-                </dl>
-              </div>
-              <div class="plrt-record-once__handoff">
-                <div class="iphone-handoff plrt-record-once__qr" data-iphone-handoff data-iphone-handoff-mode="visible" data-cta-location="personal_loan_example_iphone_handoff" aria-label="Get You Owe Me on your iPhone" hidden>
-                  <img class="iphone-handoff__qr" data-iphone-handoff-qr src="/images/shared/iphone-handoff/home.png" width="408" height="408" alt="QR code to open You Owe Me on the App Store." loading="eager" />
-                  <p data-iphone-handoff-instruction>Scan with your iPhone camera.</p>
-                </div>
-                <div class="plrt-record-once__download">
-                  <a class="lt-appStoreBtn" href="https://apps.apple.com/us/app/loan-tracker-you-owe-me/id1147058670?pt=117888502&amp;ct=website_cta&amp;mt=8" aria-label="Download You Owe Me on the App Store" data-track-location="personal_loan_example_app_store">
-                    <span class="sr-only">Download You Owe Me on the App Store</span>
-                    <img src="https://tools.applemediaservices.com/api/badges/download-on-the-app-store/black/en-us?size=250x83" alt="Download You Owe Me on the App Store" width="250" height="83" loading="lazy" />
-                  </a>
-                  <p>One active repayment plan free.</p>
-                </div>
-              </div>
-            </div>
-            <p class="plrt-record-once__context">Fictional example &middot; USD &middot; No interest &middot; As of 1 Nov 2026</p>
-            <div class="plrt-record-once__continuation">
-              <h3>When more happens</h3>
-              <ul role="list">
-                <li><strong>Jordan later pays $300.</strong> The unpaid $50 is completed, $200 covers the next installment, and $50 moves forward. The whole loan has $750 left.</li>
-                <li><strong>Another $100 is borrowed.</strong> The balance becomes $850. Earlier payments stay in history; the future schedule, enabled reminder, and projected payoff recalculate.</li>
-              </ul>
-            </div>
-            <p class="plrt-record-once__tools"><a href="/tools/personal-loan-payment-tracker/#worked-example">Try a worked example</a> in the browser: load fictional payments, then add one repayment and see the balance change. This browser calculation does not set app reminders. Or <a href="/tools/payment-plan-calculator/">create a one-time plan</a>.</p>
-          </section>
-
           <section class="plrt-section plrt-media-section" aria-labelledby="separate-loans-heading">
             <div class="plrt-media-section__copy">
               <h2 id="separate-loans-heading">Keep every loan clear and separate</h2>
               <p>Give each real-world loan its own name, balance, history, status, and optional repayment plan. You can keep “Laptop purchase” separate from “Moving deposit” without losing the complete balance with the person.</p>
-              <p class="plrt-concept-line">Loans organize what is owed. Repayment plans organize how it gets paid back.</p>
+
               <section class="plrt-mini-record" aria-labelledby="two-loans-heading">
-                <h3 id="two-loans-heading">After the first payment: two loans, one total</h3>
+                <h3 id="two-loans-heading">After the first payment: two USD loans, one total</h3>
                 <dl>
                   <div><dt>Laptop purchase —</dt><dd>$1,050 remaining</dd></div>
                   <div><dt>Moving deposit —</dt><dd>$400 remaining</dd></div>
                   <div class="plrt-mini-record__total"><dt>Overall balance with Jordan —</dt><dd>$1,450</dd></div>
                 </dl>
               </section>
-              <p>Each loan can keep its own currency, start date, note, visual identity, updates, interest context, and settled state. Every loan update still contributes to the person’s overall balance, so the detail stays precise without hiding the full picture.</p>
+              <p>Each loan can keep its currency, start date, notes, interest context and settled state. The example shown here uses USD for both loans.</p>
               <p class="plrt-support-copy">Need one balance for mixed IOUs, shared costs, and repayments instead? See how You Owe Me <a href="/solutions/app-to-track-money-owed/">tracks money owed between two people</a>.</p>
             </div>
             <div class="plrt-relationship-map" role="group" aria-label="After the first $150 payment: the $1,050 laptop loan and $400 moving deposit total $1,450 with Jordan.">
@@ -279,7 +290,7 @@
 
           <section class="plrt-section" aria-labelledby="loan-outlook-heading">
             <h2 id="loan-outlook-heading">See what is coming up across your loans</h2>
-            <p>Separate records help you understand each loan. <a href="/features/#loan-outlook">Loan Outlook</a> brings their recorded payment dates together, so you can see what you need to pay and what you expect back this week, this month, or over a date range you choose.</p>
+            <p><a href="/features/#loan-outlook">Loan Outlook</a> brings recorded payment dates together. See what you need to pay and expect back this week, this month, or over a date range you choose.</p>
             <p>Review the open loans in your selected Space or local records, or focus on one person&rsquo;s loans. Overdue amounts stay separate from upcoming repayments, and balances with no agreed payment date have their own place. Totals stay in each currency.</p>
             <p>When a payment happens, record it against the loan. Outlook follows the same loan history and repayment plans you already maintain.</p>
           </section>
@@ -292,39 +303,41 @@
             <div class="plrt-plan-section__grid">
               <div>
                 <div class="plrt-option-grid">
-                  <article class="plrt-card"><h3>Compare options</h3><p>See a lower payment, a balanced option, and a faster payoff. Each option shows the regular payment, number of payments, and projected payoff.</p></article>
-                  <article class="plrt-card"><h3>Choose a payment amount</h3><p>Enter what can realistically be paid each week, every two weeks, or month. The app calculates the number of payments and projected payoff.</p></article>
-                  <article class="plrt-card"><h3>Choose a payoff date</h3><p>Choose when the loan should be finished. The app calculates the regular payment needed at the selected frequency.</p></article>
-                  <article class="plrt-card"><h3>Choose the number of payments</h3><p>Choose how many installments the arrangement should have. The app calculates the regular payment amount.</p></article>
+                  <article class="plrt-card"><h3>Compare options</h3><p>Compare a lower payment, a balanced option and a faster payoff, with the payment count and projected end date.</p></article>
+                  <article class="plrt-card"><h3>Choose a payment amount</h3><p>Set the regular amount; the app calculates the payment count and projected payoff.</p></article>
+                  <article class="plrt-card"><h3>Choose a payoff date</h3><p>Set a target end date to calculate the regular payment at your chosen frequency.</p></article>
+                  <article class="plrt-card"><h3>Choose the number of payments</h3><p>Set the installment count to calculate the regular amount.</p></article>
                 </div>
+                <details class="plrt-editorial-details"><summary>Plan options and assumptions</summary>
                 <p class="plrt-support-copy">Before you save, the projection can show the regular payment, number of payments, final payment, projected payoff, projected interest, and total repayment.</p>
                 <p class="plrt-support-copy">Choose weekly, every two weeks, or monthly payments and set the first payment date.</p>
                 <p class="plrt-support-copy">If interest terms have already been agreed, the plan can use no new interest, one fixed total amount, or reducing-balance annual interest. You Owe Me records and calculates the chosen terms; it does not advise whether interest should be charged.</p>
                 <p class="plrt-tool-cta"><a class="plrt-button plrt-button--secondary" href="/tools/payment-plan-calculator/">Create a one-time repayment plan</a><span>Use the free calculator when you only need the initial schedule and do not need ongoing payment history or reminders.</span></p>
                 <p class="plrt-support-copy">Need to agree on the schedule before tracking it? See <a href="/blog/how-to-suggest-a-repayment-plan-to-someone-who-owes-you-money/">how to suggest a repayment plan</a> without making the conversation confrontational.</p>
                 <p class="plrt-support-copy">Prefer to start manually? Use the <a href="/blog/how-to-track-a-personal-loan-between-friends-or-family/">personal-loan tracking guide</a> and copyable record before deciding whether an ongoing app record is necessary.</p>
+                </details>
               </div>
               <figure class="plrt-product-visual plrt-product-visual--plan">
                 <img src="../../images/shared/app-screenshots/EN_AppStore_Choose_a_Payback_Plan.webp" alt="Lower, Balanced, and Faster repayment options for a personal loan in You Owe Me." width="1290" height="2796" loading="lazy" decoding="async" />
-              </figure>
+                <figcaption>App screen with separate sample data.</figcaption>
+            </figure>
             </div>
           </section>
 
           <section class="plrt-section" aria-labelledby="same-record-heading">
             <h2 id="same-record-heading">The loan and the plan use the same record</h2>
-            <p>Every repayment is saved as a real update to the loan. The remaining loan balance and the repayment-plan progress therefore come from the same financial history—not two separate numbers that can silently drift apart.</p>
+            <p>The remaining loan balance and plan progress use the same recorded payment history.</p>
             <div class="plrt-proof-grid">
               <article class="plrt-card"><h3>Record the real payment</h3><p>Add a payment from the plan, the loan, or the normal entry flow after selecting that loan. The real entry updates what remains.</p></article>
               <article class="plrt-card"><h3>Reconcile corrections</h3><p>If a relevant payment is edited or deleted, the app rebuilds the plan from the updated loan history instead of leaving stale progress behind.</p></article>
               <article class="plrt-card"><h3>Preserve what happened</h3><p>Changing or ending a plan does not delete the loan or its real payments. Earlier plan versions and completed history remain understandable.</p></article>
             </div>
-            <p class="plrt-emphasis">History stays honest. The future stays current.</p>
           </section>
 
           <section class="plrt-section plrt-reminder-section" aria-labelledby="reminder-heading">
             <div class="plrt-reminder-section__copy">
               <h2 id="reminder-heading">A reminder that follows the real next payment</h2>
-              <p>With plan reminders enabled, You Owe Me follows the next unpaid installment, its remaining amount, and original due date after a partial, full, or extra payment.</p>
+              <p>With reminders enabled, the reminder follows the next unpaid installment’s remaining amount and due date as payments are recorded.</p>
               <p>In the <a href="#loan-example">example above</a>, the enabled plan reminder follows the unpaid $50 and its original 1 November due date.</p>
               <p>The reminder also understands who should act. If you borrowed the money, it reminds you to make the payment. If you lent the money, it reminds you that a payment is expected.</p>
               <p>A payment can be recorded from the reminder flow. That real entry updates the loan, the schedule, and the following reminder.</p>
@@ -334,7 +347,9 @@
           <section class="plrt-section" aria-labelledby="in-progress-heading">
             <h2 id="in-progress-heading">Already partway through the loan? Start from what is true today</h2>
             <p>You do not need to invent every earlier transaction or rebuild the arrangement from memory. Begin with the amount that is definitely still owed now.</p>
-            <div class="plrt-table-wrap">
+            <details class="plrt-editorial-details"><summary>What to record for a loan already in progress</summary>
+<div class="plrt-table-wrap" role="region" aria-label="Starting an existing loan" tabindex="0">
+              <p class="plrt-editorial-table-hint">If needed, scroll horizontally to read all columns.</p>
               <table class="plrt-table plrt-table--compact">
                 <caption>Questions to start an already-in-progress loan from what is true today</caption>
                 <thead><tr><th scope="col">Question</th><th scope="col">What to record</th></tr></thead>
@@ -347,6 +362,7 @@
                 </tbody>
               </table>
             </div>
+          </details>
             <aside class="plrt-rule-callout">The remaining balance is the live amount. “Paid before tracking” provides context and must not reduce that balance a second time.</aside>
             <p>You Owe Me can distinguish what was paid before tracking, what has been paid since tracking began, and what remains now—without creating invented historical entries.</p>
             <p>Still working out the current starting balance? <a href="/tools/partial-repayment-calculator/">Calculate what remains after known payments</a>.</p>
@@ -355,7 +371,8 @@
           <section class="plrt-section plrt-media-section" aria-labelledby="timeline-heading">
             <div class="plrt-media-section__copy">
               <h2 id="timeline-heading">See the loan inside the whole financial relationship</h2>
-              <p>The loan detail answers what is happening with this particular loan. The Timeline shows what has happened between you and the person—and what may need attention now.</p>
+              <p>See the loan alongside payments, plan changes, follow-ups and shared records with that person.</p>
+              <details class="plrt-editorial-details"><summary>Events and next steps in Timeline</summary>
               <p>The Timeline can bring together:</p>
               <ul class="plrt-bullet-list">
                 <li>A named loan starting or settling</li>
@@ -368,15 +385,18 @@
               </ul>
               <p>A plan-linked payment keeps its loan name and amount instead of appearing as an unexplained transaction. When something needs attention, the Timeline can open the exact plan or the appropriate communication action.</p>
               <p>When no action is needed, the Timeline can say that too. Guidance should reduce uncertainty, not create pressure for its own sake.</p>
+              </details>
             </div>
             <figure class="plrt-product-visual">
-              <img src="../../images/shared/app-screenshots/relationship-timeline.webp" alt="Borrower Timeline showing a named loan payment and the next repayment-plan action." width="1290" height="2796" loading="lazy" decoding="async" />
+              <img src="../../images/shared/app-screenshots/relationship-timeline.webp" alt="You Owe Me Timeline with Alex showing a loan start, group payback, follow-up, and shared statement." width="1290" height="2796" loading="lazy" decoding="async" />
+              <figcaption>App screen with separate sample data.</figcaption>
             </figure>
           </section>
 
           <section class="plrt-section" aria-labelledby="share-heading">
             <h2 id="share-heading">Share the current understanding clearly</h2>
             <p>Create a focused PDF loan record and choose whether to include the active or completed repayment-plan summary.</p>
+            <details class="plrt-editorial-details"><summary>What the PDF can include</summary>
             <p>The PDF can include:</p>
             <ul class="plrt-bullet-list">
               <li>The loan name and people involved</li>
@@ -389,14 +409,17 @@
               <li>The current projected payoff</li>
               <li>Relevant interest and plan status</li>
             </ul>
+            </details>
             <p>Use it to confirm the current understanding, keep a personal copy, or share clearer context than a screenshot or chat message.</p>
             <p class="plrt-boundary-note">The PDF is a shareable loan record. It is not a binding contract or a regulated bank statement.</p>
           </section>
 
-          <section class="plrt-section" aria-labelledby="method-heading">
+          <details class="plrt-editorial-details"><summary>Compare the app with simpler methods</summary>
+<section class="plrt-section" aria-labelledby="method-heading">
             <h2 id="method-heading">Use the lightest method that will stay accurate</h2>
             <p>You do not need an app for every informal loan. Choose the simplest method that will still be clear after the next real payment.</p>
-            <div class="plrt-table-wrap">
+            <div class="plrt-table-wrap" role="region" aria-label="Choosing a tracking method" tabindex="0">
+              <p class="plrt-editorial-table-hint">If needed, scroll horizontally to read all columns.</p>
               <table class="plrt-table plrt-table--compact">
                 <caption>Choose the lightest method that will stay accurate</caption>
                 <thead><tr><th scope="col">Situation</th><th scope="col">Best fit</th></tr></thead>
@@ -410,8 +433,10 @@
               </table>
             </div>
           </section>
+          </details>
 
-          <section class="plrt-section" aria-labelledby="boundaries-heading">
+          <details class="plrt-editorial-details"><summary>What the app can and cannot do</summary>
+<section class="plrt-section" aria-labelledby="boundaries-heading">
             <h2 id="boundaries-heading">A record and planning tool—not a lender or payment service</h2>
             <p>You Owe Me helps one person keep a clear record, plan repayments, follow progress, and communicate the current understanding.</p>
             <div class="plrt-boundary-grid">
@@ -420,33 +445,34 @@
             </div>
             <p class="plrt-emphasis">The app records and plans. The people involved still make the decisions and payments themselves.</p>
           </section>
+          </details>
 
           <!-- best-next-step:start -->
 <!-- Generated by scripts/build-best-next-steps.mjs. Edit content/content-registry.mjs instead. -->
 <section class="best-next-step best-next-step--solution best-next-step--custom" aria-labelledby="best-next-step-solutions_personal_loan_repayment_tracker-title" data-module="best-next-step" data-source-page="solutions_personal_loan_repayment_tracker" data-source-cluster="repayments" data-module-variant="solution" data-module-template="custom">
   <p class="best-next-step__eyebrow">Best next step</p>
   <h2 id="best-next-step-solutions_personal_loan_repayment_tracker-title">Choose the next step that matches the problem</h2>
-  <p class="best-next-step__intro">Start with the part that is unclear now. Move to an ongoing app record only when the loan will continue changing.</p>
+  <p class="best-next-step__intro">Plan a schedule, check earlier payments, or clarify whether repayment was agreed.</p>
   <div class="best-next-step__grid">
     <a class="best-next-step__card" href="/tools/payment-plan-calculator/" data-module="best-next-step" data-track-event="best_next_step_click" data-track-location="solutions_personal_loan_repayment_tracker_best_next_step_1" data-source-page="solutions_personal_loan_repayment_tracker" data-source-cluster="repayments" data-destination-cluster="repayments" data-step-type="tool" data-step-intent="plan_repayment" data-step-destination="/tools/payment-plan-calculator/" data-step-position="1" data-module-variant="solution" data-module-template="custom" data-step-analytics-id="personal_loan_repayment_plan_bns">
       <span class="best-next-step__label">Schedule</span>
       <strong>The amount is agreed, but the schedule is not</strong>
-      <span>Compare payment amounts, payoff dates, and installment counts without creating an ongoing record.</span>
+      <span>Compare payment amounts, dates, and installment counts.</span>
     </a>
     <a class="best-next-step__card" href="/tools/partial-repayment-calculator/" data-module="best-next-step" data-track-event="best_next_step_click" data-track-location="solutions_personal_loan_repayment_tracker_best_next_step_2" data-source-page="solutions_personal_loan_repayment_tracker" data-source-cluster="repayments" data-destination-cluster="repayments" data-step-type="tool" data-step-intent="handle_partial_repayment" data-step-destination="/tools/partial-repayment-calculator/" data-step-position="2" data-module-variant="solution" data-module-template="custom" data-step-analytics-id="personal_loan_repayment_partial_bns">
       <span class="best-next-step__label">Current balance</span>
       <strong>Earlier repayments already happened</strong>
-      <span>Enter the payments you know and calculate the amount that should remain.</span>
+      <span>Check the remaining balance from the payments you know.</span>
     </a>
     <a class="best-next-step__card" href="/blog/how-to-clarify-if-money-was-a-gift-or-a-loan/" data-module="best-next-step" data-track-event="best_next_step_click" data-track-location="solutions_personal_loan_repayment_tracker_best_next_step_3" data-source-page="solutions_personal_loan_repayment_tracker" data-source-cluster="repayments" data-destination-cluster="temporary-support" data-step-type="guide" data-step-intent="create_record" data-step-destination="/blog/how-to-clarify-if-money-was-a-gift-or-a-loan/" data-step-position="3" data-module-variant="solution" data-module-template="custom" data-step-analytics-id="personal_loan_repayment_expectation_bns">
       <span class="best-next-step__label">Expectation</span>
       <strong>It is unclear whether repayment was agreed</strong>
-      <span>Clarify the difference between a gift, temporary help, and money that was expected to be repaid.</span>
+      <span>Clarify whether the money was a gift, help, or an agreed loan.</span>
     </a>
     <a class="best-next-step__card" href="https://apps.apple.com/us/app/loan-tracker-you-owe-me/id1147058670?pt=117888502&amp;ct=website_cta&amp;mt=8" data-module="best-next-step" data-track-location="solutions_personal_loan_repayment_tracker_best_next_step_4" data-source-page="solutions_personal_loan_repayment_tracker" data-source-cluster="repayments" data-destination-cluster="app-store" data-step-type="app" data-step-intent="download_app" data-step-destination="app-store:general" data-step-position="4" data-module-variant="solution" data-module-template="custom" data-step-analytics-id="personal_loan_repayment_app_bns">
       <span class="best-next-step__label">Ongoing record</span>
       <strong>The loan and payments will continue</strong>
-      <span>Use You Owe Me when payments, reminders, corrections, and plan changes should stay connected to the same loan.</span>
+      <span>Keep actual payments and plan changes connected to the same loan.</span>
     </a>
   </div>
 </section>
@@ -454,18 +480,19 @@
 
           <section class="plrt-final" aria-labelledby="final-heading">
             <h2 id="final-heading">Keep the loan clear from the next real payment onward</h2>
-            <p>Use You Owe Me when the record needs to continue: every payment should update the balance, the next reminder should stay relevant, and the full history should remain understandable without rebuilding the plan by hand.</p>
+            <p>Keep actual payments, the remaining balance and the next step in one loan record.</p>
             <div class="plrt-actions">
               <a class="lt-appStoreBtn" href="https://apps.apple.com/us/app/loan-tracker-you-owe-me/id1147058670?pt=117888502&amp;ct=website_cta&amp;mt=8" aria-label="Download You Owe Me on the App Store">
                 <span class="sr-only">Download You Owe Me on the App Store</span>
-                <img src="https://tools.applemediaservices.com/api/badges/download-on-the-app-store/black/en-us?size=250x83" alt="Download You Owe Me on the App Store" loading="lazy" width="250" height="83" />
+                <span class="plrt-desktop-store-label" aria-hidden="true">App Store details</span>
+                  <img src="https://tools.applemediaservices.com/api/badges/download-on-the-app-store/black/en-us?size=250x83" alt="Download You Owe Me on the App Store" loading="lazy" width="250" height="83" />
               </a>
               <a class="plrt-button plrt-button--secondary" href="/tools/payment-plan-calculator/">Create a one-time repayment plan instead</a>
             </div>
             <p class="plrt-support-line">One active repayment plan is available free. iPhone app. The app records and plans; it does not move money.</p>
           </section>
 
-          <p class="lt-pageMeta">Updated <time datetime="2026-10-27">October 27, 2026</time></p>
+          <p class="lt-pageMeta">Updated <time datetime="2026-12-01">December 1, 2026</time></p>
         </article>
       </main>
 
@@ -490,8 +517,8 @@
     </div>
 
     <script src="../../scripts/sales.js?v=kohome20261106"></script>
-    <script type="module" src="../../scripts/analytics.js?v=komoney20261106"></script>
-    <script type="module" src="../../scripts/iphone-handoff.mjs?v=iphone-handoff-phase-d-20260914-1"></script>
+    <script type="module" src="../../scripts/analytics.js?v=editorial20261201-20"></script>
+    <script type="module" src="../../scripts/iphone-handoff.mjs?v=editorial20261201-20"></script>
     <script src="../../assets/js/jquery.min.js"></script>
     <script src="../../assets/js/jquery.scrollex.min.js"></script>
     <script src="../../assets/js/jquery.scrolly.min.js"></script>

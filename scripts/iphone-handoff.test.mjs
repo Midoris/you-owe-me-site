@@ -465,6 +465,58 @@ test("a paired badge with keyboard focus is hidden only after focus leaves it", 
   assert.equal(focused.pairedAnchor.hidden, true);
 });
 
+test("a recorded QR replaces its badge again after desktop → mobile → desktop without another view", () => {
+  const harness = makeVisibleHarness({ complete: true, naturalWidth: 472, paired: true });
+  FakeIntersectionObserver.instances.at(-1).trigger(harness.qr, 1);
+  harness.timers.runAll();
+  assert.deepEqual(harness.events.map(event => event.type), [IPHONE_QR_VIEWED_EVENT]);
+  const observerCount = FakeIntersectionObserver.instances.length;
+
+  harness.queries.get("(min-width: 768px)").change(false);
+  assert.equal(harness.root.hidden, true);
+  assert.equal(harness.pairedAnchor.hidden, false);
+  harness.queries.get("(min-width: 768px)").change(true);
+  assert.equal(harness.root.hidden, false);
+  assert.equal(harness.qr.hidden, false);
+  assert.equal(harness.pairedAnchor.hidden, true, "a previously recorded loaded QR still replaces the badge");
+  assert.equal(FakeIntersectionObserver.instances.length, observerCount, "a recorded view is not registered again");
+  assert.equal(harness.timers.count(), 0);
+  assert.deepEqual(harness.events.map(event => event.type), [IPHONE_QR_VIEWED_EVENT]);
+  assert.deepEqual(harness.events[0].detail, { cta_location: "split_result_iphone_handoff" });
+});
+
+test("reentering desktop after a recorded view preserves a focused restored badge until blur", () => {
+  const harness = makeVisibleHarness({ complete: true, naturalWidth: 472, paired: true });
+  FakeIntersectionObserver.instances.at(-1).trigger(harness.qr, 1);
+  harness.timers.runAll();
+  harness.queries.get("(min-width: 768px)").change(false);
+  harness.documentRef.activeElement = harness.pairedAnchor;
+  harness.queries.get("(min-width: 768px)").change(true);
+  assert.equal(harness.pairedAnchor.hidden, false, "a focused badge must not disappear on desktop reentry");
+  harness.documentRef.activeElement = null;
+  harness.pairedAnchor.dispatch("focusout");
+  assert.equal(harness.pairedAnchor.hidden, true);
+  assert.equal(harness.events.length, 1);
+  assert.equal(FakeIntersectionObserver.instances.length, 1);
+});
+
+test("a QR error after its recorded view keeps the restored badge through desktop reentry", () => {
+  const harness = makeVisibleHarness({ complete: true, naturalWidth: 472, paired: true });
+  FakeIntersectionObserver.instances.at(-1).trigger(harness.qr, 1);
+  harness.timers.runAll();
+  harness.qr.dispatch("error");
+  assert.equal(harness.qr.hidden, true);
+  assert.equal(harness.instruction.hidden, true);
+  assert.equal(harness.pairedAnchor.hidden, false);
+  harness.queries.get("(min-width: 768px)").change(false);
+  harness.queries.get("(min-width: 768px)").change(true);
+  assert.equal(harness.pairedAnchor.hidden, false, "recorded exposure never overrides the failed-image fallback");
+  assert.equal(harness.qr.hidden, true);
+  assert.equal(harness.events.length, 1);
+  assert.equal(FakeIntersectionObserver.instances.length, 1);
+  assert.equal(harness.timers.count(), 0);
+});
+
 test("loss of desktop eligibility returns focus from a visible QR panel to its restored paired badge", () => {
   const harness = makeVisibleHarness({ complete: true, naturalWidth: 472, paired: true });
   harness.documentRef.activeElement = harness.qr;

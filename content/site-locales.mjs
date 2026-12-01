@@ -865,6 +865,9 @@ export const siteLocales = [
       "/blog/how-to-keep-track-of-who-owes-you-money/": {
         "/scripts/analytics.js": "editorial20261201-17",
       },
+      "/solutions/personal-loan-repayment-tracker/": {
+        "/scripts/analytics.js": "editorial20261201-20",
+      },
     },
   },
   { code: "es", label: "Español", home: "/es/", pages: spanishPages, shared: spanishShared, assetVersion: spanishAssetVersion, versionedAssets: spanishVersionedAssets, sectionMarker: "spanish", sectionClass: "site-spanish-section", nextStepComment: "Spanish next steps are authored in this page; the English module builder does not own this block.", registrySkipReason: "Spanish next steps are translated in the public HTML; the English module generator must not overwrite them." },

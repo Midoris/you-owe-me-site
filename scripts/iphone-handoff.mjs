@@ -175,7 +175,11 @@ export function createIphoneHandoff(options = {}) {
   }
 
   function registerVisibleQrWhenLoaded() {
-    if (destroyed || !eligible || qrFailed || lifetimeState.qrRecorded) return;
+    if (destroyed || !eligible || qrFailed) return;
+    if (lifetimeState.qrRecorded) {
+      updatePairedAnchor();
+      return;
+    }
     if (!imageLoaded(qr)) {
       if (qr.complete === true) hideBrokenQr();
       return;

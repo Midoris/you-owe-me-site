@@ -4,7 +4,7 @@ import { execFileSync } from 'node:child_process';
 import vm from 'node:vm';
 import test from 'node:test';
 import { parseStaticPage } from '../tests/helpers/static-dom.mjs';
-import { normalizeReviewedSeoSource } from '../tests/helpers/reviewed-language-copy.mjs';
+import { normalizeReviewedLoanSolutionEditorialSource, normalizeReviewedSeoSource } from '../tests/helpers/reviewed-language-copy.mjs';
 
 const read = file => readFileSync(new URL('../' + file, import.meta.url), 'utf8');
 const solution = read('solutions/personal-loan-repayment-tracker/index.html');
@@ -55,7 +55,7 @@ function runtime(saved) {
 }
 
 test('hero and Record once link to an explicit sample load while preserving static proof and Store attributes', () => {
-  const doc = parseStaticPage(solution), hero = doc.querySelector('.plrt-hero');
+  const doc = parseStaticPage(normalizeReviewedLoanSolutionEditorialSource(solution, 'solutions/personal-loan-repayment-tracker/index.html')), hero = doc.querySelector('.plrt-hero');
   assert.equal(hero.querySelector('.plrt-button').getAttribute('href'), route);
   assert.equal(hero.querySelector('.plrt-button').textContent, 'See a sample repayment');
   const content = hero.querySelector('.plrt-hero__content').children.filter(n => n.tagName !== '#text');
