@@ -3,7 +3,7 @@ import { createHash } from "node:crypto";
 import { readFile } from "node:fs/promises";
 import test from "node:test";
 
-import { normalizeReviewedReminderEditorialSource } from "../tests/helpers/reviewed-language-copy.mjs";
+import { normalizeReviewedReminderEditorialSource, normalizeReviewedPaymentPlanEditorialSource } from "../tests/helpers/reviewed-language-copy.mjs";
 import { sharedAssetVersions } from "../content/site-locales.mjs";
 
 const root = new URL("../", import.meta.url);
@@ -23,7 +23,7 @@ const [
 ] = await Promise.all([
   readFile(new URL("solutions/app-to-track-money-owed/index.html", root), "utf8"),
   readFile(new URL("tools/roommate-bill-split-calculator/index.html", root), "utf8"),
-  readFile(new URL("tools/payment-plan-calculator/index.html", root), "utf8"),
+  readFile(new URL("tools/payment-plan-calculator/index.html", root), "utf8").then(source => normalizeReviewedPaymentPlanEditorialSource(source, "tools/payment-plan-calculator/index.html")),
   readFile(new URL("blog/how-to-remind-someone-they-owe-you-money-politely/index.html", root), "utf8").then(source => normalizeReviewedReminderEditorialSource(source, "blog/how-to-remind-someone-they-owe-you-money-politely/index.html")),
   readFile(new URL("styles/iphone-handoff.css", root), "utf8"),
   readFile(new URL("images/shared/iphone-handoff/manifest.json", root), "utf8"),

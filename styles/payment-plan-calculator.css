@@ -1052,3 +1052,346 @@ body.payment-plan-page #main article.post.featured header.major > h1 {
     min-width: 34rem;
   }
 }
+
+/* English payment-plan tool: compact controls and readable current proposals. */
+html.payment-plan-editorial-document[lang="en"],
+html.payment-plan-editorial-document[lang="en"] body.payment-plan-page {
+  min-width: 0;
+}
+html.payment-plan-editorial-document[lang="en"] body.payment-plan-page {
+  overflow-x: visible;
+  font-size: 16px;
+}
+html.payment-plan-editorial-document[lang="en"] body.payment-plan-page :is(#wrapper, #main, article.post.featured) {
+  min-width: 0;
+  max-width: 100% !important;
+  overflow-x: visible;
+}
+html.payment-plan-editorial-document[lang="en"] body.payment-plan-page #main :is(header.major, h1, h2, h3, h4) {
+  max-width: none;
+  margin-left: 0;
+  margin-right: 0;
+  text-align: left;
+}
+html.payment-plan-editorial-document[lang="en"] body.payment-plan-page #main article.post.featured :is(p, li, td, th) {
+  font-size: max(16px, 1rem);
+  line-height: 1.6;
+}
+html.payment-plan-editorial-document[lang="en"] body.payment-plan-page #main :is(.pp-tool-shell, .pp-form, .pp-fieldset, .pp-field, .pp-output-card, .pp-summary-card, .pp-editorial-product-copy, .pp-app-intro-copy, .pp-app-bridge-copy) {
+  min-width: 0;
+  max-width: 100%;
+}
+html.payment-plan-editorial-document[lang="en"] body.payment-plan-page .pp-fieldset {
+  width: 100%;
+}
+html.payment-plan-editorial-document[lang="en"] body.payment-plan-page .pp-field-grid--amounts {
+  grid-template-columns: minmax(0, .6fr) repeat(3, minmax(0, 1fr));
+}
+html.payment-plan-editorial-document[lang="en"] body.payment-plan-page .pp-field :is(input, select) {
+  min-width: 0;
+  min-height: 44px;
+  max-width: 100%;
+  height: auto;
+  padding-top: .7rem !important;
+  padding-bottom: .7rem !important;
+  font-size: 16px;
+}
+html.payment-plan-editorial-document[lang="en"] body.payment-plan-page .pp-field label {
+  font-size: 14px;
+  line-height: 1.4;
+}
+html.payment-plan-editorial-document[lang="en"] body.payment-plan-page #main :is(.pp-field-hint, .pp-validation, .pp-form-status, .pp-copy-status, .pp-privacy-note, .pp-muted, .pp-editorial-table-hint, .pp-example-card p, .pp-mode-card small, .pp-summary-card p) {
+  font-size: 14px !important;
+  line-height: 1.5 !important;
+}
+html.payment-plan-editorial-document[lang="en"] body.payment-plan-page .pp-mode-card {
+  min-height: 44px;
+  height: auto;
+}
+html.payment-plan-editorial-document[lang="en"] body.payment-plan-page .pp-mode-card strong {
+  font-size: 16px;
+  line-height: 1.4;
+}
+html.payment-plan-editorial-document[lang="en"] body.payment-plan-page .pp-fieldset legend {
+  font-size: 16px;
+  line-height: 1.4;
+}
+html.payment-plan-editorial-document[lang="en"] body.payment-plan-page :is(.pp-primary-button, .pp-secondary-button, .pp-copy-button, .pp-primary-link, .lt-ctaRow a) {
+  min-height: 44px;
+  max-width: 100%;
+  height: auto;
+  font-size: 14px;
+  line-height: 1.35;
+  white-space: normal;
+  transform: none;
+}
+html.payment-plan-editorial-document[lang="en"] body.payment-plan-page .pp-summary-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+html.payment-plan-editorial-document[lang="en"] body.payment-plan-page .pp-summary-card strong {
+  font-size: max(16px, 1.12rem);
+  overflow-wrap: anywhere;
+}
+html.payment-plan-editorial-document[lang="en"] body.payment-plan-page .pp-output-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+}
+html.payment-plan-editorial-document[lang="en"] body.payment-plan-page .pp-output-card:last-child {
+  grid-column: 1 / -1;
+}
+html.payment-plan-editorial-document[lang="en"] body.payment-plan-page :is(.pp-output-card, .pp-template-card) {
+  min-height: 0;
+  height: auto;
+}
+html.payment-plan-editorial-document[lang="en"] body.payment-plan-page :is(.pp-output-text, .pp-output-pre, .pp-template-card [data-template-text]) {
+  max-width: 100%;
+  font-size: 16px !important;
+  line-height: 1.6 !important;
+  overflow-wrap: break-word;
+  user-select: text;
+}
+html.payment-plan-editorial-document[lang="en"] body.payment-plan-page #main .pp-editorial-copy-feedback {
+  margin: .6rem 0 0 !important;
+  font-size: 14px !important;
+  line-height: 1.5 !important;
+  color: rgba(33, 41, 49, .88);
+}
+html.payment-plan-editorial-document[lang="en"] body.payment-plan-page #main .pp-editorial-copy-feedback:empty {
+  margin: 0 !important;
+}
+html.payment-plan-editorial-document[lang="en"] body.payment-plan-page .pp-editorial-details {
+  min-width: 0;
+  margin: 1rem 0;
+  padding: 0 1rem;
+  border: 1px solid rgba(15, 23, 42, .08);
+  border-radius: 20px;
+  background: rgba(255, 255, 255, .94);
+}
+html.payment-plan-editorial-document[lang="en"] body.payment-plan-page :is(.pp-editorial-details, .pp-faq-list) > summary {
+  min-height: 44px;
+  padding: 12px 0;
+  color: #18212b;
+  font-size: 16px;
+  font-weight: 800;
+  line-height: 1.45;
+  cursor: pointer;
+}
+html.payment-plan-editorial-document[lang="en"] body.payment-plan-page .pp-faq-list details > summary {
+  min-height: 44px;
+  padding: 10px 0;
+  line-height: 1.45;
+}
+html.payment-plan-editorial-document[lang="en"] body.payment-plan-page .pp-editorial-details[open] > summary {
+  margin-bottom: 1rem;
+  border-bottom: 1px solid rgba(15, 23, 42, .08);
+}
+html.payment-plan-editorial-document[lang="en"] body.payment-plan-page .pp-editorial-details > :last-child {
+  margin-bottom: 1rem;
+}
+html.payment-plan-editorial-document[lang="en"] body.payment-plan-page .pp-editorial-personalization .pp-fieldset {
+  margin-bottom: 1rem;
+}
+html.payment-plan-editorial-document[lang="en"] body.payment-plan-page :is(.pp-table-wrap, .pp-static-table-wrap) {
+  min-width: 0;
+  max-width: 100%;
+}
+html.payment-plan-editorial-document[lang="en"] body.payment-plan-page .pp-table-wrap :is(td, th) {
+  min-width: 0;
+}
+html.payment-plan-editorial-document[lang="en"] body.payment-plan-page #main .pp-result-cta {
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+}
+html.payment-plan-editorial-document[lang="en"] body.payment-plan-page #main .pp-editorial-product-copy > h3 {
+  margin-top: 0;
+}
+html.payment-plan-editorial-document[lang="en"] body.payment-plan-page .pp-editorial-product-copy > p + p {
+  margin-top: .65rem;
+}
+html.payment-plan-editorial-document[lang="en"] body.payment-plan-page .payment-plan-results-iphone-handoff[data-iphone-handoff-mode="visible"] {
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+html.payment-plan-editorial-document[lang="en"] body.payment-plan-page .payment-plan-results-iphone-handoff .iphone-handoff__visible-layout {
+  grid-template-columns: minmax(0, 1fr);
+  gap: .65rem;
+}
+html.payment-plan-editorial-document[lang="en"] body.payment-plan-page .payment-plan-results-iphone-handoff .iphone-handoff__qr {
+  justify-self: start;
+  width: 200px;
+  max-width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+}
+html.payment-plan-editorial-document[lang="en"] body.payment-plan-page #main .payment-plan-results-iphone-handoff :is(.iphone-handoff__instruction, .iphone-handoff__fallback) {
+  font-size: 14px;
+  line-height: 1.45;
+}
+html.payment-plan-editorial-document[lang="en"] body.payment-plan-page .pp-app-visual figcaption {
+  margin-top: .7rem;
+  color: rgba(33, 41, 49, .88);
+  font-size: 14px;
+  line-height: 1.45;
+}
+html.payment-plan-editorial-document[lang="en"] body.payment-plan-page #main .pp-editorial-links {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem 1.5rem;
+}
+html.payment-plan-editorial-document[lang="en"] body.payment-plan-page #main .pp-editorial-link-group ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+html.payment-plan-editorial-document[lang="en"] body.payment-plan-page #main .pp-editorial-link-group li {
+  min-width: 0;
+  padding: 0;
+  border-top: 1px solid rgba(15, 23, 42, .08);
+}
+html.payment-plan-editorial-document[lang="en"] body.payment-plan-page #main .pp-editorial-links a {
+  display: flex;
+  align-items: center;
+  width: auto;
+  min-height: 44px;
+  margin: 0;
+  padding: .6rem 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  color: #18212b;
+  line-height: 1.45;
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: .16em;
+  transform: none;
+}
+html.payment-plan-editorial-document[lang="en"] body.payment-plan-page .pp-desktop-store-label {
+  display: none;
+}
+html.payment-plan-editorial-document[lang="en"] body.payment-plan-page:has(#payment-plan-result-primary-download[hidden]) .pp-app-bridge-cta .lt-appStoreBtn {
+  display: inline-flex;
+  align-items: center;
+  width: auto;
+  min-height: 44px;
+  height: auto;
+  padding: .6rem 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  color: #18212b;
+  text-decoration: underline;
+  text-underline-offset: .16em;
+}
+html.payment-plan-editorial-document[lang="en"] body.payment-plan-page:has(#payment-plan-result-primary-download[hidden]) .pp-app-bridge-cta .lt-appStoreBtn img {
+  display: none;
+}
+html.payment-plan-editorial-document[lang="en"] body.payment-plan-page:has(#payment-plan-result-primary-download[hidden]) .pp-desktop-store-label {
+  display: inline;
+}
+html.payment-plan-editorial-document[lang="en"] body.payment-plan-page :is(input, select, button, summary, .pp-output-pre, .pp-table-wrap, .pp-static-table-wrap, .pp-editorial-links a, .iphone-handoff__fallback, .lt-appStoreBtn, .lt-ctaRow a, #nav a, #navPanelToggle):focus-visible {
+  outline: 3px solid rgba(53, 84, 40, .32) !important;
+  outline-offset: 3px;
+}
+@media (min-width: 768px) {
+  html.payment-plan-editorial-document[lang="en"] body.payment-plan-page #main .pp-result-cta:has(> .payment-plan-results-iphone-handoff:not([hidden])) {
+    grid-template-columns: minmax(0, 1fr) 200px;
+    column-gap: 1.5rem;
+  }
+}
+@media (max-width: 980px) {
+  html.payment-plan-editorial-document[lang="en"] body.payment-plan-page .pp-field-grid--amounts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  html.payment-plan-editorial-document[lang="en"] body.payment-plan-page .pp-summary-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  html.payment-plan-editorial-document[lang="en"] body.payment-plan-page #main .lt-breadcrumb {
+    flex-wrap: wrap;
+    padding-right: 5.25rem;
+  }
+}
+@media (max-width: 600px) {
+  html.payment-plan-editorial-document[lang="en"] body.payment-plan-page :is(.pp-field-grid--amounts, .pp-summary-grid, .pp-output-grid, .pp-editorial-links) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+html.payment-plan-editorial-document[lang="en"] body.payment-plan-page .pp-mode-card {
+  font-family: inherit;
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
+}
+html.payment-plan-editorial-document[lang="en"] body.payment-plan-page .pp-mode-card :is(strong, small) {
+  letter-spacing: 0;
+  text-transform: none;
+}
+html.payment-plan-editorial-document[lang="en"] body.payment-plan-page .pp-mode-card small {
+  font-weight: 400;
+}
+html.payment-plan-editorial-document[lang="en"] body.payment-plan-page .pp-mode-card input[type="radio"] {
+  appearance: auto;
+  display: block;
+  position: static;
+  float: none;
+  z-index: auto;
+  opacity: 1;
+  flex: 0 0 20px;
+  width: 20px;
+  height: 20px;
+  margin: .2rem 0 0;
+  accent-color: #355428;
+}
+html.payment-plan-editorial-document[lang="en"] body.payment-plan-page .pp-mode-card:focus-within {
+  outline: 3px solid rgba(53, 84, 40, .32);
+  outline-offset: 3px;
+}
+html.payment-plan-editorial-document[lang="en"] body.payment-plan-page .payment-plan-results-iphone-handoff[data-iphone-handoff-mode="visible"] {
+  grid-column: auto;
+}
+html.payment-plan-editorial-document[lang="en"] body.payment-plan-page .pp-editorial-product-copy p > a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: .35rem 0;
+  border: 0;
+  color: #18212b;
+  line-height: 1.45;
+  text-decoration: underline;
+  text-underline-offset: .16em;
+}
+html.payment-plan-editorial-document[lang="en"] body.payment-plan-page .pp-tool-shell {
+  grid-template-columns: minmax(0, 1fr);
+}
+html.payment-plan-editorial-document[lang="en"] body.payment-plan-page :is(.pp-tool-shell > noscript, .pp-noscript, .pp-noscript-copy, .pp-noscript-copy pre) {
+  min-width: 0;
+  max-width: 100%;
+}
+html.payment-plan-editorial-document[lang="en"] body.payment-plan-page .pp-noscript-copy {
+  grid-template-columns: minmax(0, 1fr);
+}
+html.payment-plan-editorial-document[lang="en"] body.payment-plan-page #main .pp-editorial-copy-feedback {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+html.payment-plan-editorial-document[lang="en"] body.payment-plan-page :is(.pp-primary-button, .pp-secondary-button, .pp-copy-button):focus {
+  color: #18212b !important;
+}
+html.payment-plan-editorial-document[lang="en"] body.payment-plan-page .pp-noscript-summary dt {
+  font-size: 14px;
+  line-height: 1.45;
+}
+html.payment-plan-editorial-document[lang="en"] body.payment-plan-page .pp-noscript-summary dd {
+  font-size: 16px;
+  line-height: 1.45;
+}

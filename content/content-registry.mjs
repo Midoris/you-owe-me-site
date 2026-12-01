@@ -3378,7 +3378,7 @@ export const contentRegistry = [
     relatedSolutions: ["/solutions/temporary-financial-support-tracker/", "/solutions/personal-loan-repayment-tracker/", "/solutions/app-to-track-money-owed/"],
     appStoreCpp: "temporary-financial-support",
     tags: ["calculator", "payment-plan", "repayments", "installments"],
-    updated: "2026-10-27",
+    updated: "2026-12-01",
     status: "live",
     priority: "core",
     primaryCta: "Calculate a payment plan",
@@ -3389,12 +3389,12 @@ export const contentRegistry = [
       placement: "after-tool-result",
       template: "custom",
       heading: "After the repayment plan is clear",
-      intro: "A plan is useful when it becomes a record people can return to. Choose the next step based on what is still unclear.",
+      intro: "Choose a balance check, an update, or a continuing record.",
       steps: [
         {
           label: "Support",
           title: "Track temporary support over time",
-          description: "Use this if the plan belongs to rent, bills, groceries, or other support between people.",
+          description: "Keep ongoing support and its repayments together.",
           href: "/solutions/temporary-financial-support-tracker/",
           type: "solution",
           intent: "track_ongoing_balance",
@@ -3404,7 +3404,7 @@ export const contentRegistry = [
         {
           label: "Partial payments",
           title: "Calculate what remains after payments start",
-          description: "Use this when one or more partial repayments have already happened.",
+          description: "Check the balance after actual partial repayments.",
           href: "/tools/partial-repayment-calculator/",
           type: "tool",
           intent: "handle_partial_repayment",
@@ -3414,7 +3414,7 @@ export const contentRegistry = [
         {
           label: "Update",
           title: "Send a repayment update",
-          description: "Use this if timing changed or the next payment needs a calmer explanation.",
+          description: "Explain a change in payment timing.",
           href: "/blog/how-to-send-a-repayment-update-when-you-need-more-time/",
           type: "guide",
           intent: "send_update",
@@ -3424,7 +3424,7 @@ export const contentRegistry = [
         {
           label: "Ongoing tracking",
           title: "See ongoing personal-loan tracking",
-          description: "Use this if the schedule needs to stay aligned with real payments, reminders, and later changes.",
+          description: "Keep future payments and reminders with one named loan.",
           href: "/solutions/personal-loan-repayment-tracker/",
           type: "solution",
           intent: "track_ongoing_balance",

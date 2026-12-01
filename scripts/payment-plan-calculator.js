@@ -1,7 +1,6 @@
 (function () {
   "use strict";
 
-  var centsPerUnit = 100;
   var maxRenderedRows = 480;
   var maxPlanPayments = 5000;
   var frequencyLabels = {
@@ -18,6 +17,11 @@
     record: "",
   };
   var toolStartTracked = false;
+  var outputRevision = 0;
+  var copyOperation = 0;
+  var baselineForm = "";
+  var copyStates = new WeakMap();
+  var feedbackOwners = new WeakMap();
 
   function ready(callback) {
     if (document.readyState === "loading") {
@@ -41,15 +45,23 @@
       .slice(0, maxLength);
   }
 
-  function parseNumber(value) {
-    if (value === "" || value === null || typeof value === "undefined") return null;
-    var parsed = Number(value);
-    return Number.isFinite(parsed) ? parsed : NaN;
+  function parseMoney(value) {
+    if (value === null || value === undefined || String(value).trim() === "") return null;
+    var text = String(value).trim();
+    if (text.includes(",") && !/^\d{1,3}(?:,\d{3})+(?:\.\d{1,2})?$/.test(text)) return NaN;
+    text = text.replace(/,/g, "");
+    if (!/^(?:\d+|\d*\.\d{1,2})$/.test(text)) return NaN;
+    var parts = text.split(".");
+    var cents = BigInt(parts[0] || "0") * 100n + BigInt((parts[1] || "").padEnd(2, "0"));
+    return cents <= BigInt(Number.MAX_SAFE_INTEGER) ? Number(cents) : NaN;
   }
 
-  function toCents(amount) {
-    if (!Number.isFinite(amount)) return null;
-    return Math.round(amount * centsPerUnit);
+  function ceilDivide(amount, divisor) {
+    return Number((BigInt(amount) + BigInt(divisor) - 1n) / BigInt(divisor));
+  }
+
+  function supportedDate(date) {
+    return date && Number.isFinite(date.getTime()) && date.getFullYear() >= 100 && date.getFullYear() <= 9999;
   }
 
   function todayDate() {
@@ -58,15 +70,15 @@
   }
 
   function inputValueFromDate(date) {
-    var year = date.getFullYear();
+    var year = String(date.getFullYear()).padStart(4, "0");
     var month = String(date.getMonth() + 1).padStart(2, "0");
     var day = String(date.getDate()).padStart(2, "0");
     return year + "-" + month + "-" + day;
   }
 
   function parseInputDate(value) {
-    var parts = String(value || "").split("-");
-    if (parts.length !== 3) return null;
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(String(value || ""))) return null;
+    var parts = String(value).split("-");
 
     var year = Number(parts[0]);
     var month = Number(parts[1]) - 1;
@@ -74,7 +86,7 @@
     var date = new Date(year, month, day);
 
     if (
-      !Number.isFinite(year) ||
+      year < 100 || year > 9999 || !Number.isFinite(year) ||
       !Number.isFinite(month) ||
       !Number.isFinite(day) ||
       Number.isNaN(date.getTime()) ||
@@ -106,21 +118,10 @@
     return next;
   }
 
-  function addFrequency(date, frequency) {
-    if (frequency === "weekly") return addDays(date, 7);
-    if (frequency === "biweekly") return addDays(date, 14);
-    return addMonthsClamped(date, 1);
-  }
-
   function advanceByFrequency(firstDate, frequency, steps) {
-    var current = new Date(firstDate.getTime());
-    var i;
-
-    for (i = 0; i < steps; i += 1) {
-      current = addFrequency(current, frequency);
-    }
-
-    return current;
+    if (frequency === "weekly") return addDays(firstDate, steps * 7);
+    if (frequency === "biweekly") return addDays(firstDate, steps * 14);
+    return addMonthsClamped(firstDate, steps);
   }
 
   function defaultFirstPaymentDate() {
@@ -139,23 +140,14 @@
   }
 
   function formatMoneyFromCents(cents, currency) {
+    if (!Number.isSafeInteger(cents)) return "";
     var symbol = cleanText(currency, 6) || "$";
-    var value = Number(cents || 0) / centsPerUnit;
-
-    return symbol + value.toLocaleString("en-US", {
-      minimumFractionDigits: 2,
-      maximumFractionDigits: 2,
-    });
+    var value = BigInt(Math.abs(cents));
+    return symbol + (value / 100n).toLocaleString("en-US") + "." + (value % 100n).toString().padStart(2, "0");
   }
 
   function frequencyLabel(frequency) {
     return frequencyLabels[frequency] || "monthly";
-  }
-
-  function frequencyUnitLabel(frequency) {
-    if (frequency === "weekly") return "week";
-    if (frequency === "biweekly") return "2 weeks";
-    return "month";
   }
 
   function dispatchToolEvent(eventName, values, extra) {
@@ -190,41 +182,44 @@
     return values.mode === "date" ? values.firstPaymentDate : values.firstPaymentAmount;
   }
 
-  function getValues() {
-    var mode = getMode();
-    var currency = cleanText(els.currency ? els.currency.value : "", 6) || "$";
-    var purpose = cleanText(els.purpose ? els.purpose.value : "", 120);
-    var repayingPerson = cleanText(els.repayingPerson ? els.repayingPerson.value : "", 60);
-    var receivingPerson = cleanText(els.receivingPerson ? els.receivingPerson.value : "", 60);
-
+  function normalizeValues(raw) {
+    raw = raw || {};
+    function money(name, optional) {
+      var value = raw[name + "Raw"] !== undefined ? raw[name + "Raw"] : raw[name];
+      var parsed = parseMoney(value);
+      return optional && parsed === null ? 0 : parsed;
+    }
+    function date(name) { return parseInputDate(raw[name + "Raw"] !== undefined ? raw[name + "Raw"] : raw[name]); }
     return {
-      mode: mode,
-      currency: currency,
-      total: parseNumber(els.total ? els.total.value : ""),
-      totalRaw: els.total ? els.total.value : "",
-      repaid: parseNumber(els.repaid ? els.repaid.value : ""),
-      repaidRaw: els.repaid ? els.repaid.value : "",
-      extra: parseNumber(els.extra ? els.extra.value : ""),
-      extraRaw: els.extra ? els.extra.value : "",
-      purpose: purpose,
-      repayingPerson: repayingPerson,
-      receivingPerson: receivingPerson,
-      perspective: els.perspective ? els.perspective.value : "repaying",
-      regularPayment: parseNumber(els.regularPayment ? els.regularPayment.value : ""),
-      regularPaymentRaw: els.regularPayment ? els.regularPayment.value : "",
-      frequencyAmount: els.frequencyAmount ? els.frequencyAmount.value : "monthly",
-      frequencyDate: els.frequencyDate ? els.frequencyDate.value : "monthly",
-      firstPaymentAmountRaw: els.firstPaymentAmount ? els.firstPaymentAmount.value : "",
-      firstPaymentDateRaw: els.firstPaymentDate ? els.firstPaymentDate.value : "",
-      firstPaymentAmount: parseInputDate(els.firstPaymentAmount ? els.firstPaymentAmount.value : ""),
-      firstPaymentDate: parseInputDate(els.firstPaymentDate ? els.firstPaymentDate.value : ""),
-      targetDateRaw: els.targetDate ? els.targetDate.value : "",
-      targetDate: parseInputDate(els.targetDate ? els.targetDate.value : ""),
+      mode: raw.mode || "amount", currency: cleanText(raw.currency, 6) || "$",
+      total: money("total"), repaid: money("repaid", true), extra: money("extra", true), regularPayment: money("regularPayment"),
+      purpose: cleanText(raw.purpose, 120), repayingPerson: cleanText(raw.repayingPerson, 60), receivingPerson: cleanText(raw.receivingPerson, 60),
+      perspective: raw.perspective || "repaying", frequencyAmount: raw.frequencyAmount || "monthly", frequencyDate: raw.frequencyDate || "monthly",
+      firstPaymentAmount: date("firstPaymentAmount"), firstPaymentDate: date("firstPaymentDate"), targetDate: date("targetDate")
     };
+  }
+
+  function getValues() {
+    return normalizeValues({
+      mode: getMode(), currency: els.currency.value, total: els.total.value, repaid: els.repaid.value, extra: els.extra.value,
+      purpose: els.purpose.value, repayingPerson: els.repayingPerson.value, receivingPerson: els.receivingPerson.value,
+      perspective: els.perspective.value, regularPayment: els.regularPayment.value,
+      frequencyAmount: els.frequencyAmount.value, frequencyDate: els.frequencyDate.value,
+      firstPaymentAmount: els.firstPaymentAmount.value, firstPaymentDate: els.firstPaymentDate.value, targetDate: els.targetDate.value
+    });
+  }
+
+  function errorField(key) {
+    return { total: els.total, repaid: els.repaid, extra: els.extra, regular: els.regularPayment,
+      firstAmount: els.firstPaymentAmount, firstDate: els.firstPaymentDate, target: els.targetDate,
+      frequencyAmount: els.frequencyAmount, frequencyDate: els.frequencyDate }[key];
   }
 
   function setError(key, message) {
     if (els.errors[key]) els.errors[key].textContent = message || "";
+    else if (message && els.formStatus) els.formStatus.textContent = message;
+    var field = errorField(key);
+    if (field) field.setAttribute("aria-invalid", message ? "true" : "false");
   }
 
   function clearErrors() {
@@ -232,256 +227,101 @@
       setError(key, "");
     });
 
+    setError("frequencyAmount", "");
+    setError("frequencyDate", "");
     if (els.formStatus) els.formStatus.textContent = "";
   }
 
-  function validate(values) {
-    var isValid = true;
-    clearErrors();
-
-    if (values.totalRaw === "" || !Number.isFinite(values.total)) {
-      setError("total", "Enter the total amount owed.");
-      isValid = false;
-    } else if (values.total <= 0) {
-      setError("total", "Enter an amount greater than zero.");
-      isValid = false;
-    }
-
-    if (values.repaidRaw !== "" && (!Number.isFinite(values.repaid) || values.repaid < 0)) {
-      setError("repaid", "Already repaid cannot be negative.");
-      isValid = false;
-    }
-
-    if (values.extraRaw !== "" && (!Number.isFinite(values.extra) || values.extra < 0)) {
-      setError("extra", "Extra payment now cannot be negative.");
-      isValid = false;
-    }
-
-    if (isValid && buildBaseAmounts(values).remainingAfterExtraCents <= 0) {
-      return true;
-    }
-
+  function validationErrors(values) {
+    var errors = [];
+    var moneyError = "Use at most two decimal places and an amount no greater than 90,071,992,547,409.91.";
+    if (values.total === null) errors.push({ field: "total", message: "Enter the amount before the actual repayments listed here." });
+    else if (!Number.isSafeInteger(values.total) || values.total <= 0) errors.push({ field: "total", message: "Enter an amount greater than zero. " + moneyError });
+    if (!Number.isSafeInteger(values.repaid) || values.repaid < 0) errors.push({ field: "repaid", message: "Already repaid must be zero or positive. " + moneyError });
+    if (!Number.isSafeInteger(values.extra) || values.extra < 0) errors.push({ field: "extra", message: "Planned upfront payment must be zero or positive. " + moneyError });
+    if (["amount", "date"].indexOf(values.mode) < 0) errors.push({ field: "total", message: "Choose a supported calculation mode." });
+    if (["repaying", "receiving"].indexOf(values.perspective) < 0) errors.push({ field: "total", message: "Choose whether you are repaying or receiving." });
+    if (errors.length) return errors;
+    var actual = values.total - values.repaid;
+    if (values.extra > Math.max(0, actual)) errors.push({ field: "extra", message: actual <= 0
+      ? "Clear the planned upfront payment; the entered actual repayments leave no outstanding balance."
+      : "The planned upfront payment cannot exceed the amount still owed." });
+    if (errors.length || actual <= 0 || values.extra === actual) return errors;
+    if (["weekly", "biweekly", "monthly"].indexOf(activeFrequency(values)) < 0) errors.push({ field: values.mode === "date" ? "frequencyDate" : "frequencyAmount", message: "Choose weekly, every two weeks, or monthly payments." });
     if (values.mode === "amount") {
-      if (values.regularPaymentRaw === "" || !Number.isFinite(values.regularPayment)) {
-        setError("regular", "Enter the amount that can be paid each time.");
-        isValid = false;
-      } else if (values.regularPayment <= 0) {
-        setError("regular", "Payment amount must be greater than zero.");
-        isValid = false;
-      }
-
-      if (!values.firstPaymentAmount) {
-        setError("firstAmount", "Choose a first payment date.");
-        isValid = false;
-      }
+      if (values.regularPayment === null) errors.push({ field: "regular", message: "Enter the amount that could be paid each time." });
+      else if (!Number.isSafeInteger(values.regularPayment) || values.regularPayment <= 0) errors.push({ field: "regular", message: "Enter a payment greater than zero. " + moneyError });
+      if (!supportedDate(values.firstPaymentAmount)) errors.push({ field: "firstAmount", message: "Choose a valid first payment date from year 0100 through 9999." });
+    } else {
+      if (!supportedDate(values.firstPaymentDate)) errors.push({ field: "firstDate", message: "Choose a valid first payment date from year 0100 through 9999." });
+      if (!supportedDate(values.targetDate)) errors.push({ field: "target", message: "Choose a valid target date from year 0100 through 9999." });
+      if (values.targetDate && values.firstPaymentDate && values.targetDate < values.firstPaymentDate) errors.push({ field: "target", message: "Choose a target date on or after the first payment date." });
     }
-
-    if (values.mode === "date") {
-      if (!values.targetDate) {
-        setError("target", "Choose a target payoff date.");
-        isValid = false;
-      }
-
-      if (!values.firstPaymentDate) {
-        setError("firstDate", "Choose a first payment date.");
-        isValid = false;
-      }
-
-      if (values.targetDate && values.firstPaymentDate && values.targetDate < values.firstPaymentDate) {
-        setError("target", "Choose a payoff date after the first payment date.");
-        isValid = false;
-      }
-    }
-
-    return isValid;
+    return errors;
   }
 
   function buildBaseAmounts(values) {
-    var repaid = Number.isFinite(values.repaid) ? values.repaid : 0;
-    var extra = Number.isFinite(values.extra) ? values.extra : 0;
-    var totalCents = toCents(values.total);
-    var repaidCents = toCents(repaid);
-    var extraCents = toCents(extra);
-    var remainingBeforeExtraCents = totalCents - repaidCents;
-    var remainingAfterExtraCents = remainingBeforeExtraCents - extraCents;
-
     return {
-      totalCents: totalCents,
-      repaidCents: repaidCents,
-      extraCents: extraCents,
-      remainingBeforeExtraCents: remainingBeforeExtraCents,
-      remainingAfterExtraCents: remainingAfterExtraCents,
+      totalCents: values.total, repaidCents: values.repaid, extraCents: values.extra,
+      remainingBeforeExtraCents: values.total - values.repaid,
+      remainingAfterExtraCents: values.total - values.repaid - values.extra
     };
   }
 
+  var planLimitMessage = "This calculator supports up to 5,000 regular payments. Use a different schedule only if it is realistic and agreed.";
+  var dateRangeMessage = "The projected payment dates are outside the supported years 0100 through 9999. Change the dates or review the proposed schedule.";
+
   function buildDatesThroughTarget(firstDate, targetDate, frequency) {
-    var dates = [];
-    var current = new Date(firstDate.getTime());
-    var finalDate = null;
-    var numberOfPayments = 0;
-
-    while (current <= targetDate && numberOfPayments < maxPlanPayments) {
-      finalDate = new Date(current.getTime());
-      if (dates.length < maxRenderedRows) {
-        dates.push(new Date(current.getTime()));
-      }
-      current = addFrequency(current, frequency);
-      numberOfPayments += 1;
+    var dates = [], count = 0, current = firstDate;
+    while (current <= targetDate && count < maxPlanPayments) {
+      if (dates.length < maxRenderedRows) dates.push(current);
+      count += 1;
+      current = advanceByFrequency(firstDate, frequency, count);
     }
+    return { dates: dates, numberOfPayments: count, beyondLimit: current <= targetDate };
+  }
 
-    return {
-      dates: dates,
-      finalDate: finalDate,
-      numberOfPayments: numberOfPayments,
-      beyondLimit: current <= targetDate,
-    };
+  function buildRegularPlan(values, amounts, regularCents, count, frequency, firstDate) {
+    if (count > maxPlanPayments) return { error: planLimitMessage, field: values.mode === "date" ? "target" : "regular" };
+    var finalDate = advanceByFrequency(firstDate, frequency, count - 1);
+    if (!supportedDate(finalDate)) return { error: dateRangeMessage, field: values.mode === "date" ? "target" : "firstAmount" };
+    var finalCents = Number(BigInt(amounts.remainingAfterExtraCents) - BigInt(regularCents) * BigInt(count - 1));
+    var schedule = [], balance = amounts.remainingAfterExtraCents;
+    for (var i = 0; i < Math.min(count, maxRenderedRows); i += 1) {
+      var payment = i === count - 1 ? finalCents : regularCents;
+      balance -= payment;
+      schedule.push({ label: String(i + 1), date: advanceByFrequency(firstDate, frequency, i), paymentCents: payment, balanceCents: balance });
+    }
+    return { mode: values.mode, paymentCents: regularCents, regularCents: regularCents,
+      finalPaymentCents: finalCents, finalSmallCents: finalCents < regularCents ? finalCents : null,
+      numberOfPayments: count, finalDate: finalDate, firstDate: firstDate, frequency: frequency,
+      schedule: schedule, truncated: count > maxRenderedRows };
   }
 
   function calculateAmountMode(values, amounts) {
-    var regularCents = toCents(values.regularPayment);
-    var numberOfPayments = Math.ceil(amounts.remainingAfterExtraCents / regularCents);
-    var schedule = [];
-    var balance = amounts.remainingAfterExtraCents;
-    var currentDate = activeFirstDate(values);
-    var rowsToRender = Math.min(numberOfPayments, maxRenderedRows);
-    var i;
-
-    if (numberOfPayments > maxPlanPayments) {
-      return {
-        error: "This plan would require more than " + maxPlanPayments.toLocaleString("en-US") + " payments. Increase the payment amount or use a shorter plan.",
-      };
-    }
-
-    for (i = 0; i < rowsToRender; i += 1) {
-      var paymentCents = i === numberOfPayments - 1
-        ? balance
-        : Math.min(regularCents, balance);
-
-      balance -= paymentCents;
-
-      schedule.push({
-        label: String(i + 1),
-        date: new Date(currentDate.getTime()),
-        paymentCents: paymentCents,
-        balanceCents: Math.max(0, balance),
-      });
-
-      currentDate = addFrequency(currentDate, values.frequencyAmount);
-    }
-
-    var finalPaymentCents = amounts.remainingAfterExtraCents - regularCents * (numberOfPayments - 1);
-    var finalDate = schedule.length ? schedule[schedule.length - 1].date : activeFirstDate(values);
-
-    if (numberOfPayments > maxRenderedRows) {
-      finalDate = advanceByFrequency(activeFirstDate(values), values.frequencyAmount, numberOfPayments - 1);
-    }
-
-    return {
-      mode: "amount",
-      paymentCents: regularCents,
-      regularCents: regularCents,
-      finalPaymentCents: finalPaymentCents,
-      finalSmallCents: finalPaymentCents < regularCents ? finalPaymentCents : null,
-      numberOfPayments: numberOfPayments,
-      finalDate: finalDate,
-      frequency: values.frequencyAmount,
-      firstDate: values.firstPaymentAmount,
-      schedule: schedule,
-      truncated: numberOfPayments > maxRenderedRows,
-    };
+    return buildRegularPlan(values, amounts, values.regularPayment,
+      ceilDivide(amounts.remainingAfterExtraCents, values.regularPayment), values.frequencyAmount, values.firstPaymentAmount);
   }
 
   function calculateDateMode(values, amounts) {
-    var frequency = values.frequencyDate;
-    var planDates = buildDatesThroughTarget(values.firstPaymentDate, values.targetDate, frequency);
-    var dates = planDates.dates;
-
-    if (!planDates.numberOfPayments) {
-      return {
-        error: "Choose a payoff date after the first payment date.",
-      };
-    }
-
-    if (planDates.beyondLimit) {
-      return {
-        error: "Choose a closer payoff date. This calculator supports up to " + maxPlanPayments.toLocaleString("en-US") + " payments at a time.",
-      };
-    }
-
-    var availablePayments = planDates.numberOfPayments;
-    var requiredCents = Math.max(1, Math.ceil(amounts.remainingAfterExtraCents / availablePayments));
-    var numberOfPayments = Math.ceil(amounts.remainingAfterExtraCents / requiredCents);
-    var finalPaymentCents = amounts.remainingAfterExtraCents - requiredCents * (numberOfPayments - 1);
-    var balance = amounts.remainingAfterExtraCents;
-    var schedule = [];
-    var rowsToRender = Math.min(numberOfPayments, maxRenderedRows);
-    var i;
-    var finalDate = numberOfPayments <= dates.length
-      ? dates[numberOfPayments - 1]
-      : advanceByFrequency(values.firstPaymentDate, frequency, numberOfPayments - 1);
-
-    for (i = 0; i < rowsToRender; i += 1) {
-      var paymentCents = i === numberOfPayments - 1
-        ? balance
-        : Math.min(requiredCents, balance);
-
-      balance -= paymentCents;
-
-      schedule.push({
-        label: String(i + 1),
-        date: dates[i],
-        paymentCents: paymentCents,
-        balanceCents: Math.max(0, balance),
-      });
-    }
-
-    return {
-      mode: "date",
-      paymentCents: requiredCents,
-      regularCents: requiredCents,
-      finalPaymentCents: finalPaymentCents,
-      finalSmallCents: finalPaymentCents < requiredCents
-        ? finalPaymentCents
-        : null,
-      numberOfPayments: numberOfPayments,
-      finalDate: finalDate,
-      frequency: frequency,
-      firstDate: values.firstPaymentDate,
-      schedule: schedule,
-      truncated: numberOfPayments > maxRenderedRows,
-    };
+    var dates = buildDatesThroughTarget(values.firstPaymentDate, values.targetDate, values.frequencyDate);
+    if (dates.beyondLimit) return { error: planLimitMessage, field: "target" };
+    var regular = ceilDivide(amounts.remainingAfterExtraCents, dates.numberOfPayments);
+    return buildRegularPlan(values, amounts, regular, ceilDivide(amounts.remainingAfterExtraCents, regular), values.frequencyDate, values.firstPaymentDate);
   }
 
   function calculate(values) {
+    var errors = validationErrors(values);
+    if (errors.length) return { state: "invalid", errors: errors, error: errors[0].message, schedule: [] };
     var amounts = buildBaseAmounts(values);
-
-    if (amounts.remainingAfterExtraCents <= 0) {
-      return {
-        state: amounts.remainingAfterExtraCents < 0 ? "overpaid" : "settled",
-        amounts: amounts,
-        schedule: [],
-      };
-    }
-
-    var plan = values.mode === "date"
-      ? calculateDateMode(values, amounts)
-      : calculateAmountMode(values, amounts);
-
-    if (plan.error) {
-      return {
-        state: "invalid",
-        error: plan.error,
-        amounts: amounts,
-        schedule: [],
-      };
-    }
-
-    return {
-      state: "plan",
-      amounts: amounts,
-      plan: plan,
-      schedule: buildScheduleWithExtra(values, amounts, plan.schedule),
-    };
+    if (amounts.remainingBeforeExtraCents <= 0) return { state: amounts.remainingBeforeExtraCents < 0 ? "overpaid" : "settled", amounts: amounts, schedule: [] };
+    var plan;
+    if (amounts.remainingAfterExtraCents === 0) {
+      plan = { mode: values.mode, upfrontOnly: true, paymentCents: 0, regularCents: 0, finalPaymentCents: 0, finalSmallCents: null,
+        numberOfPayments: 0, firstDate: null, finalDate: null, frequency: "", schedule: [], truncated: false };
+    } else plan = values.mode === "date" ? calculateDateMode(values, amounts) : calculateAmountMode(values, amounts);
+    if (plan.error) return { state: "invalid", error: plan.error, errors: [{ field: plan.field, message: plan.error }], schedule: [] };
+    return { state: "plan", amounts: amounts, plan: plan, schedule: buildScheduleWithExtra(values, amounts, plan.schedule) };
   }
 
   function buildScheduleWithExtra(values, amounts, regularRows) {
@@ -489,8 +329,8 @@
 
     if (amounts.extraCents > 0) {
       rows.push({
-        label: "Extra payment now",
-        dateText: "Today",
+        label: "Planned upfront payment",
+        dateText: "Before regular payments",
         paymentCents: amounts.extraCents,
         balanceCents: Math.max(0, amounts.remainingAfterExtraCents),
       });
@@ -519,112 +359,54 @@
     return "";
   }
 
+  function upfrontCondition(values, result) {
+    return result.amounts.extraCents > 0
+      ? "If the planned upfront payment of " + formatMoneyFromCents(result.amounts.extraCents, values.currency) + " is paid, " + formatMoneyFromCents(result.amounts.remainingAfterExtraCents, values.currency) + " would remain for regular payments. "
+      : "";
+  }
+
   function buildMessage(values, result) {
-    if (result.state === "settled") {
-      return "This looks fully repaid. You may not need a payment plan. Keep a short note or receipt if you want a clear record.";
-    }
-
-    if (result.state === "overpaid") {
-      return "This looks overpaid by " + formatMoneyFromCents(Math.abs(result.amounts.remainingAfterExtraCents), values.currency) + ". Check the numbers before creating a plan.";
-    }
-
+    if (result.state === "invalid") return "Check the fields before using a payment plan.";
+    if (result.state === "settled") return "The entered actual repayments leave a zero balance. No regular payment plan is needed.";
+    if (result.state === "overpaid") return "The entered actual repayments exceed the total by " + formatMoneyFromCents(-result.amounts.remainingBeforeExtraCents, values.currency) + ". Check the amounts before proposing a plan.";
+    if (result.plan.upfrontOnly) return "A planned upfront payment of " + formatMoneyFromCents(result.amounts.extraCents, values.currency) + " would clear the " + formatMoneyFromCents(result.amounts.remainingBeforeExtraCents, values.currency) + " still owed if it is paid. This is a proposal, not a record of payment.";
     var plan = result.plan;
-    var payment = formatMoneyFromCents(plan.paymentCents, values.currency);
-    var remaining = formatMoneyFromCents(result.amounts.remainingAfterExtraCents, values.currency);
-    var firstDate = formatDate(plan.firstDate);
-    var finalDate = formatDate(plan.finalDate);
-    var frequency = frequencyLabel(plan.frequency);
-    var purpose = purposePhrase(values);
-
-    if (values.perspective === "receiving") {
-      var people = buildPeoplePhrase(values);
-      var peoplePart = people ? " for " + people : "";
-      return "Based on the current remaining balance of " + remaining + ", a " + payment + " " + frequency + " repayment plan" + peoplePart + " starting " + firstDate + " would settle it around " + finalDate + ".";
-    }
-
-    return "I can repay " + payment + " " + frequency + " starting " + firstDate + purpose + ". Based on the current remaining balance of " + remaining + ", that would settle it around " + finalDate + ". I'll keep the repayments written down so the balance stays clear.";
+    var details = formatMoneyFromCents(plan.paymentCents, values.currency) + " " + frequencyLabel(plan.frequency) + " starting " + formatDate(plan.firstDate);
+    if (plan.numberOfPayments === 1) details = formatMoneyFromCents(plan.finalPaymentCents, values.currency) + " in one payment on " + formatDate(plan.finalDate);
+    var final = plan.numberOfPayments > 1 && plan.finalSmallCents ? ", with a final payment of " + formatMoneyFromCents(plan.finalSmallCents, values.currency) : "";
+    var opener = values.perspective === "receiving"
+      ? "A proposed repayment plan" + (buildPeoplePhrase(values) ? " for " + buildPeoplePhrase(values) : "") + ": "
+      : "I could repay ";
+    return upfrontCondition(values, result) + opener + details + purposePhrase(values) + final + ". That would clear the balance on " + formatDate(plan.finalDate) + ". Would that work for you?";
   }
 
   function buildSummary(values, result) {
-    if (result.state === "settled") {
-      return [
-        "Repayment plan:",
-        "Original amount: " + formatMoneyFromCents(result.amounts.totalCents, values.currency),
-        "Already repaid: " + formatMoneyFromCents(result.amounts.repaidCents, values.currency),
-        result.amounts.extraCents > 0 ? "Extra payment now: " + formatMoneyFromCents(result.amounts.extraCents, values.currency) : null,
-        "Remaining balance: " + formatMoneyFromCents(0, values.currency),
-        "Status: Fully repaid",
-      ].filter(Boolean).join("\n");
+    if (result.state === "invalid") return "Check the fields before using a payment plan.";
+    var amounts = result.amounts;
+    var lines = ["Repayment plan proposal:",
+      "Total before actual repayments: " + formatMoneyFromCents(amounts.totalCents, values.currency),
+      "Already repaid: " + formatMoneyFromCents(amounts.repaidCents, values.currency),
+      "Still owed from recorded payments: " + formatMoneyFromCents(Math.max(0, amounts.remainingBeforeExtraCents), values.currency)];
+    if (result.state === "settled") lines.push("Recorded balance is zero; no regular plan needed.");
+    else if (result.state === "overpaid") lines.push("Entered actual repayments exceed the total by " + formatMoneyFromCents(-amounts.remainingBeforeExtraCents, values.currency) + ". Check the amounts.");
+    else {
+      if (amounts.extraCents > 0) lines.push("Planned upfront payment: " + formatMoneyFromCents(amounts.extraCents, values.currency) + " (not recorded as paid)", upfrontCondition(values, result).trim());
+      if (result.plan.upfrontOnly) lines.push("No regular payments would be needed if the upfront payment is made.");
+      else {
+        lines.push(result.plan.numberOfPayments === 1 ? "Single payment: " + formatMoneyFromCents(result.plan.finalPaymentCents, values.currency) : "Regular payment: " + formatMoneyFromCents(result.plan.paymentCents, values.currency) + " " + frequencyLabel(result.plan.frequency),
+          "Regular payments: " + result.plan.numberOfPayments);
+        if (result.plan.numberOfPayments === 1) lines.push("Payment date: " + formatDate(result.plan.finalDate));
+        else lines.push("First payment: " + formatDate(result.plan.firstDate), "Final payment date: " + formatDate(result.plan.finalDate));
+        if (result.plan.numberOfPayments > 1 && result.plan.finalSmallCents) lines.push("Final smaller payment: " + formatMoneyFromCents(result.plan.finalSmallCents, values.currency));
+      }
+      lines.push("Proposed terms; no payment is recorded by this calculator.");
     }
-
-    if (result.state === "overpaid") {
-      return [
-        "Repayment plan:",
-        "Original amount: " + formatMoneyFromCents(result.amounts.totalCents, values.currency),
-        "Already repaid: " + formatMoneyFromCents(result.amounts.repaidCents, values.currency),
-        result.amounts.extraCents > 0 ? "Extra payment now: " + formatMoneyFromCents(result.amounts.extraCents, values.currency) : null,
-        "Overpaid by: " + formatMoneyFromCents(Math.abs(result.amounts.remainingAfterExtraCents), values.currency),
-        "Status: Check the numbers before creating a plan",
-      ].filter(Boolean).join("\n");
-    }
-
-    var plan = result.plan;
-    var lines = [
-      "Repayment plan:",
-      "Original amount: " + formatMoneyFromCents(result.amounts.totalCents, values.currency),
-    ];
-
-    if (result.amounts.repaidCents > 0) {
-      lines.push("Already repaid: " + formatMoneyFromCents(result.amounts.repaidCents, values.currency));
-    }
-
-    if (result.amounts.extraCents > 0) {
-      lines.push("Extra payment now: " + formatMoneyFromCents(result.amounts.extraCents, values.currency));
-    }
-
-    lines.push("Remaining balance: " + formatMoneyFromCents(result.amounts.remainingAfterExtraCents, values.currency));
-    lines.push("Payment amount: " + formatMoneyFromCents(plan.paymentCents, values.currency) + " " + frequencyLabel(plan.frequency));
-    lines.push("First payment: " + formatDate(plan.firstDate));
-    lines.push("Estimated final payment: " + formatDate(plan.finalDate));
-
-    if (plan.finalSmallCents) {
-      lines.push("Final smaller payment: " + formatMoneyFromCents(plan.finalSmallCents, values.currency));
-    }
-
     return lines.join("\n");
   }
 
   function buildRecord(values, result) {
-    if (result.state === "settled") {
-      return "Repayment plan: " + formatMoneyFromCents(result.amounts.totalCents, values.currency) + " total. This looks fully repaid.";
-    }
-
-    if (result.state === "overpaid") {
-      return "Repayment plan check: " + formatMoneyFromCents(result.amounts.totalCents, values.currency) + " total. Entered repayments look over by " + formatMoneyFromCents(Math.abs(result.amounts.remainingAfterExtraCents), values.currency) + ".";
-    }
-
-    var plan = result.plan;
-    var opener = values.purpose
-      ? "Temporary support repayment plan: " + formatMoneyFromCents(result.amounts.totalCents, values.currency) + " for " + values.purpose + ". "
-      : "Repayment plan: " + formatMoneyFromCents(result.amounts.totalCents, values.currency) + " total. ";
-    var details = [];
-
-    if (result.amounts.repaidCents > 0) {
-      details.push(formatMoneyFromCents(result.amounts.repaidCents, values.currency) + " already repaid.");
-    }
-
-    if (result.amounts.extraCents > 0) {
-      details.push(formatMoneyFromCents(result.amounts.extraCents, values.currency) + " extra payment now.");
-    }
-
-    details.push(formatMoneyFromCents(result.amounts.remainingAfterExtraCents, values.currency) + " remains.");
-    if (plan.finalSmallCents) {
-      details.push("Planned repayment: " + formatMoneyFromCents(plan.paymentCents, values.currency) + "/" + frequencyUnitLabel(plan.frequency) + " starting " + formatDate(plan.firstDate) + ", with a final smaller payment of " + formatMoneyFromCents(plan.finalSmallCents, values.currency) + ".");
-    } else {
-      details.push("Planned repayment: " + formatMoneyFromCents(plan.paymentCents, values.currency) + "/" + frequencyUnitLabel(plan.frequency) + " starting " + formatDate(plan.firstDate) + ".");
-    }
-
-    return opener + details.join(" ");
+    if (result.state === "invalid") return "Check the fields before using a payment plan.";
+    return (values.purpose ? "Purpose: " + values.purpose + ".\n" : "") + buildSummary(values, result);
   }
 
   function setText(selectorKey, value) {
@@ -632,44 +414,14 @@
   }
 
   function renderSummary(values, result) {
-    if (result.state === "settled") {
-      setText("remaining", formatMoneyFromCents(0, values.currency));
-      if (els.planLabel) els.planLabel.textContent = "Payment plan";
-      setText("plan", "No regular plan needed");
-      setText("count", "0");
-      setText("finalDate", "Fully repaid");
-      if (els.finalSmallCard) els.finalSmallCard.hidden = true;
-      setText("finalSmall", "");
-      return;
-    }
-
-    if (result.state === "overpaid") {
-      setText("remaining", formatMoneyFromCents(0, values.currency));
-      if (els.planLabel) els.planLabel.textContent = "Payment plan";
-      setText("plan", "Check numbers");
-      setText("count", "0");
-      setText("finalDate", "Overpaid");
-      if (els.finalSmallCard) els.finalSmallCard.hidden = true;
-      setText("finalSmall", "");
-      return;
-    }
-
-    var plan = result.plan;
-    setText("remaining", formatMoneyFromCents(result.amounts.remainingAfterExtraCents, values.currency));
-    if (els.planLabel) els.planLabel.textContent = plan.mode === "date" ? "Required payment" : "Payment plan";
-    setText("plan", formatMoneyFromCents(plan.paymentCents, values.currency) + " " + frequencyLabel(plan.frequency));
-    setText("count", String(plan.numberOfPayments));
-    setText("finalDate", formatDate(plan.finalDate));
-
-    if (els.finalSmallCard) {
-      els.finalSmallCard.hidden = !plan.finalSmallCents;
-    }
-
-    if (plan.finalSmallCents) {
-      setText("finalSmall", formatMoneyFromCents(plan.finalSmallCents, values.currency));
-    } else {
-      setText("finalSmall", "");
-    }
+    setText("remaining", formatMoneyFromCents(Math.max(0, result.amounts.remainingBeforeExtraCents), values.currency));
+    if (els.planLabel) els.planLabel.textContent = result.plan && result.plan.mode === "date" ? "Required payment" : "Payment plan";
+    setText("count", result.plan ? String(result.plan.numberOfPayments) : "0");
+    setText("plan", result.state === "settled" ? "No regular plan needed" : result.state === "overpaid" ? "Check numbers" : result.plan.upfrontOnly ? "Upfront payment only" : result.plan.numberOfPayments === 1 ? formatMoneyFromCents(result.plan.finalPaymentCents, values.currency) + " one payment" : formatMoneyFromCents(result.plan.paymentCents, values.currency) + " " + frequencyLabel(result.plan.frequency));
+    setText("finalDate", result.state === "settled" ? "Recorded balance is zero" : result.state === "overpaid" ? "Check amounts" : result.plan.upfrontOnly ? "If upfront payment is made" : formatDate(result.plan.finalDate));
+    var smaller = result.plan && result.plan.numberOfPayments > 1 && result.plan.finalSmallCents;
+    if (els.finalSmallCard) els.finalSmallCard.hidden = !smaller;
+    setText("finalSmall", smaller ? formatMoneyFromCents(smaller, values.currency) : "");
   }
 
   function renderSchedule(values, result) {
@@ -709,22 +461,15 @@
   }
 
   function renderNote(values, result) {
-    var note = "";
-
-    if (result.state === "settled") {
-      note = "This looks fully repaid. You may not need a payment plan. A repayment receipt can help if you want a clear confirmation.";
-    } else if (result.state === "overpaid") {
-      note = "This looks overpaid by " + formatMoneyFromCents(Math.abs(result.amounts.remainingAfterExtraCents), values.currency) + ". Check the numbers before creating a plan.";
-    } else if (result.plan.numberOfPayments === 1) {
-      note = "This plan needs one payment of " + formatMoneyFromCents(result.plan.finalPaymentCents, values.currency) + ".";
-    } else if (result.plan.numberOfPayments > 36) {
-      note = "This is a long repayment plan. A check-in date may help both people keep expectations clear.";
+    var note;
+    if (result.state !== "plan") note = buildMessage(values, result);
+    else {
+      note = upfrontCondition(values, result);
+      if (result.plan.upfrontOnly) note += "The upfront payment is planned, not recorded as paid.";
+      else if (result.plan.numberOfPayments === 1) note += "One regular payment of " + formatMoneyFromCents(result.plan.finalPaymentCents, values.currency) + " would be needed.";
+      else note += "These are proposed payments, not a payment history.";
+      if (result.plan.truncated) note += " The table shows the first " + maxRenderedRows + " regular payments; the payment count and final date use the full schedule.";
     }
-
-    if (result.plan && result.plan.truncated) {
-      note += (note ? " " : "") + "The table shows the first " + maxRenderedRows + " payments to keep the page responsive.";
-    }
-
     if (els.resultNote) els.resultNote.textContent = note;
   }
 
@@ -741,9 +486,9 @@
 
   function render(values, result) {
     if (els.resultStatus) {
-      if (result.state === "settled") els.resultStatus.textContent = "Fully repaid";
+      if (result.state === "settled") els.resultStatus.textContent = "Recorded balance is zero";
       else if (result.state === "overpaid") els.resultStatus.textContent = "Check numbers";
-      else els.resultStatus.textContent = result.plan.mode === "date" ? "Target-date plan" : "Payment-amount plan";
+      else els.resultStatus.textContent = result.plan.upfrontOnly ? "Planned upfront payment" : result.plan.mode === "date" ? "Target-date plan" : "Payment-amount plan";
     }
 
     renderSummary(values, result);
@@ -796,40 +541,41 @@
     });
   }
 
+  function focusFirstError(errors) {
+    var field = errors[0] && errorField(errors[0].field);
+    if (field) field.focus();
+  }
+
   function generate(options) {
+    (els.outputButtons || []).forEach(resetCopyState);
+    outputRevision += 1;
     var values = getValues();
-
     syncModePanels(values.mode);
-    if (!(options && options.silent)) {
-      trackToolStart(values);
-    }
-
-    if (!validate(values)) {
-      renderInvalid();
-      return false;
-    }
-
-    var result = calculate(values);
-
-    if (result.state === "invalid") {
-      renderInvalid(result.error);
-      return false;
-    }
-
+    if (!(options && options.silent)) trackToolStart(values);
     clearErrors();
+    var result = calculate(values);
+    if (result.state === "invalid") {
+      result.errors.forEach(function (error) { setError(error.field, error.message); });
+      renderInvalid(result.error);
+      if (options && options.scroll) focusFirstError(result.errors);
+      return false;
+    }
     render(values, result);
-    if (!(options && options.silent)) {
-      dispatchToolEvent("payment_plan_calculate", values, {
-        result_state: result.state,
-        payment_count: result.plan ? result.plan.numberOfPayments : 0,
-      });
-    }
-
-    if (options && options.scroll && els.results) {
-      els.results.scrollIntoView({ behavior: "smooth", block: "start" });
-    }
-
+    if (!(options && options.silent)) dispatchToolEvent("payment_plan_calculate", values, {
+      result_state: result.state, payment_count: result.plan ? result.plan.numberOfPayments : 0
+    });
+    if (options && options.scroll && els.results) els.results.scrollIntoView({ behavior: "smooth", block: "start" });
     return true;
+  }
+
+  function formSnapshot() {
+    return JSON.stringify(Array.prototype.map.call(els.form.querySelectorAll("input, select"), function (field) {
+      return [field.id, field.getAttribute("type") === "radio" ? field.checked : field.value];
+    }));
+  }
+
+  function confirmReplacement() {
+    return formSnapshot() === baselineForm || window.confirm("Replace the entries currently in this calculator? This cannot be undone.");
   }
 
   function syncModePanels(mode) {
@@ -877,6 +623,7 @@
     if (amountMode) amountMode.checked = true;
     syncModePanels("amount");
     generate({ scroll: true });
+    baselineForm = formSnapshot();
   }
 
   function clearFields() {
@@ -901,75 +648,101 @@
     if (amountMode) amountMode.checked = true;
     syncModePanels("amount");
     generate();
+    baselineForm = formSnapshot();
   }
 
-  function copyText(text) {
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      return navigator.clipboard.writeText(text);
-    }
+  function focusSafely(element) {
+    if (!element || !element.isConnected || typeof element.focus !== "function") return;
+    try { element.focus({ preventScroll: true }); } catch (error) { element.focus(); }
+  }
 
-    return new Promise(function (resolve, reject) {
-      var textarea = document.createElement("textarea");
-      textarea.value = text;
-      textarea.setAttribute("readonly", "");
-      textarea.style.position = "fixed";
-      textarea.style.top = "-9999px";
-      document.body.appendChild(textarea);
+  function legacyCopy(text, button, current) {
+    if (!current()) return Promise.resolve(false);
+    var previous = document.activeElement;
+    var textarea = document.createElement("textarea");
+    textarea.value = text;
+    textarea.setAttribute("readonly", "");
+    textarea.style.position = "fixed";
+    textarea.style.top = "-9999px";
+    document.body.appendChild(textarea);
+    try {
+      textarea.focus();
       textarea.select();
+      if (!document.execCommand("copy")) throw new Error("Copy was not available");
+      return Promise.resolve(true);
+    } catch (error) {
+      return Promise.reject(error);
+    } finally {
+      var ownsFocus = document.activeElement === textarea;
+      document.body.removeChild(textarea);
+      if (ownsFocus) focusSafely(previous && previous.isConnected && typeof previous.focus === "function" ? previous : button);
+    }
+  }
 
-      try {
-        document.execCommand("copy");
-        document.body.removeChild(textarea);
-        resolve();
-      } catch (error) {
-        document.body.removeChild(textarea);
-        reject(error);
+  function copyText(text, button, current) {
+    if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+      return Promise.resolve().then(function () {
+        if (!current()) return false;
+        return navigator.clipboard.writeText(text).then(function () { return true; }, function (error) {
+          if (!current()) return false;
+          return legacyCopy(text, button, current);
+        });
+      });
+    }
+    return legacyCopy(text, button, current);
+  }
+
+  function resetCopyState(button) {
+    var state = copyStates.get(button);
+    if (!state) return;
+    window.clearTimeout(state.timer);
+    button.textContent = state.label;
+    if (state.feedback && feedbackOwners.get(state.feedback) === state.operation) {
+      state.feedback.textContent = "";
+      feedbackOwners.delete(state.feedback);
+    }
+  }
+
+  function copyFeedback(button, text, eventName, values, target, dynamic) {
+    var operation = ++copyOperation;
+    var revision = outputRevision;
+    var state = copyStates.get(button);
+    if (!state) { state = { label: button.textContent, timer: null }; copyStates.set(button, state); }
+    resetCopyState(button);
+    var card = button.closest(".pp-output-card, .pp-template-card");
+    var feedback = card && card.querySelector("[data-copy-feedback]") || els.copyStatus;
+    state.feedback = feedback;
+    state.operation = operation;
+    if (feedback) { feedback.textContent = ""; feedbackOwners.set(feedback, operation); }
+    function current() { return operation === copyOperation && (!dynamic || revision === outputRevision); }
+    function finish(success) {
+      if (!current()) return;
+      button.textContent = success ? "Copied" : "Select and copy";
+      if (feedback) {
+        feedbackOwners.set(feedback, operation);
+        feedback.textContent = success ? "Copied" : "Copy was not available. Select the visible text and copy it manually.";
       }
-    });
+      state.timer = window.setTimeout(function () {
+        if (state.operation !== operation) return;
+        button.textContent = state.label;
+        if (feedback && feedbackOwners.get(feedback) === operation) feedback.textContent = "";
+      }, 1800);
+      if (success && eventName) dispatchToolEvent(eventName, values, { copy_target: target });
+    }
+    return copyText(text, button, current).then(function (success) { if (success) finish(true); }, function () { finish(false); });
   }
 
-  function showCopied() {
-    if (!els.copyStatus) return;
-    els.copyStatus.textContent = "Copied";
-    window.clearTimeout(els.copyStatusTimer);
-    els.copyStatusTimer = window.setTimeout(function () {
-      els.copyStatus.textContent = "";
-    }, 1800);
-  }
-
-  function copyOutput(target) {
+  function copyOutput(target, button) {
     var text = lastOutput[target] || "";
     if (!text) return;
-
-    copyText(text).then(function () {
-      showCopied();
-      dispatchToolEvent(target === "summary"
-        ? "payment_plan_copy_summary"
-        : target === "record"
-          ? "payment_plan_copy_record_note"
-          : "payment_plan_copy_message", getValues(), {
-        copy_target: target,
-      });
-    }).catch(function () {
-      if (els.copyStatus) els.copyStatus.textContent = "Select the text and copy it manually.";
-    });
+    var eventName = target === "summary" ? "payment_plan_copy_summary" : target === "record" ? "payment_plan_copy_record_note" : "payment_plan_copy_message";
+    return copyFeedback(button, text, eventName, getValues(), target, true);
   }
 
   function copyTemplate(button) {
     var card = button.closest(".pp-template-card");
-    var textEl = card ? card.querySelector("[data-template-text]") : null;
-    var text = textEl ? textEl.textContent : "";
-
-    if (!text) return;
-
-    copyText(text).then(function () {
-      button.textContent = "Copied";
-      window.setTimeout(function () {
-        button.textContent = "Copy template";
-      }, 1600);
-    }).catch(function () {
-      button.textContent = "Select and copy";
-    });
+    var textEl = card && card.querySelector("[data-template-text]");
+    if (textEl && textEl.textContent) return copyFeedback(button, textEl.textContent, null, null, null, false);
   }
 
   function bindEvents() {
@@ -995,14 +768,14 @@
       var actionButton = event.target.closest("[data-action]");
       if (actionButton) {
         var action = actionButton.getAttribute("data-action");
-        if (action === "load-example") loadExample();
-        if (action === "clear-fields") clearFields();
+        if (action === "load-example" && confirmReplacement()) loadExample();
+        if (action === "clear-fields" && confirmReplacement()) clearFields();
         return;
       }
 
       var copyButton = event.target.closest("[data-copy-output]");
       if (copyButton) {
-        copyOutput(copyButton.getAttribute("data-copy-output"));
+        copyOutput(copyButton.getAttribute("data-copy-output"), copyButton);
         return;
       }
 
@@ -1012,6 +785,14 @@
       }
     });
   }
+
+  if (typeof module !== "undefined" && module.exports) {
+    module.exports = { parseMoney: parseMoney, parseInputDate: parseInputDate, inputValueFromDate: inputValueFromDate,
+      advanceByFrequency: advanceByFrequency, formatMoneyFromCents: formatMoneyFromCents,
+      calculate: function (raw) { var values = normalizeValues(raw); var result = calculate(values); result.values = values; return result; },
+      buildMessage: buildMessage, buildSummary: buildSummary, buildRecord: buildRecord };
+  }
+  if (typeof document === "undefined") return;
 
   ready(function () {
     els = {
@@ -1068,5 +849,6 @@
     syncModePanels(getMode());
     bindEvents();
     generate({ silent: true });
+    baselineForm = formSnapshot();
   });
 })();

@@ -4,6 +4,7 @@ function readSeoAdmissions(change) {
   return JSON.parse(fs.readFileSync(new URL(`../fixtures/${change}-reviewed-admissions.json`, import.meta.url), "utf8"));
 }
 
+const paymentPlanEditorialAdmissions = readSeoAdmissions("payment-plan-editorial");
 const confrontEditorialAdmissions = readSeoAdmissions("confront-editorial");
 const loanTrackerEditorialAdmissions = readSeoAdmissions("loan-tracker-editorial");
 const runningBalanceEditorialAdmissions = readSeoAdmissions("running-balance-editorial");
@@ -18,6 +19,7 @@ const borrowEditorialAdmissions = readSeoAdmissions("borrow-editorial");
 const reminderEditorialAdmissions = readSeoAdmissions("reminder-editorial");
 const splitEditorialAdmissions = readSeoAdmissions("split-editorial");
 const seoAdmissions = [
+  paymentPlanEditorialAdmissions,
   confrontEditorialAdmissions,
   loanTrackerEditorialAdmissions,
   runningBalanceEditorialAdmissions,
@@ -57,8 +59,23 @@ const seoAdmissions = [
   readSeoAdmissions("borrowing-pdf"),
 ];
 
+// Exact approved payment-plan calculator, its dedicated runtime and target metadata only.
+export function normalizeReviewedPaymentPlanEditorialSource(source, file) {
+  const bytes = Buffer.isBuffer(source);
+  const original = bytes ? source.toString("utf8") : source;
+  let text = original;
+  for (const [current, previous] of paymentPlanEditorialAdmissions[file] || []) {
+    const offset = text.indexOf(current);
+    if (offset !== -1 && offset === text.lastIndexOf(current)) {
+      text = text.slice(0, offset) + previous + text.slice(offset + current.length);
+    }
+  }
+  return text === original ? source : bytes ? Buffer.from(text) : text;
+}
+
 // Exact approved confrontation article, bounded shared Copy repair and target metadata only.
 export function normalizeReviewedConfrontEditorialSource(source, file) {
+  source = normalizeReviewedPaymentPlanEditorialSource(source, file);
   const bytes = Buffer.isBuffer(source);
   const original = bytes ? source.toString("utf8") : source;
   let text = original;

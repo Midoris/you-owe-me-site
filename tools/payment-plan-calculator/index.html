@@ -1,9 +1,9 @@
 <!DOCTYPE HTML>
-<html lang="en">
+<html lang="en" class="payment-plan-editorial-document">
   <head>
     <title>Free Payment Plan Calculator | No-Interest Repayment Schedule</title>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="apple-itunes-app" content="app-id=1147058670, affiliate-data=pt=117888502&amp;ct=website_smart_banner" />
     <meta name="robots" content="index, follow" />
 
@@ -44,7 +44,7 @@
           "name": "No-Interest Payment Plan Calculator",
           "description": "A free browser-based payment plan calculator for personal money owed between people, including partial repayments, repayment schedules, payoff dates, and copyable messages.",
           "url": "https://you-owe-me.com/tools/payment-plan-calculator/",
-          "dateModified": "2026-10-27",
+          "dateModified": "2026-12-01",
           "isPartOf": {
             "@type": "CollectionPage",
             "name": "Money Tools and Templates",
@@ -172,12 +172,13 @@
     <noscript><link rel="stylesheet" href="../../assets/css/noscript.css" /></noscript>
     <link rel="stylesheet" href="../../styles/site-nav.css" />
     <link rel="stylesheet" href="../../styles/tools.css" />
-    <link rel="stylesheet" href="../../styles/payment-plan-calculator.css" />
+    <link rel="stylesheet" href="../../styles/payment-plan-calculator.css?v=editorial20261201-14" />
     <link rel="stylesheet" href="../../styles/iphone-handoff.css?v=iphone-handoff-phase-d-20260914-1" />
     <link rel="stylesheet" href="../../styles/best-next-step.css" />
     <link rel="stylesheet" href="/styles/app-language-support.css" />
     <link rel="stylesheet" href="/styles/anniversary-signals.css?v=anniversary-signals-1" />
       <link rel="stylesheet" href="/styles/loan-import-entry.css?v=20260925-mobile-layout-1" />
+  <noscript><style>html.payment-plan-editorial-document[lang="en"] body.payment-plan-page :is(#payment-plan-form,#payment-plan-results,button[data-action],button[data-copy-template]){display:none!important}</style></noscript>
   </head>
 
   <body class="is-preload tools-page payment-plan-page site-nav-page">
@@ -214,23 +215,9 @@
               <header class="major">
                 <h1>No-Interest Payment Plan Calculator</h1>
               </header>
-              <p class="lt-heroBody">
-                Create a weekly, every-two-weeks, or monthly repayment schedule. Enter the balance and an affordable payment amount, or choose a target payoff date, to see each payment and the final payment date.
-              </p>
-              <p class="lt-heroSupport">
-                For an agreed amount owed between people. No interest, fees, sign-up, or payment processing.
-              </p>
-              <p class="pp-hero-disclaimer">
-                Your calculation stays in your browser. Review the schedule with the other person before agreeing to it.
-              </p>
-              <div class="pp-chip-row" aria-label="Tool highlights">
-                <span>Free browser tool</span>
-                <span>No sign-up needed</span>
-                <span>Simple repayment schedule</span>
-                <span>Partial repayments</span>
-                <span>Copyable message</span>
-                <span>No interest or fees</span>
-              </div>
+              <p class="lt-heroBody">Create a no-interest repayment schedule. Choose a payment amount or a payoff date.</p>
+              <p class="lt-heroSupport">For an agreed balance between people. Review the proposal together before relying on it.</p>
+
               <div class="lt-ctaRow">
                 <a href="#payment-plan-calculator" class="lt-primaryCta">Create a repayment plan</a>
                 <a href="#payment-plan-examples" class="lt-textCta">See examples</a>
@@ -249,25 +236,61 @@
             </figure>
           </section>
 
-          <section class="lt-toolsSection pp-tool-section" id="payment-plan-calculator" aria-labelledby="payment-plan-calculator-title">
-            <div class="pp-tool-shell">
-              <div class="pp-tool-heading">
+          <section class="lt-toolsSection pp-tool-section" id="payment-plan-calculator" aria-labelledby="payment-plan-calculator-title"><div class="pp-tool-shell"><div class="pp-tool-heading">
                 <div>
                   <p class="lt-sectionEyebrow">Browser calculator</p>
                   <h2 id="payment-plan-calculator-title">Create a simple repayment plan</h2>
-                  <p>Fill in what you know. You can calculate by the amount someone can pay each time, or by the date both people would like the balance settled.</p>
-                  <p class="pp-privacy-note">Your calculation stays in your browser. Use You Owe Me if you want a lasting repayment record.</p>
+                  <p>Enter the balance, then choose a regular payment amount or a target date.</p>
+                  <p class="pp-privacy-note">This calculator does not save your entries. Copy the proposal before leaving or reloading this page.</p>
                 </div>
                 <aside class="pp-example-card" aria-labelledby="pp-example-title">
                   <p class="pp-example-label">Example</p>
                   <h3 id="pp-example-title">$520 over three monthly payments</h3>
-                  <p>Maya already repaid $200 toward $720 of family help. A $200 monthly plan ends with a final $120 payment.</p>
+                  <p>Fictional example: $720 minus $200 already repaid leaves $520. Propose $200, $200, then $120.</p>
                   <button type="button" class="pp-secondary-button" data-action="load-example">Load this example</button>
                 </aside>
-              </div>
+              </div><form class="pp-form" id="payment-plan-form" novalidate>
+<fieldset class="pp-fieldset">
+                  <legend>Amount and context</legend>
+                  <div class="pp-field-grid pp-field-grid--amounts">
+                    <div class="pp-field pp-field--compact">
+                      <label for="pp-currency">Currency label</label>
+                      <input id="pp-currency" name="currency" type="text" inputmode="text" maxlength="6" value="$" list="pp-currency-options" autocomplete="off" aria-describedby="pp-currency-help" />
+                      <datalist id="pp-currency-options">
+                        <option value="$"></option>
+                        <option value="&euro;"></option>
+                        <option value="&pound;"></option>
+                        <option value="&#3647;"></option>
+                        <option value="Rp"></option>
+                        <option value="&#8377;"></option>
+                        <option value="&#8372;"></option>
+                        <option value="&#8381;"></option>
+                        <option value="A$"></option>
+                        <option value="C$"></option>
+                      </datalist>
 
-              <form class="pp-form" id="payment-plan-form" novalidate>
-                <fieldset class="pp-fieldset pp-mode-fieldset">
+                    </div>
+                    <div class="pp-field">
+                      <label for="pp-total">Total before actual repayments</label>
+                      <input id="pp-total" name="total" type="text" min="0.01" step="0.01" inputmode="decimal" value="720" required aria-describedby="pp-total-help pp-total-error" />
+                      <p id="pp-total-help" class="pp-field-hint">If this is already the current balance, leave Already repaid at zero.</p>
+                      <p id="pp-total-error" class="pp-validation" aria-live="polite"></p>
+                    </div>
+                    <div class="pp-field">
+                      <label for="pp-repaid">Already repaid</label>
+                      <input id="pp-repaid" name="repaid" type="text" min="0" step="0.01" inputmode="decimal" value="200" aria-describedby="pp-repaid-help pp-repaid-error" />
+                      <p id="pp-repaid-help" class="pp-field-hint">Only money already paid toward this total.</p>
+                      <p id="pp-repaid-error" class="pp-validation" aria-live="polite"></p>
+                    </div>
+                    <div class="pp-field">
+                      <label for="pp-extra">Planned upfront payment</label>
+                      <input id="pp-extra" name="extra" type="text" min="0" step="0.01" inputmode="decimal" value="0" aria-describedby="pp-extra-help pp-extra-error" />
+                      <p id="pp-extra-help" class="pp-field-hint">Optional amount planned before the regular schedule. This does not record a payment.</p>
+                      <p id="pp-extra-error" class="pp-validation" aria-live="polite"></p>
+                    </div>
+                  </div>
+                <p id="pp-currency-help" class="pp-field-hint">A display label only. Amounts use two decimal places; no currency conversion.</p></fieldset>
+<fieldset class="pp-fieldset pp-mode-fieldset">
                   <legend>Choose what you know</legend>
                   <div class="pp-mode-grid" role="radiogroup" aria-label="Calculator mode">
                     <label class="pp-mode-card">
@@ -286,49 +309,54 @@
                     </label>
                   </div>
                 </fieldset>
-
-                <fieldset class="pp-fieldset">
-                  <legend>Amount and context</legend>
-                  <div class="pp-field-grid pp-field-grid--amounts">
-                    <div class="pp-field pp-field--compact">
-                      <label for="pp-currency">Currency symbol</label>
-                      <input id="pp-currency" name="currency" type="text" inputmode="text" maxlength="6" value="$" list="pp-currency-options" autocomplete="off" aria-describedby="pp-currency-help" />
-                      <datalist id="pp-currency-options">
-                        <option value="$"></option>
-                        <option value="&euro;"></option>
-                        <option value="&pound;"></option>
-                        <option value="&#3647;"></option>
-                        <option value="Rp"></option>
-                        <option value="&#8377;"></option>
-                        <option value="&#8372;"></option>
-                        <option value="&#8381;"></option>
-                        <option value="A$"></option>
-                        <option value="C$"></option>
-                      </datalist>
-                      <p id="pp-currency-help" class="pp-field-hint">Examples: $, &euro;, &pound;, &#3647;, Rp, &#8377;, &#8372;, &#8381;, A$, C$</p>
+<fieldset class="pp-fieldset" data-mode-panel="amount">
+                  <legend>Payment amount plan</legend>
+                  <div class="pp-field-grid pp-field-grid--three">
+                    <div class="pp-field">
+                      <label for="pp-regular-payment">Regular payment amount</label>
+                      <input id="pp-regular-payment" name="regularPayment" type="text" min="0.01" step="0.01" inputmode="decimal" value="200" placeholder="200" aria-describedby="pp-regular-error" />
+                      <p id="pp-regular-error" class="pp-validation" aria-live="polite"></p>
                     </div>
                     <div class="pp-field">
-                      <label for="pp-total">Total amount owed</label>
-                      <input id="pp-total" name="total" type="number" min="0.01" step="0.01" inputmode="decimal" value="720" required aria-describedby="pp-total-help pp-total-error" />
-                      <p id="pp-total-help" class="pp-field-hint">Use the original amount or the current known amount before new repayments.</p>
-                      <p id="pp-total-error" class="pp-validation" aria-live="polite"></p>
+                      <label for="pp-frequency-amount">Payment frequency</label>
+                      <select id="pp-frequency-amount" name="frequencyAmount">
+                        <option value="weekly">Weekly</option>
+                        <option value="biweekly">Every 2 weeks</option>
+                        <option value="monthly" selected>Monthly</option>
+                      </select>
                     </div>
                     <div class="pp-field">
-                      <label for="pp-repaid">Already repaid</label>
-                      <input id="pp-repaid" name="repaid" type="number" min="0" step="0.01" inputmode="decimal" value="200" aria-describedby="pp-repaid-help pp-repaid-error" />
-                      <p id="pp-repaid-help" class="pp-field-hint">Add money that has already been paid back before this plan starts.</p>
-                      <p id="pp-repaid-error" class="pp-validation" aria-live="polite"></p>
-                    </div>
-                    <div class="pp-field">
-                      <label for="pp-extra">Extra payment now</label>
-                      <input id="pp-extra" name="extra" type="number" min="0" step="0.01" inputmode="decimal" value="0" aria-describedby="pp-extra-help pp-extra-error" />
-                      <p id="pp-extra-help" class="pp-field-hint">Use this if someone can send something today before the regular plan begins.</p>
-                      <p id="pp-extra-error" class="pp-validation" aria-live="polite"></p>
+                      <label for="pp-first-payment-amount">First regular payment date</label>
+                      <input id="pp-first-payment-amount" name="firstPaymentAmount" type="date" value="2026-07-01" required aria-describedby="pp-first-amount-error" />
+                      <p id="pp-first-amount-error" class="pp-validation" aria-live="polite"></p>
                     </div>
                   </div>
                 </fieldset>
-
-                <fieldset class="pp-fieldset">
+<fieldset class="pp-fieldset" data-mode-panel="date" hidden>
+                  <legend>Target date plan</legend>
+                  <div class="pp-field-grid pp-field-grid--three">
+                    <div class="pp-field">
+                      <label for="pp-target-date">Target payoff date</label>
+                      <input id="pp-target-date" name="targetDate" type="date" value="2026-09-01" aria-describedby="pp-target-error" />
+                      <p id="pp-target-error" class="pp-validation" aria-live="polite"></p>
+                    </div>
+                    <div class="pp-field">
+                      <label for="pp-frequency-date">Payment frequency</label>
+                      <select id="pp-frequency-date" name="frequencyDate">
+                        <option value="weekly">Weekly</option>
+                        <option value="biweekly">Every 2 weeks</option>
+                        <option value="monthly" selected>Monthly</option>
+                      </select>
+                    </div>
+                    <div class="pp-field">
+                      <label for="pp-first-payment-date">First regular payment date</label>
+                      <input id="pp-first-payment-date" name="firstPaymentDate" type="date" value="2026-07-01" aria-describedby="pp-first-date-error" />
+                      <p id="pp-first-date-error" class="pp-validation" aria-live="polite"></p>
+                    </div>
+                  </div>
+                </fieldset>
+<details class="pp-editorial-details pp-editorial-personalization"><summary>Names and message details (optional)</summary>
+<fieldset class="pp-fieldset">
                   <legend>People and message</legend>
                   <div class="pp-field-grid">
                     <div class="pp-field pp-field--wide">
@@ -352,54 +380,7 @@
                     </div>
                   </div>
                 </fieldset>
-
-                <fieldset class="pp-fieldset" data-mode-panel="amount">
-                  <legend>Payment amount plan</legend>
-                  <div class="pp-field-grid pp-field-grid--three">
-                    <div class="pp-field">
-                      <label for="pp-regular-payment">Regular payment amount</label>
-                      <input id="pp-regular-payment" name="regularPayment" type="number" min="0.01" step="0.01" inputmode="decimal" value="200" placeholder="200" aria-describedby="pp-regular-error" />
-                      <p id="pp-regular-error" class="pp-validation" aria-live="polite"></p>
-                    </div>
-                    <div class="pp-field">
-                      <label for="pp-frequency-amount">Payment frequency</label>
-                      <select id="pp-frequency-amount" name="frequencyAmount">
-                        <option value="weekly">Weekly</option>
-                        <option value="biweekly">Every 2 weeks</option>
-                        <option value="monthly" selected>Monthly</option>
-                      </select>
-                    </div>
-                    <div class="pp-field">
-                      <label for="pp-first-payment-amount">First payment date</label>
-                      <input id="pp-first-payment-amount" name="firstPaymentAmount" type="date" value="2026-07-01" required aria-describedby="pp-first-amount-error" />
-                      <p id="pp-first-amount-error" class="pp-validation" aria-live="polite"></p>
-                    </div>
-                  </div>
-                </fieldset>
-
-                <fieldset class="pp-fieldset" data-mode-panel="date" hidden>
-                  <legend>Target date plan</legend>
-                  <div class="pp-field-grid pp-field-grid--three">
-                    <div class="pp-field">
-                      <label for="pp-target-date">Target payoff date</label>
-                      <input id="pp-target-date" name="targetDate" type="date" value="2026-09-01" aria-describedby="pp-target-error" />
-                      <p id="pp-target-error" class="pp-validation" aria-live="polite"></p>
-                    </div>
-                    <div class="pp-field">
-                      <label for="pp-frequency-date">Payment frequency</label>
-                      <select id="pp-frequency-date" name="frequencyDate">
-                        <option value="weekly">Weekly</option>
-                        <option value="biweekly">Every 2 weeks</option>
-                        <option value="monthly" selected>Monthly</option>
-                      </select>
-                    </div>
-                    <div class="pp-field">
-                      <label for="pp-first-payment-date">First payment date</label>
-                      <input id="pp-first-payment-date" name="firstPaymentDate" type="date" value="2026-07-01" aria-describedby="pp-first-date-error" />
-                      <p id="pp-first-date-error" class="pp-validation" aria-live="polite"></p>
-                    </div>
-                  </div>
-                </fieldset>
+</details>
 
                 <div class="pp-actions">
                   <button type="submit" class="pp-primary-button">Update plan</button>
@@ -407,9 +388,7 @@
                   <button type="button" class="pp-secondary-button" data-action="clear-fields">Clear fields</button>
                 </div>
                 <p class="pp-form-status" data-form-status aria-live="polite"></p>
-              </form>
-
-              <noscript>
+              </form><noscript>
                 <div class="pp-noscript">
                   <h3>Example no-interest plan</h3>
                   <p>If $520 remains and $200 can be repaid monthly starting July 1, 2026, the plan needs three payments and settles on September 1, 2026.</p>
@@ -423,7 +402,7 @@
                       <dd>$200.00 monthly</dd>
                     </div>
                     <div>
-                      <dt>Number of payments</dt>
+                      <dt>Regular payments</dt>
                       <dd>3</dd>
                     </div>
                     <div>
@@ -435,7 +414,7 @@
                       <dd>$120.00</dd>
                     </div>
                   </dl>
-                  <div class="pp-static-table-wrap">
+                  <div class="pp-static-table-wrap" tabindex="0" role="region" aria-label="Worked repayment example 1"><p class="pp-editorial-table-hint">Scroll horizontally to read all columns.</p>
                     <table class="pp-static-table">
                       <thead>
                         <tr>
@@ -483,22 +462,15 @@ Final smaller payment: $120.00</pre>
                     <p>Temporary support repayment plan: $720.00 for rent and groceries. $200.00 already repaid. $520.00 remains. Planned repayment: $200.00/month starting July 1, 2026, with a final smaller payment of $120.00.</p>
                   </div>
                 </div>
-              </noscript>
-
-              <section class="pp-results" id="payment-plan-results" aria-labelledby="payment-plan-results-title">
-                <div class="pp-results-heading">
+              </noscript><section class="pp-results" id="payment-plan-results" aria-labelledby="payment-plan-results-title"><div class="pp-results-heading">
                   <div>
                     <h2 id="payment-plan-results-title">Your repayment plan</h2>
-                    <p data-result-intro>Adjust the fields above to update the schedule and copyable messages.</p>
+                    <p data-result-intro>This is a proposal to review together, not a record of payments received.</p>
                   </div>
                   <span class="pp-status-pill" data-result-status aria-live="polite">Payment-amount plan</span>
-                </div>
-
-                <div class="pp-result-note" data-result-note aria-live="polite"></div>
-
-                <div class="pp-summary-grid" data-summary-grid>
+                </div><div class="pp-result-note" data-result-note aria-live="polite"></div><div class="pp-summary-grid" data-summary-grid>
                   <article class="pp-summary-card">
-                    <p>Remaining balance</p>
+                    <p>Still owed from recorded payments</p>
                     <strong data-summary="remaining">$520.00</strong>
                   </article>
                   <article class="pp-summary-card">
@@ -506,7 +478,7 @@ Final smaller payment: $120.00</pre>
                     <strong data-summary="plan">$200.00 monthly</strong>
                   </article>
                   <article class="pp-summary-card">
-                    <p>Number of payments</p>
+                    <p>Regular payments</p>
                     <strong data-summary="count">3</strong>
                   </article>
                   <article class="pp-summary-card">
@@ -517,9 +489,40 @@ Final smaller payment: $120.00</pre>
                     <p>Final smaller payment</p>
                     <strong data-summary="finalSmall">$120.00</strong>
                   </article>
-                </div>
-
-                <div class="pp-table-wrap">
+                </div><section class="pp-copy-panel" aria-labelledby="pp-copy-title">
+                  <div class="pp-copy-heading">
+                    <div>
+                      <h3 id="pp-copy-title">Copy your plan</h3>
+                      <p>Copy a short message, a plan summary, or a note for your You Owe Me record.</p>
+                    </div>
+                    <span class="pp-copy-status" aria-live="polite" data-copy-status></span>
+                  </div>
+                  <div class="pp-output-grid">
+                    <article class="pp-output-card">
+                      <h4>Short repayment message</h4>
+                      <p class="pp-output-text" data-output="message">I can repay $200.00 monthly starting July 1, 2026 for rent and groceries. Based on the current remaining balance of $520.00, that would settle it around September 1, 2026. I&rsquo;ll keep the repayments written down so the balance stays clear.</p>
+                      <button type="button" class="pp-copy-button" data-copy-output="message">Copy message</button><p class="pp-editorial-copy-feedback" data-copy-feedback role="status" aria-live="polite"></p>
+                    </article>
+                    <article class="pp-output-card">
+                      <h4>Plan summary</h4>
+                      <pre tabindex="0" class="pp-output-pre" data-output="summary">Repayment plan:
+Original amount: $720.00
+Already repaid: $200.00
+Remaining balance: $520.00
+Payment amount: $200.00 monthly
+First payment: July 1, 2026
+Estimated final payment: September 1, 2026
+Final smaller payment: $120.00</pre>
+                      <button type="button" class="pp-copy-button" data-copy-output="summary">Copy summary</button><p class="pp-editorial-copy-feedback" data-copy-feedback role="status" aria-live="polite"></p>
+                    </article>
+                    <article class="pp-output-card">
+                      <h4>You Owe Me record note</h4>
+                      <p class="pp-output-text" data-output="record">Temporary support repayment plan: $720.00 for rent and groceries. $200.00 already repaid. $520.00 remains. Planned repayment: $200.00/month starting July 1, 2026, with a final smaller payment of $120.00.</p>
+                      <button type="button" class="pp-copy-button" data-copy-output="record">Copy record note</button><p class="pp-editorial-copy-feedback" data-copy-feedback role="status" aria-live="polite"></p>
+                    </article>
+                  </div>
+                </section><details class="pp-editorial-details pp-editorial-schedule"><summary>Proposed payment schedule</summary>
+<div class="pp-table-wrap" tabindex="0" role="region" aria-label="Proposed repayment schedule"><p class="pp-editorial-table-hint">On a narrow screen, scroll to read all columns.</p>
                   <table class="pp-schedule-table">
                     <thead>
                       <tr>
@@ -551,53 +554,13 @@ Final smaller payment: $120.00</pre>
                     </tbody>
                   </table>
                 </div>
-
-                <p class="pp-soft-note pp-result-fineprint">This is a simple no-interest schedule. It does not include interest, fees, penalties, or payment processing.</p>
-
-                <section class="pp-copy-panel" aria-labelledby="pp-copy-title">
-                  <div class="pp-copy-heading">
-                    <div>
-                      <h3 id="pp-copy-title">Copy your plan</h3>
-                      <p>Copy a short message, a plan summary, or a note for your You Owe Me record.</p>
-                    </div>
-                    <span class="pp-copy-status" aria-live="polite" data-copy-status></span>
-                  </div>
-                  <div class="pp-output-grid">
-                    <article class="pp-output-card">
-                      <h4>Short repayment message</h4>
-                      <p class="pp-output-text" data-output="message">I can repay $200.00 monthly starting July 1, 2026 for rent and groceries. Based on the current remaining balance of $520.00, that would settle it around September 1, 2026. I&rsquo;ll keep the repayments written down so the balance stays clear.</p>
-                      <button type="button" class="pp-copy-button" data-copy-output="message">Copy message</button>
-                    </article>
-                    <article class="pp-output-card">
-                      <h4>Plan summary</h4>
-                      <pre class="pp-output-pre" data-output="summary">Repayment plan:
-Original amount: $720.00
-Already repaid: $200.00
-Remaining balance: $520.00
-Payment amount: $200.00 monthly
-First payment: July 1, 2026
-Estimated final payment: September 1, 2026
-Final smaller payment: $120.00</pre>
-                      <button type="button" class="pp-copy-button" data-copy-output="summary">Copy summary</button>
-                    </article>
-                    <article class="pp-output-card">
-                      <h4>You Owe Me record note</h4>
-                      <p class="pp-output-text" data-output="record">Temporary support repayment plan: $720.00 for rent and groceries. $200.00 already repaid. $520.00 remains. Planned repayment: $200.00/month starting July 1, 2026, with a final smaller payment of $120.00.</p>
-                      <button type="button" class="pp-copy-button" data-copy-output="record">Copy record note</button>
-                    </article>
-                  </div>
-                </section>
-
-                <section class="pp-result-cta" aria-labelledby="pp-result-cta-title">
-                  <div>
+</details><p class="pp-soft-note pp-result-fineprint">This is a simple no-interest schedule. It does not include interest, fees, penalties, or payment processing.</p></section><section class="pp-result-cta" aria-labelledby="pp-result-cta-title"><div class="pp-editorial-product-copy">
                     <h3 id="pp-result-cta-title">Payments already started?</h3>
-                    <p>Use the Personal Loan Payment Tracker to compare the agreed schedule with what actually happened, including partial, extra, early, or late payments.</p>
+                    <p>Compare the agreed schedule with payments actually received in the browser tracker.</p>
                     <p><a href="/tools/personal-loan-payment-tracker/">Track actual repayments against the plan</a></p>
-                    <p class="pp-muted">When payments, reminders, corrections, and plan changes need a lasting record, You Owe Me keeps them connected to the same named loan.</p>
+                    <p class="pp-muted">For an ongoing loan record, You Owe Me keeps repayments and reminders together.</p>
                     <p><a href="/solutions/personal-loan-repayment-tracker/">See how ongoing personal-loan tracking works</a></p>
-                  </div>
-                  <div data-app-language-support-anchor hidden></div>
-                  <div class="pp-app-actions">
+                  <p>For iPhone and iPad. Free download &middot; In-app purchases available.</p><p class="pp-muted">Start a new loan record in the app. This website plan is not transferred. You transfer money separately.</p><div data-app-language-support-anchor hidden></div><div class="pp-app-actions">
                     <a
                       href="https://apps.apple.com/us/app/loan-tracker-you-owe-me/id1147058670?ppid=d845bed2-b88d-47a2-854a-9aa0c35eb049&amp;pt=117888502&amp;ct=website_cta&amp;mt=8"
                       class="lt-appStoreBtn"
@@ -609,31 +572,25 @@ Final smaller payment: $120.00</pre>
                       <span class="sr-only">Download You Owe Me on the App Store</span>
                       <img src="https://tools.applemediaservices.com/api/badges/download-on-the-app-store/black/en-us?size=250x83" alt="Download You Owe Me on the App Store" width="250" height="83" />
                     </a>
-                  </div>
-                  <section class="iphone-handoff payment-plan-results-iphone-handoff" data-iphone-handoff data-iphone-handoff-mode="visible" data-cta-location="payment_plan_results_iphone_handoff" data-iphone-handoff-replaces="payment-plan-result-primary-download" aria-labelledby="payment-plan-iphone-handoff-title" hidden>
+                  </div><p class="lt-maintenanceProof">
+                    <span class="lt-maintenanceProof__since">Since 2016</span>
+                    <span class="lt-maintenanceProof__text">Actively maintained and improving.</span>
+                    <a class="lt-maintenanceProof__link" href="/10-years/" data-track-event="site_link_click" data-track-location="payment_plan_maintenance_proof">Explore the ten-year story</a>
+                  </p></div><section class="iphone-handoff payment-plan-results-iphone-handoff" data-iphone-handoff data-iphone-handoff-mode="visible" data-cta-location="payment_plan_results_iphone_handoff" data-iphone-handoff-replaces="payment-plan-result-primary-download" aria-labelledby="payment-plan-iphone-handoff-title" hidden>
                     <div class="iphone-handoff__visible-layout">
                       <div class="iphone-handoff__visible-copy">
-                        <h4 id="payment-plan-iphone-handoff-title">Keep repayments on track on your iPhone</h4>
-                        <p class="iphone-handoff__benefit">Record actual payments and keep the remaining balance, plan and reminders together.</p>
+                        <h4 class="sr-only" id="payment-plan-iphone-handoff-title">Keep repayments on track on your iPhone</h4>
+
                         <p class="iphone-handoff__instruction" data-iphone-handoff-instruction>Scan with your iPhone camera to get You Owe Me.</p>
-                        <p class="iphone-handoff__clarification">Start a new loan record in the app. This website plan is not transferred.</p>
-                        <p class="iphone-handoff__reassurance">Free download &middot; In-app purchases available.</p>
+
                         <a class="iphone-handoff__fallback" href="https://apps.apple.com/us/app/loan-tracker-you-owe-me/id1147058670?ppid=d845bed2-b88d-47a2-854a-9aa0c35eb049&amp;pt=117888502&amp;ct=website_cta&amp;mt=8">View app details on the App Store</a>
                       </div>
                       <img class="iphone-handoff__qr" data-iphone-handoff-qr src="/images/shared/iphone-handoff/repayment-plan.png" width="472" height="472" alt="QR code to open You Owe Me on the App Store." loading="eager" />
                     </div>
-                  </section>
-                  <p class="lt-maintenanceProof">
-                    <span class="lt-maintenanceProof__since">Since 2016</span>
-                    <span class="lt-maintenanceProof__text">Actively maintained and improving.</span>
-                    <a class="lt-maintenanceProof__link" href="/10-years/" data-track-event="site_link_click" data-track-location="payment_plan_maintenance_proof">Explore the ten-year story</a>
-                  </p>
-                </section>
-              </section>
-            </div>
-          </section>
+                  </section></section></div></section>
 
-          <section class="lt-toolsSection pp-content-section" aria-labelledby="payment-plan-record-template-title">
+          <details class="pp-editorial-details "><summary>Need to record support before planning repayments?</summary>
+<section class="lt-toolsSection pp-content-section" aria-labelledby="payment-plan-record-template-title">
             <div class="pp-checklist-box">
               <h2 id="payment-plan-record-template-title">Need to record the support before planning repayments?</h2>
               <p>If the money came from temporary help, first write down what was covered, who helped, whether it is a gift or repayable support, and the next check-in. The <a href="/tools/temporary-financial-support-record-template/" data-track-event="payment_plan_related_link_click" data-track-location="payment_plan_top_record_template">Temporary Financial Support Record Template</a> creates a copyable record before you calculate the weekly, biweekly, or monthly plan.</p>
@@ -642,6 +599,7 @@ Final smaller payment: $120.00</pre>
               <a href="/tools/temporary-financial-support-record-template/" class="pp-copy-button" data-track-event="payment_plan_related_link_click" data-track-location="payment_plan_top_record_template_cta">Create a support record</a>
             </div>
           </section>
+</details>
 
           <!-- loan-import-offer:start -->
           <div id="loan-import-offer" class="loan-import-entry" data-loan-offer="payment-plan">
@@ -685,33 +643,66 @@ Final smaller payment: $120.00</pre>
 <section class="best-next-step best-next-step--tool best-next-step--custom" aria-labelledby="best-next-step-tools_payment_plan_calculator-title" data-module="best-next-step" data-source-page="tools_payment_plan_calculator" data-source-cluster="repayments" data-module-variant="tool" data-module-template="custom">
   <p class="best-next-step__eyebrow">Best next step</p>
   <h2 id="best-next-step-tools_payment_plan_calculator-title">After the repayment plan is clear</h2>
-  <p class="best-next-step__intro">A plan is useful when it becomes a record people can return to. Choose the next step based on what is still unclear.</p>
+  <p class="best-next-step__intro">Choose a balance check, an update, or a continuing record.</p>
   <div class="best-next-step__grid">
     <a class="best-next-step__card" href="/solutions/temporary-financial-support-tracker/" data-module="best-next-step" data-track-event="best_next_step_click" data-track-location="tools_payment_plan_calculator_best_next_step_1" data-source-page="tools_payment_plan_calculator" data-source-cluster="repayments" data-destination-cluster="temporary-support" data-step-type="solution" data-step-intent="track_ongoing_balance" data-step-destination="/solutions/temporary-financial-support-tracker/" data-step-position="1" data-module-variant="tool" data-module-template="custom" data-step-analytics-id="payment_plan_support_bns">
       <span class="best-next-step__label">Support</span>
       <strong>Track temporary support over time</strong>
-      <span>Use this if the plan belongs to rent, bills, groceries, or other support between people.</span>
+      <span>Keep ongoing support and its repayments together.</span>
     </a>
     <a class="best-next-step__card" href="/tools/partial-repayment-calculator/" data-module="best-next-step" data-track-event="best_next_step_click" data-track-location="tools_payment_plan_calculator_best_next_step_2" data-source-page="tools_payment_plan_calculator" data-source-cluster="repayments" data-destination-cluster="repayments" data-step-type="tool" data-step-intent="handle_partial_repayment" data-step-destination="/tools/partial-repayment-calculator/" data-step-position="2" data-module-variant="tool" data-module-template="custom" data-step-analytics-id="payment_plan_partial_bns">
       <span class="best-next-step__label">Partial payments</span>
       <strong>Calculate what remains after payments start</strong>
-      <span>Use this when one or more partial repayments have already happened.</span>
+      <span>Check the balance after actual partial repayments.</span>
     </a>
     <a class="best-next-step__card" href="/blog/how-to-send-a-repayment-update-when-you-need-more-time/" data-module="best-next-step" data-track-event="best_next_step_click" data-track-location="tools_payment_plan_calculator_best_next_step_3" data-source-page="tools_payment_plan_calculator" data-source-cluster="repayments" data-destination-cluster="temporary-support" data-step-type="guide" data-step-intent="send_update" data-step-destination="/blog/how-to-send-a-repayment-update-when-you-need-more-time/" data-step-position="3" data-module-variant="tool" data-module-template="custom" data-step-analytics-id="payment_plan_update_bns">
       <span class="best-next-step__label">Update</span>
       <strong>Send a repayment update</strong>
-      <span>Use this if timing changed or the next payment needs a calmer explanation.</span>
+      <span>Explain a change in payment timing.</span>
     </a>
     <a class="best-next-step__card" href="/solutions/personal-loan-repayment-tracker/" data-module="best-next-step" data-track-event="best_next_step_click" data-track-location="tools_payment_plan_calculator_best_next_step_4" data-source-page="tools_payment_plan_calculator" data-source-cluster="repayments" data-destination-cluster="repayments" data-step-type="solution" data-step-intent="track_ongoing_balance" data-step-destination="/solutions/personal-loan-repayment-tracker/" data-step-position="4" data-module-variant="tool" data-module-template="custom" data-step-analytics-id="payment_plan_personal_loan_bns">
       <span class="best-next-step__label">Ongoing tracking</span>
       <strong>See ongoing personal-loan tracking</strong>
-      <span>Use this if the schedule needs to stay aligned with real payments, reminders, and later changes.</span>
+      <span>Keep future payments and reminders with one named loan.</span>
     </a>
   </div>
 </section>
 <!-- best-next-step:end -->
 
-          <section class="lt-toolsSection pp-content-section" id="payment-plan-examples">
+          <section class="lt-toolsSection pp-content-section">
+            <h2>Copyable repayment plan messages</h2>
+            <p>Replace the brackets before using a template. Use a payment-update message only after the payment actually happens.</p>
+            <p class="lt-paragraphGap">If you need a softer reminder after the plan is clear, use the <a href="/tools/polite-payback-reminder-generator/" data-track-event="payment_plan_related_link_click" data-track-location="payment_plan_templates_reminder_generator">Polite Payback Reminder Generator</a>.</p>
+            <noscript><p>Select a template and copy it manually. The Copy buttons need JavaScript.</p></noscript><div class="pp-template-grid">
+              <article class="pp-template-card">
+                <h3>Propose a repayment plan</h3>
+                <p data-template-text>I wanted to suggest a clear repayment plan so we both know what to expect. The remaining amount is [amount]. I can pay [amount] every [week/month] starting [date], which should settle it around [date].</p>
+                <button type="button" class="pp-copy-button" data-copy-template>Copy template</button><p class="pp-editorial-copy-feedback" data-copy-feedback role="status" aria-live="polite"></p>
+              </article>
+              <article class="pp-template-card">
+                <h3>Confirm an agreed plan</h3>
+                <p data-template-text>Thanks again for helping with [purpose]. I saved the remaining balance as [amount]. The plan is [amount] every [week/month] starting [date]. I'll send updates as I repay it so the balance stays clear.</p>
+                <button type="button" class="pp-copy-button" data-copy-template>Copy template</button><p class="pp-editorial-copy-feedback" data-copy-feedback role="status" aria-live="polite"></p>
+              </article>
+              <article class="pp-template-card">
+                <h3>Send a partial repayment update</h3>
+                <p data-template-text>I sent [amount] today toward [purpose]. That leaves [amount] still open. My next planned payment is [amount/date].</p>
+                <button type="button" class="pp-copy-button" data-copy-template>Copy template</button><p class="pp-editorial-copy-feedback" data-copy-feedback role="status" aria-live="polite"></p>
+              </article>
+              <article class="pp-template-card">
+                <h3>Ask for more time</h3>
+                <p data-template-text>I need a little more time with the remaining [amount]. I can pay [amount] on [date], then continue with [plan]. I wanted to update you before you had to ask.</p>
+                <button type="button" class="pp-copy-button" data-copy-template>Copy template</button><p class="pp-editorial-copy-feedback" data-copy-feedback role="status" aria-live="polite"></p>
+              </article>
+              <article class="pp-template-card">
+                <h3>Helper-side confirmation</h3>
+                <p data-template-text>That plan works for me. I have the remaining balance as [amount], with [amount] planned every [week/month] starting [date]. We can check in again if timing changes.</p>
+                <button type="button" class="pp-copy-button" data-copy-template>Copy template</button><p class="pp-editorial-copy-feedback" data-copy-feedback role="status" aria-live="polite"></p>
+              </article>
+            </div>
+          </section>
+<details class="pp-editorial-details "><summary>Worked repayment examples</summary>
+<section class="lt-toolsSection pp-content-section" id="payment-plan-examples">
             <p class="lt-sectionEyebrow">Examples</p>
             <h2>Payment plan examples</h2>
             <p>Here are simple examples of how repayment plans work when money is paid back in steps.</p>
@@ -719,7 +710,7 @@ Final smaller payment: $120.00</pre>
               <article class="pp-static-card">
                 <h3>Example: $720 family help repaid at $200 per month</h3>
                 <p>Maya's parent covered $600 rent and $120 groceries. Maya already repaid $200. That leaves $520. If Maya pays $200 per month, the plan needs three payments: $200, $200, and a final $120 payment.</p>
-                <div class="pp-static-table-wrap">
+                <div class="pp-static-table-wrap" tabindex="0" role="region" aria-label="Worked repayment example 2"><p class="pp-editorial-table-hint">Scroll horizontally to read all columns.</p>
                   <table class="pp-static-table">
                     <thead>
                       <tr>
@@ -741,7 +732,7 @@ Final smaller payment: $120.00</pre>
               <article class="pp-static-card">
                 <h3>Example: $95 bill with a partial payment now</h3>
                 <p>Sam paid a $95 utility bill for Alex. Alex can send $40 today and $55 later. After the $40 payment, $55 remains open.</p>
-                <div class="pp-static-table-wrap">
+                <div class="pp-static-table-wrap" tabindex="0" role="region" aria-label="Worked repayment example 3"><p class="pp-editorial-table-hint">Scroll horizontally to read all columns.</p>
                   <table class="pp-static-table">
                     <thead>
                       <tr>
@@ -761,7 +752,7 @@ Final smaller payment: $120.00</pre>
               <article class="pp-static-card">
                 <h3>Example: $1,200 with $200 now and $100 per week</h3>
                 <p>If $1,200 is owed, $200 can be paid now, and $100 can be paid each week, the remaining $1,000 takes 10 weekly payments.</p>
-                <div class="pp-static-table-wrap">
+                <div class="pp-static-table-wrap" tabindex="0" role="region" aria-label="Worked repayment example 4"><p class="pp-editorial-table-hint">Scroll horizontally to read all columns.</p>
                   <table class="pp-static-table">
                     <thead>
                       <tr>
@@ -788,8 +779,11 @@ Final smaller payment: $120.00</pre>
               </article>
             </div>
           </section>
+</details>
 
-          <section class="lt-toolsSection pp-content-section">
+          <section class="lt-toolsSection pp-content-section"><h2>A proposed schedule, not a payment record</h2><p>This calculator uses no interest or fees. Planned payments do not count as money received. Review the amounts and dates together before agreeing to the plan.</p></section>
+<details class="pp-editorial-details "><summary>How the calculator works</summary>
+<section class="lt-toolsSection pp-content-section">
             <h2>What this payment plan calculator does</h2>
             <p>This calculator turns money owed into a simple repayment schedule. It is useful when repayment is expected, but the full amount cannot be paid at once. You can calculate by the amount someone can pay each week or month, or by the date both people would like the balance settled.</p>
             <p>Use it to:</p>
@@ -802,8 +796,10 @@ Final smaller payment: $120.00</pre>
             </ul>
             <p class="pp-soft-note">The calculator uses a simple no-interest repayment plan. It is not an interest calculator, loan agreement, payment processor, or debt collection tool.</p>
           </section>
+</details>
 
-          <section class="lt-toolsSection pp-content-section">
+          <details class="pp-editorial-details "><summary>When a simple plan is enough</summary>
+<section class="lt-toolsSection pp-content-section">
             <h2>When this calculator is useful</h2>
             <p>Use this calculator when money is already owed and both people want a clear, realistic way to repay it in steps.</p>
             <div class="pp-card-grid">
@@ -833,8 +829,7 @@ Final smaller payment: $120.00</pre>
               </article>
             </div>
           </section>
-
-          <section class="lt-toolsSection pp-content-section">
+<section class="lt-toolsSection pp-content-section">
             <h2>When a simple calculator is enough</h2>
             <p>A calculator may be enough when you only need to make one simple plan and both people are comfortable tracking it manually.</p>
             <ul class="lt-valueList">
@@ -846,6 +841,7 @@ Final smaller payment: $120.00</pre>
             </ul>
             <p>Need to agree on the plan before you calculate it? Read <a href="/blog/how-to-suggest-a-repayment-plan-to-someone-who-owes-you-money/">how to suggest a repayment plan</a> as a conversation, confirm what both people accept, and decide what to do if the timing changes.</p>
           </section>
+</details>
 
           <section class="lt-toolsSection pp-content-section pp-app-intro-section">
             <div class="pp-app-intro-copy">
@@ -871,14 +867,15 @@ Final smaller payment: $120.00</pre>
                 width="1290"
                 height="2796"
               />
-            </figure>
+            <figcaption>App Store image showing the repayment-plan builder with sample data. Web entries are added separately.</figcaption></figure>
           </section>
 
-          <section class="lt-toolsSection pp-content-section">
+          <details class="pp-editorial-details "><summary>Payment plan, running balance, or receipt?</summary>
+<section class="lt-toolsSection pp-content-section">
             <h2>Payment plan vs running balance vs repayment receipt</h2>
             <p>Different money situations need different tools. Use the payment plan calculator when you already know what is owed and want to split repayment into steps.</p>
             <p class="lt-paragraphGap">If you are not sure what the current balance is yet, use the <a href="/tools/running-balance-calculator/" data-track-event="payment_plan_related_link_click" data-track-location="payment_plan_comparison_running_balance">Running Balance Calculator</a> first. After each payment is actually received, the <a href="/tools/repayment-receipt-generator/" data-track-event="payment_plan_related_link_click" data-track-location="payment_plan_comparison_receipt">Repayment Receipt Generator</a> can create a short confirmation message.</p>
-            <div class="pp-static-table-wrap">
+            <div class="pp-static-table-wrap" tabindex="0" role="region" aria-label="Repayment tools comparison"><p class="pp-editorial-table-hint">Scroll horizontally to compare all columns.</p>
               <table class="pp-comparison-table">
                 <thead>
                   <tr>
@@ -911,41 +908,10 @@ Final smaller payment: $120.00</pre>
               </table>
             </div>
           </section>
+</details>
 
-          <section class="lt-toolsSection pp-content-section">
-            <h2>Copyable repayment plan messages</h2>
-            <p>Use these as starting points when you want to propose, confirm, or update a repayment plan. Replace the brackets with your own details.</p>
-            <p class="lt-paragraphGap">If you need a softer reminder after the plan is clear, use the <a href="/tools/polite-payback-reminder-generator/" data-track-event="payment_plan_related_link_click" data-track-location="payment_plan_templates_reminder_generator">Polite Payback Reminder Generator</a>.</p>
-            <div class="pp-template-grid">
-              <article class="pp-template-card">
-                <h3>Propose a repayment plan</h3>
-                <p data-template-text>I wanted to suggest a clear repayment plan so we both know what to expect. The remaining amount is [amount]. I can pay [amount] every [week/month] starting [date], which should settle it around [date].</p>
-                <button type="button" class="pp-copy-button" data-copy-template>Copy template</button>
-              </article>
-              <article class="pp-template-card">
-                <h3>Confirm an agreed plan</h3>
-                <p data-template-text>Thanks again for helping with [purpose]. I saved the remaining balance as [amount]. The plan is [amount] every [week/month] starting [date]. I'll send updates as I repay it so the balance stays clear.</p>
-                <button type="button" class="pp-copy-button" data-copy-template>Copy template</button>
-              </article>
-              <article class="pp-template-card">
-                <h3>Send a partial repayment update</h3>
-                <p data-template-text>I sent [amount] today toward [purpose]. That leaves [amount] still open. My next planned payment is [amount/date].</p>
-                <button type="button" class="pp-copy-button" data-copy-template>Copy template</button>
-              </article>
-              <article class="pp-template-card">
-                <h3>Ask for more time</h3>
-                <p data-template-text>I need a little more time with the remaining [amount]. I can pay [amount] on [date], then continue with [plan]. I wanted to update you before you had to ask.</p>
-                <button type="button" class="pp-copy-button" data-copy-template>Copy template</button>
-              </article>
-              <article class="pp-template-card">
-                <h3>Helper-side confirmation</h3>
-                <p data-template-text>That plan works for me. I have the remaining balance as [amount], with [amount] planned every [week/month] starting [date]. We can check in again if timing changes.</p>
-                <button type="button" class="pp-copy-button" data-copy-template>Copy template</button>
-              </article>
-            </div>
-          </section>
-
-          <section class="lt-toolsSection pp-content-section">
+          <details class="pp-editorial-details "><summary>Before planning repayments for temporary support</summary>
+<section class="lt-toolsSection pp-content-section">
             <h2>When the repayment plan is part of temporary support</h2>
             <p>Sometimes a payment plan is not about one dinner or one ticket. It may come from temporary support: rent covered for a month, groceries paid during an uneven period, a family member helping with bills, or a roommate covering a share until repayment is possible.</p>
             <p class="lt-paragraphGap">If you are the person offering support and the repayment expectation is not clear yet, start with the guide on <a href="/blog/how-to-support-someone-financially-without-confusion/" data-track-event="payment_plan_related_link_click" data-track-location="payment_plan_temporary_support_helper_guide">supporting someone financially without confusion</a> before turning the amount into a payment plan.</p>
@@ -965,6 +931,7 @@ Final smaller payment: $120.00</pre>
             </div>
             <p class="pp-soft-note">You Owe Me is useful when temporary support continues beyond one calculation, because it keeps the balance, repayment history, notes, and updates together.</p>
           </section>
+</details>
 
           <section class="lt-toolsSection pp-app-bridge-section" aria-labelledby="pp-app-bridge-title">
             <div class="pp-app-bridge-panel">
@@ -975,7 +942,8 @@ Final smaller payment: $120.00</pre>
                 <p class="lt-paragraphGap">If the plan is part of parent bills, sibling reimbursements, pharmacy purchases, subscriptions, or monthly family reviews, see the <a href="/solutions/elderly-parent-expense-tracker/" data-track-event="payment_plan_related_link_click" data-track-location="payment_plan_parent_expense_tracker">Elderly Parent Expense Tracker</a>.</p>
                 <p class="lt-paragraphGap">If the payment plan is for a client balance, deposit, or work payment that will continue changing, see <a href="/solutions/client-payment-records/" data-track-event="payment_plan_related_link_click" data-track-location="payment_plan_client_records">Simple Client Payment Records</a> for the ongoing record.</p>
               </div>
-              <div class="pp-feature-grid">
+              <details class="pp-editorial-details "><summary>What the app can keep with a loan</summary>
+<div class="pp-feature-grid">
                 <article class="pp-info-card">
                   <h3>One loan balance</h3>
                   <p>The loan and plan use the same payment history.</p>
@@ -1001,6 +969,7 @@ Final smaller payment: $120.00</pre>
                   <p>Share the current balance, next payment, rhythm, and projected payoff when useful.</p>
                 </article>
               </div>
+</details>
               <div class="pp-app-bridge-cta">
                 <div>
                   <h3>Keep the loan and plan aligned in You Owe Me</h3>
@@ -1013,7 +982,7 @@ Final smaller payment: $120.00</pre>
                     aria-label="Download You Owe Me on the App Store for tracking repayments and reminders"
                     data-track-location="payment_plan_app_bridge_badge"
                   >
-                    <span class="sr-only">Download You Owe Me on the App Store</span>
+                    <span class="pp-desktop-store-label" aria-hidden="true">App Store details</span><span class="sr-only">Download You Owe Me on the App Store</span>
                     <img src="https://tools.applemediaservices.com/api/badges/download-on-the-app-store/black/en-us?size=250x83" alt="Download You Owe Me on the App Store" width="250" height="83" />
                   </a>
                 </div>
@@ -1025,58 +994,7 @@ Final smaller payment: $120.00</pre>
             <p class="lt-sectionEyebrow">Related resources</p>
             <h2 id="payment-plan-related-title">Related tools and guides</h2>
             <p>Use these when the next step is to calculate the current balance, confirm a real payment, write the message, or keep support and repayments clear over time.</p>
-            <div class="pp-template-grid">
-              <article class="pp-template-card">
-                <h3>Temporary Financial Support Record Template</h3>
-                <p>Use this before the calculator when you need to write down the original support, gift or repayment expectation, when to check in, and what should happen next.</p>
-                <a href="/tools/temporary-financial-support-record-template/" class="pp-copy-button" data-track-event="payment_plan_related_link_click" data-track-location="payment_plan_related_record_template">Create a support record</a>
-              </article>
-              <article class="pp-template-card">
-                <h3>Running Balance Calculator</h3>
-                <p>Use this first when expenses and repayments already happened over time and you need the current balance before making a payment plan.</p>
-                <a href="/tools/running-balance-calculator/" class="pp-copy-button" data-track-event="payment_plan_related_link_click" data-track-location="payment_plan_related_running_balance">Calculate the current balance</a>
-              </article>
-              <article class="pp-template-card">
-                <h3>Partial Repayment Calculator</h3>
-                <p>Calculate the remaining amount after partial repayments before building a future repayment schedule.</p>
-                <a href="/tools/partial-repayment-calculator/" class="pp-copy-button">Calculate the remaining balance</a>
-              </article>
-              <article class="pp-template-card">
-                <h3>Repayment Receipt Generator</h3>
-                <p>Use this after someone pays and you want to confirm what was received, what it covered, and what remains.</p>
-                <a href="/tools/repayment-receipt-generator/" class="pp-copy-button" data-track-event="payment_plan_related_link_click" data-track-location="payment_plan_related_receipt">Create a repayment receipt</a>
-              </article>
-              <article class="pp-template-card">
-                <h3>Polite Payback Reminder Generator</h3>
-                <p>Use this once the plan is clear but you need a calm message to send.</p>
-                <a href="/tools/polite-payback-reminder-generator/" class="pp-copy-button" data-track-event="payment_plan_related_link_click" data-track-location="payment_plan_related_reminder_generator">Generate a repayment message</a>
-              </article>
-              <article class="pp-template-card">
-                <h3>Temporary Financial Support Tracker</h3>
-                <p>Use this when support, repayments, notes, reminders, and updates need to stay clear over time.</p>
-                <a href="/solutions/temporary-financial-support-tracker/" class="pp-copy-button" data-track-event="payment_plan_related_link_click" data-track-location="payment_plan_related_temporary_support">Track temporary support</a>
-              </article>
-              <article class="pp-template-card">
-                <h3>Elderly Parent Expense Tracker</h3>
-                <p>Use this when repayment plans are connected to parent bills, subscriptions, groceries, pharmacy purchases, sibling reimbursements, and monthly reviews.</p>
-                <a href="/solutions/elderly-parent-expense-tracker/" class="pp-copy-button" data-track-event="payment_plan_related_link_click" data-track-location="payment_plan_related_parent_expenses">Open parent expense tracker</a>
-              </article>
-              <article class="pp-template-card">
-                <h3>How to Ask Family for Temporary Financial Help</h3>
-                <p>Use this before the calculator if you need to ask for help clearly and respectfully.</p>
-                <a href="/blog/how-to-ask-family-for-temporary-financial-help/" class="pp-copy-button" data-track-event="payment_plan_related_link_click" data-track-location="payment_plan_related_family_help">Read the guide</a>
-              </article>
-              <article class="pp-template-card">
-                <h3>How to Follow Up After a Partial Repayment</h3>
-                <p>Use this when someone has already paid part and you need to talk about the remaining balance.</p>
-                <a href="/blog/how-to-follow-up-after-a-partial-repayment/" class="pp-copy-button" data-track-event="payment_plan_related_link_click" data-track-location="payment_plan_related_partial_repayment">Read the partial repayment guide</a>
-              </article>
-              <article class="pp-template-card">
-                <h3>How to Confront Someone Who Owes You Money Without Ruining the Relationship</h3>
-                <p>Use this when the plan or payment timing has been ignored and you need a clearer message without making it hostile.</p>
-                <a href="/blog/how-do-you-confront-someone-who-owes-you-money-without-ruining-the-relationship/" class="pp-copy-button" data-track-event="payment_plan_related_link_click" data-track-location="payment_plan_related_confrontation_guide">Read the confrontation guide</a>
-              </article>
-            </div>
+            <div class="pp-editorial-links"><section class="pp-editorial-link-group"><h3>Work out or confirm the balance</h3><ul><li><a href="/tools/temporary-financial-support-record-template/" class="pp-copy-button" data-track-event="payment_plan_related_link_click" data-track-location="payment_plan_related_record_template">Temporary Financial Support Record Template</a></li><li><a href="/tools/running-balance-calculator/" class="pp-copy-button" data-track-event="payment_plan_related_link_click" data-track-location="payment_plan_related_running_balance">Running Balance Calculator</a></li><li><a href="/tools/partial-repayment-calculator/" class="pp-copy-button">Partial Repayment Calculator</a></li><li><a href="/tools/repayment-receipt-generator/" class="pp-copy-button" data-track-event="payment_plan_related_link_click" data-track-location="payment_plan_related_receipt">Repayment Receipt Generator</a></li><li><a href="/tools/polite-payback-reminder-generator/" class="pp-copy-button" data-track-event="payment_plan_related_link_click" data-track-location="payment_plan_related_reminder_generator">Polite Payback Reminder Generator</a></li></ul></section><section class="pp-editorial-link-group"><h3>Discuss or keep the plan</h3><ul><li><a href="/solutions/temporary-financial-support-tracker/" class="pp-copy-button" data-track-event="payment_plan_related_link_click" data-track-location="payment_plan_related_temporary_support">Temporary Financial Support Tracker</a></li><li><a href="/solutions/elderly-parent-expense-tracker/" class="pp-copy-button" data-track-event="payment_plan_related_link_click" data-track-location="payment_plan_related_parent_expenses">Elderly Parent Expense Tracker</a></li><li><a href="/blog/how-to-ask-family-for-temporary-financial-help/" class="pp-copy-button" data-track-event="payment_plan_related_link_click" data-track-location="payment_plan_related_family_help">How to Ask Family for Temporary Financial Help</a></li><li><a href="/blog/how-to-follow-up-after-a-partial-repayment/" class="pp-copy-button" data-track-event="payment_plan_related_link_click" data-track-location="payment_plan_related_partial_repayment">How to Follow Up After a Partial Repayment</a></li><li><a href="/blog/how-do-you-confront-someone-who-owes-you-money-without-ruining-the-relationship/" class="pp-copy-button" data-track-event="payment_plan_related_link_click" data-track-location="payment_plan_related_confrontation_guide">How to Confront Someone Who Owes You Money Without Ruining the Relationship</a></li></ul></section></div>
             <p class="pp-soft-note"><a href="/tools/" data-track-event="payment_plan_related_link_click" data-track-location="payment_plan_related_tools_hub">Back to all money tools</a> to choose a calculator, generator, example library, or template for a different money-between-people situation.</p>
           </section>
 
@@ -1118,7 +1036,7 @@ Final smaller payment: $120.00</pre>
             </div>
           </section>
 
-          <p class="lt-pageMeta">Updated <time datetime="2026-10-27">October 27, 2026</time></p>
+          <p class="lt-pageMeta">Updated <time datetime="2026-12-01">December 1, 2026</time></p>
         </article>
       </div>
 
@@ -1140,9 +1058,9 @@ Final smaller payment: $120.00</pre>
     </div>
 
     <script src="../../scripts/sales.js?v=kohome20261106"></script>
-    <script src="../../scripts/payment-plan-calculator.js"></script>
+    <script src="../../scripts/payment-plan-calculator.js?v=editorial20261201-14"></script>
     <script src="/scripts/anniversary-announcement.js?v=kohome20261106"></script>
-    <script type="module" src="../../scripts/analytics.js?v=komoney20261106"></script>
+    <script type="module" src="../../scripts/analytics.js?v=editorial20261201-14"></script>
     <script type="module" src="../../scripts/iphone-handoff.mjs?v=iphone-handoff-phase-d-20260914-1"></script>
     <script src="../../assets/js/jquery.min.js"></script>
     <script src="../../assets/js/jquery.scrollex.min.js"></script>
