@@ -1110,7 +1110,7 @@ export const contentRegistry = [
       "roommate balance sync",
       "keep balance updated on both phones",
     ],
-    updated: "2026-10-30",
+    updated: "2026-12-03",
     status: "live",
     priority: "core",
     primaryCta: "Download You Owe Me",

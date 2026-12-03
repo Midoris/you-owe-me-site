@@ -1,5 +1,5 @@
 <!DOCTYPE HTML>
-<html lang="en">
+<html lang="en" class="features-editorial-document">
   <head>
     <title>You Owe Me App Features | Voice Entry, IOUs &amp; Reminders</title>
     <meta charset="utf-8" />
@@ -40,7 +40,7 @@
       "name": "You Owe Me App Features",
       "description": "Organize people with Groups, separate records with Spaces, and review repayment statistics alongside Voice to Entry, loans, reminders, Live Links, and PDF statements.",
       "url": "https://you-owe-me.com/features/",
-      "dateModified": "2026-10-30",
+      "dateModified": "2026-12-03",
       "inLanguage": "en",
       "hasPart": [
         {
@@ -250,9 +250,10 @@
     <noscript><link rel="stylesheet" href="../assets/css/noscript.css" /></noscript>
     <link rel="stylesheet" href="../styles/site-nav.css" />
     <link rel="stylesheet" href="../styles/solutions.css?v=features-base-1" />
-    <link rel="stylesheet" href="../styles/features.css?v=20261027-groups" />
+    <link rel="stylesheet" href="../styles/features.css?v=editorial20261203-1" />
     <link rel="stylesheet" href="/styles/stats-feature.css?v=20261030-screens" />
     <link rel="stylesheet" href="../styles/best-next-step.css" />
+    <link rel="stylesheet" href="/styles/iphone-handoff.css?v=iphone-handoff-phase-d-20260914-1" />
     <link rel="stylesheet" href="/styles/app-language-support.css" />
     <link rel="stylesheet" href="/styles/anniversary-signals.css?v=anniversary-signals-1" />
     <script src="/scripts/stats-showcase.js?v=20261030" defer></script>
@@ -292,8 +293,11 @@
                 <h1>You Owe Me App Features</h1>
               </header>
               <p class="lt-heroBody">
-                Keep personal, work, family, or debt records in separate Spaces, each with its own people, entries, loans, repayment plans, and total. Capture everyday money by voice with less typing, then use running balances, Stats, reminders, sharing, and PDF statements inside the context that belongs together.
+                Track money you owe and money owed to you. Record expenses and repayments with each person, see the remaining balance, and keep the history behind it.
               </p>
+              <nav class="features-task-jumps" aria-label="Find a feature by task">
+                <a href="#balance-records-title">Balances &amp; history</a><a href="#voice-to-entry">Voice or text entry</a><a href="#shared-costs-title">Split shared costs</a><a href="#loan-records">Track a loan</a><a href="#spaces">Spaces</a><a href="#stats">Stats</a><a href="#communication-sharing-title">Reminders &amp; messages</a><a href="#participation-title">Sharing options</a><a href="#formal-records-title">PDF statements</a><a href="#convenience-privacy-title">Privacy &amp; offline</a>
+              </nav>
               <div data-app-language-support-anchor hidden></div>
               <div class="lt-ctaRow">
                 <a
@@ -301,6 +305,7 @@
                   class="lt-appStoreBtn"
                   aria-label="Download You Owe Me on the App Store for tracking money between people"
                   data-cta-location="features_hero"
+                  id="features-primary-download" data-iphone-handoff-replaceable
                 >
                   <span class="sr-only">Download You Owe Me on the App Store</span>
                 <img src="https://tools.applemediaservices.com/api/badges/download-on-the-app-store/black/en-us?size=250x83" alt="Download You Owe Me on the App Store" />
@@ -308,477 +313,30 @@
                 <a href="/quick-start/" class="lt-textCta">Quick start guide</a>
                 <a href="/solutions/" class="lt-textCta">Browse solutions</a>
               </div>
-              <p class="lt-maintenanceProof">
-                <span class="lt-maintenanceProof__since">Since 2016</span>
-                <span class="lt-maintenanceProof__text">Actively maintained and improving.</span>
-                <a
-                  class="lt-maintenanceProof__link"
-                  href="/10-years/"
-                  data-track-event="site_link_click"
-                  data-track-location="features_maintenance_proof"
-                >Explore the ten-year story</a>
-              </p>
-              <p class="lt-helperNote lt-paragraphGap">New to the app? Start with the <a href="/quick-start/">Quick Start guide</a> to understand the core model before exploring every feature.</p>
-              <p class="lt-helperNote">Want proof before installing? Read <a href="/reviews/">real App Store reviews</a> and review <a href="/privacy-and-data/">privacy details</a>.</p>
-            </div>
-            <picture class="features-hero-shot">
-              <img src="../images/shared/app-screenshots/6.8.5_money_between_people.webp" alt="YouOweMe app showing money between people and running balances" loading="eager" decoding="async" width="1290" height="2796" />
-            </picture>
-          </section>
 
-          <nav class="features-shortcuts" aria-label="Feature shortcuts">
-            <a href="#voice-to-entry">Voice to Entry <span aria-hidden="true">↗</span></a>
-            <a href="#features-tour-title">See the app</a>
-            <a href="#spaces">Spaces</a>
-            <a href="#groups">Groups</a>
-            <a href="#stats">Stats</a>
-            <a href="#loan-outlook">Loan Outlook</a>
-            <a href="#balance-records-title">Balances &amp; records</a>
-            <a href="#features-included-title">Everything included</a>
-          </nav>
+              <p class="features-store-note">For iPhone and iPad. Free to download, with in-app purchases.</p>
 
-          <section class="features-voice" id="voice-to-entry" aria-labelledby="voice-title">
-            <div class="features-voice-layout">
-              <div class="features-voice-lead">
-                <p class="lt-eyebrow">Voice to Entry</p>
-                <h2 id="voice-title">One dictation.<br />Multiple entries.</h2>
-                <p class="features-voice-intro">Describe what happened by voice or typed text. Create one regular entry or several, split a bill, link a payment to an existing loan, and confirm a new person—even before you have added your first person.</p>
-              </div>
 
-              <figure class="features-voice-demo" aria-labelledby="voice-demo-caption">
-                <div class="features-voice-demo-heading">
-                  <img src="/images/pages/features/voice-ai-button.svg" alt="Current AI button: five white voice bars on a lime circle" width="64" height="64" />
-                  <div><span class="features-voice-overline">Start from Home</span><strong>The AI button. Your words.</strong></div>
-                  <span class="features-voice-example-label">Example</span>
-                </div>
-                <div class="features-voice-dictation">
-                  <span class="features-voice-overline">One spoken description</span>
-                  <blockquote>“Yesterday I lent Alex 50 euros for groceries. Today Sam paid me back 20 euros for lunch.”</blockquote>
-                  <div class="features-voice-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-                </div>
-                <p class="features-voice-transform"><span aria-hidden="true">↓</span> Two distinct entries</p>
-                <div class="features-voice-results">
-                  <div class="features-voice-result">
-                    <div class="features-voice-result-top"><span class="features-voice-saved"><span aria-hidden="true">✓</span> Saved</span><span class="features-voice-result-actions">Edit · Undo</span></div>
-                    <p class="features-voice-person">You <span aria-label="to">→</span> Alex</p>
-                    <p class="features-voice-amount">€50 <span>EUR</span></p>
-                    <p class="features-voice-note">Groceries <span aria-hidden="true">·</span> Yesterday</p>
-                  </div>
-                  <div class="features-voice-result">
-                    <div class="features-voice-result-top"><span class="features-voice-saved"><span aria-hidden="true">✓</span> Saved</span><span class="features-voice-result-actions">Edit · Undo</span></div>
-                    <p class="features-voice-person">Sam <span aria-label="to">→</span> You</p>
-                    <p class="features-voice-amount">€20 <span>EUR</span></p>
-                    <p class="features-voice-note">Lunch <span aria-hidden="true">·</span> Today</p>
-                  </div>
-                </div>
-                <figcaption id="voice-demo-caption">Illustrative example with fictional Alex and Sam already added, not an app screenshot. Clear entries can save after validation and allowance checks.</figcaption>
-              </figure>
-
-              <div class="features-voice-support">
-                <ul class="features-voice-tags" role="list" aria-label="Supported entry options">
-                  <li>Bill splits</li>
-                  <li>Confirm new people</li>
-                  <li>Currencies</li>
-                  <li>Repeating entries</li>
-                  <li>Interest</li>
-                  <li>Due dates &amp; reminders</li>
-                </ul>
-                <p><strong>Name the loan with the payment.</strong> “Alex paid me €50 towards his Car loan” can link to Alex’s existing Loan Record. Unclear loan matches need review and selection. <a href="/voice-to-entry/#loan-linking">See loan payments by voice</a>.</p>
-                <p class="features-voice-control"><strong>You stay in control.</strong> New people need your explicit confirmation. Anything unclear needs review; saved entries have Edit and Undo.</p>
-                <div class="lt-ctaRow">
-                  <a href="https://apps.apple.com/us/app/loan-tracker-you-owe-me/id1147058670?pt=117888502&amp;ct=website_cta&amp;mt=8" class="lt-appStoreBtn" aria-label="Download You Owe Me on the App Store" data-cta-location="features_voice">
-                    <img src="https://tools.applemediaservices.com/api/badges/download-on-the-app-store/black/en-us?size=250x83" alt="Download You Owe Me on the App Store" loading="lazy" />
-                  </a>
-                  <a href="/voice-to-entry/" class="lt-textCta" data-track-event="site_link_click" data-track-location="features_voice_guide" data-cta-location="features_voice_guide">Explore the full Voice to Entry guide</a>
-                </div>
-                <p class="features-voice-availability">Voice is available to free and paid users, with applicable limits. Transcription and interpretation require an internet connection.</p>
-              </div>
             </div>
 
-            <ol class="features-voice-steps" role="list" aria-label="How Voice to Entry works">
-              <li><span aria-hidden="true">01</span><div><h3>Describe</h3><p>Tap the AI button on Home. Tap Dictate if recording has not started, describe what happened, then Create entry. Typing works too.</p></div></li>
-              <li><span aria-hidden="true">02</span><div><h3>Save</h3><p>Clear entries for known people can save automatically after validation and allowance checks. Saved entries have Edit and Undo.</p></div></li>
-              <li><span aria-hidden="true">03</span><div><h3>Confirm &amp; review</h3><p>Confirm new people, select among same-name matches, and correct unclear details on individual result cards.</p></div></li>
-            </ol>
-
-            <div class="features-voice-details">
-              <details>
-                <summary>More details, less typing</summary>
-                <p>Speak or type one entry or several for different people or the same person. Mention a person once and they can carry into later transactions when the meaning is clear.</p>
-                <p>Include the person, amount, money direction, purpose or note, transaction date, currency, recurrence, interest, and a due date or one-time payment reminder. For ordinary entries without an explicit currency, interpretation uses the matched person’s currency, then the app’s default. Bill splits use the app’s default when no currency is stated.</p>
-                <p>For a quick bill split, state the total, participants and allocation: “I paid 60 euros for lunch; split equally between me, Alex and Sam.” This creates two regular €20 entries, one for Alex and one for Sam. Your own €20 share is excluded.</p>
-              </details>
-              <details>
-                <summary>Payments linked to existing loans</summary>
-                <p>Name the loan under the matched person to link a repayment or additional principal advance. A clear, unique loan name can match among several loans; a generic “his loan” selects automatically only when that person has exactly one eligible loan. “Paid me back” alone never links just because a loan exists.</p>
-                <p>Duplicate, unclear or missing loan matches preserve the entry for review and selection. Voice does not create a loan or change its terms or repayment plan. Linked payments can keep date, note, currency, recurrence and due-reminder settings; interest belongs to the loan. <a href="#loan-records">Explore Loan Records</a>.</p>
-              </details>
-              <details>
-                <summary>New people &amp; unclear details</summary>
-                <p>An unknown named person needs explicit confirmation: review the name and entry, then choose <strong>Add person &amp; save entry</strong> or <strong>Add person &amp; review entry</strong>. A person is never created silently. Same-name matches require you to select the right person.</p>
-                <p>Unclear entries stay unsaved. Open the prefilled editor, correct the details, and save.</p>
-                <p>Result cards show what was saved and what needs review. Entries beyond an allowance stay visible with an explicit Upgrade action.</p>
-              </details>
-              <details>
-                <summary>Getting started, connection &amp; limits</summary>
-                <p>Open the AI button on Home, even before adding your first person. Adding people first is optional. Tap Dictate if recording has not started, describe what happened, then Create entry. Typing works too. The Voice guide inside the app offers examples whenever you need them.</p>
-                <p>Record for up to three minutes. Interpretation supports up to ten entries per request, subject to allowances. Voice is available to free and paid users with applicable limits.</p>
-                <p>Transcription and interpretation need internet. You can still add entries manually and access local records offline.</p>
-              </details>
-            </div>
-          </section>
-
-          <aside
-            class="lt-anniversaryNotice"
-            data-anniversary-announcement
-            data-anniversary-variant="standard"
-            hidden
-            aria-hidden="true"
-            aria-labelledby="features-anniversary-notice-title"
-          >
-            <span class="lt-anniversaryNotice__mark" aria-hidden="true">10</span>
-            <div class="lt-anniversaryNotice__copy">
-              <p class="lt-anniversaryNotice__eyebrow" data-anniversary-eyebrow>2016–2026</p>
-              <h2 id="features-anniversary-notice-title" data-anniversary-heading>You Owe Me is 10.</h2>
-              <p data-anniversary-body>Explore a decade of clearer money between people.</p>
-            </div>
-            <a class="lt-anniversaryNotice__link" href="/10-years/" data-anniversary-cta data-track-event="site_link_click" data-track-location="features_anniversary_notice">Explore the ten-year story</a>
-          </aside>
-
-          <!-- best-next-step:start -->
-<!-- Generated by scripts/build-best-next-steps.mjs. Edit content/content-registry.mjs instead. -->
-<section class="best-next-step best-next-step--feature best-next-step--custom" aria-labelledby="best-next-step-features-title" data-module="best-next-step" data-source-page="features" data-source-cluster="features" data-module-variant="feature" data-module-template="custom">
-  <p class="best-next-step__eyebrow">Best next step</p>
-  <h2 id="best-next-step-features-title">Find the feature for your situation</h2>
-  <p class="best-next-step__intro">You Owe Me features are built around real money problems: keeping contexts separate, understanding a running balance, tracking Group Paybacks, handling partial repayments, choosing calmer wording, and sharing a clear record.</p>
-  <div class="best-next-step__grid">
-    <a class="best-next-step__card" href="/blog/what-is-a-running-balance-between-two-people/" data-module="best-next-step" data-track-event="best_next_step_click" data-track-location="features_best_next_step_1" data-source-page="features" data-source-cluster="features" data-destination-cluster="running-balance" data-step-type="guide" data-step-intent="calculate_running_balance" data-step-destination="/blog/what-is-a-running-balance-between-two-people/" data-step-position="1" data-module-variant="feature" data-module-template="custom" data-step-analytics-id="features_running_balance">
-      <span class="best-next-step__label">Running balance</span>
-      <strong>Understand one balance per person</strong>
-      <span>Use this if you want to see how expenses and repayments stay connected—and how exactly two users can optionally keep one balance in sync.</span>
-    </a>
-    <a class="best-next-step__card" href="#spaces" data-module="best-next-step" data-track-event="best_next_step_click" data-track-location="features_best_next_step_2" data-source-page="features" data-source-cluster="features" data-destination-cluster="features" data-step-type="anchor" data-step-intent="organize_records" data-step-destination="/features/#spaces" data-step-position="2" data-module-variant="feature" data-module-template="custom" data-step-analytics-id="features_spaces">
-      <span class="best-next-step__label">Separate records</span>
-      <strong>Keep personal, work, family, and debt records apart</strong>
-      <span>Use Spaces when different money contexts should have their own people, entries, loans, repayment plans, and total.</span>
-    </a>
-    <a class="best-next-step__card" href="/blog/how-to-remind-someone-they-owe-you-money-politely/" data-module="best-next-step" data-track-event="best_next_step_click" data-track-location="features_best_next_step_3" data-source-page="features" data-source-cluster="features" data-destination-cluster="money-owed" data-step-type="guide" data-step-intent="write_message" data-step-destination="/blog/how-to-remind-someone-they-owe-you-money-politely/" data-step-position="3" data-module-variant="feature" data-module-template="custom" data-step-analytics-id="features_messages">
-      <span class="best-next-step__label">Messages</span>
-      <strong>Write calmer money messages</strong>
-      <span>Use this if the hard part is knowing what to say next.</span>
-    </a>
-    <a class="best-next-step__card" href="/solutions/group-payback-tracker/" data-module="best-next-step" data-track-event="best_next_step_click" data-track-location="features_best_next_step_4" data-source-page="features" data-source-cluster="features" data-destination-cluster="group-paybacks" data-step-type="solution" data-step-intent="track_ongoing_balance" data-step-destination="/solutions/group-payback-tracker/" data-step-position="4" data-module-variant="feature" data-module-template="custom" data-step-analytics-id="features_group_paybacks">
-      <span class="best-next-step__label">Group Paybacks</span>
-      <strong>Track one shared cost until everyone pays</strong>
-      <span>Use this if you paid for a gift, tickets, dinner, deposit, or booking and need to see who paid, partly paid, and still owes.</span>
-    </a>
-  </div>
-</section>
-<!-- best-next-step:end -->
-
-          <section class="lt-solutionsSection features-section features-tour-section" aria-labelledby="features-tour-title">
-            <h2 id="features-tour-title">See the app in action</h2>
-            <p>Explore the main You Owe Me features for capturing entries by voice, separating record contexts with Spaces, tracking IOUs, keeping supporting photos with entries, splitting shared costs, following loans and repayment plans, setting reminders, sharing records, and handling money conversations.</p>
-
-            <div class="features-tour-grid">
-              <article class="features-tour-card">
-                <picture>
-                  <img src="../images/shared/app-screenshots/6.8.5_money_between_people.webp" alt="YouOweMe app showing money between people and running balances" loading="lazy" decoding="async" width="1290" height="2796" />
-                </picture>
-                <h3>Money between people</h3>
-                <p>Start from people, balances, and the everyday money situations that happen between them.</p>
-              </article>
-
-
-              <article class="features-tour-card features-tour-card--landscape features-voice-teaser">
-                <div class="features-voice-teaser-art" aria-label="Example: one dictation becomes two entries">
-                  <img src="/images/pages/features/voice-ai-button.svg" alt="" width="64" height="64" loading="lazy" />
-                  <span class="features-voice-overline">One dictation <span aria-hidden="true">↓</span></span>
-                  <span class="features-voice-teaser-row">You → Alex <strong>€50</strong></span>
-                  <span class="features-voice-teaser-row">Sam → You <strong>€20</strong></span>
-                  <span class="features-voice-teaser-caption">Illustrative example</span>
-                </div>
-                <h3><a href="#voice-to-entry">Log several entries by voice</a></h3>
-                <p class="lt-actionLead">Speak or type to record entries, split bills, link payments to existing loans, and confirm new people. Regular entries support currencies, repeats, interest and due dates. Clear entries can save after validation and allowance checks; uncertain details need review.</p>
-                <a href="/voice-to-entry/" class="lt-cardCta" data-track-event="site_link_click" data-track-location="features_voice_card" data-cta-location="features_voice_card">Explore Voice to Entry</a>
-              </article>
-
-              <article class="features-tour-card features-tour-card--landscape">
-                <picture class="features-tour-visual">
-                  <img src="../images/pages/features/spaces-separate-records.webp" alt="You Owe Me Spaces showing separate Personal, Work, and Family record collections with independent totals" loading="lazy" decoding="async" width="1586" height="992" />
-                </picture>
-                <h3><a href="#spaces">Spaces</a></h3>
-                <p>Keep personal, work, family, or debt records in separate Spaces. Each Space has its own people, entries, loans, repayment plans, and total.</p>
-              </article>
-
-              <article class="features-tour-card">
-                <picture>
-                  <source srcset="../images/shared/app-screenshots/6.8.5_one_running_balance.webp" type="image/webp" />
-                  <img src="../images/shared/app-screenshots/6.8.5_one_running_balance.png" alt="YouOweMe showing one running balance and transaction history for a person" loading="lazy" decoding="async" width="1290" height="2796" />
-                </picture>
-                <h3>One running balance</h3>
-                <p>Keep IOUs, shared bills, repayments, and partial paybacks in one clear history. When you no longer expect an eligible IOU to be repaid, <a href="#close-as-unpaid">close it as unpaid</a> and keep the record.</p>
-              </article>
-
-              <article class="features-tour-card">
-                <picture>
-                  <source srcset="../images/shared/app-screenshots/6.8.5_one_running_balance.webp" type="image/webp" />
-                  <img src="../images/shared/app-screenshots/6.8.5_one_running_balance.png" alt="YouOweMe showing one running balance that two users can optionally connect with Balance Sync" loading="lazy" decoding="async" width="1290" height="2796" />
-                </picture>
-                <h3><a href="#balance-sync">Balance Sync</a></h3>
-                <p>Privately connect one balance between exactly two You Owe Me users, so connected entries added or changed on either phone stay aligned.</p>
-              </article>
-
-              <article class="features-tour-card">
-                <picture>
-                  <source srcset="../images/shared/app-screenshots/relationship-timeline.webp" type="image/webp" />
-                  <img src="../images/shared/app-screenshots/relationship-timeline.png" alt="YouOweMe Relationship Timeline showing repayments, statements, follow-ups, group paybacks, and loan events in one history" loading="lazy" decoding="async" width="1290" height="2796" />
-                </picture>
-                <h3>Relationship Timeline</h3>
-                <p>See repayments, statements, follow-ups, Group Paybacks, and Loan Records in one chronological history with each person.</p>
-              </article>
-
-              <article class="features-tour-card">
-                <picture>
-                  <img src="../images/shared/app-screenshots/EN_AppStore_Separate_Loan_Records.webp" alt="YouOweMe Loans screen showing separate records for a moving deposit, laptop purchase, and bike repair, including remaining balances and an active repayment plan" loading="lazy" decoding="async" width="1290" height="2796" />
-                </picture>
-                <h3>Separate loans</h3>
-                <p>Keep each loan named and separate, with its own balance and history, while everything still counts toward the full balance with that person.</p>
-              </article>
-
-              <article class="features-tour-card">
-                <picture>
-                  <img src="../images/shared/app-screenshots/EN_AppStore_Choose_a_Payback_Plan.webp" alt="YouOweMe repayment-plan builder comparing lower payment, balanced, and faster payoff options for a personal loan" loading="lazy" decoding="async" width="1290" height="2796" />
-                </picture>
-                <h3><a href="#repayment-plans">Repayment plans</a></h3>
-                <p>Compare practical payoff options, then keep the schedule current as real payments are recorded.</p>
-              </article>
-
-              <article class="features-tour-card">
-                <picture>
-                  <source srcset="../images/shared/app-screenshots/6.8.5_know_when_to_follow_up.webp" type="image/webp" />
-                  <img src="../images/shared/app-screenshots/6.8.5_know_when_to_follow_up.png" alt="YouOweMe Smart Money Check-Ins suggesting when to follow up about money owed" loading="lazy" decoding="async" width="1290" height="2796" />
-                </picture>
-                <h3>Know when to follow up</h3>
-                <p>Smart Money Check-Ins help you notice when silence, promised dates, or repayment progress need attention.</p>
-              </article>
-
-              <article class="features-tour-card">
-                <picture>
-                  <source srcset="../images/shared/app-screenshots/6.8.5_know_what_to_say.webp" type="image/webp" />
-                  <img src="../images/shared/app-screenshots/6.8.5_know_what_to_say.png" alt="YouOweMe Money Conversations generating a calm repayment follow-up message" loading="lazy" decoding="async" width="1290" height="2796" />
-                </picture>
-                <h3>Know what to say</h3>
-                <p>Money Conversations turn the real balance and history into calmer follow-up, ask-for-loan, and repayment update messages.</p>
-              </article>
-
-              <article class="features-tour-card">
-                <picture>
-                  <source srcset="../images/shared/app-screenshots/6.8.5_share_live_balance.webp" type="image/webp" />
-                  <img src="../images/shared/app-screenshots/6.8.5_share_live_balance.png" alt="YouOweMe Live Link for sharing an always-current balance without requiring the other person to install the app" loading="lazy" decoding="async" width="1290" height="2796" />
-                </picture>
-                <h3>Share a live balance</h3>
-                <p>Share an always-current balance in a browser link without requiring the other person to install the app.</p>
-              </article>
-
-              <article class="features-tour-card">
-                <picture>
-                  <source srcset="../images/shared/app-screenshots/6.8.5_split_bills_fairly.webp" type="image/webp" />
-                  <img src="../images/shared/app-screenshots/6.8.5_split_bills_fairly.png" alt="YouOweMe split bills screen for equal and custom shared expense splits" loading="lazy" decoding="async" width="1290" height="2796" />
-                </picture>
-                <h3>Split Entry</h3>
-                <p>Create one shared expense, split it equally or exactly, and save clean per-person balances without duplicate entries.</p>
-              </article>
-
-              <article class="features-tour-card">
-                <picture>
-                  <source srcset="../images/shared/app-screenshots/group-paybacks.webp" type="image/webp" />
-                  <img src="../images/shared/app-screenshots/group-paybacks.png" alt="YouOweMe Group Payback screen showing a shared cost with paid, partial, and unpaid participants" loading="lazy" decoding="async" width="1290" height="2796" />
-                </picture>
-                <h3>Group Paybacks</h3>
-                <p class="lt-actionLead">Track a shared cost you paid for until everyone pays. See who paid, who partially paid, and who still owes while each person&rsquo;s balance stays correct.</p>
-                <a href="/solutions/group-payback-tracker/" class="lt-cardCta">Open group payback tracker</a>
-              </article>
-
-              <article class="features-tour-card">
-                <picture>
-                  <source srcset="../images/shared/app-screenshots/6.8.5_recurring_bills.webp" type="image/webp" />
-                  <img src="../images/shared/app-screenshots/6.8.5_recurring_bills.png" alt="YouOweMe recurring bills screen for rent, utilities, subscriptions, and repeated costs" loading="lazy" decoding="async" width="1290" height="2796" />
-                </picture>
-                <h3>Recurring bills</h3>
-                <p>Use recurring entries for rent, utilities, subscriptions, allowances, and repeated household or family costs.</p>
-              </article>
-
-              <article class="features-tour-card">
-                <picture>
-                  <source srcset="../images/shared/app-screenshots/6.8.5_payback_reminders.webp" type="image/webp" />
-                  <img src="../images/shared/app-screenshots/6.8.5_payback_reminders.png" alt="YouOweMe payment reminders screen for upcoming, overdue, and completed payback reminders" loading="lazy" decoding="async" width="1290" height="2796" />
-                </picture>
-                <h3>Payment reminders</h3>
-                <p>Set reminders for due dates, bills, balances, and follow-ups, then come back to the right person or payment when it needs attention.</p>
-              </article>
-
-              <article class="features-tour-card features-tour-card--landscape">
-                <picture class="features-tour-visual">
-                  <img src="../images/pages/features/supporting-photo-pdf-appendix.webp" alt="Illustration of a receipt photo attached to an entry and matched by Photo 1 to an appendix page inside a PDF" loading="lazy" decoding="async" width="1536" height="1024" />
-                </picture>
-                <h3><a href="#supporting-photos">Receipts &amp; supporting photos</a></h3>
-                <p>Attach one photo to an entry or loan, then optionally include it as a dedicated appendix page inside the PDF you share.</p>
-              </article>
-
-              <article class="features-tour-card">
-                <picture>
-                  <source srcset="../images/shared/app-screenshots/pdf-statement-options.webp" type="image/webp" />
-                  <img src="../images/shared/app-screenshots/pdf-statement-options.png" alt="YouOweMe PDF statement settings screen for choosing entries, everyday or professional wording, official details, and payment details" loading="lazy" decoding="async" width="1290" height="2796" />
-                </picture>
-                <h3>Share clear records</h3>
-                <p>Create clear PDF statements for family reimbursements, clients, larger balances, or formal summaries.</p>
-              </article>
-
-              <article class="features-tour-card">
-                <picture>
-                  <source srcset="../images/shared/app-screenshots/interest-type-options.webp" type="image/webp" />
-                  <img src="../images/shared/app-screenshots/interest-type-options.png" alt="YouOweMe interest settings screen showing percentage interest, fixed amount interest, rate options, frequency, and interest period controls" loading="lazy" decoding="async" width="1290" height="2796" />
-                </picture>
-                <h3>Track interest</h3>
-                <p>Add percentage interest that grows over time, or add one fixed interest amount when the extra charge is already agreed.</p>
-              </article>
-            </div>
-          </section>
-
-          <section class="lt-solutionsSection features-section" id="spaces" aria-labelledby="spaces-title">
-            <h2 id="spaces-title">Keep personal, work, family, and debt records separate with Spaces</h2>
-            <p>Spaces are separate top-level record collections inside You Owe Me. Use one for Personal, another for Work, another for Family, or a dedicated Debt &amp; loans Space. Every Space keeps its own people, entries, Loan Records, repayment plans, and total; totals are not combined across Spaces. To organize people within one context instead, use <a href="#groups">Groups</a>.</p>
-
-            <div class="features-grid">
-              <article class="features-card features-spaces-media-card">
-                <div>
-                  <h3>A separate total for every Space</h3>
-                  <p>When different parts of life should not share one total, give each context its own Space. Personal reimbursements can stay apart from client records. Family support can stay apart from formal debts. Every Space has its own people and money history, so opening that Space shows only the records that belong there.</p>
-                  <h4>What stays inside one Space</h4>
-                  <ul>
-                    <li>People and their running balances</li>
-                    <li>Entries, repayments, and shared-cost history</li>
-                    <li>Loan Records and repayment plans</li>
-                    <li>The Space&rsquo;s own total</li>
-                  </ul>
-                  <p class="features-boundary-line">Spaces separate record contexts. They do not create separate bank accounts or accounting books.</p>
-                </div>
-                <picture class="features-spaces-media">
-                  <img src="../images/pages/features/spaces-separate-records.webp" alt="Four separate organizers for personal, work, family, and debt records, each with its own people, entries, and total" loading="lazy" decoding="async" width="1586" height="992" />
-                </picture>
-              </article>
-
-              <div class="features-space-support-grid">
-                <article class="features-card features-card--text">
-                  <h3>Start with the records already on your device</h3>
-                  <p>After unlocking Spaces, use the people, entries, loans, and repayment plans already on this device as your first Space. Linked reminders stay active, so setting up the first Space does not require rebuilding the history by hand.</p>
-                </article>
-
-                <article class="features-card features-card--text">
-                  <h3>Create and select the context you need</h3>
-                  <p>Create additional Spaces for Personal, Work, Family, Debt &amp; loans, or another context that makes sense to you. Select a Space to load its people, entries, loans, plans, and total without combining them with another Space.</p>
-                </article>
-
-                <article class="features-card features-card--text">
-                  <h3>One-time unlock with backup and sync</h3>
-                  <p>Spaces is a one-time in-app purchase. The unlock includes unlimited Spaces, an independent You Owe Me cloud backup, and synchronization across your devices. Sign in inside the app to create or select a Space and start backup and sync. The localized price is shown in the app.</p>
-                </article>
-              </div>
-            </div>
-
-            <p class="features-boundary-note">Spaces is for organizing You Owe Me records. It does not connect to banks, move money, build a budget, replace accounting software, or choose which loan should be repaid first.</p>
-          </section>
-
-          <section class="lt-solutionsSection features-section features-spaces-faq" aria-labelledby="spaces-faq-title">
-            <h2 id="spaces-faq-title">Spaces FAQ</h2>
-            <div class="features-grid features-faq-grid">
-              <article class="features-card features-card--text"><h3>What is a Space in You Owe Me?</h3><p>A Space is a separate top-level collection of You Owe Me records. It has its own people, entries, loans, repayment plans, and total, so personal, work, family, or debt records do not have to be combined.</p></article>
-              <article class="features-card features-card--text"><h3>How many Spaces can I create?</h3><p>The one-time Spaces unlock includes unlimited Spaces. The localized purchase price appears inside the app.</p></article>
-              <article class="features-card features-card--text"><h3>What happens to my existing records when I set up Spaces?</h3><p>You can use the people, entries, loans, and repayment plans already on the device as your first Space. Linked reminders stay active.</p></article>
-              <article class="features-card features-card--text"><h3>Do Spaces include backup and sync?</h3><p>Yes. Spaces includes an independent You Owe Me cloud backup and synchronization across your devices. Sign in inside the app to create or select a Space and start backup and sync.</p></article>
-              <article class="features-card features-card--text"><h3>Are totals combined across Spaces?</h3><p>No. Every Space keeps its own people, entries, and total. Opening one Space does not combine its total with another Space.</p></article>
-            </div>
-          </section>
-
-          <section class="lt-solutionsSection features-section" id="groups" aria-labelledby="groups-title">
-            <p class="lt-eyebrow">Groups</p>
-            <h2 id="groups-title">Focus on the people you need.</h2>
-            <p>Create Groups with your own names and colors, such as Friends, Family, or Clients, inside your local records or one Space. Choose a group to focus on its balances and history, or switch to <strong>All groups</strong> or <strong>Ungrouped</strong>.</p>
-            <p class="lt-helperNote">Requires You Owe Me 7.2.4 or later.</p>
-            <div class="features-card features-groups-card">
-              <div>
-                <h3>Spaces separate contexts. Groups organize people inside them.</h3>
-                <p>Use a Personal Space and a Work Space when each needs its own records and total. Within Personal, use Friends and Family groups to find the people you want to review. Groups also work with local records, without setting up Spaces.</p>
-                <p>On Main, the selected group filters the balance, person cards, and history together. You can also filter Owed, <a href="#stats">Stats</a>, Loans in Records, and the Reminders list. Each screen has its own selection.</p>
-                <p>Reorganize people without losing their money history. Deleting a group keeps its people and financial records; those people become Ungrouped.</p>
-                <details class="features-groups-details">
-                  <summary>Manage people and group filters</summary>
-                  <p>Manage groups from All People/Clients. Give each group a name and color, arrange their order, and assign each person to at most one group. You can move a person directly to another group.</p>
-                  <p>Groups stay within one context. Moving a person to another Space clears their group membership. An optional setting remembers each screen&rsquo;s filter on this device between launches. Filtering the Reminders list does not change notification scheduling or delivery.</p>
-                </details>
-              </div>
-              <figure class="features-groups-example" aria-labelledby="groups-example-caption">
-                <p class="lt-eyebrow">One context</p>
-                <h3>Personal Space</h3>
-                <ul class="features-groups-tree">
-                  <li><strong>Friends</strong><span>Alex &middot; Sam</span></li>
-                  <li><strong>Family</strong><span>Mia</span></li>
-                  <li><strong>Ungrouped</strong><span>Jordan</span></li>
-                </ul>
-                <figcaption id="groups-example-caption">Illustrative organization, not an app screenshot. Each person keeps their own balance and history.</figcaption>
-              </figure>
-            </div>
-            <p class="features-boundary-note"><strong>Groups and Group Paybacks do different jobs.</strong> Groups organize people; they do not create shared accounts or split payments. <a href="#group-paybacks">Group Paybacks</a> tracks a shared cost you paid for, can include people from different groups, and its section is not filtered by Groups.</p>
-          </section>
-
-          <section class="lt-solutionsSection features-section stats-feature" id="stats" aria-labelledby="stats-title">
-            <div class="stats-feature__intro">
-              <p class="lt-eyebrow">Stats</p>
-              <h2 id="stats-title">See what came back. Understand what is still owed.</h2>
-              <p>Bring repayments, amounts owed, and your progress into one clear view. Start with the overview, then tap a card to understand the people and entries behind the numbers.</p>
-            </div>
-            <div class="stats-product-stage" data-stats-showcase>
-              <div class="stats-screen-picker" role="group" aria-label="Explore Stats app screens" hidden>
-                <button type="button" class="stats-screen-picker__button" aria-pressed="true" aria-controls="stats-screen-preview" data-stats-screen="overview" data-stats-image="/images/pages/features/stats-overview.webp" data-stats-alt="You Owe Me Stats screen with repayment totals and changes in amounts owed" data-stats-caption="Review recent repayments and changes in what is owed together.">
-                  <span class="stats-screen-picker__number" aria-hidden="true">01</span>
-                  <span><strong>Overview</strong><span class="stats-screen-picker__hint">Your money, at a glance.</span></span>
-                </button>
-                <button type="button" class="stats-screen-picker__button" aria-pressed="false" aria-controls="stats-screen-preview" data-stats-screen="repayments" data-stats-image="/images/pages/features/stats-repayments.webp" data-stats-alt="Repayments detail in You Owe Me showing recorded payments across the year" data-stats-caption="Explore repayments over time, then review them by person or payment.">
-                  <span class="stats-screen-picker__number" aria-hidden="true">02</span>
-                  <span><strong>Repayments</strong><span class="stats-screen-picker__hint">See the payments behind the total.</span></span>
-                </button>
-                <button type="button" class="stats-screen-picker__button" aria-pressed="false" aria-controls="stats-screen-preview" data-stats-screen="balance-changes" data-stats-image="/images/pages/features/stats-balance-changes.webp" data-stats-alt="Changes in amounts owed in You Owe Me showing the opening balance, closing balance, and activity across the year" data-stats-caption="See the amount at the start and end of a period, with the activity that explains the change.">
-                  <span class="stats-screen-picker__number" aria-hidden="true">03</span>
-                  <span><strong>Balance changes</strong><span class="stats-screen-picker__hint">Understand what moved the balance.</span></span>
-                </button>
-              </div>
-              <figure class="stats-screen-preview" id="stats-screen-preview" aria-labelledby="stats-screen-caption">
-                <div class="stats-phone">
-                  <img data-stats-preview src="/images/pages/features/stats-overview.webp" alt="You Owe Me Stats screen with repayment totals and changes in amounts owed" width="1206" height="2622" loading="lazy" decoding="async" />
-                </div>
-                <figcaption id="stats-screen-caption">
-                  <p data-stats-description aria-live="polite">Review recent repayments and changes in what is owed together.</p>
-                  <p class="stats-screen-preview__note">Actual app screens with sample data.</p>
-                </figcaption>
-              </figure>
-            </div>
-            <div class="stats-feature__questions">
-              <article><h3>What was repaid?</h3><p>See repayments to you or by you for the current week, month, year, or all time.</p></article>
-              <article><h3>Why did the balance change?</h3><p>Follow changes in amounts owed to you or by you, with a breakdown of the activity behind them.</p></article>
-              <article><h3>Which people are included?</h3><p>Review everyone together or focus on a group, such as family or clients. Carry that group into the details.</p></article>
-            </div>
-            <p class="stats-feature__scope">Activity follows your chosen period. Net balance shows where things stand now. Achievements and milestones keep your all-time progress in view.</p>
-            <details class="stats-feature__details">
-              <summary>A closer look, without losing your place</summary>
-              <p>Inside the activity details, change the time period or switch between money repaid to you and by you, or amounts owed to you and by you. Returning to Stats keeps your overview selections unchanged.</p>
-            </details>
+              <section class="iphone-handoff features-main-handoff" data-iphone-handoff data-iphone-handoff-mode="visible" data-cta-location="features_hero" data-iphone-handoff-replaces="features-primary-download" aria-label="Get You Owe Me on iPhone" hidden>
+                <div class="iphone-handoff__visible-layout"><div class="iphone-handoff__visible-copy"><p class="iphone-handoff__instruction" data-iphone-handoff-instruction>Scan with your iPhone camera to get You Owe Me.</p><a class="iphone-handoff__fallback" href="https://apps.apple.com/us/app/loan-tracker-you-owe-me/id1147058670?pt=117888502&amp;ct=website_cta&amp;mt=8" data-cta-location="features_hero">View app details on the App Store</a></div><img class="iphone-handoff__qr" data-iphone-handoff-qr src="/images/shared/iphone-handoff/home.png" width="408" height="408" alt="QR code to open You Owe Me on the App Store." loading="eager" /></div>
+              </section>
           </section>
 
           <section class="lt-solutionsSection features-section" aria-labelledby="balance-records-title">
             <h2 id="balance-records-title">Balance &amp; records</h2>
-            <p>Keep the actual money story clear: who paid, who repaid, what changed, what was shared, and where things stand now.</p>
+            <p>Record expenses, loans, and repayments with each person. The balance shows who owes whom, and the history shows how it changed.</p>
 
+            <div class="features-core-example">
+            <p class="features-balance-example"><strong>Fictional example:</strong> You lend Alex $60, Alex repays $20, and later Alex covers $15 of your share of a bill. Record all three: <strong>$60 − $20 − $15 = $25. Alex still owes you $25.</strong> The app records these events; it does not transfer money.</p>
+            <figure class="features-opening-screen">
+            <picture class="features-hero-shot">
+              <img src="../images/shared/app-screenshots/6.8.5_money_between_people.webp" alt="YouOweMe app showing money between people and running balances" loading="eager" decoding="async" width="1290" height="2796" />
+            </picture>
+              <figcaption>Sample app view. The balances shown are separate from the fictional Alex example.</figcaption>
+            </figure>
+            </div>
             <div class="features-grid">
               <article class="features-card">
                 <div>
@@ -1067,6 +625,244 @@
             </div>
           </section>
 
+          <section class="features-voice" id="voice-to-entry" aria-labelledby="voice-title">
+            <div class="features-voice-layout">
+              <div class="features-voice-lead">
+                <p class="lt-eyebrow">Voice to Entry</p>
+                <h2 id="voice-title">One dictation.<br />Multiple entries.</h2>
+                <p class="features-voice-intro">Describe what happened by voice or typed text. Create one regular entry or several, split a bill, link a payment to an existing loan, and confirm a new person—even before you have added your first person.</p>
+              </div>
+
+              <figure class="features-voice-demo" aria-labelledby="voice-demo-caption">
+                <div class="features-voice-demo-heading">
+                  <img src="/images/pages/features/voice-ai-button.svg" alt="Current AI button: five white voice bars on a lime circle" width="64" height="64" />
+                  <div><span class="features-voice-overline">Start from Home</span><strong>The AI button. Your words.</strong></div>
+                  <span class="features-voice-example-label">Example</span>
+                </div>
+                <div class="features-voice-dictation">
+                  <span class="features-voice-overline">One spoken description</span>
+                  <blockquote>“Yesterday I lent Alex 50 euros for groceries. Today Sam paid me back 20 euros for lunch.”</blockquote>
+                  <div class="features-voice-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+                </div>
+                <p class="features-voice-transform"><span aria-hidden="true">↓</span> Two distinct entries</p>
+                <div class="features-voice-results">
+                  <div class="features-voice-result">
+                    <div class="features-voice-result-top"><span class="features-voice-saved"><span aria-hidden="true">✓</span> Saved</span><span class="features-voice-result-actions">Edit · Undo</span></div>
+                    <p class="features-voice-person">You <span aria-label="to">→</span> Alex</p>
+                    <p class="features-voice-amount">€50 <span>EUR</span></p>
+                    <p class="features-voice-note">Groceries <span aria-hidden="true">·</span> Yesterday</p>
+                  </div>
+                  <div class="features-voice-result">
+                    <div class="features-voice-result-top"><span class="features-voice-saved"><span aria-hidden="true">✓</span> Saved</span><span class="features-voice-result-actions">Edit · Undo</span></div>
+                    <p class="features-voice-person">Sam <span aria-label="to">→</span> You</p>
+                    <p class="features-voice-amount">€20 <span>EUR</span></p>
+                    <p class="features-voice-note">Lunch <span aria-hidden="true">·</span> Today</p>
+                  </div>
+                </div>
+                <figcaption id="voice-demo-caption">Illustrative example with fictional Alex and Sam already added, not an app screenshot. Clear entries can save after validation and allowance checks.</figcaption>
+              </figure>
+
+              <div class="features-voice-support">
+                <ul class="features-voice-tags" role="list" aria-label="Supported entry options">
+                  <li>Bill splits</li>
+                  <li>Confirm new people</li>
+                  <li>Currencies</li>
+                  <li>Repeating entries</li>
+                  <li>Interest</li>
+                  <li>Due dates &amp; reminders</li>
+                </ul>
+                <p><strong>Name the loan with the payment.</strong> “Alex paid me €50 towards his Car loan” can link to Alex’s existing Loan Record. Unclear loan matches need review and selection. <a href="/voice-to-entry/#loan-linking">See loan payments by voice</a>.</p>
+                <p class="features-voice-control"><strong>You stay in control.</strong> New people need your explicit confirmation. Anything unclear needs review; saved entries have Edit and Undo.</p>
+                <div class="lt-ctaRow">
+                  <a href="https://apps.apple.com/us/app/loan-tracker-you-owe-me/id1147058670?pt=117888502&amp;ct=website_cta&amp;mt=8" class="lt-appStoreBtn" aria-label="Download You Owe Me on the App Store" data-cta-location="features_voice">
+                    <span class="features-secondary-store-label">Get You Owe Me for iPhone</span>
+                    <img src="https://tools.applemediaservices.com/api/badges/download-on-the-app-store/black/en-us?size=250x83" alt="Download You Owe Me on the App Store" loading="lazy" />
+                  </a>
+                  <a href="/voice-to-entry/" class="lt-textCta" data-track-event="site_link_click" data-track-location="features_voice_guide" data-cta-location="features_voice_guide">Explore the full Voice to Entry guide</a>
+                </div>
+                <p class="features-voice-availability">Voice is available to free and paid users, with applicable limits. Transcription and interpretation require an internet connection.</p>
+              </div>
+            </div>
+
+            <ol class="features-voice-steps" role="list" aria-label="How Voice to Entry works">
+              <li><span aria-hidden="true">01</span><div><h3>Describe</h3><p>Tap the AI button on Home. Tap Dictate if recording has not started, describe what happened, then Create entry. Typing works too.</p></div></li>
+              <li><span aria-hidden="true">02</span><div><h3>Save</h3><p>Clear entries for known people can save automatically after validation and allowance checks. Saved entries have Edit and Undo.</p></div></li>
+              <li><span aria-hidden="true">03</span><div><h3>Confirm &amp; review</h3><p>Confirm new people, select among same-name matches, and correct unclear details on individual result cards.</p></div></li>
+            </ol>
+
+            <div class="features-voice-details">
+              <details>
+                <summary>More details, less typing</summary>
+                <p>Speak or type one entry or several for different people or the same person. Mention a person once and they can carry into later transactions when the meaning is clear.</p>
+                <p>Include the person, amount, money direction, purpose or note, transaction date, currency, recurrence, interest, and a due date or one-time payment reminder. For ordinary entries without an explicit currency, interpretation uses the matched person’s currency, then the app’s default. Bill splits use the app’s default when no currency is stated.</p>
+                <p>For a quick bill split, state the total, participants and allocation: “I paid 60 euros for lunch; split equally between me, Alex and Sam.” This creates two regular €20 entries, one for Alex and one for Sam. Your own €20 share is excluded.</p>
+              </details>
+              <details>
+                <summary>Payments linked to existing loans</summary>
+                <p>Name the loan under the matched person to link a repayment or additional principal advance. A clear, unique loan name can match among several loans; a generic “his loan” selects automatically only when that person has exactly one eligible loan. “Paid me back” alone never links just because a loan exists.</p>
+                <p>Duplicate, unclear or missing loan matches preserve the entry for review and selection. Voice does not create a loan or change its terms or repayment plan. Linked payments can keep date, note, currency, recurrence and due-reminder settings; interest belongs to the loan. <a href="#loan-records">Explore Loan Records</a>.</p>
+              </details>
+              <details>
+                <summary>New people &amp; unclear details</summary>
+                <p>An unknown named person needs explicit confirmation: review the name and entry, then choose <strong>Add person &amp; save entry</strong> or <strong>Add person &amp; review entry</strong>. A person is never created silently. Same-name matches require you to select the right person.</p>
+                <p>Unclear entries stay unsaved. Open the prefilled editor, correct the details, and save.</p>
+                <p>Result cards show what was saved and what needs review. Entries beyond an allowance stay visible with an explicit Upgrade action.</p>
+              </details>
+              <details>
+                <summary>Getting started, connection &amp; limits</summary>
+                <p>Open the AI button on Home, even before adding your first person. Adding people first is optional. Tap Dictate if recording has not started, describe what happened, then Create entry. Typing works too. The Voice guide inside the app offers examples whenever you need them.</p>
+                <p>Record for up to three minutes. Interpretation supports up to ten entries per request, subject to allowances. Voice is available to free and paid users with applicable limits.</p>
+                <p>Transcription and interpretation need internet. You can still add entries manually and access local records offline.</p>
+              </details>
+            </div>
+          </section>
+
+          <aside
+            class="lt-anniversaryNotice"
+            data-anniversary-announcement
+            data-anniversary-variant="standard"
+            hidden
+            aria-hidden="true"
+            aria-labelledby="features-anniversary-notice-title"
+          >
+            <span class="lt-anniversaryNotice__mark" aria-hidden="true">10</span>
+            <div class="lt-anniversaryNotice__copy">
+              <p class="lt-anniversaryNotice__eyebrow" data-anniversary-eyebrow>2016–2026</p>
+              <h2 id="features-anniversary-notice-title" data-anniversary-heading>You Owe Me is 10.</h2>
+              <p data-anniversary-body>Explore a decade of clearer money between people.</p>
+            </div>
+            <a class="lt-anniversaryNotice__link" href="/10-years/" data-anniversary-cta data-track-event="site_link_click" data-track-location="features_anniversary_notice">Explore the ten-year story</a>
+          </aside>
+
+          <section class="lt-solutionsSection features-section" id="spaces" aria-labelledby="spaces-title">
+            <h2 id="spaces-title">Keep personal, work, family, and debt records separate with Spaces</h2>
+            <p>Spaces are separate top-level record collections inside You Owe Me. Use one for Personal, another for Work, another for Family, or a dedicated Debt &amp; loans Space. Every Space keeps its own people, entries, Loan Records, repayment plans, and total; totals are not combined across Spaces. To organize people within one context instead, use <a href="#groups">Groups</a>.</p>
+
+            <div class="features-grid">
+              <article class="features-card features-spaces-media-card">
+                <div>
+                  <h3>A separate total for every Space</h3>
+                  <p>When different parts of life should not share one total, give each context its own Space. Personal reimbursements can stay apart from client records. Family support can stay apart from formal debts. Every Space has its own people and money history, so opening that Space shows only the records that belong there.</p>
+                  <h4>What stays inside one Space</h4>
+                  <ul>
+                    <li>People and their running balances</li>
+                    <li>Entries, repayments, and shared-cost history</li>
+                    <li>Loan Records and repayment plans</li>
+                    <li>The Space&rsquo;s own total</li>
+                  </ul>
+                  <p class="features-boundary-line">Spaces separate record contexts. They do not create separate bank accounts or accounting books.</p>
+                </div>
+                <picture class="features-spaces-media">
+                  <img src="../images/pages/features/spaces-separate-records.webp" alt="Four separate organizers for personal, work, family, and debt records, each with its own people, entries, and total" loading="lazy" decoding="async" width="1586" height="992" />
+                </picture>
+              </article>
+
+              <div class="features-space-support-grid">
+                <article class="features-card features-card--text">
+                  <h3>Start with the records already on your device</h3>
+                  <p>After unlocking Spaces, use the people, entries, loans, and repayment plans already on this device as your first Space. Linked reminders stay active, so setting up the first Space does not require rebuilding the history by hand.</p>
+                </article>
+
+                <article class="features-card features-card--text">
+                  <h3>Create and select the context you need</h3>
+                  <p>Create additional Spaces for Personal, Work, Family, Debt &amp; loans, or another context that makes sense to you. Select a Space to load its people, entries, loans, plans, and total without combining them with another Space.</p>
+                </article>
+
+                <article class="features-card features-card--text">
+                  <h3>One-time unlock with backup and sync</h3>
+                  <p>Spaces is a one-time in-app purchase. The unlock includes unlimited Spaces, an independent You Owe Me cloud backup, and synchronization across your devices. Sign in inside the app to create or select a Space and start backup and sync. The localized price is shown in the app.</p>
+                </article>
+              </div>
+            </div>
+
+            <p class="features-boundary-note">Spaces is for organizing You Owe Me records. It does not connect to banks, move money, build a budget, replace accounting software, or choose which loan should be repaid first.</p>
+          </section>
+
+          <section class="lt-solutionsSection features-section features-spaces-faq" aria-labelledby="spaces-faq-title">
+            <h2 id="spaces-faq-title">Spaces FAQ</h2>
+            <div class="features-grid features-faq-grid">
+              <article class="features-card features-card--text"><h3>What is a Space in You Owe Me?</h3><p>A Space is a separate top-level collection of You Owe Me records. It has its own people, entries, loans, repayment plans, and total, so personal, work, family, or debt records do not have to be combined.</p></article>
+              <article class="features-card features-card--text"><h3>How many Spaces can I create?</h3><p>The one-time Spaces unlock includes unlimited Spaces. The localized purchase price appears inside the app.</p></article>
+              <article class="features-card features-card--text"><h3>What happens to my existing records when I set up Spaces?</h3><p>You can use the people, entries, loans, and repayment plans already on the device as your first Space. Linked reminders stay active.</p></article>
+              <article class="features-card features-card--text"><h3>Do Spaces include backup and sync?</h3><p>Yes. Spaces includes an independent You Owe Me cloud backup and synchronization across your devices. Sign in inside the app to create or select a Space and start backup and sync.</p></article>
+              <article class="features-card features-card--text"><h3>Are totals combined across Spaces?</h3><p>No. Every Space keeps its own people, entries, and total. Opening one Space does not combine its total with another Space.</p></article>
+            </div>
+          </section>
+
+          <section class="lt-solutionsSection features-section" id="groups" aria-labelledby="groups-title">
+            <p class="lt-eyebrow">Groups</p>
+            <h2 id="groups-title">Focus on the people you need.</h2>
+            <p>Create Groups with your own names and colors, such as Friends, Family, or Clients, inside your local records or one Space. Choose a group to focus on its balances and history, or switch to <strong>All groups</strong> or <strong>Ungrouped</strong>.</p>
+            <p class="lt-helperNote">Requires You Owe Me 7.2.4 or later.</p>
+            <div class="features-card features-groups-card">
+              <div>
+                <h3>Spaces separate contexts. Groups organize people inside them.</h3>
+                <p>Use a Personal Space and a Work Space when each needs its own records and total. Within Personal, use Friends and Family groups to find the people you want to review. Groups also work with local records, without setting up Spaces.</p>
+                <p>On Main, the selected group filters the balance, person cards, and history together. You can also filter Owed, <a href="#stats">Stats</a>, Loans in Records, and the Reminders list. Each screen has its own selection.</p>
+                <p>Reorganize people without losing their money history. Deleting a group keeps its people and financial records; those people become Ungrouped.</p>
+                <details class="features-groups-details">
+                  <summary>Manage people and group filters</summary>
+                  <p>Manage groups from All People/Clients. Give each group a name and color, arrange their order, and assign each person to at most one group. You can move a person directly to another group.</p>
+                  <p>Groups stay within one context. Moving a person to another Space clears their group membership. An optional setting remembers each screen&rsquo;s filter on this device between launches. Filtering the Reminders list does not change notification scheduling or delivery.</p>
+                </details>
+              </div>
+              <figure class="features-groups-example" aria-labelledby="groups-example-caption">
+                <p class="lt-eyebrow">One context</p>
+                <h3>Personal Space</h3>
+                <ul class="features-groups-tree">
+                  <li><strong>Friends</strong><span>Alex &middot; Sam</span></li>
+                  <li><strong>Family</strong><span>Mia</span></li>
+                  <li><strong>Ungrouped</strong><span>Jordan</span></li>
+                </ul>
+                <figcaption id="groups-example-caption">Illustrative organization, not an app screenshot. Each person keeps their own balance and history.</figcaption>
+              </figure>
+            </div>
+            <p class="features-boundary-note"><strong>Groups and Group Paybacks do different jobs.</strong> Groups organize people; they do not create shared accounts or split payments. <a href="#group-paybacks">Group Paybacks</a> tracks a shared cost you paid for, can include people from different groups, and its section is not filtered by Groups.</p>
+          </section>
+
+          <section class="lt-solutionsSection features-section stats-feature" id="stats" aria-labelledby="stats-title">
+            <div class="stats-feature__intro">
+              <p class="lt-eyebrow">Stats</p>
+              <h2 id="stats-title">See what came back. Understand what is still owed.</h2>
+              <p>Bring repayments, amounts owed, and your progress into one clear view. Start with the overview, then tap a card to understand the people and entries behind the numbers.</p>
+            </div>
+            <div class="stats-product-stage" data-stats-showcase>
+              <div class="stats-screen-picker" role="group" aria-label="Explore Stats app screens" hidden>
+                <button type="button" class="stats-screen-picker__button" aria-pressed="true" aria-controls="stats-screen-preview" data-stats-screen="overview" data-stats-image="/images/pages/features/stats-overview.webp" data-stats-alt="You Owe Me Stats screen with repayment totals and changes in amounts owed" data-stats-caption="Review recent repayments and changes in what is owed together.">
+                  <span class="stats-screen-picker__number" aria-hidden="true">01</span>
+                  <span><strong>Overview</strong><span class="stats-screen-picker__hint">Your money, at a glance.</span></span>
+                </button>
+                <button type="button" class="stats-screen-picker__button" aria-pressed="false" aria-controls="stats-screen-preview" data-stats-screen="repayments" data-stats-image="/images/pages/features/stats-repayments.webp" data-stats-alt="Repayments detail in You Owe Me showing recorded payments across the year" data-stats-caption="Explore repayments over time, then review them by person or payment.">
+                  <span class="stats-screen-picker__number" aria-hidden="true">02</span>
+                  <span><strong>Repayments</strong><span class="stats-screen-picker__hint">See the payments behind the total.</span></span>
+                </button>
+                <button type="button" class="stats-screen-picker__button" aria-pressed="false" aria-controls="stats-screen-preview" data-stats-screen="balance-changes" data-stats-image="/images/pages/features/stats-balance-changes.webp" data-stats-alt="Changes in amounts owed in You Owe Me showing the opening balance, closing balance, and activity across the year" data-stats-caption="See the amount at the start and end of a period, with the activity that explains the change.">
+                  <span class="stats-screen-picker__number" aria-hidden="true">03</span>
+                  <span><strong>Balance changes</strong><span class="stats-screen-picker__hint">Understand what moved the balance.</span></span>
+                </button>
+              </div>
+              <figure class="stats-screen-preview" id="stats-screen-preview" aria-labelledby="stats-screen-caption">
+                <div class="stats-phone">
+                  <img data-stats-preview src="/images/pages/features/stats-overview.webp" alt="You Owe Me Stats screen with repayment totals and changes in amounts owed" width="1206" height="2622" loading="lazy" decoding="async" />
+                </div>
+                <figcaption id="stats-screen-caption">
+                  <p data-stats-description aria-live="polite">Review recent repayments and changes in what is owed together.</p>
+                  <p class="stats-screen-preview__note">Actual app screens with sample data.</p>
+                </figcaption>
+              </figure>
+            </div>
+            <div class="stats-feature__questions">
+              <article><h3>What was repaid?</h3><p>See repayments to you or by you for the current week, month, year, or all time.</p></article>
+              <article><h3>Why did the balance change?</h3><p>Follow changes in amounts owed to you or by you, with a breakdown of the activity behind them.</p></article>
+              <article><h3>Which people are included?</h3><p>Review everyone together or focus on a group, such as family or clients. Carry that group into the details.</p></article>
+            </div>
+            <p class="stats-feature__scope">Activity follows your chosen period. Net balance shows where things stand now. Achievements and milestones keep your all-time progress in view.</p>
+            <details class="stats-feature__details">
+              <summary>A closer look, without losing your place</summary>
+              <p>Inside the activity details, change the time period or switch between money repaid to you and by you, or amounts owed to you and by you. Returning to Stats keeps your overview selections unchanged.</p>
+            </details>
+          </section>
+
           <section class="lt-solutionsSection features-section" aria-labelledby="communication-sharing-title">
             <h2 id="communication-sharing-title">Communication &amp; sharing</h2>
             <p>The app does not only store numbers. It helps you decide when communication matters, what to say next, and what context you already shared.</p>
@@ -1214,7 +1010,7 @@
                       </tr>
                       <tr>
                         <th scope="row">Live Link</th>
-                        <td data-label="Best when">The other person needs an always-current browser view but does not need editing access.</td>
+                        <td data-label="Best when">The other person needs a published browser view but does not need editing access.</td>
                         <td data-label="Who changes the record">You maintain the record and review any optional payment reports.</td>
                         <td data-label="What the other person needs">No app or account to view or, when invited, report a payment.</td>
                       </tr>
@@ -1227,7 +1023,7 @@
                     </tbody>
                   </table>
                 </div>
-                <p>Live Link and Balance Sync solve different jobs. Live Link keeps setup on one side while giving the other person an always-current browser view. Balance Sync adds private two-way participation for exactly two app users.</p>
+                <p>Live Link and Balance Sync solve different jobs. Live Link keeps setup on one side while giving the other person a published browser view. Balance Sync adds private two-way participation for exactly two app users.</p>
               </article>
 
               <article class="features-card" id="live-link">
@@ -1248,7 +1044,7 @@
                 </div>
                 <picture>
                   <source srcset="../images/shared/app-screenshots/6.8.5_share_live_balance.webp" type="image/webp" />
-                  <img src="../images/shared/app-screenshots/6.8.5_share_live_balance.png" alt="YouOweMe Live Link for sharing an always-current balance without requiring the other person to install the app" loading="lazy" decoding="async" width="1290" height="2796" />
+                  <img src="../images/shared/app-screenshots/6.8.5_share_live_balance.png" alt="YouOweMe Live Link for sharing a published balance without requiring the other person to install the app" loading="lazy" decoding="async" width="1290" height="2796" />
                 </picture>
               </article>
 
@@ -1522,7 +1318,7 @@
               <article class="features-card features-card--text features-card--languages">
                 <h3>A polished app experience in 10 languages</h3>
                 <p>Use You Owe Me in English, Arabic, French, German, Italian, Japanese, Korean, Polish, Portuguese, or Spanish—with the interface thoughtfully localized for each language.</p>
-                <p class="lt-helperNote">Language availability applies to the app interface. The full website is in English, with selected pages in Spanish, German, Arabic, and French.</p>
+                <p class="lt-helperNote">Language availability applies to the app interface. The website is primarily in English, with selected translated pages.</p>
                 <h4>Supported app languages</h4>
                 <ul class="features-language-list" aria-label="Languages supported by the You Owe Me app interface">
                   <li><span lang="en">English</span></li>
@@ -1590,9 +1386,235 @@
             </div>
           </section>
 
+              <p class="lt-maintenanceProof">
+                <span class="lt-maintenanceProof__since">Since 2016</span>
+                <span class="lt-maintenanceProof__text">Actively maintained and improving.</span>
+                <a
+                  class="lt-maintenanceProof__link"
+                  href="/10-years/"
+                  data-track-event="site_link_click"
+                  data-track-location="features_maintenance_proof"
+                >Explore the ten-year story</a>
+              </p>
+
+          <!-- best-next-step:start -->
+<!-- Generated by scripts/build-best-next-steps.mjs. Edit content/content-registry.mjs instead. -->
+<section class="best-next-step best-next-step--feature best-next-step--custom" aria-labelledby="best-next-step-features-title" data-module="best-next-step" data-source-page="features" data-source-cluster="features" data-module-variant="feature" data-module-template="custom">
+  <p class="best-next-step__eyebrow">Best next step</p>
+  <h2 id="best-next-step-features-title">Find the feature for your situation</h2>
+  <p class="best-next-step__intro">You Owe Me features are built around real money problems: keeping contexts separate, understanding a running balance, tracking Group Paybacks, handling partial repayments, choosing calmer wording, and sharing a clear record.</p>
+  <div class="best-next-step__grid">
+    <a class="best-next-step__card" href="/blog/what-is-a-running-balance-between-two-people/" data-module="best-next-step" data-track-event="best_next_step_click" data-track-location="features_best_next_step_1" data-source-page="features" data-source-cluster="features" data-destination-cluster="running-balance" data-step-type="guide" data-step-intent="calculate_running_balance" data-step-destination="/blog/what-is-a-running-balance-between-two-people/" data-step-position="1" data-module-variant="feature" data-module-template="custom" data-step-analytics-id="features_running_balance">
+      <span class="best-next-step__label">Running balance</span>
+      <strong>Understand one balance per person</strong>
+      <span>Use this if you want to see how expenses and repayments stay connected—and how exactly two users can optionally keep one balance in sync.</span>
+    </a>
+    <a class="best-next-step__card" href="#spaces" data-module="best-next-step" data-track-event="best_next_step_click" data-track-location="features_best_next_step_2" data-source-page="features" data-source-cluster="features" data-destination-cluster="features" data-step-type="anchor" data-step-intent="organize_records" data-step-destination="/features/#spaces" data-step-position="2" data-module-variant="feature" data-module-template="custom" data-step-analytics-id="features_spaces">
+      <span class="best-next-step__label">Separate records</span>
+      <strong>Keep personal, work, family, and debt records apart</strong>
+      <span>Use Spaces when different money contexts should have their own people, entries, loans, repayment plans, and total.</span>
+    </a>
+    <a class="best-next-step__card" href="/blog/how-to-remind-someone-they-owe-you-money-politely/" data-module="best-next-step" data-track-event="best_next_step_click" data-track-location="features_best_next_step_3" data-source-page="features" data-source-cluster="features" data-destination-cluster="money-owed" data-step-type="guide" data-step-intent="write_message" data-step-destination="/blog/how-to-remind-someone-they-owe-you-money-politely/" data-step-position="3" data-module-variant="feature" data-module-template="custom" data-step-analytics-id="features_messages">
+      <span class="best-next-step__label">Messages</span>
+      <strong>Write calmer money messages</strong>
+      <span>Use this if the hard part is knowing what to say next.</span>
+    </a>
+    <a class="best-next-step__card" href="/solutions/group-payback-tracker/" data-module="best-next-step" data-track-event="best_next_step_click" data-track-location="features_best_next_step_4" data-source-page="features" data-source-cluster="features" data-destination-cluster="group-paybacks" data-step-type="solution" data-step-intent="track_ongoing_balance" data-step-destination="/solutions/group-payback-tracker/" data-step-position="4" data-module-variant="feature" data-module-template="custom" data-step-analytics-id="features_group_paybacks">
+      <span class="best-next-step__label">Group Paybacks</span>
+      <strong>Track one shared cost until everyone pays</strong>
+      <span>Use this if you paid for a gift, tickets, dinner, deposit, or booking and need to see who paid, partly paid, and still owes.</span>
+    </a>
+  </div>
+</section>
+<!-- best-next-step:end -->
+
+          <nav class="features-shortcuts" aria-label="More feature references">
+            <a href="#voice-to-entry">Voice to Entry <span aria-hidden="true">↗</span></a>
+            <a href="#features-tour-title">See the app</a>
+            <a href="#spaces">Spaces</a>
+            <a href="#groups">Groups</a>
+            <a href="#stats">Stats</a>
+            <a href="#loan-outlook">Loan Outlook</a>
+            <a href="#balance-records-title">Balances &amp; records</a>
+            <a href="#features-included-title">Feature checklist</a>
+          </nav>
+
+          <section class="lt-solutionsSection features-section features-tour-section" aria-labelledby="features-tour-title">
+            <h2 id="features-tour-title">See the app in action</h2>
+            <p>Explore the main You Owe Me features for capturing entries by voice, separating record contexts with Spaces, tracking IOUs, keeping supporting photos with entries, splitting shared costs, following loans and repayment plans, setting reminders, sharing records, and handling money conversations.</p>
+
+            <details class="features-tour-details"><summary>Open the screenshot tour</summary>
+              <p class="features-tour-note">Actual app screens use sample data.</p>
+
+            <div class="features-tour-grid">
+              <article class="features-tour-card">
+                <picture>
+                  <img src="../images/shared/app-screenshots/6.8.5_money_between_people.webp" alt="YouOweMe app showing money between people and running balances" loading="lazy" decoding="async" width="1290" height="2796" />
+                </picture>
+                <h3>Money between people</h3>
+                <p>Start from people, balances, and the everyday money situations that happen between them.</p>
+              </article>
+
+              <article class="features-tour-card features-tour-card--landscape features-voice-teaser">
+                <div class="features-voice-teaser-art" aria-label="Example: one dictation becomes two entries">
+                  <img src="/images/pages/features/voice-ai-button.svg" alt="" width="64" height="64" loading="lazy" />
+                  <span class="features-voice-overline">One dictation <span aria-hidden="true">↓</span></span>
+                  <span class="features-voice-teaser-row">You → Alex <strong>€50</strong></span>
+                  <span class="features-voice-teaser-row">Sam → You <strong>€20</strong></span>
+                  <span class="features-voice-teaser-caption">Illustrative example</span>
+                </div>
+                <h3><a href="#voice-to-entry">Log several entries by voice</a></h3>
+                <p class="lt-actionLead">Speak or type to record entries, split bills, link payments to existing loans, and confirm new people. Regular entries support currencies, repeats, interest and due dates. Clear entries can save after validation and allowance checks; uncertain details need review.</p>
+                <a href="/voice-to-entry/" class="lt-cardCta" data-track-event="site_link_click" data-track-location="features_voice_card" data-cta-location="features_voice_card">Explore Voice to Entry</a>
+              </article>
+
+              <article class="features-tour-card features-tour-card--landscape">
+                <picture class="features-tour-visual">
+                  <img src="../images/pages/features/spaces-separate-records.webp" alt="You Owe Me Spaces showing separate Personal, Work, and Family record collections with independent totals" loading="lazy" decoding="async" width="1586" height="992" />
+                </picture>
+                <h3><a href="#spaces">Spaces</a></h3>
+                <p>Keep personal, work, family, or debt records in separate Spaces. Each Space has its own people, entries, loans, repayment plans, and total.</p>
+              </article>
+
+              <article class="features-tour-card">
+                <picture>
+                  <source srcset="../images/shared/app-screenshots/6.8.5_one_running_balance.webp" type="image/webp" />
+                  <img src="../images/shared/app-screenshots/6.8.5_one_running_balance.png" alt="YouOweMe showing one running balance and transaction history for a person" loading="lazy" decoding="async" width="1290" height="2796" />
+                </picture>
+                <h3>One running balance</h3>
+                <p>Keep IOUs, shared bills, repayments, and partial paybacks in one clear history. When you no longer expect an eligible IOU to be repaid, <a href="#close-as-unpaid">close it as unpaid</a> and keep the record.</p>
+              </article>
+
+              <article class="features-tour-card">
+                <picture>
+                  <source srcset="../images/shared/app-screenshots/6.8.5_one_running_balance.webp" type="image/webp" />
+                  <img src="../images/shared/app-screenshots/6.8.5_one_running_balance.png" alt="YouOweMe showing one running balance that two users can optionally connect with Balance Sync" loading="lazy" decoding="async" width="1290" height="2796" />
+                </picture>
+                <h3><a href="#balance-sync">Balance Sync</a></h3>
+                <p>Privately connect one balance between exactly two You Owe Me users, so connected entries added or changed on either phone stay aligned.</p>
+              </article>
+
+              <article class="features-tour-card">
+                <picture>
+                  <source srcset="../images/shared/app-screenshots/relationship-timeline.webp" type="image/webp" />
+                  <img src="../images/shared/app-screenshots/relationship-timeline.png" alt="YouOweMe Relationship Timeline showing repayments, statements, follow-ups, group paybacks, and loan events in one history" loading="lazy" decoding="async" width="1290" height="2796" />
+                </picture>
+                <h3>Relationship Timeline</h3>
+                <p>See repayments, statements, follow-ups, Group Paybacks, and Loan Records in one chronological history with each person.</p>
+              </article>
+
+              <article class="features-tour-card">
+                <picture>
+                  <img src="../images/shared/app-screenshots/EN_AppStore_Separate_Loan_Records.webp" alt="YouOweMe Loans screen showing separate records for a moving deposit, laptop purchase, and bike repair, including remaining balances and an active repayment plan" loading="lazy" decoding="async" width="1290" height="2796" />
+                </picture>
+                <h3>Separate loans</h3>
+                <p>Keep each loan named and separate, with its own balance and history, while everything still counts toward the full balance with that person.</p>
+              </article>
+
+              <article class="features-tour-card">
+                <picture>
+                  <img src="../images/shared/app-screenshots/EN_AppStore_Choose_a_Payback_Plan.webp" alt="YouOweMe repayment-plan builder comparing lower payment, balanced, and faster payoff options for a personal loan" loading="lazy" decoding="async" width="1290" height="2796" />
+                </picture>
+                <h3><a href="#repayment-plans">Repayment plans</a></h3>
+                <p>Compare practical payoff options, then keep the schedule current as real payments are recorded.</p>
+              </article>
+
+              <article class="features-tour-card">
+                <picture>
+                  <source srcset="../images/shared/app-screenshots/6.8.5_know_when_to_follow_up.webp" type="image/webp" />
+                  <img src="../images/shared/app-screenshots/6.8.5_know_when_to_follow_up.png" alt="YouOweMe Smart Money Check-Ins suggesting when to follow up about money owed" loading="lazy" decoding="async" width="1290" height="2796" />
+                </picture>
+                <h3>Know when to follow up</h3>
+                <p>Smart Money Check-Ins help you notice when silence, promised dates, or repayment progress need attention.</p>
+              </article>
+
+              <article class="features-tour-card">
+                <picture>
+                  <source srcset="../images/shared/app-screenshots/6.8.5_know_what_to_say.webp" type="image/webp" />
+                  <img src="../images/shared/app-screenshots/6.8.5_know_what_to_say.png" alt="YouOweMe Money Conversations generating a calm repayment follow-up message" loading="lazy" decoding="async" width="1290" height="2796" />
+                </picture>
+                <h3>Know what to say</h3>
+                <p>Money Conversations turn the real balance and history into calmer follow-up, ask-for-loan, and repayment update messages.</p>
+              </article>
+
+              <article class="features-tour-card">
+                <picture>
+                  <source srcset="../images/shared/app-screenshots/6.8.5_share_live_balance.webp" type="image/webp" />
+                  <img src="../images/shared/app-screenshots/6.8.5_share_live_balance.png" alt="YouOweMe Live Link for sharing a published balance without requiring the other person to install the app" loading="lazy" decoding="async" width="1290" height="2796" />
+                </picture>
+                <h3>Share a published balance</h3>
+                <p>Share a published balance in a browser link without requiring the other person to install the app.</p>
+              </article>
+
+              <article class="features-tour-card">
+                <picture>
+                  <source srcset="../images/shared/app-screenshots/6.8.5_split_bills_fairly.webp" type="image/webp" />
+                  <img src="../images/shared/app-screenshots/6.8.5_split_bills_fairly.png" alt="YouOweMe split bills screen for equal and custom shared expense splits" loading="lazy" decoding="async" width="1290" height="2796" />
+                </picture>
+                <h3>Split Entry</h3>
+                <p>Create one shared expense, split it equally or exactly, and save clean per-person balances without duplicate entries.</p>
+              </article>
+
+              <article class="features-tour-card">
+                <picture>
+                  <source srcset="../images/shared/app-screenshots/group-paybacks.webp" type="image/webp" />
+                  <img src="../images/shared/app-screenshots/group-paybacks.png" alt="YouOweMe Group Payback screen showing a shared cost with paid, partial, and unpaid participants" loading="lazy" decoding="async" width="1290" height="2796" />
+                </picture>
+                <h3>Group Paybacks</h3>
+                <p class="lt-actionLead">Track a shared cost you paid for until everyone pays. See who paid, who partially paid, and who still owes while each person&rsquo;s balance stays correct.</p>
+                <a href="/solutions/group-payback-tracker/" class="lt-cardCta">Open group payback tracker</a>
+              </article>
+
+              <article class="features-tour-card">
+                <picture>
+                  <source srcset="../images/shared/app-screenshots/6.8.5_recurring_bills.webp" type="image/webp" />
+                  <img src="../images/shared/app-screenshots/6.8.5_recurring_bills.png" alt="YouOweMe recurring bills screen for rent, utilities, subscriptions, and repeated costs" loading="lazy" decoding="async" width="1290" height="2796" />
+                </picture>
+                <h3>Recurring bills</h3>
+                <p>Use recurring entries for rent, utilities, subscriptions, allowances, and repeated household or family costs.</p>
+              </article>
+
+              <article class="features-tour-card">
+                <picture>
+                  <source srcset="../images/shared/app-screenshots/6.8.5_payback_reminders.webp" type="image/webp" />
+                  <img src="../images/shared/app-screenshots/6.8.5_payback_reminders.png" alt="YouOweMe payment reminders screen for upcoming, overdue, and completed payback reminders" loading="lazy" decoding="async" width="1290" height="2796" />
+                </picture>
+                <h3>Payment reminders</h3>
+                <p>Set reminders for due dates, bills, balances, and follow-ups, then come back to the right person or payment when it needs attention.</p>
+              </article>
+
+              <article class="features-tour-card features-tour-card--landscape">
+                <picture class="features-tour-visual">
+                  <img src="../images/pages/features/supporting-photo-pdf-appendix.webp" alt="Illustration of a receipt photo attached to an entry and matched by Photo 1 to an appendix page inside a PDF" loading="lazy" decoding="async" width="1536" height="1024" />
+                </picture>
+                <h3><a href="#supporting-photos">Receipts &amp; supporting photos</a></h3>
+                <p>Attach one photo to an entry or loan, then optionally include it as a dedicated appendix page inside the PDF you share.</p>
+              </article>
+
+              <article class="features-tour-card">
+                <picture>
+                  <source srcset="../images/shared/app-screenshots/pdf-statement-options.webp" type="image/webp" />
+                  <img src="../images/shared/app-screenshots/pdf-statement-options.png" alt="YouOweMe PDF statement settings screen for choosing entries, everyday or professional wording, official details, and payment details" loading="lazy" decoding="async" width="1290" height="2796" />
+                </picture>
+                <h3>Share clear records</h3>
+                <p>Create clear PDF statements for family reimbursements, clients, larger balances, or formal summaries.</p>
+              </article>
+
+              <article class="features-tour-card">
+                <picture>
+                  <source srcset="../images/shared/app-screenshots/interest-type-options.webp" type="image/webp" />
+                  <img src="../images/shared/app-screenshots/interest-type-options.png" alt="YouOweMe interest settings screen showing percentage interest, fixed amount interest, rate options, frequency, and interest period controls" loading="lazy" decoding="async" width="1290" height="2796" />
+                </picture>
+                <h3>Track interest</h3>
+                <p>Add percentage interest that grows over time, or add one fixed interest amount when the extra charge is already agreed.</p>
+              </article>
+            </div>
+            </details>
+          </section>
+
           <section class="lt-solutionsSection features-section" aria-labelledby="features-included-title">
-            <h2 id="features-included-title">Everything included</h2>
-            <p>All the core tools for clear money records live in one place.</p>
+            <h2 id="features-included-title">Feature checklist and access</h2>
+            <p>Use this checklist to find a feature. Access and limits vary: Spaces has a one-time unlock, and Voice to Entry and Balance Sync have the limits described above. Check the app for the access and price shown to you.</p>
 
             <div class="features-grid">
               <article class="features-card features-card--text">
@@ -1636,7 +1658,7 @@
           <section class="lt-finalCta">
             <h2>Use only the structure your situation needs</h2>
             <p>Start with one clear record. Add a separate loan, repayment plan, or Space when the amount, timing, history, or context needs more structure.</p>
-            <p class="lt-helperNote">Want proof from real users first? <a href="/reviews/">See what users say about You Owe Me</a>.</p>
+<p class="lt-helperNote"><a href="/reviews/">Read App Store reviews</a> or <a href="/privacy-and-data/">privacy details</a>.</p>
             <div class="lt-ctaRow">
               <a
                 href="https://apps.apple.com/us/app/loan-tracker-you-owe-me/id1147058670?pt=117888502&amp;ct=website_cta&amp;mt=8"
@@ -1644,13 +1666,14 @@
                 aria-label="Download You Owe Me on the App Store for tracking money between people"
                 data-cta-location="features_final"
               >
+                <span class="features-secondary-store-label">Get You Owe Me for iPhone</span>
                 <span class="sr-only">Download You Owe Me on the App Store</span>
                 <img src="https://tools.applemediaservices.com/api/badges/download-on-the-app-store/black/en-us?size=250x83" alt="Download You Owe Me on the App Store" />
               </a>
               <a href="/solutions/" class="lt-textCta">Browse solutions</a>
             </div>
           </section>
-          <p class="lt-pageMeta">Updated <time datetime="2026-10-30">October 30, 2026</time></p>
+          <p class="lt-pageMeta">Updated <time datetime="2026-12-03">December 3, 2026</time></p>
         </article>
       </main>
 
@@ -1682,6 +1705,7 @@
     <script src="../assets/js/breakpoints.min.js"></script>
     <script src="../assets/js/util.js"></script>
     <script src="../assets/js/main.js?v=kohome20261106"></script>
+    <script type="module" src="/scripts/iphone-handoff.mjs?v=iphone-handoff-phase-d-20260914-1"></script>
     <script src="/scripts/app-language-support.js?v=kohome20261106"></script>
   </body>
 </html>
