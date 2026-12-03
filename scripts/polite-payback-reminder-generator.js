@@ -38,30 +38,40 @@
   var resultMeta = {
     short: {
       badge: "Short version",
-      title: "Good for text messages",
-      note: "Use when the relationship is comfortable and you only need a quick nudge.",
+      title: "Short message",
+      note: "Use when a brief message is enough.",
       copyLabel: "Copy short message",
-      copyAria: "Copy short reminder message",
+      copyAria: "Copy short message",
     },
     clear: {
       badge: "Clear version",
-      title: "Good default message",
+      title: "Clear message",
       note: "Use when you want the amount, context, and next step to be obvious.",
       copyLabel: "Copy clear message",
-      copyAria: "Copy clear reminder message",
+      copyAria: "Copy clear message",
     },
     context: {
       badge: "More context version",
-      title: "Good when it has dragged on",
+      title: "More detail",
       note: "Use when the situation needs explanation, sensitivity, or a clearer record.",
       copyLabel: "Copy context message",
-      copyAria: "Copy context reminder message",
+      copyAria: "Copy context message",
     },
   };
 
   var els = {};
   var timingHardTouched = false;
   var lastMessages = {};
+  var lastValues = null;
+  var resultRevision = 0;
+  var copySerial = 0;
+  var latestFeedback = 0;
+  var copyRequests = {};
+  var copyTimers = {};
+  var activeSituation = "First reminder";
+  var situationDrafts = {};
+  var exampleLoaded = false;
+  var exampleEdited = false;
 
   function ready(callback) {
     if (document.readyState === "loading") {
@@ -167,11 +177,17 @@
   }
 
   function timingHardLine(values) {
-    return values.timingHard ? "If the timing is difficult, just let me know what works." : "";
+    if (!values.timingHard) return "";
+    return values.situation === "Repayment update when I owe someone"
+      ? "Please let me know if you want to talk this through."
+      : "If the timing is difficult, just let me know what works.";
   }
 
   function statementLine(values) {
-    return values.statementLine ? "I can also send the balance summary so it is easy to see what is included." : "";
+    if (!values.statementLine) return "";
+    return values.situation === "Repayment update when I owe someone"
+      ? "I can also send my record of what remains so we can check the amount together."
+      : "I can also send the balance summary so it is easy to see what is included.";
   }
 
   function combine(parts) {
@@ -265,7 +281,7 @@
     var hi = greeting(values);
     var amount = amountWithArticle(values);
     var context = contextFrom(values);
-    var missedDate = values.timing ? values.timing : "the date we talked about";
+    var missedDate = values.timing ? values.timing.replace(/^by\s+/i, "") : "the date we talked about";
     var newTiming = values.timing ? "as soon as possible" : timingText(values);
 
     return {
@@ -358,21 +374,23 @@
   }
 
   function repaymentUpdateDetails(values) {
-    var timing = timingText(values);
-
+    var timing = values.timing ? "by " + values.timing.replace(/^by\s+/i, "") : "";
     if (values.partial && values.remaining) {
-      return "I can send " + values.partial + " now and the remaining " + values.remaining + " " + timing + ".";
+      return timing
+        ? "I can send " + values.partial + " now and the remaining " + values.remaining + " " + timing + "."
+        : "I can send " + values.partial + " now. After that, " + values.remaining + " will remain. I cannot confirm a date for the rest yet.";
     }
-
     if (values.partial) {
-      return "I can send " + values.partial + " now and will keep you updated on the rest " + timing + ".";
+      return "I can send " + values.partial + " now. " + (timing
+        ? "I can repay the rest " + timing + "."
+        : "I cannot confirm a date for the rest yet.");
     }
-
     if (values.remaining) {
-      return "I have " + values.remaining + " remaining and can send it " + timing + ".";
+      return "I have " + values.remaining + " left to repay. " + (timing
+        ? "I can send it " + timing + "."
+        : "I cannot confirm a payment date yet.");
     }
-
-    return "I have not forgotten, and I will send it " + timing + ".";
+    return timing ? "I can repay it " + timing + "." : "I cannot confirm a payment date yet.";
   }
 
   function buildRepaymentUpdate(values) {
@@ -384,7 +402,7 @@
     return {
       short: combine([hi, "quick update on " + amount + " I owe you " + context + ". " + details]),
       clear: combine([hi, "I wanted to give you an update on " + amount + " I owe you " + context + ". I have not forgotten. " + details]),
-      context: combine([hi, "I wanted to keep you updated about " + amount + " I owe you " + context + ". I do not want you to have to chase me for it. " + details, "Thanks for being patient."]),
+      context: combine([hi, "I wanted to keep you updated about " + amount + " I owe you " + context + ". I do not want you to have to chase me for it. " + details, timingHardLine(values), statementLine(values), "Thanks for being patient."]),
     };
   }
 
@@ -430,7 +448,7 @@
     var button = document.createElement("button");
 
     card.className = "payback-result-card";
-    card.dataset.resultCard = resultKey;
+    card.setAttribute("data-result-card", resultKey);
     if (isRecommended) card.classList.add("is-recommended");
 
     badge.className = "payback-result-badge";
@@ -448,6 +466,7 @@
     card.appendChild(title);
 
     messageNode.className = "payback-result-message";
+    messageNode.setAttribute("tabindex", "0");
     messageNode.textContent = message;
     card.appendChild(messageNode);
 
@@ -457,7 +476,7 @@
 
     button.type = "button";
     button.className = "payback-copy-button";
-    button.dataset.copyResult = resultKey;
+    button.setAttribute("data-copy-result", resultKey);
     button.setAttribute("aria-label", meta.copyAria);
     button.textContent = meta.copyLabel;
     card.appendChild(button);
@@ -467,7 +486,18 @@
 
   function renderMessages(messages, values) {
     var key = recommendedKey(values.messageLength);
+    if (exampleLoaded) {
+      var prefix = exampleEdited ? "[Edited fictional example] " : "[Fictional example] ";
+      messages = { short: prefix + messages.short, clear: prefix + messages.clear, context: prefix + messages.context };
+    }
     lastMessages = messages;
+    lastValues = Object.assign({}, values);
+    if (els.resultTitle) els.resultTitle.textContent = exampleLoaded
+      ? (exampleEdited ? "Edited fictional example drafts" : "Fictional example drafts")
+      : values.situation === "Repayment update when I owe someone" ? "Your repayment update drafts" : "Your reminder drafts";
+    if (els.formStatus) els.formStatus.textContent = exampleLoaded
+      ? "These drafts contain fictional example details. Clear fields to start your own message."
+      : "";
 
     els.resultGrid.textContent = "";
     ["short", "clear", "context"].forEach(function (resultKey) {
@@ -498,28 +528,80 @@
     els.timingHard.checked = shouldCheck;
   }
 
-  function copyText(text) {
-    if (navigator.clipboard && window.isSecureContext) {
-      return navigator.clipboard.writeText(text);
-    }
+  function clearResults(message) {
+    resultRevision += 1;
+    Object.keys(copyTimers).forEach(function (key) { window.clearTimeout(copyTimers[key]); });
+    copyTimers = {};
+    copyRequests = {};
+    lastMessages = {};
+    lastValues = null;
+    els.resultGrid.textContent = "";
+    els.resultsSection.hidden = true;
+    if (els.copyStatus) els.copyStatus.textContent = "";
+    if (els.formStatus) els.formStatus.textContent = message || "";
+  }
 
+  function updateSituationLabels() {
+    var ownUpdate = activeSituation === "Repayment update when I owe someone";
+    var partialReceived = activeSituation === "Partial repayment received";
+    document.querySelectorAll("[data-partial-detail]").forEach(function (field) { field.hidden = !ownUpdate && !partialReceived; });
+    document.querySelector("[data-main-amount]").hidden = partialReceived;
+    document.querySelector("label[for=\"payback-amount\"]").textContent = ownUpdate ? "Total amount I owe (optional)" : "Amount to ask for (optional)";
+    document.querySelector("label[for=\"payback-partial\"]").textContent = ownUpdate ? "Amount I can send now (optional)" : "Amount already received (optional)";
+    document.querySelector("label[for=\"payback-remaining\"]").textContent = ownUpdate ? "Amount left after that payment (optional)" : "Remaining amount to request (optional)";
+    document.querySelector("label[for=\"payback-timing\"]").textContent = activeSituation === "Promised date was missed"
+      ? "Date they missed (optional)" : ownUpdate ? "Date I can repay the rest (optional)" : "Requested repayment date (optional)";
+    els.timing.placeholder = activeSituation === "Promised date was missed" ? "The missed Friday or agreed date" : "Friday, this weekend, December 10";
+    els.modeHelp.textContent = ownUpdate
+      ? "Enter only payments and dates you can commit to. Remaining means after any payment you plan to send now; the generator does not subtract it. A blank date makes no timing promise."
+      : partialReceived ? "Use the payment already received and the remaining amount you have checked separately. The generator does not subtract one from the other."
+      : "Amounts are inserted as written; no balance calculation is made. Amount and timing fields are kept separately for each situation. Name and context carry over.";
+    var timingLabel = document.querySelector("[data-timing-line-label]");
+    if (timingLabel) timingLabel.textContent = ownUpdate
+      ? "Include a line inviting a conversation" : "Include a ‘let me know if timing is hard’ line";
+  }
+
+  function changeSituation() {
+    situationDrafts[activeSituation] = {
+      amount: els.amount.value,
+      timing: els.timing.value,
+      remaining: els.remaining.value,
+      partial: els.partial.value,
+      timingHard: els.timingHard.checked,
+      timingHardTouched: timingHardTouched,
+    };
+    activeSituation = safeSelectValue(els.situation, allowed.situation, "First reminder");
+    var saved = situationDrafts[activeSituation];
+    ["amount", "timing", "remaining", "partial"].forEach(function (field) { els[field].value = saved ? saved[field] : ""; });
+    timingHardTouched = saved ? saved.timingHardTouched : false;
+    if (saved) els.timingHard.checked = saved.timingHard;
+    else applyTimingDefault();
+    updateSituationLabels();
+  }
+
+  function copyText(text) {
+    if (navigator.clipboard && typeof navigator.clipboard.writeText === "function" && window.isSecureContext) {
+      try { return Promise.resolve(navigator.clipboard.writeText(text)); }
+      catch (error) { return Promise.reject(error); }
+    }
     return new Promise(function (resolve, reject) {
       var textarea = document.createElement("textarea");
+      var previousFocus = document.activeElement;
       textarea.value = text;
       textarea.setAttribute("readonly", "");
       textarea.style.position = "fixed";
       textarea.style.top = "-9999px";
       textarea.style.left = "-9999px";
       document.body.appendChild(textarea);
-      textarea.select();
-
       try {
-        var success = document.execCommand("copy");
-        document.body.removeChild(textarea);
-        success ? resolve() : reject(new Error("Copy command failed"));
+        textarea.select();
+        if (!document.execCommand("copy")) throw new Error("Copy command failed");
+        resolve();
       } catch (error) {
-        document.body.removeChild(textarea);
         reject(error);
+      } finally {
+        document.body.removeChild(textarea);
+        if (previousFocus && previousFocus.focus) previousFocus.focus({ preventScroll: true });
       }
     });
   }
@@ -527,65 +609,92 @@
   function handleCopy(button) {
     var resultKey = button.getAttribute("data-copy-result");
     var text = lastMessages[resultKey];
-
-    if (!text) return;
-
-    var originalText = button.textContent;
-
+    if (!text || !lastValues || els.resultsSection.hidden) return;
+    var revision = resultRevision;
+    var request = ++copySerial;
+    copyRequests[resultKey] = request;
+    latestFeedback = request;
+    var values = Object.assign({}, lastValues);
+    var originalText = resultMeta[resultKey].copyLabel;
+    button.textContent = originalText;
+    window.clearTimeout(copyTimers[resultKey]);
+    if (els.copyStatus) els.copyStatus.textContent = "";
+    function isCurrent() {
+      return revision === resultRevision && copyRequests[resultKey] === request
+        && lastMessages[resultKey] === text && els.resultGrid.contains(button) && !els.resultsSection.hidden;
+    }
     copyText(text).then(function () {
+      if (!isCurrent()) return;
       button.textContent = "Copied";
-      if (els.copyStatus) els.copyStatus.textContent = "Copied " + resultKey + " reminder message.";
-      track(resultEventNames[resultKey] || "payback_generator_copy_clear");
-
-      window.setTimeout(function () {
+      if (latestFeedback === request && els.copyStatus) els.copyStatus.textContent = "Copied " + resultKey + " message.";
+      track(resultEventNames[resultKey], values);
+      copyTimers[resultKey] = window.setTimeout(function () {
+        if (!isCurrent()) return;
         button.textContent = originalText;
-        if (els.copyStatus) els.copyStatus.textContent = "";
+        if (latestFeedback === request && els.copyStatus) els.copyStatus.textContent = "";
       }, 1800);
     }).catch(function () {
+      if (!isCurrent() || latestFeedback !== request) return;
       if (els.copyStatus) els.copyStatus.textContent = "Copy did not work. Select the message text and copy it manually.";
+      var output = button.closest(".payback-result-card").querySelector(".payback-result-message");
+      if (output) {
+        output.focus();
+        try {
+          var range = document.createRange();
+          range.selectNodeContents(output);
+          var selection = window.getSelection();
+          if (selection) { selection.removeAllRanges(); selection.addRange(range); }
+        } catch (error) { /* The visible draft remains selectable without selection APIs. */ }
+      }
     });
   }
 
   function handleGenerate(event) {
     event.preventDefault();
+    clearResults();
     applyTimingDefault();
-
     var values = getValues();
-    var messages = buildMessages(values);
-    renderMessages(messages, values);
+    renderMessages(buildMessages(values), values);
     track("payback_generator_generate", values);
-
-    if (els.copyStatus) els.copyStatus.textContent = "Generated three reminder messages.";
-    els.resultsSection.scrollIntoView({ behavior: "smooth", block: "start" });
+    if (els.copyStatus) els.copyStatus.textContent = "Created three message drafts.";
+    var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    els.resultsSection.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "start" });
+    if (els.resultTitle) els.resultTitle.focus({ preventScroll: true });
   }
 
   function clearFields() {
     var values = getValues();
-
+    clearResults();
+    exampleLoaded = false;
+    exampleEdited = false;
+    situationDrafts = {};
+    activeSituation = "First reminder";
     els.relationship.value = "Friend";
-    els.situation.value = "First reminder";
+    els.situation.value = activeSituation;
     els.tone.value = "Polite";
-    els.name.value = "";
-    els.amount.value = "";
-    els.context.value = "";
-    els.timing.value = "";
-    els.remaining.value = "";
-    els.partial.value = "";
+    ["name", "amount", "context", "timing", "remaining", "partial"].forEach(function (field) { els[field].value = ""; });
     els.messageLength.value = "Balanced";
     els.statementLine.checked = false;
     timingHardTouched = false;
     applyTimingDefault();
-
-    lastMessages = {};
-    els.resultGrid.textContent = "";
-    els.resultsSection.hidden = true;
-    if (els.copyStatus) els.copyStatus.textContent = "";
+    updateSituationLabels();
     track("payback_generator_clear", values);
+    els.situation.focus();
   }
 
   function useExample() {
+    var hasOwnDetails = ["name", "amount", "context", "timing", "remaining", "partial"].some(function (field) { return els[field].value.trim(); })
+      || Object.keys(situationDrafts).some(function (situation) {
+        return ["amount", "timing", "remaining", "partial"].some(function (field) { return String(situationDrafts[situation][field] || "").trim(); });
+      });
+    if (!exampleLoaded && hasOwnDetails && !window.confirm("Replace your entered details with the fictional example?")) return;
+    clearResults("Fictional example loaded. Create messages to review its drafts, or clear fields to start your own.");
+    exampleLoaded = true;
+    exampleEdited = false;
+    situationDrafts = {};
+    activeSituation = "First reminder";
     els.relationship.value = "Friend";
-    els.situation.value = "First reminder";
+    els.situation.value = activeSituation;
     els.tone.value = "Polite";
     els.name.value = "Alex";
     els.amount.value = "$45";
@@ -597,6 +706,7 @@
     els.statementLine.checked = false;
     els.timingHard.checked = true;
     timingHardTouched = false;
+    updateSituationLabels();
     track("payback_generator_use_example");
   }
 
@@ -618,10 +728,23 @@
     els.resultGrid = document.querySelector("[data-result-grid]");
     els.copyStatus = document.querySelector("[data-copy-status]");
     els.recommendation = document.querySelector("[data-recommendation]");
+    els.controls = byId("payback-controls");
+    els.formStatus = byId("payback-form-status");
+    els.modeHelp = byId("payback-mode-help");
+    els.resultTitle = byId("payback-results-title");
   }
 
   function bindEvents() {
     els.form.addEventListener("submit", handleGenerate);
+    els.situation.addEventListener("change", changeSituation);
+    function invalidateEditedDrafts() {
+      if (exampleLoaded) exampleEdited = true;
+      clearResults(exampleLoaded
+        ? "Fictional details changed. Create messages again, or clear fields to start your own."
+        : "Details changed. Create messages to review the updated drafts.");
+    }
+    els.form.addEventListener("input", invalidateEditedDrafts);
+    els.form.addEventListener("change", invalidateEditedDrafts);
 
     els.timingHard.addEventListener("change", function () {
       timingHardTouched = true;
@@ -656,5 +779,10 @@
     if (!els.form) return;
     bindEvents();
     applyTimingDefault();
+    activeSituation = safeSelectValue(els.situation, allowed.situation, "First reminder");
+    updateSituationLabels();
+    els.controls.removeAttribute("disabled");
+    var loadingHelp = byId("payback-loading-help");
+    if (loadingHelp) loadingHelp.hidden = true;
   });
 })();

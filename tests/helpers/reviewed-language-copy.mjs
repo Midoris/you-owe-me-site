@@ -4,6 +4,7 @@ function readSeoAdmissions(change) {
   return JSON.parse(fs.readFileSync(new URL(`../fixtures/${change}-reviewed-admissions.json`, import.meta.url), "utf8"));
 }
 
+const paybackGeneratorEditorialAdmissions = readSeoAdmissions("payback-generator-editorial");
 const elderlyParentEditorialAdmissions = readSeoAdmissions("elderly-parent-editorial");
 const receiptEditorialAdmissions = readSeoAdmissions("receipt-editorial");
 const coupleMethodEditorialAdmissions = readSeoAdmissions("couple-method-editorial");
@@ -28,6 +29,7 @@ const borrowEditorialAdmissions = readSeoAdmissions("borrow-editorial");
 const reminderEditorialAdmissions = readSeoAdmissions("reminder-editorial");
 const splitEditorialAdmissions = readSeoAdmissions("split-editorial");
 const seoAdmissions = [
+  paybackGeneratorEditorialAdmissions,
   elderlyParentEditorialAdmissions,
   receiptEditorialAdmissions,
   coupleMethodEditorialAdmissions,
@@ -77,8 +79,23 @@ const seoAdmissions = [
   readSeoAdmissions("borrowing-pdf"),
 ];
 
+// Exact reviewed reminder/update generator, dedicated assets and target date fragments.
+export function normalizeReviewedPaybackGeneratorEditorialSource(source, file) {
+  const bytes = Buffer.isBuffer(source);
+  const original = bytes ? source.toString("utf8") : source;
+  let text = original;
+  for (const [current, previous] of paybackGeneratorEditorialAdmissions[file] || []) {
+    const offset = text.indexOf(current);
+    if (offset !== -1 && offset === text.lastIndexOf(current)) {
+      text = text.slice(0, offset) + previous + text.slice(offset + current.length);
+    }
+  }
+  return text === original ? source : bytes ? Buffer.from(text) : text;
+}
+
 // Exact reviewed parent-expense page and only its target registry/sitemap dates.
 export function normalizeReviewedElderlyParentEditorialSource(source, file) {
+  source = normalizeReviewedPaybackGeneratorEditorialSource(source, file);
   const bytes = Buffer.isBuffer(source);
   const original = bytes ? source.toString("utf8") : source;
   let text = original;

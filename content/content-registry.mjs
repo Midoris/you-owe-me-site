@@ -2944,7 +2944,7 @@ export const contentRegistry = [
     relatedSolutions: ["/solutions/app-to-track-money-owed/", "/solutions/group-payback-tracker/", "/solutions/temporary-financial-support-tracker/"],
     appStoreCpp: "money-owed-followups",
     tags: ["generator", "reminders", "messages", "repayments"],
-    updated: "2026-06-19",
+    updated: "2026-12-03",
     status: "live",
     priority: "core",
     primaryCta: "Generate a reminder",
