@@ -4,6 +4,7 @@ function readSeoAdmissions(change) {
   return JSON.parse(fs.readFileSync(new URL(`../fixtures/${change}-reviewed-admissions.json`, import.meta.url), "utf8"));
 }
 
+const toolsHubEditorialAdmissions = readSeoAdmissions("tools-hub-editorial");
 const paybackGeneratorEditorialAdmissions = readSeoAdmissions("payback-generator-editorial");
 const elderlyParentEditorialAdmissions = readSeoAdmissions("elderly-parent-editorial");
 const receiptEditorialAdmissions = readSeoAdmissions("receipt-editorial");
@@ -29,6 +30,7 @@ const borrowEditorialAdmissions = readSeoAdmissions("borrow-editorial");
 const reminderEditorialAdmissions = readSeoAdmissions("reminder-editorial");
 const splitEditorialAdmissions = readSeoAdmissions("split-editorial");
 const seoAdmissions = [
+  toolsHubEditorialAdmissions,
   paybackGeneratorEditorialAdmissions,
   elderlyParentEditorialAdmissions,
   receiptEditorialAdmissions,
@@ -79,8 +81,23 @@ const seoAdmissions = [
   readSeoAdmissions("borrowing-pdf"),
 ];
 
+// Exact reviewed English tools directory and its scoped registry/sitemap fragments.
+export function normalizeReviewedToolsHubEditorialSource(source, file) {
+  const bytes = Buffer.isBuffer(source);
+  const original = bytes ? source.toString("utf8") : source;
+  let text = original;
+  for (const [current, previous] of toolsHubEditorialAdmissions[file] || []) {
+    const offset = text.indexOf(current);
+    if (offset !== -1 && offset === text.lastIndexOf(current)) {
+      text = text.slice(0, offset) + previous + text.slice(offset + current.length);
+    }
+  }
+  return text === original ? source : bytes ? Buffer.from(text) : text;
+}
+
 // Exact reviewed reminder/update generator, dedicated assets and target date fragments.
 export function normalizeReviewedPaybackGeneratorEditorialSource(source, file) {
+  source = normalizeReviewedToolsHubEditorialSource(source, file);
   const bytes = Buffer.isBuffer(source);
   const original = bytes ? source.toString("utf8") : source;
   let text = original;

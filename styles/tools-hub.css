@@ -1,0 +1,231 @@
+/* Task navigation for the English tools directory only. */
+html.tools-hub-editorial-document,
+body.tools-hub-page {
+  min-width: 0;
+  background: #f4f6f8;
+}
+body.tools-hub-page #header,
+body.tools-hub-page #wrapper > .bg {
+  display: none !important;
+}
+body.tools-hub-page #nav,
+body.tools-hub-page #main,
+body.tools-hub-page #copyright {
+  width: 100% !important;
+  max-width: none !important;
+}
+body.tools-hub-page #main {
+  background:
+    radial-gradient(circle at top left, rgba(175, 230, 126, 0.16), transparent 30%),
+    linear-gradient(180deg, #fbfdff 0%, #f4f6f8 76%);
+}
+body.tools-hub-page .lt-toolsHero {
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  border-radius: 24px;
+  background: linear-gradient(135deg, rgba(175, 230, 126, 0.22), rgba(255, 255, 255, 0.98) 48%, rgba(228, 238, 248, 0.92));
+  box-shadow: 0 18px 42px rgba(15, 23, 42, 0.08);
+}
+body.tools-hub-page .lt-eyebrow,
+body.tools-hub-page .lt-sectionEyebrow {
+  color: rgba(33, 41, 49, 0.88);
+}
+body.tools-hub-page .lt-toolsHero h1 {
+  color: #18212b;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+}
+body.tools-hub-page .tools-hub-quick-actions {
+  align-items: center;
+}
+body.tools-hub-page .tools-hub-jump-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.1rem;
+  margin-top: 1.25rem;
+  font-size: 0.92rem;
+  font-weight: 700;
+}
+body.tools-hub-page .tools-hub-jump-links a,
+body.tools-hub-page .tools-hub-languages a {
+  color: #18212b;
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+body.tools-hub-page .tools-hub-directory h2 {
+  scroll-margin-top: 1rem;
+}
+body.tools-hub-page .tools-hub-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: start;
+  gap: 1rem;
+}
+body.tools-hub-page .tools-hub-grid > .lt-toolCard,
+body.tools-hub-page .tools-hub-grid > .lt-toolCard:nth-child(-n + 4) {
+  min-width: 0;
+  grid-column: auto;
+  gap: 0.8rem;
+  padding: 1.25rem;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow: 0 14px 36px rgba(15, 23, 42, 0.08);
+  overflow: visible;
+}
+body.tools-hub-page .tools-hub-grid > .lt-toolCard::before {
+  display: none;
+}
+body.tools-hub-page article.post.featured .tools-hub-grid > .lt-toolCard h3 {
+  max-width: none;
+  margin: 0;
+  font-size: clamp(1.1rem, 1rem + 0.3vw, 1.3rem);
+}
+body.tools-hub-page .tools-hub-grid > .lt-toolCard p {
+  margin: 0;
+  line-height: 1.6;
+}
+body.tools-hub-page .tools-hub-grid > .lt-toolCard .lt-cardCta {
+  width: fit-content;
+  max-width: 100%;
+  margin-top: 0;
+}
+body.tools-hub-page .tools-hub-group-help {
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(15, 23, 42, 0.08);
+}
+body.tools-hub-page .tools-hub-group-help ul {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.3rem 1.5rem;
+}
+body.tools-hub-page .tools-hub-group-help li {
+  margin: 0.2rem 0;
+  font-size: 0.95rem;
+  line-height: 1.55;
+}
+body.tools-hub-page .tools-hub-languages {
+  padding-top: 0.75rem;
+  border-top: 1px solid rgba(15, 23, 42, 0.08);
+}
+body.tools-hub-page .tools-hub-languages h4 {
+  margin: 0 0 0.6rem;
+  color: #18212b;
+  font: inherit;
+  font-size: 0.92rem;
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: none;
+}
+body.tools-hub-page .tools-hub-languages ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 0.9rem;
+  padding: 0;
+  list-style: none;
+}
+body.tools-hub-page .tools-hub-languages li {
+  margin: 0;
+  padding: 0;
+  font-size: 0.92rem;
+}
+body.tools-hub-page .tools-hub-help {
+  margin-top: 2rem;
+  padding: 1.25rem;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.8);
+}
+body.tools-hub-page .tools-hub-help > summary {
+  color: #18212b;
+  cursor: pointer;
+  font-weight: 700;
+}
+body.tools-hub-page .tools-hub-comparison .lt-toolCard {
+  margin-top: 1.25rem;
+}
+body.tools-hub-page .tools-hub-context-links {
+  margin-top: 1.25rem;
+}
+body.tools-hub-page .tools-hub-app-note {
+  margin-top: 1rem;
+  color: rgba(33, 41, 49, 0.88);
+  font-size: 0.92rem;
+  line-height: 1.55;
+}
+body.tools-hub-page .lt-appStoreBtn {
+  width: 150px;
+  max-width: 100%;
+}
+body.tools-hub-page .lt-appStoreBtn img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+body.tools-hub-page .lt-primaryCta,
+body.tools-hub-page .lt-primaryCta:is(:hover, :focus, :active) {
+  color: #18212b !important;
+}
+body.tools-hub-page .lt-primaryCta {
+  background: #afe67e;
+}
+body.tools-hub-page .lt-primaryCta:hover {
+  background: #bcf18c;
+}
+body.tools-hub-page :is(a, summary, [tabindex]):focus-visible {
+  outline: 3px solid rgba(53, 84, 40, 0.32);
+  outline-offset: 3px;
+}
+@media (max-width: 1100px) {
+  body.tools-hub-page .tools-hub-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 736px) {
+  body.tools-hub-page .lt-toolsHero {
+    border-radius: 20px;
+  }
+  body.tools-hub-page .tools-hub-grid,
+  body.tools-hub-page .tools-hub-group-help ul {
+    grid-template-columns: 1fr;
+  }
+  body.tools-hub-page .tools-hub-quick-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: stretch;
+  }
+  body.tools-hub-page .tools-hub-quick-actions a {
+    min-width: 0;
+    line-height: 1.35;
+    padding: 0.7rem;
+  }
+}
+
+body.tools-hub-page .tools-hub-app-jump {
+  margin-top: 0.9rem;
+  font-size: 0.9rem;
+}
+body.tools-hub-page .tools-hub-app-jump a {
+  color: #18212b;
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+body.tools-hub-page #get-the-app { scroll-margin-top: 1rem; }
+
+/* The directory needs direct paths, not a decorative empty hero column. */
+body.tools-hub-page .lt-toolsHero { display: block; }
+body.tools-hub-page .lt-toolsHeroCopy { max-width: none; }
+body.tools-hub-page .lt-toolsHero h1 { font-size: clamp(2rem, 3.3vw, 2.9rem); }
+body.tools-hub-page .lt-toolsHero .lt-heroBody { max-width: 78ch; }
+body.tools-hub-page :is(.tools-hub-group-help, .tools-hub-context-links, .tools-hub-message-help, .tools-hub-help, .lt-bestFit) a {
+  color: #18212b;
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+body.tools-hub-page .lt-cardCta,
+body.tools-hub-page .lt-cardCta:is(:hover, :focus, :active) { color: #18212b !important; }
+
+body.tools-hub-page .lt-finalCta p a {
+  color: #18212b;
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}

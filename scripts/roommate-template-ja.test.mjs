@@ -6,7 +6,7 @@ import fs from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { pageRuntime } from '../tests/helpers/additional-page-runtime.mjs';
-import { normalizeReviewedJapaneseRoommateIntegration } from '../tests/helpers/reviewed-language-copy.mjs';
+import { normalizeReviewedJapaneseRoommateIntegration, normalizeReviewedToolsHubEditorialSource } from '../tests/helpers/reviewed-language-copy.mjs';
 import { localizedSourceRoute, sharedAssetVersions } from '../content/site-locales.mjs';
 import { renderLocaleHtml } from './sync-site-locales.mjs';
 import { bindIphoneHandoffAnalytics } from './iphone-handoff-analytics-bridge.mjs';
@@ -95,7 +95,17 @@ test('Japanese template handoff forwards only the existing allowlisted location'
 
 test('Japanese page preserves exact parent-approved active copy, section order, schema and safe resource semantics',()=>{
  const env=runtime(),doc=env.document,main=doc.querySelector('#main');
- const corpus=main.textContent+' '+read('content/site-locales.mjs')+' '+pageRuntime(read('tools/index.html')).document.querySelector('#main').textContent+' '+pageRuntime(read('ja/tools/split-expense-calculator/index.html')).document.querySelector('#main').textContent+' '+pageRuntime(read('ja/blog/how-to-keep-track-of-who-owes-you-money/index.html')).document.querySelector('#main').textContent+' '+doc.querySelectorAll('[alt]').map(n=>n.getAttribute('alt')).join(' ')+' '+doc.querySelectorAll('[aria-label]').map(n=>n.getAttribute('aria-label')).join(' ')+' '+page+' '+controller;
+ const currentToolsHtml = read('tools/index.html');
+ const currentTools = pageRuntime(currentToolsHtml).document;
+ const japaneseWorkbookLinks = currentTools.querySelectorAll('a[href="/ja/tools/roommate-expense-tracker-template/"]');
+ assert.equal(japaneseWorkbookLinks.length, 1);
+ const japaneseWorkbook = japaneseWorkbookLinks[0];
+ assert.equal(japaneseWorkbook.getAttribute('hreflang'), 'ja');
+ const nativeLabel = japaneseWorkbook.querySelector('[lang="ja"]');
+ assert.ok(nativeLabel);
+ assert.equal(nativeLabel.textContent, '日本語');
+ const historicalTools = pageRuntime(normalizeReviewedToolsHubEditorialSource(currentToolsHtml, 'tools/index.html')).document;
+ const corpus=main.textContent+' '+read('content/site-locales.mjs')+' '+historicalTools.querySelector('#main').textContent+' '+pageRuntime(read('ja/tools/split-expense-calculator/index.html')).document.querySelector('#main').textContent+' '+pageRuntime(read('ja/blog/how-to-keep-track-of-who-owes-you-money/index.html')).document.querySelector('#main').textContent+' '+doc.querySelectorAll('[alt]').map(n=>n.getAttribute('alt')).join(' ')+' '+doc.querySelectorAll('[aria-label]').map(n=>n.getAttribute('aria-label')).join(' ')+' '+page+' '+controller;
  for(const [section,strings]of Object.entries(expected.sections))for(const value of strings){if(value.startsWith('/')||value.includes('{actual rounded KB}'))continue;assert.ok(corpus.includes(value),section+': '+value);}
  assert.equal(doc.querySelector('title').textContent,expected.title);assert.equal(doc.querySelector('meta[name="description"]').getAttribute('content'),expected.description);
  assert.equal(doc.querySelector('link[rel="canonical"]').getAttribute('href'),'https://you-owe-me.com'+route);

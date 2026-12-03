@@ -1398,7 +1398,7 @@ export const contentRegistry = [
     relatedSolutions: ["/solutions/app-to-track-money-owed/", "/solutions/personal-loan-repayment-tracker/", "/solutions/debt-repayment-tracker/", "/solutions/shared-expense-tracker/", "/solutions/group-payback-tracker/", "/solutions/family-reimbursement-tracker/"],
     appStoreCpp: "general",
     tags: ["tools", "calculators", "templates", "message-examples", "formal-debt"],
-    updated: "2026-11-14",
+    updated: "2026-12-03",
     status: "live",
     priority: "core",
     primaryCta: "Choose a free tool",
@@ -1434,7 +1434,7 @@ export const contentRegistry = [
         {
           label: "Confirm",
           title: "Confirm a repayment",
-          description: "Use this when money was already sent and you need a clean record.",
+          description: "Use this after you receive a repayment and want a clear confirmation.",
           href: "/tools/repayment-receipt-generator/",
           type: "tool",
           intent: "confirm_payment",

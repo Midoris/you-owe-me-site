@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
-import { normalizeReviewedSeoSource } from '../tests/helpers/reviewed-language-copy.mjs';
+import { normalizeReviewedSeoSource, normalizeReviewedToolsHubEditorialSource } from '../tests/helpers/reviewed-language-copy.mjs';
 import { contentRegistry, appStoreCppUrls } from '../content/content-registry.mjs';
 
 const route = '/tools/co-parent-expense-reimbursement-tracker/';
@@ -12,7 +12,8 @@ const admissions = JSON.parse(read('tests/fixtures/co-parent-discovery-reviewed-
 test('only the two approved incoming links are admitted by immutable HTML guards', () => {
   assert.deepEqual(Object.keys(admissions).sort(), ['tools/family-reimbursement-tracker-template/index.html', 'tools/index.html']);
   for (const [file, edits] of Object.entries(admissions)) {
-    const source = read(file);
+    const rawSource = read(file);
+    const source = normalizeReviewedToolsHubEditorialSource(rawSource, file);
     const previous = execFileSync('git', ['show', '1e627667384bb90c1b3b1c05863c7e0ce007470e:' + file], { encoding: 'utf8' });
     assert.equal(edits.length, 1);
     const [[current, old]] = edits;
@@ -20,10 +21,11 @@ test('only the two approved incoming links are admitted by immutable HTML guards
     assert.equal(source.split(current).length, 2);
     assert.equal(source.replace(current, old), previous, file);
     assert.equal(normalizeReviewedSeoSource(source, file), normalizeReviewedSeoSource(previous, file), file);
-    const changed = source.replace(current, current.replace('href=', 'data-unreviewed="changed" href='));
+    const incomingLink = 'href="' + route + '"';
+    const changed = rawSource.replace(incomingLink, 'data-unreviewed="changed" ' + incomingLink);
     assert.notEqual(normalizeReviewedSeoSource(changed, file), normalizeReviewedSeoSource(previous, file));
-    assert.notEqual(normalizeReviewedSeoSource(source + current, file), normalizeReviewedSeoSource(previous, file));
-    assert.equal((source.match(/href="\/tools\/co-parent-expense-reimbursement-tracker\/"/g) || []).length, 1);
+    assert.notEqual(normalizeReviewedSeoSource(rawSource + current, file), normalizeReviewedSeoSource(previous, file));
+    assert.equal((rawSource.match(/href="\/tools\/co-parent-expense-reimbursement-tracker\/"/g) || []).length, 1);
   }
 });
 
