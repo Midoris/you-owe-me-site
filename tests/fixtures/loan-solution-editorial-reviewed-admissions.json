@@ -109,6 +109,10 @@
   ],
   "content/content-registry.mjs": [
     [
+      "    appStoreCpp: \"general\",\n    tags: [\"find\", \"situation-router\", \"money-between-people\", \"money-owed\", \"repayment\", \"live-links\", \"balance-sync\", \"group-paybacks\", \"family\", \"caregiving\", \"elderly-parents\", \"roommates\", \"temporary-support\", \"client-records\", \"tools\", \"formal-debt\", \"debt-repayment\", \"lender-statement\"],\n    updated: \"2026-12-03\",\n    status: \"live\",\n    priority: \"core\",\n",
+      "    appStoreCpp: \"general\",\n    tags: [\"find\", \"situation-router\", \"money-between-people\", \"money-owed\", \"repayment\", \"live-links\", \"balance-sync\", \"group-paybacks\", \"family\", \"caregiving\", \"elderly-parents\", \"roommates\", \"temporary-support\", \"client-records\", \"tools\", \"formal-debt\", \"debt-repayment\", \"lender-statement\"],\n    updated: \"2026-10-18\",\n    status: \"live\",\n    priority: \"core\",\n"
+    ],
+    [
       "    appStoreCpp: \"family-reimbursements\",\n    tags: [\"template\", \"family\", \"reimbursements\", \"parents\"],\n    updated: \"2026-12-03\",\n    status: \"live\",\n    priority: \"core\",\n",
       "    appStoreCpp: \"family-reimbursements\",\n    tags: [\"template\", \"family\", \"reimbursements\", \"parents\"],\n    updated: \"2026-11-14\",\n    status: \"live\",\n    priority: \"core\",\n"
     ],
@@ -174,6 +178,10 @@
     ]
   ],
   "sitemap.xml": [
+    [
+      "  <url>\n    <loc>https://you-owe-me.com/find/</loc>\n    <lastmod>2026-12-03</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>0.92</priority>\n",
+      "  <url>\n    <loc>https://you-owe-me.com/find/</loc>\n    <lastmod>2026-10-18</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>0.92</priority>\n"
+    ],
     [
       "  <url>\n    <loc>https://you-owe-me.com/tools/family-reimbursement-tracker-template/</loc>\n    <lastmod>2026-12-03</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>0.88</priority>\n",
       "  <url>\n    <loc>https://you-owe-me.com/tools/family-reimbursement-tracker-template/</loc>\n    <lastmod>2026-11-14</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>0.88</priority>\n"

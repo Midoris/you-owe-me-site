@@ -999,7 +999,7 @@ export const contentRegistry = [
     relatedSolutions: ["/solutions/app-to-track-money-owed/", "/solutions/personal-loan-repayment-tracker/", "/solutions/debt-repayment-tracker/", "/solutions/expense-tracker-for-couples/", "/solutions/group-payback-tracker/", "/solutions/family-reimbursement-tracker/", "/solutions/roommate-expense-tracker/"],
     appStoreCpp: "general",
     tags: ["find", "situation-router", "money-between-people", "money-owed", "repayment", "live-links", "balance-sync", "group-paybacks", "family", "caregiving", "elderly-parents", "roommates", "temporary-support", "client-records", "tools", "formal-debt", "debt-repayment", "lender-statement"],
-    updated: "2026-10-18",
+    updated: "2026-12-03",
     status: "live",
     priority: "core",
     primaryCta: "Find the right place to start",

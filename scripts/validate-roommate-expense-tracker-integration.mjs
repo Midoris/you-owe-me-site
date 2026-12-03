@@ -17,7 +17,7 @@ const productionOrigin = "https://you-owe-me.com";
 const cppKey = "roommates-shared-household-costs";
 const cppUrl = "https://apps.apple.com/us/app/loan-tracker-you-owe-me/id1147058670?ppid=18039f2b-da9e-4d5f-9ba1-b60f117ecf12&pt=117888502&ct=website_cta&mt=8";
 const expectedUpdatedByUrl = new Map([
-  ["/find/", "2026-10-18"],
+  ["/find/", "2026-12-03"],
   ["/tools/", "2026-12-03"],
   ["/blog/", "2026-10-27"],
   ["/solutions/roommate-expense-tracker/", "2026-10-27"],
