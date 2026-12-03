@@ -109,6 +109,10 @@
   ],
   "content/content-registry.mjs": [
     [
+      "    appStoreCpp: \"elderly-parent-caregiving\",\n    tags: [\"elderly-parents\", \"parent-expenses\", \"parent-bills\", \"caregiving-money\", \"adult-children\", \"family-reimbursements\", \"sibling-reimbursements\", \"recurring-bills\", \"pharmacy-purchases\", \"groceries\", \"utilities\", \"subscriptions\", \"partial-reimbursements\", \"running-balance\", \"monthly-review\", \"family-money\"],\n    updated: \"2026-12-03\",\n    status: \"live\",\n    priority: \"high\",\n",
+      "    appStoreCpp: \"elderly-parent-caregiving\",\n    tags: [\"elderly-parents\", \"parent-expenses\", \"parent-bills\", \"caregiving-money\", \"adult-children\", \"family-reimbursements\", \"sibling-reimbursements\", \"recurring-bills\", \"pharmacy-purchases\", \"groceries\", \"utilities\", \"subscriptions\", \"partial-reimbursements\", \"running-balance\", \"monthly-review\", \"family-money\"],\n    updated: \"2026-10-23\",\n    status: \"live\",\n    priority: \"high\",\n"
+    ],
+    [
       "    appStoreCpp: \"money-owed-followups\",\n    tags: [\"receipt\", \"repayments\", \"confirmation\", \"remaining-balance\"],\n    updated: \"2026-12-03\",\n    status: \"live\",\n    priority: \"high\",\n",
       "    appStoreCpp: \"money-owed-followups\",\n    tags: [\"receipt\", \"repayments\", \"confirmation\", \"remaining-balance\"],\n    updated: \"2026-11-14\",\n    status: \"live\",\n    priority: \"high\",\n"
     ],
@@ -142,6 +146,10 @@
     ]
   ],
   "sitemap.xml": [
+    [
+      "  <url>\n    <loc>https://you-owe-me.com/solutions/elderly-parent-expense-tracker/</loc>\n    <lastmod>2026-12-03</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>0.85</priority>\n",
+      "  <url>\n    <loc>https://you-owe-me.com/solutions/elderly-parent-expense-tracker/</loc>\n    <lastmod>2026-10-23</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>0.85</priority>\n"
+    ],
     [
       "  <url>\n    <loc>https://you-owe-me.com/tools/repayment-receipt-generator/</loc>\n    <lastmod>2026-12-03</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>0.88</priority>\n",
       "  <url>\n    <loc>https://you-owe-me.com/tools/repayment-receipt-generator/</loc>\n    <lastmod>2026-11-14</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>0.88</priority>\n"
