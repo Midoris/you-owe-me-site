@@ -7163,7 +7163,7 @@ export const contentRegistry = [
     relatedSolutions: ["/solutions/group-payback-tracker/", "/solutions/shared-expense-tracker/", "/solutions/roommate-expense-tracker/", "/solutions/expense-tracker-for-couples/"],
     appStoreCpp: "group-paybacks",
     tags: ["compare", "splitwise-alternative", "ongoing-expenses", "ledger-vs-splitwise", "shared-expenses", "balance-sync", "live-links", "group-paybacks", "roommates"],
-    updated: "2026-10-27",
+    updated: "2026-12-03",
     status: "live",
     priority: "high",
     primaryCta: "Download You Owe Me",

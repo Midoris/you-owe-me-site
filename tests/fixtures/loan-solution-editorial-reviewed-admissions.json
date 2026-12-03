@@ -109,6 +109,10 @@
   ],
   "content/content-registry.mjs": [
     [
+      "    appStoreCpp: \"group-paybacks\",\n    tags: [\"compare\", \"splitwise-alternative\", \"ongoing-expenses\", \"ledger-vs-splitwise\", \"shared-expenses\", \"balance-sync\", \"live-links\", \"group-paybacks\", \"roommates\"],\n    updated: \"2026-12-03\",\n    status: \"live\",\n    priority: \"high\",\n",
+      "    appStoreCpp: \"group-paybacks\",\n    tags: [\"compare\", \"splitwise-alternative\", \"ongoing-expenses\", \"ledger-vs-splitwise\", \"shared-expenses\", \"balance-sync\", \"live-links\", \"group-paybacks\", \"roommates\"],\n    updated: \"2026-10-27\",\n    status: \"live\",\n    priority: \"high\",\n"
+    ],
+    [
       "    appStoreCpp: \"family-reimbursements\",\n    tags: [\"guide\", \"family\", \"caregiving\", \"elderly-parents\", \"subscriptions\", \"recurring-bills\", \"family-reimbursements\", \"sibling-reimbursements\", \"partial-repayments\", \"running-balance\", \"monthly-review\", \"phone-plans\", \"utilities\"],\n    updated: \"2026-12-03\",\n    status: \"live\",\n    priority: \"high\",\n",
       "    appStoreCpp: \"family-reimbursements\",\n    tags: [\"guide\", \"family\", \"caregiving\", \"elderly-parents\", \"subscriptions\", \"recurring-bills\", \"family-reimbursements\", \"sibling-reimbursements\", \"partial-repayments\", \"running-balance\", \"monthly-review\", \"phone-plans\", \"utilities\"],\n    updated: \"2026-11-14\",\n    status: \"live\",\n    priority: \"high\",\n"
     ],
@@ -186,6 +190,10 @@
     ]
   ],
   "sitemap.xml": [
+    [
+      "  <url>\n    <loc>https://you-owe-me.com/compare/splitwise-alternative/</loc>\n    <lastmod>2026-12-03</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>0.8</priority>\n",
+      "  <url>\n    <loc>https://you-owe-me.com/compare/splitwise-alternative/</loc>\n    <lastmod>2026-10-27</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>0.8</priority>\n"
+    ],
     [
       "  <url>\n    <loc>https://you-owe-me.com/solutions/shared-expense-tracker/</loc>\n    <lastmod>2026-12-03</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>0.85</priority>\n",
       "  <url>\n    <loc>https://you-owe-me.com/solutions/shared-expense-tracker/</loc>\n    <lastmod>2026-11-14</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>0.85</priority>\n"

@@ -4,6 +4,7 @@ function readSeoAdmissions(change) {
   return JSON.parse(fs.readFileSync(new URL(`../fixtures/${change}-reviewed-admissions.json`, import.meta.url), "utf8"));
 }
 
+const splitwiseEditorialAdmissions = readSeoAdmissions("splitwise-editorial");
 const sharedExpenseSolutionEditorialAdmissions = readSeoAdmissions("shared-expense-solution-editorial");
 const iouMethodEditorialAdmissions = readSeoAdmissions("iou-method-editorial");
 const findEditorialAdmissions = readSeoAdmissions("find-editorial");
@@ -37,6 +38,7 @@ const borrowEditorialAdmissions = readSeoAdmissions("borrow-editorial");
 const reminderEditorialAdmissions = readSeoAdmissions("reminder-editorial");
 const splitEditorialAdmissions = readSeoAdmissions("split-editorial");
 const seoAdmissions = [
+  splitwiseEditorialAdmissions,
   sharedExpenseSolutionEditorialAdmissions,
   iouMethodEditorialAdmissions,
   findEditorialAdmissions,
@@ -95,8 +97,23 @@ const seoAdmissions = [
   readSeoAdmissions("borrowing-pdf"),
 ];
 
+// Exact reviewed Splitwise comparison and its target date fragments.
+export function normalizeReviewedSplitwiseEditorialSource(source, file) {
+  const bytes = Buffer.isBuffer(source);
+  const original = bytes ? source.toString("utf8") : source;
+  let text = original;
+  for (const [current, previous] of splitwiseEditorialAdmissions[file] || []) {
+    const offset = text.indexOf(current);
+    if (offset !== -1 && offset === text.lastIndexOf(current)) {
+      text = text.slice(0, offset) + previous + text.slice(offset + current.length);
+    }
+  }
+  return text === original ? source : bytes ? Buffer.from(text) : text;
+}
+
 // Exact reviewed shared-expense solution and its target date fragments.
 export function normalizeReviewedSharedExpenseSolutionEditorialSource(source, file) {
+  source = normalizeReviewedSplitwiseEditorialSource(source, file);
   const bytes = Buffer.isBuffer(source);
   const original = bytes ? source.toString("utf8") : source;
   let text = original;
