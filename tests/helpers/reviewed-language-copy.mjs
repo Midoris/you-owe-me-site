@@ -4,6 +4,7 @@ function readSeoAdmissions(change) {
   return JSON.parse(fs.readFileSync(new URL(`../fixtures/${change}-reviewed-admissions.json`, import.meta.url), "utf8"));
 }
 
+const familyTemplateEditorialAdmissions = readSeoAdmissions("family-template-editorial");
 const featuresEditorialAdmissions = readSeoAdmissions("features-editorial");
 const quickStartEditorialAdmissions = readSeoAdmissions("quick-start-editorial");
 const roommateRulesEditorialAdmissions = readSeoAdmissions("roommate-rules-editorial");
@@ -33,6 +34,7 @@ const borrowEditorialAdmissions = readSeoAdmissions("borrow-editorial");
 const reminderEditorialAdmissions = readSeoAdmissions("reminder-editorial");
 const splitEditorialAdmissions = readSeoAdmissions("split-editorial");
 const seoAdmissions = [
+  familyTemplateEditorialAdmissions,
   featuresEditorialAdmissions,
   quickStartEditorialAdmissions,
   roommateRulesEditorialAdmissions,
@@ -87,8 +89,23 @@ const seoAdmissions = [
   readSeoAdmissions("borrowing-pdf"),
 ];
 
+// Exact reviewed family template guide, dedicated CSS, and target date fragments.
+export function normalizeReviewedFamilyTemplateEditorialSource(source, file) {
+  const bytes = Buffer.isBuffer(source);
+  const original = bytes ? source.toString("utf8") : source;
+  let text = original;
+  for (const [current, previous] of familyTemplateEditorialAdmissions[file] || []) {
+    const offset = text.indexOf(current);
+    if (offset !== -1 && offset === text.lastIndexOf(current)) {
+      text = text.slice(0, offset) + previous + text.slice(offset + current.length);
+    }
+  }
+  return text === original ? source : bytes ? Buffer.from(text) : text;
+}
+
 // Exact reviewed Features overview, dedicated CSS, and target date fragments.
 export function normalizeReviewedFeaturesEditorialSource(source, file) {
+  source = normalizeReviewedFamilyTemplateEditorialSource(source, file);
   const bytes = Buffer.isBuffer(source);
   const original = bytes ? source.toString("utf8") : source;
   let text = original;
