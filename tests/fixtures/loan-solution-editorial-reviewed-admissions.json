@@ -109,6 +109,10 @@
   ],
   "content/content-registry.mjs": [
     [
+      "    appStoreCpp: \"general\",\n    tags: [\"quick-start\", \"setup\", \"how-it-works\", \"spaces\", \"running-balance\", \"group-paybacks\", \"recurring-entries\"],\n    updated: \"2026-12-03\",\n    status: \"live\",\n    priority: \"core\",\n",
+      "    appStoreCpp: \"general\",\n    tags: [\"quick-start\", \"setup\", \"how-it-works\", \"spaces\", \"running-balance\", \"group-paybacks\", \"recurring-entries\"],\n    updated: \"2026-10-27\",\n    status: \"live\",\n    priority: \"core\",\n"
+    ],
+    [
       "    appStoreCpp: \"roommates-shared-household-costs\",\n    tags: [\"guide\", \"roommates\", \"rent\", \"utilities\", \"groceries\"],\n    updated: \"2026-12-03\",\n    status: \"live\",\n    priority: \"high\",\n",
       "    appStoreCpp: \"roommates-shared-household-costs\",\n    tags: [\"guide\", \"roommates\", \"rent\", \"utilities\", \"groceries\"],\n    updated: \"2026-10-27\",\n    status: \"live\",\n    priority: \"high\",\n"
     ],
@@ -162,6 +166,10 @@
     ]
   ],
   "sitemap.xml": [
+    [
+      "  <url>\n    <loc>https://you-owe-me.com/quick-start/</loc>\n    <lastmod>2026-12-03</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>0.86</priority>\n",
+      "  <url>\n    <loc>https://you-owe-me.com/quick-start/</loc>\n    <lastmod>2026-10-27</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>0.86</priority>\n"
+    ],
     [
       "  <url>\n    <loc>https://you-owe-me.com/blog/how-to-split-rent-utilities-and-groceries-with-roommates/</loc>\n    <lastmod>2026-12-03</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>0.8</priority>\n",
       "  <url>\n    <loc>https://you-owe-me.com/blog/how-to-split-rent-utilities-and-groceries-with-roommates/</loc>\n    <lastmod>2026-10-27</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>0.8</priority>\n"

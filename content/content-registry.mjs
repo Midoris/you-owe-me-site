@@ -1327,7 +1327,7 @@ export const contentRegistry = [
     relatedSolutions: ["/solutions/app-to-track-money-owed/", "/solutions/shared-expense-tracker/"],
     appStoreCpp: "general",
     tags: ["quick-start", "setup", "how-it-works", "spaces", "running-balance", "group-paybacks", "recurring-entries"],
-    updated: "2026-10-27",
+    updated: "2026-12-03",
     status: "live",
     priority: "core",
     primaryCta: "Download You Owe Me",
