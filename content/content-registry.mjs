@@ -4340,7 +4340,7 @@ export const contentRegistry = [
     relatedSolutions: ["/solutions/roommate-expense-tracker/", "/solutions/shared-expense-tracker/"],
     appStoreCpp: "roommates-shared-household-costs",
     tags: ["guide", "roommates", "rent", "utilities", "groceries"],
-    updated: "2026-10-27",
+    updated: "2026-12-03",
     status: "live",
     priority: "high",
     primaryCta: "Use the roommate bill split calculator",

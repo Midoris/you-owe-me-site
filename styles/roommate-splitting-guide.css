@@ -404,3 +404,126 @@ body.roommate-splitting-guide-page .lt-pageMeta {
     line-height: 1.58;
   }
 }
+
+/* English editorial layout: the hero, examples and closing actions share a row. */
+html.roommate-rules-editorial-document,
+body.roommate-splitting-guide-page { min-width: 0; background: #f4f6f8; }
+body.roommate-splitting-guide-page #wrapper,
+body.roommate-splitting-guide-page #main { overflow: visible; }
+body.roommate-splitting-guide-page #header,
+body.roommate-splitting-guide-page #wrapper > .bg { display: none !important; }
+body.roommate-splitting-guide-page #nav,
+body.roommate-splitting-guide-page #main,
+body.roommate-splitting-guide-page #copyright { width: 100%; max-width: none; }
+body.roommate-splitting-guide-page #main {
+  background:
+    radial-gradient(circle at top left, rgba(175, 230, 126, 0.16), transparent 30%),
+    linear-gradient(180deg, #fbfdff 0%, #f4f6f8 76%);
+}
+body.roommate-splitting-guide-page .rms-hero {
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  border-radius: 24px;
+  background: linear-gradient(135deg, rgba(175, 230, 126, 0.22), rgba(255, 255, 255, 0.98) 48%, rgba(228, 238, 248, 0.92));
+  box-shadow: 0 18px 42px rgba(15, 23, 42, 0.08);
+}
+body.roommate-splitting-guide-page .lt-eyebrow,
+body.roommate-splitting-guide-page .lt-sectionEyebrow { color: rgba(33, 41, 49, 0.88); }
+body.roommate-splitting-guide-page .rms-hero-visual img {
+  border-radius: 22px;
+  background: rgba(255, 255, 255, 0.74);
+  box-shadow: 0 18px 38px rgba(15, 23, 42, 0.1);
+}
+body.roommate-splitting-guide-page .rm-section,
+body.roommate-splitting-guide-page .rm-cta-block,
+body.roommate-splitting-guide-page .lt-pageMeta {
+  width: 100%;
+  max-width: none;
+  margin-left: 0;
+  margin-right: 0;
+}
+body.roommate-splitting-guide-page .rms-hero-rules {
+  display: block;
+  width: 100%;
+  max-width: none;
+  margin: 1rem 0;
+  padding-left: 1.2rem;
+}
+body.roommate-splitting-guide-page .rms-hero-rules li { margin: 0.4rem 0; line-height: 1.5; }
+body.roommate-splitting-guide-page .rms-jump-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem 1rem;
+  margin-top: 1rem;
+  font-size: 0.92rem;
+  font-weight: 700;
+}
+body.roommate-splitting-guide-page .rms-quiet-app-link { margin-top: 0.9rem; }
+body.roommate-splitting-guide-page .rms-quiet-app-link a {
+  display: inline;
+  min-height: 0;
+  padding: 0;
+  font-size: 0.88rem;
+}
+body.roommate-splitting-guide-page .rm-section :is(h2, h3) { scroll-margin-top: 1rem; }
+body.roommate-splitting-guide-page .rms-monthly-answer {
+  padding: 1.25rem;
+  margin-top: 1.25rem;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  border-radius: 20px;
+  background: rgba(175, 230, 126, 0.15);
+  box-shadow: 0 14px 36px rgba(15, 23, 42, 0.08);
+}
+body.roommate-splitting-guide-page .rms-transfer-list {
+  display: block;
+  width: auto;
+  max-width: none;
+  padding-left: 1.25rem;
+  margin: 0.75rem 0;
+}
+body.roommate-splitting-guide-page .rms-proof-table { min-width: 900px; }
+body.roommate-splitting-guide-page .rms-original-balances {
+  margin: 1rem 0;
+  padding: 1rem;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.8);
+}
+body.roommate-splitting-guide-page .rms-original-balances summary,
+body.roommate-splitting-guide-page .rm-faq-item summary { color: #18212b; font-weight: 700; cursor: pointer; }
+body.roommate-splitting-guide-page .rms-original-balances ul { margin-top: 1rem; }
+body.roommate-splitting-guide-page .rm-faq-item p { margin-top: 0.75rem; }
+body.roommate-splitting-guide-page .rms-copy-button[hidden] { display: none !important; }
+body.roommate-splitting-guide-page .rms-copy-button,
+body.roommate-splitting-guide-page .rms-copy-button:is(:hover, :focus, :active),
+body.roommate-splitting-guide-page .lt-primaryCta,
+body.roommate-splitting-guide-page .lt-primaryCta:is(:hover, :focus, :active),
+body.roommate-splitting-guide-page .lt-cardCta,
+body.roommate-splitting-guide-page .lt-cardCta:is(:hover, :focus, :active) { color: #18212b !important; }
+body.roommate-splitting-guide-page .lt-primaryCta { background: #afe67e; }
+body.roommate-splitting-guide-page .lt-primaryCta:hover { background: #bcf18c; }
+body.roommate-splitting-guide-page :is(p, li) a,
+body.roommate-splitting-guide-page .rms-jump-links a {
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+body.roommate-splitting-guide-page :is(a, button, summary, [tabindex]):focus-visible {
+  outline: 3px solid rgba(53, 84, 40, 0.32);
+  outline-offset: 3px;
+}
+body.roommate-splitting-guide-page .lt-appStoreBtn { width: 150px; max-width: 100%; }
+body.roommate-splitting-guide-page .lt-appStoreBtn img { display: block; width: 100%; height: auto; }
+body.roommate-splitting-guide-page .rms-app-note { font-size: 0.9rem; line-height: 1.5; }
+@media (max-width: 736px) {
+  body.roommate-splitting-guide-page .rms-hero { border-radius: 20px; }
+  body.roommate-splitting-guide-page .rms-monthly-answer { padding: 1rem; }
+}
+
+body.roommate-splitting-guide-page .rms-table-scroll-hint { display: none; }
+@media (max-width: 980px) {
+  body.roommate-splitting-guide-page .rms-table-scroll-hint {
+    display: block;
+    margin: 0.8rem 0 -0.5rem;
+    color: rgba(33, 41, 49, 0.88);
+    font-size: 0.86rem;
+  }
+}

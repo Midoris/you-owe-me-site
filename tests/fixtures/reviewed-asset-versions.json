@@ -79,6 +79,10 @@
     "sha256": {
       "previous": "675d53fa65d31335e1ce082d5b071357ae04ce6b44f1c8695261fe4c9b3c97da",
       "current": "20ef9b90f6a52c1b3e4fd6bc9299db75e8211c6cbe78a33ebedc864725e33658"
+    },
+    "additional": {
+      "976385b054500091867e49fa08d3553b2cd3ff6d": "fca1788c288256c0e8c42a881bc7e16596c494e7",
+      "794f15b9b18a680962edd6916a668c8dc914311f566920cd79944c07046bc74e": "675d53fa65d31335e1ce082d5b071357ae04ce6b44f1c8695261fe4c9b3c97da"
     }
   },
   "scripts/repayment-reminder-text-examples.js": {
@@ -319,6 +323,18 @@
     "additional": {
       "b170138298c6207afbf4368792ac8184de089f6e": "6fc3f7d3492d459c4bcd379f1af9351f669ce278",
       "1b709e26b7034920e80ee7f3c09b713468be79a242319cc7b905215e60bf2ae7": "538a35f57c4d30ec1ef9de41e28c064556ce19198b1190e899bbb19821d2180b"
+    }
+  },
+  "styles/roommate-splitting-guide.css": {
+    "additional": {
+      "24e1a2e3e3183a7a9cb9b5cf079285409e40c178": "1919acbd8b687187af9802b5ee99e37691d2634a",
+      "152e1fb62a6f30ca614135c5272af3a25de439a2b4bf249f8e5a4d57001c87d3": "5da4d6c7d622c2788f219147b8c60952e70d8af9a0eec688c97a476783c59f37"
+    }
+  },
+  "scripts/roommate-splitting-guide.js": {
+    "additional": {
+      "6ac1694e9ddf7c2a6851fb9546f036eb131d9a7b": "c3782f496fc6bd303d0d0d5a44a32536388e987e",
+      "e56cabfc11758d506b4f08afe53a41da916da27791ea7f6a59c97c3f3baaf9e1": "7c1975fa965a8e202ff88699935a162786827cd3d9f08044fe5c478afadd0d23"
     }
   }
 }

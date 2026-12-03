@@ -18,11 +18,11 @@ const cppKey = "roommates-shared-household-costs";
 const cppUrl = "https://apps.apple.com/us/app/loan-tracker-you-owe-me/id1147058670?ppid=18039f2b-da9e-4d5f-9ba1-b60f117ecf12&pt=117888502&ct=website_cta&mt=8";
 const expectedUpdatedByUrl = new Map([
   ["/find/", "2026-10-18"],
-  ["/tools/", "2026-11-14"],
+  ["/tools/", "2026-12-03"],
   ["/blog/", "2026-10-27"],
   ["/solutions/roommate-expense-tracker/", "2026-10-27"],
-  ["/tools/roommate-bill-split-calculator/", "2026-11-14"],
-  ["/blog/how-to-split-rent-utilities-and-groceries-with-roommates/", "2026-10-27"],
+  ["/tools/roommate-bill-split-calculator/", "2026-12-01"],
+  ["/blog/how-to-split-rent-utilities-and-groceries-with-roommates/", "2026-12-03"],
   ["/compare/spreadsheet-vs-app-for-tracking-money-owed/", "2026-10-30"],
   [route, "2026-11-30"],
 ]);
@@ -241,7 +241,7 @@ assert.ok(page.includes("No You Owe Me account needed. Google Sheets requires a 
 assert.ok(page.includes("You Owe Me does not receive the expenses you enter. Excel data stays in your file unless you upload or share it. Google Sheets data is stored in your Google account and is accessible to people you choose to share your copy with."));
 
 const inboundChecks = new Map([
-  ["tools/index.html", ["Use a free Excel or Google Sheets template for two to six roommates. Track agreed shares, separate repayments, opening balances and the remaining balance.", "Open roommate spreadsheet template"]],
+  ["tools/index.html", ["Use an Excel or Google Sheets workbook for two to six roommates, with agreed shares, separate repayments, and opening balances.", "Open roommate spreadsheet template"]],
   ["find/index.html", ["Get a roommate spreadsheet", "Open spreadsheet template", "one person can maintain the file, and a one-month calculator is no longer enough"]],
   ["blog/index.html", ["Free roommate tool", "Roommate Expense Tracker Spreadsheet"]],
   ["solutions/index.html", ["Need a reusable manual record? Get the"]],
