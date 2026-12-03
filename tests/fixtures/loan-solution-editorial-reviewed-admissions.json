@@ -109,6 +109,10 @@
   ],
   "content/content-registry.mjs": [
     [
+      "    appStoreCpp: \"family-reimbursements\",\n    tags: [\"guide\", \"family\", \"caregiving\", \"elderly-parents\", \"subscriptions\", \"recurring-bills\", \"family-reimbursements\", \"sibling-reimbursements\", \"partial-repayments\", \"running-balance\", \"monthly-review\", \"phone-plans\", \"utilities\"],\n    updated: \"2026-12-03\",\n    status: \"live\",\n    priority: \"high\",\n",
+      "    appStoreCpp: \"family-reimbursements\",\n    tags: [\"guide\", \"family\", \"caregiving\", \"elderly-parents\", \"subscriptions\", \"recurring-bills\", \"family-reimbursements\", \"sibling-reimbursements\", \"partial-repayments\", \"running-balance\", \"monthly-review\", \"phone-plans\", \"utilities\"],\n    updated: \"2026-11-14\",\n    status: \"live\",\n    priority: \"high\",\n"
+    ],
+    [
       "    conversionRole: \"method_choice_to_money_owed_cpp\",\n    tags: [\"compare\", \"ious\", \"money-owed\", \"who-owes-whom\", \"running-balance\", \"live-links\", \"balance-sync\", \"partial-repayments\", \"repayment-reminders\", \"spreadsheets-vs-apps\", \"payment-history\", \"split-apps\", \"method-choice\", \"money-between-people\"],\n    updated: \"2026-12-03\",\n    status: \"live\",\n    priority: \"high\",\n",
       "    conversionRole: \"method_choice_to_money_owed_cpp\",\n    tags: [\"compare\", \"ious\", \"money-owed\", \"who-owes-whom\", \"running-balance\", \"live-links\", \"balance-sync\", \"partial-repayments\", \"repayment-reminders\", \"spreadsheets-vs-apps\", \"payment-history\", \"split-apps\", \"method-choice\", \"money-between-people\"],\n    updated: \"2026-10-18\",\n    status: \"live\",\n    priority: \"high\",\n"
     ],
@@ -182,6 +186,10 @@
     ]
   ],
   "sitemap.xml": [
+    [
+      "  <url>\n    <loc>https://you-owe-me.com/solutions/shared-expense-tracker/</loc>\n    <lastmod>2026-12-03</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>0.85</priority>\n",
+      "  <url>\n    <loc>https://you-owe-me.com/solutions/shared-expense-tracker/</loc>\n    <lastmod>2026-11-14</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>0.85</priority>\n"
+    ],
     [
       "  <url>\n    <loc>https://you-owe-me.com/compare/best-way-to-track-ious-between-people/</loc>\n    <lastmod>2026-12-03</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>0.8</priority>\n",
       "  <url>\n    <loc>https://you-owe-me.com/compare/best-way-to-track-ious-between-people/</loc>\n    <lastmod>2026-10-18</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>0.8</priority>\n"

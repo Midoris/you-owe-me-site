@@ -4056,7 +4056,7 @@ export const contentRegistry = [
     relatedSolutions: ["/solutions/family-reimbursement-tracker/", "/solutions/elderly-parent-expense-tracker/"],
     appStoreCpp: "family-reimbursements",
     tags: ["guide", "family", "caregiving", "elderly-parents", "subscriptions", "recurring-bills", "family-reimbursements", "sibling-reimbursements", "partial-repayments", "running-balance", "monthly-review", "phone-plans", "utilities"],
-    updated: "2026-11-14",
+    updated: "2026-12-03",
     status: "live",
     priority: "high",
     primaryCta: "Track recurring family bills in You Owe Me",
