@@ -11,7 +11,7 @@
     { id: "transport", label: "Shared transport", amount: "", custom: false },
     { id: "pets", label: "Pets", amount: "", custom: false },
     { id: "subscriptions", label: "Shared subscriptions", amount: "", custom: false },
-    { id: "other", label: "Other shared costs", amount: "", custom: true, customLabel: "" }
+    { id: "other", label: "Other shared bills", amount: "", custom: true, customLabel: "" }
   ];
 
   const state = {
@@ -20,6 +20,7 @@
     result: null,
     selected: null,
     dirty: false,
+    copyRevision: 0,
   };
 
   const els = {};
@@ -56,7 +57,7 @@
     document.querySelectorAll("[data-partner-label]").forEach((label) => {
       const kind = label.dataset.partnerLabel;
       const index = kind.endsWith("-1") ? 0 : 1;
-      if (kind.startsWith("income")) label.textContent = `${names[index]} monthly take-home income`;
+      if (kind.startsWith("income")) label.textContent = `${names[index]} monthly take-home pay`;
       if (kind.startsWith("adjustment")) label.textContent = `${names[index]} agreed monthly adjustment`;
       if (kind.startsWith("custom")) label.textContent = `${names[index]} percentage`;
     });
@@ -113,7 +114,7 @@
       const customField = row.custom
         ? `<div class="ces-field"><p class="ces-row-default-label">${escapeHtml(row.label)}</p><label for="ces-cost-name-${escapeHtml(row.id)}">Shared cost name</label><input id="ces-cost-name-${escapeHtml(row.id)}" type="text" maxlength="80" autocomplete="off" placeholder="For example: pet care" value="${escapeHtml(row.customLabel || "")}" data-cost-name="${escapeHtml(row.id)}" /></div>`
         : `<div class="ces-field"><p class="ces-row-default-label">${escapeHtml(row.label)}</p></div>`;
-      return `<div class="ces-cost-row" data-cost-row="${escapeHtml(row.id)}">${customField}<div class="ces-field"><label for="ces-cost-amount-${escapeHtml(row.id)}">Amount for ${escapeHtml(displayName)}</label><input id="ces-cost-amount-${escapeHtml(row.id)}" type="text" inputmode="decimal" autocomplete="off" value="${escapeHtml(row.amount)}" data-cost-amount="${escapeHtml(row.id)}" aria-describedby="ces-cost-error-${escapeHtml(row.id)}" /><p id="ces-cost-error-${escapeHtml(row.id)}" class="ces-validation"></p></div><button type="button" class="ces-remove-button" data-remove-cost="${escapeHtml(row.id)}" aria-label="Remove ${escapeHtml(displayName)}" title="Remove ${escapeHtml(displayName)}">×</button></div>`;
+      return `<div class="ces-cost-row" data-cost-row="${escapeHtml(row.id)}">${customField}<div class="ces-field"><label for="ces-cost-amount-${escapeHtml(row.id)}">Amount for ${escapeHtml(displayName)}</label><input id="ces-cost-amount-${escapeHtml(row.id)}" type="text" inputmode="decimal" autocomplete="off" value="${escapeHtml(row.amount)}" data-cost-amount="${escapeHtml(row.id)}" aria-describedby="ces-cost-error-${escapeHtml(row.id)} ces-items-error" /><p id="ces-cost-error-${escapeHtml(row.id)}" class="ces-validation"></p></div><button type="button" class="ces-remove-button" data-remove-cost="${escapeHtml(row.id)}" aria-label="Remove ${escapeHtml(displayName)}" title="Remove ${escapeHtml(displayName)}">×</button></div>`;
     }).join("");
     bindCostRowEvents();
     updateItemTotal();
@@ -184,13 +185,21 @@
     els.submit.textContent = "Compare the methods";
   }
 
+  function focusField(input) {
+    if (!input) return;
+    for (let parent = input.parentElement; parent; parent = parent.parentElement) {
+      if (parent.tagName.toLowerCase() === "details") parent.open = true;
+    }
+    input.focus();
+  }
+
   function firstErrorInput(errors) {
     const mapping = {
       income1: els.income1,
       income2: els.income2,
       adjustment1: els.adjustment1,
       adjustment2: els.adjustment2,
-      total: els.total,
+      total: state.mode === "items" ? els.costRows.querySelector("[data-cost-amount]") || els.addCost : els.total,
       custom: els.custom1,
     };
     for (const key of ["income1", "income2", "total", "adjustment1", "adjustment2", "custom"]) {
@@ -225,14 +234,20 @@
       if (errors.income2) setInvalid(els.income2, errors.income2);
       if (errors.adjustment1) setInvalid(els.adjustment1, errors.adjustment1);
       if (errors.adjustment2) setInvalid(els.adjustment2, errors.adjustment2);
-      if (errors.total) setInvalid(els.total, errors.total);
+      if (errors.total) {
+        if (state.mode === "items") {
+          els.itemError.textContent = errors.total;
+          const firstAmount = els.costRows.querySelector("[data-cost-amount]");
+          if (firstAmount) firstAmount.setAttribute("aria-invalid", "true");
+        } else setInvalid(els.total, errors.total);
+      }
       if (errors.custom) {
         setInvalid(els.custom1, errors.custom);
         setInvalid(els.custom2, errors.custom);
       }
       els.formStatus.textContent = "Review the highlighted fields and try again.";
       const focusTarget = itemErrorInput || firstErrorInput(errors);
-      if (focusTarget) focusTarget.focus();
+      focusField(focusTarget);
       return;
     }
 
@@ -240,6 +255,7 @@
     state.selected = null;
     resetDirty();
     els.resultsSection.hidden = false;
+    els.agreementSection.hidden = false;
     renderResults();
     updateCopySurface();
   }
@@ -248,7 +264,7 @@
     const result = state.result;
     if (!result) return;
     const adjustmentsIncluded = result.adjustments.some((amount) => amount !== 0);
-    let summary = `Based on ${money(result.totalCents)} of shared monthly costs and monthly take-home incomes of ${money(result.incomes[0])} and ${money(result.incomes[1])}.`;
+    let summary = `Based on ${money(result.totalCents)} of shared monthly bills and monthly take-home pay amounts of ${money(result.incomes[0])} and ${money(result.incomes[1])}.`;
     if (adjustmentsIncluded) summary += ` The comparison also includes agreed monthly adjustments of ${money(result.adjustments[0])} for ${result.names[0]} and ${money(result.adjustments[1])} for ${result.names[1]}.`;
     els.resultSummary.textContent = summary;
     els.warnings.innerHTML = result.warnings.map((warning) => `<div class="ces-warning"><strong>${escapeHtml(warning.heading)}</strong><p>${escapeHtml(warning.body)}</p></div>`).join("");
@@ -313,15 +329,13 @@
     const metrics = [
       metric(`${state.result.names[0]} contributes`, money(method.contributionCents[0]), `${MODEL.formatPercent(method.shareOfCost[0])} of shared cost`),
       metric(`${state.result.names[1]} contributes`, money(method.contributionCents[1]), `${MODEL.formatPercent(method.shareOfCost[1])} of shared cost`),
-      metric("Share of shared cost", `${state.result.names[0]}: ${MODEL.formatPercent(method.shareOfCost[0])}`),
-      metric("Share of shared cost", `${state.result.names[1]}: ${MODEL.formatPercent(method.shareOfCost[1])}`),
-      metric("Share of take-home income", `${state.result.names[0]}: ${MODEL.formatPercent(method.shareOfIncome[0])}`, method.shareOfIncome[0] === null ? "Take-home income is 0." : ""),
-      metric("Share of take-home income", `${state.result.names[1]}: ${MODEL.formatPercent(method.shareOfIncome[1])}`, method.shareOfIncome[1] === null ? "Take-home income is 0." : ""),
+      metric("Share of take-home pay", `${state.result.names[0]}: ${MODEL.formatPercent(method.shareOfIncome[0])}`, method.shareOfIncome[0] === null ? "Take-home income is 0." : ""),
+      metric("Share of take-home pay", `${state.result.names[1]}: ${MODEL.formatPercent(method.shareOfIncome[1])}`, method.shareOfIncome[1] === null ? "Take-home income is 0." : ""),
       metric("Money left after included amounts", `${state.result.names[0]}: ${money(method.moneyLeftCents[0])}`),
       metric("Money left after included amounts", `${state.result.names[1]}: ${money(method.moneyLeftCents[1])}`),
       metric("Difference in money left", money(method.differenceInMoneyLeftCents))
     ].join("");
-    return `<article class="ces-method-card" data-working="${selected ? "true" : "false"}"><div class="ces-method-header"><div><h3>${escapeHtml(method.title)}</h3><span class="ces-principle">${escapeHtml(method.principle)}</span></div>${selected ? headerStatus : ""}</div><p class="ces-method-body">${escapeHtml(method.body)}</p><dl class="ces-metric-list">${metrics}</dl>${renderVisual(method)}<p class="ces-comparison-note">${escapeHtml(comparisonNotes(method))}</p><button type="button" class="ces-primary-button" data-working-method="${escapeHtml(method.key)}">Use this as our working method</button></article>`;
+    return `<article class="ces-method-card" data-working="${selected ? "true" : "false"}"><div class="ces-method-header"><div><h3>${escapeHtml(method.title)}</h3><span class="ces-principle">${escapeHtml(method.principle)}</span></div>${selected ? headerStatus : ""}</div><p class="ces-method-body">${escapeHtml(method.body)}</p><dl class="ces-metric-list">${metrics}</dl>${renderVisual(method)}<p class="ces-comparison-note">${escapeHtml(comparisonNotes(method))}</p><button type="button" class="ces-primary-button" data-working-method="${escapeHtml(method.key)}"${state.dirty ? " disabled" : ""}>Use this as our working method</button></article>`;
   }
 
   function renderMethods() {
@@ -329,10 +343,11 @@
     els.methodGrid.innerHTML = state.result.methods.map(renderMethod).join("");
     els.methodGrid.querySelectorAll("[data-working-method]").forEach((button) => {
       button.addEventListener("click", () => {
+        if (state.dirty) return;
         state.selected = button.dataset.workingMethod;
-        state.dirty = false;
         renderMethods();
         updateCopySurface();
+        document.getElementById("agreement-title").focus();
       });
     });
     els.methodGrid.querySelectorAll("[data-action=\"edit-custom\"]").forEach((button) => {
@@ -376,7 +391,7 @@
     return [
       "Couple expense split comparison",
       "",
-      "Monthly take-home income",
+      "Monthly take-home pay",
       `- ${result.names[0]}: ${money(result.incomes[0])}`,
       `- ${result.names[1]}: ${money(result.incomes[1])}`,
       "",
@@ -428,6 +443,8 @@
   }
 
   function updateCopySurface() {
+    state.copyRevision += 1;
+    els.copyStatus.textContent = "";
     const canCopy = Boolean(state.result && !state.dirty);
     const canCopyWorking = Boolean(canCopy && state.selected);
     els.copyComparison.disabled = !canCopy;
@@ -437,18 +454,30 @@
   }
 
   async function copyText(text, successMessage) {
+    if (!text || !state.result || state.dirty) return;
+    const revision = ++state.copyRevision;
+    els.copyStatus.textContent = "";
+    els.copyOutput.value = text;
     try {
       if (!navigator.clipboard || !navigator.clipboard.writeText) throw new Error("Clipboard unavailable");
       await navigator.clipboard.writeText(text);
+      if (revision !== state.copyRevision) return;
       els.copyStatus.textContent = successMessage;
     } catch (error) {
+      if (revision !== state.copyRevision) return;
       els.copyStatus.textContent = "Couldn’t copy automatically. Select the text below and copy it manually.";
+      els.copyOutput.closest("details").open = true;
       els.copyOutput.focus();
       els.copyOutput.select();
     }
   }
 
   function clearAll() {
+    els.currency.value = "$";
+    els.currencyCustom.value = "";
+    els.currencyCustom.hidden = true;
+    document.querySelector(".ces-partner-options").open = false;
+    document.querySelector(".ces-item-options").open = false;
     els.name1.value = "";
     els.name2.value = "";
     els.income1.value = "";
@@ -473,9 +502,12 @@
     updatePartnerLabels();
     document.querySelectorAll("[data-cost-mode]").forEach((panel) => { panel.hidden = panel.dataset.costMode !== "total"; });
     els.resultsSection.hidden = true;
+    els.agreementSection.hidden = true;
+    els.copyOutput.closest("details").open = false;
     els.methodGrid.innerHTML = "";
     els.warnings.innerHTML = "";
     els.resultSummary.textContent = "";
+    els.resultStatus.textContent = "";
     els.formStatus.textContent = "";
     els.copyStatus.textContent = "";
     els.submit.textContent = "Compare the methods";
@@ -487,6 +519,19 @@
     const values = type === "similar"
       ? { name1: "Alex", name2: "Sam", income1: "4200", income2: "3800", total: "2000" }
       : { name1: "Alex", name2: "Sam", income1: "6000", income2: "2500", total: "3000" };
+    state.mode = "total";
+    state.rows = cloneDefaultRows();
+    els.currency.value = "$";
+    els.currencyCustom.value = "";
+    els.currencyCustom.hidden = true;
+    document.querySelector("input[name=\"ces-cost-mode\"][value=\"total\"]").checked = true;
+    document.querySelectorAll("[data-cost-mode]").forEach((panel) => { panel.hidden = panel.dataset.costMode !== "total"; });
+    document.querySelector(".ces-item-options").open = false;
+    renderCostRows();
+    clearValidation();
+    els.sharedNote.value = "";
+    els.reviewDate.value = "";
+    els.reviewTrigger.value = "";
     els.name1.value = values.name1;
     els.name2.value = values.name2;
     els.income1.value = values.income1;
@@ -498,6 +543,7 @@
     els.custom2.value = "";
     updatePartnerLabels();
     if (state.result) markDirty();
+    else els.formStatus.textContent = "Example loaded. Compare the methods to see its results.";
     scrollToCalculator(false, els.submit);
   }
 
@@ -527,7 +573,7 @@
     els.form.addEventListener("submit", submit);
     document.querySelector("[data-action=\"add-cost-row\"]").addEventListener("click", () => {
       const number = state.rows.filter((row) => row.custom).length + 1;
-      state.rows.push({ id: `other-${Date.now().toString(36)}`, label: "Other shared costs", amount: "", custom: true, customLabel: number > 1 ? `Other shared cost ${number}` : "" });
+      state.rows.push({ id: `other-${Date.now().toString(36)}`, label: "Other shared bills", amount: "", custom: true, customLabel: number > 1 ? `Other shared cost ${number}` : "" });
       renderCostRows();
       markDirty();
       const input = document.getElementById(`ces-cost-name-${state.rows[state.rows.length - 1].id}`);
@@ -559,8 +605,11 @@
     els.custom2 = document.getElementById("ces-custom-2");
     els.advanced = document.getElementById("ces-advanced");
     els.costRows = document.getElementById("ces-cost-rows");
+    els.addCost = document.querySelector("[data-action=\"add-cost-row\"]");
+    els.itemError = document.getElementById("ces-items-error");
     els.itemTotal = document.getElementById("ces-item-total");
     els.resultsSection = document.getElementById("comparison");
+    els.agreementSection = document.querySelector(".ces-agreement");
     els.resultSummary = document.getElementById("ces-result-summary");
     els.warnings = document.getElementById("ces-warnings");
     els.resultStatus = document.getElementById("ces-result-status");

@@ -109,6 +109,10 @@
   ],
   "content/content-registry.mjs": [
     [
+      "        {\n          label: \"Clarify repayment expectations\",\n          title: \"Clarify whether extra payments should be repaid\",\n          description: \"Discuss whether extra payments are gifts, support, or amounts you expect to repay, and agree on those expectations together.\",\n          href: \"/blog/i-pay-more-than-my-partner/\",\n",
+      "        {\n          label: \"Decide what counts\",\n          title: \"Decide which expenses belong in the balance\",\n          description: \"Use the guide when the disagreement is about what should count—not the contribution percentage.\",\n          href: \"/blog/i-pay-more-than-my-partner/\",\n"
+    ],
+    [
       "    tags: [\"personal-loan\", \"loan-repayment\", \"repayment-plan\", \"friends-and-family\", \"family-loan-tracker\", \"friend-loan-tracker\", \"loan-payment-history\", \"remaining-loan-balance\", \"partial-payment\", \"extra-payment\", \"loan-already-in-progress\", \"projected-payoff\", \"money-between-people\"],\n    updated: \"2026-12-01\",\n    status: \"live\",\n",
       "    tags: [\"personal-loan\", \"loan-repayment\", \"repayment-plan\", \"friends-and-family\", \"family-loan-tracker\", \"friend-loan-tracker\", \"loan-payment-history\", \"remaining-loan-balance\", \"partial-payment\", \"extra-payment\", \"loan-already-in-progress\", \"projected-payoff\", \"money-between-people\"],\n    updated: \"2026-10-27\",\n    status: \"live\",\n"
     ],

@@ -2755,9 +2755,9 @@ export const contentRegistry = [
           analyticsId: "couple_expense_split_method_apply_rule",
         },
         {
-          label: "Decide what counts",
-          title: "Decide which expenses belong in the balance",
-          description: "Use the guide when the disagreement is about what should count—not the contribution percentage.",
+          label: "Clarify repayment expectations",
+          title: "Clarify whether extra payments should be repaid",
+          description: "Discuss whether extra payments are gifts, support, or amounts you expect to repay, and agree on those expectations together.",
           href: "/blog/i-pay-more-than-my-partner/",
           type: "guide",
           intent: "choose_starting_point",

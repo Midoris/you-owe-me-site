@@ -1,5 +1,5 @@
 <!DOCTYPE HTML>
-<html lang="en">
+<html lang="en" class="couple-expense-split-document">
   <head>
     <title>Couple Expense Split Calculator: 50/50, Income, or Equal Leftover</title>
     <meta charset="utf-8" />
@@ -41,7 +41,7 @@
           "applicationCategory": "FinanceApplication",
           "operatingSystem": "Any",
           "url": "https://you-owe-me.com/tools/couple-expense-split-method-calculator/",
-          "description": "Compare 50/50, income-proportional, equal-leftover, and custom contributions before choosing a rule for shared monthly costs.",
+          "description": "Compare 50/50, income-proportional, equal-leftover, and custom contributions before choosing a rule for shared monthly bills.",
           "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
         },
         {
@@ -55,12 +55,12 @@
         {
           "@type": "FAQPage",
           "mainEntity": [
-            { "@type": "Question", "name": "Should we use gross income or take-home income?", "acceptedAnswer": { "@type": "Answer", "text": "Use monthly take-home income: the amount each person actually receives after tax and payroll deductions. Use the same definition and time period for both partners. If income varies, agree on an average or another repeatable number and record what period you used." } },
-            { "@type": "Question", "name": "What does equal-leftover mean?", "acceptedAnswer": { "@type": "Answer", "text": "Equal-leftover sets the shared-cost contributions so both partners would have the same amount remaining after shared costs and any adjustments they both agreed to include. It is a mathematical model, not a judgment about what is fair." } },
-            { "@type": "Question", "name": "Do personal debts or other obligations have to count?", "acceptedAnswer": { "@type": "Answer", "text": "No. The adjustment fields are optional. Include an amount only when both partners agree that it belongs in this comparison. The calculator cannot decide which personal commitments are more important or legitimate." } },
-            { "@type": "Question", "name": "What if one partner has no income?", "acceptedAnswer": { "@type": "Answer", "text": "You can enter 0 as take-home income. A 50/50 or custom result can still be calculated, but the percentage-of-income figure may be undefined when a person has no income. Income-proportional will assign the shared cost according to the incomes entered. Equal-leftover may be infeasible, depending on the shared cost and included adjustments." } },
+            { "@type": "Question", "name": "Should we use gross income or take-home pay?", "acceptedAnswer": { "@type": "Answer", "text": "Use monthly take-home pay: the amount each person actually receives after tax and payroll deductions. Use the same definition and time period for both partners. If income varies, agree on an average or another repeatable number and record what period you used." } },
+            { "@type": "Question", "name": "What does equal-leftover mean?", "acceptedAnswer": { "@type": "Answer", "text": "Equal-leftover sets the shared-cost contributions so both partners would have the same amount remaining after shared bills and any adjustments they both agreed to include. It is a mathematical model, not a judgment about what is fair." } },
+            { "@type": "Question", "name": "Do personal debts or other obligations have to count?", "acceptedAnswer": { "@type": "Answer", "text": "No. An adjustment is an optional amount you both agree to set aside. It affects money left and the equal-leftover result, but income-based shares still use the full take-home pay entered." } },
+            { "@type": "Question", "name": "What if one partner has no income?", "acceptedAnswer": { "@type": "Answer", "text": "You can enter 0 as take-home pay. A 50/50 or custom result can still be calculated, but the percentage-of-income figure may be undefined when a person has no income. Income-proportional will assign the shared cost according to the incomes entered. Equal-leftover may be infeasible, depending on the shared cost and included adjustments." } },
             { "@type": "Question", "name": "Is 50/50 unfair when incomes are different?", "acceptedAnswer": { "@type": "Answer", "text": "The calculator does not label 50/50 fair or unfair. It shows that 50/50 equalizes the dollar contribution, while the same amount may use a different percentage of each person’s income. The couple still has to decide which principle they want the arrangement to follow." } },
-            { "@type": "Question", "name": "When should we compare the methods again?", "acceptedAnswer": { "@type": "Answer", "text": "Review the method when an income changes meaningfully, shared costs rise or fall, caregiving or work circumstances change, or the current arrangement stops feeling sustainable to either partner." } },
+            { "@type": "Question", "name": "When should we compare the methods again?", "acceptedAnswer": { "@type": "Answer", "text": "Review the method when an income changes meaningfully, shared bills rise or fall, caregiving or work circumstances change, or the current arrangement stops feeling sustainable to either partner." } },
             { "@type": "Question", "name": "Does the calculator save or send our income?", "acceptedAnswer": { "@type": "Answer", "text": "The calculation runs in your browser. No account is required, and the income, expense, adjustment, name, and percentage values entered in the calculator are not sent through page analytics." } },
             { "@type": "Question", "name": "Is this financial, tax, legal, or relationship advice?", "acceptedAnswer": { "@type": "Answer", "text": "No. This is an educational comparison tool. It does not provide financial planning, tax, legal, lending, debt, benefits, accounting, or relationship advice, and it does not create an enforceable agreement." } }
           ]
@@ -77,9 +77,11 @@
     <noscript><link rel="stylesheet" href="../../assets/css/noscript.css" /></noscript>
     <link rel="stylesheet" href="../../styles/site-nav.css" />
     <link rel="stylesheet" href="../../styles/tools.css" />
-    <link rel="stylesheet" href="../../styles/couple-expense-split-method-calculator.css" />
+    <link rel="stylesheet" href="../../styles/couple-expense-split-method-calculator.css?v=editorial20261203-1" />
     <link rel="stylesheet" href="../../styles/best-next-step.css" />
     <link rel="stylesheet" href="/styles/app-language-support.css" />
+    <link rel="stylesheet" href="/styles/iphone-handoff.css?v=iphone-handoff-phase-d-20260914-1" />
+    <noscript><style>.couple-expense-split-method-calculator-page :is(#ces-calculator-form, .ces-agreement, [data-example]) { display: none !important; }</style></noscript>
   </head>
 
   <body class="is-preload tools-page couple-expense-split-method-calculator-page site-nav-page">
@@ -98,71 +100,77 @@
           <section class="lt-toolsHero ces-hero" aria-labelledby="page-title">
             <div class="lt-toolsHeroCopy">
               <p class="lt-eyebrow">Free couple expense calculator</p>
-              <header class="major"><h1 id="page-title">Compare 50/50, Income-Based, and Equal-Leftover Expense Splits</h1></header>
-              <p class="lt-heroBody">Enter both partners’ monthly take-home income and your shared monthly costs. See, side by side, what 50/50, income-proportional, equal-leftover, and your own custom split would ask each person to contribute—and how much each person would have left.</p>
-              <p class="ces-direct-answer">No method is automatically the fairest. A 50/50 split equalizes the dollar contribution. An income-proportional split equalizes the percentage of take-home income contributed. An equal-leftover split aims to leave both partners with the same amount after shared costs and any adjustments they both agreed to include.</p>
-              <p class="ces-clarifier">The calculator makes the trade-offs visible so you can choose together. It does not choose for you.</p>
+              <header class="major"><h1 id="page-title">Couple Expense Split Calculator</h1></header>
+              <p class="lt-heroBody">Compare 50/50, income-based, equal-leftover, and custom splits for your shared bills. Enter three monthly amounts to see what each partner would pay and have left.</p>
+              <p class="ces-direct-answer"><strong>50/50:</strong> equal dollar contributions. <strong>Income-based:</strong> the same percentage of take-home pay. <strong>Equal-leftover:</strong> the same money left after shared bills and agreed adjustments. <strong>Custom:</strong> percentages you choose.</p>
+              <p class="ces-clarifier">Choose the approach together; no method is automatically fairest.</p>
               <div class="lt-ctaRow">
-                <button type="button" class="lt-primaryCta ces-primary-button" data-action="scroll-calculator">Compare the methods</button>
+                <a href="#calculator" class="lt-primaryCta ces-primary-button" data-action="scroll-calculator">Compare the methods</a>
                 <a href="/tools/couple-shared-expense-balance-calculator/" class="lt-textCta">Already chose a rule? Calculate the actual balance</a>
               </div>
               <ul class="ces-trust" aria-label="Calculator privacy and access"><li>No account</li><li>Runs in your browser</li><li>No income data sent</li></ul>
               <p class="ces-hero-attribution">Free tool from <a href="/solutions/expense-tracker-for-couples/">You Owe Me</a>, the iPhone app for keeping shared expenses and running balances clear over time.</p>
             </div>
-            <div class="ces-hero-visual" aria-hidden="true"></div>
+            <figure class="ces-hero-visual"><img src="/images/tools/couple-expense-split-method-calculator/couple-expense-split-method-calculator-hero.webp" alt="Two partners comparing ways to split their shared monthly bills." width="1024" height="1280" loading="eager" fetchpriority="high" decoding="async" /></figure>
           </section>
 
           <section class="lt-toolsSection ces-calculator" id="calculator" aria-labelledby="calculator-title">
             <div class="ces-calculator-shell">
               <div class="ces-section-heading">
                 <p class="lt-sectionEyebrow">Browser calculator</p><h2 id="calculator-title" tabindex="-1">Compare the methods with your numbers</h2>
-                <p>Start with monthly take-home income and the shared costs you already agree belong in the calculation. You can get a useful comparison with only three numbers.</p>
-                <p class="ces-privacy-note">Your figures are calculated in this browser. No account is required.</p>
+                <p>Start with each partner’s monthly take-home pay and one total for shared bills. Use the same month and currency for all three amounts.</p>
+                <p class="ces-privacy-note">Your figures stay in this browser calculation. Reloading clears them. Copy a summary to keep the result.</p>
+                <noscript><p>The interactive calculator needs JavaScript. You can still read the <a href="#examples-title">worked examples</a>, compare the formulas, and select the example text manually.</p></noscript>
               </div>
 
               <form id="ces-calculator-form" novalidate>
                 <p id="ces-form-status" class="ces-form-status" aria-live="polite"></p>
-                <section class="ces-form-card" aria-labelledby="names-title">
-                  <div class="ces-step-heading"><p>1. Name the partners</p><span>Optional</span></div>
-                  <p id="ces-names-help">Names are optional. They are used only to make the comparison easier to read.</p>
-                  <div class="ces-two-column">
-                    <div class="ces-field"><label for="ces-partner-1">Partner 1 name</label><input id="ces-partner-1" maxlength="40" autocomplete="off" placeholder="Partner 1" aria-describedby="ces-names-help" /></div>
-                    <div class="ces-field"><label for="ces-partner-2">Partner 2 name</label><input id="ces-partner-2" maxlength="40" autocomplete="off" placeholder="Partner 2" aria-describedby="ces-names-help" /></div>
-                  </div>
-                </section>
 
                 <section class="ces-form-card" aria-labelledby="income-title">
-                  <div class="ces-step-heading"><p id="income-title">2. Add monthly take-home income</p></div>
-                  <p>Use the amount each person receives after tax and payroll deductions. Use the same time period and definition for both partners.</p>
+                  <div class="ces-step-heading"><p id="income-title">1. Add monthly take-home pay</p></div>
+                  <p>Use the pay each person receives after tax and payroll deductions. For variable pay, agree on a monthly average.</p>
                   <div class="ces-income-grid">
-                    <div class="ces-field"><label for="ces-income-1" data-partner-label="income-1">Partner 1 monthly take-home income</label><input id="ces-income-1" type="text" inputmode="decimal" autocomplete="off" placeholder="5,000" aria-describedby="ces-income-help ces-income-1-error" /><p id="ces-income-1-error" class="ces-validation"></p></div>
-                    <div class="ces-field"><label for="ces-income-2" data-partner-label="income-2">Partner 2 monthly take-home income</label><input id="ces-income-2" type="text" inputmode="decimal" autocomplete="off" placeholder="3,000" aria-describedby="ces-income-help ces-income-2-error" /><p id="ces-income-2-error" class="ces-validation"></p></div>
-                    <div class="ces-field ces-currency-field"><label for="ces-currency">Currency</label><select id="ces-currency" aria-describedby="ces-currency-help"><option value="$">$</option><option value="€">€</option><option value="£">£</option><option value="A$">A$</option><option value="C$">C$</option><option value="₹">₹</option><option value="IDR">IDR</option><option value="custom">Custom</option></select><input id="ces-currency-custom" maxlength="8" autocomplete="off" placeholder="Symbol" hidden /><p id="ces-currency-help" class="ces-helper">Choose a display currency.</p></div>
+                    <div class="ces-field"><label for="ces-income-1" data-partner-label="income-1">Partner 1 monthly take-home pay</label><input id="ces-income-1" type="text" inputmode="decimal" autocomplete="off" placeholder="5,000" aria-describedby="ces-income-help ces-income-1-error" /><p id="ces-income-1-error" class="ces-validation"></p></div>
+                    <div class="ces-field"><label for="ces-income-2" data-partner-label="income-2">Partner 2 monthly take-home pay</label><input id="ces-income-2" type="text" inputmode="decimal" autocomplete="off" placeholder="3,000" aria-describedby="ces-income-help ces-income-2-error" /><p id="ces-income-2-error" class="ces-validation"></p></div>
                   </div>
                   <p id="ces-income-help" class="ces-helper">Enter a monthly amount of 0 or more.</p>
                 </section>
 
                 <section class="ces-form-card" aria-labelledby="costs-title">
-                  <div class="ces-step-heading"><p id="costs-title">3. Add shared monthly costs</p></div>
-                  <p>Include only costs you both already agree are shared. This calculator compares how to split that total; it does not decide which expenses belong in it.</p>
-                  <p>If you have not decided which expenses belong in the shared layer yet, use the <a href="/blog/how-to-track-shared-expenses-without-a-joint-account/">guide to tracking shared expenses without a joint account</a> first.</p>
-                  <fieldset class="ces-mode-control"><legend>How do you want to enter shared costs?</legend><div class="ces-mode-options"><label><input type="radio" name="ces-cost-mode" value="total" checked /><span>Enter one total</span></label><label><input type="radio" name="ces-cost-mode" value="items" /><span>Build the total from expenses</span></label></div></fieldset>
+                  <div class="ces-step-heading"><p id="costs-title">2. Add your shared bills</p></div>
+                  <p>Include only bills you both agree to share, such as rent, utilities, and groceries.</p>
+                  <p>Need to decide which bills to include? Use the <a href="/blog/how-to-track-shared-expenses-without-a-joint-account/">guide to tracking shared expenses without a joint account</a>.</p>
                   <div data-cost-mode="total">
                     <div class="ces-field ces-total-field"><label for="ces-total-cost">Total shared monthly cost</label><input id="ces-total-cost" type="text" inputmode="decimal" autocomplete="off" placeholder="2,400" aria-describedby="ces-total-help ces-total-cost-error" /><p id="ces-total-help" class="ces-helper">Use the total you expect to share in one month.</p><p id="ces-total-cost-error" class="ces-validation"></p></div>
                   </div>
+                  <details class="ces-advanced ces-item-options"><summary>Optional: build the total from individual bills</summary><div class="ces-advanced-inner">
+                  <fieldset class="ces-mode-control"><legend>How do you want to enter shared bills?</legend><div class="ces-mode-options"><label><input type="radio" name="ces-cost-mode" value="total" checked /><span>Enter one total</span></label><label><input type="radio" name="ces-cost-mode" value="items" /><span>Build the total from expenses</span></label></div></fieldset>
                   <div data-cost-mode="items" hidden>
                     <p>Add only the monthly costs you both already treat as shared. The calculator will total them before comparing the methods.</p>
                     <div id="ces-cost-rows" class="ces-cost-rows"></div>
-                    <button type="button" class="ces-secondary-button" data-action="add-cost-row">Add another shared cost</button>
-                    <div class="ces-dynamic-total"><strong>Shared monthly cost total</strong><output id="ces-item-total">$0.00</output><p>This total is used for every comparison method.</p></div>
+                    <button type="button" class="ces-secondary-button" data-action="add-cost-row" aria-describedby="ces-items-error">Add another shared cost</button>
+                    <p id="ces-items-error" class="ces-validation"></p><div class="ces-dynamic-total"><strong>Shared monthly cost total</strong><output id="ces-item-total">$0.00</output><p>This total is used for every comparison method.</p></div>
                   </div>
+                  </div></details>
                 </section>
+
+                <details class="ces-advanced ces-partner-options">
+                  <summary id="names-title">Optional names and display currency</summary>
+                  <div class="ces-advanced-inner">
+                    <p id="ces-names-help">Names only make your results easier to read. The currency is a display label; no conversion is made.</p>
+                    <div class="ces-two-column">
+                      <div class="ces-field"><label for="ces-partner-1">Partner 1 name</label><input id="ces-partner-1" maxlength="40" autocomplete="off" placeholder="Partner 1" aria-describedby="ces-names-help" /></div>
+                      <div class="ces-field"><label for="ces-partner-2">Partner 2 name</label><input id="ces-partner-2" maxlength="40" autocomplete="off" placeholder="Partner 2" aria-describedby="ces-names-help" /></div>
+                    </div>
+                    <div class="ces-field ces-currency-field"><label for="ces-currency">Currency</label><select id="ces-currency" aria-describedby="ces-currency-help"><option value="$">$</option><option value="€">€</option><option value="£">£</option><option value="A$">A$</option><option value="C$">C$</option><option value="₹">₹</option><option value="IDR">IDR</option><option value="custom">Custom</option></select><label for="ces-currency-custom" class="sr-only">Custom currency symbol</label><input id="ces-currency-custom" maxlength="8" autocomplete="off" placeholder="Symbol" hidden /><p id="ces-currency-help" class="ces-helper">Choose a display currency.</p></div>
+                  </div>
+                </details>
 
                 <details class="ces-advanced" id="ces-advanced">
                   <summary>Optional agreed adjustments and custom split</summary>
                   <div class="ces-advanced-inner">
                     <p>Use these fields only when they help you compare an arrangement you both understand. The calculator cannot decide which personal commitments should count.</p>
-                    <h3>Agreed monthly adjustments</h3><p>An agreed adjustment is an amount both partners choose to consider before comparing what remains. Leave these at 0 unless you both agree to include them.</p>
+                    <h3>Agreed monthly adjustments</h3><p>An adjustment is money you both agree to set aside for one partner, such as a personal obligation. It is deducted when calculating money left and affects the equal-leftover split. It does not reduce the take-home pay used for income-based shares. Leave it at 0 unless you both agree to include it.</p>
                     <div class="ces-two-column">
                       <div class="ces-field"><label for="ces-adjustment-1" data-partner-label="adjustment-1">Partner 1 agreed monthly adjustment</label><input id="ces-adjustment-1" type="text" inputmode="decimal" autocomplete="off" value="0" placeholder="0" aria-describedby="ces-adjustment-1-help ces-adjustment-1-error" /><p id="ces-adjustment-1-help" class="ces-helper">Leave at 0 unless both partners agree to include an amount.</p><p id="ces-adjustment-1-error" class="ces-validation"></p></div>
                       <div class="ces-field"><label for="ces-adjustment-2" data-partner-label="adjustment-2">Partner 2 agreed monthly adjustment</label><input id="ces-adjustment-2" type="text" inputmode="decimal" autocomplete="off" value="0" placeholder="0" aria-describedby="ces-adjustment-2-help ces-adjustment-2-error" /><p id="ces-adjustment-2-help" class="ces-helper">Leave at 0 unless both partners agree to include an amount.</p><p id="ces-adjustment-2-error" class="ces-validation"></p></div>
@@ -181,34 +189,64 @@
           </section>
 
           <section class="lt-toolsSection ces-results-section" id="comparison" aria-labelledby="comparison-title" hidden>
-            <div class="ces-section-heading"><p class="lt-sectionEyebrow">Contribution comparison</p><h2 id="comparison-title">What each method would mean</h2><p>The same shared cost can create very different contribution amounts, income pressure, and money left. Compare all of those outcomes before selecting a working method.</p><p id="ces-result-summary" class="ces-result-summary"></p></div>
+            <div class="ces-section-heading"><p class="lt-sectionEyebrow">Contribution comparison</p><h2 id="comparison-title">What each method would mean</h2><p>Compare three measures: <strong>contribution</strong> is what each person pays toward shared bills; <strong>share of take-home pay</strong> is that payment as a percentage of their pay; <strong>money left</strong> is pay minus the contribution and any agreed adjustment. Choose a working method, then copy it below.</p><p id="ces-result-summary" class="ces-result-summary"></p></div>
             <div id="ces-warnings" class="ces-warnings"></div><p id="ces-result-status" class="sr-only" aria-live="polite"></p>
             <div id="ces-method-grid" class="ces-method-grid"></div>
           </section>
 
+          <section class="lt-toolsSection ces-agreement" aria-labelledby="agreement-title" hidden>
+            <p class="lt-sectionEyebrow">Practical note</p><h2 id="agreement-title" tabindex="-1">Copy your chosen method</h2><p>Copy the comparison, or choose a method above and record which bills it covers and when you will review it. This note is for your own use and is not a legal contract.</p>
+            <div class="ces-agreement-grid"><div class="ces-field"><label for="ces-shared-note">What counts as shared?</label><input id="ces-shared-note" maxlength="200" autocomplete="off" placeholder="Rent, utilities and groceries" aria-describedby="ces-shared-note-help" /><p id="ces-shared-note-help" class="ces-helper">Use a short description of the costs included in this comparison.</p></div><div class="ces-field"><label for="ces-review-date">Review date</label><input id="ces-review-date" type="date" autocomplete="off" aria-describedby="ces-review-date-help" /><p id="ces-review-date-help" class="ces-helper">Optional. Choose a date to revisit the method.</p></div><div class="ces-field"><label for="ces-review-trigger">Review trigger</label><input id="ces-review-trigger" maxlength="200" autocomplete="off" placeholder="Income or rent changes" aria-describedby="ces-review-trigger-help" /><p id="ces-review-trigger-help" class="ces-helper">Optional. Add a change that should prompt a new conversation.</p></div></div>
+            <div class="ces-copy-actions"><button type="button" class="ces-secondary-button" data-action="copy-comparison">Copy our comparison</button><button type="button" class="ces-primary-button" data-action="copy-working" disabled>Copy our chosen method</button><p id="ces-copy-helper" class="ces-helper">Select a working method to copy a chosen-method summary.</p><p id="ces-copy-status" class="ces-copy-status" aria-live="polite"></p></div>
+            <details class="ces-copy-fallback"><summary>Review or manually copy the summary</summary><label for="ces-copy-output">Generated comparison text</label><textarea id="ces-copy-output" readonly aria-label="Generated comparison text">Generate a comparison to create a selectable summary.</textarea></details>
+          </section>
+
+          <section class="lt-toolsSection ces-examples" aria-labelledby="examples-title">
+            <p class="lt-sectionEyebrow">Worked examples</p><h2 id="examples-title">Two fictional examples</h2><p>These fictional couples use no agreed adjustments. Each table shows contributions, the share of take-home pay, and money left.</p>
+            <article class="ces-example"><div><h3>Similar incomes: the methods stay relatively close</h3><p>Alex brings home $4,200 a month, Sam brings home $3,800, and their shared monthly bills are $2,000.</p></div><button type="button" class="ces-secondary-button" data-example="similar">Load this example</button>
+              <div class="ces-responsive-table" role="region" tabindex="0" aria-label="Similar incomes example"><table><thead><tr><th>Method</th><th>Alex</th><th>Sam</th></tr></thead><tbody><tr><th scope="row">50/50</th><td data-label="Alex">Contributes: $1,000<br />Share of income: 23.8%<br />Has left: $3,200</td><td data-label="Sam">Contributes: $1,000<br />Share of income: 26.3%<br />Has left: $2,800</td></tr><tr><th scope="row">Income-proportional</th><td data-label="Alex">Contributes: $1,050<br />Share of income: 25.0%<br />Has left: $3,150</td><td data-label="Sam">Contributes: $950<br />Share of income: 25.0%<br />Has left: $2,850</td></tr><tr><th scope="row">Equal-leftover</th><td data-label="Alex">Contributes: $1,200<br />Share of income: 28.6%<br />Has left: $3,000</td><td data-label="Sam">Contributes: $800<br />Share of income: 21.1%<br />Has left: $3,000</td></tr></tbody></table></div>
+              <p>The methods do not produce the same result, but the differences are relatively contained. The useful question is still which outcome the couple wants their rule to equalize.</p>
+            </article>
+            <article class="ces-example"><div><h3>Different incomes: equal-leftover may not be feasible</h3><p>Alex brings home $6,000 a month, Sam brings home $2,500, and their shared monthly bills are $3,000.</p></div><button type="button" class="ces-secondary-button" data-example="different">Load this example</button>
+              <div class="ces-responsive-table" role="region" tabindex="0" aria-label="Different incomes example"><table><thead><tr><th>Method</th><th>Alex</th><th>Sam</th></tr></thead><tbody><tr><th scope="row">50/50</th><td data-label="Alex">Contributes: $1,500<br />Share of income: 25.0%<br />Has left: $4,500</td><td data-label="Sam">Contributes: $1,500<br />Share of income: 60.0%<br />Has left: $1,000</td></tr><tr><th scope="row">Income-proportional</th><td data-label="Alex">Contributes: $2,117.65<br />Share of income: 35.3%<br />Has left: $3,882.35</td><td data-label="Sam">Contributes: $882.35<br />Share of income: 35.3%<br />Has left: $1,617.65</td></tr><tr><th scope="row">Equal-leftover</th><td colspan="2" data-label="Status">Status: Not feasible under these inputs</td></tr></tbody></table></div>
+              <p>Equal-leftover would require Alex to contribute $3,250 and Sam to contribute -$250. The calculator disallows negative contributions, so it marks this method as not feasible. Even if Alex covers all $3,000 and Sam contributes $0, they would still have $3,000 and $2,500 left.</p><p>An infeasible result is useful information. It shows that equal remaining money cannot always be produced only by changing who contributes to the shared cost.</p>
+            </article>
+          </section>
+
           <section class="lt-toolsSection ces-framework" aria-labelledby="framework-title">
             <p class="lt-sectionEyebrow">Method framework</p><h2 id="framework-title">What each method is designed to equalize</h2><p>Each method answers a different version of “equal.” The formula can show the result, but it cannot decide which goal fits your relationship.</p>
-            <div class="ces-responsive-table" role="region" aria-label="Expense split method framework">
+            <div class="ces-responsive-table" role="region" tabindex="0" aria-label="Expense split method framework">
               <table><thead><tr><th>Method</th><th>What it equalizes</th><th>How it is calculated</th><th>Keep in mind</th></tr></thead><tbody>
                 <tr><th scope="row">50/50</th><td data-label="What it equalizes">The dollar contribution</td><td data-label="How it is calculated">Shared monthly cost ÷ 2</td><td data-label="Keep in mind">The same dollar amount can use very different percentages of each partner’s income.</td></tr>
-                <tr><th scope="row">Income-proportional</th><td data-label="What it equalizes">The percentage of take-home income contributed</td><td data-label="How it is calculated">Shared monthly cost × one partner’s income ÷ combined income</td><td data-label="Keep in mind">It does not decide whether personal obligations, unpaid work, or other non-cash contributions should affect the agreement.</td></tr>
-                <tr><th scope="row">Equal-leftover</th><td data-label="What it equalizes">The money remaining after shared costs and agreed adjustments</td><td data-label="How it is calculated">The contributions are solved so both remaining amounts would match.</td><td data-label="Keep in mind">It can be impossible through non-negative shared-cost contributions alone. It is a mathematical model, not a fairness verdict.</td></tr>
-                <tr><th scope="row">Custom</th><td data-label="What it equalizes">Whatever principle your agreed percentages represent</td><td data-label="How it is calculated">Shared monthly cost × each agreed percentage</td><td data-label="Keep in mind">The value comes from a clear agreement and review point, not from the formula itself.</td></tr>
+                <tr><th scope="row">Income-proportional</th><td data-label="What it equalizes">The percentage of take-home pay contributed</td><td data-label="How it is calculated">Shared monthly cost × one partner’s income ÷ combined income</td><td data-label="Keep in mind">It does not decide whether personal obligations, unpaid work, or other non-cash contributions should affect the agreement.</td></tr>
+                <tr><th scope="row">Equal-leftover</th><td data-label="What it equalizes">The money remaining after shared bills and agreed adjustments</td><td data-label="How it is calculated">The contributions are solved so both remaining amounts would match.</td><td data-label="Keep in mind">It can be impossible through non-negative shared-cost contributions alone. It is a mathematical model, not a fairness verdict.</td></tr>
+                <tr><th scope="row">Custom</th><td data-label="What it equalizes">Uses the percentages you choose</td><td data-label="How it is calculated">Shared monthly cost × each agreed percentage</td><td data-label="Keep in mind">The value comes from a clear agreement and review point, not from the formula itself.</td></tr>
               </tbody></table>
             </div>
           </section>
 
           <section class="lt-toolsSection ces-decision" aria-labelledby="decision-title">
-            <p class="lt-sectionEyebrow">Decision framework</p><h2 id="decision-title">Choose together, not by score</h2><p>The numbers can clarify the consequences. They cannot decide which personal commitments should count, how unpaid care should be valued, or what arrangement feels sustainable and safe for both people.</p>
+            <p class="lt-sectionEyebrow">Decision framework</p><h2 id="decision-title">Discuss the rule together</h2><p>The numbers can clarify the consequences. They cannot decide which personal commitments should count, how unpaid care should be valued, or what arrangement feels sustainable and safe for both people.</p>
             <div class="ces-checklist"><h3>Before choosing a working method, ask:</h3><ol><li>What are we trying to make equal: dollars contributed, percentage of income, money left, or something else?</li><li>Which costs do we both agree are shared?</li><li>Can each person meet the contribution without losing access to necessities or independent money?</li><li>What change should trigger a review—income, rent, caregiving, health, or another major shift?</li></ol></div>
             <div class="ces-callout-grid"><aside><h3>What the calculator cannot measure</h3><p>Money alone does not capture unpaid care, household work, disability, career sacrifices, financial risk, or power differences. Include those realities in the conversation without pretending the calculator can assign them an objective price.</p></aside><aside><h3>The decision should be voluntary</h3><p>A shared-cost method should not be used to control access to money, pressure someone to surrender income, or make it unsafe to disagree. If money decisions involve fear, threats, surveillance, or control, a calculator is not the right solution. Consider seeking confidential local support.</p></aside></div>
           </section>
 
-          <section class="lt-toolsSection ces-agreement" aria-labelledby="agreement-title">
-            <p class="lt-sectionEyebrow">Practical note</p><h2 id="agreement-title">Save a working agreement</h2><p>Copy the full comparison while you are still deciding, or select a working method and save a short record of what you agreed. This is a practical note, not a legal contract.</p>
-            <div class="ces-agreement-grid"><div class="ces-field"><label for="ces-shared-note">What counts as shared?</label><input id="ces-shared-note" maxlength="200" autocomplete="off" placeholder="Rent, utilities and groceries" aria-describedby="ces-shared-note-help" /><p id="ces-shared-note-help" class="ces-helper">Use a short description of the costs included in this comparison.</p></div><div class="ces-field"><label for="ces-review-date">Review date</label><input id="ces-review-date" type="date" autocomplete="off" aria-describedby="ces-review-date-help" /><p id="ces-review-date-help" class="ces-helper">Optional. Choose a date to revisit the method.</p></div><div class="ces-field"><label for="ces-review-trigger">Review trigger</label><input id="ces-review-trigger" maxlength="200" autocomplete="off" placeholder="Income or rent changes" aria-describedby="ces-review-trigger-help" /><p id="ces-review-trigger-help" class="ces-helper">Optional. Add a change that should prompt a new conversation.</p></div></div>
-            <div class="ces-copy-actions"><button type="button" class="ces-secondary-button" data-action="copy-comparison">Copy our comparison</button><button type="button" class="ces-primary-button" data-action="copy-working" disabled>Copy our chosen method</button><p id="ces-copy-helper" class="ces-helper">Select a working method to copy a chosen-method summary.</p><p id="ces-copy-status" class="ces-copy-status" aria-live="polite"></p></div>
-            <div class="ces-copy-fallback"><label for="ces-copy-output">Generated comparison text</label><textarea id="ces-copy-output" readonly aria-label="Generated comparison text">Generate a comparison to create a selectable summary.</textarea></div>
+          <section class="lt-toolsSection ces-faq" aria-labelledby="faq-title"><p class="lt-sectionEyebrow">FAQ</p><h2 id="faq-title">Frequently asked questions</h2><div class="ces-faq-list">
+            <details><summary>Should we use gross income or take-home pay?</summary><p>Use monthly take-home pay: the amount each person actually receives after tax and payroll deductions. Use the same definition and time period for both partners. If income varies, agree on an average or another repeatable number and record what period you used.</p></details>
+            <details><summary>What does equal-leftover mean?</summary><p>Equal-leftover sets the shared-cost contributions so both partners would have the same amount remaining after shared bills and any adjustments they both agreed to include. It is a mathematical model, not a judgment about what is fair.</p></details>
+            <details><summary>Do personal debts or other obligations have to count?</summary><p>No. An adjustment is an optional amount you both agree to set aside. It affects money left and the equal-leftover result, but income-based shares still use the full take-home pay entered.</p></details>
+            <details><summary>What if one partner has no income?</summary><p>You can enter 0 as take-home pay. A 50/50 or custom result can still be calculated, but the percentage-of-income figure may be undefined when a person has no income. Income-proportional will assign the shared cost according to the incomes entered. Equal-leftover may be infeasible, depending on the shared cost and included adjustments.</p></details>
+            <details><summary>Is 50/50 unfair when incomes are different?</summary><p>The calculator does not label 50/50 fair or unfair. It shows that 50/50 equalizes the dollar contribution, while the same amount may use a different percentage of each person’s income. The couple still has to decide which principle they want the arrangement to follow.</p></details>
+            <details><summary>When should we compare the methods again?</summary><p>Review the method when an income changes meaningfully, shared bills rise or fall, caregiving or work circumstances change, or the current arrangement stops feeling sustainable to either partner.</p></details>
+            <details><summary>Does the calculator save or send our income?</summary><p>The calculation runs in your browser. No account is required, and the income, expense, adjustment, name, and percentage values entered in the calculator are not sent through page analytics.</p></details>
+            <details><summary>Is this financial, tax, legal, or relationship advice?</summary><p>No. This is an educational comparison tool. It does not provide financial planning, tax, legal, lending, debt, benefits, accounting, or relationship advice, and it does not create an enforceable agreement.</p></details>
+          </div></section>
+
+          <section class="lt-toolsSection ces-handoff" aria-labelledby="handoff-title">
+            <p class="lt-sectionEyebrow">After the bills are paid</p><h2 id="handoff-title">Apply your rule to actual payments</h2>
+            <p>A contribution rule sets what each person is expected to cover. Actual payments can differ. In the first fictional example, an income-based split of $2,000 gives Alex a $1,050 share and Sam a $950 share.</p>
+            <div class="ces-responsive-table" role="region" tabindex="0" aria-label="Expected shares compared with actual payments"><table><thead><tr><th>Partner</th><th>Expected share</th><th>Actually paid</th><th>Difference</th></tr></thead><tbody><tr><th scope="row">Alex</th><td data-label="Expected share">$1,050</td><td data-label="Actually paid">$1,400</td><td data-label="Difference">$350 above share</td></tr><tr><th scope="row">Sam</th><td data-label="Expected share">$950</td><td data-label="Actually paid">$600</td><td data-label="Difference">$350 below share</td></tr></tbody></table></div>
+            <p><strong>Sam pays Alex $350</strong> to bring both payments in line with the agreed shares, assuming there were no earlier balances or transfers.</p>
           </section>
 
           <div class="ces-next-steps">
@@ -225,9 +263,9 @@
       <span>Use the Couple Shared Expense Balance Calculator after bills have been paid to see who covered more or less than your chosen rule.</span>
     </a>
     <a class="best-next-step__card" href="/blog/i-pay-more-than-my-partner/" data-module="best-next-step" data-track-event="best_next_step_click" data-track-location="tools_couple_expense_split_method_calculator_best_next_step_2" data-source-page="tools_couple_expense_split_method_calculator" data-source-cluster="couples" data-destination-cluster="couples" data-step-type="guide" data-step-intent="choose_starting_point" data-step-destination="/blog/i-pay-more-than-my-partner/" data-step-position="2" data-module-variant="tool" data-module-template="custom" data-step-analytics-id="couple_expense_split_method_decide_counts">
-      <span class="best-next-step__label">Decide what counts</span>
-      <strong>Decide which expenses belong in the balance</strong>
-      <span>Use the guide when the disagreement is about what should count—not the contribution percentage.</span>
+      <span class="best-next-step__label">Clarify repayment expectations</span>
+      <strong>Clarify whether extra payments should be repaid</strong>
+      <span>Discuss whether extra payments are gifts, support, or amounts you expect to repay, and agree on those expectations together.</span>
     </a>
     <a class="best-next-step__card" href="/blog/how-to-split-expenses-in-a-relationship-without-fighting/" data-module="best-next-step" data-track-event="best_next_step_click" data-track-location="tools_couple_expense_split_method_calculator_best_next_step_3" data-source-page="tools_couple_expense_split_method_calculator" data-source-cluster="couples" data-destination-cluster="couples" data-step-type="guide" data-step-intent="choose_starting_point" data-step-destination="/blog/how-to-split-expenses-in-a-relationship-without-fighting/" data-step-position="3" data-module-variant="tool" data-module-template="custom" data-step-analytics-id="couple_expense_split_method_talk">
       <span class="best-next-step__label">Talk about it</span>
@@ -245,44 +283,31 @@
           </div>
 
           <section class="lt-toolsSection ces-product" aria-labelledby="enough-title">
-            <p class="lt-sectionEyebrow">Next stage</p><h2 id="enough-title">When this calculator is enough</h2><p>This calculator may be all you need when you are choosing a stable monthly rule, the shared-cost total is easy to understand, and both partners can follow the agreement without keeping a running balance.</p>
-            <div class="ces-product-grid"><div><h3>Use the balance calculator after payments happen</h3><p>A contribution rule describes what each person is expected to cover. Real spending can still be uneven: one partner may pay rent, the other may pay groceries, and transfers may happen later. Use the Couple Shared Expense Balance Calculator to compare actual payments with the rule you chose.</p><a href="/tools/couple-shared-expense-balance-calculator/" class="lt-textCta">Apply the rule to actual expenses</a></div></div>
-            <aside class="ces-app-card lt-roomyCard"><p class="lt-sectionEyebrow">When shared spending continues</p><h3 class="lt-cardHeadingGap">Keep the agreed rule and the real balance clear over time</h3><p>This calculator helps you agree on the method. You Owe Me helps you record what each partner actually paid, partial settle-ups, recurring costs, and the current balance without turning every expense into a new conversation.</p><p class="ces-product-supporting">One running balance · Recurring costs · Repayment history</p><div data-app-language-support-anchor hidden></div><div class="lt-ctaRow ces-app-card-actions"><a href="https://apps.apple.com/us/app/loan-tracker-you-owe-me/id1147058670?ppid=8e720a01-7489-4044-9f6a-0080793442a0&amp;pt=117888502&amp;ct=website_cta&amp;mt=8" class="ces-app-store-badge" data-track-location="couple_expense_split_method_calculator_product_bridge_cta"><img src="https://tools.applemediaservices.com/api/badges/download-on-the-app-store/black/en-us?size=250x83" alt="Download You Owe Me on the App Store" /></a><a href="/solutions/expense-tracker-for-couples/" class="lt-textCta">See how couples use You Owe Me</a></div></aside>
+            <p class="lt-sectionEyebrow">Keep a record</p><h2 id="enough-title">Keep your shared spending clear over time</h2>
+            <p>The calculator may be enough for a stable monthly rule. If bills, repayments, or recurring costs keep changing, You Owe Me can help you keep one running balance.</p>
+            <aside class="ces-app-card lt-roomyCard">
+              <h3 class="lt-cardHeadingGap">Record what each partner actually paid</h3>
+              <p>Track shared bills, partial repayments, and your history together.</p>
+              <p class="ces-product-supporting">For iPhone and iPad. Free with in-app purchases. Enter expenses separately in the app; this calculation does not transfer. Payments happen separately.</p>
+              <div data-app-language-support-anchor hidden></div>
+              <div class="lt-ctaRow ces-app-card-actions"><a href="https://apps.apple.com/us/app/loan-tracker-you-owe-me/id1147058670?ppid=8e720a01-7489-4044-9f6a-0080793442a0&amp;pt=117888502&amp;ct=website_cta&amp;mt=8" class="ces-app-store-badge" id="couple-method-primary-download" data-iphone-handoff-replaceable data-track-location="couple_expense_split_method_calculator_product_bridge_cta"><img src="https://tools.applemediaservices.com/api/badges/download-on-the-app-store/black/en-us?size=250x83" alt="Download You Owe Me on the App Store" width="250" height="83" /></a></div>
+              <section class="iphone-handoff" data-iphone-handoff data-iphone-handoff-mode="visible" data-cta-location="couple_expense_split_method_calculator_product_bridge_cta" data-iphone-handoff-replaces="couple-method-primary-download" aria-label="Get You Owe Me on iPhone" hidden>
+                <div class="iphone-handoff__visible-layout"><div class="iphone-handoff__visible-copy"><p class="iphone-handoff__instruction" data-iphone-handoff-instruction>Scan with your iPhone camera to get You Owe Me.</p><a class="iphone-handoff__fallback" href="https://apps.apple.com/us/app/loan-tracker-you-owe-me/id1147058670?ppid=8e720a01-7489-4044-9f6a-0080793442a0&amp;pt=117888502&amp;ct=website_cta&amp;mt=8">View app details on the App Store</a></div><img class="iphone-handoff__qr" data-iphone-handoff-qr src="/images/shared/iphone-handoff/couple-balance.png" width="472" height="472" alt="QR code to open You Owe Me on the App Store." loading="eager" /></div>
+              </section>
+            </aside>
           </section>
 
-          <section class="lt-toolsSection ces-examples" aria-labelledby="examples-title">
-            <p class="lt-sectionEyebrow">Worked examples</p><h2 id="examples-title">Two examples</h2><p>The methods can look similar when incomes are close and very different when incomes are far apart. These examples use no agreed adjustments.</p>
-            <article class="ces-example"><div><h3>Similar incomes: the methods stay relatively close</h3><p>Alex brings home $4,200 a month, Sam brings home $3,800, and their shared monthly costs are $2,000.</p></div><button type="button" class="ces-secondary-button" data-example="similar">Try this example</button>
-              <div class="ces-responsive-table" role="region" aria-label="Similar incomes example"><table><thead><tr><th>Method</th><th>Alex</th><th>Sam</th></tr></thead><tbody><tr><th scope="row">50/50</th><td data-label="Alex">Contributes: $1,000<br />Share of income: 23.8%<br />Has left: $3,200</td><td data-label="Sam">Contributes: $1,000<br />Share of income: 26.3%<br />Has left: $2,800</td></tr><tr><th scope="row">Income-proportional</th><td data-label="Alex">Contributes: $1,050<br />Share of income: 25.0%<br />Has left: $3,150</td><td data-label="Sam">Contributes: $950<br />Share of income: 25.0%<br />Has left: $2,850</td></tr><tr><th scope="row">Equal-leftover</th><td data-label="Alex">Contributes: $1,200<br />Share of income: 28.6%<br />Has left: $3,000</td><td data-label="Sam">Contributes: $800<br />Share of income: 21.1%<br />Has left: $3,000</td></tr></tbody></table></div>
-              <p>The methods do not produce the same result, but the differences are relatively contained. The useful question is still which outcome the couple wants their rule to equalize.</p>
-            </article>
-            <article class="ces-example"><div><h3>Different incomes: equal-leftover may not be feasible</h3><p>Alex brings home $6,000 a month, Sam brings home $2,500, and their shared monthly costs are $3,000.</p></div><button type="button" class="ces-secondary-button" data-example="different">Try this example</button>
-              <div class="ces-responsive-table" role="region" aria-label="Different incomes example"><table><thead><tr><th>Method</th><th>Alex</th><th>Sam</th></tr></thead><tbody><tr><th scope="row">50/50</th><td data-label="Alex">Contributes: $1,500<br />Share of income: 25.0%<br />Has left: $4,500</td><td data-label="Sam">Contributes: $1,500<br />Share of income: 60.0%<br />Has left: $1,000</td></tr><tr><th scope="row">Income-proportional</th><td data-label="Alex">Contributes: $2,117.65<br />Share of income: 35.3%<br />Has left: $3,882.35</td><td data-label="Sam">Contributes: $882.35<br />Share of income: 35.3%<br />Has left: $1,617.65</td></tr><tr><th scope="row">Equal-leftover</th><td colspan="2" data-label="Status">Status: Not feasible under these inputs</td></tr></tbody></table></div>
-              <p>Equal-leftover would require Alex to contribute $3,250 and Sam to contribute -$250. Because a shared-cost contribution cannot be negative, the calculator must mark this method as not feasible. Even if Alex covers all $3,000 and Sam contributes $0, they would still have $3,000 and $2,500 left.</p><p>An infeasible result is useful information. It shows that equal remaining money cannot always be produced only by changing who contributes to the shared cost.</p>
-            </article>
-          </section>
-
-          <section class="lt-toolsSection ces-faq" aria-labelledby="faq-title"><p class="lt-sectionEyebrow">FAQ</p><h2 id="faq-title">Frequently asked questions</h2><div class="ces-faq-list">
-            <details open><summary>Should we use gross income or take-home income?</summary><p>Use monthly take-home income: the amount each person actually receives after tax and payroll deductions. Use the same definition and time period for both partners. If income varies, agree on an average or another repeatable number and record what period you used.</p></details>
-            <details open><summary>What does equal-leftover mean?</summary><p>Equal-leftover sets the shared-cost contributions so both partners would have the same amount remaining after shared costs and any adjustments they both agreed to include. It is a mathematical model, not a judgment about what is fair.</p></details>
-            <details open><summary>Do personal debts or other obligations have to count?</summary><p>No. The adjustment fields are optional. Include an amount only when both partners agree that it belongs in this comparison. The calculator cannot decide which personal commitments are more important or legitimate.</p></details>
-            <details open><summary>What if one partner has no income?</summary><p>You can enter 0 as take-home income. A 50/50 or custom result can still be calculated, but the percentage-of-income figure may be undefined when a person has no income. Income-proportional will assign the shared cost according to the incomes entered. Equal-leftover may be infeasible, depending on the shared cost and included adjustments.</p></details>
-            <details open><summary>Is 50/50 unfair when incomes are different?</summary><p>The calculator does not label 50/50 fair or unfair. It shows that 50/50 equalizes the dollar contribution, while the same amount may use a different percentage of each person’s income. The couple still has to decide which principle they want the arrangement to follow.</p></details>
-            <details open><summary>When should we compare the methods again?</summary><p>Review the method when an income changes meaningfully, shared costs rise or fall, caregiving or work circumstances change, or the current arrangement stops feeling sustainable to either partner.</p></details>
-            <details open><summary>Does the calculator save or send our income?</summary><p>The calculation runs in your browser. No account is required, and the income, expense, adjustment, name, and percentage values entered in the calculator must not be sent through page analytics.</p></details>
-            <details open><summary>Is this financial, tax, legal, or relationship advice?</summary><p>No. This is an educational comparison tool. It does not provide financial planning, tax, legal, lending, debt, benefits, accounting, or relationship advice, and it does not create an enforceable agreement.</p></details>
-          </div></section>
-
-          <aside class="ces-scope-card"><p class="lt-sectionEyebrow">Scope of this calculator</p><p>This calculator compares an agreed way to divide shared monthly costs between two people. It does not determine legal responsibility for rent, mortgages, debts, taxes, support payments, jointly owned property, or other formal obligations.</p><a href="/privacy-and-data/" class="lt-textCta">Read how You Owe Me handles privacy and data →</a></aside>
+          <aside class="ces-scope-card"><p class="lt-sectionEyebrow">Scope of this calculator</p><p>This calculator compares an agreed way to divide shared monthly bills between two people. It does not determine legal responsibility for rent, mortgages, debts, taxes, support payments, jointly owned property, or other formal obligations.</p><a href="/privacy-and-data/" class="lt-textCta">Read how You Owe Me handles privacy and data →</a></aside>
         </article>
       </div>
       <div id="copyright"><ul><li>&copy; 2026 Ievgenii Iablonskyi</li><li><a href="/solutions/">Solutions</a></li><li><a href="/features/">Features</a></li><li><a href="/reviews/">Reviews</a></li><li><a href="/tools/">Tools</a></li><li><a href="/compare/">Compare</a></li><li><a href="/blog/">Blog</a></li><li><a href="/privacy-and-data/">Privacy &amp; Data</a></li></ul></div>
     </div>
     <script src="../../scripts/sales.js?v=kohome20261106"></script>
     <script src="../../scripts/couple-expense-split-method-model.js"></script>
-    <script src="../../scripts/couple-expense-split-method-calculator.js"></script>
+    <script src="../../scripts/couple-expense-split-method-calculator.js?v=editorial20261203-1"></script>
     <script type="module" src="../../scripts/analytics.js?v=komoney20261106"></script>
     <script src="../../assets/js/jquery.min.js"></script><script src="../../assets/js/jquery.scrollex.min.js"></script><script src="../../assets/js/jquery.scrolly.min.js"></script><script src="../../assets/js/browser.min.js"></script><script src="../../assets/js/breakpoints.min.js"></script><script src="../../assets/js/util.js"></script><script src="../../assets/js/main.js?v=kohome20261106"></script>
     <script src="/scripts/app-language-support.js?v=kohome20261106"></script>
+    <script type="module" src="/scripts/iphone-handoff.mjs?v=iphone-handoff-phase-d-20260914-1"></script>
   </body>
 </html>

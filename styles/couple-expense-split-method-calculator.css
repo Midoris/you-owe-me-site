@@ -43,7 +43,25 @@ body.couple-expense-split-method-calculator-page article.post.featured {
 }
 
 .ces-hero-visual {
-  display: none;
+  display: block;
+  margin: 1.5rem 0 0;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  border-radius: 22px;
+  background: rgba(255, 255, 255, 0.74);
+  box-shadow: 0 18px 38px rgba(15, 23, 42, 0.1);
+  overflow: hidden;
+}
+
+.ces-hero-visual img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.ces-hero h1 {
+  max-width: 18ch;
+  font-size: clamp(2rem, 4vw, 3.4rem) !important;
+  text-wrap: balance;
 }
 
 .ces-hero .lt-eyebrow,
@@ -137,7 +155,8 @@ body.couple-expense-split-method-calculator-page article.post.featured {
   text-decoration: underline;
 }
 
-.ces-primary-button:disabled {
+.ces-primary-button:disabled,
+.ces-secondary-button:disabled {
   cursor: not-allowed;
   opacity: 0.55;
 }
@@ -1114,7 +1133,8 @@ body.couple-expense-split-method-calculator-page article.post.featured {
     justify-self: end;
     border: 1px solid rgba(15, 23, 42, 0.08);
     border-radius: 22px;
-    background: rgba(255, 255, 255, 0.74) url("../images/tools/couple-expense-split-method-calculator/couple-expense-split-method-calculator-hero.webp") center / cover no-repeat;
+    margin: 0;
+    background: rgba(255, 255, 255, 0.74);
     box-shadow: 0 18px 38px rgba(15, 23, 42, 0.1);
   }
 }
@@ -1180,3 +1200,37 @@ body.couple-expense-split-method-calculator-page article.post.featured {
   .ces-secondary-button,
   .ces-text-button { transition: none; }
 }
+
+/* Keep optional setup secondary to the three amounts used by every method. */
+.ces-income-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.ces-partner-options .ces-currency-field { margin-top: 1rem; max-width: 16rem; }
+.ces-item-options { margin-top: 1rem; }
+.ces-handoff { margin-top: clamp(2.2rem, 5vw, 4.2rem); }
+.ces-handoff > p { margin-top: 1rem; }
+.ces-handoff .ces-responsive-table { margin-top: 1.25rem; }
+.ces-responsive-table:focus-visible,
+.ces-faq summary:focus-visible,
+.ces-agreement textarea:focus-visible {
+  outline: 3px solid rgba(53, 84, 40, 0.32);
+  outline-offset: 3px;
+}
+.ces-app-card .iphone-handoff { margin-top: 1rem; }
+@media (max-width: 899px) {
+  .ces-hero-visual { max-width: 25rem; }
+  .ces-hero-visual img { max-height: 21rem; object-fit: cover; object-position: center; }
+}
+@media (max-width: 736px) {
+  .ces-income-grid { grid-template-columns: 1fr; }
+  .ces-partner-options .ces-currency-field { max-width: none; }
+}
+
+/* Override the legacy shell floor, including narrow viewports with a scrollbar. */
+html.couple-expense-split-document,
+body.couple-expense-split-method-calculator-page { min-width: 0; }
+body.couple-expense-split-method-calculator-page .ces-primary-button,
+body.couple-expense-split-method-calculator-page .ces-primary-button:is(:hover, :focus, :active) {
+  color: #18212b !important;
+}
+.ces-agreement[hidden] { display: none; }
+.ces-copy-fallback summary { cursor: pointer; font-weight: 700; }
+.ces-copy-fallback label { margin-top: 1rem; }
