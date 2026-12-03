@@ -4,6 +4,7 @@ function readSeoAdmissions(change) {
   return JSON.parse(fs.readFileSync(new URL(`../fixtures/${change}-reviewed-admissions.json`, import.meta.url), "utf8"));
 }
 
+const iouMethodEditorialAdmissions = readSeoAdmissions("iou-method-editorial");
 const findEditorialAdmissions = readSeoAdmissions("find-editorial");
 const familyTemplateEditorialAdmissions = readSeoAdmissions("family-template-editorial");
 const featuresEditorialAdmissions = readSeoAdmissions("features-editorial");
@@ -35,6 +36,7 @@ const borrowEditorialAdmissions = readSeoAdmissions("borrow-editorial");
 const reminderEditorialAdmissions = readSeoAdmissions("reminder-editorial");
 const splitEditorialAdmissions = readSeoAdmissions("split-editorial");
 const seoAdmissions = [
+  iouMethodEditorialAdmissions,
   findEditorialAdmissions,
   familyTemplateEditorialAdmissions,
   featuresEditorialAdmissions,
@@ -91,8 +93,23 @@ const seoAdmissions = [
   readSeoAdmissions("borrowing-pdf"),
 ];
 
+// Exact reviewed IOU method comparison and its target date fragments.
+export function normalizeReviewedIouMethodEditorialSource(source, file) {
+  const bytes = Buffer.isBuffer(source);
+  const original = bytes ? source.toString("utf8") : source;
+  let text = original;
+  for (const [current, previous] of iouMethodEditorialAdmissions[file] || []) {
+    const offset = text.indexOf(current);
+    if (offset !== -1 && offset === text.lastIndexOf(current)) {
+      text = text.slice(0, offset) + previous + text.slice(offset + current.length);
+    }
+  }
+  return text === original ? source : bytes ? Buffer.from(text) : text;
+}
+
 // Exact reviewed Find routing, dedicated assets, and target date fragments.
 export function normalizeReviewedFindEditorialSource(source, file) {
+  source = normalizeReviewedIouMethodEditorialSource(source, file);
   const bytes = Buffer.isBuffer(source);
   const original = bytes ? source.toString("utf8") : source;
   let text = original;

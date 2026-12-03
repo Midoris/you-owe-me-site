@@ -7004,7 +7004,7 @@ export const contentRegistry = [
     analyticsCluster: "money_owed_followups",
     conversionRole: "method_choice_to_money_owed_cpp",
     tags: ["compare", "ious", "money-owed", "who-owes-whom", "running-balance", "live-links", "balance-sync", "partial-repayments", "repayment-reminders", "spreadsheets-vs-apps", "payment-history", "split-apps", "method-choice", "money-between-people"],
-    updated: "2026-10-18",
+    updated: "2026-12-03",
     status: "live",
     priority: "high",
     primaryCta: "Track IOUs in You Owe Me",
