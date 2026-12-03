@@ -1,5 +1,5 @@
 <!DOCTYPE HTML>
-<html lang="en">
+<html lang="en" class="receipt-editorial-document">
   <head>
     <title>Repayment Receipt Generator | Confirm Money Paid Back</title>
     <meta charset="utf-8" />
@@ -44,7 +44,7 @@
           "name": "Repayment Receipt Generator",
           "description": "Create a simple repayment receipt or confirmation message for money paid back between friends, family, roommates, partners, or clients.",
           "url": "https://you-owe-me.com/tools/repayment-receipt-generator/",
-          "dateModified": "2026-11-14",
+          "dateModified": "2026-12-03",
           "isPartOf": {
             "@type": "CollectionPage",
             "name": "Money Tools and Templates",
@@ -186,9 +186,11 @@
     <noscript><link rel="stylesheet" href="../../assets/css/noscript.css" /></noscript>
     <link rel="stylesheet" href="../../styles/site-nav.css" />
     <link rel="stylesheet" href="../../styles/tools.css" />
-    <link rel="stylesheet" href="../../styles/repayment-receipt-generator.css" />
+    <link rel="stylesheet" href="../../styles/repayment-receipt-generator.css?v=editorial20261203-1" />
     <link rel="stylesheet" href="../../styles/best-next-step.css" />
     <link rel="stylesheet" href="/styles/app-language-support.css" />
+    <link rel="stylesheet" href="/styles/iphone-handoff.css?v=iphone-handoff-phase-d-20260914-1" />
+    <noscript><style>body.receipt-generator-page :is(.receipt-form, button[data-action]) { display: none !important; }</style></noscript>
   </head>
 
   <body class="is-preload tools-page receipt-generator-page site-nav-page">
@@ -225,33 +227,13 @@
               <header class="major">
                 <h1>Repayment Receipt Generator</h1>
               </header>
-              <p class="lt-heroBody">
-                Create a simple repayment confirmation for money between people &mdash; what was paid, what it covered, and whether anything is still open.
-              </p>
-              <p class="lt-heroSupport">
-                Use this when someone sends money back and you want a clear written record without making the conversation feel formal, cold, or awkward.
-              </p>
-              <p class="receipt-direct-answer">
-                A repayment receipt is useful after money has already been sent. It confirms the amount received, what the payment covered, the date, and whether the balance is fully settled, partly paid, or overpaid.
-              </p>
-              <p class="receipt-direct-answer">
-                If repayment has not started yet and you need to agree on weekly or monthly steps, use the <a href="/tools/payment-plan-calculator/" data-track-event="inbound_payment_plan_from_repayment_receipt" data-track-location="receipt_hero_payment_plan">Payment Plan Calculator</a> first.
-              </p>
-              <p class="receipt-direct-answer">
-                If several partial repayments already happened and you need to calculate the remaining balance first, use the <a href="/tools/partial-repayment-calculator/">Partial Repayment Calculator</a> before creating a receipt.
-              </p>
-              <p class="receipt-privacy-note">This tool runs in your browser. The values you enter are not sent anywhere or saved to an account.</p>
-              <div class="receipt-chip-row" aria-label="Tool highlights">
-                <span>Free browser tool</span>
-                <span>Repayment confirmation</span>
-                <span>Partial or full repayment</span>
-                <span>Copyable message</span>
-                <span>No sign-up needed</span>
-              </div>
+              <p class="lt-heroBody">Create a receipt after someone repays a loan, pays their share of a bill, or reimburses you. Enter the amount you received, then copy a receipt summary or a short message.</p>
+              <p class="receipt-privacy-note">Free · No account · Runs in your browser</p>
               <div class="lt-ctaRow">
                 <a href="#receipt-generator" class="lt-primaryCta">Create a receipt</a>
                 <a href="#receipt-examples" class="lt-textCta">See examples</a>
               </div>
+              <p class="receipt-field-hint receipt-hero-hint">Only the amount is required. Add a previous balance if you want to calculate what remains.</p>
             </div>
             <figure class="receipt-hero-visual">
               <img
@@ -272,11 +254,11 @@
                 <div>
                   <p class="lt-sectionEyebrow">Browser generator</p>
                   <h2 id="receipt-generator-title">Create a repayment receipt</h2>
-                  <p>Fill in what you know. The generator will create a short confirmation message and a receipt-style summary you can copy.</p>
-                  <p class="receipt-disclaimer lt-paragraphGap">This creates an informal personal confirmation, not a legal receipt, tax invoice, accounting record, or formal collections document.</p>
+                  <p>Enter the amount received. Add an optional previous balance to show what remains, or leave it blank to confirm the payment only.</p>
+                  <p class="receipt-disclaimer lt-paragraphGap">Your entries are used only in this browser and are not saved to an account. Review the details before copying.</p>
                 </div>
                 <aside class="receipt-example-card" aria-labelledby="receipt-example-title">
-                  <p class="receipt-example-label">Example result</p>
+                  <p class="receipt-example-label">Fictional example</p>
                   <h3 id="receipt-example-title">Partially paid</h3>
                   <p>Alex repaid $120.00 for concert tickets. The balance moved from $200.00 to $80.00.</p>
                   <button type="button" class="receipt-secondary-button" data-action="use-example">Load this example</button>
@@ -284,24 +266,31 @@
               </div>
 
               <form class="receipt-form" id="receipt-generator-form" novalidate>
-                <fieldset class="receipt-fieldset">
-                  <legend>Payment details</legend>
-                  <div class="receipt-field-grid">
-                    <div class="receipt-field receipt-field--compact">
-                      <label for="receipt-currency">Currency symbol</label>
-                      <input id="receipt-currency" name="currency" type="text" inputmode="text" maxlength="6" value="$" placeholder="$" autocomplete="off" aria-describedby="receipt-currency-help" />
-                      <p id="receipt-currency-help" class="receipt-field-hint">Examples: $, &euro;, &pound;, &#3647;, Rp</p>
-                    </div>
-                    <div class="receipt-field">
-                      <label for="receipt-amount">Amount received</label>
-                      <input id="receipt-amount" name="amount" type="number" min="0.01" step="0.01" inputmode="decimal" required aria-describedby="receipt-amount-error" />
+                <fieldset class="receipt-fieldset"><legend>Amount received</legend><div class="receipt-field-grid receipt-field-grid--two">
+<div class="receipt-field">
+                      <label for="receipt-amount">Amount received <span class="receipt-required">(required)</span></label>
+                      <input id="receipt-amount" name="amount" type="text" inputmode="decimal" required aria-describedby="receipt-amount-error" />
                       <p id="receipt-amount-error" class="receipt-validation" aria-live="polite"></p>
                     </div>
-                    <div class="receipt-field">
+<div class="receipt-field">
+                      <label for="receipt-balance-before">Previous balance <span>(optional)</span></label>
+                      <input id="receipt-balance-before" name="balanceBefore" type="text" inputmode="decimal" aria-describedby="receipt-balance-help receipt-balance-error" />
+                      <p id="receipt-balance-help" class="receipt-field-hint">How much was still owed immediately before this payment? Leave blank if unknown; no remaining balance will be calculated.</p>
+                      <p id="receipt-balance-error" class="receipt-validation" aria-live="polite"></p>
+                    </div>
+                </div></fieldset>
+                <details class="receipt-options"><summary>Add optional payment details</summary>
+                  <fieldset class="receipt-fieldset"><legend>Payment details</legend><div class="receipt-field-grid receipt-field-grid--two">
+<div class="receipt-field receipt-field--compact">
+                      <label for="receipt-currency">Currency symbol</label>
+                      <input id="receipt-currency" name="currency" type="text" inputmode="text" maxlength="6" value="$" placeholder="$" autocomplete="off" aria-describedby="receipt-currency-help" />
+                      <p id="receipt-currency-help" class="receipt-field-hint">Examples: $, &euro;, &pound;, &#3647;, Rp. Display only; no conversion.</p>
+                    </div>
+<div class="receipt-field">
                       <label for="receipt-date">Date received</label>
                       <input id="receipt-date" name="date" type="date" autocomplete="off" />
-                    </div>
-                    <div class="receipt-field">
+                    <p class="receipt-field-hint">Optional. Leave blank to omit the date from the message.</p></div>
+<div class="receipt-field">
                       <label for="receipt-method">Payment method</label>
                       <select id="receipt-method" name="method">
                         <option value="">Not specified</option>
@@ -314,47 +303,27 @@
                         <option value="Other">Other</option>
                       </select>
                     </div>
-                  </div>
-                </fieldset>
-
-                <fieldset class="receipt-fieldset">
-                  <legend>People</legend>
-                  <div class="receipt-field-grid receipt-field-grid--two">
-                    <div class="receipt-field">
+<div class="receipt-field">
                       <label for="receipt-paid-by">Paid by</label>
                       <input id="receipt-paid-by" name="paidBy" type="text" maxlength="60" placeholder="Alex" autocomplete="off" />
                     </div>
-                    <div class="receipt-field">
+<div class="receipt-field">
                       <label for="receipt-received-by">Received by</label>
                       <input id="receipt-received-by" name="receivedBy" type="text" maxlength="60" placeholder="Maya" autocomplete="off" />
                     </div>
-                  </div>
-                </fieldset>
-
-                <fieldset class="receipt-fieldset">
-                  <legend>What the payment covered</legend>
-                  <div class="receipt-field-grid receipt-field-grid--covered">
-                    <div class="receipt-field receipt-field--wide">
+<div class="receipt-field receipt-field--wide">
                       <label for="receipt-reason">What was this payment for?</label>
                       <input id="receipt-reason" name="reason" type="text" maxlength="120" placeholder="concert tickets, utilities, family groceries, rent deposit, client work" autocomplete="off" />
                     </div>
-                    <div class="receipt-field">
-                      <label for="receipt-balance-before">Balance before this payment</label>
-                      <input id="receipt-balance-before" name="balanceBefore" type="number" min="0" step="0.01" inputmode="decimal" aria-describedby="receipt-balance-help receipt-balance-error" />
-                      <p id="receipt-balance-help" class="receipt-field-hint">Add this if you know how much was still owed before this repayment. Leave blank if you only want to confirm the amount received.</p>
-                      <p id="receipt-balance-error" class="receipt-validation" aria-live="polite"></p>
-                    </div>
-                    <div class="receipt-field receipt-field--full">
+<div class="receipt-field receipt-field--full">
                       <label for="receipt-note">Optional note</label>
                       <textarea id="receipt-note" name="note" rows="3" maxlength="220" placeholder="Example: This covers the first part of the ticket balance."></textarea>
                     </div>
-                  </div>
-                </fieldset>
-
-                <fieldset class="receipt-fieldset">
-                  <legend>Output style</legend>
-                  <div class="receipt-field-grid receipt-field-grid--two">
-                    <div class="receipt-field">
+                  </div></fieldset>
+                </details>
+                <details class="receipt-options"><summary>Choose tone and outputs</summary>
+                  <fieldset class="receipt-fieldset"><legend>Output style</legend><div class="receipt-field-grid receipt-field-grid--two">
+<div class="receipt-field">
                       <label for="receipt-tone">Tone</label>
                       <select id="receipt-tone" name="tone">
                         <option value="Friendly">Friendly</option>
@@ -362,20 +331,20 @@
                         <option value="More formal">More formal</option>
                       </select>
                     </div>
-                    <div class="receipt-field">
-                      <label for="receipt-output-length">Output length</label>
+<div class="receipt-field">
+                      <label for="receipt-output-length">Outputs to show</label>
                       <select id="receipt-output-length" name="outputLength">
                         <option value="Short message">Short message</option>
                         <option value="Receipt summary">Receipt summary</option>
-                        <option value="Both" selected>Both</option>
+                        <option value="Both" selected>All three</option>
                       </select>
                     </div>
-                  </div>
-                </fieldset>
-
+                  </div></fieldset>
+                </details>
+                <p class="receipt-field-hint">Only the amount is required. A previous balance is optional. Copying does not send a message or record a payment.</p>
                 <div class="receipt-actions">
                   <button type="submit" class="receipt-primary-button">Generate receipt</button>
-                  <button type="button" class="receipt-secondary-button" data-action="use-example">Use example</button>
+                  <button type="button" class="receipt-secondary-button" data-action="use-example">Load example</button>
                   <button type="button" class="receipt-secondary-button" data-action="clear-fields">Clear fields</button>
                 </div>
               </form>
@@ -383,6 +352,7 @@
               <noscript>
                 <div class="receipt-noscript">
                   <h3>Example confirmation</h3>
+                  <p>The interactive generator needs JavaScript. You can still read and manually copy the fictional examples below.</p>
                   <p>Thanks, Alex &mdash; I received $120.00 for the concert tickets. That leaves $80.00 still open.</p>
                 </div>
               </noscript>
@@ -390,7 +360,7 @@
               <section class="receipt-results" id="receipt-results" aria-labelledby="receipt-results-title" hidden>
                 <div class="receipt-results-heading">
                   <div>
-                    <h2 id="receipt-results-title">Your repayment confirmation</h2>
+                    <h2 id="receipt-results-title" tabindex="-1">Your repayment confirmation</h2>
                     <p data-result-support>Copy whichever version fits the conversation or your own records.</p>
                     <p data-example-instructions hidden>Select <strong>Clear fields</strong> above to start your own receipt.</p>
                   </div>
@@ -403,26 +373,27 @@
                 <div class="receipt-result-grid">
                   <article class="receipt-output-card" data-output-card="message">
                     <h3>Short message</h3>
-                    <p class="receipt-output-text" data-output-message></p>
+                    <p class="receipt-output-text" tabindex="0" data-output-message></p>
                     <button type="button" class="receipt-copy-button" data-copy-target="message">Copy repayment message</button>
                   </article>
                   <article class="receipt-output-card" data-output-card="summary">
                     <h3>Receipt-style summary</h3>
-                    <pre class="receipt-output-pre" data-output-summary></pre>
+                    <pre class="receipt-output-pre" tabindex="0" data-output-summary></pre>
                     <button type="button" class="receipt-copy-button" data-copy-target="summary">Copy receipt summary</button>
                   </article>
                   <article class="receipt-output-card" data-output-card="record">
                     <h3>Record note</h3>
-                    <p class="receipt-output-text" data-output-record></p>
+                    <p class="receipt-output-text" tabindex="0" data-output-record></p>
                     <button type="button" class="receipt-copy-button" data-copy-target="record">Copy record note</button>
                   </article>
-                  <article class="receipt-output-card">
-                    <h3>Continue the loan record</h3>
-                    <p>If this payment is one step in a longer personal loan, use the Personal Loan Payment Tracker to keep the remaining balance, installment status, and next payment current.</p>
-                    <a href="/tools/personal-loan-payment-tracker/" class="lt-cardCta">Continue with the loan payment tracker</a>
-                  </article>
+
                 </div>
               </section>
+                  <aside class="receipt-record-next">
+                    <h3>Repaying a loan in installments?</h3>
+                    <p>For a loan repaid in installments, keep the remaining balance and next payment in one record. Enter the payment separately; this receipt does not transfer to the tracker.</p>
+                    <a href="/tools/personal-loan-payment-tracker/" class="lt-cardCta">Open the loan payment tracker</a>
+                  </aside>
             </div>
           </section>
 
@@ -459,7 +430,7 @@
 
           <section class="lt-toolsSection receipt-content-section" id="receipt-examples">
             <h2>Repayment receipt examples</h2>
-            <p>A good repayment confirmation is short, factual, and calm. It should say what was received, what it covered, and whether anything is still open.</p>
+            <p>These five fictional examples show partial repayment, full repayment, an unknown balance, overpayment, and temporary support. Copy only wording that matches the payment you received.</p>
             <div class="receipt-example-grid">
               <article class="receipt-static-example">
                 <h3>Partial repayment</h3>
@@ -507,9 +478,9 @@
 
           <section class="lt-toolsSection receipt-content-section">
             <h2>When a repayment is part of temporary support</h2>
-            <p>Sometimes a repayment is not just for one dinner or one ticket. It may be part of temporary support: rent covered for a month, groceries paid during an uneven period, or a bill someone covered until repayment was possible. In that case, a receipt confirms what was paid, but the full support history may need a clearer ongoing record.</p>
+            <p>A receipt confirms one repayment toward support, such as rent, bills, or groceries. Keep the original support agreement and payment history together if the balance is still open.</p>
             <p class="lt-paragraphGap">Use this generator to confirm one repayment. Use the <a href="/solutions/temporary-financial-support-tracker/">Temporary Financial Support Tracker</a> when support, partial repayments, reminders, and updates continue over time.</p>
-            <p class="lt-paragraphGap">If the support was just agreed and you need to capture what was covered, whether it is a gift, something to repay, part gift / part to repay, or a flexible check-in situation, and what should happen next, start with the <a href="/tools/temporary-financial-support-record-template/">Temporary Financial Support Record Template</a> before creating receipts for later repayments.</p>
+            <p class="lt-paragraphGap">To record whether support is a gift, repayable, or a mix, start with the <a href="/tools/temporary-financial-support-record-template/">Temporary Financial Support Record Template</a> before creating receipts for later repayments.</p>
             <p class="lt-paragraphGap">If the support is still open and repayment will happen over several payments, <a href="/tools/payment-plan-calculator/" data-track-event="inbound_payment_plan_from_repayment_receipt" data-track-location="receipt_temporary_support_payment_plan">create a repayment plan</a> before using this receipt generator to confirm each payment later.</p>
             <p class="lt-paragraphGap">If the repayment started from family support, the original ask matters too. The <a href="/blog/how-to-ask-family-for-temporary-financial-help/">family temporary-help guide</a> can help clarify amount, purpose, repayment plan, and check-in date before a receipt is needed later.</p>
             <div class="receipt-example-grid">
@@ -529,9 +500,8 @@
           <section class="lt-toolsSection receipt-content-section">
             <h2>What should a repayment receipt include?</h2>
             <p>
-              For everyday money between people, a repayment receipt does not need to be complicated. The most useful confirmation usually includes the amount received, who paid, who received it, what the payment covered, the date, and whether anything remains.
+              Include enough detail to identify the payment and avoid confusing it with another transfer:
             </p>
-            <p class="lt-paragraphGap">If the remaining balance is unclear because there were several expenses or repayments, use the <a href="/tools/running-balance-calculator/">Running Balance Calculator</a> first, then come back here to create a confirmation message.</p>
             <p class="lt-paragraphGap">If the remaining balance is already clear but needs to be paid back in steps, use the <a href="/tools/payment-plan-calculator/" data-track-event="inbound_payment_plan_from_repayment_receipt" data-track-location="receipt_include_payment_plan">Payment Plan Calculator</a> instead.</p>
             <p class="lt-paragraphGap">If the remaining balance is unclear because one original amount was repaid in several parts, use the <a href="/tools/partial-repayment-calculator/">Partial Repayment Calculator</a>. If there were several new expenses or money moved both ways, use the <a href="/tools/running-balance-calculator/">Running Balance Calculator</a>.</p>
             <ul class="lt-valueList">
@@ -543,7 +513,7 @@
               <li>Remaining balance, if there is one</li>
               <li>A short note if the payment only covers part of the balance</li>
             </ul>
-            <p>The goal is not to make the relationship feel formal. The goal is to prevent confusion later.</p>
+            <p>If you do not know the remaining balance, confirm only what you received.</p>
           </section>
 
           <section class="lt-toolsSection receipt-content-section">
@@ -554,8 +524,14 @@
           </section>
 
           <section class="lt-toolsSection receipt-content-section">
-            <h2>How this is different from the other tools</h2>
-            <div class="receipt-table-wrap">
+            <h2>Choose the tool for the next step</h2>
+              <p class="receipt-direct-answer">
+                If repayment has not started yet and you need to agree on weekly or monthly steps, use the <a href="/tools/payment-plan-calculator/" data-track-event="inbound_payment_plan_from_repayment_receipt" data-track-location="receipt_hero_payment_plan">Payment Plan Calculator</a> first.
+              </p>
+              <p class="receipt-direct-answer">
+                If several partial repayments already happened and you need to calculate the remaining balance first, use the <a href="/tools/partial-repayment-calculator/">Partial Repayment Calculator</a> before creating a receipt.
+              </p>
+            <div class="receipt-table-wrap" role="region" aria-label="Choose a money tool" tabindex="0">
               <table class="receipt-comparison-table">
                 <thead>
                   <tr>
@@ -611,31 +587,16 @@
           <section class="lt-toolsSection receipt-app-section">
             <div class="receipt-app-panel">
               <div>
-                <p class="lt-sectionEyebrow">For changing balances</p>
-                <h2>When the record needs more than one receipt</h2>
-                <p>A receipt helps once. You Owe Me helps when the balance keeps changing.</p>
-                <p class="lt-paragraphGap">Real money between people often does not end with one payment. Someone pays part now, another cost appears later, a recurring bill repeats, or the balance flips direction. That is when a single message is no longer enough &mdash; you need the history.</p>
-                <p class="lt-paragraphGap">If repayments keep happening in parts, <a href="/solutions/app-to-track-money-owed/">You Owe Me</a> keeps the payment history, remaining balance, reminders, Live Links, and PDF statements together so the next conversation does not start from memory. If the other person only needs visibility, not another app, read the <a href="/blog/can-one-person-track-shared-money-without-everyone-installing-an-app/">one-person tracking guide</a>.</p>
-                <ul class="lt-valueList receipt-feature-list">
-                  <li>Running balance per person</li>
-                  <li>Repayment and partial repayment history</li>
-                  <li>Loan Records for specific loans</li>
-                  <li>Smart Money Check-Ins</li>
-                  <li>Money Conversations for calmer follow-ups and repayment updates</li>
-                  <li>Live Link for sharing a clear balance</li>
-                  <li>PDF statements when you need a cleaner record</li>
-                  <li>Works offline</li>
-                  <li>No mandatory sign-up</li>
-                </ul>
-              </div>
-              <div class="receipt-app-cta">
-                <h3>Keep repayment history clear</h3>
-                <p>Generate one repayment receipt here. Use You Owe Me when repayments, balances, and follow-ups keep changing.</p>
+                <p class="lt-sectionEyebrow">When repayments continue</p>
+                <h2>Keep the payment history together</h2>
+                <p>Use this generator for one confirmation. <a href="/solutions/app-to-track-money-owed/">You Owe Me</a> helps you keep repayments, reminders, and the running balance in one place.</p>
+                <p class="lt-paragraphGap">If the other person only needs to see the balance, read the <a href="/blog/can-one-person-track-shared-money-without-everyone-installing-an-app/">one-person tracking guide</a>.</p>
+                <p class="receipt-field-hint lt-paragraphGap">For iPhone and iPad. Free with in-app purchases. Enter payments separately in the app; this receipt does not transfer. Payments happen separately.</p>
                 <div data-app-language-support-anchor hidden></div>
                 <div class="lt-ctaRow">
                   <a
                     href="https://apps.apple.com/us/app/loan-tracker-you-owe-me/id1147058670?ppid=0ad25f49-9026-4d8b-99ea-9581a98702db&amp;pt=117888502&amp;ct=website_cta&amp;mt=8"
-                    class="lt-appStoreBtn"
+                    class="lt-appStoreBtn" id="receipt-primary-download" data-iphone-handoff-replaceable
                     aria-label="Download You Owe Me on the App Store for tracking repayments and reminders"
                   >
                     <span class="sr-only">Download You Owe Me on the App Store</span>
@@ -644,6 +605,9 @@
                   <a href="/features/" class="lt-textCta">See all features</a>
                 </div>
               </div>
+              <section class="iphone-handoff" data-iphone-handoff data-iphone-handoff-mode="visible" data-cta-location="repayment_receipt_generator_app_cta" data-iphone-handoff-replaces="receipt-primary-download" aria-label="Get You Owe Me on iPhone" hidden>
+                <div class="iphone-handoff__visible-layout"><div class="iphone-handoff__visible-copy"><p class="iphone-handoff__instruction" data-iphone-handoff-instruction>Scan with your iPhone camera to get You Owe Me.</p><a class="iphone-handoff__fallback" href="https://apps.apple.com/us/app/loan-tracker-you-owe-me/id1147058670?ppid=0ad25f49-9026-4d8b-99ea-9581a98702db&amp;pt=117888502&amp;ct=website_cta&amp;mt=8">View app details on the App Store</a></div><img class="iphone-handoff__qr" data-iphone-handoff-qr src="/images/shared/iphone-handoff/money-owed.png" width="472" height="472" alt="QR code to open You Owe Me on the App Store." loading="eager" /></div>
+              </section>
             </div>
           </section>
 
@@ -654,9 +618,8 @@
             </p>
           </section>
 
-          <section class="lt-toolsSection receipt-content-section" aria-labelledby="receipt-related-title">
-            <p class="lt-sectionEyebrow">Related resources</p>
-            <h2 id="receipt-related-title">Related tools and guides</h2>
+          <details class="lt-toolsSection receipt-content-section receipt-related" aria-labelledby="receipt-related-title">
+            <summary id="receipt-related-title">More tools and guides</summary>
             <div class="lt-relatedGrid lt-readableGrid">
               <article class="lt-toolCard">
                 <h3>Partial Repayment Calculator</h3>
@@ -729,7 +692,7 @@
                 <a href="/tools/roommate-bill-split-calculator/" class="lt-cardCta">Calculate roommate bills</a>
               </article>
             </div>
-          </section>
+          </details>
 
           <section class="lt-toolsSection faq-section receipt-faq-section" aria-labelledby="receipt-faq-title">
             <h2 id="receipt-faq-title">Repayment receipt FAQ</h2>
@@ -773,7 +736,7 @@
             </div>
           </section>
 
-          <p class="lt-pageMeta">Updated <time datetime="2026-11-14">November 14, 2026</time></p>
+          <p class="lt-pageMeta">Updated <time datetime="2026-12-03">December 3, 2026</time></p>
         </article>
       </div>
 
@@ -795,7 +758,7 @@
     </div>
 
     <script src="../../scripts/sales.js?v=kohome20261106"></script>
-    <script src="../../scripts/repayment-receipt-generator.js?v=receiptexample20261114"></script>
+    <script src="../../scripts/repayment-receipt-generator.js?v=editorial20261203-1"></script>
     <script type="module" src="../../scripts/analytics.js?v=komoney20261106"></script>
     <script src="../../assets/js/jquery.min.js"></script>
     <script src="../../assets/js/jquery.scrollex.min.js"></script>
@@ -805,5 +768,6 @@
     <script src="../../assets/js/util.js"></script>
     <script src="../../assets/js/main.js?v=kohome20261106"></script>
     <script src="/scripts/app-language-support.js?v=kohome20261106"></script>
+    <script type="module" src="/scripts/iphone-handoff.mjs?v=iphone-handoff-phase-d-20260914-1"></script>
   </body>
 </html>

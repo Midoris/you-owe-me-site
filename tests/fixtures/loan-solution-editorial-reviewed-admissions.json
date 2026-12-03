@@ -109,6 +109,10 @@
   ],
   "content/content-registry.mjs": [
     [
+      "    appStoreCpp: \"money-owed-followups\",\n    tags: [\"receipt\", \"repayments\", \"confirmation\", \"remaining-balance\"],\n    updated: \"2026-12-03\",\n    status: \"live\",\n    priority: \"high\",\n",
+      "    appStoreCpp: \"money-owed-followups\",\n    tags: [\"receipt\", \"repayments\", \"confirmation\", \"remaining-balance\"],\n    updated: \"2026-11-14\",\n    status: \"live\",\n    priority: \"high\",\n"
+    ],
+    [
       "        {\n          label: \"Clarify repayment expectations\",\n          title: \"Clarify whether extra payments should be repaid\",\n          description: \"Discuss whether extra payments are gifts, support, or amounts you expect to repay, and agree on those expectations together.\",\n          href: \"/blog/i-pay-more-than-my-partner/\",\n",
       "        {\n          label: \"Decide what counts\",\n          title: \"Decide which expenses belong in the balance\",\n          description: \"Use the guide when the disagreement is about what should count—not the contribution percentage.\",\n          href: \"/blog/i-pay-more-than-my-partner/\",\n"
     ],
@@ -138,6 +142,10 @@
     ]
   ],
   "sitemap.xml": [
+    [
+      "  <url>\n    <loc>https://you-owe-me.com/tools/repayment-receipt-generator/</loc>\n    <lastmod>2026-12-03</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>0.88</priority>\n",
+      "  <url>\n    <loc>https://you-owe-me.com/tools/repayment-receipt-generator/</loc>\n    <lastmod>2026-11-14</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>0.88</priority>\n"
+    ],
     [
       "  <url>\n    <loc>https://you-owe-me.com/solutions/personal-loan-repayment-tracker/</loc>\n    <lastmod>2026-12-01</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>0.85</priority>\n",
       "  <url>\n    <loc>https://you-owe-me.com/solutions/personal-loan-repayment-tracker/</loc>\n    <lastmod>2026-10-27</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>0.85</priority>\n"

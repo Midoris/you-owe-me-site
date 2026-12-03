@@ -1,0 +1,92 @@
+[
+  {
+    "name": "partial sample",
+    "input": {},
+    "expected": {
+      "status": "Partially paid",
+      "balanceKnown": true,
+      "balanceAfterCents": 8000,
+      "support": "Remaining balance: $80.00"
+    }
+  },
+  {
+    "name": "full with cents",
+    "input": {
+      "amount": "200.01",
+      "balanceBefore": "200.01"
+    },
+    "expected": {
+      "status": "Fully settled",
+      "balanceKnown": true,
+      "balanceAfterCents": 0,
+      "support": "No remaining balance."
+    }
+  },
+  {
+    "name": "one-cent partial",
+    "input": {
+      "amount": "0.29",
+      "balanceBefore": "0.30"
+    },
+    "expected": {
+      "status": "Partially paid",
+      "balanceKnown": true,
+      "balanceAfterCents": 1,
+      "support": "Remaining balance: $0.01"
+    }
+  },
+  {
+    "name": "one-cent overpayment",
+    "input": {
+      "amount": "200.01",
+      "balanceBefore": "200.00"
+    },
+    "expected": {
+      "status": "Overpaid",
+      "balanceKnown": true,
+      "balanceAfterCents": -1,
+      "overpaymentCents": 1,
+      "support": "Overpayment: $0.01"
+    }
+  },
+  {
+    "name": "zero previous balance is known",
+    "input": {
+      "amount": "0.01",
+      "balanceBefore": "0"
+    },
+    "expected": {
+      "status": "Overpaid",
+      "balanceKnown": true,
+      "balanceAfterCents": -1,
+      "overpaymentCents": 1,
+      "support": "Overpayment: $0.01"
+    }
+  },
+  {
+    "name": "unknown previous balance",
+    "input": {
+      "amount": "0.01",
+      "balanceBefore": ""
+    },
+    "expected": {
+      "status": "Payment received",
+      "balanceKnown": false,
+      "balanceAfterCents": null,
+      "support": "Remaining balance was not calculated because no previous balance was entered."
+    }
+  },
+  {
+    "name": "reverse payment direction",
+    "input": {
+      "paidBy": "Maya",
+      "receivedBy": "Alex"
+    },
+    "expected": {
+      "status": "Partially paid",
+      "balanceKnown": true,
+      "balanceAfterCents": 8000,
+      "support": "Remaining balance: $80.00"
+    }
+  }
+]

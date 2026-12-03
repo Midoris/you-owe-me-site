@@ -3307,7 +3307,7 @@ export const contentRegistry = [
     relatedSolutions: ["/solutions/app-to-track-money-owed/", "/solutions/group-payback-tracker/", "/solutions/temporary-financial-support-tracker/"],
     appStoreCpp: "money-owed-followups",
     tags: ["receipt", "repayments", "confirmation", "remaining-balance"],
-    updated: "2026-11-14",
+    updated: "2026-12-03",
     status: "live",
     priority: "high",
     primaryCta: "Generate a repayment receipt",

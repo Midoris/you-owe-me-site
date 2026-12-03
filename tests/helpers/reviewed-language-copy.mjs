@@ -4,6 +4,7 @@ function readSeoAdmissions(change) {
   return JSON.parse(fs.readFileSync(new URL(`../fixtures/${change}-reviewed-admissions.json`, import.meta.url), "utf8"));
 }
 
+const receiptEditorialAdmissions = readSeoAdmissions("receipt-editorial");
 const coupleMethodEditorialAdmissions = readSeoAdmissions("couple-method-editorial");
 const loanSolutionEditorialAdmissions = readSeoAdmissions("loan-solution-editorial");
 const coupleCalcEditorialAdmissions = readSeoAdmissions("couple-calc-editorial");
@@ -26,6 +27,7 @@ const borrowEditorialAdmissions = readSeoAdmissions("borrow-editorial");
 const reminderEditorialAdmissions = readSeoAdmissions("reminder-editorial");
 const splitEditorialAdmissions = readSeoAdmissions("split-editorial");
 const seoAdmissions = [
+  receiptEditorialAdmissions,
   coupleMethodEditorialAdmissions,
   loanSolutionEditorialAdmissions,
   coupleCalcEditorialAdmissions,
@@ -73,8 +75,23 @@ const seoAdmissions = [
   readSeoAdmissions("borrowing-pdf"),
 ];
 
+// Exact reviewed English receipt generator, dedicated assets and target update dates only.
+export function normalizeReviewedReceiptEditorialSource(source, file) {
+  const bytes = Buffer.isBuffer(source);
+  const original = bytes ? source.toString("utf8") : source;
+  let text = original;
+  for (const [current, previous] of receiptEditorialAdmissions[file] || []) {
+    const offset = text.indexOf(current);
+    if (offset !== -1 && offset === text.lastIndexOf(current)) {
+      text = text.slice(0, offset) + previous + text.slice(offset + current.length);
+    }
+  }
+  return text === original ? source : bytes ? Buffer.from(text) : text;
+}
+
 // Exact reviewed English couple-method calculator, dedicated assets and one registry card only.
 export function normalizeReviewedCoupleMethodEditorialSource(source, file) {
+  source = normalizeReviewedReceiptEditorialSource(source, file);
   const bytes = Buffer.isBuffer(source);
   const original = bytes ? source.toString("utf8") : source;
   let text = original;
