@@ -28,7 +28,7 @@
           "name": "Free Personal Loan Payment Tracker | You Owe Me",
           "description": "Track personal loan payments and the remaining balance with this free browser tool. Use it with or without a repayment schedule. Copy, print or export CSV.",
           "url": "https://you-owe-me.com/tools/personal-loan-payment-tracker/",
-          "dateModified": "2026-12-01",
+          "dateModified": "2026-12-07",
           "isPartOf": { "@type": "CollectionPage", "name": "Money Tools and Templates", "url": "https://you-owe-me.com/tools/" },
           "publisher": { "@type": "Organization", "name": "You Owe Me" }
         },
@@ -72,7 +72,7 @@
     <noscript><link rel="stylesheet" href="../../assets/css/noscript.css" /></noscript>
     <link rel="stylesheet" href="../../styles/site-nav.css" />
     <link rel="stylesheet" href="../../styles/tools.css" />
-    <link rel="stylesheet" href="../../styles/personal-loan-payment-tracker.css?v=editorial20261201-12" />
+    <link rel="stylesheet" href="../../styles/personal-loan-payment-tracker.css?v=loantrackeracq20261207-1" />
     <link rel="stylesheet" href="/styles/iphone-handoff.css?v=iphone-handoff-phase-d-20260914-1" />
     <link rel="stylesheet" href="../../styles/best-next-step.css" />
     <link rel="stylesheet" href="/styles/app-language-support.css" />
@@ -103,7 +103,7 @@
             <div class="lt-toolsHeroCopy">
               <p class="lt-eyebrow">Free browser tool &middot; No sign-up</p>
               <header class="major"><h1 id="page-title">Personal Loan Payment Tracker</h1></header>
-              <p class="lt-heroBody">Record payments on a personal loan and see what&rsquo;s left. Use an agreed schedule or track actual payments without one.</p>
+              <p class="lt-heroBody">Track one loan between friends or family. Record actual payments and see what’s left, with or without an agreed repayment schedule.</p>
               <p class="plpt-hero-note lt-paragraphGap">Your manual record stays in this tab until you explicitly save one copy in this browser. It does not sync with the iPhone app.</p>
               <div class="lt-ctaRow">
                 <a href="#loan-payment-tracker" class="lt-primaryCta">Start tracking payments</a>
@@ -120,7 +120,7 @@
 
           <section class="lt-toolsSection plpt-example-section" id="worked-example" tabindex="-1" aria-labelledby="plpt-example-title">
             <h2 id="plpt-example-title">Try one repayment with fictional numbers</h2>
-            <p>Try a fictional loan with $850 remaining. Record an actual $100 repayment to see $750 left. Nothing is saved unless you choose to save it.</p>
+            <p>Try a fictional loan with $850 remaining. Record another actual $100 repayment to see $750 left on the loan and $50 still needed to complete the current $200 installment. Nothing is saved unless you choose to save it.</p>
             <button type="button" class="plpt-primary-button" data-action="load-example" hidden>Load a worked example</button>
             <p>Loading replaces the entries in this tab. A tracker saved on this device stays unchanged until you explicitly save over it.</p>
             <noscript><p class="plpt-noscript">Enable JavaScript to load and edit this example. You can still read how the balance changes below or <a href="#loan-payment-tracker">read about the regular tracker</a>.</p></noscript>
@@ -246,6 +246,7 @@
           </section>
 
           <div id="plpt-result-content" hidden>
+            <div id="plpt-ongoing-next-step" class="plpt-next-step plpt-ongoing-recommendation" hidden><p>If repayments will continue, start a separate record in You Owe Me on iPhone or iPad. Keep later payments and reminders together. This browser tracker does not transfer automatically.</p><a href="#plpt-product-title" class="plpt-ongoing-recommendation__link">See the iPhone and iPad app</a></div>
             <section class="lt-toolsSection plpt-content-section" aria-labelledby="plpt-schedule-title">
               <h3 id="plpt-schedule-title">Planned versus actual repayments</h3><p>Payments are applied to the oldest unpaid scheduled amount first. Extra money flows forward to later installments.</p>
               <p id="plpt-no-plan-schedule" class="plpt-empty">Add an agreed regular plan to compare actual payments with scheduled installments.</p>
@@ -270,10 +271,9 @@
               <p id="plpt-storage-unavailable" class="plpt-result-notice" hidden>This browser is not allowing local saving. You can still copy, print, or export the record.</p>
             </section>
 
-            <section class="lt-toolsSection plpt-next-step" aria-label="Your next useful step">
+            <section id="plpt-simple-next-step" class="lt-toolsSection plpt-next-step" aria-label="Your next useful step">
               <p class="lt-sectionEyebrow">Your next useful step</p>
-              <div id="plpt-simple-next-step"><h2>This browser snapshot may be enough</h2><p>If you only need a current record for one loan on this device, you can keep using the browser tracker and save or export the result.</p></div>
-              <div id="plpt-ongoing-next-step" hidden><h2>This record is likely to keep changing</h2><p>If payments and changes will continue, You Owe Me can keep a named loan, reminders, and its later activity together. One person can maintain the record. Start a separate app record; this browser tracker does not transfer automatically.</p><a href="/solutions/personal-loan-repayment-tracker/" class="lt-primaryCta">See how You Owe Me keeps a personal loan current</a></div>
+              <h2>This browser snapshot may be enough</h2><p>If you only need a current record for one loan on this device, you can keep using the browser tracker and save or export the result.</p>
             </section>
             <!-- best-next-step:start -->
 <!-- Generated by scripts/build-best-next-steps.mjs. Edit content/content-registry.mjs instead. -->
@@ -381,7 +381,7 @@
 
           <section class="lt-finalCta plpt-final-cta" aria-labelledby="plpt-final-title"><h2 id="plpt-final-title">Start with the facts you know</h2><p>Enter the current amount owed and the payments you can confirm. The tracker will show the current snapshot without requiring an account.</p><div class="lt-ctaRow"><a href="#loan-payment-tracker" class="lt-primaryCta">Start tracking payments</a>
                 <a href="#import-loan-history" class="lt-primaryCta" data-loan-rollout hidden>Import loan history</a><button type="button" class="plpt-text-button" data-action="load-example" hidden>Load the worked example</button></div></section>
-          <p class="lt-pageMeta">Updated <time datetime="2026-12-01">December 1, 2026</time></p>
+          <p class="lt-pageMeta">Updated <time datetime="2026-12-07">December 7, 2026</time></p>
         </article>
       </div>
       <div id="copyright"><ul><li>&copy; 2026 Ievgenii Iablonskyi</li><li><a href="/solutions/">Solutions</a></li><li><a href="/features/">Features</a></li><li><a href="/reviews/">Reviews</a></li><li><a href="/tools/">Tools</a></li><li><a href="/compare/">Compare</a></li><li><a href="/blog/">Blog</a></li><li><a href="/privacy-and-data/">Privacy &amp; Data</a></li><li><a href="/privacy-policy/">Privacy Policy</a></li><li><a href="/contact/">Contact</a></li><li>Design: <a href="https://html5up.net">HTML5 UP</a></li></ul></div>
@@ -393,7 +393,7 @@
     <dialog id="plpt-remove-saved-dialog" class="plpt-dialog"><h2>Remove the saved tracker?</h2><p>This deletes the saved browser copy from this device. It does not affect anything in the You Owe Me app.</p><div><button id="plpt-confirm-remove-saved" type="button" class="plpt-danger-button">Remove saved tracker</button><button type="button" class="plpt-secondary-button" data-dialog-cancel>Keep saved tracker</button></div></dialog>
 
     <script src="../../scripts/sales.js?v=kohome20261106"></script>
-    <script src="../../scripts/personal-loan-payment-tracker.js?v=editorial20261201-12"></script>
+    <script src="../../scripts/personal-loan-payment-tracker.js?v=loantrackeracq20261207-1"></script>
     <script type="module" src="../../scripts/analytics.js?v=editorial20261201-12"></script>
     <script src="../../assets/js/jquery.min.js"></script><script src="../../assets/js/jquery.scrollex.min.js"></script><script src="../../assets/js/jquery.scrolly.min.js"></script><script src="../../assets/js/browser.min.js"></script><script src="../../assets/js/breakpoints.min.js"></script><script src="../../assets/js/util.js"></script><script src="../../assets/js/main.js?v=kohome20261106"></script>
     <script src="/scripts/app-language-support.js?v=kohome20261106"></script>

@@ -928,3 +928,32 @@ html.loan-tracker-editorial-document[lang="en"] body.personal-loan-payment-track
     display: none !important;
   }
 }
+
+/* One compact English recommendation after the complete result, outside the sticky snapshot. */
+@media screen {
+  html.loan-tracker-editorial-document[lang="en"] body.personal-loan-payment-tracker-page .plpt-ongoing-recommendation {
+    margin: 1rem 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+  }
+  html.loan-tracker-editorial-document[lang="en"] body.personal-loan-payment-tracker-page .plpt-ongoing-recommendation > p {
+    max-width: 73ch;
+    margin: 0 !important;
+    text-align: left !important;
+  }
+  html.loan-tracker-editorial-document[lang="en"] body.personal-loan-payment-tracker-page .plpt-ongoing-recommendation__link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    max-width: 100%;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+  }
+  html.loan-tracker-editorial-document[lang="en"] body.personal-loan-payment-tracker-page .plpt-ongoing-recommendation__link:focus-visible {
+    outline: 3px solid rgba(53, 84, 40, 0.32);
+    outline-offset: 3px;
+  }
+}

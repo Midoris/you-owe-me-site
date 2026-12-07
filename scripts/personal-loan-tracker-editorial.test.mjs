@@ -178,3 +178,48 @@ test('actual CSV download forces formula-looking text literal, preserves escapin
 test('optional empty paid-before means zero and copied no-plan summary has no invented schedule or success payment',async()=>{
   const e=runtime();e.radio('loan-stage','in-progress');e.start('500');e.add('payment','125');assert.equal(e.query('#plpt-paid-before-result').textContent,'$0.00');assert.equal(e.query('#plpt-current-balance').textContent,'$375.00');e.click('#plpt-copy-summary');await Promise.resolve();assert.match(e.copied[0],/No next payment date is set/);assert.doesNotMatch(e.copied[0],/Check the recorded amounts|due .*2026/);assert.deepEqual(e.events,[]);
 });
+
+// Execute the authored current controller; historical inverses are never used in this harness.
+test('qualified recommendation uses current balance and actual history in both loan directions, retaining plan reasons',()=>{
+  const future={planEnabled:true,regularPaymentCents:10000,frequency:'monthly',firstDueDate:'2027-01-01'};
+  const cases=[
+    ['no-plan empty history',{},false],
+    ['one actual payment',{activities:[activity('p','payment',1000)]},false],
+    ['repeated actual payments',{activities:[activity('p1','payment',1000),activity('p2','payment',1000,'2026-02-02',1)]},true],
+    ['additional actual borrowing',{activities:[activity('b','borrowing',1000)]},true],
+    ['one future installment',{...future},false],
+    ['several future installments',{...future,startBalanceCents:30000},true],
+    ['partly covered future installment',{...future,activities:[activity('p','payment',5000)]},true],
+    ['due today',{...future,firstDueDate:'2026-12-01'},true],
+    ['overdue',{...future,firstDueDate:'2026-11-01'},true],
+    ['fully paid after repeated payments',{activities:[activity('p1','payment',5000),activity('p2','payment',5000,'2026-02-02',1)]},false],
+    ['overpaid after repeated payments',{activities:[activity('p1','payment',5000),activity('p2','payment',6000,'2026-02-02',1)]},false],
+    ['planned paid with borrowing history',{...future,activities:[activity('b','borrowing',1000),activity('p','payment',11000,'2026-02-02',1)]},false],
+    ['planned overpaid',{...future,activities:[activity('p','payment',11000)]},false],
+  ];
+  for(const perspective of['lent','borrowed'])for(const[label,state,expected]of cases){
+    const raw=payload({...state,perspective}),e=runtime({saved:[[key,raw]]});
+    e.click('#plpt-restore-saved');
+    const result=e.query('#plpt-result-content'),ongoing=e.query('#plpt-ongoing-next-step'),simple=e.query('#plpt-simple-next-step');
+    assert.equal(result.hidden,false,label);assert.equal(ongoing.hidden,!expected,`${perspective}: ${label}`);assert.equal(simple.hidden,expected,label);
+    assert.equal(result.children.find(node=>node.tagName!=='#text'),ongoing);assert.equal(ongoing.closest('#current-loan-snapshot'),null);assert.equal(ongoing.closest('.plpt-workspace'),null);
+    assert.equal(simple.tagName,'section');assert.ok(simple.querySelector('.lt-sectionEyebrow'));assert.ok(simple.querySelector('h2'));
+    const links=ongoing.querySelectorAll('a[href]');assert.equal(links.length,1);assert.equal(links[0].getAttribute('href'),'#plpt-product-title');assert.equal(links[0].hasAttribute('data-track-event'),false);assert.equal(ongoing.querySelectorAll('h2').length,0);
+    assert.equal(e.storage.get(key),raw,label);assert.equal(e.writes.filter(([k])=>k===key).length,0);assert.deepEqual(e.events,[]);
+  }
+  assert.match(html,/personal-loan-payment-tracker\.js\?v=loantrackeracq20261207-1/);assert.match(html,/personal-loan-payment-tracker\.css\?v=loantrackeracq20261207-1/);
+});
+
+test('current recommendation follows valid edits and reset without changing invalid drafts or saving a tracker',()=>{
+  const e=runtime();assert.equal(e.query('#plpt-result-content').hidden,true);
+  e.edit('#plpt-start-balance','not an amount');e.submit('#plpt-starting-form');assert.equal(e.query('#plpt-result-content').hidden,true);
+  e.start('500');assert.equal(e.query('#plpt-ongoing-next-step').hidden,true);assert.equal(e.query('#plpt-simple-next-step').hidden,false);
+  e.add('payment','100');assert.equal(e.query('#plpt-ongoing-next-step').hidden,true);
+  e.add('payment','100','2026-02-02');assert.equal(e.query('#plpt-ongoing-next-step').hidden,false);assert.equal(e.query('#plpt-simple-next-step').hidden,true);
+  const valid=e.query('#plpt-current-balance').textContent;e.add('payment','1.001','2026-02-03');assert.equal(e.query('#plpt-current-balance').textContent,valid);assert.equal(e.query('#plpt-ongoing-next-step').hidden,false);
+  e.add('payment','300','2026-02-03');assert.equal(e.query('#plpt-ongoing-next-step').hidden,true);assert.equal(e.query('#plpt-simple-next-step').hidden,false);
+  e.add('borrowing','50','2026-02-04');assert.equal(e.query('#plpt-ongoing-next-step').hidden,false);
+  e.click('#plpt-start-over');e.click('#plpt-confirm-start-over');assert.equal(e.query('#plpt-result-content').hidden,true);
+  e.start('100');assert.equal(e.query('#plpt-ongoing-next-step').hidden,true);assert.equal(e.query('#plpt-simple-next-step').hidden,false);
+  assert.equal(e.writes.filter(([k])=>k===key).length,0);assert.equal(e.storage.has(key),false);assert.deepEqual(e.events,[]);
+});

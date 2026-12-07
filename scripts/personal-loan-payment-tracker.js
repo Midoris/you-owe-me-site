@@ -678,10 +678,12 @@
     setText("plpt-print-paid-before", state.inProgress ? formatMoney(state.paidBeforeCents, state.currency) : "Not recorded");
     setText("plpt-print-plan", state.planEnabled ? formatMoney(state.regularPaymentCents, state.currency) + " " + frequencyPhrase(state.frequency) + ", first unpaid due " + formatDate(state.firstDueDate) : "No regular plan");
     setText("plpt-print-generated", formatDate(localToday()));
-    var ongoing = state.planEnabled && (
-      result.schedule.filter(function (row) { return row.status !== "Paid" && row.status !== "No longer needed"; }).length > 1 ||
-      result.schedule.some(function (row) { return row.status === "Partly paid" || row.status === "Partly covered ahead"; }) ||
-      result.planStatus === "Ahead of plan" || result.planStatus === "Due today" || result.planStatus === "Overdue" ||
+    var ongoing = result.remainingBalanceCents > 0 && (
+      (state.planEnabled && (
+        result.schedule.filter(function (row) { return row.status !== "Paid" && row.status !== "No longer needed"; }).length > 1 ||
+        result.schedule.some(function (row) { return row.status === "Partly paid" || row.status === "Partly covered ahead"; }) ||
+        result.planStatus === "Ahead of plan" || result.planStatus === "Due today" || result.planStatus === "Overdue"
+      )) ||
       result.history.filter(function (activity) { return activity.type === "payment"; }).length > 1 ||
       result.history.some(function (activity) { return activity.type === "borrowing"; })
     );

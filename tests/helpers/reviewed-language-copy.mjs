@@ -4,6 +4,7 @@ function readSeoAdmissions(change) {
   return JSON.parse(fs.readFileSync(new URL(`../fixtures/${change}-reviewed-admissions.json`, import.meta.url), "utf8"));
 }
 
+const loanTrackerAcquisitionAdmissions = readSeoAdmissions("loan-tracker-acquisition");
 const borrowAcquisitionAdmissions = readSeoAdmissions("borrow-acquisition");
 const moneyOwedAcquisitionAdmissions = readSeoAdmissions("money-owed-acquisition");
 const roommateCalcAcquisitionAdmissions = readSeoAdmissions("roommate-calc-acquisition");
@@ -51,6 +52,7 @@ const borrowEditorialAdmissions = readSeoAdmissions("borrow-editorial");
 const reminderEditorialAdmissions = readSeoAdmissions("reminder-editorial");
 const splitEditorialAdmissions = readSeoAdmissions("split-editorial");
 const seoAdmissions = [
+  loanTrackerAcquisitionAdmissions,
   borrowAcquisitionAdmissions,
   moneyOwedAcquisitionAdmissions,
   roommateCalcAcquisitionAdmissions,
@@ -123,8 +125,23 @@ const seoAdmissions = [
   readSeoAdmissions("borrowing-pdf"),
 ];
 
+// Exact loan-purpose/example clarification and qualified same-page recommendation.
+export function normalizeReviewedLoanTrackerAcquisitionSource(source, file) {
+  const bytes = Buffer.isBuffer(source);
+  const original = bytes ? source.toString("utf8") : source;
+  let text = original;
+  for (const [current, previous] of loanTrackerAcquisitionAdmissions[file] || []) {
+    const offset = text.indexOf(current);
+    if (offset !== -1 && offset === text.lastIndexOf(current)) {
+      text = text.slice(0, offset) + previous + text.slice(offset + current.length);
+    }
+  }
+  return text === original ? source : bytes ? Buffer.from(text) : text;
+}
+
 // Exact smaller-offer answer, borrower update continuation and genuine owning dates.
 export function normalizeReviewedBorrowAcquisitionSource(source, file) {
+  source = normalizeReviewedLoanTrackerAcquisitionSource(source, file);
   const bytes = Buffer.isBuffer(source);
   const original = bytes ? source.toString("utf8") : source;
   let text = original;

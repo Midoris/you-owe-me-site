@@ -3468,7 +3468,7 @@ export const contentRegistry = [
       "friend loan payment tracker",
       "family loan payment tracker",
     ],
-    updated: "2026-12-01",
+    updated: "2026-12-07",
     status: "live",
     priority: "core",
     primaryCta: "Create an ongoing loan record in You Owe Me",
