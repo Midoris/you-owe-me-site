@@ -181,7 +181,7 @@
 						? '<a href="#navPanel" class="close" aria-label="Cerrar menú"></a>'
 						: document.documentElement.lang === 'fr'
 						? '<a href="#navPanel" class="close" aria-label="Fermer le menu"></a>'
-						: '<a href="#navPanel" class="close"></a>') +
+						: '<a href="#navPanel" class="close" aria-label="Close menu"></a>') +
 				'</div>'
 			)
 				.appendTo($body)

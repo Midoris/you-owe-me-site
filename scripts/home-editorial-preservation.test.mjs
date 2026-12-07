@@ -14,6 +14,7 @@ const stripTemplates = html => html.replace(/<template\b[^>]*>[\s\S]*?<\/templat
 const before = parseStaticPage(previous), after = parseStaticPage(current);
 const activeBefore = parseStaticPage(stripTemplates(previous)), activeAfter = parseStaticPage(stripTemplates(current));
 const attrs = node => Object.fromEntries([...node.attributes]);
+const approvedDescription = "You Owe Me tracks IOUs, shared costs and personal loans on iPhone and iPad. Record repayments as they happen and see the balance with each person.";
 const sortedAttrs = nodes => nodes.map(node => JSON.stringify(Object.fromEntries([...node.attributes].sort(([a], [b]) => a.localeCompare(b))))).sort();
 const exactBlock = (html, marker) => html.match(new RegExp('<!-- ' + marker + ':start -->[\\s\\S]*?<!-- ' + marker + ':end -->'))?.[0];
 const backup = html => html.match(/<template id="homepage-interactive-story-backup">[\s\S]*?<\/template>/)?.[0];
@@ -29,7 +30,8 @@ function containsAll(currentValues, previousValues, label) {
 
 test('home keeps its exact search identity, structured data, eleven alternates and current cache governance', () => {
   for (const selector of ['title', 'h1', '.lt-heroLead', '.homepage-hero-participation']) assert.equal(activeAfter.querySelector(selector).textContent, activeBefore.querySelector(selector).textContent, selector);
-  assert.deepEqual(after.querySelectorAll('meta').map(attrs), before.querySelectorAll('meta').map(attrs));
+  const expectedMeta=before.querySelectorAll('meta').map(node=>{const value=attrs(node);if(value.name==='description'||value.property==='og:description'||value.name==='twitter:description')value.content=approvedDescription;return value;});
+  assert.deepEqual(after.querySelectorAll('meta').map(attrs), expectedMeta);
   assert.deepEqual(attrs(after.querySelector('link[rel="canonical"]')), attrs(before.querySelector('link[rel="canonical"]')));
   assert.equal(after.querySelectorAll('link[rel="alternate"]').length, 11);
   assert.deepEqual(after.querySelectorAll('link[rel="alternate"]').map(attrs), before.querySelectorAll('link[rel="alternate"]').map(attrs));
@@ -37,7 +39,7 @@ test('home keeps its exact search identity, structured data, eleven alternates a
   assert.deepEqual(schema(current), schema(previous));
   assert.equal(schema(current).flatMap(value => value['@graph'] || [value]).some(value => value['@type'] === 'FAQPage'), false);
   const head = html => html.match(/<head>[\s\S]*?<\/head>/)[0];
-  assert.equal(head(current), head(previous).replace('./styles/landing-cleanup.css?v=20261025-basics-1', './styles/landing-cleanup.css?v=editorial20261130-4'));
+  assert.equal(head(current), head(previous).replace('./styles/landing-cleanup.css?v=20261025-basics-1', './styles/landing-cleanup.css?v=editorial20261130-4').replaceAll("Track money between people without awkward conversations. Keep IOUs, personal loans, repayment plans that adapt to real payments, reminders, timelines, and shared balances clear.", approvedDescription));
   assert.equal(renderLocaleHtml(current, '/', 'en'), current);
   assert.ok(after.querySelector('html').className.split(/\s+/).includes('homepage-editorial-document'));
 });
@@ -62,7 +64,8 @@ test('the generated hub, import block and inactive story backup remain byte-iden
   assert.equal(activeAfter.querySelectorAll('[data-money-story]').length, 0);
   assert.equal(activeAfter.querySelectorAll('[data-story-track]').length, 0);
   assert.doesNotMatch(current, /<script[^>]+src="[^"]*money-story\.mjs/);
-  assert.deepEqual(after.querySelectorAll('script[src]').map(attrs), before.querySelectorAll('script[src]').map(attrs));
+  const dependencyAttrs=node=>{const value=attrs(node);if(value.src==='./assets/js/main.js?v=homeseo20261207-1')value.src='./assets/js/main.js?v=kohome20261106';return value;};
+  assert.deepEqual(after.querySelectorAll('script[src]').map(dependencyAttrs), before.querySelectorAll('script[src]').map(attrs));
 });
 
 test('all twenty-one genuine review blocks, their attribution and the separate teaser stay exact', () => {

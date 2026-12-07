@@ -856,6 +856,9 @@ export const siteLocales = [
   {
     code: "en", label: "English", home: "/", pages: [], shared: { languageLabel: "Page language" },
     assetVersionsByRoute: {
+      "/": {
+        "/assets/js/main.js": "homeseo20261207-1",
+      },
       "/tools/split-expense-calculator/": {
         "/scripts/split-expense-calculator.js": "editorial20261130",
       },

@@ -2,14 +2,24 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {execFileSync} from 'node:child_process';
-import {normalizeReviewedRoommateEditorialSource, normalizeReviewedSeoSource, normalizeReviewedHomeEditorialSource, normalizeReviewedKoreanMoneyOwedIntegration, normalizeReviewedAssetHash} from '../tests/helpers/reviewed-language-copy.mjs';
+import {normalizeReviewedHomeSeoMenuSource, normalizeReviewedRoommateEditorialSource, normalizeReviewedSeoSource, normalizeReviewedHomeEditorialSource, normalizeReviewedKoreanMoneyOwedIntegration, normalizeReviewedAssetHash} from '../tests/helpers/reviewed-language-copy.mjs';
 
 const read = file => readFileSync(new URL('../' + file, import.meta.url), 'utf8');
 const base = 'f051d9e90efba8a06c9713b3269d25de7452ae29';
 const admissions = JSON.parse(read('tests/fixtures/home-editorial-reviewed-admissions.json'));
+const seoMenuAdmissions = JSON.parse(read('tests/fixtures/home-seo-menu-reviewed-admissions.json'));
+const seoMenuBase = '56d4f7f398092ac68e6dcaa22e85ba893d2f4475';
 const allowed = new Set(['index.html', 'styles/landing-cleanup.css', 'content/content-registry.mjs']);
 
 test('editorial admissions reverse only unique literal fragments on the reviewed page and controller', () => {
+  assert.deepEqual(Object.keys(seoMenuAdmissions).sort(), ['index.html','assets/js/main.js','content/site-locales.mjs','content/content-registry.mjs','sitemap.xml'].sort());
+  for (const [file, pairs] of Object.entries(seoMenuAdmissions)) {
+    const current=read(file), previous=execFileSync('git',['show',seoMenuBase+':'+file],{encoding:'utf8'});let restored=current;
+    for (const [now,before] of pairs) {assert.notEqual(now,current);assert.ok(now.length>0);assert.equal(restored.split(now).length,2,file);restored=restored.replace(now,()=>before);}
+    assert.equal(restored,previous,file);
+    assert.equal(normalizeReviewedHomeSeoMenuSource(current,file),previous,file);
+    assert.equal(normalizeReviewedHomeSeoMenuSource(Buffer.from(current),file).toString(),previous,file);
+  }
   assert.deepEqual(Object.keys(admissions).sort(), [...allowed].sort());
   for (const [file, pairs] of Object.entries(admissions)) {
     assert.ok(allowed.has(file), file);
@@ -39,7 +49,7 @@ test('the CSS asset admission accepts only its reviewed blob and keeps other has
 
 test('unreviewed changes inside admitted fragments and duplicate fragments remain observable', () => {
   for (const [file, pairs] of Object.entries(admissions)) {
-    const current = read(file);
+    const current = normalizeReviewedRoommateEditorialSource(read(file),file);
     const baseline = normalizeReviewedSeoSource(execFileSync('git', ['show', base + ':' + file], {encoding: 'utf8'}), file);
     for (const [now] of pairs) {
       const middle = Math.floor(now.length / 2);
@@ -47,6 +57,17 @@ test('unreviewed changes inside admitted fragments and duplicate fragments remai
       assert.notEqual(normalizeReviewedSeoSource(changed, file), baseline, file);
       if (file === "index.html") assert.notEqual(normalizeReviewedKoreanMoneyOwedIntegration(changed), normalizeReviewedKoreanMoneyOwedIntegration(execFileSync("git", ["show", base + ":" + file], {encoding: "utf8"})));
       assert.notEqual(normalizeReviewedSeoSource(current + now, file), baseline, file);
+    }
+  }
+  for (const [file, pairs] of Object.entries(seoMenuAdmissions)) {
+    const current = read(file);
+    const parent = execFileSync('git', ['show', seoMenuBase + ':' + file], {encoding: 'utf8'});
+    assert.equal(normalizeReviewedHomeSeoMenuSource(current, file), parent, file + ': unmutated positive control');
+    for (const [now] of pairs) {
+      const middle = Math.floor(now.length / 2);
+      const changed = current.replace(now, now.slice(0, middle) + '\nUNREVIEWED CHANGE\n' + now.slice(middle));
+      assert.notEqual(normalizeReviewedHomeSeoMenuSource(changed, file), parent, file);
+      assert.notEqual(normalizeReviewedHomeSeoMenuSource(current + now, file), parent, file);
     }
   }
 });

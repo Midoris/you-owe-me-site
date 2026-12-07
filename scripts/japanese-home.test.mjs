@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {execFileSync} from 'node:child_process';
 import {parseStaticPage} from '../tests/helpers/static-dom.mjs';
-import {siteLocales,japanesePages,completedCounterparts,sharedAssetVersions} from '../content/site-locales.mjs';
+import {siteLocales,japanesePages,completedCounterparts,sharedAssetVersions,localeAssetVersion} from '../content/site-locales.mjs';
 import {renderLocaleHtml} from './sync-site-locales.mjs';
 const read=p=>fs.readFileSync(new URL('../'+p,import.meta.url),'utf8');
 const page=read('ja/index.html'),doc=parseStaticPage(page),expected=JSON.parse(read('tests/fixtures/japanese-home-copy.json'));
@@ -59,5 +59,5 @@ test('Japanese metadata retains app identity, language facts and English video t
  const graph=JSON.parse(page.match(/<script type="application\/ld\+json">([\s\S]+?)<\/script>/)[1])['@graph'];
  const [web,app,video]=graph;assert.equal(web.inLanguage,'ja');assert.equal(web.url,'https://you-owe-me.com/ja/');assert.equal(app['@id'],'https://you-owe-me.com/#software-application');assert.equal(app.description,expected.faq[0].answer);assert.equal(app.inLanguage.length,10);assert.deepEqual(app.offers,{'@type':'Offer',price:'0',priceCurrency:'USD'});assert.equal(video.inLanguage,'en');assert.equal(video.uploadDate,'2026-04-06T12:20:54+07:00');assert.equal(video.thumbnailUrl,'https://you-owe-me.com/images/ja/home/video-poster.svg');
  const changed=['/scripts/sales.js','/scripts/anniversary-announcement.js','/scripts/app-language-support.js','/scripts/video-embed.js','/assets/js/main.js'];
- for(const locale of siteLocales)for(const p of locale.code==='en'?[{en:'/'}]:locale.pages.filter(p=>p.complete)){const html=read((locale.code==='en'?'':p[locale.code].slice(1))+'index.html');for(const asset of changed)if(html.includes(asset))assert.ok(html.includes(asset+'?v='+sharedAssetVersions[asset]),asset);}
+ for(const locale of siteLocales)for(const p of locale.code==='en'?[{en:'/'}]:locale.pages.filter(p=>p.complete)){const html=read((locale.code==='en'?'':p[locale.code].slice(1))+'index.html');for(const asset of changed)if(html.includes(asset))assert.ok(html.includes(asset+'?v='+localeAssetVersion(locale,asset,p,locale.code==='en'?'/':p[locale.code])),asset);}
 });

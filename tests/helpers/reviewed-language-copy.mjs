@@ -4,6 +4,7 @@ function readSeoAdmissions(change) {
   return JSON.parse(fs.readFileSync(new URL(`../fixtures/${change}-reviewed-admissions.json`, import.meta.url), "utf8"));
 }
 
+const homeSeoMenuAdmissions = readSeoAdmissions("home-seo-menu");
 const roommateWorkflowAdmissions = readSeoAdmissions("roommate-workflow");
 const politeNoFinancialHelpAdmissions = readSeoAdmissions("polite-no-financial-help");
 const splitwiseEditorialAdmissions = readSeoAdmissions("splitwise-editorial");
@@ -40,6 +41,7 @@ const borrowEditorialAdmissions = readSeoAdmissions("borrow-editorial");
 const reminderEditorialAdmissions = readSeoAdmissions("reminder-editorial");
 const splitEditorialAdmissions = readSeoAdmissions("split-editorial");
 const seoAdmissions = [
+  homeSeoMenuAdmissions,
   roommateWorkflowAdmissions,
   politeNoFinancialHelpAdmissions,
   splitwiseEditorialAdmissions,
@@ -101,8 +103,23 @@ const seoAdmissions = [
   readSeoAdmissions("borrowing-pdf"),
 ];
 
+// Exact homepage descriptions, default close name and owning route/cache/date changes.
+export function normalizeReviewedHomeSeoMenuSource(source, file) {
+  const bytes = Buffer.isBuffer(source);
+  const original = bytes ? source.toString("utf8") : source;
+  let text = original;
+  for (const [current, previous] of homeSeoMenuAdmissions[file] || []) {
+    const offset = text.indexOf(current);
+    if (offset !== -1 && offset === text.lastIndexOf(current)) {
+      text = text.slice(0, offset) + previous + text.slice(offset + current.length);
+    }
+  }
+  return text === original ? source : bytes ? Buffer.from(text) : text;
+}
+
 // Exact December 7 roommate input workflow, English copy repair and target dates.
 export function normalizeReviewedRoommateWorkflowSource(source, file) {
+  source = normalizeReviewedHomeSeoMenuSource(source, file);
   const bytes = Buffer.isBuffer(source);
   const original = bytes ? source.toString("utf8") : source;
   let text = original;

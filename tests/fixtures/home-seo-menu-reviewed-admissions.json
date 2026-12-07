@@ -1,0 +1,44 @@
+{
+  "index.html": [
+    [
+      "<meta\n      name=\"description\"\n      content=\"You Owe Me tracks IOUs, shared costs and personal loans on iPhone and iPad. Record repayments as they happen and see the balance with each person.\"\n    />",
+      "<meta\n      name=\"description\"\n      content=\"Track money between people without awkward conversations. Keep IOUs, personal loans, repayment plans that adapt to real payments, reminders, timelines, and shared balances clear.\"\n    />"
+    ],
+    [
+      "<meta\n      property=\"og:description\"\n      content=\"You Owe Me tracks IOUs, shared costs and personal loans on iPhone and iPad. Record repayments as they happen and see the balance with each person.\"\n    />",
+      "<meta\n      property=\"og:description\"\n      content=\"Track money between people without awkward conversations. Keep IOUs, personal loans, repayment plans that adapt to real payments, reminders, timelines, and shared balances clear.\"\n    />"
+    ],
+    [
+      "<meta\n      name=\"twitter:description\"\n      content=\"You Owe Me tracks IOUs, shared costs and personal loans on iPhone and iPad. Record repayments as they happen and see the balance with each person.\"\n    />",
+      "<meta\n      name=\"twitter:description\"\n      content=\"Track money between people without awkward conversations. Keep IOUs, personal loans, repayment plans that adapt to real payments, reminders, timelines, and shared balances clear.\"\n    />"
+    ],
+    [
+      "    <script src=\"./assets/js/main.js?v=homeseo20261207-1\"></script>",
+      "    <script src=\"./assets/js/main.js?v=kohome20261106\"></script>"
+    ]
+  ],
+  "assets/js/main.js": [
+    [
+      "<a href=\"#navPanel\" class=\"close\" aria-label=\"Close menu\"></a>",
+      "<a href=\"#navPanel\" class=\"close\"></a>"
+    ]
+  ],
+  "content/site-locales.mjs": [
+    [
+      "      \"/\": {\n        \"/assets/js/main.js\": \"homeseo20261207-1\",\n      },\n",
+      ""
+    ]
+  ],
+  "content/content-registry.mjs": [
+    [
+      "    tags: [\"app\", \"overview\", \"money-between-people\", \"running-balance\", \"loan-records\", \"repayment-plans\", \"balance-sync\", \"live-links\", \"ten-languages\", \"app-localization\"],\n    updated: \"2026-12-07\",\n",
+      "    tags: [\"app\", \"overview\", \"money-between-people\", \"running-balance\", \"loan-records\", \"repayment-plans\", \"balance-sync\", \"live-links\", \"ten-languages\", \"app-localization\"],\n    updated: \"2026-11-30\",\n"
+    ]
+  ],
+  "sitemap.xml": [
+    [
+      "  <url>\n    <loc>https://you-owe-me.com/</loc>\n    <lastmod>2026-12-07</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>1.0</priority>",
+      "  <url>\n    <loc>https://you-owe-me.com/</loc>\n    <lastmod>2026-11-30</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>1.0</priority>"
+    ]
+  ]
+}

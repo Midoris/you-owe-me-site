@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {execFileSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
-import {normalizeReviewedRoommateWorkflowSource,normalizeReviewedPoliteNoEditorialSource,normalizeReviewedRoommateEditorialSource,normalizeReviewedSeoSource,normalizeReviewedAssetHash} from '../tests/helpers/reviewed-language-copy.mjs';
+import {normalizeReviewedHomeSeoMenuSource,normalizeReviewedRoommateWorkflowSource,normalizeReviewedPoliteNoEditorialSource,normalizeReviewedRoommateEditorialSource,normalizeReviewedSeoSource,normalizeReviewedAssetHash} from '../tests/helpers/reviewed-language-copy.mjs';
 const read=file=>readFileSync(new URL('../'+file,import.meta.url),'utf8');
 const base='cb3fa6404b90d1445d5d32fc406457a2c75a52ac';
 const old=file=>execFileSync('git',['show',base+':'+file],{encoding:'utf8'});
@@ -14,7 +14,7 @@ const allowed=['tools/roommate-expense-tracker-template/index.html','styles/room
 test('roommate reviewed fragments reverse only exact unique changes on five agreed paths',()=>{
  assert.deepEqual(Object.keys(workflowAdmissions).sort(),['tools/roommate-expense-tracker-template/index.html','scripts/roommate-expense-tracker-template.js','content/content-registry.mjs','sitemap.xml'].sort());
  for(const [file,pairs] of Object.entries(workflowAdmissions)){
-  const current=read(file),previous=execFileSync('git',['show',workflowBase+':'+file],{encoding:'utf8'});let restored=current;
+  const current=normalizeReviewedHomeSeoMenuSource(read(file),file),previous=execFileSync('git',['show',workflowBase+':'+file],{encoding:'utf8'});let restored=current;
   for(const [now,before] of pairs){assert.notEqual(now,current);assert.ok(now.length>0);assert.equal(restored.split(now).length,2,file);restored=restored.replace(now,()=>before);}
   assert.equal(restored,previous,file);
   assert.equal(normalizeReviewedRoommateWorkflowSource(current,file),previous,file);
