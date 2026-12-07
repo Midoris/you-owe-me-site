@@ -2,11 +2,11 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import test from "node:test";
 
-import { normalizeReviewedRoommateAcquisitionSource } from "../tests/helpers/reviewed-language-copy.mjs";
+import { normalizeReviewedSplitAcquisitionSource, normalizeReviewedRoommateAcquisitionSource } from "../tests/helpers/reviewed-language-copy.mjs";
 import { sharedAssetVersions, siteLocales, localeAssetVersion } from "../content/site-locales.mjs";
 
 const root = new URL("../", import.meta.url);
-const [home, roommate, split, css, manifestText, generator] = await Promise.all([
+const [home, roommate, rawSplit, css, manifestText, generator] = await Promise.all([
   readFile(new URL("index.html", root), "utf8"),
   readFile(new URL("tools/roommate-expense-tracker-template/index.html", root), "utf8").then(source => normalizeReviewedRoommateAcquisitionSource(source, "tools/roommate-expense-tracker-template/index.html")),
   readFile(new URL("tools/split-expense-calculator/index.html", root), "utf8"),
@@ -15,6 +15,8 @@ const [home, roommate, split, css, manifestText, generator] = await Promise.all(
   readFile(new URL("scripts/generate-iphone-handoff-qr.swift", root), "utf8"),
 ]);
 
+// Historical copy/placement guards use the exact inverse; cache ownership stays raw current.
+const split = normalizeReviewedSplitAcquisitionSource(rawSplit, "tools/split-expense-calculator/index.html");
 const appStoreBase = "https://apps.apple.com/us/app/loan-tracker-you-owe-me/id1147058670";
 const expectedFallbacks = {
   home: `${appStoreBase}?pt=117888502&amp;ct=website_cta&amp;mt=8`,
@@ -119,7 +121,7 @@ test("visible cards use the shared desktop-only layout and cache-busted module p
     assert.ok(page.includes("styles/iphone-handoff.css?v=iphone-handoff-phase-d-20260914-1"));
   }
   const englishSplitVersion = localeAssetVersion(siteLocales.find(locale => locale.code === "en"), "/scripts/split-expense-calculator.js", undefined, "/tools/split-expense-calculator/");
-  assert.ok(split.includes(`split-expense-calculator.js?v=${englishSplitVersion}`), "English calculator uses its reviewed route-specific cache version");
+  assert.ok(rawSplit.includes(`split-expense-calculator.js?v=${englishSplitVersion}`), "English calculator uses its reviewed route-specific cache version");
 });
 
 test("the QR manifest and reproducible generator retain the original pooled-campaign destinations", () => {

@@ -4,6 +4,7 @@ function readSeoAdmissions(change) {
   return JSON.parse(fs.readFileSync(new URL(`../fixtures/${change}-reviewed-admissions.json`, import.meta.url), "utf8"));
 }
 
+const splitAcquisitionAdmissions = readSeoAdmissions("split-acquisition");
 const reminderAcquisitionAdmissions = readSeoAdmissions("reminder-acquisition");
 const homeAcquisitionAdmissions = readSeoAdmissions("home-acquisition");
 const roommateAcquisitionAdmissions = readSeoAdmissions("roommate-acquisition");
@@ -47,6 +48,7 @@ const borrowEditorialAdmissions = readSeoAdmissions("borrow-editorial");
 const reminderEditorialAdmissions = readSeoAdmissions("reminder-editorial");
 const splitEditorialAdmissions = readSeoAdmissions("split-editorial");
 const seoAdmissions = [
+  splitAcquisitionAdmissions,
   reminderAcquisitionAdmissions,
   homeAcquisitionAdmissions,
   roommateAcquisitionAdmissions,
@@ -115,8 +117,23 @@ const seoAdmissions = [
   readSeoAdmissions("borrowing-pdf"),
 ];
 
+// Exact calculator full-app coexistence, English blank/example origin and worked proof.
+export function normalizeReviewedSplitAcquisitionSource(source, file) {
+  const bytes = Buffer.isBuffer(source);
+  const original = bytes ? source.toString("utf8") : source;
+  let text = original;
+  for (const [current, previous] of splitAcquisitionAdmissions[file] || []) {
+    const offset = text.indexOf(current);
+    if (offset !== -1 && offset === text.lastIndexOf(current)) {
+      text = text.slice(0, offset) + previous + text.slice(offset + current.length);
+    }
+  }
+  return text === original ? source : bytes ? Buffer.from(text) : text;
+}
+
 // Exact reminder search format and same-offer recorded-balance follow-up explanation.
 export function normalizeReviewedReminderAcquisitionSource(source, file) {
+  source = normalizeReviewedSplitAcquisitionSource(source, file);
   const bytes = Buffer.isBuffer(source);
   const original = bytes ? source.toString("utf8") : source;
   let text = original;
@@ -731,6 +748,7 @@ export function normalizeReviewedReminderEditorialSource(source, file) {
 
 // Only this release's exact fragments: localized structure still compares with its accepted English source.
 export function normalizeReviewedSplitEditorialSource(source, file) {
+  source = normalizeReviewedSplitAcquisitionSource(source, file);
   const bytes = Buffer.isBuffer(source);
   const original = bytes ? source.toString("utf8") : source;
   let text = original;

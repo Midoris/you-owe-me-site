@@ -98,7 +98,7 @@ test("People disclosure preserves node, open state, identities and results acros
   const before = env.snapshot(), result = env.result();
   assert.equal(details.open, false);
   assert.equal(env.query('[data-action="add-person"]').closest("details"), null);
-  assert.equal(env.query("[data-example-marker]").hidden, false);
+  assert.equal(env.query("[data-example-marker]").hidden, true);
   for (const open of [true, false, true]) {
     details.open = open;
     summary.dispatchEvent({ type: "click" });
@@ -107,7 +107,7 @@ test("People disclosure preserves node, open state, identities and results acros
     assert.deepEqual(env.result(), result);
   }
   assert.deepEqual(env.events, []);
-  assert.equal(env.query("[data-example-marker]").hidden, false);
+  assert.equal(env.query("[data-example-marker]").hidden, true);
   env.edit(`#person-${before.people[0].id}`, "Alex");
   env.edit(`#person-${before.people[1].id}`, "Alex");
   env.edit(env.expenseInput("paid"), before.people[1].id, "change");
@@ -233,7 +233,8 @@ test("only explicit continuation uploads, rejects stale replies and restores edi
   const restored = calculator({ storage: [...env.storage] });
   assert.deepEqual(restored.snapshot(), saved);
   assert.equal(restored.storage.size, 0);
-  assert.equal(restored.query("[data-example-marker]").hidden, true);
+  assert.equal(restored.query("[data-example-marker]").hidden, false);
+  assert.match(restored.query("[data-example-marker]").textContent, /^Restored calculation\./);
   assert.deepEqual(restored.fetches, []);
   let complete;
   const stale = calculator({ fetch: () => new Promise(resolve => { complete = resolve; }) });

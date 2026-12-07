@@ -32,7 +32,7 @@
     "Everyone is settled.": "No reimbursement is needed based on these expenses.",
     "{name} is settled": "{name}: no payment due",
     "Add at least two people to split an expense.": "Keep at least 2 people.",
-    "This split is settled. If you share costs again, You Owe Me on iPhone keeps new expenses and repayments in one balance for each person.": "No reimbursement is needed based on these expenses. Record future expenses and repayments in You Owe Me on iPhone.",
+    "This split is settled. If you share costs again, You Owe Me on iPhone keeps new expenses and repayments in one balance for each person.": "Use You Owe Me for your next shared costs and repayments.",
   };
   function englishOr(message, existingKey) {
     return locale === "en" ? message : translate(existingKey);
@@ -142,6 +142,7 @@
   let hasExplicitInteraction = false;
   let resultReadyEmitted = false;
   let meaningfulEdit = false;
+  let englishOrigin = "blank";
   let hasEditedStructure = false;
   let transferExposureEmitted = false;
   let transferAttempt = null;
@@ -544,10 +545,17 @@
   }
 
   function renderResultActions(result) {
-    els.exampleMarker.hidden = meaningfulEdit || !hasValidResult(result);
+    if (locale === "en") {
+      els.exampleMarker.hidden = englishOrigin === "blank";
+      els.exampleMarker.textContent = englishOrigin === "restored"
+        ? "Restored calculation. Check names, amounts, payers and included people before sharing."
+        : "Started from an example. Check names, amounts, payers and included people before sharing.";
+    } else {
+      els.exampleMarker.hidden = meaningfulEdit || !hasValidResult(result);
+    }
     if (result.transfers.length > 0) {
-      els.resultAppTitle.textContent = translate(localizedStrings ? "Keep track until everyone has paid" : "Keep track as repayments come in");
-      setTranslatedContent(els.resultAppMessage, localizedStrings ? "Keep this balance in You Owe Me on iPhone. Record each full or partial repayment and see what each person still owes." : "Create a record in You Owe Me for the amounts you need to track. Record each payment and keep the remaining balances clear.");
+      els.resultAppTitle.textContent = translate(localizedStrings ? "Keep track until everyone has paid" : "Track repayments in You Owe Me");
+      setTranslatedContent(els.resultAppMessage, localizedStrings ? "Keep this balance in You Owe Me on iPhone. Record each full or partial repayment and see what each person still owes." : "Record each payment and see what each person still owes.");
     } else {
       els.resultAppTitle.textContent = translate("Keep future shared costs in one place");
       setTranslatedContent(els.resultAppMessage, "This split is settled. If you share costs again, You Owe Me on iPhone keeps new expenses and repayments in one balance for each person.");
@@ -598,13 +606,12 @@
     const iphone = /iPhone/.test(navigator.userAgent);
     area.hidden = !(allowed && iphone && meaningfulEdit && supported);
     const appCard = document.querySelector(".split-result-app-card");
-    // The transfer supports fewer splits than the app. Keep an ordinary app
-    // destination for iOS results that cannot be transferred, without two
-    // competing app actions when the App Clip offer is available.
+    // The full app remains available for valid iOS and eligible desktop results,
+    // including splits that can also continue through the optional App Clip.
     const ios = /iPhone|iPad|iPod/.test(navigator.userAgent || "")
       || (navigator.platform === "MacIntel" && Number(navigator.maxTouchPoints || 0) > 1);
     if (appCard) {
-      appCard.hidden = !(shouldShow && area.hidden && (ios || isDesktopIphoneHandoffEligible()));
+      appCard.hidden = !(shouldShow && (ios || isDesktopIphoneHandoffEligible()));
       let limit = appCard.querySelector("[data-split-transfer-limit]");
       if (!limit) {
         limit = document.createElement("p"); limit.className = "privacy-note";
@@ -815,7 +822,7 @@
     state.people = [createPerson(translate("Person 1")), createPerson(translate("Person 2")), createPerson(translate("Person 3"))];
     state.nextPersonNumber = 4;
     state.expenses = [
-      createExpense(translate("Dinner"), isJapanese ? "9000" : "90", state.people[0].id, state.people.map((person) => person.id))
+      createExpense(locale === "en" ? "" : translate("Dinner"), locale === "en" ? "" : isJapanese ? "9000" : "90", state.people[0].id, state.people.map((person) => person.id))
     ];
     state.message = "";
   }
@@ -826,6 +833,7 @@
     hasEditedStructure = false;
     meaningfulEdit = false; transferAttempt = null;
     hasExplicitInteraction = explicit;
+    if (locale === "en") englishOrigin = "example";
     state.currency = defaultCurrency;
     state.nextPersonNumber = 1;
     state.people = (isJapanese ? ["悠太", "美咲", "葵"] : isPortuguese ? ["Lucas", "Marina", "Bruno"] : isItalian ? ["Luca", "Giulia", "Marco"] : isPolish ? ["Anna", "Jakub", "Julia"] : ["Alex", "Mia", "Sam"]).map(name => createPerson(name));
@@ -848,6 +856,7 @@
     hasEditedStructure = false;
     meaningfulEdit = false; transferAttempt = null;
     hasExplicitInteraction = false;
+    if (locale === "en") englishOrigin = "blank";
     setInitialState();
     state.expenses[0].description = "";
     state.expenses[0].amount = "";
@@ -1081,6 +1090,7 @@
         if (restored) {
           Object.assign(state, restored.state); meaningfulEdit = true; hasExplicitInteraction = true;
           transferAttempt = restored.transferAttempt;
+          if (locale === "en") englishOrigin = "restored";
         }
       }
     } catch (_) { /* Unavailable session storage does not affect local calculation. */ }

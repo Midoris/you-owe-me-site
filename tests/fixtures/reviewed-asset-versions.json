@@ -33,7 +33,11 @@
   },
   "styles/split-expense-calculator.css": {
     "previous": "3945fec820372959c693695ef575c509faefa9fe",
-    "current": "4416f90ce07f51adaf5a98658106fe10888fdc91"
+    "current": "4416f90ce07f51adaf5a98658106fe10888fdc91",
+    "additional": {
+      "c8d17ff1335821b864aee69d12ae661a74b185de": "3945fec820372959c693695ef575c509faefa9fe",
+      "e1e1bbab22df1e1e0dbc2624a8e9d0069a52506c7e8a0d3008fae6b3fd0732a0": "8cc700a8241284a594049f567b3ada1bc4e129a62fb1b7be89cc5a7f6ee4d8b4"
+    }
   },
   "styles/polite-money-reminder-answer.css": {
     "previous": "241299ce43e9962219b4861091ee33361d5bad24",

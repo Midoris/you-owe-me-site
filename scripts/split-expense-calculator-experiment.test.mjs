@@ -243,7 +243,6 @@ test("results put settlement first and keep the breakdown before optional app co
     "Copy summary",
     "Share result",
     "See calculation details",
-    "Free download &middot; In-app purchases available",
     "See how shared tracking works",
     "Since 2016",
     "Actively maintained.",
@@ -307,7 +306,7 @@ test("result-ready remains an explicit, once-per-page-load milestone", () => {
 test("iOS fallback and desktop QR leave App Clip eligibility intact", () => {
   assert.match(calculator, /function isDesktopIphoneHandoffEligible\(\)[\s\S]*?platform === "MacIntel"[\s\S]*?maxTouchPoints[\s\S]*?\(min-width: 768px\)[\s\S]*?\(hover: hover\) and \(pointer: fine\)/);
   assert.match(calculator, /area\.hidden = !\(allowed && iphone && meaningfulEdit && supported\);/);
-  assert.match(calculator, /appCard\.hidden = !\(shouldShow && area\.hidden && \(ios \|\| isDesktopIphoneHandoffEligible\(\)\)\);/);
+  assert.match(calculator, /appCard\.hidden = !\(shouldShow && \(ios \|\| isDesktopIphoneHandoffEligible\(\)\)\);/);
   assert.match(calculator, /mediaQuery\.addEventListener\("change", refreshResultContinuationForViewport\)/);
 });
 
@@ -320,7 +319,7 @@ test("valid iOS results retain an app destination when transfer is unavailable",
     { name: "iPhone multiple payers", ua: "iPhone", supported: false, show: true, card: true, transfer: false },
     { name: "iPhone disabled transfer", ua: "iPhone", supported: true, enabled: false, show: true, card: true, transfer: false },
     { name: "iPhone example result", ua: "iPhone", supported: true, edited: false, show: true, card: true, transfer: false },
-    { name: "iPhone eligible transfer", ua: "iPhone", supported: true, show: true, card: false, transfer: true },
+    { name: "iPhone eligible transfer", ua: "iPhone", supported: true, show: true, card: true, transfer: true },
     { name: "before interaction", ua: "iPhone", supported: false, show: false, card: false, transfer: false },
     { name: "iPad desktop UA", ua: "Macintosh", platform: "MacIntel", touch: 5, supported: true, show: true, card: true, transfer: false },
     { name: "desktop QR", ua: "Windows NT", desktop: true, supported: true, show: true, card: true, transfer: false },
@@ -487,8 +486,10 @@ test("German transfer eligibility matches existing financial fixtures and Englis
   }
 });
 
-test("English and Spanish default summaries retain exact accepted text, order and monetary formatting", () => {
+test("An entered English 90 and the unchanged Spanish seed retain exact summary text, order and monetary formatting", () => {
   const english = localizedCalculator("en"), spanish = localizedCalculator("es");
+  assert.equal(english.api.buildSummaryText(english.api.calculate()), "");
+  english.edit(`#amount-${english.api.state.expenses[0].id}`, "90");
   assert.equal(english.api.buildSummaryText(english.api.calculate()), [
     "Shared expense summary", "", "Total shared expenses: $90", "", "Paid:",
     "Person 1 paid $90", "Person 2 paid $0", "Person 3 paid $0", "", "Share of expenses:",

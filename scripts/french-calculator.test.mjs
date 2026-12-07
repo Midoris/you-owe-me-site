@@ -332,7 +332,8 @@ test("invalid return snapshots cannot restore a changed financial draft or uploa
   ];
   for (const snapshot of variants) {
     const env = localizedCalculator("en", { storage: [["uomi-exp003-return", JSON.stringify(snapshot)]] });
-    assert.equal(env.api.state.people.length, 3); assert.equal(env.api.calculate().total, 90);
+    assert.equal(env.api.state.people.length, 3); assert.equal(env.api.calculate().total, 0);
+    assert.equal(env.api.state.expenses[0].amount, ""); assert.equal(env.api.state.expenses[0].description, "");
     assert.equal(env.requests.length, 0); assert.equal(env.storage.size, 0);
   }
 });
