@@ -1,4 +1,4 @@
-import {normalizeReviewedConfrontEditorialSource} from '../tests/helpers/reviewed-language-copy.mjs';
+import {normalizeReviewedReminderAcquisitionSource,normalizeReviewedConfrontEditorialSource} from '../tests/helpers/reviewed-language-copy.mjs';
 import assert from "node:assert/strict";
 import { readdir, readFile } from "node:fs/promises";
 import path from "node:path";
@@ -29,7 +29,7 @@ const ELIGIBLE_TEMPLATE_IDS = [
 function promptMarkup() {
   const match = page.match(/<aside\b(?=[^>]*data-post-copy-app-prompt)[\s\S]*?<\/aside>/);
   assert.ok(match, "post-copy prompt is authored as one aside");
-  return match[0];
+  return normalizeReviewedReminderAcquisitionSource(match[0], routePath);
 }
 
 async function walkIndexFiles(directory) {

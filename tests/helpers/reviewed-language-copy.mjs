@@ -4,6 +4,7 @@ function readSeoAdmissions(change) {
   return JSON.parse(fs.readFileSync(new URL(`../fixtures/${change}-reviewed-admissions.json`, import.meta.url), "utf8"));
 }
 
+const reminderAcquisitionAdmissions = readSeoAdmissions("reminder-acquisition");
 const homeAcquisitionAdmissions = readSeoAdmissions("home-acquisition");
 const roommateAcquisitionAdmissions = readSeoAdmissions("roommate-acquisition");
 const politeNoAcquisitionAdmissions = readSeoAdmissions("polite-no-acquisition");
@@ -46,6 +47,7 @@ const borrowEditorialAdmissions = readSeoAdmissions("borrow-editorial");
 const reminderEditorialAdmissions = readSeoAdmissions("reminder-editorial");
 const splitEditorialAdmissions = readSeoAdmissions("split-editorial");
 const seoAdmissions = [
+  reminderAcquisitionAdmissions,
   homeAcquisitionAdmissions,
   roommateAcquisitionAdmissions,
   politeNoAcquisitionAdmissions,
@@ -113,8 +115,23 @@ const seoAdmissions = [
   readSeoAdmissions("borrowing-pdf"),
 ];
 
+// Exact reminder search format and same-offer recorded-balance follow-up explanation.
+export function normalizeReviewedReminderAcquisitionSource(source, file) {
+  const bytes = Buffer.isBuffer(source);
+  const original = bytes ? source.toString("utf8") : source;
+  let text = original;
+  for (const [current, previous] of reminderAcquisitionAdmissions[file] || []) {
+    const offset = text.indexOf(current);
+    if (offset !== -1 && offset === text.lastIndexOf(current)) {
+      text = text.slice(0, offset) + previous + text.slice(offset + current.length);
+    }
+  }
+  return text === original ? source : bytes ? Buffer.from(text) : text;
+}
+
 // Exact homepage search identity and existing first-record/product-preview evaluation paths.
 export function normalizeReviewedHomeAcquisitionSource(source, file) {
+  source = normalizeReviewedReminderAcquisitionSource(source, file);
   const bytes = Buffer.isBuffer(source);
   const original = bytes ? source.toString("utf8") : source;
   let text = original;

@@ -4,12 +4,14 @@ import {readFileSync} from 'node:fs';
 import {execFileSync} from 'node:child_process';
 import {parseStaticPage} from '../tests/helpers/static-dom.mjs';
 import {renderLocaleHtml} from './sync-site-locales.mjs';
+import {normalizeReviewedReminderAcquisitionSource} from '../tests/helpers/reviewed-language-copy.mjs';
 
 const base = '1614fae29abd0b5bfa4a05ae934253fcd458d7fd';
 const file = 'blog/how-to-remind-someone-they-owe-you-money-politely/index.html';
 const canonical = 'https://you-owe-me.com/blog/how-to-remind-someone-they-owe-you-money-politely/';
 const old = execFileSync('git', ['show', base + ':' + file], {encoding: 'utf8'});
-const current = readFileSync(new URL('../' + file, import.meta.url), 'utf8');
+const rawCurrent = readFileSync(new URL('../' + file, import.meta.url), 'utf8');
+const current = normalizeReviewedReminderAcquisitionSource(rawCurrent,file);
 const before = parseStaticPage(old), after = parseStaticPage(current);
 const values = (doc, selector, attribute) => [...new Set(doc.querySelectorAll(selector).map(node => node.getAttribute(attribute)))].sort();
 const attrs = node => Object.fromEntries([...node.attributes]);
@@ -84,4 +86,20 @@ test('the single price and IAP disclosure stays in common copy when the desktop 
   assert.ok(copy.children.indexOf(price) < copy.children.indexOf(actions));
   assert.equal(price.closest('[data-iphone-handoff]'), null);
   for (let node = price; node && node !== prompt.parentNode; node = node.parentNode) assert.equal(node.hasAttribute('hidden'), false);
+});
+
+
+test('the actual reminder proof action preserves its identity and points to a real native first-record section', () => {
+  const parent=execFileSync('git',['show','32f4c92237f21036775be58ccfd33ecb6226523c:'+file],{encoding:'utf8'});
+  const original=parseStaticPage(parent),doc=parseStaticPage(rawCurrent),selector='[data-track-location="polite_reminder_post_copy_solution_cta"]';
+  const links=doc.querySelectorAll(selector);assert.equal(links.length,1);
+  const link=links[0],previous=original.querySelector(selector),nowUrl=new URL(link.getAttribute('href'),canonical),oldUrl=new URL(previous.getAttribute('href'),canonical);
+  assert.equal(nowUrl.origin,oldUrl.origin);assert.equal(nowUrl.pathname,oldUrl.pathname);assert.ok(nowUrl.hash);
+  const currentAttrs=attrs(link);currentAttrs.href=previous.getAttribute('href');assert.deepEqual(currentAttrs,attrs(previous),'same measured action and static event attributes');
+  const destination=parseStaticPage(readFileSync(new URL('../'+nowUrl.pathname.slice(1)+'index.html',import.meta.url),'utf8'));assert.equal(destination.querySelectorAll(nowUrl.hash).length,1,'exact proof fragment exists once');
+  const prompts=doc.querySelectorAll('[data-post-copy-app-prompt]');assert.equal(prompts.length,1);assert.equal(prompts[0].parentNode,doc.querySelector('[data-reminder-tracking-home]'),'unchanged default home');assert.ok(prompts[0].contains(link));
+  for(const hook of ['.polite-reminder-post-copy__boundary','.polite-reminder-post-copy__price'])assert.equal(prompts[0].querySelector(hook).textContent,original.querySelector('[data-post-copy-app-prompt]').querySelector(hook).textContent,'common no-import/cost boundary unchanged');
+  const jobs=d=>d.querySelectorAll('.template-card[data-template-id]').map(card=>({attributes:attrs(card),message:attrs(card.querySelector('[data-template]')),visible:card.querySelector('[data-template]').textContent,button:attrs(card.querySelector('[data-copy-template]'))}));
+  assert.deepEqual(jobs(doc),jobs(original),'all eight actual message versions, controls and eligibility remain exact');
+  assert.equal(renderLocaleHtml(rawCurrent,'/blog/how-to-remind-someone-they-owe-you-money-politely/','en'),rawCurrent,'raw English renderer idempotence');
 });
