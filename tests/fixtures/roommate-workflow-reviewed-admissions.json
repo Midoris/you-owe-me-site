@@ -1,0 +1,66 @@
+{
+  "tools/roommate-expense-tracker-template/index.html": [
+    [
+      "\"dateModified\": \"2026-12-07\"",
+      "\"dateModified\": \"2026-11-30\""
+    ],
+    [
+      "            </div>\n            <p><a href=\"#setup-title\">See how to enter your first bill</a></p>\n            <article class=\"roommate-template-csv\">",
+      "            </div>\n            <article class=\"roommate-template-csv\">"
+    ],
+    [
+      "            <p>If those transfers have not happened, carry the checked closing positions forward once: Maya should receive $940, Alex owes $400, and Sam owes $540. Don’t enter the old amounts again as new expenses.</p>\n            <p>In a fresh copy for the next period, enter these Opening position values on Setup: Maya <code>940</code>, Alex <code>-400</code>, Sam <code>-540</code>. The opening positions add up to zero.</p>\n",
+      "            <p>If those transfers have not happened, carry the checked closing positions forward once: Maya should receive $940, Alex owes $400, and Sam owes $540. Don’t enter the old amounts again as new expenses.</p>\n"
+    ],
+    [
+      "              <li><div><h3>Record each expense once</h3><p>On Expenses, add the date, description, category, amount and payer. Record each actual transfer separately on Repayments.</p></div></li>",
+      "              <li><div><h3>Record each expense once</h3><p>Add the date, description, category, amount and payer. Record a later repayment separately.</p></div></li>"
+    ],
+    [
+      "              <li><div><h3>Confirm who shared the cost</h3><p>In Split method, choose “Equal among included roommates” or “Custom agreed shares”. Under Included?, choose Yes for roommates sharing the cost and No for the others.</p><p>For a custom split, enter each included roommate’s agreed amount under Custom agreed shares; the amounts must add up to the expense. The calculated shares fill automatically when that row’s Share check says Ready.</p></div></li>",
+      "              <li><div><h3>Confirm who shared the cost</h3><p>Include only the roommates who shared the cost. For custom shares, enter each agreed amount and check that the shares add up to the expense.</p></div></li>"
+    ],
+    [
+      "<time datetime=\"2026-12-07\">Updated December 7, 2026</time>",
+      "<time datetime=\"2026-11-30\">Updated November 30, 2026</time>"
+    ],
+    [
+      "    <script src=\"../../scripts/roommate-expense-tracker-template.js?v=roommate20261207-1\"></script>",
+      "    <script src=\"../../scripts/roommate-expense-tracker-template.js\"></script>"
+    ]
+  ],
+  "scripts/roommate-expense-tracker-template.js": [
+    [
+      "  var resetTimer = null;\n  var latestAttempt = 0;",
+      "  var resetTimer = null;"
+    ],
+    [
+      "  function setFeedback(label, message, attempt) {\n    if (attempt !== latestAttempt) return;\n    button.textContent = label;\n    if (status) status.textContent = message;\n    window.clearTimeout(resetTimer);\n    resetTimer = window.setTimeout(function () {\n      if (attempt !== latestAttempt) return;\n      button.textContent = defaultLabel;\n      if (status) status.textContent = \"\";\n    }, 2400);\n  }\n\n",
+      "  function setFeedback(label, message) {\n    button.textContent = label;\n    if (status) status.textContent = message;\n    window.clearTimeout(resetTimer);\n    resetTimer = window.setTimeout(function () {\n      button.textContent = defaultLabel;\n      if (status) status.textContent = \"\";\n    }, 2400);\n  }\n\n"
+    ],
+    [
+      "  function fallbackCopy(text) {\n    var previousFocus = document.activeElement;\n    var textarea = document.createElement(\"textarea\");\n    try {\n      textarea.value = text;\n      textarea.setAttribute(\"readonly\", \"\");\n      textarea.style.position = \"fixed\";\n      textarea.style.top = \"0\";\n      textarea.style.left = \"0\";\n      textarea.style.opacity = \"0\";\n      document.body.appendChild(textarea);\n      try { textarea.focus({ preventScroll: true }); } catch (focusError) {\n        try { textarea.focus(); } catch (fallbackFocusError) {}\n      }\n      textarea.select();\n      if (!document.execCommand(\"copy\")) throw new Error(\"Copy command was not accepted\");\n    } finally {\n      var restoreFocus = document.activeElement === textarea;\n      if (textarea.parentNode) textarea.parentNode.removeChild(textarea);\n      var focusTarget = previousFocus && previousFocus !== document.body && previousFocus !== document.documentElement && previousFocus.isConnected !== false && typeof previousFocus.focus === \"function\" ? previousFocus : button;\n      if (restoreFocus && focusTarget.isConnected !== false && typeof focusTarget.focus === \"function\") {\n        try { focusTarget.focus({ preventScroll: true }); } catch (focusError) {\n          try { focusTarget.focus(); } catch (fallbackFocusError) {}\n        }\n      }\n    }\n  }\n\n",
+      "  function fallbackCopy(text) {\n    var textarea = document.createElement(\"textarea\");\n    textarea.value = text;\n    textarea.setAttribute(\"readonly\", \"\");\n    textarea.style.position = \"fixed\";\n    textarea.style.opacity = \"0\";\n    document.body.appendChild(textarea);\n    textarea.select();\n    var copied = document.execCommand(\"copy\");\n    document.body.removeChild(textarea);\n    if (!copied) throw new Error(\"Copy command was not accepted\");\n  }\n\n"
+    ],
+    [
+      "  function copyText(text, attempt) {\n    function fallback() {\n      if (attempt !== latestAttempt) return;\n      fallbackCopy(text);\n    }\n    try {\n      if (navigator.clipboard && typeof navigator.clipboard.writeText === \"function\") {\n        var action;\n        try { action = navigator.clipboard.writeText(text); }\n        catch (error) { fallback(); return Promise.resolve(); }\n        return Promise.resolve(action).catch(fallback);\n      }\n      fallback();\n      return Promise.resolve();\n    } catch (error) {\n      return Promise.reject(error);\n    }\n  }\n\n",
+      ""
+    ],
+    [
+      "  button.addEventListener(\"click\", function () {\n    var target = document.getElementById(button.getAttribute(\"data-copy-target\"));\n    if (!target) return;\n    var text = target.textContent.trim();\n    var attempt = ++latestAttempt;\n    window.clearTimeout(resetTimer);\n    button.textContent = defaultLabel;\n    if (status) status.textContent = \"\";\n\n    copyText(text, attempt).then(function () {\n      setFeedback(\"Copied\", \"Summary message copied.\", attempt);\n    }).catch(function () {\n      setFeedback(defaultLabel, \"Copy did not work. Select the message and copy it manually.\", attempt);\n    });\n  });\n",
+      "  button.addEventListener(\"click\", function () {\n    var target = document.getElementById(button.getAttribute(\"data-copy-target\"));\n    if (!target) return;\n    var text = target.textContent.trim();\n    var action = navigator.clipboard && navigator.clipboard.writeText\n      ? navigator.clipboard.writeText(text)\n      : Promise.resolve().then(function () { fallbackCopy(text); });\n\n    action.then(function () {\n      setFeedback(\"Copied\", \"Summary message copied.\");\n    }).catch(function () {\n      setFeedback(defaultLabel, \"Copy did not work. Select the message and copy it manually.\");\n    });\n  });\n"
+    ]
+  ],
+  "content/content-registry.mjs": [
+    [
+      "    appStoreCpp: \"roommates-shared-household-costs\",\n    conversionRole: \"utility\",\n    analyticsCluster: \"roommates_household_costs\",\n    appStoreDestinationState: \"activeCpp\",\n    appStoreIntendedCluster: \"roommates\",\n    tags: [\n      \"template\",\n      \"spreadsheet\",\n      \"excel\",\n      \"google-sheets\",\n      \"roommates\",\n      \"roommate-expenses\",\n      \"rent\",\n      \"utilities\",\n      \"groceries\",\n      \"shared-household-costs\",\n      \"recurring-bills\",\n      \"custom-shares\",\n      \"partial-repayments\",\n      \"opening-balances\",\n      \"monthly-settle-up\",\n    ],\n    aliases: [\n      \"roommate expense tracker spreadsheet\",\n      \"roommate expense tracker google sheets\",\n      \"roommate expense tracker excel\",\n      \"roommate expenses spreadsheet\",\n      \"roommate bill spreadsheet\",\n      \"roommate payment tracker spreadsheet\",\n      \"tracking payments with roommate spreadsheet\",\n      \"shared expenses spreadsheet for roommates\",\n    ],\n    updated: \"2026-12-07\",\n",
+      "    appStoreCpp: \"roommates-shared-household-costs\",\n    conversionRole: \"utility\",\n    analyticsCluster: \"roommates_household_costs\",\n    appStoreDestinationState: \"activeCpp\",\n    appStoreIntendedCluster: \"roommates\",\n    tags: [\n      \"template\",\n      \"spreadsheet\",\n      \"excel\",\n      \"google-sheets\",\n      \"roommates\",\n      \"roommate-expenses\",\n      \"rent\",\n      \"utilities\",\n      \"groceries\",\n      \"shared-household-costs\",\n      \"recurring-bills\",\n      \"custom-shares\",\n      \"partial-repayments\",\n      \"opening-balances\",\n      \"monthly-settle-up\",\n    ],\n    aliases: [\n      \"roommate expense tracker spreadsheet\",\n      \"roommate expense tracker google sheets\",\n      \"roommate expense tracker excel\",\n      \"roommate expenses spreadsheet\",\n      \"roommate bill spreadsheet\",\n      \"roommate payment tracker spreadsheet\",\n      \"tracking payments with roommate spreadsheet\",\n      \"shared expenses spreadsheet for roommates\",\n    ],\n    updated: \"2026-11-30\",\n"
+    ]
+  ],
+  "sitemap.xml": [
+    [
+      "  <url>\n    <loc>https://you-owe-me.com/tools/roommate-expense-tracker-template/</loc>\n    <lastmod>2026-12-07</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>0.88</priority>",
+      "  <url>\n    <loc>https://you-owe-me.com/tools/roommate-expense-tracker-template/</loc>\n    <lastmod>2026-11-30</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>0.88</priority>"
+    ]
+  ]
+}

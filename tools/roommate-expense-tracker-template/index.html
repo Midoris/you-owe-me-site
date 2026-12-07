@@ -45,7 +45,7 @@
           "name": "Roommate Expense Tracker for Excel & Google Sheets",
           "description": "Free roommate expense tracker for Excel and Google Sheets. Record shared bills, agreed shares and repayments, then see who owes whom and what remains.",
           "url": "https://you-owe-me.com/tools/roommate-expense-tracker-template/",
-          "dateModified": "2026-11-30",
+          "dateModified": "2026-12-07",
           "isPartOf": {
             "@type": "CollectionPage",
             "name": "Money Tools and Templates",
@@ -259,6 +259,7 @@
                 <a href="https://docs.google.com/spreadsheets/d/1KZc83lodHIoj59chDqy2cgADRiScW4FrPBRwatUrekQ/copy" class="roommate-template-secondaryCta" target="_blank" rel="noopener noreferrer" aria-label="Use in Google Sheets, opens in a new tab" data-track-event="site_link_click" data-track-location="roommate_expense_spreadsheet_download_card_google_sheets">Use in Google Sheets</a>
               </article>
             </div>
+            <p><a href="#setup-title">See how to enter your first bill</a></p>
             <article class="roommate-template-csv">
               <h3>Plain CSV ledger</h3>
               <p>A portable list of entries without formulas or suggested transfers. Calculate shares and balances yourself.</p>
@@ -307,6 +308,7 @@
             <h3>Starting the next month</h3>
             <p>If both suggested transfers are made and recorded, everyone starts the next period at zero.</p>
             <p>If those transfers have not happened, carry the checked closing positions forward once: Maya should receive $940, Alex owes $400, and Sam owes $540. Don’t enter the old amounts again as new expenses.</p>
+            <p>In a fresh copy for the next period, enter these Opening position values on Setup: Maya <code>940</code>, Alex <code>-400</code>, Sam <code>-540</code>. The opening positions add up to zero.</p>
             <p>If Alex then pays a new $90 bill shared equally, Maya should receive $910, Alex owes $340, and Sam owes $570.</p>
           </section>
 
@@ -483,8 +485,8 @@
             <ol class="roommate-template-step-list">
               <li><div><h3>Add the household and period</h3><p>Enter the period, one currency, and two to six unique roommate names. The household name is optional.</p></div></li>
               <li><div><h3>Enter an opening position only when one exists</h3><p>Enter the last verified closing positions once. Positive means money to receive; negative means money owed. Opening positions must add up to zero.</p></div></li>
-              <li><div><h3>Record each expense once</h3><p>Add the date, description, category, amount and payer. Record a later repayment separately.</p></div></li>
-              <li><div><h3>Confirm who shared the cost</h3><p>Include only the roommates who shared the cost. For custom shares, enter each agreed amount and check that the shares add up to the expense.</p></div></li>
+              <li><div><h3>Record each expense once</h3><p>On Expenses, add the date, description, category, amount and payer. Record each actual transfer separately on Repayments.</p></div></li>
+              <li><div><h3>Confirm who shared the cost</h3><p>In Split method, choose “Equal among included roommates” or “Custom agreed shares”. Under Included?, choose Yes for roommates sharing the cost and No for the others.</p><p>For a custom split, enter each included roommate’s agreed amount under Custom agreed shares; the amounts must add up to the expense. The calculated shares fill automatically when that row’s Share check says Ready.</p></div></li>
               <li><div><h3>Add repayments and review the summary</h3><p>Record each actual transfer with the date, amount, sender and recipient. Review Summary together before using suggested transfers.</p></div></li>
             </ol>
             <p class="roommate-template-tip">Tip: if a cost is disputed, leave it outside the accepted balance until the roommates clarify whether it belongs and how it should be shared.</p>
@@ -649,7 +651,7 @@
             </div>
           </section>
 
-          <p class="lt-pageMeta"><time datetime="2026-11-30">Updated November 30, 2026</time></p>
+          <p class="lt-pageMeta"><time datetime="2026-12-07">Updated December 7, 2026</time></p>
         </article>
       </div>
 
@@ -683,7 +685,7 @@
     <script src="../../assets/js/breakpoints.min.js"></script>
     <script src="../../assets/js/util.js"></script>
     <script src="../../assets/js/main.js?v=kohome20261106"></script>
-    <script src="../../scripts/roommate-expense-tracker-template.js"></script>
+    <script src="../../scripts/roommate-expense-tracker-template.js?v=roommate20261207-1"></script>
     <script src="/scripts/app-language-support.js?v=kohome20261106"></script>
   </body>
 </html>

@@ -45,7 +45,7 @@ test('roommate search identity, nine alternates and the full head allow only the
   assert.equal(after.querySelectorAll('link[rel="alternate"]').length, 9);
   assert.deepEqual(after.querySelectorAll('link[rel="alternate"]').map(attrs), before.querySelectorAll('link[rel="alternate"]').map(attrs));
   const head = html => html.match(/<head>[\s\S]*?<\/head>/)[0];
-  let expectedHead = head(previous).replace('"dateModified": "2026-10-27"', '"dateModified": "2026-11-30"').replace('roommate-expense-tracker-template.css?v=copy20261025', 'roommate-expense-tracker-template.css?v=editorial20261130-5');
+  let expectedHead = head(previous).replace('"dateModified": "2026-10-27"', '"dateModified": "2026-12-07"').replace('roommate-expense-tracker-template.css?v=copy20261025', 'roommate-expense-tracker-template.css?v=editorial20261130-5');
   const oldGraph = JSON.parse(previous.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1])['@graph'];
   oldGraph.find(node => node['@type'] === 'FAQPage').mainEntity.forEach((question,index) => {
     expectedHead = expectedHead.replace(JSON.stringify(question.acceptedAnswer.text), JSON.stringify(approvedFaqAnswers[index]));
@@ -84,7 +84,8 @@ test('the story backup stays byte-exact and inert; only existing runtime depende
   assert.ok(backup(previous)); assert.equal(backup(current), backup(previous));
   assert.equal(activeAfter.querySelectorAll('[data-money-story]').length, 0);
   assert.equal(activeAfter.querySelectorAll('[data-story-track]').length, 0);
-  assert.deepEqual(after.querySelectorAll('script[src]').map(attrs), before.querySelectorAll('script[src]').map(attrs));
+  const dependencyAttrs=node=>{const value=attrs(node);if(value.src==='../../scripts/roommate-expense-tracker-template.js?v=roommate20261207-1')value.src='../../scripts/roommate-expense-tracker-template.js';return value;};
+  assert.deepEqual(after.querySelectorAll('script[src]').map(dependencyAttrs), before.querySelectorAll('script[src]').map(attrs));
   assert.doesNotMatch(current, /data-loan-offer|<script[^>]+src="[^"]*money-story\.mjs/);
 });
 
@@ -107,8 +108,8 @@ test('nine original FAQ intents retain their exact questions and approved concis
   const graph = JSON.parse(current.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1])['@graph'];
   const schema = graph.find(n => n['@type'] === 'FAQPage').mainEntity;
   assert.deepEqual(faq(after).map(n => [normalize(n.question), normalize(n.answer)]), schema.map(n => [normalize(n.name), normalize(n.acceptedAnswer.text)]));
-  assert.equal(graph.find(n => n['@type'] === 'WebPage').dateModified, '2026-11-30');
-  assert.match(current, /<time datetime="2026-11-30">Updated November 30, 2026<\/time>/);
+  assert.equal(graph.find(n => n['@type'] === 'WebPage').dateModified, '2026-12-07');
+  assert.match(current, /<time datetime="2026-12-07">Updated December 7, 2026<\/time>/);
 });
 
 test('the compact BNS is rendered with registry context and keeps every original analytics attribute', async () => {

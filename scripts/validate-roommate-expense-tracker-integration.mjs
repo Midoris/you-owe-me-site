@@ -24,7 +24,7 @@ const expectedUpdatedByUrl = new Map([
   ["/tools/roommate-bill-split-calculator/", "2026-12-01"],
   ["/blog/how-to-split-rent-utilities-and-groceries-with-roommates/", "2026-12-03"],
   ["/compare/spreadsheet-vs-app-for-tracking-money-owed/", "2026-10-30"],
-  [route, "2026-11-30"],
+  [route, "2026-12-07"],
 ]);
 
 function read(relativePath) {
@@ -75,7 +75,7 @@ assert.deepEqual(
     appStoreCpp: cppKey,
     appStoreDestinationState: "activeCpp",
     appStoreIntendedCluster: "roommates",
-    updated: "2026-11-30",
+    updated: "2026-12-07",
     status: "live",
     priority: "core",
   },
@@ -258,7 +258,7 @@ for (const [relativePath, fragments] of inboundChecks) {
 }
 
 const sitemap = read("sitemap.xml");
-const sitemapBlock = `<loc>${productionOrigin}${route}</loc>\n    <lastmod>2026-11-30</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>0.88</priority>`;
+const sitemapBlock = `<loc>${productionOrigin}${route}</loc>\n    <lastmod>2026-12-07</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>0.88</priority>`;
 assert.equal(occurrences(sitemap, sitemapBlock), 1);
 for (const url of [...relationshipUrls, route]) {
   const block = sitemap.match(new RegExp(`<url>[\\s\\S]*?<loc>${productionOrigin}${url.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}</loc>[\\s\\S]*?</url>`))?.[0];

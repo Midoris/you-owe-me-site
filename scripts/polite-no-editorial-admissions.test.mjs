@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {execFileSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
-import {normalizeReviewedPoliteNoFinancialHelpSource,normalizeReviewedPaybackEditorialSource,normalizeReviewedPoliteNoEditorialSource,normalizeReviewedSeoSource,normalizeReviewedAssetHash} from '../tests/helpers/reviewed-language-copy.mjs';
+import {normalizeReviewedRoommateWorkflowSource,normalizeReviewedPoliteNoFinancialHelpSource,normalizeReviewedPaybackEditorialSource,normalizeReviewedPoliteNoEditorialSource,normalizeReviewedSeoSource,normalizeReviewedAssetHash} from '../tests/helpers/reviewed-language-copy.mjs';
 const read=file=>readFileSync(new URL('../'+file,import.meta.url),'utf8');
 const base='2b00149fbccc6698d99cba7993043fbce0557e96';
 const old=file=>execFileSync('git',['show',base+':'+file],{encoding:'utf8'});
@@ -14,7 +14,7 @@ const allowed=['blog/how-to-politely-say-no-when-people-ask-for-money/index.html
 test('polite refusal reviewed fragments reverse only exact unique changes on five agreed paths',()=>{
  assert.deepEqual(Object.keys(financialHelpAdmissions).sort(),['blog/how-to-politely-say-no-when-people-ask-for-money/index.html','content/content-registry.mjs','sitemap.xml'].sort());
  for(const [file,pairs] of Object.entries(financialHelpAdmissions)){
-  const current=read(file),previous=execFileSync('git',['show',financialHelpBase+':'+file],{encoding:'utf8'});let restored=current;
+  const current=normalizeReviewedRoommateWorkflowSource(read(file),file),previous=execFileSync('git',['show',financialHelpBase+':'+file],{encoding:'utf8'});let restored=current;
   for(const [now,before] of pairs){assert.notEqual(now,current);assert.ok(now.length>0);assert.equal(restored.split(now).length,2,file);restored=restored.replace(now,()=>before);}
   assert.equal(restored,previous,file);
   assert.equal(normalizeReviewedPoliteNoFinancialHelpSource(current,file),previous,file);
