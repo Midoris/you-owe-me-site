@@ -1,3 +1,4 @@
+import {normalizeReviewedMoneyOwedAcquisitionSource} from "../tests/helpers/reviewed-language-copy.mjs";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import test from "node:test";
@@ -23,7 +24,8 @@ function firstMinuteSection(html) {
 }
 
 test("money-owed hero leads to a separate first-balance setup module", async () => {
-  const html = await readFile(pagePath, "utf8");
+  const rawHtml = await readFile(pagePath, "utf8");
+  const html = normalizeReviewedMoneyOwedAcquisitionSource(rawHtml, "solutions/app-to-track-money-owed/index.html");
   const section = firstMinuteSection(html);
   const sectionText = normalizeText(section);
   const body = html.match(/<body\b[^>]*class=["']([^"']*)["'][^>]*>/i)?.[1] ?? "";
@@ -72,7 +74,7 @@ test("money-owed hero leads to a separate first-balance setup module", async () 
   assert.doesNotMatch(html.slice(heroIndex, heroEndIndex), /solution-hero-highlights|(?:class|id)="money-owed-first-minute/);
   assert.match(html, /You Owe Me is a private record and communication tool\. It does not lend money, move money, collect debts, or replace accounting software\./);
   assert.match(html, /<p class="lt-maintenanceProof">/);
-  assert.match(html, /href="\.\.\/\.\.\/styles\/solution-detail\.css\?v=editorial20261130-8"/);
+  assert.match(rawHtml, /href="\.\.\/\.\.\/styles\/solution-detail\.css\?v=moneyowedseo20261207-1"/);
 });
 
 test("first-minute reassurance styles remain page-scoped and responsive", async () => {

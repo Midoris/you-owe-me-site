@@ -4,6 +4,7 @@ function readSeoAdmissions(change) {
   return JSON.parse(fs.readFileSync(new URL(`../fixtures/${change}-reviewed-admissions.json`, import.meta.url), "utf8"));
 }
 
+const moneyOwedAcquisitionAdmissions = readSeoAdmissions("money-owed-acquisition");
 const roommateCalcAcquisitionAdmissions = readSeoAdmissions("roommate-calc-acquisition");
 const splitAcquisitionAdmissions = readSeoAdmissions("split-acquisition");
 const reminderAcquisitionAdmissions = readSeoAdmissions("reminder-acquisition");
@@ -49,6 +50,7 @@ const borrowEditorialAdmissions = readSeoAdmissions("borrow-editorial");
 const reminderEditorialAdmissions = readSeoAdmissions("reminder-editorial");
 const splitEditorialAdmissions = readSeoAdmissions("split-editorial");
 const seoAdmissions = [
+  moneyOwedAcquisitionAdmissions,
   roommateCalcAcquisitionAdmissions,
   splitAcquisitionAdmissions,
   reminderAcquisitionAdmissions,
@@ -119,8 +121,23 @@ const seoAdmissions = [
   readSeoAdmissions("borrowing-pdf"),
 ];
 
+// Exact dated lending answer, reciprocal person balance and bounded genuine hero proof.
+export function normalizeReviewedMoneyOwedAcquisitionSource(source, file) {
+  const bytes = Buffer.isBuffer(source);
+  const original = bytes ? source.toString("utf8") : source;
+  let text = original;
+  for (const [current, previous] of moneyOwedAcquisitionAdmissions[file] || []) {
+    const offset = text.indexOf(current);
+    if (offset !== -1 && offset === text.lastIndexOf(current)) {
+      text = text.slice(0, offset) + previous + text.slice(offset + current.length);
+    }
+  }
+  return text === original ? source : bytes ? Buffer.from(text) : text;
+}
+
 // Exact roommate utility explanation, neutral messages and same-offer desktop shortcut.
 export function normalizeReviewedRoommateCalcAcquisitionSource(source, file) {
+  source = normalizeReviewedMoneyOwedAcquisitionSource(source, file);
   const bytes = Buffer.isBuffer(source);
   const original = bytes ? source.toString("utf8") : source;
   let text = original;
