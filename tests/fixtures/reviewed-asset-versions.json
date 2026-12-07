@@ -192,7 +192,9 @@
   "styles/roommate-bill-split-calculator.css": {
     "additional": {
       "7070aaef26b166f4fdec74eb20b4971019a5a282": "1ae621214c71b67d561e0663d63e051e13cfcfb0",
-      "26b9f46def551c3642a30ff0f1a2ead10b0fc01a12e898500f135ac5a1fcd8a8": "ba3a33c79c993cbdfcfe47d459409434d203a427f7afe2a514e18e85abd8e4d4"
+      "26b9f46def551c3642a30ff0f1a2ead10b0fc01a12e898500f135ac5a1fcd8a8": "ba3a33c79c993cbdfcfe47d459409434d203a427f7afe2a514e18e85abd8e4d4",
+      "e00172378096fb4cfffaa5f4395ef9da95c5c9be": "1ae621214c71b67d561e0663d63e051e13cfcfb0",
+      "5ae8f0bea6ef44c1acd73d66195010c378f99c574d9405a5d55f6f1a25121889": "ba3a33c79c993cbdfcfe47d459409434d203a427f7afe2a514e18e85abd8e4d4"
     }
   },
   "scripts/roommate-bill-split-model.js": {
@@ -204,7 +206,9 @@
   "scripts/roommate-bill-split-calculator.js": {
     "additional": {
       "bc7a252be534f693468a8c1f90f0dc8b0fd30d30": "29362b95e3b6ce4b044eca646d34afb4fc75b101",
-      "36914019acf7fb9dee3f88c119b0a45f2316513b3409c789e29054a358f0637c": "8f21d4371c2b7c0f8caf69c8ecfccbb224c7d32335b1894a35980656e7d8fde6"
+      "36914019acf7fb9dee3f88c119b0a45f2316513b3409c789e29054a358f0637c": "8f21d4371c2b7c0f8caf69c8ecfccbb224c7d32335b1894a35980656e7d8fde6",
+      "f40d79bfb87b2290656a2e4753cfe1f43e837b9f": "29362b95e3b6ce4b044eca646d34afb4fc75b101",
+      "46108d001e441af5c14fb0ffa5a30f197419f67ee82ba00285f7c0349bfb0979": "8f21d4371c2b7c0f8caf69c8ecfccbb224c7d32335b1894a35980656e7d8fde6"
     }
   },
   "styles/running-balance-answer.css": {

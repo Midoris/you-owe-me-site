@@ -1356,3 +1356,26 @@ html.roommate-calc-editorial-document[lang="en"] body.roommate-bill-page .roomma
     transform: none;
   }
 }
+
+/* In the two-column layout, the existing app offer follows the longer editor. */
+html.roommate-calc-editorial-document[lang="en"] body.roommate-bill-page .roommate-result-app-shortcut {
+  display: none;
+  max-width: 100%;
+  min-height: 44px;
+  margin: .3rem 0 .7rem;
+  color: #355428;
+  font-size: max(14px, .9rem);
+  line-height: 1.45;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+html.roommate-calc-editorial-document[lang="en"] body.roommate-bill-page .roommate-result-app-shortcut:focus-visible {
+  outline: 3px solid rgba(53, 84, 40, 0.32);
+  outline-offset: 3px;
+}
+@media (min-width: 1101px) {
+  html.roommate-calc-editorial-document[lang="en"] body.roommate-bill-page .roommate-result-app-shortcut {
+    display: inline-flex;
+    align-items: center;
+  }
+}

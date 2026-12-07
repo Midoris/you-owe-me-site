@@ -1360,20 +1360,20 @@
     }
 
     if (result.settlements.length === 0) {
-      if (tone === "short") return "Monthly bills are calculated, and everyone is settled up.";
-      if (tone === "direct") return "I calculated the shared bills and repayments for this month. Everyone is settled up.";
-      return "Hey everyone - I added the shared bills and repayments for this month, and it looks like we are settled up. Thanks for keeping the household costs clear.";
+      if (tone === "short") return "Everyone is settled up.";
+      if (tone === "direct") return "Roommate settle-up: everyone is settled up.";
+      return "Hey everyone - the roommate balance is settled.";
     }
 
     if (tone === "short") {
-      return `Monthly bills are calculated. ${settlementText}.`;
+      return `${settlementText}.`;
     }
 
     if (tone === "direct") {
-      return `I calculated ${countedText}. After everything already paid is counted, ${settlementText}.`;
+      return `Roommate settle-up: ${settlementText}.`;
     }
 
-    return `Hey everyone - I added ${countedText}. ${formatAfterPhrase(result)}, ${settlementText}. Just keeping the household costs clear.`;
+    return `Hey everyone - here's the roommate settle-up. ${formatAfterPhrase(result)}, ${settlementText}.`;
   }
 
   function formatAfterPhrase(result) {
