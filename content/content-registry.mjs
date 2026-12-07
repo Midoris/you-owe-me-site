@@ -3815,7 +3815,7 @@ export const contentRegistry = [
     relatedSolutions: ["/solutions/app-to-track-money-owed/", "/solutions/temporary-financial-support-tracker/"],
     appStoreCpp: "money-owed-followups",
     tags: ["guide", "reminders", "messages", "repayments", "promised money", "text messages", "whatsapp", "friend reminders", "partner reminders"],
-    updated: "2026-11-30",
+    updated: "2026-12-07",
     status: "live",
     priority: "core",
     primaryCta: "Use reminder examples",

@@ -4,6 +4,7 @@ function readSeoAdmissions(change) {
   return JSON.parse(fs.readFileSync(new URL(`../fixtures/${change}-reviewed-admissions.json`, import.meta.url), "utf8"));
 }
 
+const reminderTimingAdmissions = readSeoAdmissions("reminder-timing");
 const homeSeoMenuAdmissions = readSeoAdmissions("home-seo-menu");
 const roommateWorkflowAdmissions = readSeoAdmissions("roommate-workflow");
 const politeNoFinancialHelpAdmissions = readSeoAdmissions("polite-no-financial-help");
@@ -41,6 +42,7 @@ const borrowEditorialAdmissions = readSeoAdmissions("borrow-editorial");
 const reminderEditorialAdmissions = readSeoAdmissions("reminder-editorial");
 const splitEditorialAdmissions = readSeoAdmissions("split-editorial");
 const seoAdmissions = [
+  reminderTimingAdmissions,
   homeSeoMenuAdmissions,
   roommateWorkflowAdmissions,
   politeNoFinancialHelpAdmissions,
@@ -103,8 +105,23 @@ const seoAdmissions = [
   readSeoAdmissions("borrowing-pdf"),
 ];
 
+// Exact missed-date reminder, promised entrance, already-paid reply and owning dates.
+export function normalizeReviewedReminderTimingSource(source, file) {
+  const bytes = Buffer.isBuffer(source);
+  const original = bytes ? source.toString("utf8") : source;
+  let text = original;
+  for (const [current, previous] of reminderTimingAdmissions[file] || []) {
+    const offset = text.indexOf(current);
+    if (offset !== -1 && offset === text.lastIndexOf(current)) {
+      text = text.slice(0, offset) + previous + text.slice(offset + current.length);
+    }
+  }
+  return text === original ? source : bytes ? Buffer.from(text) : text;
+}
+
 // Exact homepage descriptions, default close name and owning route/cache/date changes.
 export function normalizeReviewedHomeSeoMenuSource(source, file) {
+  source = normalizeReviewedReminderTimingSource(source, file);
   const bytes = Buffer.isBuffer(source);
   const original = bytes ? source.toString("utf8") : source;
   let text = original;

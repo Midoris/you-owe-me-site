@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {execFileSync} from 'node:child_process';
-import {normalizeReviewedHomeSeoMenuSource, normalizeReviewedRoommateEditorialSource, normalizeReviewedSeoSource, normalizeReviewedHomeEditorialSource, normalizeReviewedKoreanMoneyOwedIntegration, normalizeReviewedAssetHash} from '../tests/helpers/reviewed-language-copy.mjs';
+import {normalizeReviewedReminderTimingSource, normalizeReviewedHomeSeoMenuSource, normalizeReviewedRoommateEditorialSource, normalizeReviewedSeoSource, normalizeReviewedHomeEditorialSource, normalizeReviewedKoreanMoneyOwedIntegration, normalizeReviewedAssetHash} from '../tests/helpers/reviewed-language-copy.mjs';
 
 const read = file => readFileSync(new URL('../' + file, import.meta.url), 'utf8');
 const base = 'f051d9e90efba8a06c9713b3269d25de7452ae29';
@@ -14,7 +14,7 @@ const allowed = new Set(['index.html', 'styles/landing-cleanup.css', 'content/co
 test('editorial admissions reverse only unique literal fragments on the reviewed page and controller', () => {
   assert.deepEqual(Object.keys(seoMenuAdmissions).sort(), ['index.html','assets/js/main.js','content/site-locales.mjs','content/content-registry.mjs','sitemap.xml'].sort());
   for (const [file, pairs] of Object.entries(seoMenuAdmissions)) {
-    const current=read(file), previous=execFileSync('git',['show',seoMenuBase+':'+file],{encoding:'utf8'});let restored=current;
+    const current=normalizeReviewedReminderTimingSource(read(file),file), previous=execFileSync('git',['show',seoMenuBase+':'+file],{encoding:'utf8'});let restored=current;
     for (const [now,before] of pairs) {assert.notEqual(now,current);assert.ok(now.length>0);assert.equal(restored.split(now).length,2,file);restored=restored.replace(now,()=>before);}
     assert.equal(restored,previous,file);
     assert.equal(normalizeReviewedHomeSeoMenuSource(current,file),previous,file);
@@ -60,7 +60,7 @@ test('unreviewed changes inside admitted fragments and duplicate fragments remai
     }
   }
   for (const [file, pairs] of Object.entries(seoMenuAdmissions)) {
-    const current = read(file);
+    const current = normalizeReviewedReminderTimingSource(read(file), file);
     const parent = execFileSync('git', ['show', seoMenuBase + ':' + file], {encoding: 'utf8'});
     assert.equal(normalizeReviewedHomeSeoMenuSource(current, file), parent, file + ': unmutated positive control');
     for (const [now] of pairs) {
