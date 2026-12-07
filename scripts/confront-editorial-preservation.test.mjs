@@ -1,3 +1,4 @@
+import {normalizeReviewedPoliteNoAcquisitionSource} from '../tests/helpers/reviewed-language-copy.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
@@ -58,7 +59,7 @@ test('four fullcontext BNS measured destinations and Dec1 target registry/sitema
 });
 
 test('all new English confront article CSS is appended under the English document class', () => {
-  const css = read('styles/polite-money-reminder-answer.css'), previousCss = old('styles/polite-money-reminder-answer.css');
+  const css = normalizeReviewedPoliteNoAcquisitionSource(read('styles/polite-money-reminder-answer.css'),'styles/polite-money-reminder-answer.css'), previousCss = old('styles/polite-money-reminder-answer.css');
   assert.ok(css.startsWith(previousCss));
   const added = css.slice(previousCss.length).replace(/\/\*[\s\S]*?\*\//g, '');
   const rules = [...added.matchAll(/([^{}]+)\{([^{}]*)\}/g)];

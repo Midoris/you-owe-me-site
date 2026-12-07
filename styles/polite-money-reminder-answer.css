@@ -1218,3 +1218,60 @@ html.confront-editorial-document[lang="en"] body.confront-answer-page #main .con
   box-shadow: none;
   transform: none;
 }
+
+/* Refusal acquisition: keep the prior-loan route and its one conditional offer clear. */
+html.polite-no-editorial-document[lang="en"] body.polite-no-answer-page #money-already-owed {
+  scroll-margin-top: 4.5rem;
+}
+html.polite-no-editorial-document[lang="en"] body.polite-no-answer-page #main .polite-no-balance-offer {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 220px);
+  gap: clamp(1rem, 2vw, 2rem);
+  align-items: start;
+  margin: 2rem 0;
+  padding: clamp(1rem, 2vw, 1.5rem);
+  border: 1px solid rgba(15, 23, 42, .08);
+  border-radius: 20px;
+  background: #fff;
+  box-shadow: 0 14px 36px rgba(15, 23, 42, .08);
+  text-align: left;
+}
+html.polite-no-editorial-document[lang="en"] body.polite-no-answer-page #main .polite-no-balance-offer__copy {
+  min-width: 0;
+}
+html.polite-no-editorial-document[lang="en"] body.polite-no-answer-page #main .polite-no-balance-offer__copy > h2 {
+  margin-top: 0;
+  text-align: left;
+}
+html.polite-no-editorial-document[lang="en"] body.polite-no-answer-page #main .polite-no-balance-offer__figure {
+  width: 220px;
+  max-width: 100%;
+  margin: 0;
+}
+html.polite-no-editorial-document[lang="en"] body.polite-no-answer-page #main .polite-no-balance-offer__figure > a {
+  display: block;
+}
+html.polite-no-editorial-document[lang="en"] body.polite-no-answer-page #main .polite-no-balance-offer__figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+html.polite-no-editorial-document[lang="en"] body.polite-no-answer-page #main .polite-no-balance-offer__figure figcaption {
+  margin-top: .6rem;
+  color: rgba(33, 41, 49, .88);
+  font-size: max(14px, .875rem);
+  line-height: 1.5;
+}
+html.polite-no-editorial-document[lang="en"] body.polite-no-answer-page .polite-no-balance-offer a:focus-visible,
+html.polite-no-editorial-document[lang="en"] body.polite-no-answer-page .polite-answer-hero a[href="#money-already-owed"]:focus-visible {
+  outline: 3px solid rgba(53, 84, 40, .32);
+  outline-offset: 4px;
+}
+@media (max-width: 736px) {
+  html.polite-no-editorial-document[lang="en"] body.polite-no-answer-page #main .polite-no-balance-offer {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  html.polite-no-editorial-document[lang="en"] body.polite-no-answer-page #main .polite-no-balance-offer__figure {
+    width: 200px;
+  }
+}

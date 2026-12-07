@@ -4,6 +4,7 @@ function readSeoAdmissions(change) {
   return JSON.parse(fs.readFileSync(new URL(`../fixtures/${change}-reviewed-admissions.json`, import.meta.url), "utf8"));
 }
 
+const politeNoAcquisitionAdmissions = readSeoAdmissions("polite-no-acquisition");
 const firstRequestAcquisitionAdmissions = readSeoAdmissions("first-request-acquisition");
 const reminderTimingAdmissions = readSeoAdmissions("reminder-timing");
 const homeSeoMenuAdmissions = readSeoAdmissions("home-seo-menu");
@@ -43,6 +44,7 @@ const borrowEditorialAdmissions = readSeoAdmissions("borrow-editorial");
 const reminderEditorialAdmissions = readSeoAdmissions("reminder-editorial");
 const splitEditorialAdmissions = readSeoAdmissions("split-editorial");
 const seoAdmissions = [
+  politeNoAcquisitionAdmissions,
   firstRequestAcquisitionAdmissions,
   reminderTimingAdmissions,
   homeSeoMenuAdmissions,
@@ -107,8 +109,23 @@ const seoAdmissions = [
   readSeoAdmissions("borrowing-pdf"),
 ];
 
+// Exact qualified prior-loan route, relocated inline offer/CPP and refusal-only proof styles.
+export function normalizeReviewedPoliteNoAcquisitionSource(source, file) {
+  const bytes = Buffer.isBuffer(source);
+  const original = bytes ? source.toString("utf8") : source;
+  let text = original;
+  for (const [current, previous] of politeNoAcquisitionAdmissions[file] || []) {
+    const offset = text.indexOf(current);
+    if (offset !== -1 && offset === text.lastIndexOf(current)) {
+      text = text.slice(0, offset) + previous + text.slice(offset + current.length);
+    }
+  }
+  return text === original ? source : bytes ? Buffer.from(text) : text;
+}
+
 // Exact first-request search promise, promoted example, existing app proof and owning dates.
 export function normalizeReviewedFirstRequestAcquisitionSource(source, file) {
+  source = normalizeReviewedPoliteNoAcquisitionSource(source, file);
   const bytes = Buffer.isBuffer(source);
   const original = bytes ? source.toString("utf8") : source;
   let text = original;

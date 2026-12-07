@@ -1,5 +1,6 @@
-import {normalizeReviewedConfrontEditorialSource} from '../tests/helpers/reviewed-language-copy.mjs';
+import {normalizeReviewedPoliteNoAcquisitionSource,normalizeReviewedConfrontEditorialSource} from '../tests/helpers/reviewed-language-copy.mjs';
 import test from 'node:test';
+import vm from 'node:vm';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {execFileSync} from 'node:child_process';
@@ -9,7 +10,7 @@ import {renderBestNextStep} from './best-next-step-component.mjs';
 const base='2b00149fbccc6698d99cba7993043fbce0557e96',file='blog/how-to-politely-say-no-when-people-ask-for-money/index.html';
 const read=f=>readFileSync(new URL('../'+f,import.meta.url),'utf8');
 const old=f=>execFileSync('git',['show',base+':'+f],{encoding:'utf8'});
-const previous=old(file),current=read(file),before=parseStaticPage(previous),after=parseStaticPage(current);
+const previous=old(file),current=normalizeReviewedPoliteNoAcquisitionSource(read(file),file),before=parseStaticPage(previous),after=parseStaticPage(current);
 const attrs=n=>Object.fromEntries([...n.attributes]);
 const normalized=s=>s.replace(/[‘’]/g,"'").replace(/[“”]/g,'"').replace(/\s+/g,' ').trim();
 const expectedTemplates=[
@@ -188,3 +189,28 @@ test('all new shared refusal CSS is appended under the English document class', 
   for (const rule of rules) for (const selector of selectors(rule[1])) assert.ok(selector.trim().startsWith('html.polite-no-editorial-document[lang="en"]'), selector);
 });
 
+
+
+test('the actual qualified refusal Store offer resolves its money-owed CPP and inline surface while help keeps its original route',()=>{
+ const route='/blog/how-to-politely-say-no-when-people-ask-for-money/';
+ const raw=parseStaticPage(read(file));
+ const document={readyState:'loading',title:raw.querySelector('title').textContent,addEventListener(){},querySelectorAll:()=>[],querySelector:()=>null};
+ const window={location:{pathname:route,hostname:'localhost',origin:'http://localhost',href:'http://localhost'+route},navigator:{},addEventListener(){}};
+ const context=vm.createContext({window,document,URL,Set,Map,console,localizedSourceRoute:()=>null,isSiteAnalyticsHost:()=>false,isProposalSenderPath:()=>false,bindProposalSenderAnalytics(){},bindIphoneHandoffAnalytics(){},FIREBASE_CONFIG:{},createAppStoreCtaViewTracker:()=>({register(){}})});
+ const analytics=read('scripts/analytics.js').replace(/^import[\s\S]*?from ["'][^"']+["'];\n/gm,'');
+ vm.runInContext(analytics+'\nglobalThis.api={getPageMetadata,getAppStoreEventPayload};',context);
+ const plain=value=>JSON.parse(JSON.stringify(value));
+ assert.deepEqual(plain(context.api.getPageMetadata()),{page_type:'blog',cluster:'temporary_financial_support',app_store_cpp:'temporary_support'});
+ const stores=raw.querySelectorAll('a[href]').filter(n=>n.getAttribute('href').startsWith('https://apps.apple.com'));
+ assert.equal(stores.length,2);
+ const expectedKeys=['sale_active','sale_name','sale_id','source_page_path','page_title','cta_location','cta_surface','cta_cluster','app_store_cpp','app_store_intended_cpp','app_store_button_variant','link_url','app_store_destination_url','link_text'].sort();
+ for(const [location,ppid,cpp]of [['polite_no_answer_final_app_store_cta','0ad25f49-9026-4d8b-99ea-9581a98702db','money_owed_followups'],['polite_no_answer_bridge_app_store','d845bed2-b88d-47a2-854a-9aa0c35eb049','temporary_support']]){
+  const node=stores.find(n=>n.getAttribute('data-track-location')===location);assert.ok(node);
+  const link={href:node.getAttribute('href'),target:node.getAttribute('target')||'',textContent:node.textContent,dataset:Object.fromEntries([...node.attributes].filter(([key])=>key.startsWith('data-')).map(([key,value])=>[key.slice(5).replace(/-([a-z])/g,(_,letter)=>letter.toUpperCase()),value])),getAttribute:name=>node.getAttribute(name),querySelector:selector=>node.querySelector(selector),closest:selector=>node.closest(selector)};
+  const payload=plain(context.api.getAppStoreEventPayload(link));assert.deepEqual(Object.keys(payload).sort(),expectedKeys);
+  assert.equal(new URL(payload.link_url).searchParams.get('ppid'),ppid);assert.equal(payload.app_store_cpp,cpp);assert.equal(payload.app_store_intended_cpp,cpp);
+  assert.equal(payload.cta_location,location);assert.equal(payload.cta_surface,'inline');assert.equal(payload.cta_cluster,'temporary_financial_support');assert.equal(payload.source_page_path,route);assert.equal(payload.app_store_destination_url,link.href);
+  assert.equal(new URL(payload.link_url).searchParams.get('ct'),'website_cta');assert.equal(new URL(payload.link_url).searchParams.get('pt'),'117888502');assert.equal(new URL(payload.link_url).searchParams.get('mt'),'8');
+  if(location==='polite_no_answer_final_app_store_cta'){assert.equal(payload.app_store_button_variant,'app_store_badge');assert.equal(payload.link_text,'Download You Owe Me on the App Store for tracking money owed and repayments');assert.equal(node.closest('.lt-finalCta'),null);assert.ok(node.closest('.polite-no-balance-offer'));}
+ }
+});
