@@ -53,7 +53,11 @@
   },
   "styles/landing-cleanup.css": {
     "previous": "3015466ff31a51a5399e5f9a2809f0d20a77cea8",
-    "current": "e8493944a68922dfc4f5c992d1115c6a375e1dc5"
+    "current": "e8493944a68922dfc4f5c992d1115c6a375e1dc5",
+    "additional": {
+      "3c994ca8f5c6f869414a3c5378de6649e09d6db3": "3015466ff31a51a5399e5f9a2809f0d20a77cea8",
+      "aeb864fb7c15ab6dbb85cc160b0b4c396eec4153b32fee3cc9f42a75e86d21c4": "d13bf9d0452bdfc8b7ccd675508cf5c09128c37575f01c183be1b5c5d9059905"
+    }
   },
   "downloads/roommate-expense-tracker-template.xlsx": {
     "previous": "9d7d4515df91d94140607cf1d34a9ac6c089521f",

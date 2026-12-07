@@ -570,3 +570,44 @@ html.homepage-editorial-document[lang="en"] body.homepage-page .lt-resourceShelf
 html.homepage-editorial-document[lang="en"] body.homepage-page .lt-resourceShelf .lt-sectionHeader .lt-eyebrow {
   margin: 0;
 }
+
+/* Homepage evaluation: keep existing proof thumbnails inspectable at their current size. */
+html.homepage-editorial-document[lang="en"] body.homepage-page .lt-coreFeatureCard > .homepage-preview-link {
+  display: block;
+  align-self: flex-end;
+  width: min(40%, 8rem);
+  max-width: 8rem;
+  border: 0;
+  color: #18212b;
+}
+html.homepage-editorial-document[lang="en"] body.homepage-page .lt-coreFeatureCard > .homepage-preview-link > picture {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+}
+html.homepage-editorial-document[lang="en"] body.homepage-page .homepage-preview-link > span {
+  display: block;
+  margin-top: .4rem;
+  font-size: max(14px, .75rem);
+  line-height: 1.4;
+  text-decoration: underline;
+  text-underline-offset: .14em;
+}
+html.homepage-editorial-document[lang="en"] body.homepage-page .homepage-preview-link:focus-visible {
+  outline: 3px solid rgba(53, 84, 40, .32);
+  outline-offset: 4px;
+}
+@media (max-width: 736px) {
+  html.homepage-editorial-document[lang="en"] body.homepage-page .lt-coreFeatureCard > .homepage-preview-link {
+    align-self: center;
+    justify-self: end;
+    width: 100%;
+    max-width: 7rem;
+  }
+}
+@media (max-width: 360px) {
+  html.homepage-editorial-document[lang="en"] body.homepage-page .lt-coreFeatureCard > .homepage-preview-link {
+    justify-self: start;
+    width: min(42%, 6.5rem);
+  }
+}

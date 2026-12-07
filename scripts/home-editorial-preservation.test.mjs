@@ -4,12 +4,13 @@ import {readFileSync} from 'node:fs';
 import {execFileSync} from 'node:child_process';
 import {parseStaticPage} from '../tests/helpers/static-dom.mjs';
 import {renderLocaleHtml} from './sync-site-locales.mjs';
-import {normalizeReviewedRoommateEditorialSource} from '../tests/helpers/reviewed-language-copy.mjs';
+import {normalizeReviewedHomeAcquisitionSource,normalizeReviewedRoommateEditorialSource} from '../tests/helpers/reviewed-language-copy.mjs';
 
 const base = 'f051d9e90efba8a06c9713b3269d25de7452ae29';
 const old = file => execFileSync('git', ['show', base + ':' + file], {encoding: 'utf8'});
 const read = file => readFileSync(new URL('../' + file, import.meta.url), 'utf8');
-const previous = old('index.html'), current = read('index.html');
+const rawCurrent = read('index.html');
+const previous = old('index.html'), current = normalizeReviewedHomeAcquisitionSource(rawCurrent,'index.html');
 const stripTemplates = html => html.replace(/<template\b[^>]*>[\s\S]*?<\/template>/g, '');
 const before = parseStaticPage(previous), after = parseStaticPage(current);
 const activeBefore = parseStaticPage(stripTemplates(previous)), activeAfter = parseStaticPage(stripTemplates(current));
@@ -135,4 +136,36 @@ test('the substantive update changes only the homepage registry date and its one
   const exactEntry = '<loc>https://you-owe-me.com/</loc>\n    <lastmod>2026-10-30</lastmod>';
   assert.equal(previousSitemap.split(exactEntry).length, 2);
   assert.equal(normalizeReviewedRoommateEditorialSource(read('sitemap.xml'), 'sitemap.xml'), previousSitemap.replace(exactEntry, exactEntry.replace('2026-10-30', '2026-11-30')));
+});
+
+
+test('actual homepage inspection links preserve original picture media and move one measured first-record route', () => {
+  const parent=execFileSync('git',['show','ad672154789b16b4bf4bb032e730ac3d2183e739:index.html'],{encoding:'utf8'});
+  const original=parseStaticPage(stripTemplates(parent)),doc=parseStaticPage(stripTemplates(rawCurrent));
+  const cards=doc.querySelectorAll('.lt-coreFeatureCard'),oldCards=original.querySelectorAll('.lt-coreFeatureCard');
+  const links=doc.querySelectorAll('a.homepage-preview-link');
+  assert.equal(links.length,oldCards.length);assert.equal(links.length,3);
+  const names=new Set();
+  cards.forEach((card,index)=>{
+    const link=card.querySelector('a.homepage-preview-link'),picture=link.querySelector('picture'),oldPicture=oldCards[index].querySelector('picture');
+    assert.equal(picture.parentNode,link,'whole picture is linked using valid media structure');
+    assert.deepEqual(attrs(picture),attrs(oldPicture));
+    assert.deepEqual(picture.querySelectorAll('source,img').map(attrs),oldPicture.querySelectorAll('source,img').map(attrs),'source/fallback/loading/intrinsic dimensions unchanged');
+    assert.equal(link.hasAttribute('target'),false,'ordinary same-tab navigation');assert.equal(link.hasAttribute('download'),false);
+    assert.equal([...link.attributes].some(([key])=>key.startsWith('data-')),false,'no new tracking fields');
+    assert.ok(link.getAttribute('aria-label'));names.add(link.getAttribute('aria-label'));
+    assert.ok(link.querySelector('span').textContent.trim(),'inspection has a visible label');
+    const source=picture.querySelector('source'),expected=source?source.getAttribute('srcset'):picture.querySelector('img').getAttribute('src');
+    assert.equal(link.getAttribute('href'),expected,'full-size destination matches existing modern picture asset');
+    const file=new URL(expected,'https://you-owe-me.com/').pathname.slice(1);
+    assert.deepEqual(readFileSync(new URL('../'+file,import.meta.url)),execFileSync('git',['show','ad672154789b16b4bf4bb032e730ac3d2183e739:'+file]),'existing original bytes retained');
+  });
+  assert.equal(names.size,3,'inspection links have distinct accessible names');
+  const quick=doc.querySelectorAll('[data-cta-location="quick-start-link"]');assert.equal(quick.length,1);
+  assert.deepEqual(attrs(quick[0]),attrs(original.querySelector('[data-cta-location="quick-start-link"]')),'existing measured route retains exact attributes');
+  const definition=doc.querySelector('.lt-definitionPanel');assert.equal(quick[0].parentNode.tagName,'p');assert.equal(quick[0].closest('.lt-definitionPanel'),definition);
+  const children=definition.children.filter(n=>n.tagName!=='#text');assert.ok(children.indexOf(definition.querySelector('.lt-appStoreBtn'))<children.indexOf(quick[0].parentNode));assert.ok(children.indexOf(quick[0].parentNode)<children.indexOf(definition.querySelector('.homepage-definition-trust')));
+  assert.equal(doc.querySelector('.lt-includedSection').querySelector('[data-cta-location="quick-start-link"]'),null);
+  const destination=parseStaticPage(read('quick-start/index.html'));assert.ok(destination.querySelector('h1'));assert.equal(new URL(quick[0].getAttribute('href'),'https://you-owe-me.com/').pathname,'/quick-start/');
+  assert.equal(renderLocaleHtml(rawCurrent,'/','en'),rawCurrent,'raw English renderer preserves authored owning CSS token');
 });

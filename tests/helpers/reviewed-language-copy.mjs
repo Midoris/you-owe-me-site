@@ -4,6 +4,7 @@ function readSeoAdmissions(change) {
   return JSON.parse(fs.readFileSync(new URL(`../fixtures/${change}-reviewed-admissions.json`, import.meta.url), "utf8"));
 }
 
+const homeAcquisitionAdmissions = readSeoAdmissions("home-acquisition");
 const roommateAcquisitionAdmissions = readSeoAdmissions("roommate-acquisition");
 const politeNoAcquisitionAdmissions = readSeoAdmissions("polite-no-acquisition");
 const firstRequestAcquisitionAdmissions = readSeoAdmissions("first-request-acquisition");
@@ -45,6 +46,7 @@ const borrowEditorialAdmissions = readSeoAdmissions("borrow-editorial");
 const reminderEditorialAdmissions = readSeoAdmissions("reminder-editorial");
 const splitEditorialAdmissions = readSeoAdmissions("split-editorial");
 const seoAdmissions = [
+  homeAcquisitionAdmissions,
   roommateAcquisitionAdmissions,
   politeNoAcquisitionAdmissions,
   firstRequestAcquisitionAdmissions,
@@ -111,8 +113,23 @@ const seoAdmissions = [
   readSeoAdmissions("borrowing-pdf"),
 ];
 
+// Exact homepage search identity and existing first-record/product-preview evaluation paths.
+export function normalizeReviewedHomeAcquisitionSource(source, file) {
+  const bytes = Buffer.isBuffer(source);
+  const original = bytes ? source.toString("utf8") : source;
+  let text = original;
+  for (const [current, previous] of homeAcquisitionAdmissions[file] || []) {
+    const offset = text.indexOf(current);
+    if (offset !== -1 && offset === text.lastIndexOf(current)) {
+      text = text.slice(0, offset) + previous + text.slice(offset + current.length);
+    }
+  }
+  return text === original ? source : bytes ? Buffer.from(text) : text;
+}
+
 // Exact roommate descriptions, qualified shortcut and one stock paired app continuation.
 export function normalizeReviewedRoommateAcquisitionSource(source, file) {
+  source = normalizeReviewedHomeAcquisitionSource(source, file);
   const bytes = Buffer.isBuffer(source);
   const original = bytes ? source.toString("utf8") : source;
   let text = original;

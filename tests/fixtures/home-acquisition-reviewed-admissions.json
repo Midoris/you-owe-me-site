@@ -1,0 +1,46 @@
+{
+  "index.html": [
+    [
+      "    <title>You Owe Me | IOU &amp; Loan Tracker for iPhone and iPad</title>\n",
+      "    <title>Track Money Between People | IOU, Loan &amp; Repayment App | YouOweMe</title>\n"
+    ],
+    [
+      "    <meta property=\"og:title\" content=\"You Owe Me | IOU &amp; Loan Tracker for iPhone and iPad\" />\n",
+      "    <meta property=\"og:title\" content=\"Track Money Between People | IOU, Loan &amp; Repayment App | YouOweMe\" />\n"
+    ],
+    [
+      "    <meta name=\"twitter:title\" content=\"You Owe Me | IOU &amp; Loan Tracker for iPhone and iPad\" />\n",
+      "    <meta name=\"twitter:title\" content=\"Track Money Between People | IOU, Loan &amp; Repayment App | YouOweMe\" />\n"
+    ],
+    [
+      "./styles/landing-cleanup.css?v=homeacq20261207-1",
+      "./styles/landing-cleanup.css?v=editorial20261130-4"
+    ],
+    [
+      "            <p><a href=\"./quick-start/\" class=\"lt-textCta\" data-cta-location=\"quick-start-link\">See how to add your first record</a></p>\n            <p class=\"homepage-definition-trust\">Available in 10 languages.</p>",
+      "            <p class=\"homepage-definition-trust\">Available in 10 languages.</p>"
+    ],
+    [
+      "              <a href=\"./features/\" class=\"lt-textCta\" data-cta-location=\"features-link\">View all features</a>\n            </div>",
+      "              <a href=\"./features/\" class=\"lt-textCta\" data-cta-location=\"features-link\">View all features</a>\n              <a href=\"./quick-start/\" class=\"lt-textCta\" data-cta-location=\"quick-start-link\">See how it works</a>\n            </div>"
+    ],
+    [
+      "                <a class=\"homepage-preview-link\" href=\"./images/shared/app-screenshots/EN_AppStore_Separate_Loan_Records.webp\" aria-label=\"View the full-size loan records preview\">\n                  <picture>\n                    <img src=\"./images/shared/app-screenshots/EN_AppStore_Separate_Loan_Records.webp\" alt=\"YouOweMe Loans screen showing separate moving deposit, laptop purchase, and bike repair loan records, with one active repayment plan\" loading=\"lazy\" decoding=\"async\" width=\"1290\" height=\"2796\" />\n                  </picture>\n                  <span>View full-size preview</span>\n                </a>",
+      "                <picture>\n                  <img src=\"./images/shared/app-screenshots/EN_AppStore_Separate_Loan_Records.webp\" alt=\"YouOweMe Loans screen showing separate moving deposit, laptop purchase, and bike repair loan records, with one active repayment plan\" loading=\"lazy\" decoding=\"async\" width=\"1290\" height=\"2796\" />\n                </picture>"
+    ],
+    [
+      "                <a class=\"homepage-preview-link\" href=\"./images/shared/app-screenshots/EN_AppStore_Choose_a_Payback_Plan.webp\" aria-label=\"View the full-size repayment plan preview\">\n                  <picture>\n                    <img src=\"./images/shared/app-screenshots/EN_AppStore_Choose_a_Payback_Plan.webp\" alt=\"YouOweMe repayment-plan builder comparing lower payment, balanced, and faster payoff options\" loading=\"lazy\" decoding=\"async\" width=\"1290\" height=\"2796\" />\n                  </picture>\n                  <span>View full-size preview</span>\n                </a>",
+      "                <picture>\n                  <img src=\"./images/shared/app-screenshots/EN_AppStore_Choose_a_Payback_Plan.webp\" alt=\"YouOweMe repayment-plan builder comparing lower payment, balanced, and faster payoff options\" loading=\"lazy\" decoding=\"async\" width=\"1290\" height=\"2796\" />\n                </picture>"
+    ],
+    [
+      "                <a class=\"homepage-preview-link\" href=\"./images/shared/app-screenshots/6.8.5_share_live_balance.webp\" aria-label=\"View the full-size Live Link preview\">\n                  <picture>\n                    <source srcset=\"./images/shared/app-screenshots/6.8.5_share_live_balance.webp\" type=\"image/webp\" />\n                    <img src=\"./images/shared/app-screenshots/6.8.5_share_live_balance.png\" alt=\"YouOweMe Live Link for sharing an always-current balance without requiring the other person to install the app\" loading=\"lazy\" decoding=\"async\" width=\"1290\" height=\"2796\" />\n                  </picture>\n                  <span>View full-size preview</span>\n                </a>",
+      "                <picture>\n                  <source srcset=\"./images/shared/app-screenshots/6.8.5_share_live_balance.webp\" type=\"image/webp\" />\n                  <img src=\"./images/shared/app-screenshots/6.8.5_share_live_balance.png\" alt=\"YouOweMe Live Link for sharing an always-current balance without requiring the other person to install the app\" loading=\"lazy\" decoding=\"async\" width=\"1290\" height=\"2796\" />\n                </picture>"
+    ]
+  ],
+  "styles/landing-cleanup.css": [
+    [
+      "\n/* Homepage evaluation: keep existing proof thumbnails inspectable at their current size. */\nhtml.homepage-editorial-document[lang=\"en\"] body.homepage-page .lt-coreFeatureCard > .homepage-preview-link {\n  display: block;\n  align-self: flex-end;\n  width: min(40%, 8rem);\n  max-width: 8rem;\n  border: 0;\n  color: #18212b;\n}\nhtml.homepage-editorial-document[lang=\"en\"] body.homepage-page .lt-coreFeatureCard > .homepage-preview-link > picture {\n  display: block;\n  width: 100%;\n  max-width: 100%;\n}\nhtml.homepage-editorial-document[lang=\"en\"] body.homepage-page .homepage-preview-link > span {\n  display: block;\n  margin-top: .4rem;\n  font-size: max(14px, .75rem);\n  line-height: 1.4;\n  text-decoration: underline;\n  text-underline-offset: .14em;\n}\nhtml.homepage-editorial-document[lang=\"en\"] body.homepage-page .homepage-preview-link:focus-visible {\n  outline: 3px solid rgba(53, 84, 40, .32);\n  outline-offset: 4px;\n}\n@media (max-width: 736px) {\n  html.homepage-editorial-document[lang=\"en\"] body.homepage-page .lt-coreFeatureCard > .homepage-preview-link {\n    align-self: center;\n    justify-self: end;\n    width: 100%;\n    max-width: 7rem;\n  }\n}\n@media (max-width: 360px) {\n  html.homepage-editorial-document[lang=\"en\"] body.homepage-page .lt-coreFeatureCard > .homepage-preview-link {\n    justify-self: start;\n    width: min(42%, 6.5rem);\n  }\n}\n",
+      ""
+    ]
+  ]
+}
