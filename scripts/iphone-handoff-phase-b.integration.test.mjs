@@ -2,12 +2,13 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import test from "node:test";
 
+import { normalizeReviewedRoommateAcquisitionSource } from "../tests/helpers/reviewed-language-copy.mjs";
 import { sharedAssetVersions, siteLocales, localeAssetVersion } from "../content/site-locales.mjs";
 
 const root = new URL("../", import.meta.url);
 const [home, roommate, split, css, manifestText, generator] = await Promise.all([
   readFile(new URL("index.html", root), "utf8"),
-  readFile(new URL("tools/roommate-expense-tracker-template/index.html", root), "utf8"),
+  readFile(new URL("tools/roommate-expense-tracker-template/index.html", root), "utf8").then(source => normalizeReviewedRoommateAcquisitionSource(source, "tools/roommate-expense-tracker-template/index.html")),
   readFile(new URL("tools/split-expense-calculator/index.html", root), "utf8"),
   readFile(new URL("styles/iphone-handoff.css", root), "utf8"),
   readFile(new URL("images/shared/iphone-handoff/manifest.json", root), "utf8"),

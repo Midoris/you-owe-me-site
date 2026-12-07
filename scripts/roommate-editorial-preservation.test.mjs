@@ -2,13 +2,16 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {execFileSync} from 'node:child_process';
+import {normalizeReviewedRoommateAcquisitionSource} from '../tests/helpers/reviewed-language-copy.mjs';
+import {createIphoneHandoff} from './iphone-handoff.mjs';
 import {parseStaticPage} from '../tests/helpers/static-dom.mjs';
 import {renderLocaleHtml} from './sync-site-locales.mjs';
 
 const base = 'cb3fa6404b90d1445d5d32fc406457a2c75a52ac';
 const file = 'tools/roommate-expense-tracker-template/index.html';
 const previous = execFileSync('git', ['show', base + ':' + file], {encoding: 'utf8'});
-const current = readFileSync(new URL('../' + file, import.meta.url), 'utf8');
+const rawCurrent = readFileSync(new URL('../' + file, import.meta.url), 'utf8');
+const current = normalizeReviewedRoommateAcquisitionSource(rawCurrent, file);
 const stripTemplates = html => html.replace(/<template\b[^>]*>[\s\S]*?<\/template>/g, '');
 const before = parseStaticPage(previous), after = parseStaticPage(current);
 const activeBefore = parseStaticPage(stripTemplates(previous)), activeAfter = parseStaticPage(stripTemplates(current));
@@ -133,4 +136,54 @@ test('the optional workbook guide stays native and new CSS is only an English-sc
   const rules = [...added.matchAll(/([^{}]+)\{([^{}]*)\}/g)];assert.ok(rules.length>0);
   const split = text => {const parts=[];let depth=0,start=0;for(let i=0;i<text.length;i++){if('(['.includes(text[i]))depth++;if(')]'.includes(text[i]))depth--;if(text[i]===','&&depth===0){parts.push(text.slice(start,i));start=i+1;}}parts.push(text.slice(start));return parts;};
   for(const rule of rules)for(const selector of split(rule[1]))assert.ok(selector.trim().startsWith('html.roommate-editorial-document[lang="en"]'),selector);
+});
+
+
+test('the actual roommate acquisition markup owns one focus-safe paired desktop QR and a normal phone/failure action', () => {
+  const makePage = () => {
+    const doc = parseStaticPage(stripTemplates(rawCurrent));
+    for (const node of [doc,...doc.querySelectorAll('*')]) {
+      Object.defineProperty(node,'dataset',{get:()=>Object.fromEntries([...node.attributes].filter(([key])=>key.startsWith('data-')).map(([key,value])=>[key.slice(5).replace(/-([a-z])/g,(_,c)=>c.toUpperCase()),value]))});
+      node.removeEventListener=(type,callback)=>node.listeners.set(type,(node.listeners.get(type)||[]).filter(item=>item.callback!==callback));
+      node.focus=()=>{doc.activeElement=node;};
+    }
+    doc.getElementById=id=>doc.querySelector('#'+id);
+    doc.visibilityState='visible';
+    return doc;
+  };
+  const doc=makePage(), roots=doc.querySelectorAll('[data-iphone-handoff]');
+  assert.equal(roots.length,1,'the inactive story contributes no active pair');
+  const root=roots[0],badge=doc.getElementById(root.dataset.iphoneHandoffReplaces),qr=root.querySelector('[data-iphone-handoff-qr]');
+  assert.ok(badge.matches('a[data-iphone-handoff-replaceable]'));
+  assert.equal(root.contains(badge),false,'ordinary action is outside the controller-hidden subtree');
+  assert.equal(root.hidden,true);assert.equal(badge.hidden,false,'no-JS ordinary action');
+  assert.equal(doc.querySelectorAll('[data-iphone-handoff-replaceable]').length,1);
+  const product=doc.querySelector('.roommate-template-product');
+  assert.ok(product.contains(root));assert.ok(product.contains(badge));
+  assert.equal(doc.getElementById('product-title').closest('[hidden]'),null,'shortcut target stays visible');
+  const proof=product.querySelectorAll('a[href]').find(node=>node.getAttribute('href').includes('#roommate-recurring-bill-title'));
+  const destination=parseStaticPage(readFileSync(new URL('../solutions/roommate-expense-tracker/index.html',import.meta.url),'utf8'));
+  assert.ok(destination.querySelector(new URL(proof.getAttribute('href'),origin).hash),'proof fragment exists');
+  const storeUrl=new URL(badge.getAttribute('href'));
+  assert.equal(storeUrl.searchParams.get('ppid'),'18039f2b-da9e-4d5f-9ba1-b60f117ecf12');
+  assert.equal(storeUrl.searchParams.get('ct'),'website_cta');
+  assert.equal(root.querySelector('a').getAttribute('href'),badge.getAttribute('href'));
+  assert.equal(badge.getAttribute('data-track-location'),'roommate_expense_spreadsheet_product_app_store');
+  assert.equal(root.dataset.ctaLocation,'roommate_template_iphone_handoff');
+  const minWidth={matches:true,addEventListener(){},removeEventListener(){}},pointer={matches:true,addEventListener(){},removeEventListener(){}};
+  const windowRef={navigator:{userAgent:'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)',platform:'MacIntel',maxTouchPoints:0},matchMedia:q=>q.includes('min-width')?minWidth:pointer};
+  qr.complete=false;qr.naturalWidth=0;
+  const controller=createIphoneHandoff({documentRef:doc,windowRef,root});
+  assert.equal(root.hidden,false);assert.equal(badge.hidden,false,'pending image keeps ordinary action');
+  badge.focus();qr.complete=true;qr.naturalWidth=472;qr.dispatchEvent({type:'load'});
+  assert.equal(badge.hidden,false,'loaded QR does not hide a focused badge');
+  doc.activeElement=doc.body;badge.dispatchEvent({type:'focusout'});assert.equal(badge.hidden,true,'loaded desktop pair replaces after focus leaves');
+  root.querySelector('a').focus();minWidth.matches=false;controller.updateEligibility();
+  assert.equal(root.hidden,true);assert.equal(badge.hidden,false);assert.equal(doc.activeElement,badge,'resize restores reachable focus');
+  minWidth.matches=true;controller.updateEligibility();doc.activeElement=doc.body;badge.dispatchEvent({type:'focusout'});
+  assert.equal(badge.hidden,true);qr.dispatchEvent({type:'error'});assert.equal(badge.hidden,false,'failed QR restores ordinary action');
+  windowRef.navigator={userAgent:'Mozilla/5.0 (iPhone)',platform:'iPhone',maxTouchPoints:5};controller.updateEligibility();
+  assert.equal(root.hidden,true);assert.equal(badge.hidden,false,'phone retains normal action');
+  controller.destroy();
+  assert.equal(renderLocaleHtml(rawCurrent,'/tools/roommate-expense-tracker-template/','en'),rawCurrent,'raw English render remains idempotent');
 });

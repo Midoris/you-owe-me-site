@@ -1,3 +1,4 @@
+import { normalizeReviewedRoommateAcquisitionSource } from "../tests/helpers/reviewed-language-copy.mjs";
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import fs from 'node:fs';
@@ -37,7 +38,7 @@ function assertLocaleNav(html,current) {
 }
 
 test('Italian template preserves13active source sections,5exact accessible tables and9FAQ/schema pairs',()=>{
- const d=parseStaticPage(page),old=parseStaticPage(read(sourceRoute.slice(1)+'index.html'));
+ const d=parseStaticPage(page),old=parseStaticPage(normalizeReviewedRoommateAcquisitionSource(read(sourceRoute.slice(1)+'index.html'),sourceRoute.slice(1)+'index.html'));
  const sections=doc=>doc.querySelectorAll('section').filter(n=>n.parentNode?.tagName==='article'&&n.parentNode.parentNode?.id==='main').map(n=>[n.className,n.getAttribute('aria-labelledby')]);
  assert.equal(sections(d).length,13);assert.deepEqual(sections(d),sections(old));assert.equal(d.querySelectorAll('template').length,0);assert.doesNotMatch(page,/roommate-interactive-story-backup|data-money-story|friend-borrow-post-copy/);
  const tables=d.querySelectorAll('.roommate-template-table-scroll'),expected=[

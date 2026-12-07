@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 
 import assert from "node:assert/strict";
+import { normalizeReviewedRoommateAcquisitionSource } from "../tests/helpers/reviewed-language-copy.mjs";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -133,7 +134,7 @@ for (const url of relationshipUrls) {
   assert.equal(relatedEntry.updated, expectedUpdated(url), `${url} has a stale registry date`);
 }
 
-const page = read("tools/roommate-expense-tracker-template/index.html");
+const page = normalizeReviewedRoommateAcquisitionSource(read("tools/roommate-expense-tracker-template/index.html"), "tools/roommate-expense-tracker-template/index.html");
 const pageCss = read("styles/roommate-expense-tracker-template.css");
 const storyStart = page.indexOf("<!-- money-story:start -->");
 const storyEnd = page.indexOf("<!-- money-story:end -->");

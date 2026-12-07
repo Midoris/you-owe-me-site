@@ -9,6 +9,7 @@ import json
 import os
 import re
 import sys
+import subprocess
 from decimal import Decimal
 from pathlib import Path
 from zipfile import ZipFile
@@ -284,7 +285,13 @@ def validate_image() -> None:
 
 
 def validate_page() -> None:
-    html = PAGE_PATH.read_text(encoding="utf-8")
+    # Keep the original resource acceptance, admitting only the exact reviewed revisit.
+    html = subprocess.run(
+        ["node", "--input-type=module", "-e",
+         "import fs from 'node:fs'; import {normalizeReviewedRoommateAcquisitionSource} from './tests/helpers/reviewed-language-copy.mjs'; process.stdout.write(normalizeReviewedRoommateAcquisitionSource(fs.readFileSync(0, 'utf8'), 'tools/roommate-expense-tracker-template/index.html'));"],
+        cwd=ROOT, input=PAGE_PATH.read_text(encoding="utf-8"), text=True,
+        capture_output=True, check=True,
+    ).stdout
     assert html.count("<h1") == 1
     assert "Roommate Expense Tracker Template | Excel &amp; Google Sheets" in html
     assert "Free roommate expense tracker for Excel and Google Sheets. Record shared bills, agreed shares and repayments, then see who owes whom and what remains." in html
