@@ -291,3 +291,49 @@ html.first-request-editorial-document[lang="en"] body.first-request-page #main >
   margin-right: 0 !important;
   text-align: left !important;
 }
+
+/* English first-request product proof: retain a compact natural-ratio preview. */
+html.first-request-editorial-document[lang="en"] body.first-request-page #main .first-request-product-proof {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 220px);
+  gap: clamp(1rem, 2vw, 2rem);
+  align-items: start;
+  margin: 2rem 0;
+}
+html.first-request-editorial-document[lang="en"] body.first-request-page #main .first-request-product-proof__copy {
+  min-width: 0;
+}
+html.first-request-editorial-document[lang="en"] body.first-request-page #main .first-request-product-proof__copy > h2 {
+  margin-top: 0;
+}
+html.first-request-editorial-document[lang="en"] body.first-request-page #main .first-request-product-proof__figure {
+  width: 220px;
+  max-width: 100%;
+  margin: 0;
+}
+html.first-request-editorial-document[lang="en"] body.first-request-page #main .first-request-product-proof__figure > a {
+  display: block;
+}
+html.first-request-editorial-document[lang="en"] body.first-request-page #main .first-request-product-proof__figure > a:focus-visible {
+  outline: 3px solid rgba(53, 84, 40, .32);
+  outline-offset: 4px;
+}
+html.first-request-editorial-document[lang="en"] body.first-request-page #main .first-request-product-proof__figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+html.first-request-editorial-document[lang="en"] body.first-request-page #main .first-request-product-proof__figure figcaption {
+  margin-top: .6rem;
+  color: rgba(33, 41, 49, .88);
+  font-size: max(14px, .875rem);
+  line-height: 1.5;
+}
+@media (max-width: 736px) {
+  html.first-request-editorial-document[lang="en"] body.first-request-page #main .first-request-product-proof {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  html.first-request-editorial-document[lang="en"] body.first-request-page #main .first-request-product-proof__figure {
+    width: 200px;
+  }
+}

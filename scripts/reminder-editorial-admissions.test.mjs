@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {execFileSync} from 'node:child_process';
-import {normalizeReviewedReminderTimingSource,normalizeReviewedPoliteNoEditorialSource,normalizeReviewedSeoSource, normalizeReviewedReminderEditorialSource, normalizeReviewedAssetHash} from '../tests/helpers/reviewed-language-copy.mjs';
+import {normalizeReviewedFirstRequestAcquisitionSource,normalizeReviewedReminderTimingSource,normalizeReviewedPoliteNoEditorialSource,normalizeReviewedSeoSource, normalizeReviewedReminderEditorialSource, normalizeReviewedAssetHash} from '../tests/helpers/reviewed-language-copy.mjs';
 
 const read = file => readFileSync(new URL('../' + file, import.meta.url), 'utf8');
 const base = '1614fae29abd0b5bfa4a05ae934253fcd458d7fd';
@@ -15,7 +15,7 @@ const allowed = new Set(['blog/how-to-remind-someone-they-owe-you-money-politely
 test('editorial admissions reverse only unique literal fragments on the reviewed page and controller', () => {
   assert.deepEqual(Object.keys(timingAdmissions).sort(), timingPaths.sort());
   for (const [file, pairs] of Object.entries(timingAdmissions)) {
-    const current = read(file);
+    const current = normalizeReviewedFirstRequestAcquisitionSource(read(file), file);
     const parent = execFileSync('git', ['show', timingBase + ':' + file], {encoding: 'utf8'});
     let restored = current;
     for (const [now, before] of pairs) {
@@ -57,7 +57,7 @@ test('the CSS asset admission accepts only its reviewed blob and keeps other has
 
 test('unreviewed changes inside admitted fragments and duplicate fragments remain observable', () => {
   for (const [file, pairs] of Object.entries(timingAdmissions)) {
-    const current = read(file);
+    const current = normalizeReviewedFirstRequestAcquisitionSource(read(file), file);
     const parent = execFileSync('git', ['show', timingBase + ':' + file], {encoding: 'utf8'});
     assert.equal(normalizeReviewedReminderTimingSource(current, file), parent, file + ': unmutated positive control');
     for (const [now] of pairs) {

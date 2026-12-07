@@ -1,0 +1,74 @@
+{
+  "blog/how-to-ask-someone-to-pay-you-back-without-being-rude/index.html": [
+    [
+      "<title>How to Ask Someone to Pay You Back: Polite Text Examples</title>",
+      "<title>How to Ask Someone to Pay You Back Without Being Rude</title>"
+    ],
+    [
+      "<meta property=\"og:title\" content=\"How to Ask Someone to Pay You Back: Polite Text Examples\" />",
+      "<meta property=\"og:title\" content=\"How to Ask Someone to Pay You Back Without Being Rude\" />"
+    ],
+    [
+      "<meta name=\"twitter:title\" content=\"How to Ask Someone to Pay You Back: Polite Text Examples\" />",
+      "<meta name=\"twitter:title\" content=\"How to Ask Someone to Pay You Back Without Being Rude\" />"
+    ],
+    [
+      "            <p>If you agreed the money would be repaid, send a short message naming the amount and what it was for. Use the agreed repayment date, or suggest a date and ask whether it works. Keep the request factual and give them room to reply.</p>\n            <p>For example, when you agreed to split dinner:</p>\n            <blockquote>Hey Alex, your share of Saturday’s dinner was $45. Could you send it by Friday, or let me know another date that works?</blockquote>\n            <p>Change the example details before sending.</p>",
+      "            <p>If you agreed the money would be repaid, send a short message naming the amount and what it was for. Use the agreed repayment date, or suggest a date and ask whether it works. Keep the request factual and give them room to reply.</p>"
+    ],
+    [
+      "          <p>You may not know whether they forgot, misunderstood, or need more time. Name the amount and what it was for.</p>\n          <h3>2. Ask one clear question</h3>",
+      "          <p>You may not know whether they forgot, misunderstood, or need more time. Name the amount and what it was for.</p>\n          <blockquote>Hey, your share of Saturday’s dinner was $45. Could you send it by Friday?</blockquote>\n\n          <h3>2. Ask one clear question</h3>"
+    ],
+    [
+      "<h3 id=\"first-request-continuation-title\">Keep the amount and repayments together</h3>",
+      "<h3 id=\"first-request-continuation-title\">Keep the balance ready for the next conversation</h3>"
+    ],
+    [
+      "<p>A $120 loan followed by a $30 repayment leaves $90. Start with the original amount in You Owe Me, then add each repayment to keep the balance and history ready for the next conversation on your iPhone or iPad.</p>",
+      "<p>Record each repayment in You Owe Me and check what’s left before you follow up. Keep the original amount and history together on your iPhone or iPad.</p>"
+    ],
+    [
+      "          <section class=\"first-request-product-proof\" aria-labelledby=\"first-request-proof-title\">\n            <div class=\"first-request-product-proof__copy\">\n              <h2 id=\"first-request-proof-title\">Know the amount before you ask</h2>\n              <p>You Owe Me keeps the amount and repayment history together. Set a reminder for yourself or use Money Conversations to prepare a follow-up. You choose what to send.</p>\n              <p><a href=\"/solutions/app-to-track-money-owed/\">See how to track an IOU and its repayments</a></p>\n            </div>\n            <figure class=\"first-request-product-proof__figure\">\n              <a href=\"/images/shared/app-screenshots/6.8.5_one_running_balance.webp\" aria-label=\"View the full-size You Owe Me balance preview\" target=\"_blank\" rel=\"noopener\">\n                <img src=\"/images/shared/app-screenshots/6.8.5_one_running_balance.webp\" alt=\"You Owe Me showing a person’s running balance and recorded repayments\" width=\"1290\" height=\"2796\" loading=\"lazy\" decoding=\"async\" />\n              </a>\n              <figcaption>App preview: a person’s balance and repayment history.</figcaption>\n            </figure>\n          </section>",
+      "          <h2>Know the amount before you ask</h2>\n          <p>For another example, a $120 loan with $30 repaid has $90 remaining. Keep the original amount and repayment separate so both are easy to check.</p>\n          <p>You Owe Me keeps the amount and repayment history together. Set a reminder for yourself or use Money Conversations to prepare a follow-up. You choose what to send.</p>\n          <p><a href=\"/solutions/app-to-track-money-owed/\">See how to track an IOU and its repayments</a></p>"
+    ],
+    [
+      "article:modified_time\" content=\"2026-12-07\"",
+      "article:modified_time\" content=\"2026-11-30\""
+    ],
+    [
+      "\"dateModified\": \"2026-12-07\"",
+      "\"dateModified\": \"2026-11-30\""
+    ],
+    [
+      "Written and reviewed by Ievgenii Iablonskyi, creator of You Owe Me · Updated <time datetime=\"2026-12-07\">December 7, 2026</time>",
+      "Written and reviewed by Ievgenii Iablonskyi, creator of You Owe Me · Updated <time datetime=\"2026-11-30\">November 30, 2026</time>"
+    ],
+    [
+      "Published <time datetime=\"2026-02-16\">February 16, 2026</time> · Updated <time datetime=\"2026-12-07\">December 7, 2026</time>",
+      "Published <time datetime=\"2026-02-16\">February 16, 2026</time> · Updated <time datetime=\"2026-11-30\">November 30, 2026</time>"
+    ],
+    [
+      "/styles/blog-first-repayment-request.css?v=firstrequestseo20261207-1",
+      "/styles/blog-first-repayment-request.css?v=editorial20261130-7"
+    ]
+  ],
+  "styles/blog-first-repayment-request.css": [
+    [
+      "/* Align headings with the established article/card row; keep prose measure intact. */\nhtml.first-request-editorial-document[lang=\"en\"] body.first-request-page #main > article.post.featured :is(header.major, h1, h2, h3) {\n  width: auto !important;\n  max-width: none !important;\n  margin-left: 0 !important;\n  margin-right: 0 !important;\n  text-align: left !important;\n}\n\n/* English first-request product proof: retain a compact natural-ratio preview. */\nhtml.first-request-editorial-document[lang=\"en\"] body.first-request-page #main .first-request-product-proof {\n  display: grid;\n  grid-template-columns: minmax(0, 1fr) minmax(0, 220px);\n  gap: clamp(1rem, 2vw, 2rem);\n  align-items: start;\n  margin: 2rem 0;\n}\nhtml.first-request-editorial-document[lang=\"en\"] body.first-request-page #main .first-request-product-proof__copy {\n  min-width: 0;\n}\nhtml.first-request-editorial-document[lang=\"en\"] body.first-request-page #main .first-request-product-proof__copy > h2 {\n  margin-top: 0;\n}\nhtml.first-request-editorial-document[lang=\"en\"] body.first-request-page #main .first-request-product-proof__figure {\n  width: 220px;\n  max-width: 100%;\n  margin: 0;\n}\nhtml.first-request-editorial-document[lang=\"en\"] body.first-request-page #main .first-request-product-proof__figure > a {\n  display: block;\n}\nhtml.first-request-editorial-document[lang=\"en\"] body.first-request-page #main .first-request-product-proof__figure > a:focus-visible {\n  outline: 3px solid rgba(53, 84, 40, .32);\n  outline-offset: 4px;\n}\nhtml.first-request-editorial-document[lang=\"en\"] body.first-request-page #main .first-request-product-proof__figure img {\n  display: block;\n  width: 100%;\n  height: auto;\n}\nhtml.first-request-editorial-document[lang=\"en\"] body.first-request-page #main .first-request-product-proof__figure figcaption {\n  margin-top: .6rem;\n  color: rgba(33, 41, 49, .88);\n  font-size: max(14px, .875rem);\n  line-height: 1.5;\n}\n@media (max-width: 736px) {\n  html.first-request-editorial-document[lang=\"en\"] body.first-request-page #main .first-request-product-proof {\n    grid-template-columns: minmax(0, 1fr);\n  }\n  html.first-request-editorial-document[lang=\"en\"] body.first-request-page #main .first-request-product-proof__figure {\n    width: 200px;\n  }\n}\n",
+      "/* Align headings with the established article/card row; keep prose measure intact. */\nhtml.first-request-editorial-document[lang=\"en\"] body.first-request-page #main > article.post.featured :is(header.major, h1, h2, h3) {\n  width: auto !important;\n  max-width: none !important;\n  margin-left: 0 !important;\n  margin-right: 0 !important;\n  text-align: left !important;\n}\n"
+    ]
+  ],
+  "content/content-registry.mjs": [
+    [
+      "    tags: [\"guide\", \"payback\", \"messages\", \"repayment-reminders\"],\n    updated: \"2026-12-07\",",
+      "    tags: [\"guide\", \"payback\", \"messages\", \"repayment-reminders\"],\n    updated: \"2026-11-30\","
+    ]
+  ],
+  "sitemap.xml": [
+    [
+      "<loc>https://you-owe-me.com/blog/how-to-ask-someone-to-pay-you-back-without-being-rude/</loc>\n    <lastmod>2026-12-07</lastmod>",
+      "<loc>https://you-owe-me.com/blog/how-to-ask-someone-to-pay-you-back-without-being-rude/</loc>\n    <lastmod>2026-11-30</lastmod>"
+    ]
+  ]
+}

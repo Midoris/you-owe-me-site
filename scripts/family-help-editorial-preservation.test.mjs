@@ -1,4 +1,4 @@
-import {normalizeReviewedKeepTrackEditorialSource} from '../tests/helpers/reviewed-language-copy.mjs';
+import {normalizeReviewedFirstRequestAcquisitionSource,normalizeReviewedKeepTrackEditorialSource} from '../tests/helpers/reviewed-language-copy.mjs';
 import {normalizeReviewedConfrontEditorialSource} from '../tests/helpers/reviewed-language-copy.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -123,7 +123,7 @@ test('all new English family-help CSS is appended under the English document cla
 test('the earlier payback and money-owed registry and sitemap entries stay byte-exact',()=>{
  const routes=['/blog/how-to-ask-someone-to-pay-you-back-without-being-rude/','/solutions/app-to-track-money-owed/'];
  for(const route of routes){
-  const entry=source=>{const start=source.indexOf('    url: "'+route+'",'),end=source.indexOf('\n  },',start);assert.ok(start>0&&end>start);return source.slice(start,end);};assert.equal(entry(read('content/content-registry.mjs')),entry(old('content/content-registry.mjs')),route);
-  const map=source=>{const start=source.indexOf('<loc>https://you-owe-me.com'+route+'</loc>');assert.ok(start>0);return source.slice(start,source.indexOf('</url>',start));};assert.equal(map(read('sitemap.xml')),map(old('sitemap.xml')),route);
+  const entry=source=>{const start=source.indexOf('    url: "'+route+'",'),end=source.indexOf('\n  },',start);assert.ok(start>0&&end>start);return source.slice(start,end);};assert.equal(entry(normalizeReviewedFirstRequestAcquisitionSource(read('content/content-registry.mjs'),'content/content-registry.mjs')),entry(old('content/content-registry.mjs')),route);
+  const map=source=>{const start=source.indexOf('<loc>https://you-owe-me.com'+route+'</loc>');assert.ok(start>0);return source.slice(start,source.indexOf('</url>',start));};assert.equal(map(normalizeReviewedFirstRequestAcquisitionSource(read('sitemap.xml'),'sitemap.xml')),map(old('sitemap.xml')),route);
  }
 });
