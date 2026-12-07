@@ -41,8 +41,8 @@
       },
       "template:need-more-time-update": {
         eyebrow: "Update copied",
-        heading: "Keep the revised plan clear",
-        message: "If you both agree on new timing, update the record and set yourself a reminder for your next check-in."
+        heading: "Prepare your next repayment update",
+        message: "Keep the borrowed amount and actual repayments in You Owe Me. Money Conversations can draft an update from the balance and history; review it and decide what to send."
       }
     };
 

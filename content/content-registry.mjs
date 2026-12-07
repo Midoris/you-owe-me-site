@@ -4494,7 +4494,7 @@ export const contentRegistry = [
     relatedSolutions: ["/solutions/temporary-financial-support-tracker/"],
     appStoreCpp: "temporary-financial-support",
     tags: ["guide", "temporary-support", "borrow money from friend", "ask friend for money", "ask a friend to lend money", "friend loan", "repayment expectation", "gift vs loan", "repayment plan", "money conversations", "borrower side"],
-    updated: "2026-11-30",
+    updated: "2026-12-07",
     status: "live",
     priority: "high",
     primaryCta: "Copy a clear friend money ask",

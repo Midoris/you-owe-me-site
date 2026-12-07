@@ -1,0 +1,42 @@
+{
+  "blog/how-to-ask-to-borrow-money-from-a-friend-without-making-it-awkward/index.html": [
+    [
+      "    <meta property=\"og:image:alt\" content=\"Two friends having a calm conversation about borrowing money.\" />\n    <meta property=\"article:published_time\" content=\"2026-07-08\" />\n    <meta property=\"article:modified_time\" content=\"2026-12-07T00:00:00+07:00\" />\n    <meta property=\"article:author\" content=\"Ievgenii Iablonskyi\" />\n    <meta name=\"twitter:card\" content=\"summary_large_image\" />\n",
+      "    <meta property=\"og:image:alt\" content=\"Two friends having a calm conversation about borrowing money.\" />\n    <meta property=\"article:published_time\" content=\"2026-07-08\" />\n    <meta property=\"article:modified_time\" content=\"2026-11-30T00:00:00+07:00\" />\n    <meta property=\"article:author\" content=\"Ievgenii Iablonskyi\" />\n    <meta name=\"twitter:card\" content=\"summary_large_image\" />\n"
+    ],
+    [
+      "          ],\n          \"datePublished\": \"2026-07-08\",\n          \"dateModified\": \"2026-12-07\",\n          \"mainEntityOfPage\": {\n            \"@type\": \"WebPage\",\n",
+      "          ],\n          \"datePublished\": \"2026-07-08\",\n          \"dateModified\": \"2026-11-30\",\n          \"mainEntityOfPage\": {\n            \"@type\": \"WebPage\",\n"
+    ],
+    [
+      "            </div>\n            <aside class=\"friend-borrow-callout\">\n              <h3>If your friend offers less</h3>\n              <p>If Maya can lend $40 of the $60 you asked for, confirm the amount and timing before she sends it.</p>\n              <p>“Thanks, $40 would help. Would it work if I paid you back Friday?”</p>\n              <p>Once the $40 arrives, <a href=\"#simple-record\">record the $40 you actually borrowed</a>.</p>\n            </aside>\n            <p>If you are on the receiving side of a request and need kind wording, read <a href=\"/blog/how-to-politely-say-no-when-people-ask-for-money/\">how to politely say no when people ask for money</a>.</p>\n",
+      "            </div>\n            <aside class=\"friend-borrow-callout\">\n              <p>Keep the request short. Share only the context you’re comfortable giving.</p>\n            </aside>\n            <p>If you are on the receiving side of a request and need kind wording, read <a href=\"/blog/how-to-politely-say-no-when-people-ask-for-money/\">how to politely say no when people ask for money</a>.</p>\n"
+    ],
+    [
+      "          </section>\n\n          <p class=\"lt-pageMeta\">Published <time datetime=\"2026-07-08\">July 8, 2026</time> &middot; Updated <time datetime=\"2026-12-07\">December 7, 2026</time></p>\n\n          <ul class=\"actions lt-actions\">\n",
+      "          </section>\n\n          <p class=\"lt-pageMeta\">Published <time datetime=\"2026-07-08\">July 8, 2026</time> &middot; Updated <time datetime=\"2026-11-30\">November 30, 2026</time></p>\n\n          <ul class=\"actions lt-actions\">\n"
+    ],
+    [
+      "    <script src=\"/scripts/sales.js?v=kohome20261106\"></script>\n    <script src=\"/scripts/friend-borrow-money-answer.js?v=editorial20261130-3\"></script>\n    <script src=\"/scripts/friend-borrow-post-copy.js?v=friendborrowseo20261207-1\"></script>\n    <script type=\"module\" src=\"/scripts/analytics.js?v=editorial20261130-3\"></script>\n    <script type=\"module\" src=\"/scripts/repayment-proposal-sender.mjs?v=20261121\"></script>\n",
+      "    <script src=\"/scripts/sales.js?v=kohome20261106\"></script>\n    <script src=\"/scripts/friend-borrow-money-answer.js?v=editorial20261130-3\"></script>\n    <script src=\"/scripts/friend-borrow-post-copy.js?v=editorial20261130-3\"></script>\n    <script type=\"module\" src=\"/scripts/analytics.js?v=editorial20261130-3\"></script>\n    <script type=\"module\" src=\"/scripts/repayment-proposal-sender.mjs?v=20261121\"></script>\n"
+    ]
+  ],
+  "content/content-registry.mjs": [
+    [
+      "    appStoreCpp: \"temporary-financial-support\",\n    tags: [\"guide\", \"temporary-support\", \"borrow money from friend\", \"ask friend for money\", \"ask a friend to lend money\", \"friend loan\", \"repayment expectation\", \"gift vs loan\", \"repayment plan\", \"money conversations\", \"borrower side\"],\n    updated: \"2026-12-07\",\n    status: \"live\",\n    priority: \"high\",\n",
+      "    appStoreCpp: \"temporary-financial-support\",\n    tags: [\"guide\", \"temporary-support\", \"borrow money from friend\", \"ask friend for money\", \"ask a friend to lend money\", \"friend loan\", \"repayment expectation\", \"gift vs loan\", \"repayment plan\", \"money conversations\", \"borrower side\"],\n    updated: \"2026-11-30\",\n    status: \"live\",\n    priority: \"high\",\n"
+    ]
+  ],
+  "scripts/friend-borrow-post-copy.js": [
+    [
+      "      \"template:need-more-time-update\": {\n        eyebrow: \"Update copied\",\n        heading: \"Prepare your next repayment update\",\n        message: \"Keep the borrowed amount and actual repayments in You Owe Me. Money Conversations can draft an update from the balance and history; review it and decide what to send.\"\n      }\n    };\n",
+      "      \"template:need-more-time-update\": {\n        eyebrow: \"Update copied\",\n        heading: \"Keep the revised plan clear\",\n        message: \"If you both agree on new timing, update the record and set yourself a reminder for your next check-in.\"\n      }\n    };\n"
+    ]
+  ],
+  "sitemap.xml": [
+    [
+      "  <url>\n    <loc>https://you-owe-me.com/blog/how-to-ask-to-borrow-money-from-a-friend-without-making-it-awkward/</loc>\n    <lastmod>2026-12-07</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>0.8</priority>\n",
+      "  <url>\n    <loc>https://you-owe-me.com/blog/how-to-ask-to-borrow-money-from-a-friend-without-making-it-awkward/</loc>\n    <lastmod>2026-11-30</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>0.8</priority>\n"
+    ]
+  ]
+}

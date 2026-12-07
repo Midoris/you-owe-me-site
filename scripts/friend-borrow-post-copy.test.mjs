@@ -10,7 +10,7 @@ const eventName = 'youoweme:friend-borrow-money-copy';
 const variants = [
   ['template', 'reply-after-yes', 'Reply copied', 'Keep your repayments clear'],
   ['record', 'friend-borrow-example-record', 'Record copied', 'See what you have left to repay'],
-  ['template', 'need-more-time-update', 'Update copied', 'Keep the revised plan clear'],
+  ['template', 'need-more-time-update', 'Update copied', 'Prepare your next repayment update'],
 ];
 function fixture(options) {
   const env = pageRuntime(page, options);
@@ -42,7 +42,7 @@ function eligible(env, variant) {
   assert.equal(state(env)[3], {
     'reply-after-yes': 'Once you receive the money or your friend covers the expense, add the amount and any repayment date you agreed on. Record each payment as you make it.',
     'friend-borrow-example-record': 'Create a loan record in You Owe Me. Add each repayment to see what’s left.',
-    'need-more-time-update': 'If you both agree on new timing, update the record and set yourself a reminder for your next check-in.',
+    'need-more-time-update': 'Keep the borrowed amount and actual repayments in You Owe Me. Money Conversations can draft an update from the balance and history; review it and decide what to send.',
   }[id]);
   invariant(env);
 }
@@ -63,9 +63,9 @@ test('authored prompt is visible after the whole grid with ordinary attributed a
   assert.ok(env.prompt.querySelector('[data-track-location="friend_borrow_post_copy_solution_cta"]'));
   assert.equal(env.anchor.hidden, true);
   invariant(env);
-  assert.ok(page.indexOf('/scripts/friend-borrow-post-copy.js?v=editorial20261130-3') > page.indexOf('/scripts/friend-borrow-money-answer.js'));
-  assert.match(page, /dateModified": "2026-11-30"/);
-  assert.match(page, /Updated <time datetime="2026-11-30">November 30, 2026/);
+  assert.ok(page.indexOf('/scripts/friend-borrow-post-copy.js?v=friendborrowseo20261207-1') > page.indexOf('/scripts/friend-borrow-money-answer.js'));
+  assert.match(page, /dateModified": "2026-12-07"/);
+  assert.match(page, /Updated <time datetime="2026-12-07">December 7, 2026/);
   assert.doesNotMatch(controller, /innerHTML|cloneNode|scrollIntoView|\.focus\(|navigator|localStorage|CustomEvent/);
 });
 
@@ -134,10 +134,10 @@ test('missing required nodes fail open without partially binding the controller'
 });
 
 test('real shared copy success moves the prompt while failed clipboard and fallback never do', async () => {
-  for (const options of [{}, { clipboardFails: true }, { clipboardFails: true, fallbackFails: true }]) {
+  for (const id of ['reply-after-yes', 'need-more-time-update']) for (const options of [{}, { clipboardFails: true }, { clipboardFails: true, fallbackFails: true }]) {
     const env = fixture(options); env.run(engine); env.run(controller);
     const initial = state(env);
-    await env.click('[data-copy-template="reply-after-yes"]');
+    await env.click(`[data-copy-template="${id}"]`);
     if (options.fallbackFails) {
       assert.deepEqual(state(env), initial);
       assert.equal(env.events.length, 0);
@@ -146,9 +146,13 @@ test('real shared copy success moves the prompt while failed clipboard and fallb
       // The unchanged copy engine selects and scrolls text on failure; the continuation does neither.
       assert.equal(env.scrolls.length, 1);
     } else {
-      assert.equal(env.copied[0], env.query('[data-template-id="reply-after-yes"] .template-card__message').textContent.trim());
-      assert.deepEqual(env.events[0], { type: eventName, detail: { copy_type: 'template', id: 'reply-after-yes' } });
-      assert.equal(state(env)[1], 'Reply copied'); invariant(env);
+      assert.equal(env.copied[0], env.query(`[data-template-id="${id}"] .template-card__message`).textContent.trim());
+      assert.deepEqual(env.events[0], { type: eventName, detail: { copy_type: 'template', id } });
+      const variant = variants.find(row => row[1] === id);
+      assert.equal(state(env)[1], variant[2]); assert.equal(state(env)[2], variant[3]);
+      const card = env.query(`[data-template-id="${id}"]`);
+      assert.equal(card.parentNode.children[card.parentNode.children.indexOf(card) + 1], env.prompt);
+      invariant(env);
       if (!options.clipboardFails) { assert.equal(env.document.activeElement, undefined); assert.deepEqual(env.scrolls, []); }
     }
   }
