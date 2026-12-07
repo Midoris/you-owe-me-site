@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {execFileSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
-import {normalizeReviewedLoanSolutionEditorialSource,normalizeReviewedSeoSource,normalizeReviewedKoreanMoneyOwedIntegration,normalizeReviewedAssetHash} from '../tests/helpers/reviewed-language-copy.mjs';
+import {normalizeReviewedPoliteNoFinancialHelpSource,normalizeReviewedLoanSolutionEditorialSource,normalizeReviewedSeoSource,normalizeReviewedKoreanMoneyOwedIntegration,normalizeReviewedAssetHash} from '../tests/helpers/reviewed-language-copy.mjs';
 const read=file=>readFileSync(new URL('../'+file,import.meta.url),'utf8');
 const base='c715c1dd5f36a385c3af3ad7b997ea600aa5c376';
 const old=file=>execFileSync('git',['show',base+':'+file],{encoding:'utf8'});
@@ -12,7 +12,7 @@ const allowed=['solutions/personal-loan-repayment-tracker/index.html','styles/pe
 test('personal loan solution and exact English route cache reviewed fragments reverse only exact unique changes on six agreed paths',()=>{
  assert.deepEqual(Object.keys(admissions).sort(),allowed.sort());
  for(const [file,pairs] of Object.entries(admissions)){
-  const current=read(file),previous=old(file);let restored=current;
+  const current=normalizeReviewedPoliteNoFinancialHelpSource(read(file),file),previous=old(file);let restored=current;
   for(const [now,before] of pairs){assert.notEqual(now,current);assert.ok(now.length>0);assert.equal(previous.includes(now),false,file);assert.equal(restored.split(now).length,2,file);restored=restored.replace(now,()=>before);}
   assert.equal(restored,previous,file);
   assert.equal(normalizeReviewedLoanSolutionEditorialSource(previous,file),previous,file);

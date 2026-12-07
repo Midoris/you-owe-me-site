@@ -6679,7 +6679,7 @@ export const contentRegistry = [
     relatedSolutions: ["/solutions/temporary-financial-support-tracker/", "/solutions/app-to-track-money-owed/"],
     appStoreCpp: "temporary-financial-support",
     tags: ["guide", "boundaries", "family-help", "messages", "scripts", "lending-money", "family-boundaries", "friends"],
-    updated: "2026-11-30",
+    updated: "2026-12-07",
     status: "live",
     priority: "medium",
     primaryCta: "Read money conversation guidance",
