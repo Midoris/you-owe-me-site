@@ -4,6 +4,7 @@ function readSeoAdmissions(change) {
   return JSON.parse(fs.readFileSync(new URL(`../fixtures/${change}-reviewed-admissions.json`, import.meta.url), "utf8"));
 }
 
+const frenchBorrowAcquisitionAdmissions = readSeoAdmissions("french-borrow-acquisition");
 const loanTrackerAcquisitionAdmissions = readSeoAdmissions("loan-tracker-acquisition");
 const borrowAcquisitionAdmissions = readSeoAdmissions("borrow-acquisition");
 const moneyOwedAcquisitionAdmissions = readSeoAdmissions("money-owed-acquisition");
@@ -52,6 +53,7 @@ const borrowEditorialAdmissions = readSeoAdmissions("borrow-editorial");
 const reminderEditorialAdmissions = readSeoAdmissions("reminder-editorial");
 const splitEditorialAdmissions = readSeoAdmissions("split-editorial");
 const seoAdmissions = [
+  frenchBorrowAcquisitionAdmissions,
   loanTrackerAcquisitionAdmissions,
   borrowAcquisitionAdmissions,
   moneyOwedAcquisitionAdmissions,
@@ -125,8 +127,23 @@ const seoAdmissions = [
   readSeoAdmissions("borrowing-pdf"),
 ];
 
+// Exact shared French SMS, intact existing app-offer order and owning locale/date.
+export function normalizeReviewedFrenchBorrowAcquisitionSource(source, file) {
+  const bytes = Buffer.isBuffer(source);
+  const original = bytes ? source.toString("utf8") : source;
+  let text = original;
+  for (const [current, previous] of frenchBorrowAcquisitionAdmissions[file] || []) {
+    const offset = text.indexOf(current);
+    if (offset !== -1 && offset === text.lastIndexOf(current)) {
+      text = text.slice(0, offset) + previous + text.slice(offset + current.length);
+    }
+  }
+  return text === original ? source : bytes ? Buffer.from(text) : text;
+}
+
 // Exact loan-purpose/example clarification and qualified same-page recommendation.
 export function normalizeReviewedLoanTrackerAcquisitionSource(source, file) {
+  source = normalizeReviewedFrenchBorrowAcquisitionSource(source, file);
   const bytes = Buffer.isBuffer(source);
   const original = bytes ? source.toString("utf8") : source;
   let text = original;
