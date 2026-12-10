@@ -4399,7 +4399,7 @@ export const contentRegistry = [
   },
   {
     url: "/blog/how-to-ask-family-for-temporary-financial-help/",
-    title: "How to Ask Family for Money Help Without Making It Awkward",
+    title: "How to Ask Family for Financial Help: Text Examples",
     pageType: "guide",
     cluster: "temporary-support",
     primaryAudience: "People asking family for temporary help while protecting clarity and dignity.",
@@ -4411,7 +4411,7 @@ export const contentRegistry = [
     relatedSolutions: ["/solutions/temporary-financial-support-tracker/", "/solutions/family-reimbursement-tracker/"],
     appStoreCpp: "temporary-financial-support",
     tags: ["guide", "temporary-support", "family-help", "message-templates"],
-    updated: "2026-11-30",
+    updated: "2026-12-10",
     status: "live",
     priority: "core",
     primaryCta: "Use the support record template",

@@ -8,7 +8,8 @@ const [html,helperHtml,script]=await Promise.all([
   read('blog/how-to-support-someone-financially-without-confusion/index.html'),
   read('scripts/temporary-financial-help-answer.js'),
 ]);
-const ids=['gentle-parent-ask','ask-with-repayment-plan','uncertain-repayment-date','ask-sibling-temporary-help','delayed-income-ask','rent-help-ask','bill-groceries-help-ask','no-pressure-family-ask','confirm-after-yes','reply-if-no','simple-family-money-ask'];
+const giftVersion=JSON.parse(await read('tests/fixtures/family-help-gift-copy-20261210.json'));
+const ids=['gentle-parent-ask','ask-with-repayment-plan','uncertain-repayment-date','ask-sibling-temporary-help','delayed-income-ask','rent-help-ask','bill-groceries-help-ask',giftVersion.current.template_id,'confirm-after-yes','reply-if-no','simple-family-money-ask'];
 const eventName='youoweme:temporary-financial-help-copy';
 const selector=id=>`[data-copy-template="${id}"]`;
 const flush=async()=>{for(let i=0;i<12;i++)await Promise.resolve();};
@@ -145,4 +146,19 @@ test('record labels and legacy helper shared-status timers stay independently ow
   await helper.click(selector(second.getAttribute('data-copy-template')));const latest=feedback(helper,second).textContent;
   for(const oldTimer of helper.timers.splice(0,2))oldTimer();assert.equal(feedback(helper,second).textContent,latest);
   runTimers(helper);assert.equal(helper.events.length,1);
+});
+
+
+test('current gift version copies its explicit non-repayable request with unchanged event fields and truthful fallback',async()=>{
+ const gift=giftVersion.current;
+ for(const options of[{}, {clipboardFails:true}, {clipboardFails:true,fallbackFails:true}]){
+  const env=fixture(options),button=env.query(selector(gift.template_id)),card=button.closest('.template-card'),source=card.querySelector('.template-card__message'),continuation=env.query('.family-help-continuation'),parent=continuation.parentNode,label=button.textContent;
+  assert.equal(env.document.querySelectorAll('[data-copy-template]').length,11);assert.equal(env.document.querySelectorAll('[data-copy-text-target]').length,1);assert.equal(env.document.querySelectorAll(selector(giftVersion.previous_template_id)).length,0);
+  const cards=env.document.querySelectorAll('#ask-family-money-templates [data-template-id]');assert.equal(cards[0].getAttribute('data-template-id'),'gentle-parent-ask');assert.equal(cards[1],card);
+  assert.equal(card.querySelector('h3').textContent,gift.heading);assert.equal(card.getAttribute('data-tone'),gift.tone);assert.equal(card.getAttribute('data-category'),gift.category);assert.equal(button.getAttribute('aria-label'),gift.aria_label);assert.equal(source.textContent,gift.payload);assert.equal(source.getAttribute('data-template'),gift.payload);
+  button.focus();await env.click(selector(gift.template_id));assert.equal(env.document.activeElement,button);assert.equal(env.document.querySelectorAll('textarea').length,0);
+  if(options.fallbackFails){assert.equal(env.events.length,0);assert.equal(env.copied.length,0);assert.equal(button.textContent,'Selected');assert.equal(env.selections.at(-1).textContent,gift.payload);assert.equal(feedback(env,button).textContent,'Text selected. Use your keyboard to copy it.');}
+  else{assert.equal(env.copied.at(-1),gift.payload);assert.equal(env.events.length,1);assertEvent(env.events[0],'template',gift.template_id);assert.equal(feedback(env,button).textContent,'Copied '+gift.heading+'.');}
+  assert.equal(continuation.parentNode,parent);assert.equal(env.document.querySelectorAll('.family-help-continuation').length,1);assert.match(continuation.textContent,/A gift does not create a loan balance/);assert.equal(env.document.querySelectorAll('input,select,textarea,form').length,0);runTimers(env);assert.equal(button.textContent,label);assert.equal(feedback(env,button).textContent,'');
+ }
 });

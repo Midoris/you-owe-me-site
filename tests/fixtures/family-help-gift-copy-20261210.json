@@ -1,0 +1,14 @@
+{
+  "base_sha": "4fe7b8d68fda262421b59169610b2160651aacea",
+  "version": "family-help-gift-20261210",
+  "previous_template_id": "no-pressure-family-ask",
+  "current": {
+    "template_id": "ask-family-gift",
+    "tone": "low-pressure",
+    "category": "gift",
+    "heading": "Ask for help as a gift",
+    "aria_label": "Copy gift request message",
+    "payload": "Hi [Name], I’m short by [amount and currency] for [purpose]. Would you be able to help as a gift, with no repayment expected? I understand if that isn’t possible for you."
+  },
+  "event_schema": "youoweme:temporary-financial-help-copy; unchanged copy_type/id fields; new ID value retires previous job"
+}

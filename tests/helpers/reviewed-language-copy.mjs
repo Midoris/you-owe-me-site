@@ -4,6 +4,7 @@ function readSeoAdmissions(change) {
   return JSON.parse(fs.readFileSync(new URL(`../fixtures/${change}-reviewed-admissions.json`, import.meta.url), "utf8"));
 }
 
+const familyHelpAcquisitionAdmissions = readSeoAdmissions("family-help-acquisition");
 const frenchBorrowAcquisitionAdmissions = readSeoAdmissions("french-borrow-acquisition");
 const loanTrackerAcquisitionAdmissions = readSeoAdmissions("loan-tracker-acquisition");
 const borrowAcquisitionAdmissions = readSeoAdmissions("borrow-acquisition");
@@ -53,6 +54,7 @@ const borrowEditorialAdmissions = readSeoAdmissions("borrow-editorial");
 const reminderEditorialAdmissions = readSeoAdmissions("reminder-editorial");
 const splitEditorialAdmissions = readSeoAdmissions("split-editorial");
 const seoAdmissions = [
+  familyHelpAcquisitionAdmissions,
   frenchBorrowAcquisitionAdmissions,
   loanTrackerAcquisitionAdmissions,
   borrowAcquisitionAdmissions,
@@ -127,8 +129,23 @@ const seoAdmissions = [
   readSeoAdmissions("borrowing-pdf"),
 ];
 
+// Exact family gift job/version, search title and receipt-qualified existing-offer route.
+export function normalizeReviewedFamilyHelpAcquisitionSource(source, file) {
+  const bytes = Buffer.isBuffer(source);
+  const original = bytes ? source.toString("utf8") : source;
+  let text = original;
+  for (const [current, previous] of familyHelpAcquisitionAdmissions[file] || []) {
+    const offset = text.indexOf(current);
+    if (offset !== -1 && offset === text.lastIndexOf(current)) {
+      text = text.slice(0, offset) + previous + text.slice(offset + current.length);
+    }
+  }
+  return text === original ? source : bytes ? Buffer.from(text) : text;
+}
+
 // Exact shared French SMS, intact existing app-offer order and owning locale/date.
 export function normalizeReviewedFrenchBorrowAcquisitionSource(source, file) {
+  source = normalizeReviewedFamilyHelpAcquisitionSource(source, file);
   const bytes = Buffer.isBuffer(source);
   const original = bytes ? source.toString("utf8") : source;
   let text = original;

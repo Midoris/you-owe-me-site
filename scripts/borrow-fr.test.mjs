@@ -1,4 +1,4 @@
-import { normalizeReviewedFrenchBorrowAcquisitionSource, normalizeReviewedSeoSource } from '../tests/helpers/reviewed-language-copy.mjs';
+import { normalizeReviewedFamilyHelpAcquisitionSource, normalizeReviewedFrenchBorrowAcquisitionSource, normalizeReviewedSeoSource } from '../tests/helpers/reviewed-language-copy.mjs';
 import { normalizeReviewedFrenchRoommateCopy } from "../tests/helpers/reviewed-language-copy.mjs";
 import { normalizeReviewedArabicRoommateCopy, normalizeReviewedGermanRoommateCopy, normalizeReviewedSpanishRoommateCopy, normalizeReviewedFrenchBorrowCopy } from "../tests/helpers/reviewed-language-copy.mjs";
 import assert from 'node:assert/strict';
@@ -114,14 +114,14 @@ const acquisitionPaths=['content/site-locales.mjs', 'fr/blog/comment-demander-de
 test('French borrowing acquisition fragments have direct/full-chain parent positive controls and stable unique inverses',()=>{
  assert.deepEqual(Object.keys(acquisitionAdmissions).sort(),acquisitionPaths.sort());
  for(const[file,pairs]of Object.entries(acquisitionAdmissions)){
-  const current=read(file),parent=execFileSync('git',['show',acquisitionBase+':'+file],{encoding:'utf8'});let restored=current;
+  const current=normalizeReviewedFamilyHelpAcquisitionSource(read(file),file),parent=execFileSync('git',['show',acquisitionBase+':'+file],{encoding:'utf8'});let restored=current;
   for(const[now,before]of pairs){assert.ok(now.length>0);assert.notEqual(now,current);assert.equal(restored.split(now).length,2,file);restored=restored.replace(now,()=>before);}
   assert.equal(restored,parent,file);assert.equal(normalizeReviewedFrenchBorrowAcquisitionSource(current,file),parent,file+': direct positive');assert.equal(normalizeReviewedFrenchBorrowAcquisitionSource(parent,file),parent,file+': parent stability');assert.equal(normalizeReviewedFrenchBorrowAcquisitionSource(normalizeReviewedFrenchBorrowAcquisitionSource(current,file),file),parent,file+': idempotence');assert.equal(normalizeReviewedFrenchBorrowAcquisitionSource(Buffer.from(current),file).toString(),parent,file+': Buffer');assert.equal(normalizeReviewedFrenchBorrowAcquisitionSource(current,'unknown/'+file),current,file+': wrong path');assert.equal(normalizeReviewedSeoSource(current,file),normalizeReviewedSeoSource(parent,file),file+': full-chain positive');
  }
 });
 test('French borrowing acquisition mutations and duplicates stay visible against their calibrated parent',()=>{
  for(const[file,pairs]of Object.entries(acquisitionAdmissions)){
-  const current=read(file),parent=execFileSync('git',['show',acquisitionBase+':'+file],{encoding:'utf8'}),historicalParent=normalizeReviewedSeoSource(parent,file);assert.equal(normalizeReviewedFrenchBorrowAcquisitionSource(current,file),parent,file+': unmutated positive');assert.equal(normalizeReviewedSeoSource(current,file),historicalParent,file+': full-chain positive');
+  const current=normalizeReviewedFamilyHelpAcquisitionSource(read(file),file),parent=execFileSync('git',['show',acquisitionBase+':'+file],{encoding:'utf8'}),historicalParent=normalizeReviewedSeoSource(parent,file);assert.equal(normalizeReviewedFrenchBorrowAcquisitionSource(current,file),parent,file+': unmutated positive');assert.equal(normalizeReviewedSeoSource(current,file),historicalParent,file+': full-chain positive');
   for(const[now]of pairs){for(const position of[0,Math.floor(now.length/2),now.length]){const changed=current.replace(now,()=>now.slice(0,position)+'\nUNREVIEWED CHANGE\n'+now.slice(position));assert.notEqual(normalizeReviewedFrenchBorrowAcquisitionSource(changed,file),parent,file);assert.notEqual(normalizeReviewedSeoSource(changed,file),historicalParent,file);}assert.notEqual(normalizeReviewedFrenchBorrowAcquisitionSource(current+now,file),parent,file);assert.notEqual(normalizeReviewedSeoSource(current+now,file),historicalParent,file);}
  }
 });
