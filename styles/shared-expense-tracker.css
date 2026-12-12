@@ -72,3 +72,100 @@ body.shared-expense-editorial-page .se-hero a[href="#recurring-shared-bill-title
 
 /* A bounded illustration is centered within the otherwise left-aligned reading row. */
 body.shared-expense-editorial-page .lt-detailHeroVisual figcaption { text-align: center; }
+
+/* Shared-expense record-first opening, 12 December 2026. */
+html.shared-expense-editorial-document[lang="en"] body.shared-expense-editorial-page #main :is(.se-hero,.se-hero-copy,.se-opening-example,.se-opening-links,.lt-detailSection,.se-reference,.se-resource-list) { min-width: 0; }
+html.shared-expense-editorial-document[lang="en"] body.shared-expense-editorial-page #main :is(p,li,th,td,blockquote,summary) { overflow-wrap: anywhere; }
+html.shared-expense-editorial-document[lang="en"] body.shared-expense-editorial-page #main .se-hero { position: relative; display: block; padding: 1.35rem; }
+html.shared-expense-editorial-document[lang="en"] body.shared-expense-editorial-page #main .se-hero:has(#shared-expense-primary-download[hidden]) { display: grid; grid-template-columns: minmax(0,1fr) 250px; gap: 1.5rem; align-items: start; }
+html.shared-expense-editorial-document[lang="en"] body.shared-expense-editorial-page #main .se-hero header.major { margin-bottom: 10px; }
+html.shared-expense-editorial-document[lang="en"] body.shared-expense-editorial-page #main .se-hero header.major h1 { max-width: none; font-size: clamp(1.9rem,3.8vw,3rem); line-height: 1.12; margin: 0; }
+html.shared-expense-editorial-document[lang="en"] body.shared-expense-editorial-page #main .se-hero-copy > .se-opening-answer { margin: 0 0 .8rem; font-size: 16px; line-height: 1.7; }
+html.shared-expense-editorial-document[lang="en"] body.shared-expense-editorial-page .se-opening-example { border: 1px solid rgba(15,23,42,.08); border-radius: 18px; padding: .9rem; background: rgba(255,255,255,.85); }
+html.shared-expense-editorial-document[lang="en"] body.shared-expense-editorial-page #main .se-opening-example > p { margin: 0 0 .7rem; font-size: 16px; line-height: 1.6; }
+html.shared-expense-editorial-document[lang="en"] body.shared-expense-editorial-page .se-opening-amounts { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: .5rem; margin: .6rem 0 .8rem; }
+html.shared-expense-editorial-document[lang="en"] body.shared-expense-editorial-page .se-opening-amounts > div { display: flex; flex-direction: column; min-width: 0; }
+html.shared-expense-editorial-document[lang="en"] body.shared-expense-editorial-page .se-opening-amounts dt { font-size: 14px; line-height: 1.5; margin: 0 0 .35rem; color: #42515c; }
+html.shared-expense-editorial-document[lang="en"] body.shared-expense-editorial-page .se-opening-amounts dd { margin: auto 0 0; font-size: clamp(1.35rem,3vw,1.8rem); font-weight: 900; line-height: 1.2; color: #18212b; white-space: nowrap; }
+html.shared-expense-editorial-document[lang="en"] body.shared-expense-editorial-page #main .se-opening-example > .se-opening-result { margin: .7rem 0 0; font-size: 20px; line-height: 1.4; font-weight: 700; color: #18212b; }
+html.shared-expense-editorial-document[lang="en"] body.shared-expense-editorial-page .se-money { white-space: nowrap; }
+html.shared-expense-editorial-document[lang="en"] body.shared-expense-editorial-page #main .se-hero-copy > .se-store-note { font-size: 15px; line-height: 1.6; margin: .8rem 0 .3rem; }
+html.shared-expense-editorial-document[lang="en"] body.shared-expense-editorial-page #main .se-hero .lt-ctaRow { display: flex; flex-wrap: wrap; align-items: center; margin: .55rem 0 .7rem; padding: 0; }
+html.shared-expense-editorial-document[lang="en"] body.shared-expense-editorial-page #main #shared-expense-primary-download { display: inline-block; width: 174px; max-width: 100%; min-height: 58px; height: auto; padding: 0; border: 0; background: transparent; box-shadow: none; line-height: 0; }
+html.shared-expense-editorial-document[lang="en"] body.shared-expense-editorial-page #main #shared-expense-primary-download img { display: block; width: 100%; height: auto; }
+html.shared-expense-editorial-document[lang="en"] body.shared-expense-editorial-page .se-opening-links { display: flex; flex-wrap: wrap; gap: .2rem 1.2rem; }
+html.shared-expense-editorial-document[lang="en"] body.shared-expense-editorial-page #main .se-opening-links a { display: inline-flex; align-items: center; min-height: 44px; padding: .45rem 0; margin: 0; border: 0; border-radius: 0; background: transparent; box-shadow: none; color: #18212b !important; font-size: 16px; text-decoration: underline; text-underline-offset: .2em; }
+html.shared-expense-editorial-document[lang="en"] body.shared-expense-editorial-page #main :is(a,summary,[tabindex]):focus-visible { outline: 3px solid #355428; outline-offset: 4px; }
+html.shared-expense-editorial-document[lang="en"] body.shared-expense-editorial-page #main .iphone-handoff { width: 250px; max-width: 100%; margin: 0; padding: 1rem; grid-column: 2; grid-row: 1; align-self: start; }
+html.shared-expense-editorial-document[lang="en"] body.shared-expense-editorial-page .se-hero .iphone-handoff__visible-layout { display: grid; grid-template-columns: minmax(0,1fr); gap: .7rem; justify-items: center; }
+html.shared-expense-editorial-document[lang="en"] body.shared-expense-editorial-page .se-hero .iphone-handoff__qr { width: 176px; min-width: 176px; max-width: none; height: 176px; aspect-ratio: 1; grid-column: 1; grid-row: 1; justify-self: center; }
+html.shared-expense-editorial-document[lang="en"] body.shared-expense-editorial-page .se-hero .iphone-handoff__visible-copy { min-width: 0; grid-column: 1; grid-row: 2; }
+html.shared-expense-editorial-document[lang="en"] body.shared-expense-editorial-page #main .iphone-handoff__instruction { font-size: 15px; line-height: 1.6; }
+html.shared-expense-editorial-document[lang="en"] body.shared-expense-editorial-page #main .iphone-handoff__fallback { display: inline-block; min-height: 44px; padding: .6rem 0; border: 0; color: #18212b !important; text-decoration: underline; text-underline-offset: .2em; }
+html.shared-expense-editorial-document[lang="en"] body.shared-expense-editorial-page #main .lt-detailSection { margin-top: 1.75rem; }
+html.shared-expense-editorial-document[lang="en"] body.shared-expense-editorial-page #main .lt-detailSection h2 { margin-bottom: .8rem; }
+html.shared-expense-editorial-document[lang="en"] body.shared-expense-editorial-page .se-table-wrap { margin: 1rem 0; border: 1px solid rgba(15,23,42,.08); border-radius: 18px; background: #fff; }
+html.shared-expense-editorial-document[lang="en"] body.shared-expense-editorial-page .se-example-table { width: 100%; min-width: 0; table-layout: fixed; margin: 0; }
+html.shared-expense-editorial-document[lang="en"] body.shared-expense-editorial-page #main .se-example-table :is(caption,th,td) { padding: .75rem; font-size: 16px; line-height: 1.6; text-align: left; text-transform: none; letter-spacing: normal; }
+html.shared-expense-editorial-document[lang="en"] body.shared-expense-editorial-page .se-example-table caption { font-weight: 700; }
+html.shared-expense-editorial-document[lang="en"] body.shared-expense-editorial-page .se-example-table th:first-child { width: 52%; }
+html.shared-expense-editorial-document[lang="en"] body.shared-expense-editorial-page #main .se-check-message { margin: 1rem 0; padding: .75rem 1rem; border-left: 3px solid #afe67e; font-style: normal; line-height: 1.8; }
+html.shared-expense-editorial-document[lang="en"] body.shared-expense-editorial-page .se-calculator-check { margin: 1rem 0; padding: 1rem; border: 1px solid rgba(15,23,42,.08); border-radius: 18px; background: rgba(255,255,255,.8); }
+html.shared-expense-editorial-document[lang="en"] body.shared-expense-editorial-page #main .se-calculator-check h3 { font-size: 1.2rem; margin-bottom: .6rem; }
+html.shared-expense-editorial-document[lang="en"] body.shared-expense-editorial-page .se-reference { padding: .4rem 1rem; margin: .85rem 0; box-shadow: none; }
+html.shared-expense-editorial-document[lang="en"] body.shared-expense-editorial-page .se-reference > summary { min-height: 44px; padding: .65rem 0; font-size: 16px; line-height: 1.6; }
+html.shared-expense-editorial-document[lang="en"] body.shared-expense-editorial-page #main .se-compact-links a { display: block; min-height: 44px; padding: .65rem 0; margin: 0; border: 0; background: transparent; box-shadow: none; color: #18212b; }
+html.shared-expense-editorial-document[lang="en"] body.shared-expense-editorial-page #main .se-compact-links a strong { display: block; margin-bottom: .2rem; text-decoration: underline; text-underline-offset: .2em; }
+html.shared-expense-editorial-document[lang="en"] body.shared-expense-editorial-page .se-resource-list { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .3rem 1.2rem; padding-left: 1.2rem; margin: .6rem 0; }
+html.shared-expense-editorial-document[lang="en"] body.shared-expense-editorial-page .se-resource-list a { display: inline-block; min-height: 44px; padding: .5rem 0; text-decoration: underline; text-underline-offset: .2em; }
+html.shared-expense-editorial-document[lang="en"] body.shared-expense-editorial-page .se-app-illustration figure { max-width: 240px; margin: 1rem auto; }
+html.shared-expense-editorial-document[lang="en"] body.shared-expense-editorial-page .se-final-links { display: flex; flex-wrap: wrap; gap: .5rem 1.2rem; margin-top: 1.5rem; }
+html.shared-expense-editorial-document[lang="en"] body.shared-expense-editorial-page #main .se-final-links a { display: inline-flex; align-items: center; min-height: 44px; width: auto; height: auto; padding: .5rem 0; border: 0; border-radius: 0; background: transparent; box-shadow: none; color: #18212b !important; font-size: 16px; line-height: 1.5; text-decoration: underline; text-underline-offset: .2em; }
+html.shared-expense-editorial-document[lang="en"] body.shared-expense-editorial-page [id] { scroll-margin-top: 4.25rem; }
+html.shared-expense-editorial-document[lang="en"] body.shared-expense-editorial-page [hidden] { display: none !important; }
+@media (min-width: 768px) and (hover: hover) and (pointer: fine) and (scripting: enabled) {
+  html.shared-expense-editorial-document[lang="en"] body.shared-expense-editorial-page #main .se-hero { display: grid; grid-template-columns: minmax(0,1fr) 250px; gap: 1.5rem; align-items: start; min-height: 355px; }
+  html.shared-expense-editorial-document[lang="en"] body.shared-expense-editorial-page #main .se-hero .lt-ctaRow { position: absolute; top: 1.35rem; right: 1.35rem; width: 250px; justify-content: center; }
+  html.shared-expense-editorial-document[lang="en"] body.shared-expense-editorial-page #main .se-hero:has(#shared-expense-primary-download:focus) .lt-ctaRow,
+  html.shared-expense-editorial-document[lang="en"] body.shared-expense-editorial-page #main .se-hero:has([data-iphone-handoff-qr][hidden]) .lt-ctaRow { position: static; width: auto; justify-content: flex-start; }
+  html.shared-expense-editorial-document[lang="en"] body.shared-expense-editorial-page #main .se-hero .lt-ctaRow:has(#shared-expense-primary-download[hidden]) { min-height: 0; height: 0; margin: 0; pointer-events: none; }
+}
+@media (max-width: 767px) {
+  html.shared-expense-editorial-document[lang="en"] body.shared-expense-editorial-page #main .se-hero:has(#shared-expense-primary-download[hidden]) { grid-template-columns: minmax(0,1fr); }
+  html.shared-expense-editorial-document[lang="en"] body.shared-expense-editorial-page .iphone-handoff:not([hidden]):focus-within { display: block !important; }
+}
+@media (max-width: 736px) {
+  html.shared-expense-editorial-document[lang="en"] body.shared-expense-editorial-page .se-example-table,
+  html.shared-expense-editorial-document[lang="en"] body.shared-expense-editorial-page .se-example-table :is(tbody,th[scope="row"],td) { display: block; width: 100%; }
+  html.shared-expense-editorial-document[lang="en"] body.shared-expense-editorial-page .se-example-table tr { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); width: 100%; }
+  html.shared-expense-editorial-document[lang="en"] body.shared-expense-editorial-page #main .se-example-table th[scope="row"] { grid-column: 1 / -1; padding-bottom: .3rem; }
+  html.shared-expense-editorial-document[lang="en"] body.shared-expense-editorial-page #main .se-example-table td { padding-top: .3rem; }
+  html.shared-expense-editorial-document[lang="en"] body.shared-expense-editorial-page .se-example-table caption { display: block; width: 100%; }
+  html.shared-expense-editorial-document[lang="en"] body.shared-expense-editorial-page .se-example-table thead { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); }
+  html.shared-expense-editorial-document[lang="en"] body.shared-expense-editorial-page .se-example-table td::before { content: attr(data-label) " "; display: block; color: #42515c; font-size: 14px; font-weight: 700; margin-bottom: .25rem; }
+  html.shared-expense-editorial-document[lang="en"] body.shared-expense-editorial-page .se-resource-list { grid-template-columns: minmax(0,1fr); }
+}
+@media (max-width: 480px) {
+  html.shared-expense-editorial-document[lang="en"]:has(> body.shared-expense-editorial-page) { min-width: 0; }
+  html.shared-expense-editorial-document[lang="en"] body.shared-expense-editorial-page { min-width: 0; }
+}
+@media (max-width: 360px) {
+  html.shared-expense-editorial-document[lang="en"] body.shared-expense-editorial-page .se-opening-amounts dt { min-height: 2.8em; }
+  html.shared-expense-editorial-document[lang="en"] body.shared-expense-editorial-page .se-opening-amounts dt span { display: block; }
+}
+
+/* Reserve the same opening lines before and after the text face is ready. */
+@media (max-width: 980px) {
+  html.shared-expense-editorial-document[lang="en"] body.shared-expense-editorial-page #main .se-hero header.major h1 { max-width: 14ch; min-height: 2.24em; }
+}
+@media (min-width: 768px) and (max-width: 980px) and (hover: hover) and (pointer: fine) and (scripting: enabled) {
+  html.shared-expense-editorial-document[lang="en"] body.shared-expense-editorial-page #main .se-hero-copy > .se-store-note { min-height: 3.2em; }
+}
+html.shared-expense-editorial-document[lang="en"] body.shared-expense-editorial-page #main .iphone-handoff__fallback { text-wrap: balance; }
+
+@media (max-width: 480px) {
+  html.shared-expense-editorial-document[lang="en"] body.shared-expense-editorial-page #main .se-hero :is(p,dt,dd,.se-opening-links a),
+  html.shared-expense-editorial-document[lang="en"] body.shared-expense-editorial-page #main .lt-breadcrumb,
+  html.shared-expense-editorial-document[lang="en"] body.shared-expense-editorial-page #main .lt-breadcrumb a { font-family: Georgia, "Times New Roman", serif; }
+  html.shared-expense-editorial-document[lang="en"] body.shared-expense-editorial-page #main .se-opening-result { text-wrap: balance; }
+}

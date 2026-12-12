@@ -2359,7 +2359,7 @@ export const contentRegistry = [
     relatedSolutions: ["/solutions/group-payback-tracker/", "/solutions/expense-tracker-for-couples/", "/solutions/roommate-expense-tracker/", "/solutions/app-to-track-money-owed/"],
     appStoreCpp: "shared-expenses-over-time",
     tags: ["shared-expenses", "running-balance", "recurring-entries", "partial-repayments", "repayment-history", "group-paybacks", "friends", "couples", "roommates"],
-    updated: "2026-10-18",
+    updated: "2026-12-12",
     status: "live",
     priority: "high",
     primaryCta: "Download You Owe Me",

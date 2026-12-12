@@ -6,7 +6,7 @@ import {createRequire} from 'node:module';
 import {parseStaticPage} from '../tests/helpers/static-dom.mjs';
 import {pageRuntime} from '../tests/helpers/additional-page-runtime.mjs';
 import {assertExactReviewedInverses} from '../tests/helpers/exact-reviewed-inverses.mjs';
-import {normalizeReviewedPartialRepaymentOpeningSource,normalizeReviewedSeoSource} from '../tests/helpers/reviewed-language-copy.mjs';
+import {normalizeReviewedSharedExpenseOpeningSource,normalizeReviewedPartialRepaymentOpeningSource,normalizeReviewedSeoSource} from '../tests/helpers/reviewed-language-copy.mjs';
 import {contentRegistry} from '../content/content-registry.mjs';
 const base='6e141c3fe07db3a9da0346c3e45b92f50bbfb529',file='tools/partial-repayment-calculator/index.html',cssFile='styles/partial-repayment-calculator.css',jsFile='scripts/partial-repayment-calculator.js',route='/tools/partial-repayment-calculator/';
 const read=f=>readFileSync(new URL('../'+f,import.meta.url),'utf8'),old=f=>execFileSync('git',['show',base+':'+f],{encoding:'utf8',maxBuffer:10*1024*1024}),html=read(file),doc=parseStaticPage(html),before=parseStaticPage(old(file)),text=n=>{assert.ok(n);return n.textContent.replace(/\s+/g,' ').trim();},attrs=n=>{assert.ok(n);return Object.fromEntries(n.attributes);};
@@ -18,7 +18,7 @@ const submit=e=>e.query('#partial-repayment-form').dispatchEvent({type:'submit',
 const enter=(e,original='120',paid='40')=>{e.edit('#prc-original',original);e.edit('[name="repaymentAmount"]',paid);};
 function graph(source){const all=[];for(const m of source.matchAll(/<script\b[^>]*>/g)){const start=m.index+m[0].length,end=source.indexOf('</script>',start);assert.ok(end>=start);if(m[0].includes('type="application/ld+json"'))all.push(JSON.parse(source.slice(start,end)));}assert.equal(all.length,1);return all[0]['@graph'];}
 
-test('partial-payment exact inverses restore five raw sources, proper unique fragments, parent/Buffer/path and every direct/full-chain mutation guarantee',()=>assertExactReviewedInverses({files:[file,cssFile,jsFile,'content/content-registry.mjs','sitemap.xml'],admissions:JSON.parse(read('tests/fixtures/partial-repayment-opening-reviewed-admissions.json')),readSource:read,readBase:old,normalize:normalizeReviewedPartialRepaymentOpeningSource,normalizeAll:normalizeReviewedSeoSource}));
+test('partial-payment exact inverses restore five raw sources, proper unique fragments, parent/Buffer/path and every direct/full-chain mutation guarantee',()=>assertExactReviewedInverses({files:[file,cssFile,jsFile,'content/content-registry.mjs','sitemap.xml'],admissions:JSON.parse(read('tests/fixtures/partial-repayment-opening-reviewed-admissions.json')),readSource:read,readBase:old,normalize:normalizeReviewedPartialRepaymentOpeningSource,normalizeAll:normalizeReviewedSeoSource,prepareCurrent:normalizeReviewedSharedExpenseOpeningSource}));
 
 test('strict whole-format money accepts decimal/comma/grouped inputs without rounding fractional cents or malformed group concatenation',()=>{
  for(const [input,cents] of [['12,50',1250],['.50',50],[',50',50],['1,200.50',120050],['1,200',120000],['1.200,50',120050],['1 200,50',120050],['1 200',120000],['1\u00a0200,50',120050],['1\u202f200,50',120050],[' 75.25 ',7525],['0',0],['0.01',1],['90071992547409.91',MAX],['90,071,992,547,409.91',MAX],['90.071.992.547.409,91',MAX]])assert.equal(model.parseMoney(input),cents,input);
