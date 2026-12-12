@@ -1275,3 +1275,67 @@ html.polite-no-editorial-document[lang="en"] body.polite-no-answer-page .polite-
     width: 200px;
   }
 }
+
+/* English reminder: make the first usable text directly copyable and selectable. */
+html.polite-reminder-document[lang="en"] body.polite-reminder-answer-page .polite-reminder-hero-copy {
+  min-height: 0;
+  margin-top: 1rem;
+  padding: 1rem;
+}
+html.polite-reminder-document[lang="en"] body.polite-reminder-answer-page .polite-reminder-hero-copy h2 {
+  font-size: 1.2rem;
+  line-height: 1.3;
+}
+html.polite-reminder-document[lang="en"] body.polite-reminder-answer-page .polite-reminder-hero-copy .template-card__message {
+  margin: .55rem 0;
+  padding: .75rem .85rem;
+  line-height: 1.45;
+  user-select: text;
+}
+html.polite-reminder-document[lang="en"] body.polite-reminder-answer-page .polite-reminder-hero-copy .template-card__best {
+  margin: 0 0 .65rem !important;
+  line-height: 1.45 !important;
+}
+html.polite-reminder-document[lang="en"] body.polite-reminder-answer-page .polite-reminder-hero-copy .copy-button {
+  min-height: 44px;
+  margin-top: 0;
+  align-self: flex-start;
+}
+html.polite-reminder-document[lang="en"] body.polite-reminder-answer-page .polite-reminder-hero-copy [data-copy-feedback] {
+  margin: .3rem 0 0;
+  min-height: 1.4em;
+}
+@media (max-width: 736px) {
+  html.polite-reminder-document[lang="en"] body.polite-reminder-answer-page .polite-answer-hero .lt-heroBody {
+    margin-top: .75rem;
+    font-size: max(16px, 1rem);
+    line-height: 1.5;
+  }
+}
+
+/* Keep Copy/Copied readable in every pointer and keyboard state. */
+html.polite-reminder-document[lang="en"] body.polite-reminder-answer-page .copy-button,
+html.polite-reminder-document[lang="en"] body.polite-reminder-answer-page .copy-button:is(:hover, :active, :focus-visible) {
+  color: #18212b !important;
+}
+html.polite-reminder-document[lang="en"] body.polite-reminder-answer-page .copy-button:focus-visible {
+  outline: 3px solid #355428;
+  outline-offset: 3px;
+}
+html.polite-reminder-document[lang="en"] body.polite-reminder-answer-page .polite-reminder-hero-copy .copy-button {
+  background: #afe780;
+  border: 1px solid rgba(107, 161, 69, .24);
+  font-size: max(14px, .95rem);
+}
+html.polite-reminder-document[lang="en"] body.polite-reminder-answer-page .polite-reminder-hero-copy .copy-button:hover {
+  background: #bcf18c;
+}
+html.polite-reminder-document[lang="en"] body.polite-reminder-answer-page .polite-answer-hero .lt-primaryCta {
+  color: #18212b;
+  background: rgba(255, 255, 255, .88);
+  border: 1px solid rgba(15, 23, 42, .1);
+  box-shadow: 0 10px 22px rgba(15, 23, 42, .08);
+}
+html.polite-reminder-document[lang="en"] body.polite-reminder-answer-page .polite-answer-hero .lt-primaryCta:hover {
+  background: #fff;
+}

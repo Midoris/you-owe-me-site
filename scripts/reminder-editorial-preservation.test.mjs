@@ -4,7 +4,7 @@ import {readFileSync} from 'node:fs';
 import {execFileSync} from 'node:child_process';
 import {parseStaticPage} from '../tests/helpers/static-dom.mjs';
 import {renderLocaleHtml} from './sync-site-locales.mjs';
-import {normalizeReviewedReminderAcquisitionSource} from '../tests/helpers/reviewed-language-copy.mjs';
+import {normalizeReviewedReminderHeroSource,normalizeReviewedReminderAcquisitionSource} from '../tests/helpers/reviewed-language-copy.mjs';
 
 const base = '1614fae29abd0b5bfa4a05ae934253fcd458d7fd';
 const file = 'blog/how-to-remind-someone-they-owe-you-money-politely/index.html';
@@ -98,8 +98,9 @@ test('the actual reminder proof action preserves its identity and points to a re
   const currentAttrs=attrs(link);currentAttrs.href=previous.getAttribute('href');assert.deepEqual(currentAttrs,attrs(previous),'same measured action and static event attributes');
   const destination=parseStaticPage(readFileSync(new URL('../'+nowUrl.pathname.slice(1)+'index.html',import.meta.url),'utf8'));assert.equal(destination.querySelectorAll(nowUrl.hash).length,1,'exact proof fragment exists once');
   const prompts=doc.querySelectorAll('[data-post-copy-app-prompt]');assert.equal(prompts.length,1);assert.equal(prompts[0].parentNode,doc.querySelector('[data-reminder-tracking-home]'),'unchanged default home');assert.ok(prompts[0].contains(link));
-  for(const hook of ['.polite-reminder-post-copy__boundary','.polite-reminder-post-copy__price'])assert.equal(prompts[0].querySelector(hook).textContent,original.querySelector('[data-post-copy-app-prompt]').querySelector(hook).textContent,'common no-import/cost boundary unchanged');
+  assert.equal(prompts[0].querySelector('.polite-reminder-post-copy__price').textContent,original.querySelector('[data-post-copy-app-prompt]').querySelector('.polite-reminder-post-copy__price').textContent,'common cost treatment unchanged');
+  const priorApproved=parseStaticPage(normalizeReviewedReminderHeroSource(rawCurrent,file));assert.equal(priorApproved.querySelector('.polite-reminder-post-copy__boundary').textContent,original.querySelector('.polite-reminder-post-copy__boundary').textContent,'narrow inverse retains historical boundary guard');
   const jobs=d=>d.querySelectorAll('.template-card[data-template-id]').map(card=>({attributes:attrs(card),message:attrs(card.querySelector('[data-template]')),visible:card.querySelector('[data-template]').textContent,button:attrs(card.querySelector('[data-copy-template]'))}));
-  assert.deepEqual(jobs(doc),jobs(original),'all eight actual message versions, controls and eligibility remain exact');
+  assert.deepEqual(jobs(priorApproved),jobs(original),'all eight historical message versions remain exact through the reviewed inverse');
   assert.equal(renderLocaleHtml(rawCurrent,'/blog/how-to-remind-someone-they-owe-you-money-politely/','en'),rawCurrent,'raw English renderer idempotence');
 });

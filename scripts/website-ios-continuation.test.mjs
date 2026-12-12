@@ -64,10 +64,19 @@ test("reminder containment requires its unique document class and leaves other a
   assert.match(reminder, /<html lang="en" class="polite-reminder-document">/);
   const rules = [...reminderStyles.replace(/\/\*[\s\S]*?\*\//g, "").matchAll(/([^{}]+)\{([^{}]*)\}/g)]
     .filter(match => match[1].includes("html.polite-reminder-document"));
-  // Six accepted containment/action rules plus31 reminder-only editorial layout rules.
-  assert.equal(rules.length, 37);
+  // 37 accepted rules plus13 tightly scoped hero-copy/contrast rules.
+  assert.equal(rules.length, 50);
   for (const rule of rules) {
-    for (const selector of rule[1].split(",")) assert.ok(selector.trim().startsWith("html.polite-reminder-document"));
+    // A comma within :is() is part of one scoped selector, not a new rule.
+    const selectors = []; let depth = 0, start = 0;
+    for (let index = 0; index < rule[1].length; index++) {
+      const char = rule[1][index];
+      if (char === "(" || char === "[") depth++;
+      if (char === ")" || char === "]") depth--;
+      if (char === "," && depth === 0) { selectors.push(rule[1].slice(start, index)); start = index + 1; }
+    }
+    selectors.push(rule[1].slice(start));
+    for (const selector of selectors) assert.ok(selector.trim().startsWith("html.polite-reminder-document"));
   }
   // Cards follow the available parent width as the reading gutter changes.
   assert.match(reminderStyles, /body\.polite-reminder-answer-page \.lt-finalCta \{\s*width: 100%;\s*max-width: 100%;/);

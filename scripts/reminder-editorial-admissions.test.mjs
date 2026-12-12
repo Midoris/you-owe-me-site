@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {execFileSync} from 'node:child_process';
-import {normalizeReviewedReminderAcquisitionSource,normalizeReviewedFirstRequestAcquisitionSource,normalizeReviewedReminderTimingSource,normalizeReviewedPoliteNoEditorialSource,normalizeReviewedSeoSource, normalizeReviewedReminderEditorialSource, normalizeReviewedAssetHash} from '../tests/helpers/reviewed-language-copy.mjs';
+import {normalizeReviewedReminderHeroSource,normalizeReviewedReminderAcquisitionSource,normalizeReviewedFirstRequestAcquisitionSource,normalizeReviewedReminderTimingSource,normalizeReviewedPoliteNoEditorialSource,normalizeReviewedSeoSource, normalizeReviewedReminderEditorialSource, normalizeReviewedAssetHash} from '../tests/helpers/reviewed-language-copy.mjs';
 
 const read = file => readFileSync(new URL('../' + file, import.meta.url), 'utf8');
 const base = '1614fae29abd0b5bfa4a05ae934253fcd458d7fd';
@@ -17,7 +17,7 @@ const allowed = new Set(['blog/how-to-remind-someone-they-owe-you-money-politely
 test('editorial admissions reverse only unique literal fragments on the reviewed page and controller', () => {
   assert.deepEqual(Object.keys(acquisitionAdmissions),['blog/how-to-remind-someone-they-owe-you-money-politely/index.html']);
   for(const [file,pairs] of Object.entries(acquisitionAdmissions)){
-    const current=read(file),parent=execFileSync('git',['show',acquisitionBase+':'+file],{encoding:'utf8'});let restored=current;
+    const current=normalizeReviewedReminderHeroSource(read(file),file),parent=execFileSync('git',['show',acquisitionBase+':'+file],{encoding:'utf8'});let restored=current;
     for(const [now,before] of pairs){assert.notEqual(now,current);assert.ok(now.length>0);assert.equal(restored.split(now).length,2,file);restored=restored.replace(now,()=>before);}
     assert.equal(restored,parent,file);
     assert.equal(normalizeReviewedReminderAcquisitionSource(current,file),parent,file+': direct parent positive control');
@@ -72,7 +72,7 @@ test('the CSS asset admission accepts only its reviewed blob and keeps other has
 
 test('unreviewed changes inside admitted fragments and duplicate fragments remain observable', () => {
   for(const [file,pairs] of Object.entries(acquisitionAdmissions)){
-    const current=read(file),parent=execFileSync('git',['show',acquisitionBase+':'+file],{encoding:'utf8'}),historicalParent=normalizeReviewedSeoSource(parent,file);
+    const current=normalizeReviewedReminderHeroSource(read(file),file),parent=execFileSync('git',['show',acquisitionBase+':'+file],{encoding:'utf8'}),historicalParent=normalizeReviewedSeoSource(parent,file);
     assert.equal(normalizeReviewedReminderAcquisitionSource(current,file),parent,file+': unmutated positive control');
     assert.equal(normalizeReviewedSeoSource(current,file),historicalParent,file+': full-chain positive control');
     for(const [now] of pairs){

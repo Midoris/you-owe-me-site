@@ -8,7 +8,7 @@ const [html, copyScript, continuation] = await Promise.all([
   read('scripts/repayment-reminder-text-examples.js'),
   read('scripts/polite-reminder-post-copy.js'),
 ]);
-const debtIds = ['friendly-reminder','polite-clear-reminder','after-promised-date','partial-repayment-reminder','firmer-polite-reminder','polite-reminder-template'];
+const debtIds = ['friendly-reminder','polite-clear-reminder','check-payment-sent','after-promised-date','partial-repayment-reminder','firmer-polite-reminder','polite-reminder-template'];
 const giftIds = ['promised-help-check-in','promised-gift-timing'];
 function runtime(options={}) {
   const env=pageRuntime(html,options);env.run(copyScript);env.run(continuation);return env;
@@ -21,7 +21,7 @@ function follows(card,prompt) {
   assert.equal(card.contains(prompt),false);
 }
 
-test('all eight cards copy exactly their displayed template text and only six debt cards receive the same sibling continuation',async()=>{
+test('all nine cards copy exactly their displayed template text and only seven debt cards receive the same sibling continuation',async()=>{
   const authored=pageRuntime(html);
   const typography=text=>text.replace(/[‘’]/g, "'").replace(/[“”]/g, '"').trim();
   for(const id of [...debtIds,...giftIds]) {
@@ -31,7 +31,7 @@ test('all eight cards copy exactly their displayed template text and only six de
     assert.ok(feedback,id+' has feedback beside its own button');assert.equal(feedback.getAttribute('aria-live'),'polite');assert.equal(feedback.hidden,false);
   }
   const env=runtime(), prompt=env.query('[data-post-copy-app-prompt]'), home=env.query('[data-reminder-tracking-home]');
-  assert.equal(env.document.querySelectorAll('.template-card[data-template-id]').length,8);
+  assert.equal(env.document.querySelectorAll('.template-card[data-template-id]').length,9);
   assert.equal(prompt.parentNode,home);
   for(const id of [...debtIds,...giftIds,...debtIds.slice(0,2),...giftIds]) {
     const card=env.query(cardSelector(id)), button=env.query(buttonSelector(id));

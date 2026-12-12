@@ -4,7 +4,7 @@ import {readFileSync} from 'node:fs';
 import {execFileSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
 import {parseStaticPage} from '../tests/helpers/static-dom.mjs';
-import {normalizeReviewedMoneyOwedClaritySource,normalizeReviewedSeoSource} from '../tests/helpers/reviewed-language-copy.mjs';
+import {normalizeReviewedReminderHeroSource,normalizeReviewedMoneyOwedClaritySource,normalizeReviewedSeoSource} from '../tests/helpers/reviewed-language-copy.mjs';
 import {renderLocaleHtml} from './sync-site-locales.mjs';
 const read=file=>readFileSync(new URL('../'+file,import.meta.url),'utf8');
 const base='f1cd0a162780fa00511d71105824dae82890a5fd';
@@ -15,7 +15,7 @@ const admissions=JSON.parse(read('tests/fixtures/money-owed-clarity-reviewed-adm
 test('money-owed clarity inverses remain unique, literal, parent-safe and mutation-sensitive',()=>{
  assert.deepEqual(Object.keys(admissions).sort(),[file,'styles/solution-detail.css','content/content-registry.mjs','sitemap.xml'].sort());
  for(const[file,pairs]of Object.entries(admissions)){
-  const current=read(file),parent=old(file);let restored=current;
+  const current=normalizeReviewedReminderHeroSource(read(file),file),parent=old(file);let restored=current;
   for(const[now,before]of pairs){assert.ok(now.length>0);assert.notEqual(now,current);assert.equal(restored.split(now).length,2,file);restored=restored.replace(now,()=>before);}
   assert.equal(restored,parent,file);assert.equal(normalizeReviewedMoneyOwedClaritySource(current,file),parent,file);assert.equal(normalizeReviewedMoneyOwedClaritySource(parent,file),parent,file+': parent');assert.equal(normalizeReviewedMoneyOwedClaritySource(normalizeReviewedMoneyOwedClaritySource(current,file),file),parent,file+': idempotence');assert.equal(normalizeReviewedMoneyOwedClaritySource(Buffer.from(current),file).toString(),parent,file+': Buffer');assert.equal(normalizeReviewedMoneyOwedClaritySource(current,'unknown/'+file),current,file+': path');assert.equal(normalizeReviewedSeoSource(current,file),normalizeReviewedSeoSource(parent,file),file+': full chain');
   for(const[now]of pairs){for(const position of[0,Math.floor(now.length/2),now.length]){const changed=current.replace(now,()=>now.slice(0,position)+'\nUNREVIEWED CHANGE\n'+now.slice(position));assert.notEqual(normalizeReviewedMoneyOwedClaritySource(changed,file),parent,file);assert.notEqual(normalizeReviewedSeoSource(changed,file),normalizeReviewedSeoSource(parent,file),file);}assert.notEqual(normalizeReviewedMoneyOwedClaritySource(current+now,file),parent,file+': duplicate');}

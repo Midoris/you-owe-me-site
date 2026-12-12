@@ -4,6 +4,7 @@ function readSeoAdmissions(change) {
   return JSON.parse(fs.readFileSync(new URL(`../fixtures/${change}-reviewed-admissions.json`, import.meta.url), "utf8"));
 }
 
+const reminderHeroAdmissions = readSeoAdmissions("reminder-hero");
 const moneyOwedClarityAdmissions = readSeoAdmissions("money-owed-clarity");
 const splitNamesAdmissions = readSeoAdmissions("split-names");
 const homeLedgerAdmissions = readSeoAdmissions("home-ledger");
@@ -57,6 +58,7 @@ const borrowEditorialAdmissions = readSeoAdmissions("borrow-editorial");
 const reminderEditorialAdmissions = readSeoAdmissions("reminder-editorial");
 const splitEditorialAdmissions = readSeoAdmissions("split-editorial");
 const seoAdmissions = [
+  reminderHeroAdmissions,
   moneyOwedClarityAdmissions,
   splitNamesAdmissions,
   homeLedgerAdmissions,
@@ -255,8 +257,23 @@ export function normalizeReviewedReminderAcquisitionSource(source, file) {
   return text === original ? source : bytes ? Buffer.from(text) : text;
 }
 
+// Exact English hero copy placement and distinct payment-check scenario.
+export function normalizeReviewedReminderHeroSource(source, file) {
+  const bytes = Buffer.isBuffer(source);
+  const original = bytes ? source.toString("utf8") : source;
+  let text = original;
+  for (const [current, previous] of reminderHeroAdmissions[file] || []) {
+    const offset = text.indexOf(current);
+    if (offset !== -1 && offset === text.lastIndexOf(current)) {
+      text = text.slice(0, offset) + previous + text.slice(offset + current.length);
+    }
+  }
+  return text === original ? source : bytes ? Buffer.from(text) : text;
+}
+
 // Exact English money-owed meaning, discovery copy and native visual inspection.
 export function normalizeReviewedMoneyOwedClaritySource(source, file) {
+  source = normalizeReviewedReminderHeroSource(source, file);
   const bytes = Buffer.isBuffer(source);
   const original = bytes ? source.toString("utf8") : source;
   let text = original;
