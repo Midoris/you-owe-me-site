@@ -1,3 +1,4 @@
+import {normalizeReviewedPortugueseHomeOpeningSource} from '../tests/helpers/reviewed-language-copy.mjs';
 import {normalizeReviewedPortugueseSplitSource} from '../tests/helpers/reviewed-language-copy.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -23,16 +24,16 @@ test('Portuguese discovery admits only the reviewed base-pt homepage with native
  const nav=d.querySelector('.site-locale-section');assert.equal(nav.querySelectorAll('a').length,8);assert.equal(nav.querySelector('a').getAttribute('href'),'/pt/');
  for(const c of completedCounterparts('/'))assert.ok(read(c.route.slice(1)+'index.html').includes('hreflang="pt" href="https://you-owe-me.com/pt/"'));
  const graph=JSON.parse(page.match(/<script type="application\/ld\+json">([\s\S]+?)<\/script>/)[1])['@graph'];
- assert.equal(graph[0].inLanguage,'pt-BR');assert.equal(graph[1].inLanguage.length,10);assert.equal(graph[2].inLanguage,'en');
+ assert.equal(graph[0].inLanguage,'pt-BR');assert.equal(graph[1].inLanguage.length,12);assert.equal(graph[2].inLanguage,'en');
  assert.equal(localizedRegistryEntries(contentRegistry.filter(p=>!p.locale)).find(p=>p.url==='/pt/').appStoreCpp,'general');
 });
 
 test('Portuguese home preserves active source structure and English fallback destination semantics',()=>{
  const original=parseStaticPage(execFileSync('git',['show',base+':ja/index.html'],{encoding:'utf8'}));
  const sections=doc=>doc.querySelectorAll('section').filter(n=>n.parentNode?.tagName==='article'&&n.parentNode.parentNode?.id==='main').map(n=>n.getAttribute('aria-labelledby'));
- assert.ok(sections(d).length>10);assert.deepEqual(sections(d),sections(original));
+ const historical=parseStaticPage(normalizeReviewedPortugueseHomeOpeningSource(page,'pt/index.html'));assert.ok(sections(historical).length>10);assert.deepEqual(sections(historical),sections(original));
  assert.equal(d.querySelectorAll('.lt-proofGrid article').length,3);assert.equal(d.querySelectorAll('.lt-reviewRail article').length,18);assert.equal(d.querySelectorAll('.lt-faqList article').length,10);
- for(const a of d.querySelectorAll('#main a')){const href=a.getAttribute('href');if(href?.startsWith('/')&&!href.startsWith('/pt/'))assert.ok(a.textContent.includes('(em inglês)'),href);if(href?.includes('apps.apple.com'))assert.equal(href,'https://apps.apple.com/app/id1147058670?pt=117888502&ct=website_cta&mt=8');}
+ for(const a of d.querySelectorAll('#main a')){const href=a.getAttribute('href');if(href?.startsWith('/')&&!href.startsWith('/pt/')&&href!=='/images/pt/home/loan-records.webp')assert.ok(a.textContent.includes('(em inglês)'),href);if(href==='/images/pt/home/loan-records.webp'){assert.equal(a.getAttribute('lang'),'pt-BR');assert.equal(a.getAttribute('aria-label'),'Ampliar a tela de empréstimos');}if(href?.includes('apps.apple.com'))assert.equal(href,'https://apps.apple.com/app/id1147058670?pt=117888502&ct=website_cta&mt=8');}
  const locale=siteLocales.find(l=>l.code==='pt');const fixture='<html lang="pt-BR"><head><link rel="canonical" href="https://you-owe-me.com/pt/" /></head><body><article><a href="/">Início (em inglês)</a><a href="/tools/split-expense-calculator/">Dividir (em inglês)</a></article><div id="copyright"><ul></ul></div></body></html>';
  const rendered=renderLocaleHtml(fixture,'/','pt');assert.ok(rendered.includes('href="/pt/">Início</a>'));assert.ok(rendered.includes('href="/pt/ferramentas/calculadora-dividir-despesas/">Dividir</a>'));
  assert.equal(locale.documentLanguage,'pt-BR');assert.doesNotMatch(page,/homepage-interactive-story-backup|loan-import-entry\.mjs|EN_AppStore/);

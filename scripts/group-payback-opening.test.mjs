@@ -6,7 +6,7 @@ import {createRequire} from 'node:module';
 import {parseStaticPage} from '../tests/helpers/static-dom.mjs';
 import {pageRuntime} from '../tests/helpers/additional-page-runtime.mjs';
 import {assertExactReviewedInverses} from '../tests/helpers/exact-reviewed-inverses.mjs';
-import {normalizeReviewedGroupPaybackOpeningSource,normalizeReviewedSeoSource} from '../tests/helpers/reviewed-language-copy.mjs';
+import {normalizeReviewedPortugueseHomeOpeningSource,normalizeReviewedGroupPaybackOpeningSource,normalizeReviewedSeoSource} from '../tests/helpers/reviewed-language-copy.mjs';
 import {contentRegistry} from '../content/content-registry.mjs';
 const base='550e9aa7181edec1355fa2b1662527a1200381a4',file='tools/group-payback-calculator/index.html',cssFile='styles/group-payback-calculator.css',jsFile='scripts/group-payback-calculator.js';
 const read=f=>readFileSync(new URL('../'+f,import.meta.url),'utf8'),old=f=>execFileSync('git',['show',base+':'+f],{encoding:'utf8',maxBuffer:10*1024*1024});
@@ -81,7 +81,7 @@ test('Clipboard getter/API/fallback failures run one fallback, preserve real lab
 });
 
 
-test('group payback opening restores five raw parent sources through unique proper inverses, real mutations, duplicates and complete historical chains',()=>assertExactReviewedInverses({files:[file,cssFile,jsFile,'content/content-registry.mjs','sitemap.xml'],admissions:JSON.parse(read('tests/fixtures/group-payback-opening-reviewed-admissions.json')),readSource:read,readBase:old,normalize:normalizeReviewedGroupPaybackOpeningSource,normalizeAll:normalizeReviewedSeoSource}));
+test('group payback opening restores five raw parent sources through unique proper inverses, real mutations, duplicates and complete historical chains',()=>assertExactReviewedInverses({files:[file,cssFile,jsFile,'content/content-registry.mjs','sitemap.xml'],admissions:JSON.parse(read('tests/fixtures/group-payback-opening-reviewed-admissions.json')),readSource:read,readBase:old,normalize:normalizeReviewedGroupPaybackOpeningSource,normalizeAll:normalizeReviewedSeoSource,prepareCurrent:normalizeReviewedPortugueseHomeOpeningSource}));
 
 test('unchanged blur never destroys a row Copy between pointerdown and click, while actual changes still invalidate stale output',async()=>{
  const e=runtime();await threePeople(e);const input=e.field(1,'paid-back');e.editPerson(1,'paid-back','15');e.connectAll();const id=e.row(1).getAttribute('data-person-id'),button=e.query('[data-row-copy="'+id+'"]');assert.ok(e.document.contains(button));input.dispatchEvent({type:'change'});assert.equal(e.query('[data-row-copy="'+id+'"]'),button,'same connected native click target');await e.click('[data-row-copy="'+id+'"]');assert.match(e.copied.at(-1),/Maya.*15.00.*15.00/);assert.equal(e.events.at(-1).detail.template_id,'row_update');

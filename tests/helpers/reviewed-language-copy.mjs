@@ -6,6 +6,7 @@ function readSeoAdmissions(change) {
   return JSON.parse(fs.readFileSync(new URL(`../fixtures/${change}-reviewed-admissions.json`, import.meta.url), "utf8"));
 }
 
+const portugueseHomeOpeningAdmissions = readSeoAdmissions("portuguese-home-opening");
 const groupPaybackOpeningAdmissions = readSeoAdmissions("group-payback-opening");
 const featuresSyncCorrectionAdmissions = readSeoAdmissions("features-sync-correction");
 const sharedExpenseOpeningAdmissions = readSeoAdmissions("shared-expense-opening");
@@ -89,6 +90,7 @@ const borrowEditorialAdmissions = readSeoAdmissions("borrow-editorial");
 const reminderEditorialAdmissions = readSeoAdmissions("reminder-editorial");
 const splitEditorialAdmissions = readSeoAdmissions("split-editorial");
 const seoAdmissions = [
+  portugueseHomeOpeningAdmissions,
   groupPaybackOpeningAdmissions,
   featuresSyncCorrectionAdmissions,
   sharedExpenseOpeningAdmissions,
@@ -317,8 +319,23 @@ export function normalizeReviewedReminderAcquisitionSource(source, file) {
   return text === original ? source : bytes ? Buffer.from(text) : text;
 }
 
+// Exact Portuguese home opening, loan example and current app-language facts.
+export function normalizeReviewedPortugueseHomeOpeningSource(source, file) {
+  const bytes = Buffer.isBuffer(source);
+  const original = bytes ? source.toString("utf8") : source;
+  let text = original;
+  for (const [current, previous] of portugueseHomeOpeningAdmissions[file] || []) {
+    const offset = text.indexOf(current);
+    if (offset !== -1 && offset === text.lastIndexOf(current)) {
+      text = text.slice(0, offset) + previous + text.slice(offset + current.length);
+    }
+  }
+  return text === original ? source : bytes ? Buffer.from(text) : text;
+}
+
 // Exact one-cost group payback opening, safe recipients and opt-in example.
 export function normalizeReviewedGroupPaybackOpeningSource(source, file) {
+  source = normalizeReviewedPortugueseHomeOpeningSource(source, file);
   const bytes = Buffer.isBuffer(source);
   const original = bytes ? source.toString("utf8") : source;
   let text = original;

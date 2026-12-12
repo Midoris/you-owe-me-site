@@ -52,3 +52,88 @@ html[lang="pt-BR"] .site-language-switch a { white-space: nowrap; }
 }
 html[lang="pt-BR"] #main .pt-money { white-space: nowrap; }
 html[lang="pt-BR"] #homepage-hero-title .pt-hero-connector { white-space: nowrap; }
+/* Portuguese home: one person, actual payments and the remaining balance. */
+html[lang="pt-BR"]:has(> body.homepage-page) { min-width: 0; }
+html[lang="pt-BR"] body.homepage-page { min-width: 0; overflow-x: visible; }
+html[lang="pt-BR"] body.homepage-page #wrapper, html[lang="pt-BR"] body.homepage-page #main, html[lang="pt-BR"] body.homepage-page #main > article.post.featured { min-width: 0; width: 100% !important; max-width: 100% !important; overflow: visible !important; }
+html[lang="pt-BR"] body.homepage-page #main > article.post.featured { padding-top: 0 !important; }
+html[lang="pt-BR"] body.homepage-page #main > .pt-home-opening { width: min(1040px,calc(100% - 6.75rem)); max-width: 1040px; min-width: 0; margin-inline: auto; padding: 1rem 0 0 !important; }
+html[lang="pt-BR"] body.homepage-page #main .pt-home-opening .lt-hero { position: relative; width: 100% !important; max-width: none !important; height: auto !important; min-height: 0 !important; margin: 0 !important; padding: 1rem 0 !important; grid-template-columns: minmax(0,1fr); align-items: start; gap: 1.2rem; }
+html[lang="pt-BR"] body.homepage-page #main .lt-heroCopy { width: 100%; max-width: 42rem; min-width: 0; align-self: start; }
+html[lang="pt-BR"] body.homepage-page #main .pt-home-opening header.major { width: 100% !important; max-width: none !important; margin: .4rem 0 .65rem !important; }
+html[lang="pt-BR"] body.homepage-page #main #homepage-hero-title { width: auto !important; max-width: none !important; font-size: clamp(2rem,4.2vw,3.2rem); line-height: 1.12; text-wrap: balance; margin: 0; }
+html[lang="pt-BR"] body.homepage-page #main .lt-hero .lt-eyebrow { text-transform: none; letter-spacing: normal; font-size: 15px; line-height: 1.6; margin: 0; }
+html[lang="pt-BR"] body.homepage-page #main .lt-heroLead { max-width: 42rem !important; margin: 0 0 .7rem !important; font-size: 18px; line-height: 1.7; }
+html[lang="pt-BR"] body.homepage-page #main .homepage-hero-participation { margin: .65rem 0 !important; font-size: 16px; line-height: 1.7; text-wrap: balance; }
+html[lang="pt-BR"] body.homepage-page #main .homepage-hero-pricing { display: none !important; }
+html[lang="pt-BR"] body.homepage-page #main .lt-heroCtas { min-height: 59px; margin: .7rem 0 0; padding: 0; align-items: center; }
+html[lang="pt-BR"] body.homepage-page #main .lt-appStoreBtn { display: inline-block; width: 174px; max-width: 100%; min-height: 58px; height: auto; padding: 0; border: 0; background: transparent; box-shadow: none; line-height: 0; }
+html[lang="pt-BR"] body.homepage-page #main .lt-appStoreBtn img { display: block; width: 100%; height: auto; }
+html[lang="pt-BR"] body.homepage-page #main .homepage-iphone-handoff { width: 240px; max-width: 100%; min-width: 0; margin: 0; padding: .9rem; align-self: start; }
+html[lang="pt-BR"] body.homepage-page #main .homepage-iphone-handoff .iphone-handoff__visible-layout { display: grid; grid-template-columns: minmax(0,1fr); justify-items: center; gap: .65rem; }
+html[lang="pt-BR"] body.homepage-page #main .homepage-iphone-handoff .iphone-handoff__qr { width: 176px; min-width: 176px; max-width: 176px; height: 176px; grid-column: 1; grid-row: 1; justify-self: center; }
+html[lang="pt-BR"] body.homepage-page #main .homepage-iphone-handoff .iphone-handoff__visible-copy { min-width: 0; grid-column: 1; grid-row: 2; }
+html[lang="pt-BR"] body.homepage-page #main .homepage-iphone-handoff h2 { font-size: 18px; line-height: 1.5; margin: 0 0 .4rem; }
+html[lang="pt-BR"] body.homepage-page #main .homepage-iphone-handoff p { margin: 0 0 .5rem; font-size: 15px; line-height: 1.6; }
+html[lang="pt-BR"] body.homepage-page #main .homepage-iphone-handoff .iphone-handoff__fallback { display: inline-block; min-height: 44px; padding: .65rem 0; line-height: 1.5; text-wrap: balance; color: #18212b !important; text-decoration: underline; text-underline-offset: .2em; }
+html[lang="pt-BR"] body.homepage-page #main .pt-home-opening #money-story { width: 100%; margin: .7rem auto 1.5rem !important; padding: 0 !important; min-height: 0 !important; height: auto !important; }
+html[lang="pt-BR"] body.homepage-page #main #money-story .homepage-balance-example__card { box-sizing: border-box; width: 100%; max-width: 620px; margin-inline: auto; padding: 1.1rem; }
+html[lang="pt-BR"] body.homepage-page #main #money-story :is(.homepage-balance-example__period,.homepage-balance-example__person,.homepage-balance-example__totals) { font-size: 15px !important; line-height: 1.7; color: #52616c; margin-block: .5rem !important; }
+html[lang="pt-BR"] body.homepage-page #main #money-story .homepage-balance-example__amount { font-size: clamp(42px,12vw,64px) !important; line-height: 1.12 !important; margin-block: .5rem !important; }
+html[lang="pt-BR"] body.homepage-page #main .lt-definitionPanel { min-width: 0; width: 100%; margin: 0 0 1.3rem !important; padding: 1.2rem; text-align: start; }
+html[lang="pt-BR"] body.homepage-page #main .lt-definitionPanel h2 { font-size: clamp(1.5rem,3vw,2rem); line-height: 1.4; margin-bottom: .7rem; }
+html[lang="pt-BR"] body.homepage-page #main .lt-definitionPanel p { max-width: 70ch; font-size: 16px; line-height: 1.8; }
+html[lang="pt-BR"] body.homepage-page #main .homepage-basics-steps { padding-left: 1.25rem; margin: .8rem 0 1.1rem; }
+html[lang="pt-BR"] body.homepage-page #main .homepage-basics-steps li { font-size: 16px; line-height: 1.8; margin-bottom: .55rem; }
+html[lang="pt-BR"] body.homepage-page #main .homepage-basics-steps strong { display: block; }
+html[lang="pt-BR"] body.homepage-page #main .pt-definition-links { display: flex; flex-wrap: wrap; gap: .25rem 1rem; margin: .7rem 0; }
+html[lang="pt-BR"] body.homepage-page #main .pt-definition-links a { display: inline-flex; align-items: center; min-height: 44px; font-size: 16px; color: #18212b; text-decoration: underline; text-underline-offset: .2em; }
+html[lang="pt-BR"] body.homepage-page #main > .pt-guides-title { width: min(1040px,calc(100% - 6.75rem)); max-width: 1040px; margin: 1.3rem auto .7rem; font-size: 1.4rem; line-height: 1.5; text-align: start; }
+html[lang="pt-BR"] body.homepage-page #main .site-locale-section { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: .2rem 1rem; padding: 0; margin: 0 auto 1.7rem; width: min(1040px,calc(100% - 6.75rem)); max-width: 1040px; }
+html[lang="pt-BR"] body.homepage-page #main .site-locale-section a { display: block; min-height: 44px; min-width: 0; padding: .65rem 0; margin: 0; font-size: 15px; line-height: 1.65; border: 0; border-bottom: 1px solid rgba(15,23,42,.15); }
+html[lang="pt-BR"] body.homepage-page #main .lt-reviewRail { max-width: 100%; }
+html[lang="pt-BR"] body.homepage-page #main :is(.lt-faqSection p a,.pt-definition-links a) { text-decoration: underline; text-underline-offset: .2em; border-bottom: 0; }
+html[lang="pt-BR"] body.homepage-page #main :is(a,button,summary):is(:hover,:active,:focus-visible) { color: #18212b !important; }
+html[lang="pt-BR"] body.homepage-page #main :is(a,button,summary,[tabindex]):focus-visible { outline: 3px solid #355428 !important; outline-offset: 4px; }
+html[lang="pt-BR"] body.homepage-page #main :is([id],.site-locale-section) { scroll-margin-top: 4.5rem; }
+html[lang="pt-BR"] body.homepage-page #main [hidden] { display: none !important; }
+@media (min-width: 768px) and (hover: hover) and (pointer: fine) and (scripting: enabled) {
+ html[lang="pt-BR"] body.homepage-page #main .pt-home-opening .lt-hero { display: grid; grid-template-columns: minmax(0,1fr) 240px; gap: 1.5rem; min-height: 385px !important; }
+ html[lang="pt-BR"] body.homepage-page #main .lt-heroCtas { position: absolute; top: 1rem; right: 0; width: 240px; margin: 0; justify-content: center; }
+ html[lang="pt-BR"] body.homepage-page #main .lt-hero:has(.iphone-handoff__qr[hidden]) .lt-heroCtas,
+ html[lang="pt-BR"] body.homepage-page #main .lt-hero:has(> .homepage-iphone-handoff:not([hidden])):has(#homepage-primary-download:not([hidden]):focus) .lt-heroCtas { position: static; width: auto; margin: .7rem 0; justify-content: flex-start; }
+ html[lang="pt-BR"] body.homepage-page #main .lt-heroCtas:has(> #homepage-primary-download[hidden]) { min-height: 0; height: 0; margin: 0; padding: 0; }
+ html[lang="pt-BR"] body.homepage-page #main .homepage-iphone-handoff { grid-column: 2; grid-row: 1; }
+}
+@media (max-width: 980px) {
+ html[lang="pt-BR"] body.homepage-page #main > .pt-home-opening { width: calc(100% - 3rem); padding-top: 3rem !important; }
+ html[lang="pt-BR"] body.homepage-page #main > .pt-guides-title, html[lang="pt-BR"] body.homepage-page #main .site-locale-section { width: calc(100% - 3rem); }
+ html[lang="pt-BR"] body.homepage-page #main .site-locale-section { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+@media (min-width: 768px) and (max-width: 980px) and (hover: hover) and (pointer: fine) and (scripting: enabled) {
+ html[lang="pt-BR"] body.homepage-page #main .pt-home-opening .lt-hero { min-height: 425px !important; }
+}
+@media (max-width: 767px) {
+ html[lang="pt-BR"] body.homepage-page #main .homepage-iphone-handoff:not([hidden]):focus-within { display: block !important; }
+}
+@media (max-width: 736px) {
+ html[lang="pt-BR"] body.homepage-page #main > .pt-home-opening, html[lang="pt-BR"] body.homepage-page #main > .pt-guides-title { width: calc(100% - 2.1rem) !important; margin-inline: auto !important; }
+ html[lang="pt-BR"] body.homepage-page #main > article.post.featured > * { width: calc(100% - 2.1rem) !important; max-width: calc(100% - 2.1rem) !important; margin-inline: auto; }
+ html[lang="pt-BR"] body.homepage-page #main .lt-reviewRail { width: 100%; max-width: 100%; margin-left: 0; margin-right: 0; }
+ html[lang="pt-BR"] body.homepage-page #main :is(h1,h2,h3,p,li,a) { max-width: 100%; }
+ html[lang="pt-BR"] body.homepage-page #main :is(.lt-heroLead,.lt-heroProofList,.lt-sectionHeader,.lt-sectionHeader p,.lt-situationCard h3,.lt-situationCard p,.lt-card h3,.lt-card p,.lt-faqList h3,.lt-faqList p) { max-width: 100% !important; }
+ html[lang="pt-BR"] body.homepage-page #main .lt-heroLead { font-size: 16px; line-height: 1.75; }
+}
+
+html[lang="pt-BR"] body.homepage-page #main :is(#homepage-hero-title,.lt-definitionPanel h2,#pt-guides-title) { text-transform: none !important; letter-spacing: normal !important; }
+html[lang="pt-BR"] body.homepage-page #main .lt-definitionPanel > p { text-align: left !important; }
+html[lang="pt-BR"] body.homepage-page #main > .pt-home-opening, html[lang="pt-BR"] body.homepage-page #main > #pt-guides-title { width: min(1040px,calc(100% - 6.75rem)) !important; max-width: 1040px !important; margin-inline: auto !important; }
+html[lang="pt-BR"] body.homepage-page #main .homepage-balance-example__totals { text-wrap: balance; }
+html[lang="pt-BR"] body.homepage-page #main .pt-screen-link { display: block; width: fit-content; max-width: 100%; border: 0; margin-inline: auto; color: #18212b; }
+html[lang="pt-BR"] body.homepage-page #main .pt-screen-link .pt-screen-caption { text-decoration: underline; text-underline-offset: .2em; min-height: 44px; display: flex; align-items: center; justify-content: center; }
+@media (max-width: 980px) {
+ html[lang="pt-BR"] body.homepage-page #main > .pt-home-opening, html[lang="pt-BR"] body.homepage-page #main > #pt-guides-title { width: calc(100% - 3rem) !important; }
+}
+@media (max-width: 736px) {
+ html[lang="pt-BR"] body.homepage-page #main > .pt-home-opening, html[lang="pt-BR"] body.homepage-page #main > #pt-guides-title { width: calc(100% - 2.1rem) !important; }
+}

@@ -422,7 +422,7 @@ export const portuguesePages = [
     "en": "/",
     "pt": "/pt/",
     "title": "Dinheiro emprestado e valores a receber",
-    "updated": "2026-11-05",
+    "updated": "2026-12-12",
     "complete": true,
     "registry": {
       "primaryAudience": "Quem quer organizar o dinheiro emprestado, as despesas que pagou para outras pessoas e os valores que precisa devolver.",
