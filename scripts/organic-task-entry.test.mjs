@@ -247,10 +247,10 @@ test("only explicit continuation uploads, rejects stale replies and restores edi
   assert.match(stale.query("[data-transfer-status]").textContent, /split is still here/);
 });
 
-test("three article messages are selectable before the image, with matching templates and one shared controller", () => {
+test("four article messages are selectable before the image, with matching templates and one shared controller", () => {
   const document = parseStaticPage(articlePage);
   const cards = document.querySelectorAll(".template-card");
-  assert.equal(cards.length, 3);
+  assert.equal(cards.length, 4);
   assert.equal(document.querySelectorAll("[data-copy-status]").length, 1);
   assert.equal((articlePage.match(/src="\/scripts\/repayment-reminder-text-examples.js\?v=editorial20261130-7"/g) || []).length, 1);
   assert.doesNotMatch(articlePage, /polite-reminder-post-copy.js|data-post-copy-app-prompt|repayment-customizer|data-filter=/);
@@ -265,18 +265,19 @@ test("three article messages are selectable before the image, with matching temp
   assert.match(articlePage, /"datePublished": "2026-02-16"/);
 });
 
-test("all three article copies emit only existing fixed metadata and leave app actions in place", async () => {
+test("all four article copies emit only existing fixed metadata and leave app actions in place", async () => {
   const env = runtime(articlePage);
   const app = env.query('[data-track-location="blog_article_end_cta"]');
   const parent = app.parentNode;
   const messages = env.document.querySelectorAll(".template-card__message").map(n => n.textContent);
+  const labels = env.document.querySelectorAll("[data-copy-template]").map(n => n.textContent);
   vm.runInContext(copyScript, env.context);
   for (const button of env.document.querySelectorAll("[data-copy-template]")) {
     button.dispatchEvent({ type: "click" }); await flush();
     assert.equal(button.textContent, "Copied");
   }
   assert.deepEqual(env.copied, messages);
-  assert.equal(env.events.length, 3);
+  assert.equal(env.events.length, 4);
   for (const [index, event] of env.events.entries()) {
     assert.equal(event.type, "youoweme:tool-template-copy");
     assert.deepEqual(Object.keys(event.detail).sort(), ["category", "page", "template_id", "tone"]);
@@ -289,7 +290,7 @@ test("all three article copies emit only existing fixed metadata and leave app a
   assert.deepEqual(env.navigations, []);
   assert.deepEqual(env.fetches, []);
   env.timers.forEach(callback => callback());
-  assert.ok(env.document.querySelectorAll("[data-copy-template]").every(n => n.textContent === "Copy message"));
+  assert.deepEqual(env.document.querySelectorAll("[data-copy-template]").map(n => n.textContent), labels);
 });
 
 test("article clipboard denial falls back; complete failure reports manual copying without a success event", async () => {

@@ -10,15 +10,16 @@ const [html,copy,analytics]=await Promise.all([
   'scripts/repayment-reminder-text-examples.js','scripts/analytics.js',
 ].map(path=>readFile(new URL(path,root),'utf8')));
 const messages={
+  'first-request-dinner-example':'Hey Alex, your share of Saturday’s dinner was $45. Could you send it by Friday, or let me know another date that works?',
   'first-request-shared-expense':'Hey [Name], your share of [what it was for] is [amount]. Could you send it by [date]? If that timing is difficult, please let me know what would work.',
   'first-request-loan-no-date':'Hi [Name], could we agree on a date for paying back the [amount] I lent you? Would [date] work for you?',
   'first-request-difficult-timing':'Hi [Name], I understand paying back the [amount] now is difficult. Could we talk by [date] and agree on what you can pay first and when?',
 };
 const store='https://apps.apple.com/us/app/loan-tracker-you-owe-me/id1147058670?ppid=0ad25f49-9026-4d8b-99ea-9581a98702db&pt=117888502&ct=website_cta&mt=8';
 
-test('all three first requests remain exact usable static messages with local feedback and no-JS manual copy',()=>{
+test('three original first requests and one dinner example remain exact usable static messages with local feedback and no-JS manual copy',()=>{
   const env=pageRuntime(html);
-  assert.equal(env.document.querySelectorAll('[data-copy-template]').length,3);
+  assert.equal(env.document.querySelectorAll('[data-copy-template]').length,4);
   assert.equal(env.document.querySelectorAll('input, select, textarea, form').length,0);
   for(const [id,expected]of Object.entries(messages)){
     const card=env.query(`[data-template-id="${id}"]`),quote=card.querySelector('.template-card__message');
@@ -31,7 +32,7 @@ test('all three first requests remain exact usable static messages with local fe
   assert.match(noJS,/display:\s*none/);assert.match(noJS,/select.*copy.*manual/i);
 });
 
-test('three requests copy only their exact message, preserve focus/labels and emit static success-only metadata',async()=>{
+test('four requests copy only their exact message, preserve focus/labels and emit static success-only metadata',async()=>{
   for(const options of [{},{clipboardFails:true},{clipboardFails:true,fallbackFails:true}]){
     const env=pageRuntime(html,options);env.run(copy);
     for(const [id,expected]of Object.entries(messages)){

@@ -337,3 +337,84 @@ html.first-request-editorial-document[lang="en"] body.first-request-page #main .
     width: 200px;
   }
 }
+
+/* English first text: one highlighted answer, without nested card chrome. */
+html.first-request-editorial-document[lang="en"] body.first-request-page #main .first-request-dinner-example {
+  display: block;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+html.first-request-editorial-document[lang="en"] body.first-request-page #main .first-request-dinner-example .template-card__message {
+  margin: .7rem 0;
+  padding: .7rem .85rem;
+  font-size: max(16px, 1rem);
+  line-height: 1.45;
+  user-select: text;
+}
+html.first-request-editorial-document[lang="en"] body.first-request-page #main .first-request-example-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .4rem .8rem;
+}
+html.first-request-editorial-document[lang="en"] body.first-request-page #main .first-request-example-actions p {
+  flex: 1 1 145px;
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.4;
+}
+html.first-request-editorial-document[lang="en"] body.first-request-page #main .first-request-dinner-example .copy-button {
+  width: 9rem;
+  min-width: 130px;
+  max-width: 100%;
+  min-height: 44px;
+  padding: .55rem 1rem;
+  background: #afe780;
+  font-size: max(14px, .95rem);
+}
+html.first-request-editorial-document[lang="en"] body.first-request-page #main .copy-button,
+html.first-request-editorial-document[lang="en"] body.first-request-page #main .copy-button:is(:hover, :active, :focus-visible) {
+  color: #18212b !important;
+}
+html.first-request-editorial-document[lang="en"] body.first-request-page #main .copy-button:focus-visible {
+  outline: 3px solid #355428 !important;
+  outline-offset: 3px;
+}
+html.first-request-editorial-document[lang="en"] body.first-request-page #main .first-request-dinner-example .first-request-copy-feedback {
+  min-height: 1.4em;
+  margin: .25rem 0 0;
+  font-size: 14px;
+  line-height: 1.4;
+}
+html.first-request-editorial-document[lang="en"] body.first-request-page .first-request-continuation__copy > .lt-appStoreBtn {
+  height: auto;
+}
+html.first-request-editorial-document[lang="en"] body.first-request-page .first-request-iphone-handoff .iphone-handoff__fallback {
+  border: 0;
+  border-bottom: 0 !important;
+  text-decoration: underline;
+  min-height: 44px;
+}
+html.first-request-editorial-document[lang="en"] body.first-request-page .first-request-continuation__copy > .lt-appStoreBtn img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+@media (max-width: 736px) {
+  html.first-request-editorial-document[lang="en"] body.first-request-page #main .lt-callout {
+    padding: 1rem;
+  }
+  html.first-request-editorial-document[lang="en"] body.first-request-page #main .lt-callout > h2 {
+    margin-top: 0;
+    margin-bottom: .55rem;
+    font-size: 1.2rem;
+  }
+  html.first-request-editorial-document[lang="en"] body.first-request-page #main .lt-callout > p {
+    margin-bottom: .55rem;
+    font-size: 16px;
+    line-height: 1.45;
+  }
+}

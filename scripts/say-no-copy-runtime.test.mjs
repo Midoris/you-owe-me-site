@@ -11,7 +11,7 @@ const eventName = 'youoweme:tool-template-copy';
 const consumers = [
   [route,17,'polite_no_answer'],
   ['tools/repayment-reminder-text-examples/index.html',23,'repayment_reminder_text_examples'],
-  ['blog/how-to-ask-someone-to-pay-you-back-without-being-rude/index.html',3,'blog_how_to_ask_someone_to_pay_you_back_without_being_rude'],
+  ['blog/how-to-ask-someone-to-pay-you-back-without-being-rude/index.html',4,'blog_how_to_ask_someone_to_pay_you_back_without_being_rude'],
   ['blog/how-to-remind-a-group-to-pay-you-back-without-spamming-everyone/index.html',8,'group_payback_reminder_workflow'],
   ['blog/how-to-remind-someone-they-owe-you-money-politely/index.html',9,'blog_how_to_remind_someone_they_owe_you_money_politely'],
   ['blog/how-do-you-confront-someone-who-owes-you-money-without-ruining-the-relationship/index.html',8,'confront_money_answer'],
@@ -27,7 +27,7 @@ const timers = env => {for(const timer of env.timers.splice(0))timer();};
 const flush = async () => {for(let i=0;i<12;i++)await Promise.resolve();};
 const typography = text => text.replace(/[‘’]/g,"'").replace(/[“”]/g,'"').trim();
 
-test('all 95 authored jobs on the 12 shared consumers copy exact displayed text and reset after rapid repeat',async()=>{
+test('all 96 authored jobs on the 12 shared consumers copy exact displayed text and reset after rapid repeat',async()=>{
   let count=0;
   for(const [file,expectedCount,page] of consumers){
     const source=await read(file);assert.match(source,/scripts\/repayment-reminder-text-examples\.js/);
@@ -47,7 +47,7 @@ test('all 95 authored jobs on the 12 shared consumers copy exact displayed text 
     assert.equal(env.events.length,expectedCount*2);
     assert.equal(env.document.querySelectorAll('textarea').length,env.document.querySelectorAll('.repayment-customizer textarea').length);
   }
-  assert.equal(count,95);
+  assert.equal(count,96);
 });
 
 test('all 17 refusal messages have usable static text and copy success/failure feedback at their own card',async()=>{
