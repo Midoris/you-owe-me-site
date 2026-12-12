@@ -1102,3 +1102,8 @@ body.features-page .features-main-handoff .iphone-handoff__visible-layout:has(.i
 @media (min-width: 981px) and (max-width: 1150px) {
   body.features-page .features-task-jumps { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
+
+/* Balance Sync actions: readable feedback and keyboard targets. */
+body.features-page #main #balance-sync .lt-ctaRow a { min-height: 44px; height: auto; color: #18212b !important; }
+body.features-page #main #balance-sync .lt-ctaRow a:is(:hover, :active, :focus-visible) { color: #18212b !important; }
+body.features-page #main #balance-sync .lt-ctaRow a:focus-visible { outline: 3px solid #355428; outline-offset: 4px; }

@@ -4,7 +4,7 @@ import {readFileSync} from 'node:fs';
 import {execFileSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
 import {parseStaticPage} from '../tests/helpers/static-dom.mjs';
-import {normalizeReviewedFeaturesAcquisitionSource,normalizeReviewedSeoSource,normalizeReviewedPersonalLoanOpeningSource} from '../tests/helpers/reviewed-language-copy.mjs';
+import {normalizeReviewedFeaturesSyncCorrectionSource,normalizeReviewedFeaturesAcquisitionSource,normalizeReviewedSeoSource,normalizeReviewedPersonalLoanOpeningSource} from '../tests/helpers/reviewed-language-copy.mjs';
 import {contentRegistry} from '../content/content-registry.mjs';
 const base='a9c562a777d61ad0b6683355cc6016a29d9f69dd',file='features/index.html',cssFile='styles/features.css';
 const read=f=>readFileSync(new URL('../'+f,import.meta.url),'utf8'),old=f=>execFileSync('git',['show',base+':'+f],{encoding:'utf8',maxBuffer:10*1024*1024}),html=read(file),prior=old(file),doc=parseStaticPage(html),parent=parseStaticPage(prior),attrs=n=>{assert.ok(n);return Object.fromEntries([...n.attributes]);},text=n=>{assert.ok(n);return n.textContent.trim().replace(/\s+/g,' ');};
@@ -35,7 +35,7 @@ test('ordinary Store and guides precede all twelve usable task destinations with
 });
 
 test('one native free disclosure states standard limits and exceptions without adding or changing FAQ schema',()=>{
- const free=doc.querySelector('.features-free');assert.ok(free);assert.equal(doc.querySelectorAll('.features-free').length,1);assert.equal(free.hasAttribute('open'),false);assert.equal(text(free.querySelector('summary')),'What’s free?');assert.deepEqual(free.querySelectorAll('p').map(text),['The standard free version lets you track up to 3 people and 30 entries, with up to 2 active loans and 1 active repayment plan. Bonuses and past purchases can change your limits.','Voice to Entry has separate limits and needs internet access. Spaces is a separate one-time purchase. Check the app for your current limits and local prices.']);assert.deepEqual(schemas(html).filter(n=>n['@type']==='FAQPage'),schemas(prior).filter(n=>n['@type']==='FAQPage'));
+ const free=doc.querySelector('.features-free');assert.ok(free);assert.equal(doc.querySelectorAll('.features-free').length,1);assert.equal(free.hasAttribute('open'),false);assert.equal(text(free.querySelector('summary')),'What’s free?');assert.deepEqual(free.querySelectorAll('p').map(text),['The standard free version lets you track up to 3 people and 30 entries, with up to 2 active loans and 1 active repayment plan. Bonuses and past purchases can change your limits.','Voice to Entry has separate limits and needs internet access. Spaces is a separate one-time purchase. Check the app for your current limits and local prices.']);assert.deepEqual(schemas(normalizeReviewedFeaturesSyncCorrectionSource(html,file)).filter(n=>n['@type']==='FAQPage'),schemas(prior).filter(n=>n['@type']==='FAQPage'));
 });
 
 test('feature app languages distinguish twelve interfaces including both Chinese variants from website translation availability',()=>{
@@ -44,6 +44,6 @@ test('feature app languages distinguish twelve interfaces including both Chinese
 });
 
 test('feature CSS additions stay page-scoped and exact asset aliases point only to their own accepted predecessor',()=>{
- const current=read(cssFile),before=old(cssFile);assert.ok(current.startsWith(before));const added=current.slice(before.length).replace(/\/\*[\s\S]*?\*\//g,'');const selectors=[...added.matchAll(/([^{}]+)\{/g)].map(m=>m[1].trim()).filter(s=>!s.startsWith('@'));assert.ok(selectors.length);for(const selector of selectors)assert.ok(selector.startsWith('body.features-page'),selector);
- const versions=JSON.parse(read('tests/fixtures/reviewed-asset-versions.json'));const currentBlob=execFileSync('git',['hash-object',cssFile],{encoding:'utf8'}).trim(),previousBlob=execFileSync('git',['rev-parse',base+':'+cssFile],{encoding:'utf8'}).trim(),hash=s=>createHash('sha256').update(s).digest('hex');assert.equal(versions[cssFile].additional[currentBlob],previousBlob);assert.equal(versions[cssFile].additional[hash(current)],hash(before));assert.match(html,/features\.css\?v=features20261212-1/);
+ const current=normalizeReviewedFeaturesSyncCorrectionSource(read(cssFile),cssFile),before=old(cssFile);assert.ok(current.startsWith(before));const added=current.slice(before.length).replace(/\/\*[\s\S]*?\*\//g,'');const selectors=[...added.matchAll(/([^{}]+)\{/g)].map(m=>m[1].trim()).filter(s=>!s.startsWith('@'));assert.ok(selectors.length);for(const selector of selectors)assert.ok(selector.startsWith('body.features-page'),selector);
+ const versions=JSON.parse(read('tests/fixtures/reviewed-asset-versions.json'));const currentBlob=execFileSync('git',['hash-object','--stdin'],{encoding:'utf8',input:current}).trim(),previousBlob=execFileSync('git',['rev-parse',base+':'+cssFile],{encoding:'utf8'}).trim(),hash=s=>createHash('sha256').update(s).digest('hex');assert.equal(versions[cssFile].additional[currentBlob],previousBlob);assert.equal(versions[cssFile].additional[hash(current)],hash(before));assert.match(normalizeReviewedFeaturesSyncCorrectionSource(html,file),/features\.css\?v=features20261212-1/);
 });

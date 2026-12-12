@@ -147,7 +147,7 @@
           "name": "Do both people need You Owe Me for Balance Sync?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. Balance Sync connects exactly two You Owe Me users. Both participants need full Sign in with Apple accounts and a compatible version of the app, currently You Owe Me 6.9.4 or later. If only one person wants the app, use Live Link or another shareable summary instead."
+            "text": "Yes. Balance Sync connects exactly two You Owe Me users. You both need compatible versions of You Owe Me and must sign in with Apple. Update the app on both devices to use newer shared features. If only one person wants the app, use Live Link or another shareable summary instead."
           }
         },
         {
@@ -187,7 +187,7 @@
           "name": "What information synchronizes?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Balance Sync synchronizes the supported information needed to reproduce connected balance entries, including amount, debt direction, currency, date, note or reason, entry icon, archived status, and supported interest or linked balance-record information."
+            "text": "Both people see the amount, who owes whom, currency, date, note, entry icon and archive status. Supported interest and loan details can also sync. Both people can see a shared schedule. Only its author can change it."
           }
         },
         {
@@ -195,7 +195,7 @@
           "name": "What stays private on each phone?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "The local name assigned to the person, profile images, entry images and attachments, reminders, recurrence rules, and other local-only settings are not copied to the other user."
+            "text": "Balance Sync doesn’t share the name you use for the other person, profile images, entry photos or attachments, or your reminder and notification settings."
           }
         },
         {
@@ -250,7 +250,7 @@
     <noscript><link rel="stylesheet" href="../assets/css/noscript.css" /></noscript>
     <link rel="stylesheet" href="../styles/site-nav.css" />
     <link rel="stylesheet" href="../styles/solutions.css?v=features-base-1" />
-    <link rel="stylesheet" href="../styles/features.css?v=features20261212-1" />
+    <link rel="stylesheet" href="../styles/features.css?v=features20261212-2" />
     <link rel="stylesheet" href="/styles/stats-feature.css?v=20261030-screens" />
     <link rel="stylesheet" href="../styles/best-next-step.css" />
     <link rel="stylesheet" href="/styles/iphone-handoff.css?v=iphone-handoff-phase-d-20260914-1" />
@@ -377,7 +377,7 @@
                   <p class="features-writeoff-example"><strong>A simple example:</strong> You recorded a $100 IOU and received $40 back. If that leaves $60 outstanding, closing it as unpaid removes the remaining $60. Your history still shows the original $100, the real $40 repayment and the $60 write-off.</p>
                   <details class="features-writeoff-scope">
                     <summary>Which entries can I close as unpaid?</summary>
-                    <p>Close as unpaid is available for eligible individual entries with an outstanding balance in the same direction. It does not currently apply to Loan Records, repayment plans, interest-bearing or recurring entries, Group Paybacks, or entries connected through Balance Sync. Archived and future-dated entries are also excluded. The app shows the amount and resulting balance before you confirm.</p>
+                    <p>If the app offers Close as unpaid, check the amount and resulting balance in the preview before you confirm. Some entries connected through Balance Sync can qualify. Eligible entries need an outstanding balance in the same direction. Loan Records, repayment plans, interest-bearing or recurring entries, and Group Paybacks are excluded, as are archived and future-dated entries.</p>
                   </details>
                 </div>
                 <figure class="features-writeoff-art">
@@ -982,7 +982,8 @@
                     <li>Add, edit, archive, or delete supported connected entries from either phone</li>
                     <li>Offline changes stay safely stored and synchronize after connectivity returns</li>
                     <li>Clear sync status and explicit conflict handling&mdash;no silent overwrites</li>
-                    <li>Names, profile images, reminders, recurrence rules, and attachments stay local</li>
+                    <li>Both people can see a shared schedule. Only its author can change it.</li>
+                    <li>Balance Sync doesn’t share the name you use for the other person, personal photos or notification settings.</li>
                   </ul>
                   <div class="lt-ctaRow">
                     <a href="https://apps.apple.com/us/app/loan-tracker-you-owe-me/id1147058670?pt=117888502&amp;ct=website_cta&amp;mt=8" class="lt-cardCta" data-cta-location="features_balance_sync">Use Balance Sync in You Owe Me</a>
@@ -1082,13 +1083,13 @@
           <section class="lt-solutionsSection features-section" aria-labelledby="balance-sync-faq-title">
             <h2 id="balance-sync-faq-title">Balance Sync FAQ</h2>
             <div class="features-grid">
-              <article class="features-card features-card--text"><h3>Do both people need You Owe Me for Balance Sync?</h3><p>Yes. Balance Sync connects exactly two You Owe Me users. Both participants need full Sign in with Apple accounts and a compatible version of the app, currently You Owe Me 6.9.4 or later. If only one person wants the app, use Live Link or another shareable summary instead.</p></article>
+              <article class="features-card features-card--text"><h3>Do both people need You Owe Me for Balance Sync?</h3><p>Yes. Balance Sync connects exactly two You Owe Me users. You both need compatible versions of You Owe Me and must sign in with Apple. Update the app on both devices to use newer shared features. If only one person wants the app, use Live Link or another shareable summary instead.</p></article>
               <article class="features-card features-card--text"><h3>How is Balance Sync different from Live Link?</h3><p>With Live Link, one person maintains the record and the other views it in a browser without an app or account. Optional payment reports let the recipient report a payment for owner review; they do not edit the balance. Balance Sync lets exactly two app users update supported connected entries from their own phones.</p></article>
               <article class="features-card features-card--text"><h3>Can Live Link and Balance Sync be active for the same connected person?</h3><p>Not at the same time. Use Live Link for browser visibility and optional owner-reviewed payment reports. Use Balance Sync when exactly two app users both need to update supported entries.</p></article>
               <article class="features-card features-card--text"><h3>How does someone connect with Balance Sync?</h3><p>The sender opens a person, chooses Share and then Balance Sync, reviews what will be shared, and creates a private invitation by QR code or link. The invitation expires after seven days and should only be sent to the intended person. The recipient signs in, reviews the invitation and data disclosure, and accepts the balance into a new, separate person record.</p></article>
               <article class="features-card features-card--text"><h3>Does Balance Sync update instantly?</h3><p>Do not treat it as instantaneous or real-time. Synchronization runs after local changes, when the app becomes active, when connectivity returns, and when someone manually refreshes or retries.</p></article>
-              <article class="features-card features-card--text"><h3>What information synchronizes?</h3><p>Balance Sync synchronizes the supported information needed to reproduce connected balance entries, including amount, debt direction, currency, date, note or reason, entry icon, archived status, and supported interest or linked balance-record information.</p></article>
-              <article class="features-card features-card--text"><h3>What stays private on each phone?</h3><p>The local name assigned to the person, profile images, entry images and attachments, reminders, recurrence rules, and other local-only settings are not copied to the other user.</p></article>
+              <article class="features-card features-card--text"><h3>What information synchronizes?</h3><p>Both people see the amount, who owes whom, currency, date, note, entry icon and archive status. Supported interest and loan details can also sync. Both people can see a shared schedule. Only its author can change it.</p></article>
+              <article class="features-card features-card--text"><h3>What stays private on each phone?</h3><p>Balance Sync doesn’t share the name you use for the other person, profile images, entry photos or attachments, or your reminder and notification settings.</p></article>
               <article class="features-card features-card--text"><h3>Does Balance Sync upload every old transaction?</h3><p>No. It shares the history needed to reproduce the current balance accurately&mdash;normally entries since the most recent point when the two people were even. Older settled history usually stays only on the original device. If the app cannot reproduce the balance exactly, setup is rejected rather than creating an incorrect connection.</p></article>
               <article class="features-card features-card--text"><h3>What happens if both people edit the same entry?</h3><p>Only that entry pauses. The user explicitly chooses which complete version to keep, preventing a silent overwrite. Other connected activity can continue normally.</p></article>
               <article class="features-card features-card--text"><h3>Does Balance Sync work with Group Paybacks?</h3><p>Not currently. Balance Sync is for a supported balance between exactly two people. Group Payback activity does not synchronize.</p></article>

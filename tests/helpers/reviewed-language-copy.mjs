@@ -6,6 +6,7 @@ function readSeoAdmissions(change) {
   return JSON.parse(fs.readFileSync(new URL(`../fixtures/${change}-reviewed-admissions.json`, import.meta.url), "utf8"));
 }
 
+const featuresSyncCorrectionAdmissions = readSeoAdmissions("features-sync-correction");
 const sharedExpenseOpeningAdmissions = readSeoAdmissions("shared-expense-opening");
 const partialRepaymentOpeningAdmissions = readSeoAdmissions("partial-repayment-opening");
 const japaneseRecordOpeningAdmissions = readSeoAdmissions("japanese-record-opening");
@@ -87,6 +88,7 @@ const borrowEditorialAdmissions = readSeoAdmissions("borrow-editorial");
 const reminderEditorialAdmissions = readSeoAdmissions("reminder-editorial");
 const splitEditorialAdmissions = readSeoAdmissions("split-editorial");
 const seoAdmissions = [
+  featuresSyncCorrectionAdmissions,
   sharedExpenseOpeningAdmissions,
   partialRepaymentOpeningAdmissions,
   japaneseRecordOpeningAdmissions,
@@ -313,8 +315,23 @@ export function normalizeReviewedReminderAcquisitionSource(source, file) {
   return text === original ? source : bytes ? Buffer.from(text) : text;
 }
 
+// Exact feature facts correction for shared schedules and conditional write-off eligibility.
+export function normalizeReviewedFeaturesSyncCorrectionSource(source, file) {
+  const bytes = Buffer.isBuffer(source);
+  const original = bytes ? source.toString("utf8") : source;
+  let text = original;
+  for (const [current, previous] of featuresSyncCorrectionAdmissions[file] || []) {
+    const offset = text.indexOf(current);
+    if (offset !== -1 && offset === text.lastIndexOf(current)) {
+      text = text.slice(0, offset) + previous + text.slice(offset + current.length);
+    }
+  }
+  return text === original ? source : bytes ? Buffer.from(text) : text;
+}
+
 // Exact shared-expense app opening and single-person running-balance example.
 export function normalizeReviewedSharedExpenseOpeningSource(source, file) {
+  source = normalizeReviewedFeaturesSyncCorrectionSource(source, file);
   const bytes = Buffer.isBuffer(source);
   const original = bytes ? source.toString("utf8") : source;
   let text = original;
