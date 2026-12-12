@@ -76,6 +76,8 @@ export function renderLocaleHtml(html, englishRoute, lang, locales = siteLocales
     ? `<details class="site-arabic-disclosure"><summary>صفحات بالعربية</summary>${sectionNav}</details>`
     : lang === "de" && ["/de/tools/wg-kasse-vorlage/", "/de/blog/geld-freundlich-zurueckfordern/", "/de/blog/freunde-um-geld-bitten/"].includes(route)
     ? `<details class="site-german-disclosure"><summary>Seiten auf Deutsch</summary>${sectionNav}</details>`
+    : lang === "es" && route === "/es/"
+    ? `<details class="site-spanish-disclosure"><summary>Guías y herramientas en español</summary>${sectionNav}</details>`
     : lang === "es" && spanishDisclosureRoutes.has(route)
     ? `<details class="site-spanish-disclosure"><summary>Más guías en español</summary>${sectionNav}</details>`
     : lang === "fr" && ["/fr/outils/tableau-depenses-colocation/", frenchRepaymentRoute, "/fr/blog/comment-demander-de-l-argent-a-un-ami/"].includes(route)

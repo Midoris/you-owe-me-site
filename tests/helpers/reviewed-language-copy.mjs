@@ -4,6 +4,7 @@ function readSeoAdmissions(change) {
   return JSON.parse(fs.readFileSync(new URL(`../fixtures/${change}-reviewed-admissions.json`, import.meta.url), "utf8"));
 }
 
+const spanishHomeOpeningAdmissions = readSeoAdmissions("spanish-home-opening");
 const japaneseLenderOpeningAdmissions = readSeoAdmissions("japanese-lender-opening");
 const personalLoanOpeningAdmissions = readSeoAdmissions("personal-loan-opening");
 const featuresAcquisitionAdmissions = readSeoAdmissions("features-acquisition");
@@ -71,6 +72,7 @@ const borrowEditorialAdmissions = readSeoAdmissions("borrow-editorial");
 const reminderEditorialAdmissions = readSeoAdmissions("reminder-editorial");
 const splitEditorialAdmissions = readSeoAdmissions("split-editorial");
 const seoAdmissions = [
+  spanishHomeOpeningAdmissions,
   japaneseLenderOpeningAdmissions,
   personalLoanOpeningAdmissions,
   featuresAcquisitionAdmissions,
@@ -283,8 +285,23 @@ export function normalizeReviewedReminderAcquisitionSource(source, file) {
   return text === original ? source : bytes ? Buffer.from(text) : text;
 }
 
+// Exact Spanish home answer, ledger, current app facts and reviewed source cleanup.
+export function normalizeReviewedSpanishHomeOpeningSource(source, file) {
+  const bytes = Buffer.isBuffer(source);
+  const original = bytes ? source.toString("utf8") : source;
+  let text = original;
+  for (const [current, previous] of spanishHomeOpeningAdmissions[file] || []) {
+    const offset = text.indexOf(current);
+    if (offset !== -1 && offset === text.lastIndexOf(current)) {
+      text = text.slice(0, offset) + previous + text.slice(offset + current.length);
+    }
+  }
+  return text === original ? source : bytes ? Buffer.from(text) : text;
+}
+
 // Exact Japanese lender opening, repayment example, source link and owned dates.
 export function normalizeReviewedJapaneseLenderOpeningSource(source, file) {
+  source = normalizeReviewedSpanishHomeOpeningSource(source, file);
   const bytes = Buffer.isBuffer(source);
   const original = bytes ? source.toString("utf8") : source;
   let text = original;

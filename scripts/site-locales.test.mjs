@@ -223,6 +223,7 @@ test("reviewed native registry prose overrides only five editorial fields and re
 
 test("native navigation is closed only on reviewed localized disclosure routes", () => {
   const targets = new Map([
+    ["/es/", ["site-spanish-disclosure", "Guías y herramientas en español"]],
     ["/ar/tools/roommate-expense-tracker-template/", ["site-arabic-disclosure", "صفحات بالعربية"]],
     ["/fr/outils/tableau-depenses-colocation/", ["site-french-disclosure", "Pages en français"]],
     ["/de/tools/wg-kasse-vorlage/", ["site-german-disclosure", "Seiten auf Deutsch"]],
@@ -282,7 +283,15 @@ test("original localized navigation retains its immutable pre-polish baseline", 
     assert.equal(renderLocaleHtml(rendered, page.en, locale.code), rendered, `Historical source generation is idempotent: ${route}`);
     const nav = html => html.match(/<nav class="(?:site-spanish-section|site-locale-section)"[\s\S]*?<\/nav>/)[0];
     assert.equal(approved(nav(rendered), baseline), nav(baseline), `Immutable navigation labels and current state: ${route}`);
-    if (targets.has(route)) {
+    if (route === "/es/") {
+      // The old source has seven links. Reverse only the exact old navigation
+      // inside the newly approved wrapper after existing reviewed integrations.
+      const originalNav = nav(baseline);
+      const approvedRendered = approved(rendered, baseline);
+      const wrapper = `<details class="site-spanish-disclosure"><summary>Guías y herramientas en español</summary>${originalNav}</details>`;
+      assert.equal(approvedRendered.split(wrapper).length, 2, "Exact historical Spanish home wrapper occurs once");
+      assert.equal(approvedRendered.replace(wrapper, originalNav), approved(baseline, baseline), "Only the approved exact Spanish home wrapper/integration changes");
+    } else if (targets.has(route)) {
       const wrapper = `<details class="site-spanish-disclosure"><summary>Más guías en español</summary>${nav(rendered)}</details>`;
       assert.ok(rendered.includes(wrapper), `Native closed disclosure: ${route}`);
       assert.equal(approved(rendered.replace(wrapper, nav(rendered)), baseline), approved(baseline, baseline), `Only the approved wrapper/integration changes: ${route}`);

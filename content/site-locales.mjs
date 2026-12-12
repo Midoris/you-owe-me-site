@@ -25,7 +25,7 @@ export const spanishVersionedAssets = [
   "/scripts/recordkeeping-guide-es.js", "/styles/site-locale.css", "/styles/site-nav.css",
 ];
 export const spanishPages = [
-  { en: "/", es: "/es/", title: "You Owe Me: controla préstamos, gastos y pagos", updated: "2026-10-30", complete: true },
+  { en: "/", es: "/es/", title: "You Owe Me: controla préstamos, gastos y pagos", updated: "2026-12-12", complete: true },
   { en: "/solutions/app-to-track-money-owed/", es: "/es/soluciones/app-para-registrar-dinero-adeudado/", title: "App para registrar el dinero que te deben", updated: "2026-12-12", complete: true },
   { en: "/blog/how-to-keep-track-of-who-owes-you-money/", es: "/es/blog/como-llevar-el-control-de-quien-te-debe-dinero/", title: "Cómo llevar el control de quién te debe dinero", updated: "2026-10-27", complete: true },
   { en: "/blog/how-to-ask-to-borrow-money-from-a-friend-without-making-it-awkward/", es: "/es/blog/como-pedir-dinero-prestado-a-un-amigo/", title: "Cómo pedir dinero prestado a un amigo: mensajes y ejemplos", updated: "2026-10-27", complete: true },
