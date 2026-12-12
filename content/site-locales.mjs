@@ -365,7 +365,7 @@ export const japanesePages = [
   "en": "/blog/how-to-ask-to-borrow-money-from-a-friend-without-making-it-awkward/",
   "ja": "/ja/blog/how-to-ask-to-borrow-money-from-a-friend-without-making-it-awkward/",
   "title": "お金を借りるときの例文",
-  "updated": "2026-11-05",
+  "updated": "2026-12-12",
   "complete": true,
   "discoveryDescription": "友人にお金を借りたいとき、どう頼めばいい？金額や返す予定を伝える例文8選と、約束・受け取ったお金・返済を分けて残す記録テンプレート。",
   "registry": {

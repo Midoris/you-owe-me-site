@@ -243,3 +243,84 @@ body.borrow-ja-page .borrow-ja-contents li { padding:0; }
 body.borrow-ja-page .borrow-ja-contents a { display:inline-flex; min-height:44px; align-items:center; }
 /* Keep native section/message anchor targets below the existing mobile menu. */
 body.borrow-ja-page :is(.borrow-ja-section[id], .template-card[id]) { scroll-margin-top: 4rem; }
+
+/* Borrowing guide editorial opening, 12 December 2026. */
+html[lang="ja"] body.borrow-ja-page #main > article.post.featured { text-align: left; padding-top: 0 !important; }
+html[lang="ja"] body.borrow-ja-page .borrow-ja-hero { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; gap: 1rem 2rem; padding: 1.4rem; }
+html[lang="ja"] body.borrow-ja-page #main h1 { font-size: clamp(1.8rem, 3.1vw, 2.9rem); line-height: 1.35; margin-bottom: .75rem; }
+html[lang="ja"] body.borrow-ja-page #main h1 span { display: inline-block; white-space: nowrap; }
+html[lang="ja"] body.borrow-ja-page #main .borrow-ja-lead { margin: 0; }
+html[lang="ja"] body.borrow-ja-page .borrow-ja-first-message { min-width: 0; grid-column: 2; grid-row: 1 / span 2; }
+html[lang="ja"] body.borrow-ja-page #main .borrow-ja-first-label { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); }
+html[lang="ja"] body.borrow-ja-page .borrow-ja-first-message .borrow-ja-card { padding: 1rem; }
+html[lang="ja"] body.borrow-ja-page #main .borrow-ja-first-message h3 { font-size: 1.12rem; margin-bottom: .5rem; }
+html[lang="ja"] body.borrow-ja-page #main .borrow-ja-first-message .borrow-ja-guidance { margin-bottom: .6rem; }
+html[lang="ja"] body.borrow-ja-page #main .borrow-ja-first-message blockquote { margin-bottom: .8rem; }
+html[lang="ja"] body.borrow-ja-page .borrow-ja-quick-links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .2rem .8rem; align-self: start; }
+html[lang="ja"] body.borrow-ja-page #main .borrow-ja-quick-links a { display: flex; align-items: center; min-height: 44px; border: 0; text-decoration: underline; text-underline-offset: .2em; font-size: 1rem; }
+html[lang="ja"] body.borrow-ja-page .borrow-ja-app-compact { position: relative; margin-top: 1.4rem; padding: 1.25rem; border: 1px solid rgba(15,23,42,.08); border-radius: 20px; background: rgba(175,230,126,.15); }
+html[lang="ja"] body.borrow-ja-page #main .borrow-ja-app-compact h2 { font-size: clamp(1.35rem, 2.3vw, 1.8rem); margin-bottom: .65rem; }
+html[lang="ja"] body.borrow-ja-page #main .borrow-ja-app-compact p { margin-bottom: .7rem; }
+html[lang="ja"] body.borrow-ja-page #main .borrow-ja-platform { font-size: .95rem; text-wrap: balance; }
+html[lang="ja"] body.borrow-ja-page #main .borrow-ja-store { width: 174px; max-width: 100%; min-height: 58px; margin: .5rem 0 .8rem; border: 0; border-radius: 0; box-shadow: none; overflow: visible; }
+html[lang="ja"] body.borrow-ja-page .borrow-ja-store img { width: 100%; height: auto; }
+html[lang="ja"] body.borrow-ja-page #main .iphone-handoff { margin: 0; min-width: 0; }
+html[lang="ja"] body.borrow-ja-page .iphone-handoff__visible-layout { grid-template-columns: 176px minmax(130px, 1fr); align-items: center; gap: 1rem; }
+html[lang="ja"] body.borrow-ja-page .iphone-handoff__qr { width: 176px; height: 176px; max-width: 100%; grid-column: 1; grid-row: 1; }
+html[lang="ja"] body.borrow-ja-page .iphone-handoff__visible-copy { min-width: 0; grid-column: 2; grid-row: 1; }
+html[lang="ja"] body.borrow-ja-page #main .iphone-handoff__fallback { display: inline-block; white-space: nowrap; border: 0; text-decoration: underline; text-underline-offset: .2em; min-height: 44px; padding-block: .6rem; color: #18212b !important; }
+html[lang="ja"] body.borrow-ja-page .borrow-ja-email { border: 1px solid rgba(15,23,42,.08); border-radius: 16px; margin-top: 1.25rem; background: #fff; padding: 1rem; scroll-margin-top: 4rem; }
+html[lang="ja"] body.borrow-ja-page .borrow-ja-email > summary { min-height: 44px; padding-block: .6rem; font-weight: 700; cursor: pointer; }
+html[lang="ja"] body.borrow-ja-page .borrow-ja-email > div { padding-top: .75rem; scroll-margin-top: 4rem; }
+html[lang="ja"] body.borrow-ja-page .borrow-ja-situations { padding: .75rem 0 0; }
+html[lang="ja"] body.borrow-ja-page .borrow-ja-situations ul { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .25rem 1rem; }
+html[lang="ja"] body.borrow-ja-page #main .borrow-ja-situations a { font-size: 1rem; }
+html[lang="ja"] body.borrow-ja-page #main .copy-button:is(:hover, :active, :focus-visible) { color: #18212b !important; box-shadow: inset 0 0 0 2px #355428; }
+html[lang="ja"] body.borrow-ja-page #main :is(a,button,summary,[tabindex]):focus-visible { outline: 3px solid #355428; outline-offset: 4px; }
+html[lang="ja"] body.borrow-ja-page #main :is(.borrow-ja-quick-links a,.borrow-ja-situations a,.iphone-handoff__fallback):is(:hover,:active,:focus-visible) { color: #18212b !important; }
+html[lang="ja"] body.borrow-ja-page #main .app-language-support__text { text-wrap: balance; }
+html[lang="ja"] body.borrow-ja-page #main .borrow-ja-table-wrap table { min-width: 0; }
+html[lang="ja"] body.borrow-ja-page #main .borrow-ja-table-wrap caption { padding: .75rem; text-align: left; font-weight: 700; }
+html[lang="ja"] body.borrow-ja-page #main .borrow-ja-table-wrap :is(th,td) { text-transform: none; letter-spacing: normal; }
+@media (min-width: 768px) {
+  html[lang="ja"] body.borrow-ja-page .borrow-ja-app-copy:has(.iphone-handoff:not([hidden])) { padding-right: 405px; min-height: 210px; }
+  html[lang="ja"] body.borrow-ja-page .borrow-ja-app-copy > .iphone-handoff:not([hidden]) { position: absolute; right: 1.25rem; top: 1.25rem; width: 375px; }
+}
+@media (min-width: 768px) and (hover: hover) and (pointer: fine) and (scripting: enabled) {
+  html[lang="ja"] body.borrow-ja-page .borrow-ja-app-copy { padding-right: 405px; min-height: 210px; }
+}
+@media (max-width: 980px) {
+  html[lang="ja"] body.borrow-ja-page #main { padding-top: 3rem; }
+  html[lang="ja"] body.borrow-ja-page .borrow-ja-hero { grid-template-columns: 1fr; gap: .75rem; }
+  html[lang="ja"] body.borrow-ja-page .borrow-ja-first-message { grid-column: auto; grid-row: auto; }
+  html[lang="ja"] body.borrow-ja-page #main .borrow-ja-hero h1 { font-size: clamp(1.6rem, 5.4vw, 2.4rem); }
+}
+@media (min-width: 768px) and (max-width: 980px) {
+  html[lang="ja"] body.borrow-ja-page .borrow-ja-app-copy:has(.iphone-handoff:not([hidden])) { padding-right: 285px; min-height: 365px; }
+  html[lang="ja"] body.borrow-ja-page .borrow-ja-app-copy > .iphone-handoff:not([hidden]) { width: 255px; }
+  html[lang="ja"] body.borrow-ja-page .iphone-handoff__visible-layout { grid-template-columns: 1fr; justify-items: center; }
+  html[lang="ja"] body.borrow-ja-page .iphone-handoff__visible-copy { grid-column: 1; grid-row: 2; text-align: center; }
+}
+@media (min-width: 768px) and (max-width: 980px) and (hover: hover) and (pointer: fine) and (scripting: enabled) {
+  html[lang="ja"] body.borrow-ja-page .borrow-ja-app-copy { padding-right: 285px; min-height: 365px; }
+}
+@media (max-width: 767px) {
+  html[lang="ja"] body.borrow-ja-page .iphone-handoff:not([hidden]):focus-within { display: block !important; }
+}
+@media (max-width: 736px) {
+  html[lang="ja"] body.borrow-ja-page .borrow-ja-hero { padding: 1rem; }
+  html[lang="ja"] body.borrow-ja-page .borrow-ja-situations ul { grid-template-columns: 1fr; }
+  html[lang="ja"] body.borrow-ja-page .borrow-ja-table-wrap { overflow: visible; }
+  html[lang="ja"] body.borrow-ja-page .borrow-ja-table-wrap table { display: block; }
+  html[lang="ja"] body.borrow-ja-page .borrow-ja-table-wrap caption { display: block; width: 100%; }
+  html[lang="ja"] body.borrow-ja-page .borrow-ja-table-wrap thead { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); }
+  html[lang="ja"] body.borrow-ja-page .borrow-ja-table-wrap :is(tbody,tr,td) { display: block; width: 100%; }
+  html[lang="ja"] body.borrow-ja-page #main .borrow-ja-table-wrap td { font-size: 16px; padding: .45rem .8rem; line-height: 1.7; }
+  html[lang="ja"] body.borrow-ja-page .borrow-ja-table-wrap tr { padding: .5rem 0; }
+  html[lang="ja"] body.borrow-ja-page .borrow-ja-table-wrap td::before { content: attr(data-label) "　"; color: #42515c; font-size: 14px; font-weight: 700; }
+}
+@media (max-width: 480px) {
+  html[lang="ja"]:has(> body.borrow-ja-page) { min-width: 0; }
+  html[lang="ja"] body.borrow-ja-page { min-width: 0; }
+  html[lang="ja"] body.borrow-ja-page #main { padding-inline: .8rem; }
+}
