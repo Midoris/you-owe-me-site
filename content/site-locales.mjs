@@ -320,7 +320,7 @@ export const japanesePages = [
   "en": "/solutions/personal-loan-repayment-tracker/",
   "ja": "/ja/solutions/personal-loan-repayment-tracker/",
   "title": "貸し借りと返済計画の管理",
-  "updated": "2026-10-31",
+  "updated": "2026-12-13",
   "complete": true,
   "discoveryDescription": "友人や家族との貸し借りを分けて記録し、実際の返済に合わせて残額・次の支払い・返済計画を確認。貸す側も借りる側も使える、日本語対応のYou Owe Me。",
   "registry": {

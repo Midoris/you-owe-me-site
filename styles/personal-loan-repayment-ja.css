@@ -23,3 +23,133 @@ html[lang="ja"] body.personal-loan-repayment-tracker-page #main .plrt-record-onc
   color: inherit;
   margin: 0;
 }
+
+/* Japanese loan page: distinguish this installment from the total still owed. */
+html[lang="ja"]:has(> body.personal-loan-repayment-tracker-page) { min-width: 0; }
+html[lang="ja"] body.personal-loan-repayment-tracker-page { min-width: 0; overflow-x: visible; }
+html[lang="ja"] body.personal-loan-repayment-tracker-page :is(#wrapper,#main,#nav,#copyright) { min-width: 0; width: 100% !important; max-width: none !important; }
+html[lang="ja"] body.personal-loan-repayment-tracker-page #main { padding: 0 !important; }
+html[lang="ja"] body.personal-loan-repayment-tracker-page #main > .ja-loan-opening { width: min(1080px,calc(100% - 5rem)) !important; max-width: 1080px !important; margin-inline: auto !important; padding: 1.5rem 0 0 !important; }
+html[lang="ja"] body.personal-loan-repayment-tracker-page #main > article.post.featured { width: min(1080px,calc(100% - 5rem)) !important; max-width: 1080px !important; margin-inline: auto !important; padding: 0 0 3rem !important; }
+html[lang="ja"] body.personal-loan-repayment-tracker-page #main > .ja-loan-guides-title { width: min(1080px,calc(100% - 5rem)) !important; max-width: 1080px; margin: 1.5rem auto .6rem; font-size: 1.4rem; line-height: 1.5; }
+html[lang="ja"] body.personal-loan-repayment-tracker-page #main :is(h1,h2,h3,p,li,a,dl,dt,dd,section,div,figure) { min-width: 0; }
+html[lang="ja"] body.personal-loan-repayment-tracker-page #main :is(h1,h2,h3,p,li,dt,dd,summary) { font-family: -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", Meiryo, sans-serif; letter-spacing: normal; text-transform: none; }
+html[lang="ja"] body.personal-loan-repayment-tracker-page #main p { text-align: left !important; }
+html[lang="ja"] body.personal-loan-repayment-tracker-page #main .ja-loan-hero { position: relative; display: grid; grid-template-columns: minmax(0,1fr); align-items: start; gap: 1.2rem; margin: 0; padding: 1.2rem; border: 1px solid rgba(15,23,42,.08); border-radius: 24px; background: linear-gradient(135deg,rgba(175,230,126,.22),rgba(255,255,255,.98) 48%,rgba(228,238,248,.92)); box-shadow: 0 18px 42px rgba(15,23,42,.08); }
+html[lang="ja"] body.personal-loan-repayment-tracker-page #main .ja-loan-hero .plrt-hero__content { width: 100%; min-width: 0; max-width: none; }
+html[lang="ja"] body.personal-loan-repayment-tracker-page #main .ja-loan-hero header.major { margin: .35rem 0 .75rem !important; padding: 0; }
+html[lang="ja"] body.personal-loan-repayment-tracker-page #main .ja-loan-hero h1 { font-size: clamp(24px,3vw,34px); line-height: 1.35; margin: 0; text-wrap: balance; color: #18212b; }
+html[lang="ja"] body.personal-loan-repayment-tracker-page #main .ja-loan-title-part { white-space: nowrap; }
+html[lang="ja"] body.personal-loan-repayment-tracker-page #main .ja-loan-hero .plrt-eyebrow { font-size: 14px; line-height: 1.6; margin: 0; }
+html[lang="ja"] body.personal-loan-repayment-tracker-page #main .ja-loan-hero p { font-size: 16px; line-height: 1.75; margin: .65rem 0; max-width: none; }
+html[lang="ja"] body.personal-loan-repayment-tracker-page #main .ja-loan-opening-results { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1rem; margin: .8rem 0; }
+html[lang="ja"] body.personal-loan-repayment-tracker-page #main .ja-loan-opening-results > div { display: flex; flex-direction: column; min-width: 0; padding: .7rem 0; border-block: 1px solid #cddbc6; }
+html[lang="ja"] body.personal-loan-repayment-tracker-page #main .ja-loan-opening-results dt { min-height: 2.8em; font-size: 15px; line-height: 1.5; color: #42515c; font-weight: 400; margin: 0; }
+html[lang="ja"] body.personal-loan-repayment-tracker-page #main .ja-loan-opening-results dd { margin: auto 0 0; font-size: clamp(28px,3vw,38px); line-height: 1.2; font-weight: 800; color: #18212b; }
+html[lang="ja"] body.personal-loan-repayment-tracker-page #main .ja-loan-opening-included { font-size: 14px; color: #42515c; }
+html[lang="ja"] body.personal-loan-repayment-tracker-page #main .ja-loan-opening-jumps { display: flex; flex-wrap: wrap; gap: 0 1rem; margin: .3rem 0; }
+html[lang="ja"] body.personal-loan-repayment-tracker-page #main .ja-loan-opening-jumps a { display: inline-flex; align-items: center; min-height: 44px; padding-block: .45rem; font-size: 14px; line-height: 1.6; color: #18212b; text-decoration: underline; text-underline-offset: .2em; border: 0; }
+html[lang="ja"] body.personal-loan-repayment-tracker-page #main .ja-loan-hero .plrt-hero__answer { margin: .6rem 0; }
+html[lang="ja"] body.personal-loan-repayment-tracker-page #main .ja-loan-hero .plrt-support-line { font-size: 14px; line-height: 1.7; margin: .5rem 0; text-wrap: balance; }
+html[lang="ja"] body.personal-loan-repayment-tracker-page #main .lt-appStoreBtn { display: inline-block; width: 174px; max-width: 100%; min-height: 64px; height: auto; padding: 0; border: 0; background: transparent; box-shadow: none; line-height: 0; }
+html[lang="ja"] body.personal-loan-repayment-tracker-page #main .lt-appStoreBtn img { display: block; width: 100%; height: auto; }
+html[lang="ja"] body.personal-loan-repayment-tracker-page #main .ja-loan-main-actions { min-height: 64px; margin: .65rem 0 0; }
+html[lang="ja"] body.personal-loan-repayment-tracker-page #main .ja-loan-hero-handoff { width: 240px; max-width: 100%; min-width: 0; align-self: start; margin: 0; padding: .9rem; }
+html[lang="ja"] body.personal-loan-repayment-tracker-page #main .ja-loan-hero-handoff .iphone-handoff__visible-layout { display: grid; grid-template-columns: minmax(0,1fr); justify-items: center; gap: .7rem; }
+html[lang="ja"] body.personal-loan-repayment-tracker-page #main .ja-loan-hero-handoff .iphone-handoff__qr { width: 176px; height: 176px; min-width: 176px; max-width: 176px; grid-column: 1; grid-row: 1; }
+html[lang="ja"] body.personal-loan-repayment-tracker-page #main .ja-loan-hero-handoff .iphone-handoff__visible-copy { min-width: 0; grid-column: 1; grid-row: 2; }
+html[lang="ja"] body.personal-loan-repayment-tracker-page #main .ja-loan-hero-handoff p { font-size: 15px; line-height: 1.7; margin: 0 0 .45rem; }
+html[lang="ja"] body.personal-loan-repayment-tracker-page #main .iphone-handoff__fallback { display: inline-block; min-height: 44px; min-width: 130px; padding-block: .65rem; color: #18212b !important; font-size: 15px; line-height: 1.7; text-decoration: underline; text-underline-offset: .2em; border: 0; }
+html[lang="ja"] body.personal-loan-repayment-tracker-page #main .site-locale-section { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: .2rem 1rem; margin: 0 0 1rem; padding: 0; }
+html[lang="ja"] body.personal-loan-repayment-tracker-page #main .site-locale-section a { display: block; min-width: 0; min-height: 44px; padding: .65rem 0; font-size: 15px; line-height: 1.7; border: 0; border-bottom: 1px solid #d6dfe0; }
+html[lang="ja"] body.personal-loan-repayment-tracker-page #main .lt-breadcrumb { display: flex; flex-wrap: wrap; justify-content: flex-start; gap: .3rem .5rem; margin: .5rem 0 1rem; font-size: 14px; line-height: 1.7; }
+html[lang="ja"] body.personal-loan-repayment-tracker-page #main .lt-breadcrumb > a { display: inline-block; white-space: nowrap; }
+html[lang="ja"] body.personal-loan-repayment-tracker-page #main .plrt-section { margin: 0; padding: 1.5rem 0; }
+html[lang="ja"] body.personal-loan-repayment-tracker-page #main .plrt-section :is(p,li) { font-size: 16px; line-height: 1.85; }
+html[lang="ja"] body.personal-loan-repayment-tracker-page #main .ja-loan-record-screen { width: min(300px,100%); min-width: 0; margin: 1rem auto; padding: 0; background: transparent; border: 0; box-shadow: none; }
+html[lang="ja"] body.personal-loan-repayment-tracker-page #main :is(.ja-loan-record-screen,.plrt-product-visual) img { display: block; width: 100%; height: auto; max-height: none; object-fit: contain; }
+html[lang="ja"] body.personal-loan-repayment-tracker-page #main :is(.ja-loan-record-screen,.plrt-product-visual)::before { display: none; }
+html[lang="ja"] body.personal-loan-repayment-tracker-page #main .plrt-record-once__grid { grid-template-columns: minmax(0,1fr); gap: 1rem; }
+html[lang="ja"] body.personal-loan-repayment-tracker-page #main .plrt-record-once__copy { grid-column: 1; grid-row: auto; }
+html[lang="ja"] body.personal-loan-repayment-tracker-page #main .plrt-record-once__connected { grid-column: 1; grid-row: auto; width: 100%; max-width: 100%; }
+html[lang="ja"] body.personal-loan-repayment-tracker-page #main .plrt-record-once__results { min-width: 0; }
+html[lang="ja"] body.personal-loan-repayment-tracker-page #main .plrt-record-once__results > div { min-width: 0; }
+html[lang="ja"] body.personal-loan-repayment-tracker-page #main .plrt-record-once__results :is(dt,dd) { min-width: 0; }
+html[lang="ja"] body.personal-loan-repayment-tracker-page #main .plrt-record-once__context { margin: .8rem 0; }
+html[lang="ja"] body.personal-loan-repayment-tracker-page #main .plrt-record-once__continuation { margin: 1rem 0; }
+html[lang="ja"] body.personal-loan-repayment-tracker-page #main .ja-loan-help-detail { border-top: 1px solid #d6dfe0; padding: .4rem 0; }
+html[lang="ja"] body.personal-loan-repayment-tracker-page #main .ja-loan-help-detail > summary { min-height: 44px; padding: .65rem 0; font-size: 18px; line-height: 1.6; font-weight: 700; color: #18212b; cursor: pointer; }
+html[lang="ja"] body.personal-loan-repayment-tracker-page #main .ja-loan-help-detail > :not(summary) { margin-top: .8rem; }
+html[lang="ja"] body.personal-loan-repayment-tracker-page #main .ja-loan-help-detail .plrt-media-section__copy { width: 100%; }
+html[lang="ja"] body.personal-loan-repayment-tracker-page #main .plrt-table-wrap { min-width: 0; overflow: visible; }
+html[lang="ja"] body.personal-loan-repayment-tracker-page #main .plrt-table { min-width: 0; width: 100%; table-layout: fixed; }
+html[lang="ja"] body.personal-loan-repayment-tracker-page #main .plrt-table :is(th,td) { overflow-wrap: anywhere; text-transform: none; letter-spacing: normal; }
+html[lang="ja"] body.personal-loan-repayment-tracker-page #main .best-next-step__grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+html[lang="ja"] body.personal-loan-repayment-tracker-page #main .best-next-step__card { min-width: 0; padding: 1rem; overflow-wrap: anywhere; }
+html[lang="ja"] body.personal-loan-repayment-tracker-page #main .plrt-final { padding: 1.2rem; margin-top: 1.5rem; }
+html[lang="ja"] body.personal-loan-repayment-tracker-page #main :is(.plrt-section,.ja-loan-help-detail) a:not(.lt-appStoreBtn,.plrt-button) { color: #18212b; text-decoration: underline; text-underline-offset: .2em; border: 0; }
+html[lang="ja"] body.personal-loan-repayment-tracker-page #main :is(a,summary):is(:hover,:active,:focus-visible) { color: #18212b !important; }
+html[lang="ja"] body.personal-loan-repayment-tracker-page #main :is(a,summary,[tabindex]):focus-visible { outline: 3px solid #355428 !important; outline-offset: 3px; }
+html[lang="ja"] body.personal-loan-repayment-tracker-page #main [id] { scroll-margin-top: 4.5rem; }
+html[lang="ja"] body.personal-loan-repayment-tracker-page #main [hidden] { display: none !important; }
+@media (min-width: 981px) {
+ html[lang="ja"] body.personal-loan-repayment-tracker-page #main [aria-labelledby="loan-fit-heading"] { display: grid; grid-template-columns: minmax(0,1fr) 280px; gap: .8rem 1.5rem; align-items: start; }
+ html[lang="ja"] body.personal-loan-repayment-tracker-page #main [aria-labelledby="loan-fit-heading"] > :is(h2,p) { grid-column: 1 / -1; }
+ html[lang="ja"] body.personal-loan-repayment-tracker-page #main [aria-labelledby="loan-fit-heading"] > .plrt-role-grid { grid-column: 1; }
+ html[lang="ja"] body.personal-loan-repayment-tracker-page #main [aria-labelledby="loan-fit-heading"] > .ja-loan-record-screen { grid-column: 2; grid-row: 4 / span 3; margin: 0; }
+ html[lang="ja"] body.personal-loan-repayment-tracker-page #main [aria-labelledby="loan-fit-heading"] > .plrt-routing { grid-column: 1; }
+}
+@media (min-width: 768px) and (hover: hover) and (pointer: fine) and (scripting: enabled) {
+ html[lang="ja"] body.personal-loan-repayment-tracker-page #main .ja-loan-hero { grid-template-columns: minmax(0,1fr) 240px; gap: 1.5rem; }
+ html[lang="ja"] body.personal-loan-repayment-tracker-page #main .ja-loan-hero-handoff { grid-column: 2; grid-row: 1; }
+ html[lang="ja"] body.personal-loan-repayment-tracker-page #main .ja-loan-main-actions { position: absolute; top: 1.2rem; right: 1.2rem; width: 240px; margin: 0; justify-content: center; }
+ html[lang="ja"] body.personal-loan-repayment-tracker-page #main .ja-loan-hero:has(.iphone-handoff__qr[hidden]) .ja-loan-main-actions,
+ html[lang="ja"] body.personal-loan-repayment-tracker-page #main .ja-loan-hero:has(> .ja-loan-hero-handoff:not([hidden])):has(#ja-loan-primary-download:not([hidden]):focus) .ja-loan-main-actions { position: static; width: auto; margin: .65rem 0 0; justify-content: flex-start; }
+ html[lang="ja"] body.personal-loan-repayment-tracker-page #main .ja-loan-main-actions:has(#ja-loan-primary-download[hidden]) { min-height: 0; height: 0; margin: 0; padding: 0; }
+}
+@media (max-width: 980px) {
+ html[lang="ja"] body.personal-loan-repayment-tracker-page #navPanelToggle { position: fixed; right: max(16px,env(safe-area-inset-right,0px)) !important; min-height: 44px !important; box-sizing: border-box; left: auto !important; width: auto !important; max-width: calc(100% - 1.5rem); transform: none; }
+ html[lang="ja"] body.personal-loan-repayment-tracker-page #main > :is(.ja-loan-opening,.ja-loan-guides-title,article.post.featured) { width: calc(100% - 3rem) !important; max-width: calc(100% - 3rem) !important; }
+ html[lang="ja"] body.personal-loan-repayment-tracker-page #main > .ja-loan-opening { padding-top: 4rem !important; }
+ html[lang="ja"] body.personal-loan-repayment-tracker-page #main .plrt-plan-section__grid { grid-template-columns: minmax(0,1fr); }
+ html[lang="ja"] body.personal-loan-repayment-tracker-page #main .plrt-product-visual { width: min(320px,100%); margin: 1rem auto; }
+ html[lang="ja"] body.personal-loan-repayment-tracker-page #main .site-locale-section { grid-template-columns: repeat(2,minmax(0,1fr)); }
+ html[lang="ja"] body.personal-loan-repayment-tracker-page #main .plrt-role-grid { grid-template-columns: minmax(0,1fr); }
+}
+@media (max-width: 767px) {
+ html[lang="ja"] body.personal-loan-repayment-tracker-page #main .ja-loan-hero-handoff:not([hidden]):focus-within { display: block !important; }
+}
+@media (max-width: 736px) {
+ html[lang="ja"] body.personal-loan-repayment-tracker-page #main .ja-loan-opening-results dt { min-height: 0; }
+ html[lang="ja"] body.personal-loan-repayment-tracker-page #main > :is(.ja-loan-opening,.ja-loan-guides-title,article.post.featured) { width: calc(100% - 2rem) !important; max-width: calc(100% - 2rem) !important; }
+ html[lang="ja"] body.personal-loan-repayment-tracker-page #main .ja-loan-hero { padding: 1rem; border-radius: 20px; }
+ html[lang="ja"] body.personal-loan-repayment-tracker-page #main .plrt-record-once__results { grid-template-columns: minmax(0,1fr); }
+ html[lang="ja"] body.personal-loan-repayment-tracker-page #main .plrt-record-once__event { flex-wrap: wrap; }
+ html[lang="ja"] body.personal-loan-repayment-tracker-page #main .plrt-option-grid, html[lang="ja"] body.personal-loan-repayment-tracker-page #main .plrt-proof-grid, html[lang="ja"] body.personal-loan-repayment-tracker-page #main .plrt-boundary-grid { grid-template-columns: minmax(0,1fr); }
+ html[lang="ja"] body.personal-loan-repayment-tracker-page #main .plrt-relationship-map { width: 100%; max-width: 100%; min-width: 0; padding: .75rem; }
+ html[lang="ja"] body.personal-loan-repayment-tracker-page #main .plrt-relationship-map__loans { min-width: 0; }
+ html[lang="ja"] body.personal-loan-repayment-tracker-page #main .plrt-table { display: block; min-width: 0; width: 100%; }
+ html[lang="ja"] body.personal-loan-repayment-tracker-page #main .plrt-table caption { position: static; display: block; width: 100%; height: auto; min-width: 0 !important; max-width: 100%; box-sizing: border-box; margin-inline: 0 !important; overflow: visible; clip: auto; clip-path: none; white-space: normal; font-size: 15px; line-height: 1.7; }
+ html[lang="ja"] body.personal-loan-repayment-tracker-page #main .plrt-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+ html[lang="ja"] body.personal-loan-repayment-tracker-page #main .plrt-table :is(tbody,tr,th,td) { display: block; min-width: 0; width: 100% !important; box-sizing: border-box; }
+ html[lang="ja"] body.personal-loan-repayment-tracker-page #main .plrt-table tr { padding: .65rem; border-top: 1px solid #d6dfe0; }
+ html[lang="ja"] body.personal-loan-repayment-tracker-page #main .plrt-table :is(th,td) { padding: .4rem 0; font-size: 15px; line-height: 1.8; }
+ html[lang="ja"] body.personal-loan-repayment-tracker-page #main .plrt-table :is(th,td)::before { content: attr(data-label); display: block; font-size: 14px; font-weight: 700; line-height: 1.5; color: #42515c; text-transform: none; letter-spacing: normal; }
+ html[lang="ja"] body.personal-loan-repayment-tracker-page #main .best-next-step__grid { grid-template-columns: minmax(0,1fr); }
+}
+@media (max-width: 360px) {
+ html[lang="ja"] body.personal-loan-repayment-tracker-page #main .ja-loan-opening-results { grid-template-columns: minmax(0,1fr); gap: .4rem; }
+ html[lang="ja"] body.personal-loan-repayment-tracker-page #main .ja-loan-opening-results > div { display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: center; gap: .5rem; padding: .6rem 0; }
+ html[lang="ja"] body.personal-loan-repayment-tracker-page #main .ja-loan-opening-results dt { min-height: 0; }
+ html[lang="ja"] body.personal-loan-repayment-tracker-page #main .ja-loan-opening-results dd { margin: 0; font-size: 28px; }
+}
+
+/* Keep the worked example readable without an extra enclosing card. */
+html[lang="ja"] body.personal-loan-repayment-tracker-page #main #loan-example { background: transparent; border: 0; border-radius: 0; box-shadow: none; }
+html[lang="ja"] body.personal-loan-repayment-tracker-page #main .plrt-record-once__connected { max-width: 620px; padding: 1.2rem; }
+@media (min-width: 981px) {
+ html[lang="ja"] body.personal-loan-repayment-tracker-page #main .plrt-record-once__grid { grid-template-columns: minmax(0,1fr) minmax(0,1.1fr); align-items: start; gap: 2rem; }
+ html[lang="ja"] body.personal-loan-repayment-tracker-page #main .plrt-record-once__connected { grid-column: 2; grid-row: 1; }
+}
+
+html[lang="ja"] body.personal-loan-repayment-tracker-page #main .ja-loan-example-store a { display: inline-flex; align-items: center; min-height: 44px; padding-block: .5rem; text-decoration: underline; text-underline-offset: .2em; }
