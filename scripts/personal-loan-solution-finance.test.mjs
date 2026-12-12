@@ -87,7 +87,7 @@ test('the static app illustration, browser tool, PDF and actual money transfers 
   assert.equal(find('.plrt-record-once__tools a', first).getAttribute('href'), route);
   assert.match(find('.plrt-record-once__tools', first).textContent, /browser calculation does not set app reminders/);
   assert.match(find('.plrt-boundary-note').textContent, /not a binding contract or a regulated bank statement/);
-  assert.match(find('.plrt-hero .plrt-support-line').textContent, /One active repayment plan free/);
+  assert.match(find('.plrt-hero .plrt-support-line').textContent, /One active repayment plan is free/);
   assert.match(find('.plrt-final .plrt-support-line').textContent, /does not move money/);
   const boundaries = find('#boundaries-heading').closest('section').textContent;
   assert.match(boundaries, /Move, withdraw, or collect payments/);

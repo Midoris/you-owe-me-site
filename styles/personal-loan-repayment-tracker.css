@@ -1455,3 +1455,142 @@ html.loan-solution-editorial-document[lang="en"] body.personal-loan-repayment-tr
     transition: none !important;
   }
 }
+
+
+/* English personal-loan opening: explain the real payment before product proof. */
+html.loan-solution-editorial-document[lang="en"] body.personal-loan-repayment-tracker-page #main .plrt-hero {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
+  padding: clamp(20px, 2.5vw, 30px);
+}
+html.loan-solution-editorial-document[lang="en"] body.personal-loan-repayment-tracker-page #main .plrt-hero .plrt-eyebrow {
+  text-transform: none;
+  letter-spacing: normal;
+  margin-bottom: 8px;
+}
+html.loan-solution-editorial-document[lang="en"] body.personal-loan-repayment-tracker-page #main .plrt-hero #page-title {
+  max-width: 30ch;
+  font-size: clamp(1.9rem, 3.4vw, 2.8rem);
+  line-height: 1.12;
+}
+html.loan-solution-editorial-document[lang="en"] body.personal-loan-repayment-tracker-page #main .plrt-hero .plrt-hero__answer {
+  max-width: 82ch;
+  margin-top: 12px;
+  margin-bottom: 16px;
+}
+html.loan-solution-editorial-document[lang="en"] body.personal-loan-repayment-tracker-page #main .plrt-hero :is(.plrt-qualifier, .loan-import-hero-link, .plrt-support-line) { margin-top: 12px; }
+html.loan-solution-editorial-document[lang="en"] body.personal-loan-repayment-tracker-page #main .lt-appStoreBtn img {
+  height: auto;
+  aspect-ratio: 119.66407 / 40;
+}
+html.loan-solution-editorial-document[lang="en"] body.personal-loan-repayment-tracker-page #main :is(.plrt-actions, .plrt-record-once__download) .lt-appStoreBtn { width: min(174px, 100%) !important; }
+html.loan-solution-editorial-document[lang="en"] body.personal-loan-repayment-tracker-page #main .plrt-fit-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 174px;
+  align-items: start;
+  gap: 28px;
+  margin-top: 20px;
+}
+html.loan-solution-editorial-document[lang="en"] body.personal-loan-repayment-tracker-page #main .plrt-fit-layout .plrt-role-grid { margin: 0; }
+html.loan-solution-editorial-document[lang="en"] body.personal-loan-repayment-tracker-page #main .plrt-role-screen {
+  width: 174px;
+  max-width: 100%;
+  margin: 0;
+}
+html.loan-solution-editorial-document[lang="en"] body.personal-loan-repayment-tracker-page #main .plrt-role-screen a {
+  display: block;
+  border: 0;
+  border-radius: 18px;
+  line-height: 0;
+}
+html.loan-solution-editorial-document[lang="en"] body.personal-loan-repayment-tracker-page #main .plrt-role-screen img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  border-radius: 18px;
+}
+html.loan-solution-editorial-document[lang="en"] body.personal-loan-repayment-tracker-page #main .plrt-role-screen figcaption {
+  margin-top: 8px;
+  font-size: 14px;
+  line-height: 1.5;
+}
+html.loan-solution-editorial-document[lang="en"] body.personal-loan-repayment-tracker-page #main .plrt-role-screen a:focus-visible {
+  outline: 3px solid rgba(53, 84, 40, 0.32);
+  outline-offset: 4px;
+}
+@media (max-width: 980px) {
+  html.loan-solution-editorial-document[lang="en"] body.personal-loan-repayment-tracker-page #main .plrt-fit-layout { grid-template-columns: minmax(0, 1fr); }
+}
+
+
+/* The quiet loan example fills the opening without inserting a tall phone. */
+html.loan-solution-editorial-document[lang="en"] body.personal-loan-repayment-tracker-page #main .plrt-hero .plrt-actions { min-height: 59px; }
+html.loan-solution-editorial-document[lang="en"] body.personal-loan-repayment-tracker-page #main .plrt-hero-example {
+  box-sizing: border-box;
+  margin: 20px 0 0;
+  padding: 20px;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.88);
+}
+html.loan-solution-editorial-document[lang="en"] body.personal-loan-repayment-tracker-page #main .plrt-hero-example .plrt-hero-example__label {
+  margin: 0 0 8px;
+  color: #52616c;
+  font-size: 14px;
+  font-weight: 700;
+}
+html.loan-solution-editorial-document[lang="en"] body.personal-loan-repayment-tracker-page #main .plrt-hero-example .plrt-hero-example__intro { margin: 0 0 12px; }
+html.loan-solution-editorial-document[lang="en"] body.personal-loan-repayment-tracker-page #main .plrt-hero-example dl { margin: 0 0 8px; }
+html.loan-solution-editorial-document[lang="en"] body.personal-loan-repayment-tracker-page #main .plrt-hero-example dl > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 0;
+  border-top: 1px solid rgba(15, 23, 42, 0.08);
+}
+html.loan-solution-editorial-document[lang="en"] body.personal-loan-repayment-tracker-page #main .plrt-hero-example dt { font-size: 15px; line-height: 1.5; }
+html.loan-solution-editorial-document[lang="en"] body.personal-loan-repayment-tracker-page #main .plrt-hero-example dd {
+  margin: 0;
+  color: #18212b;
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1.3;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+html.loan-solution-editorial-document[lang="en"] body.personal-loan-repayment-tracker-page #main .plrt-hero-example > a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: #212931;
+  font-size: 15px;
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+@media (min-width: 981px) {
+  html.loan-solution-editorial-document[lang="en"] body.personal-loan-repayment-tracker-page #main .plrt-hero {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.54fr);
+    gap: 28px;
+  }
+  html.loan-solution-editorial-document[lang="en"] body.personal-loan-repayment-tracker-page #main .plrt-hero-example { margin: 0; }
+}
+@media (min-width: 768px) and (hover: hover) and (pointer: fine) and (scripting: enabled) {
+  html.loan-solution-editorial-document[lang="en"] body.personal-loan-repayment-tracker-page #main .plrt-record-once__grid { grid-template-columns: minmax(0, 1fr) 200px; }
+  html.loan-solution-editorial-document[lang="en"] body.personal-loan-repayment-tracker-page #main .plrt-record-once__handoff {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+  }
+}
+@media (max-width: 980px) {
+  html.loan-solution-editorial-document[lang="en"] body.personal-loan-repayment-tracker-page #main .plrt-role-screen {
+    justify-self: center;
+    width: 220px;
+  }
+  html.loan-solution-editorial-document[lang="en"] body.personal-loan-repayment-tracker-page #main .plrt-role-screen a {
+    width: 174px;
+    margin: 0 auto;
+  }
+  html.loan-solution-editorial-document[lang="en"] body.personal-loan-repayment-tracker-page #main .plrt-role-screen figcaption { text-align: center; }
+}
