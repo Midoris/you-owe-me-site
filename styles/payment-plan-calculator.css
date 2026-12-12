@@ -1395,3 +1395,77 @@ html.payment-plan-editorial-document[lang="en"] body.payment-plan-page .pp-noscr
   font-size: 16px;
   line-height: 1.45;
 }
+
+/* English calculator: start with the person's amount, then reveal their proposal. */
+html.payment-plan-editorial-document[lang="en"] body.payment-plan-page #main .pp-hero {
+  display: block;
+  padding: 24px;
+  margin-bottom: 16px;
+}
+html.payment-plan-editorial-document[lang="en"] body.payment-plan-page #main .pp-hero :is(header.major, .lt-heroBody) { margin: 0 0 12px; }
+html.payment-plan-editorial-document[lang="en"] body.payment-plan-page #main .pp-hero h1 { font-size: clamp(28px, 4vw, 44px); line-height: 1.1; }
+html.payment-plan-editorial-document[lang="en"] body.payment-plan-page #main .pp-hero .pp-privacy-note { margin: 0 !important; max-width: 78ch; }
+html.payment-plan-editorial-document[lang="en"] body.payment-plan-page .pp-start-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; margin-top: 8px; }
+html.payment-plan-editorial-document[lang="en"] body.payment-plan-page .pp-start-actions :is(a, button) { display: inline-flex; align-items: center; width: auto; min-height: 44px; margin: 0; }
+html.payment-plan-editorial-document[lang="en"] body.payment-plan-page #main #pp-example-help { margin: 2px 0 0; font-size: 14px; line-height: 1.45; }
+html.payment-plan-editorial-document[lang="en"] body.payment-plan-page .pp-tool-shell { padding: 20px; gap: 0; }
+html.payment-plan-editorial-document[lang="en"] body.payment-plan-page .pp-field-grid--amounts { grid-template-columns: minmax(0, 1.1fr) minmax(5rem, .5fr) repeat(2, minmax(0, 1fr)); }
+html.payment-plan-editorial-document[lang="en"] body.payment-plan-page .pp-results[hidden] { display: none !important; }
+html.payment-plan-editorial-document[lang="en"] body.payment-plan-page .pp-result-overview { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 16px; align-items: start; }
+html.payment-plan-editorial-document[lang="en"] body.payment-plan-page .pp-summary-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 20px; margin: 0; }
+html.payment-plan-editorial-document[lang="en"] body.payment-plan-page .pp-summary-card { padding: 0; border: 0; border-radius: 0; background: transparent; box-shadow: none; }
+html.payment-plan-editorial-document[lang="en"] body.payment-plan-page .pp-summary-card:nth-child(3) { grid-column: 1 / -1; }
+html.payment-plan-editorial-document[lang="en"] body.payment-plan-page .pp-result-overview .pp-editorial-schedule { margin: 0; }
+html.payment-plan-editorial-document[lang="en"] body.payment-plan-page .pp-output-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
+html.payment-plan-editorial-document[lang="en"] body.payment-plan-page .pp-output-card--message { padding: 0; border: 0; border-radius: 0; background: transparent; box-shadow: none; }
+html.payment-plan-editorial-document[lang="en"] body.payment-plan-page .pp-output-grid > details { margin: 0; box-shadow: none; }
+html.payment-plan-editorial-document[lang="en"] body.payment-plan-page .pp-continuation-links { grid-column: 1 / -1; }
+html.payment-plan-editorial-document[lang="en"] body.payment-plan-page #main .pp-continuation-links p { margin: 0; }
+html.payment-plan-editorial-document[lang="en"] body.payment-plan-page #main .pp-continuation-links a { text-decoration: underline; text-underline-offset: .16em; font-weight: 700; }
+html.payment-plan-editorial-document[lang="en"] body.payment-plan-page :is(#payment-plan-results, #payment-plan-examples) { scroll-margin-top: 4.5rem; }
+@media (max-width: 980px) {
+  html.payment-plan-editorial-document[lang="en"] body.payment-plan-page .pp-field-grid--amounts { grid-template-columns: minmax(0, 1fr) 5.5rem; }
+  html.payment-plan-editorial-document[lang="en"] body.payment-plan-page .pp-field-grid--amounts > .pp-field:nth-child(n+3) { grid-column: 1 / -1; }
+}
+@media (max-width: 736px) {
+  html.payment-plan-editorial-document[lang="en"] body.payment-plan-page #main .pp-hero { padding: 20px 16px 16px; }
+  html.payment-plan-editorial-document[lang="en"] body.payment-plan-page .pp-tool-shell { padding: 12px; }
+  html.payment-plan-editorial-document[lang="en"] body.payment-plan-page .pp-fieldset { padding: 12px; }
+  html.payment-plan-editorial-document[lang="en"] body.payment-plan-page .pp-result-overview { grid-template-columns: minmax(0, 1fr); }
+  html.payment-plan-editorial-document[lang="en"] body.payment-plan-page .pp-summary-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* Keep the example alongside the introduction, not above the person's fields. */
+html.payment-plan-editorial-document[lang="en"] body.payment-plan-page #main .pp-hero header.major h1 { margin-bottom: 12px; }
+html.payment-plan-editorial-document[lang="en"] body.payment-plan-page .pp-hero-example { margin-top: 12px; }
+html.payment-plan-editorial-document[lang="en"] body.payment-plan-page .pp-result-overview { grid-template-columns: minmax(0, .42fr) minmax(0, .58fr); margin-top: 12px; }
+html.payment-plan-editorial-document[lang="en"] body.payment-plan-page #payment-plan-results:focus { outline: 3px solid rgba(53, 84, 40, .32); outline-offset: 8px; border-radius: 16px; }
+html.payment-plan-editorial-document[lang="en"] body.payment-plan-page .pp-copy-heading { grid-template-columns: minmax(0, 1fr); gap: 0; }
+html.payment-plan-editorial-document[lang="en"] body.payment-plan-page .pp-copy-status:empty { display: none; }
+html.payment-plan-editorial-document[lang="en"] body.payment-plan-page #main .pp-copy-panel h3 { margin: 12px 0 !important; }
+html.payment-plan-editorial-document[lang="en"] body.payment-plan-page .pp-editorial-product-copy .pp-app-actions { margin: 16px 0 20px; }
+@media (min-width: 981px) {
+  html.payment-plan-editorial-document[lang="en"] body.payment-plan-page #main .pp-hero { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 24px; align-items: center; }
+  html.payment-plan-editorial-document[lang="en"] body.payment-plan-page .pp-hero-example { margin: 0; }
+}
+@media (max-width: 980px) {
+  html.payment-plan-editorial-document[lang="en"] body.payment-plan-page .pp-result-overview { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* Worked examples keep every amount visible in all three columns. */
+html.payment-plan-editorial-document[lang="en"] body.payment-plan-page #payment-plan-examples .pp-static-card { padding: 12px; }
+html.payment-plan-editorial-document[lang="en"] body.payment-plan-page #payment-plan-examples .pp-static-table { width: 100%; min-width: 0; table-layout: fixed; }
+html.payment-plan-editorial-document[lang="en"] body.payment-plan-page #main #payment-plan-examples .pp-static-table :is(th, td) { padding: 8px 4px; font-size: 14px; line-height: 1.45; overflow-wrap: normal; word-break: normal; }
+html.payment-plan-editorial-document[lang="en"] body.payment-plan-page #payment-plan-examples .pp-static-table :is(th, td):first-child { width: 40%; }
+html.payment-plan-editorial-document[lang="en"] body.payment-plan-page #payment-plan-examples .pp-example-money { white-space: nowrap; }
+html.payment-plan-editorial-document[lang="en"] body.payment-plan-page [data-output="record"] { white-space: pre-line; }
+@media (max-width: 360px) {
+  html.payment-plan-editorial-document[lang="en"] body.payment-plan-page #main #payment-plan-examples .pp-static-table th {
+    padding-inline: 5px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0;
+    text-transform: none;
+  }
+}

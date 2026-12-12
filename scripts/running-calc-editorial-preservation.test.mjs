@@ -1,3 +1,4 @@
+import {normalizeReviewedPaymentPlanOpeningSource} from '../tests/helpers/reviewed-language-copy.mjs';
 import {normalizeReviewedLoanTrackerAcquisitionSource} from '../tests/helpers/reviewed-language-copy.mjs';
 import {normalizeReviewedLoanSolutionEditorialSource,normalizeReviewedCoupleCalcEditorialSource} from '../tests/helpers/reviewed-language-copy.mjs';
 import test from 'node:test';
@@ -8,7 +9,7 @@ import {parseStaticPage} from '../tests/helpers/static-dom.mjs';
 import {contentRegistry} from '../content/content-registry.mjs';
 import {renderBestNextStep} from './best-next-step-component.mjs';
 const base='245ec09fb10d8dd533881b69e36acac86f342a30',file='tools/running-balance-calculator/index.html',route='/tools/running-balance-calculator/';
-const read=f=>readFileSync(new URL('../'+f,import.meta.url),'utf8'),old=f=>execFileSync('git',['show',base+':'+f],{encoding:'utf8'}),previous=old(file),current=read(file),before=parseStaticPage(previous),after=parseStaticPage(current),attrs=n=>Object.fromEntries([...n.attributes]);
+const read=f=>{const source=readFileSync(new URL('../'+f,import.meta.url),'utf8');return f==='scripts/payment-plan-calculator.js'?normalizeReviewedPaymentPlanOpeningSource(source,f):source;},old=f=>execFileSync('git',['show',base+':'+f],{encoding:'utf8'}),previous=old(file),current=read(file),before=parseStaticPage(previous),after=parseStaticPage(current),attrs=n=>Object.fromEntries([...n.attributes]);
 const scripts=h=>[...h.matchAll(/<script\b[^>]*\bsrc="[^"]+"[^>]*><\/script>/g)].map(m=>m[0]);
 const text=n=>n.textContent.replace(/\s+/g,' ').trim();
 test('running calculator full head retains search identity with exact zoom Dec1 stylesheet and noJS stock integration',()=>{

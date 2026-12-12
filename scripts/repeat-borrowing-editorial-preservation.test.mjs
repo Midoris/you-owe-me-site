@@ -1,3 +1,4 @@
+import {normalizeReviewedPaymentPlanOpeningSource} from '../tests/helpers/reviewed-language-copy.mjs';
 import {normalizeReviewedLoanTrackerAcquisitionSource} from '../tests/helpers/reviewed-language-copy.mjs';
 import {normalizeReviewedPoliteNoAcquisitionSource} from '../tests/helpers/reviewed-language-copy.mjs';
 import test from 'node:test';
@@ -9,7 +10,7 @@ import {parseStaticPage} from '../tests/helpers/static-dom.mjs';
 import {contentRegistry} from '../content/content-registry.mjs';
 import {renderBestNextStep} from './best-next-step-component.mjs';
 const base='99a26f00af2eb4f8d50c2180c10565b5a36311a7',file='blog/how-to-handle-a-friend-who-keeps-borrowing-money/index.html',route='/blog/how-to-handle-a-friend-who-keeps-borrowing-money/';
-const read=f=>readFileSync(new URL('../'+f,import.meta.url),'utf8'),old=f=>execFileSync('git',['show',base+':'+f],{encoding:'utf8'}),previous=old(file),current=read(file),before=parseStaticPage(previous),after=parseStaticPage(current),attrs=n=>Object.fromEntries([...n.attributes]);
+const read=f=>{const source=readFileSync(new URL('../'+f,import.meta.url),'utf8');return ['scripts/payment-plan-calculator.js','styles/payment-plan-calculator.css','tools/payment-plan-calculator/index.html'].includes(f)?normalizeReviewedPaymentPlanOpeningSource(source,f):source;},old=f=>execFileSync('git',['show',base+':'+f],{encoding:'utf8'}),previous=old(file),current=read(file),before=parseStaticPage(previous),after=parseStaticPage(current),attrs=n=>Object.fromEntries([...n.attributes]);
 const scripts=h=>[...h.matchAll(/<script\b[^>]*\bsrc="[^"]+"[^>]*><\/script>/g)].map(m=>m[0]);
 const text=n=>n.textContent.replace(/\s+/g,' ').trim(),normalized=s=>s.replace(/&(?:ldquo|rdquo);/g,'"').replace(/[‘’]/g,"'").replace(/[“”]/g,'"').replace(/[—–]/g,'-').replace(/\s+/g,' ').trim();
 const oldFaq='Do not treat the new request as separate. First write down what is still open, what has been repaid, and what expectation was set before. Then decide whether you need a repayment plan, a boundary, or a pause on any new lending.',newFaq='Treat the new request and the earlier balance as separate decisions. Check what was agreed and repaid, then decide whether to follow up on the old amount or lend again.';

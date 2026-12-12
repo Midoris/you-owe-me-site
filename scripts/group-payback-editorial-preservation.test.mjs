@@ -1,3 +1,4 @@
+import {normalizeReviewedPaymentPlanOpeningSource} from '../tests/helpers/reviewed-language-copy.mjs';
 import {normalizeReviewedLoanTrackerAcquisitionSource} from '../tests/helpers/reviewed-language-copy.mjs';
 import {normalizeReviewedPoliteNoAcquisitionSource} from '../tests/helpers/reviewed-language-copy.mjs';
 import test from 'node:test';
@@ -9,7 +10,7 @@ import {parseStaticPage} from '../tests/helpers/static-dom.mjs';
 import {contentRegistry} from '../content/content-registry.mjs';
 import {renderBestNextStep} from './best-next-step-component.mjs';
 const base='3498cbd25f10b9f81bf71b841e357f5ec8e5ab17',file='tools/group-payback-calculator/index.html',route='/tools/group-payback-calculator/';
-const read=f=>readFileSync(new URL('../'+f,import.meta.url),'utf8'),old=f=>execFileSync('git',['show',base+':'+f],{encoding:'utf8'}),previous=old(file),current=read(file),before=parseStaticPage(previous),after=parseStaticPage(current),attrs=n=>Object.fromEntries([...n.attributes]);
+const read=f=>{const source=readFileSync(new URL('../'+f,import.meta.url),'utf8');return ['scripts/payment-plan-calculator.js','styles/payment-plan-calculator.css'].includes(f)?normalizeReviewedPaymentPlanOpeningSource(source,f):source;},old=f=>execFileSync('git',['show',base+':'+f],{encoding:'utf8'}),previous=old(file),current=read(file),before=parseStaticPage(previous),after=parseStaticPage(current),attrs=n=>Object.fromEntries([...n.attributes]);
 const scripts=h=>[...h.matchAll(/<script\b[^>]*\bsrc="[^"]+"[^>]*><\/script>/g)].map(m=>m[0]);
 const text=n=>n.textContent.replace(/\s+/g,' ').trim();
 test('group payback preserves full search head except precise zoom modified-date and two dependency additions',()=>{

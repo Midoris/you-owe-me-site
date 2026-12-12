@@ -3378,7 +3378,7 @@ export const contentRegistry = [
     relatedSolutions: ["/solutions/temporary-financial-support-tracker/", "/solutions/personal-loan-repayment-tracker/", "/solutions/app-to-track-money-owed/"],
     appStoreCpp: "temporary-financial-support",
     tags: ["calculator", "payment-plan", "repayments", "installments"],
-    updated: "2026-12-01",
+    updated: "2026-12-12",
     status: "live",
     priority: "core",
     primaryCta: "Calculate a payment plan",

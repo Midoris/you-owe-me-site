@@ -20,6 +20,9 @@
   var outputRevision = 0;
   var copyOperation = 0;
   var baselineForm = "";
+  var validationAttempted = false;
+  var exampleLoaded = false;
+  var exampleEdited = false;
   var copyStates = new WeakMap();
   var feedbackOwners = new WeakMap();
 
@@ -490,6 +493,12 @@
   }
 
   function render(values, result) {
+    if (els.results) els.results.hidden = false;
+    if (els.resultIntro) {
+      els.resultIntro.hidden = !exampleLoaded;
+      els.resultIntro.textContent = exampleLoaded ? (exampleEdited ? "Editing the example. Clear fields to start your own plan." : "Example proposal: July–September 2026. These are not recorded payments.") : "";
+    }
+    if (els.exampleEditNote) els.exampleEditNote.hidden = true;
     if (els.resultStatus) {
       if (result.state === "settled") els.resultStatus.textContent = "Recorded balance is zero";
       else if (result.state === "overpaid") els.resultStatus.textContent = "Check numbers";
@@ -502,18 +511,20 @@
     renderOutputs(values, result);
   }
 
-  function renderInvalid(message) {
-    var safeMessage = message || "Check the highlighted fields.";
+  function renderInvalid(message, showErrors) {
+    var safeMessage = showErrors ? (message || "Check the highlighted fields.") : "";
+    if (els.results) els.results.hidden = true;
+    if (els.exampleEditNote) els.exampleEditNote.hidden = !(exampleLoaded && exampleEdited);
 
     if (els.formStatus) els.formStatus.textContent = safeMessage;
-    if (els.resultStatus) els.resultStatus.textContent = "Check fields";
-    if (els.resultNote) els.resultNote.textContent = message || "Check the fields above before using the plan.";
+    if (els.resultStatus) els.resultStatus.textContent = showErrors ? "Check fields" : "";
+    if (els.resultNote) els.resultNote.textContent = safeMessage;
     if (els.planLabel) els.planLabel.textContent = "Payment plan";
 
-    setText("remaining", "Check fields");
-    setText("plan", "Needs valid input");
-    setText("count", "-");
-    setText("finalDate", "-");
+    setText("remaining", "");
+    setText("plan", "");
+    setText("count", "");
+    setText("finalDate", "");
 
     if (els.finalSmallCard) els.finalSmallCard.hidden = true;
     setText("finalSmall", "");
@@ -531,9 +542,9 @@
     lastOutput.message = "";
     lastOutput.summary = "";
     lastOutput.record = "";
-    if (els.outputs.message) els.outputs.message.textContent = "Enter valid amounts to generate a repayment message.";
-    if (els.outputs.summary) els.outputs.summary.textContent = "Enter valid amounts to generate a plan summary.";
-    if (els.outputs.record) els.outputs.record.textContent = "Enter valid amounts to generate a record note.";
+    if (els.outputs.message) els.outputs.message.textContent = "";
+    if (els.outputs.summary) els.outputs.summary.textContent = "";
+    if (els.outputs.record) els.outputs.record.textContent = "";
     setCopyButtonsDisabled(true);
   }
 
@@ -552,6 +563,7 @@
   }
 
   function generate(options) {
+    if (options && options.validate) validationAttempted = true;
     (els.outputButtons || []).forEach(resetCopyState);
     outputRevision += 1;
     var values = getValues();
@@ -560,8 +572,8 @@
     clearErrors();
     var result = calculate(values);
     if (result.state === "invalid") {
-      result.errors.forEach(function (error) { setError(error.field, error.message); });
-      renderInvalid(result.error);
+      if (validationAttempted) result.errors.forEach(function (error) { setError(error.field, error.message); });
+      renderInvalid(result.error, validationAttempted);
       if (options && options.scroll) focusFirstError(result.errors);
       return false;
     }
@@ -569,7 +581,11 @@
     if (!(options && options.silent)) dispatchToolEvent("payment_plan_calculate", values, {
       result_state: result.state, payment_count: result.plan ? result.plan.numberOfPayments : 0
     });
-    if (options && options.scroll && els.results) els.results.scrollIntoView({ behavior: "smooth", block: "start" });
+    if (options && options.scroll && els.results) {
+      focusSafely(els.results);
+      var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      els.results.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
+    }
     return true;
   }
 
@@ -606,6 +622,8 @@
   }
 
   function loadExample() {
+    exampleLoaded = true;
+    exampleEdited = false;
     var first = new Date(2026, 6, 1);
     var target = new Date(2026, 8, 1);
 
@@ -627,7 +645,7 @@
     var amountMode = document.querySelector("input[name='pp-mode'][value='amount']");
     if (amountMode) amountMode.checked = true;
     syncModePanels("amount");
-    generate({ scroll: true });
+    generate({ scroll: true, validate: true });
     baselineForm = formSnapshot();
   }
 
@@ -652,8 +670,18 @@
     var amountMode = document.querySelector("input[name='pp-mode'][value='amount']");
     if (amountMode) amountMode.checked = true;
     syncModePanels("amount");
-    generate();
+    validationAttempted = false;
+    exampleLoaded = false;
+    exampleEdited = false;
+    [els.form, els.results].forEach(function (container) {
+      if (container) container.querySelectorAll("details").forEach(function (details) { details.removeAttribute("open"); });
+    });
+    (els.outputButtons || []).forEach(resetCopyState);
+    outputRevision += 1;
+    clearErrors();
+    renderInvalid("", false);
     baselineForm = formSnapshot();
+    if (els.total) els.total.focus();
   }
 
   function focusSafely(element) {
@@ -755,14 +783,16 @@
 
     els.form.addEventListener("submit", function (event) {
       event.preventDefault();
-      generate({ scroll: true });
+      generate({ scroll: true, validate: true });
     });
 
     els.form.addEventListener("input", function () {
+      if (exampleLoaded) exampleEdited = true;
       generate();
     });
 
     els.form.addEventListener("change", function (event) {
+      if (exampleLoaded) exampleEdited = true;
       if (event.target && event.target.name === "pp-mode") {
         syncModePanels(getMode());
       }
@@ -821,6 +851,8 @@
       datePanel: document.querySelector("[data-mode-panel='date']"),
       formStatus: document.querySelector("[data-form-status]"),
       resultStatus: document.querySelector("[data-result-status]"),
+      resultIntro: document.querySelector("[data-result-intro]"),
+      exampleEditNote: document.querySelector("[data-example-edit-note]"),
       resultNote: document.querySelector("[data-result-note]"),
       scheduleBody: document.querySelector("[data-schedule-body]"),
       copyStatus: document.querySelector("[data-copy-status]"),
@@ -853,7 +885,8 @@
     setDefaultDates();
     syncModePanels(getMode());
     bindEvents();
-    generate({ silent: true });
+    clearErrors();
+    renderInvalid("", false);
     baselineForm = formSnapshot();
   });
 })();

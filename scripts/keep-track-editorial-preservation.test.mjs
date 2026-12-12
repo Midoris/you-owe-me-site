@@ -1,3 +1,4 @@
+import {normalizeReviewedPaymentPlanOpeningSource} from '../tests/helpers/reviewed-language-copy.mjs';
 import {normalizeReviewedLoanTrackerAcquisitionSource} from '../tests/helpers/reviewed-language-copy.mjs';
 import {normalizeReviewedLoanSolutionEditorialSource,normalizeReviewedCoupleCalcEditorialSource,normalizeReviewedRunningCalcEditorialSource} from '../tests/helpers/reviewed-language-copy.mjs';
 import test from 'node:test';
@@ -10,7 +11,7 @@ import {siteLocales,sharedAssetVersions} from '../content/site-locales.mjs';
 import {renderLocaleHtml} from './sync-site-locales.mjs';
 import {renderBestNextStep} from './best-next-step-component.mjs';
 const base='b05defabfcb2ffb52a128f4b31949f242a64f3f4',file='blog/how-to-keep-track-of-who-owes-you-money/index.html',route='/blog/how-to-keep-track-of-who-owes-you-money/';
-const read=f=>readFileSync(new URL('../'+f,import.meta.url),'utf8'),old=f=>execFileSync('git',['show',base+':'+f],{encoding:'utf8'}),previous=old(file),current=read(file),before=parseStaticPage(previous),after=parseStaticPage(current),attrs=n=>Object.fromEntries([...n.attributes]);
+const read=f=>{const source=readFileSync(new URL('../'+f,import.meta.url),'utf8');return f==='scripts/payment-plan-calculator.js'?normalizeReviewedPaymentPlanOpeningSource(source,f):source;},old=f=>execFileSync('git',['show',base+':'+f],{encoding:'utf8'}),previous=old(file),current=read(file),before=parseStaticPage(previous),after=parseStaticPage(current),attrs=n=>Object.fromEntries([...n.attributes]);
 const scripts=h=>[...h.matchAll(/<script\b[^>]*\bsrc="[^"]+"[^>]*><\/script>/g)].map(m=>m[0]);
 const text=n=>n.textContent.replace(/\s+/g,' ').trim();
 test('keep-track full search head preserves published identity and9hreflang with precise modified/cache/noJS integration',()=>{

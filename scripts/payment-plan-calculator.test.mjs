@@ -18,18 +18,19 @@ function runtime(options={}){
   e.run(script);e.set=(values)=>{for(const[id,value]of Object.entries(values))e.edit('#pp-'+id,value);};e.submit=()=>e.query('#payment-plan-form').dispatchEvent({type:'submit',preventDefault(){}});
   e.mode=value=>{e.document.querySelectorAll('input[name="pp-mode"]').forEach(n=>{n.checked=false;});e.query(`input[name="pp-mode"][value="${value}"]`).checked=true;e.query(`input[name="pp-mode"][value="${value}"]`).dispatchEvent({type:'change'});};return e;
 }
+function exampleRuntime(options={}){const e=runtime(options);e.query('[data-action="load-example"]').dispatchEvent({type:'click'});return e;}
 test('subcent and overflow inputs never become a copied repaid or nonfinite plan',()=>{
-  const e=runtime();e.set({total:'0.004',repaid:'0',extra:'0','regular-payment':'0.01'});assert.equal(e.query('[data-result-status]').textContent,'Check fields');assert.equal(e.query('[data-copy-output="summary"]').disabled,true);
-  e.set({total:'1e308','regular-payment':'1e308'});assert.equal(e.query('[data-result-status]').textContent,'Check fields');assert.doesNotMatch(e.query('[data-output="summary"]').textContent,/∞|NaN/);
+  const e=exampleRuntime();e.set({total:'0.004',repaid:'0',extra:'0','regular-payment':'0.01'});assert.equal(e.query('#payment-plan-results').hidden,true);assert.equal(e.query('[data-copy-output="summary"]').disabled,true);
+  e.set({total:'1e308','regular-payment':'1e308'});assert.equal(e.query('#payment-plan-results').hidden,true);assert.doesNotMatch(e.query('[data-output="summary"]').textContent,/∞|NaN/);
 });
 test('planned upfront clearing is conditional and does not mark actual money repaid',()=>{
-  const e=runtime();e.set({total:'100',repaid:'0',extra:'100'});assert.equal(e.query('[data-summary="remaining"]').textContent,'$100.00');assert.equal(e.query('[data-summary="count"]').textContent,'0');assert.doesNotMatch(e.query('[data-result-status]').textContent,/Fully repaid/);assert.match(e.query('[data-output="summary"]').textContent,/planned|Planned/);
+  const e=exampleRuntime();e.set({total:'100',repaid:'0',extra:'100'});assert.equal(e.query('[data-summary="remaining"]').textContent,'$100.00');assert.equal(e.query('[data-summary="count"]').textContent,'0');assert.doesNotMatch(e.query('[data-result-status]').textContent,/Fully repaid/);assert.match(e.query('[data-output="summary"]').textContent,/planned|Planned/);
 });
 test('monthly target uses the original day anchor and excludes March31 after a March30 target',()=>{
-  const e=runtime();e.set({total:'100',repaid:'0',extra:'0','first-payment-date':'2026-01-31','target-date':'2026-03-30'});e.mode('date');assert.equal(e.query('[data-summary="plan"]').textContent,'$50.00 monthly');assert.equal(e.query('[data-summary="count"]').textContent,'2');assert.equal(e.query('[data-summary="finalDate"]').textContent,'February 28, 2026');
+  const e=exampleRuntime();e.set({total:'100',repaid:'0',extra:'0','first-payment-date':'2026-01-31','target-date':'2026-03-30'});e.mode('date');assert.equal(e.query('[data-summary="plan"]').textContent,'$50.00 monthly');assert.equal(e.query('[data-summary="count"]').textContent,'2');assert.equal(e.query('[data-summary="finalDate"]').textContent,'February 28, 2026');
 });
 test('legacy false does not claim Copy success or log a successful copy',async()=>{
-  const e=runtime();e.window.navigator.clipboard=undefined;e.document.execCommand=()=>false;await e.click('[data-copy-output="summary"]');assert.equal(e.events.filter(x=>x.detail?.eventName==='payment_plan_copy_summary').length,0);assert.equal(e.copied.length,0);assert.equal(e.document.querySelectorAll('textarea').length,0);assert.doesNotMatch(e.query('[data-copy-status]').textContent,/^Copied$/);
+  const e=exampleRuntime();e.window.navigator.clipboard=undefined;e.document.execCommand=()=>false;await e.click('[data-copy-output="summary"]');assert.equal(e.events.filter(x=>x.detail?.eventName==='payment_plan_copy_summary').length,0);assert.equal(e.copied.length,0);assert.equal(e.document.querySelectorAll('textarea').length,0);assert.doesNotMatch(e.query('[data-copy-status]').textContent,/^Copied$/);
 });
 
 const model=createRequire(import.meta.url)('./payment-plan-calculator.js');
@@ -76,62 +77,62 @@ test('pure errors reject unknown enums and missing dates rather than silently ch
 });
 
 test('actual overpayment never becomes positive still-owed money in any output',()=>{
-  const e=runtime();e.set({total:'100',repaid:'120',extra:'0'});assert.equal(e.query('[data-summary="remaining"]').textContent,'$0.00');
+  const e=exampleRuntime();e.set({total:'100',repaid:'120',extra:'0'});assert.equal(e.query('[data-summary="remaining"]').textContent,'$0.00');
   for(const kind of ['message','summary','record']){const text=e.query(`[data-output="${kind}"]`).textContent;assert.match(text,/exceed.*\$20\.00/);assert.doesNotMatch(text,/Still owed[^\n]*\$20\.00/);}
 });
 test('a single payment never suggests paying the entered larger regular cap',()=>{
-  const e=runtime();e.set({total:'100',repaid:'0',extra:'0','regular-payment':'200'});assert.equal(e.query('[data-summary="plan"]').textContent,'$100.00 one payment');
+  const e=exampleRuntime();e.set({total:'100',repaid:'0',extra:'0','regular-payment':'200'});assert.equal(e.query('[data-summary="plan"]').textContent,'$100.00 one payment');
   for(const kind of ['message','summary','record']){const text=e.query(`[data-output="${kind}"]`).textContent;assert.match(text,/\$100\.00/);assert.doesNotMatch(text,/\$200\.00/);}
 });
 test('live invalid draft clears snapshots, disables dynamic Copy, and explicit Update focuses its field',()=>{
-  const e=runtime();const input=e.query('#pp-total');input.focus();e.set({total:'1,2'});assert.equal(e.document.activeElement,input);assert.equal(input.getAttribute('aria-invalid'),'true');assert.equal(e.query('[data-copy-output="message"]').disabled,true);assert.doesNotMatch(e.query('[data-output="summary"]').textContent,/520|Final payment date/);
+  const e=exampleRuntime();const input=e.query('#pp-total');input.focus();e.set({total:'1,2'});assert.equal(e.document.activeElement,input);assert.equal(input.getAttribute('aria-invalid'),'true');assert.equal(e.query('[data-copy-output="message"]').disabled,true);assert.doesNotMatch(e.query('[data-output="summary"]').textContent,/520|Final payment date/);
   e.query('#pp-purpose').focus();e.submit();assert.equal(e.document.activeElement,input);e.set({total:'720'});assert.equal(input.getAttribute('aria-invalid'),'false');assert.equal(e.query('[data-copy-output="summary"]').disabled,false);
 });
 test('each dynamic Copy is exactly the visible preview; captured event metadata excludes private content',async()=>{
-  const e=runtime();e.set({purpose:'PRIVATE purpose', 'repaying-person':'PRIVATE payer','receiving-person':'PRIVATE recipient',extra:'20'});
+  const e=exampleRuntime();e.set({purpose:'PRIVATE purpose', 'repaying-person':'PRIVATE payer','receiving-person':'PRIVATE recipient',extra:'20'});
   for(const target of ['message','summary','record']){const button=e.query(`[data-copy-output="${target}"]`);button.focus();const visible=e.query(`[data-output="${target}"]`).textContent;await e.click(`[data-copy-output="${target}"]`);assert.equal(e.copied.at(-1),visible);assert.equal(e.document.activeElement,button);assert.equal(button.closest('.pp-output-card').querySelector('[data-copy-feedback]').textContent,'Copied');}
   const copiedEvents=e.events.filter(x=>/payment_plan_copy_/.test(x.detail?.eventName||''));assert.equal(copiedEvents.length,3);for(const event of copiedEvents){assert.deepEqual(Object.keys(event.detail).sort(),['copy_target','eventName','frequency','mode','perspective']);assert.doesNotMatch(JSON.stringify(event),/PRIVATE|520|720/);}
 });
 test('all five static templates copy their actual text even while the calculator is invalid',async()=>{
-  const e=runtime();e.set({total:''});const buttons=e.document.querySelectorAll('[data-copy-template]');assert.equal(buttons.length,5);
+  const e=exampleRuntime();e.set({total:''});const buttons=e.document.querySelectorAll('[data-copy-template]');assert.equal(buttons.length,5);
   for(let i=0;i<buttons.length;i++){const button=buttons[i],label=button.textContent;button.dispatchEvent({type:'click'});await flush();assert.equal(e.copied.at(-1),button.closest('.pp-template-card').querySelector('[data-template-text]').textContent);assert.equal(button.textContent,'Copied');e.runTimers();assert.equal(button.textContent,label);}
   assert.equal(e.events.filter(x=>/payment_plan_copy_/.test(x.detail?.eventName||'')).length,0);
 });
 for(const outcome of ['true','false','throw'])test(`legacy ${outcome}: cleanup, focus and truthful local feedback`,async()=>{
-  const e=runtime();e.window.navigator.clipboard=undefined;const button=e.query('[data-copy-output="summary"]');button.focus();e.document.execCommand=()=>{if(outcome==='throw')throw Error('denied');if(outcome==='true')e.copied.push(e.document.querySelector('textarea').value);return outcome==='true';};
+  const e=exampleRuntime();e.window.navigator.clipboard=undefined;const button=e.query('[data-copy-output="summary"]');button.focus();e.document.execCommand=()=>{if(outcome==='throw')throw Error('denied');if(outcome==='true')e.copied.push(e.document.querySelector('textarea').value);return outcome==='true';};
   await e.click('[data-copy-output="summary"]');assert.equal(e.document.querySelectorAll('textarea').length,0);assert.equal(e.document.activeElement,button);assert.equal(e.copied.length,outcome==='true'?1:0);assert.equal(e.events.filter(x=>x.detail?.eventName==='payment_plan_copy_summary').length,outcome==='true'?1:0);assert.match(button.closest('.pp-output-card').querySelector('[data-copy-feedback]').textContent,outcome==='true'?/^Copied$/:/manually/);e.runTimers();assert.equal(button.textContent,'Copy summary');
 });
 test('legacy cleanup respects intentional focus change during the native operation',async()=>{
-  const e=runtime();e.window.navigator.clipboard=undefined;const other=e.query('#pp-purpose');e.document.execCommand=()=>{other.focus();return true;};await e.click('[data-copy-output="summary"]');assert.equal(e.document.activeElement,other);assert.equal(e.document.querySelectorAll('textarea').length,0);
+  const e=exampleRuntime();e.window.navigator.clipboard=undefined;const other=e.query('#pp-purpose');e.document.execCommand=()=>{other.focus();return true;};await e.click('[data-copy-output="summary"]');assert.equal(e.document.activeElement,other);assert.equal(e.document.querySelectorAll('textarea').length,0);
 });
 test('an older native denial cannot fallback over a newer successful Copy',async()=>{
-  const e=runtime();let rejectOld;e.window.navigator.clipboard.writeText=()=>new Promise((_,reject)=>{rejectOld=reject;});await e.click('[data-copy-output="message"]');
+  const e=exampleRuntime();let rejectOld;e.window.navigator.clipboard.writeText=()=>new Promise((_,reject)=>{rejectOld=reject;});await e.click('[data-copy-output="message"]');
   e.window.navigator.clipboard.writeText=async text=>{e.copied.push(text);};await e.click('[data-copy-output="summary"]');const latest=e.copied[0];let attempts=0;e.document.execCommand=()=>{attempts++;return true;};rejectOld(Error('late denied'));await flush();assert.equal(attempts,0);assert.deepEqual(e.copied,[latest]);assert.equal(e.events.filter(x=>/payment_plan_copy_/.test(x.detail?.eventName||'')).length,1);
 });
 test('output revision makes denied or successful old requests obsolete without changing clipboard or events',async()=>{
-  for(const outcome of ['reject','resolve']){const e=runtime();let settle;e.window.navigator.clipboard.writeText=()=>new Promise((resolve,reject)=>{settle=outcome==='resolve'?resolve:reject;});await e.click('[data-copy-output="summary"]');e.set({total:'invalid'});let attempts=0;e.document.execCommand=()=>{attempts++;return true;};settle(outcome==='reject'?Error('denied'):undefined);await flush();assert.equal(attempts,0);assert.equal(e.events.filter(x=>/payment_plan_copy_/.test(x.detail?.eventName||'')).length,0);assert.notEqual(e.query('[data-copy-output="summary"]').textContent,'Copied');}
+  for(const outcome of ['reject','resolve']){const e=exampleRuntime();let settle;e.window.navigator.clipboard.writeText=()=>new Promise((resolve,reject)=>{settle=outcome==='resolve'?resolve:reject;});await e.click('[data-copy-output="summary"]');e.set({total:'invalid'});let attempts=0;e.document.execCommand=()=>{attempts++;return true;};settle(outcome==='reject'?Error('denied'):undefined);await flush();assert.equal(attempts,0);assert.equal(e.events.filter(x=>/payment_plan_copy_/.test(x.detail?.eventName||'')).length,0);assert.notEqual(e.query('[data-copy-output="summary"]').textContent,'Copied');}
 });
 test('late denied fallback restores the current connected focus, not an old initiating button',async()=>{
-  const e=runtime();let reject;e.window.navigator.clipboard.writeText=()=>new Promise((_,no)=>{reject=no;});await e.click('[data-copy-output="summary"]');const other=e.query('#pp-purpose');other.focus();reject(Error('denied'));await flush();assert.equal(e.document.activeElement,other);assert.equal(e.document.querySelectorAll('textarea').length,0);assert.equal(e.copied.length,1);
+  const e=exampleRuntime();let reject;e.window.navigator.clipboard.writeText=()=>new Promise((_,no)=>{reject=no;});await e.click('[data-copy-output="summary"]');const other=e.query('#pp-purpose');other.focus();reject(Error('denied'));await flush();assert.equal(e.document.activeElement,other);assert.equal(e.document.querySelectorAll('textarea').length,0);assert.equal(e.copied.length,1);
 });
 test('rapid mixed outcomes retain authored labels and newer local feedback',async()=>{
-  const e=runtime();const button=e.query('[data-copy-output="summary"]'),label=button.textContent;await e.click('[data-copy-output="summary"]');e.window.navigator.clipboard=undefined;e.document.execCommand=()=>false;await e.click('[data-copy-output="summary"]');assert.equal(button.textContent,'Select and copy');e.runTimers();assert.equal(button.textContent,label);assert.equal(button.closest('.pp-output-card').querySelector('[data-copy-feedback]').textContent,'');
+  const e=exampleRuntime();const button=e.query('[data-copy-output="summary"]'),label=button.textContent;await e.click('[data-copy-output="summary"]');e.window.navigator.clipboard=undefined;e.document.execCommand=()=>false;await e.click('[data-copy-output="summary"]');assert.equal(button.textContent,'Select and copy');e.runTimers();assert.equal(button.textContent,label);assert.equal(button.closest('.pp-output-card').querySelector('[data-copy-feedback]').textContent,'');
 });
 test('meaningful replacement confirmation Cancel preserves invalid drafts and current output',async()=>{
-  const e=runtime({confirm:false});e.set({total:'bad','purpose':'my draft'});const before=e.query('[data-output="summary"]').textContent;const focus=e.query('#pp-total');focus.focus();await e.click('[data-action="load-example"]');await e.click('[data-action="clear-fields"]');assert.equal(e.confirmations.length,2);assert.equal(e.query('#pp-total').value,'bad');assert.equal(e.query('#pp-purpose').value,'my draft');assert.equal(e.query('[data-output="summary"]').textContent,before);assert.equal(e.document.activeElement,focus);
+  const e=exampleRuntime({confirm:false});e.set({total:'bad','purpose':'my draft'});const before=e.query('[data-output="summary"]').textContent;const focus=e.query('#pp-total');focus.focus();await e.click('[data-action="load-example"]');await e.click('[data-action="clear-fields"]');assert.equal(e.confirmations.length,2);assert.equal(e.query('#pp-total').value,'bad');assert.equal(e.query('#pp-purpose').value,'my draft');assert.equal(e.query('[data-output="summary"]').textContent,before);assert.equal(e.document.activeElement,focus);
 });
 test('untouched example reload and empty Clear avoid prompts; accepted dirty replacements reset baseline',async()=>{
-  const e=runtime();await e.click('[data-action="load-example"]');await e.click('[data-action="load-example"]');assert.equal(e.confirmations.length,0);e.set({total:'701'});await e.click('[data-action="clear-fields"]');assert.equal(e.confirmations.length,1);assert.equal(e.query('#pp-total').value,'');await e.click('[data-action="clear-fields"]');assert.equal(e.confirmations.length,1);e.set({total:'50'});await e.click('[data-action="load-example"]');assert.equal(e.confirmations.length,2);assert.equal(e.query('#pp-total').value,'720');assert.equal(e.query('[data-summary="remaining"]').textContent,'$520.00');
+  const e=exampleRuntime();await e.click('[data-action="load-example"]');await e.click('[data-action="load-example"]');assert.equal(e.confirmations.length,0);e.set({total:'701'});await e.click('[data-action="clear-fields"]');assert.equal(e.confirmations.length,1);assert.equal(e.query('#pp-total').value,'');await e.click('[data-action="clear-fields"]');assert.equal(e.confirmations.length,1);e.set({total:'50'});await e.click('[data-action="load-example"]');assert.equal(e.confirmations.length,2);assert.equal(e.query('#pp-total').value,'720');assert.equal(e.query('[data-summary="remaining"]').textContent,'$520.00');
 });
 
 test('same-button pending Copy after a previous success cannot leave Copied on a revised output',async()=>{
-  const e=runtime(),button=e.query('[data-copy-output="summary"]'),label=button.textContent,feedback=button.closest('.pp-output-card').querySelector('[data-copy-feedback]');await e.click('[data-copy-output="summary"]');assert.equal(button.textContent,'Copied');let resolve;e.window.navigator.clipboard.writeText=()=>new Promise(yes=>{resolve=yes;});await e.click('[data-copy-output="summary"]');assert.equal(button.textContent,label);assert.equal(feedback.textContent,'');e.set({total:'721'});resolve();await flush();e.runTimers();assert.equal(button.textContent,label);assert.equal(feedback.textContent,'');assert.equal(e.events.filter(x=>x.detail?.eventName==='payment_plan_copy_summary').length,1);
+  const e=exampleRuntime(),button=e.query('[data-copy-output="summary"]'),label=button.textContent,feedback=button.closest('.pp-output-card').querySelector('[data-copy-feedback]');await e.click('[data-copy-output="summary"]');assert.equal(button.textContent,'Copied');let resolve;e.window.navigator.clipboard.writeText=()=>new Promise(yes=>{resolve=yes;});await e.click('[data-copy-output="summary"]');assert.equal(button.textContent,label);assert.equal(feedback.textContent,'');e.set({total:'721'});resolve();await flush();e.runTimers();assert.equal(button.textContent,label);assert.equal(feedback.textContent,'');assert.equal(e.events.filter(x=>x.detail?.eventName==='payment_plan_copy_summary').length,1);
 });
 test('a successful-copy announcement is cleared as soon as its dynamic preview changes',async()=>{
-  const e=runtime(),button=e.query('[data-copy-output="record"]'),label=button.textContent;await e.click('[data-copy-output="record"]');assert.equal(button.textContent,'Copied');e.set({extra:'20'});assert.equal(button.textContent,label);assert.equal(button.closest('.pp-output-card').querySelector('[data-copy-feedback]').textContent,'');
+  const e=exampleRuntime(),button=e.query('[data-copy-output="record"]'),label=button.textContent;await e.click('[data-copy-output="record"]');assert.equal(button.textContent,'Copied');e.set({extra:'20'});assert.equal(button.textContent,label);assert.equal(button.closest('.pp-output-card').querySelector('[data-copy-feedback]').textContent,'');
 });
 test('local feedback is optional: older markup uses the existing global status',async()=>{
-  const e=runtime();e.document.querySelectorAll('[data-copy-feedback]').forEach(n=>n.parentNode.removeChild(n));await e.click('[data-copy-output="summary"]');assert.equal(e.query('[data-copy-status]').textContent,'Copied');e.runTimers();assert.equal(e.query('[data-copy-status]').textContent,'');
+  const e=exampleRuntime();e.document.querySelectorAll('[data-copy-feedback]').forEach(n=>n.parentNode.removeChild(n));await e.click('[data-copy-output="summary"]');assert.equal(e.query('[data-copy-status]').textContent,'Copied');e.runTimers();assert.equal(e.query('[data-copy-status]').textContent,'');
 });
 test('receiving-only name means the recipient, and one-payment copy has a single actual payment amount',()=>{
   const r=calc({perspective:'receiving',receivingPerson:'Sam',total:'100',repaid:'0',regularPayment:'200'});assert.match(output(r,'buildMessage'),/the person repaying Sam/);assert.doesNotMatch(output(r),/Final smaller payment/);assert.match(output(r),/Single payment: \$100\.00/);
@@ -147,4 +148,45 @@ for(const [timezone,first,weeklyTarget,biweeklyTarget,monthlyBetween,monthlyTarg
   const program=`const m=require(${JSON.stringify(sourcePath)});const cases=${JSON.stringify(cases)};console.log(JSON.stringify(cases.map(([frequency,target,count])=>{const r=m.calculate({mode:'date',total:'300',repaid:'0',extra:'0',firstPaymentDate:${JSON.stringify(first)},targetDate:target,frequencyDate:frequency});return{state:r.state,count:r.plan?.numberOfPayments,payment:r.plan?.paymentCents,final:r.plan&&m.inputValueFromDate(r.plan.finalDate),dates:r.schedule.map(row=>m.inputValueFromDate(row.date))};})));`;
   const results=JSON.parse(execFileSync(process.execPath,['-e',program],{encoding:'utf8',env:{...process.env,TZ:timezone}}));
   for(let i=0;i<cases.length;i++){const[frequency,target,count]=cases[i],r=results[i];assert.equal(r.state,'plan');assert.equal(r.count,count,frequency+' target '+target);assert.equal(r.payment,30000/count);assert.equal(r.dates[0],first);assert.ok(r.dates.every(date=>date<=target));if(frequency!=='monthly'||target===monthlyTarget)assert.equal(r.final,target);else assert.equal(r.final,timezone==='America/Santiago'?'2026-10-06':'2026-04-08');}
+});
+
+
+test('untouched clean start has empty amounts and names, future dates, no errors, no proposal and disabled dynamic Copy',async()=>{
+ const e=runtime();
+ for(const id of['total','regular-payment','purpose','repaying-person','receiving-person'])assert.equal(e.query('#pp-'+id).value,'',id);
+ for(const id of['repaid','extra'])assert.equal(e.query('#pp-'+id).value,'0',id);
+ assert.equal(e.query('#pp-currency').value,'$');
+ const now=new Date(),future=new Date(now.getFullYear(),now.getMonth()+1,1),expected=model.inputValueFromDate(future);
+ for(const id of['first-payment-amount','first-payment-date'])assert.equal(e.query('#pp-'+id).value,expected);
+ assert.ok(e.query('#pp-target-date').value>expected);
+ assert.equal(e.query('#payment-plan-results').hidden,true);assert.equal(e.query('[data-form-status]').textContent,'');
+ for(const n of e.document.querySelectorAll('.pp-validation'))assert.equal(n.textContent,'');
+ for(const target of['message','summary','record']){assert.equal(e.query('[data-output="'+target+'"]').textContent,'');assert.equal(e.query('[data-copy-output="'+target+'"]').disabled,true);await e.click('[data-copy-output="'+target+'"]');}
+ assert.equal(e.copied.length,0);assert.equal(e.events.length,0);
+});
+test('incomplete drafts stay quiet until Submit, stale results disappear immediately, valid input recalculates without stealing focus',async()=>{
+ const e=runtime();e.query('#pp-total').focus();e.set({total:'720'});
+ assert.equal(e.query('#pp-regular-payment').getAttribute('aria-invalid'),'false');assert.equal(e.query('#pp-regular-error').textContent,'');assert.equal(e.query('[data-form-status]').textContent,'');assert.equal(e.query('#payment-plan-results').hidden,true);
+ e.set({'regular-payment':'200'});assert.equal(e.query('#payment-plan-results').hidden,false);assert.equal(e.document.activeElement,e.query('#pp-total'));assert.equal(e.query('[data-summary="remaining"]').textContent,'$720.00');
+ e.set({'regular-payment':''});assert.equal(e.query('#payment-plan-results').hidden,true);assert.equal(e.query('[data-copy-output="summary"]').disabled,true);assert.equal(e.query('[data-output="summary"]').textContent,'');assert.equal(e.query('#pp-regular-error').textContent,'');
+ e.submit();assert.equal(e.document.activeElement,e.query('#pp-regular-payment'));assert.equal(e.query('#pp-regular-payment').getAttribute('aria-invalid'),'true');
+ e.set({'regular-payment':'200'});e.submit();assert.equal(e.document.activeElement,e.query('#payment-plan-results'));assert.equal(e.query('#payment-plan-results').hidden,false);
+ await e.click('[data-action="clear-fields"]');assert.equal(e.document.activeElement,e.query('#pp-total'));assert.equal(e.query('#payment-plan-results').hidden,true);assert.equal(e.query('[data-form-status]').textContent,'');assert.equal(e.query('#pp-regular-error').textContent,'');assert.equal(e.query('[data-copy-output="summary"]').disabled,true);
+});
+test('only explicit Load uses historical Maya example, marks its dates, and focuses the generated proposal',async()=>{
+ const e=runtime();await e.click('[data-action="load-example"]');assert.equal(e.confirmations.length,0);assert.equal(e.query('#pp-total').value,'720');assert.equal(e.query('#pp-repaid').value,'200');assert.equal(e.query('#pp-first-payment-amount').value,'2026-07-01');assert.equal(e.query('#pp-target-date').value,'2026-09-01');assert.equal(e.query('[data-summary="remaining"]').textContent,'$520.00');assert.equal(e.query('[data-summary="finalSmall"]').textContent,'$120.00');assert.match(e.query('[data-result-intro]').textContent,/Example.*2026/);assert.equal(e.document.activeElement,e.query('#payment-plan-results'));
+ e.set({total:'721'});assert.equal(e.query('[data-result-intro]').textContent,'Editing the example. Clear fields to start your own plan.');
+});
+
+test('Clear closes only form/result disclosures; editing leaves disclosure choices intact and the example remains marked',async()=>{
+ const e=exampleRuntime(),details=[...e.query('#payment-plan-form').querySelectorAll('details'),...e.query('#payment-plan-results').querySelectorAll('details')],worked=e.query('#payment-plan-examples').closest('details');
+ for(const n of details)n.setAttribute('open','');worked.setAttribute('open','');
+ e.set({total:'721'});for(const n of details)assert.equal(n.hasAttribute('open'),true);assert.match(e.query('[data-result-intro]').textContent,/Editing the example/);
+ e.set({'regular-payment':''});assert.equal(e.query('[data-example-edit-note]').hidden,false);assert.match(e.query('[data-example-edit-note]').textContent,/Clear fields/);
+ await e.click('[data-action="clear-fields"]');for(const n of details)assert.equal(n.hasAttribute('open'),false);assert.equal(worked.hasAttribute('open'),true);assert.equal(e.query('[data-example-edit-note]').hidden,true);
+ e.set({total:'600','regular-payment':'200'});assert.equal(e.query('[data-result-intro]').hidden,true);assert.equal(e.query('[data-result-intro]').textContent,'');
+});
+test('explicit result navigation respects reduced motion and the January31 worked example counts payments inclusively',()=>{
+ const e=runtime(),scrolls=[];e.window.matchMedia=query=>({matches:query==='(prefers-reduced-motion: reduce)'});e.query('#payment-plan-results').scrollIntoView=options=>scrolls.push(options);e.set({total:'600','regular-payment':'200','first-payment-amount':'2027-01-31'});e.submit();assert.equal(scrolls.at(-1).behavior,'auto');assert.equal(e.document.activeElement,e.query('#payment-plan-results'));assert.equal(e.query('[data-summary="finalDate"]').textContent,'March 31, 2027');
+ e.set({'regular-payment':'150'});assert.equal(e.query('[data-summary="count"]').textContent,'4');assert.equal(e.query('[data-summary="finalDate"]').textContent,'April 30, 2027');
 });

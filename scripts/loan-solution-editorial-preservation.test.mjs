@@ -1,3 +1,4 @@
+import {normalizeReviewedPaymentPlanOpeningSource} from '../tests/helpers/reviewed-language-copy.mjs';
 import {normalizeReviewedPersonalLoanOpeningSource,normalizeReviewedPoliteNoRepliesSource} from '../tests/helpers/reviewed-language-copy.mjs';
 import {normalizeReviewedLoanTrackerAcquisitionSource} from '../tests/helpers/reviewed-language-copy.mjs';
 import {normalizeReviewedHomeSeoMenuSource} from '../tests/helpers/reviewed-language-copy.mjs';
@@ -11,7 +12,7 @@ import {renderBestNextStep} from './best-next-step-component.mjs';
 import {renderLocaleHtml} from './sync-site-locales.mjs';
 import {siteLocales,sharedAssetVersions} from '../content/site-locales.mjs';
 const base='c715c1dd5f36a385c3af3ad7b997ea600aa5c376',file='solutions/personal-loan-repayment-tracker/index.html',route='/solutions/personal-loan-repayment-tracker/';
-const read=f=>readFileSync(new URL('../'+f,import.meta.url),'utf8'),old=f=>execFileSync('git',['show',base+':'+f],{encoding:'utf8'}),previous=old(file),current=normalizeReviewedPersonalLoanOpeningSource(read(file),file),before=parseStaticPage(previous),after=parseStaticPage(current),attrs=n=>Object.fromEntries([...n.attributes]);
+const read=f=>{const source=readFileSync(new URL('../'+f,import.meta.url),'utf8');return f==='scripts/payment-plan-calculator.js'?normalizeReviewedPaymentPlanOpeningSource(source,f):source;},old=f=>execFileSync('git',['show',base+':'+f],{encoding:'utf8'}),previous=old(file),current=normalizeReviewedPersonalLoanOpeningSource(read(file),file),before=parseStaticPage(previous),after=parseStaticPage(current),attrs=n=>Object.fromEntries([...n.attributes]);
 const text=n=>n.textContent.replace(/\s+/g,' ').trim(),rawScripts=h=>[...h.matchAll(/<script\b[^>]*>[\s\S]*?<\/script>/g)].map(m=>m[0]),key=n=>JSON.stringify(Object.fromEntries(Object.entries(attrs(n)).sort()));
 const fullImport=h=>h.match(/^([ \t]*)<!-- loan-import-offer:start -->[\s\S]*?^\1<!-- loan-import-offer:end -->/m)?.[0];
 test('loan solution search identity, full head, nine alternates and two schema objects remain with only approved date/cache/zoom',()=>{

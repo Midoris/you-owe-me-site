@@ -1,3 +1,4 @@
+import {normalizeReviewedPaymentPlanOpeningSource} from '../tests/helpers/reviewed-language-copy.mjs';
 import {normalizeReviewedPoliteNoRepliesSource} from '../tests/helpers/reviewed-language-copy.mjs';
 import {normalizeReviewedLoanTrackerAcquisitionSource} from '../tests/helpers/reviewed-language-copy.mjs';
 import {normalizeReviewedLoanSolutionEditorialSource} from '../tests/helpers/reviewed-language-copy.mjs';
@@ -9,7 +10,7 @@ import {parseStaticPage} from '../tests/helpers/static-dom.mjs';
 import {contentRegistry} from '../content/content-registry.mjs';
 import {renderBestNextStep} from './best-next-step-component.mjs';
 const base='1f37d90b36835e1202aa8baa8ccb2725eb823a00',file='tools/couple-shared-expense-balance-calculator/index.html',route='/tools/couple-shared-expense-balance-calculator/';
-const read=f=>readFileSync(new URL('../'+f,import.meta.url),'utf8'),old=f=>execFileSync('git',['show',base+':'+f],{encoding:'utf8'}),previous=old(file),current=read(file),before=parseStaticPage(previous),after=parseStaticPage(current),attrs=n=>Object.fromEntries([...n.attributes]);
+const read=f=>{const source=readFileSync(new URL('../'+f,import.meta.url),'utf8');return f==='scripts/payment-plan-calculator.js'?normalizeReviewedPaymentPlanOpeningSource(source,f):source;},old=f=>execFileSync('git',['show',base+':'+f],{encoding:'utf8'}),previous=old(file),current=read(file),before=parseStaticPage(previous),after=parseStaticPage(current),attrs=n=>Object.fromEntries([...n.attributes]);
 const scripts=h=>[...h.matchAll(/<script\b[^>]*\bsrc="[^"]+"[^>]*><\/script>/g)].map(m=>m[0]),text=n=>n.textContent.replace(/\s+/g,' ').trim();
 const oldFaq='It is a calculator that adds shared expenses between two partners, applies the split method you choose, includes any repayments or transfers, and shows whether one partner covered more than their share.',newFaq='It adds up expenses paid by two partners. With a split selected, it includes actual transfers to show the balance under that rule. Paid totals only compares expenses paid; it does not calculate a settle-up.';
 test('couple calculator full head preserves search identity with only zoom date cache noJS and one paired FAQ clarification',()=>{
