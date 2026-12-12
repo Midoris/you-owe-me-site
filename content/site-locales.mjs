@@ -290,7 +290,7 @@ export const japanesePages = [
   "en": "/solutions/app-to-track-money-owed/",
   "ja": "/ja/solutions/app-to-track-money-owed/",
   "title": "貸したお金の管理アプリ",
-  "updated": "2026-10-31",
+  "updated": "2026-12-12",
   "complete": true,
   "discoveryDescription": "誰にいくら貸して、いくら返してもらったか。You Owe Meなら、貸し借りと返済を相手ごとに記録して残額を確認できます。日本語対応のiPhone・iPadアプリ。",
   "registry": {

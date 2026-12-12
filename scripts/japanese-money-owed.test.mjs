@@ -3,7 +3,7 @@ const read=p=>fs.readFileSync(new URL('../'+p,import.meta.url),'utf8'),route='/j
 
 test('Japanese solution has eighteen exact reviewed visible/schema FAQs including interest and Android boundaries',()=>{
  const nodes=doc.querySelectorAll('.solution-faq-item');assert.equal(nodes.length,18);assert.equal(nodes[0].hasAttribute('open'),true);assert.ok(nodes.slice(1).every(n=>!n.hasAttribute('open')));
- const links={1:['無料の計算ツール','Live Link','Balance Sync'],5:['利用者のレビュー','プライバシーとデータの説明'],17:['取引先の入金記録']};const visible=nodes.map((n,i)=>{let answer=expected.faq[i].answer;for(const label of links[i]||[])answer=answer.replace(label,label+'（英語）');assert.equal(text(n.querySelector('summary')),expected.faq[i].question);assert.equal(text(n.querySelector('p')),answer);return{question:expected.faq[i].question,answer};});
+ const links={1:['無料の計算ツール','Live Link','Balance Sync'],5:['利用者のレビュー','プライバシーとデータの説明'],17:['取引先の入金記録']};const visible=nodes.map((n,i)=>{let answer=i===7?"はい。たとえば、貸した12,000円のうち3,000円を返してもらったら、3,000円を返済として追加します。You Owe Meには元の金額と返済の履歴が残り、残額は9,000円になります。":expected.faq[i].answer;for(const label of links[i]||[])answer=answer.replace(label,label+'（英語）');assert.equal(text(n.querySelector('summary')),expected.faq[i].question);assert.equal(text(n.querySelector('p')),answer);return{question:expected.faq[i].question,answer};});
  const schema=[...page.matchAll(/<script type="application\/ld\+json">([\s\S]+?)<\/script>/g)].map(m=>JSON.parse(m[1])).find(n=>n['@type']==='FAQPage');assert.equal(schema.inLanguage,'ja');assert.deepEqual(schema.mainEntity.map(n=>({question:n.name,answer:n.acceptedAnswer.text})),visible);assert.equal(visible[10].question,'利息も記録できますか？');
 });
 
@@ -16,7 +16,7 @@ test('Japanese solution retains twenty-two original related destinations with ex
 test('Japanese solution preserves current English section order, next-step analytics and original fragment destinations',()=>{
  const sections=d=>d.querySelectorAll('#main > article > section').map(n=>[n.className,n.id,n.getAttribute('aria-labelledby')]);assert.deepEqual(sections(doc),sections(original));
  const attrs=d=>d.querySelectorAll('.best-next-step__card').map(n=>[...n.attributes].filter(([k])=>k==='href'||k.startsWith('data-')));const oa=attrs(original);oa[3]=oa[3].map(([k,v])=>[k,k==='href'?store:k==='data-step-destination'?'app-store:general':v]);assert.deepEqual(attrs(doc),oa);
- for(const a of doc.querySelectorAll('#main a')){const href=a.getAttribute('href');assert.notEqual(href,'undefined');if(href?.startsWith('/')&&!href.startsWith('/ja/'))assert.ok(text(a).includes('（英語）'),href);if(href?.includes('apps.apple.com'))assert.equal(href,store);if(href?.startsWith('#'))assert.ok(doc.querySelector(href),href);}
+ for(const a of doc.querySelectorAll('#main a')){const href=a.getAttribute('href');assert.notEqual(href,'undefined');if(href?.startsWith('/')&&!href.startsWith('/ja/')&&href!=='/images/ja/solutions/app-to-track-money-owed/app-hero.webp')assert.ok(text(a).includes('（英語）'),href);if(href?.includes('apps.apple.com'))assert.equal(href,store);if(href?.startsWith('#'))assert.ok(doc.querySelector(href),href);}
  assert.doesNotMatch(page,/loan-import-entry\.mjs|data-loan-import-open|ppid=/);assert.ok(page.includes('12,000円'));assert.ok(page.includes('3,000円'));assert.ok(page.includes('9,000円'));assert.equal(doc.querySelector('.loan-import-offer__button').getAttribute('href'),'/tools/personal-loan-payment-tracker/#import-loan-history');
 });
 
@@ -27,7 +27,7 @@ test('Japanese solution admission changes only exact home inward links, locale d
 });
 
 test('Japanese metadata and original/shared assets retain approved identity and exact prior bytes',()=>{
- const schemas=[...page.matchAll(/<script type="application\/ld\+json">([\s\S]+?)<\/script>/g)].map(m=>JSON.parse(m[1])),web=schemas.find(n=>n['@type']==='WebPage');assert.equal(web.inLanguage,'ja');assert.equal(web.name,'貸したお金を記録する、シンプルなアプリ。');assert.equal(web.dateModified,'2026-10-31');assert.equal(web.url,'https://you-owe-me.com'+route);assert.deepEqual(web.publisher,{'@type':'Organization',name:'YouOweMe'});
+ const schemas=[...page.matchAll(/<script type="application\/ld\+json">([\s\S]+?)<\/script>/g)].map(m=>JSON.parse(m[1])),web=schemas.find(n=>n['@type']==='WebPage');assert.equal(web.inLanguage,'ja');assert.equal(web.name,'貸したお金と立て替えを管理するアプリ');assert.equal(web.dateModified,'2026-12-12');assert.equal(web.url,'https://you-owe-me.com'+route);assert.deepEqual(web.publisher,{'@type':'Organization',name:'YouOweMe'});
  const prior=execFileSync('git',['ls-tree','-r','--name-only','6741f5f','images/ja'],{encoding:'utf8'}).trim().split('\n');for(const file of [...prior,'images/shared/product-screenshots/image_app_to_track_money.webp','images/shared/product-screenshots/image_app_to_track_money.png'])assert.deepEqual(fs.readFileSync(new URL('../'+file,import.meta.url)),execFileSync('git',['show','6741f5f:'+file]));
- assert.ok(page.includes('/images/ja/solutions/app-to-track-money-owed/app-hero.webp'));assert.ok(page.includes('日本語表示の画面例です。'));assert.ok(page.includes('/images/ja/app-store/download-on-the-app-store-black.svg'));assert.ok(page.includes('/images/ja/iphone-handoff/app-store.png'));
+ assert.ok(page.includes('/images/ja/solutions/app-to-track-money-owed/app-hero.webp'));assert.ok(page.includes('画面例を拡大'));assert.ok(page.includes('/images/ja/app-store/download-on-the-app-store-black.svg'));assert.ok(page.includes('/images/ja/iphone-handoff/app-store.png'));
 });

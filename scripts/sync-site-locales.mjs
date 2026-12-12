@@ -70,7 +70,7 @@ export function renderLocaleHtml(html, englishRoute, lang, locales = siteLocales
   const marker = locale.sectionMarker;
   html = html.replace(new RegExp(`\\s*<!-- ${marker}-section:start -->[\\s\\S]*?<!-- ${marker}-section:end -->`, "g"), "");
   const sectionNav = `<nav class="${locale.sectionClass}" aria-label="${esc(locale.shared.sectionLabel)}">${nav}</nav>`;
-  const sectionContent = lang === "ja" && route === "/ja/"
+  const sectionContent = lang === "ja" && ["/ja/", "/ja/solutions/app-to-track-money-owed/"].includes(route)
     ? `<details class="site-japanese-disclosure"><summary>日本語のガイドとツール</summary>${sectionNav}</details>`
     : lang === "ar" && ["/ar/tools/roommate-expense-tracker-template/", "/ar/blog/how-to-remind-someone-they-owe-you-money-politely/", "/ar/blog/how-to-ask-to-borrow-money-from-a-friend-without-making-it-awkward/"].includes(route)
     ? `<details class="site-arabic-disclosure"><summary>صفحات بالعربية</summary>${sectionNav}</details>`

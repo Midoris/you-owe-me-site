@@ -19,3 +19,155 @@ html[lang="ja"] body.money-owed-solution-page #main .ja-hero-phrase { white-spac
 @media (max-width: 736px) {
   html[lang="ja"] body.money-owed-solution-page #main .lt-detailHero h1 { font-size: clamp(1.6rem, 7.8vw, 2.1rem); }
 }
+
+/* Japanese lender opening: the received payment and current remainder first. */
+html[lang="ja"] body.money-owed-solution-page #main .site-japanese-disclosure {
+  margin: 0 0 1rem;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.74);
+}
+html[lang="ja"] body.money-owed-solution-page #main .site-japanese-disclosure > summary {
+  box-sizing: border-box;
+  min-height: 44px;
+  padding: 0.65rem 1rem;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.6;
+  cursor: pointer;
+}
+html[lang="ja"] body.money-owed-solution-page #main .site-japanese-disclosure .site-locale-section {
+  margin: 0;
+  padding: 0 1rem 0.75rem;
+  gap: 0.25rem 1rem;
+  font-family: inherit;
+}
+html[lang="ja"] body.money-owed-solution-page #main .site-japanese-disclosure a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding-block: 0.4rem;
+  font-size: 14px;
+}
+html[lang="ja"] body.money-owed-solution-page #main :is(.site-japanese-disclosure > summary, .money-owed-ja-screen, .money-owed-ja-template a):focus-visible {
+  outline: 3px solid rgba(53, 84, 40, 0.32);
+  outline-offset: 3px;
+}
+html[lang="ja"] body.money-owed-solution-page #main .lt-detailHero { padding: clamp(20px, 2.5vw, 30px); }
+html[lang="ja"] body.money-owed-solution-page #main .lt-detailHero .lt-eyebrow { margin-top: 0; font-size: 14px; }
+html[lang="ja"] body.money-owed-solution-page #main .lt-detailHero h1 {
+  font-size: clamp(1.65rem, 3.2vw, 2.5rem);
+  line-height: 1.3;
+  text-wrap: balance;
+}
+html[lang="ja"] body.money-owed-solution-page #main .lt-detailHero .money-owed-ja-lead {
+  margin: 12px 0 0;
+  font-size: 16px;
+  line-height: 1.7;
+}
+html[lang="ja"] body.money-owed-solution-page #main .money-owed-ja-amount { white-space: nowrap; }
+html[lang="ja"] body.money-owed-solution-page #main .lt-detailHero .lt-ctaRow { margin-top: 12px; min-height: 55px; }
+html[lang="ja"] body.money-owed-solution-page #main .lt-appStoreBtn {
+  width: min(148px, 100%);
+  min-height: 44px;
+  border-radius: 0;
+  box-shadow: none;
+}
+html[lang="ja"] body.money-owed-solution-page #main .lt-appStoreBtn img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 108.85157 / 40;
+}
+html[lang="ja"] body.money-owed-solution-page #main .lt-detailHero .lt-textCta {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 15px;
+}
+html[lang="ja"] body.money-owed-solution-page #main .money-owed-download-reassurance { font-size: 14px; line-height: 1.6; }
+html[lang="ja"] body.money-owed-solution-page #main .lt-detailHeroVisual {
+  width: min(190px, 100%);
+  margin: 0;
+  justify-self: center;
+}
+html[lang="ja"] body.money-owed-solution-page #main .money-owed-ja-screen {
+  display: block;
+  border: 0;
+  border-radius: 20px;
+  line-height: 0;
+}
+html[lang="ja"] body.money-owed-solution-page #main .lt-detailHeroVisual img {
+  width: 100%;
+  height: auto;
+  max-height: none;
+  object-fit: contain;
+}
+html[lang="ja"] body.money-owed-solution-page #main .lt-detailHeroVisual figcaption { text-align: center; font-size: 14px; }
+html[lang="ja"] body.money-owed-solution-page #main .money-owed-hero-iphone-handoff {
+  margin: 16px 0 0;
+  max-width: none;
+  padding: 14px;
+}
+html[lang="ja"] body.money-owed-solution-page #main .money-owed-hero-iphone-handoff .iphone-handoff__visible-layout {
+  grid-template-columns: minmax(0, 1fr) 176px;
+  align-items: center;
+  gap: 14px;
+}
+html[lang="ja"] body.money-owed-solution-page #main .money-owed-hero-iphone-handoff .iphone-handoff__qr {
+  width: 176px;
+  height: 176px;
+  min-width: 176px;
+  max-width: 176px;
+}
+html[lang="ja"] body.money-owed-solution-page #main .money-owed-hero-iphone-handoff :is(.iphone-handoff__benefit, .iphone-handoff__reassurance) { display: none; }
+html[lang="ja"] body.money-owed-solution-page #main #money-owed-iphone-handoff-title { margin: 0; font-size: 19px; line-height: 1.45; }
+html[lang="ja"] body.money-owed-solution-page #main .money-owed-hero-iphone-handoff .iphone-handoff__instruction { margin-top: 8px; font-size: 14px; line-height: 1.5; }
+html[lang="ja"] body.money-owed-solution-page #main .money-owed-hero-iphone-handoff .iphone-handoff__fallback { display: inline-block; min-height: 44px; font-size: 14px; line-height: 1.5; }
+html[lang="ja"] body.money-owed-solution-page #main .money-owed-hero-iphone-handoff .iphone-handoff__visible-layout:has(.iphone-handoff__qr[hidden]) { grid-template-columns: minmax(0, 1fr); }
+html[lang="ja"] body.money-owed-solution-page #main #money-owed-first-minute-title { scroll-margin-top: 5rem; }
+html[lang="ja"] body.money-owed-solution-page #main .money-owed-ja-template a { display: inline-flex; align-items: center; min-height: 44px; }
+@media (max-width: 980px) {
+  html[lang="ja"] body.money-owed-solution-page #main .site-japanese-disclosure { margin-top: 3rem; }
+  html[lang="ja"] body.money-owed-solution-page #main .lt-detailHeroGrid { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 736px) {
+  html[lang="ja"] body.money-owed-solution-page #main .lt-breadcrumb { margin-bottom: 0.7rem; font-size: 12px; }
+  html[lang="ja"] body.money-owed-solution-page #main .lt-detailHero { padding: 16px; }
+  html[lang="ja"] body.money-owed-solution-page #main .lt-detailHero h1 { font-size: clamp(1.5rem, 6.8vw, 2rem); }
+  html[lang="ja"] body.money-owed-solution-page #main .lt-detailHero .money-owed-ja-lead { font-size: 15px; line-height: 1.65; }
+  html[lang="ja"] body.money-owed-solution-page #main .lt-detailHeroVisual { width: 176px; }
+}
+@media (max-width: 600px) {
+  html[lang="ja"] body.money-owed-solution-page #main .money-owed-hero-iphone-handoff .iphone-handoff__visible-layout { grid-template-columns: minmax(0, 1fr); }
+  html[lang="ja"] body.money-owed-solution-page #main .money-owed-hero-iphone-handoff .iphone-handoff__qr { justify-self: center; }
+}
+
+html[lang="ja"] body.money-owed-solution-page #main .lt-detailHero .ja-hero-phrase,
+html[lang="ja"] body.money-owed-solution-page #main .money-owed-ja-nowrap { white-space: nowrap; }
+html[lang="ja"] body.money-owed-solution-page #main .money-owed-ja-screen-caption {
+  display: block;
+  margin-top: 10px;
+  color: #52616c;
+  font-size: 14px;
+  line-height: 1.5;
+  text-align: center;
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+html[lang="ja"] body.money-owed-solution-page #main .money-owed-ja-template a {
+  color: #212931;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+@media (min-width: 981px) {
+  html[lang="ja"] body.money-owed-solution-page #main .lt-detailHeroVisual { width: min(245px, 100%); }
+}
+
+/* Reserve only the desktop handoff/language change, without no-JS empty space. */
+@media (min-width: 768px) and (hover: hover) and (pointer: fine) and (scripting: enabled) {
+  html[lang="ja"] body.money-owed-solution-page #main .lt-detailHeroContent:has([data-app-language-support-anchor][hidden]) .money-owed-ja-lead { margin-bottom: 36px; }
+}
+@media (min-width: 768px) and (max-width: 980px) and (hover: hover) and (pointer: fine) and (scripting: enabled) {
+  html[lang="ja"] body.money-owed-solution-page #main .lt-detailHeroContent:has(.money-owed-hero-iphone-handoff[hidden]) { padding-bottom: 221px; }
+}
