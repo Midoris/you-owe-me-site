@@ -4,13 +4,13 @@ import {readFileSync} from 'node:fs';
 import {execFileSync} from 'node:child_process';
 import {parseStaticPage} from '../tests/helpers/static-dom.mjs';
 import {assertExactReviewedInverses} from '../tests/helpers/exact-reviewed-inverses.mjs';
-import {normalizeReviewedRunningBalanceOpeningSource,normalizeReviewedSeoSource} from '../tests/helpers/reviewed-language-copy.mjs';
+import {normalizeReviewedKeepTrackOpeningSource,normalizeReviewedRunningBalanceOpeningSource,normalizeReviewedSeoSource} from '../tests/helpers/reviewed-language-copy.mjs';
 import {contentRegistry} from '../content/content-registry.mjs';
 const base='d8f8dddeb9761526d2873d39d46748ac89706070',file='blog/what-is-a-running-balance-between-two-people/index.html',cssFile='styles/running-balance-answer.css',route='/blog/what-is-a-running-balance-between-two-people/';
 const read=f=>readFileSync(new URL('../'+f,import.meta.url),'utf8'),old=f=>execFileSync('git',['show',base+':'+f],{encoding:'utf8',maxBuffer:10*1024*1024}),html=read(file),prior=old(file),doc=parseStaticPage(html),before=parseStaticPage(prior),text=n=>{assert.ok(n);return n.textContent.replace(/\s+/g,' ').trim();},attrs=n=>Object.fromEntries(n.attributes),measured=n=>Object.fromEntries([...n.attributes].filter(([k])=>k==='href'||k.startsWith('data-'))),serialize=n=>({tag:n.tagName,attrs:attrs(n),text:n._text,children:n.children.map(serialize)});
 const graph=h=>JSON.parse(h.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1])['@graph'];
 
-test('running-balance opening exact inverses retain parent bytes, proper literal fragments and every historical mutation guarantee',()=>assertExactReviewedInverses({files:[file,cssFile,'content/content-registry.mjs','sitemap.xml'],admissions:JSON.parse(read('tests/fixtures/running-balance-opening-reviewed-admissions.json')),readSource:read,readBase:old,normalize:normalizeReviewedRunningBalanceOpeningSource,normalizeAll:normalizeReviewedSeoSource}));
+test('running-balance opening exact inverses retain parent bytes, proper literal fragments and every historical mutation guarantee',()=>assertExactReviewedInverses({files:[file,cssFile,'content/content-registry.mjs','sitemap.xml'],admissions:JSON.parse(read('tests/fixtures/running-balance-opening-reviewed-admissions.json')),readSource:read,readBase:old,normalize:normalizeReviewedRunningBalanceOpeningSource,normalizeAll:normalizeReviewedSeoSource,prepareCurrent:normalizeReviewedKeepTrackOpeningSource}));
 
 test('bank and people search identity, complete dates and visible FAQ agree with the independent editorial expectations',()=>{
  const title='What Is a Running Balance? Meaning, Formula and Examples',description='A running balance is the total after each transaction. Read a bank statement row by row, then see how shared expenses and repayments change who owes whom.';
