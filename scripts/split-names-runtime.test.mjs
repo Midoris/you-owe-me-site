@@ -1,3 +1,4 @@
+import {normalizeReviewedPortugueseSplitOpeningSource} from "../tests/helpers/reviewed-language-copy.mjs";
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
@@ -14,7 +15,7 @@ const paths={en:'tools/split-expense-calculator/index.html',es:'es/herramientas/
 const dependencies=['arabic-number-input','french-number-input','portuguese-number-input','italian-number-input','polish-number-input','split-expense-locale','tool-transfer'].map(name=>read('scripts/'+name+'.js'));
 const plain=x=>JSON.parse(JSON.stringify(x));
 function runtime(lang='en',options={}) {
-  const doc=parseStaticPage((options.parent?previous:read)(paths[lang]));doc.documentElement={lang};
+  const raw=(options.parent?previous:read)(paths[lang]);const doc=parseStaticPage(options.legacyPortuguese?normalizeReviewedPortugueseSplitOpeningSource(raw,paths[lang]):raw);doc.documentElement={lang};
   const decorate=node=>{node.focus=()=>{doc.activeElement=node;};node.removeEventListener=(type,callback)=>node.listeners.set(type,(node.listeners.get(type)||[]).filter(item=>item.callback!==callback));Object.defineProperty(node,'dataset',{get:()=>Object.fromEntries([...node.attributes].filter(([key])=>key.startsWith('data-')).map(([key,value])=>[key.slice(5).replace(/-([a-z])/g,(_,c)=>c.toUpperCase()),value]))});};
   [doc,...doc.querySelectorAll('*')].forEach(decorate);const make=doc.createElement;doc.createElement=tag=>{const node=make(tag);decorate(node);return node;};doc.getElementById=id=>doc.querySelector('#'+id);doc.visibilityState='visible';
   const storage=new Map(options.storage||[]),writes=[],requests=[],events=[],copied=[],shared=[],confirmations=[],controls={confirm:true};
@@ -80,7 +81,7 @@ test('late clipboard/share results keep true success events but cannot restore f
 
 test('all other locale markup and duplicate-name behavior match the exact production parent',()=>{
  for(const lang of Object.keys(paths).filter(lang=>lang!=='en')){
-  assert.equal(read(paths[lang]),previous(paths[lang]),lang+': markup');const e=runtime(lang),p=runtime(lang,{parent:true});
+  assert.equal(normalizeReviewedPortugueseSplitOpeningSource(read(paths[lang]),paths[lang]),previous(paths[lang]),lang+': markup');const e=runtime(lang,{legacyPortuguese:lang==='pt-BR'}),p=runtime(lang,{parent:true});
   for(const env of [e,p]){name(env,0,'Alex');name(env,1,'Alex');enter(env,'90');}
   assert.deepEqual(plain(labels(e)),plain(labels(p)),lang+': names');assert.equal(e.query('[data-settlement]').textContent,p.query('[data-settlement]').textContent,lang+': settlement');assert.equal(e.query('.person-row button').getAttribute('aria-label'),p.query('.person-row button').getAttribute('aria-label'),lang+': accessible label');assert.equal(e.query('#people-message').textContent,p.query('#people-message').textContent,lang+': help');assert.equal(e.query('[data-tool-transfer]').hidden,p.query('[data-tool-transfer]').hidden,lang+': Clip');
  }

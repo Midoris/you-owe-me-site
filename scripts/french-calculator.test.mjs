@@ -19,6 +19,11 @@ function localizedCalculator(lang = "fr", options = {}) {
     ? read("pt/ferramentas/calculadora-dividir-despesas/index.html")
     : page);
   document.documentElement = { lang };
+  document.getElementById = id => document.querySelector(`[id="${id}"]`);
+  const focusable = node => { node.focus = () => { document.activeElement = node; }; return node; };
+  document.querySelectorAll('*').forEach(focusable);
+  const createElement = document.createElement;
+  document.createElement = tag => focusable(createElement(tag));
   if (lang === "de") document.querySelector('link[rel="canonical"]').setAttribute("href", germanCanonical);
   if (lang === "es") document.querySelector('link[rel="canonical"]').setAttribute("href", spanishCanonical);
   if (lang === "fr") document.querySelector('link[rel="canonical"]').setAttribute("href", frenchCanonical);
@@ -144,7 +149,7 @@ test("Arabic, French and Brazilian Portuguese prompt only when the example would
       assert.equal(env.query("[data-tool-transfer]").hidden, continuationHidden);
     }
 
-    const clean = localizedCalculator(lang);
+    const clean = localizedCalculator(lang, { confirm: () => true });
     clean.action("use-example");
     assert.equal(clean.api.state.expenses.length, 3);
     assert.deepEqual(clean.confirmations, []);
@@ -153,7 +158,8 @@ test("Arabic, French and Brazilian Portuguese prompt only when the example would
     assert.equal(clean.api.state.expenses[0].amount, "");
     clean.action("use-example");
     assert.equal(clean.api.state.expenses.length, 3);
-    assert.deepEqual(clean.confirmations, []);
+    assert.deepEqual(clean.confirmations, lang === "pt-BR"
+      ? ["Limpar tudo? Isso remove as pessoas, despesas e moeda que você informou."] : []);
 
     const accepted = localizedCalculator(lang, { confirm: () => true });
     accepted.edit("#currency-symbol", "EUR");
@@ -215,7 +221,9 @@ test("canceling the Arabic, French or Brazilian Portuguese example preserves the
 
 test("the Portuguese preview and a canceled replacement do not report a result-ready event", () => {
   const preview = localizedCalculator("pt-BR");
-  assert.equal(preview.api.calculate().total, 180);
+  assert.equal(preview.api.calculate().total, 0);
+  assert.equal(preview.api.state.expenses[0].amount, "");
+  assert.equal(preview.api.state.expenses[0].description, "");
   assert.equal(preview.query("[data-result-actions]").hidden, true);
   assert.deepEqual(preview.events, []);
   preview.action("use-example");

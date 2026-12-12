@@ -16,6 +16,9 @@
   ]).get(locale);
   const isJapanese = locale === "ja";
   const isPortuguese = locale === "pt-BR";
+  // Only this reviewed Portuguese calculator opts into the English UI safeguards.
+  const isPortugueseOpening = isPortuguese && document.querySelector("#calculator")?.hasAttribute("data-pt-split-opening");
+  const guardedInterface = locale === "en" || isPortugueseOpening;
   const isItalian = locale === "it";
   const isPolish = locale === "pl";
   const defaultCurrency = isJapanese ? "円" : isPortuguese ? "R$" : isItalian ? "€" : isPolish ? "zł" : "$";
@@ -35,6 +38,9 @@
     "This split is settled. If you share costs again, You Owe Me on iPhone keeps new expenses and repayments in one balance for each person.": "Use You Owe Me for your next shared costs and repayments.",
   };
   function englishOr(message, existingKey) {
+    if (isPortugueseOpening && message === "Only complete expenses are included. Complete or remove the other rows before copying or sharing.") {
+      return "Complete ou remova as despesas incompletas antes de copiar, compartilhar ou continuar no iPhone.";
+    }
     return locale === "en" ? message : translate(existingKey);
   }
   function translate(message, values = {}) {
@@ -150,6 +156,8 @@
   let englishDisplayNames = [];
   let englishMatchingNames = false;
   let englishActionRevision = 0;
+  let portugueseCopyBusy = false;
+  let portugueseShareBusy = false;
 
   function makeId(prefix) {
     const random = Math.random().toString(36).slice(2, 8);
@@ -181,9 +189,9 @@
   // Normalize once per people change/render, not for every expense label.
   // Typed state and native transfer drafts never receive derived labels.
   function refreshEnglishDisplayNames() {
-    if (locale !== "en") return;
+    if (!guardedInterface) return;
     const names = state.people.map(rawPersonName);
-    const keyForName = name => name.normalize("NFC").replace(/\s+/gu, " ").toLocaleLowerCase("en");
+    const keyForName = name => name.normalize("NFC").replace(/\s+/gu, " ").toLocaleLowerCase(isPortugueseOpening ? "pt-BR" : "en");
     const keys = names.map(keyForName);
     const counts = new Map();
     keys.forEach(key => counts.set(key, (counts.get(key) || 0) + 1));
@@ -197,25 +205,25 @@
   }
 
   function getPersonName(person, index) {
-    return locale === "en" ? englishDisplayNames[index] ?? rawPersonName(person, index) : rawPersonName(person, index);
+    return guardedInterface ? englishDisplayNames[index] ?? rawPersonName(person, index) : rawPersonName(person, index);
   }
 
   function refreshEnglishPeopleLabels() {
-    if (locale !== "en") return;
-    els.peopleMessage.textContent = state.message || (englishMatchingNames ? "Matching names are numbered." : "");
+    if (!guardedInterface) return;
+    els.peopleMessage.textContent = state.message || (englishMatchingNames ? (isPortugueseOpening ? "Nomes iguais recebem o número da pessoa na lista." : "Matching names are numbered.") : "");
     els.peopleList.querySelectorAll(".person-row").forEach((row, index) => {
       row.querySelector("button").setAttribute("aria-label", translatePlain("Remove {name}", { name: getPersonName(state.people[index], index) }));
     });
   }
 
   function clearEnglishActionStatus() {
-    if (locale !== "en") return;
+    if (!guardedInterface) return;
     englishActionRevision += 1;
     setActionStatus("");
   }
 
   function setCurrentActionStatus(text, revision) {
-    if (locale !== "en" || revision === englishActionRevision) setActionStatus(text);
+    if (!guardedInterface || revision === englishActionRevision) setActionStatus(text);
   }
 
   function getPersonNameById(id) {
@@ -580,6 +588,12 @@
   }
 
   function renderResults(result) {
+    if (isPortugueseOpening && (result.issues.length || !result.validCount)) {
+      [els.summary, els.paid, els.share, els.net].forEach(clearNode);
+      renderSettlement(result);
+      renderResultActions(result);
+      return;
+    }
     renderSummary(result);
     renderMoneyRows(els.paid, result.net.map((row) => [{ message: "{name} paid", values: { name: row.name } }, row.paid]));
     renderMoneyRows(els.share, result.net.map((row) => [{ message: "{name}'s share", values: { name: row.name } }, row.share]));
@@ -589,15 +603,17 @@
   }
 
   function hasValidResult(result) {
-    return result.validCount > 0 && result.peopleCount > 0;
+    return result.validCount > 0 && result.peopleCount > 0 && (!isPortugueseOpening || result.issues.length === 0);
   }
 
   function renderResultActions(result) {
-    if (locale === "en") {
+    if (guardedInterface) {
       els.exampleMarker.hidden = englishOrigin === "blank";
-      els.exampleMarker.textContent = englishOrigin === "restored"
-        ? "Restored calculation. Check names, amounts, payers and included people before sharing."
-        : "Started from an example. Check names, amounts, payers and included people before sharing.";
+      els.exampleMarker.textContent = isPortugueseOpening
+        ? (englishOrigin === "restored" ? "Cálculo restaurado. Confira os nomes, valores e participantes antes de compartilhar." : "Você começou pelo exemplo. Confira os nomes, valores e participantes antes de compartilhar.")
+        : englishOrigin === "restored"
+          ? "Restored calculation. Check names, amounts, payers and included people before sharing."
+          : "Started from an example. Check names, amounts, payers and included people before sharing.";
     } else {
       els.exampleMarker.hidden = meaningfulEdit || !hasValidResult(result);
     }
@@ -608,7 +624,19 @@
       els.resultAppTitle.textContent = translate("Keep future shared costs in one place");
       setTranslatedContent(els.resultAppMessage, "This split is settled. If you share costs again, You Owe Me on iPhone keeps new expenses and repayments in one balance for each person.");
     }
+    if (isPortugueseOpening) {
+      els.resultAppTitle.textContent = result.transfers.length ? "Vão pagar aos poucos?" : "Tudo certo nesta divisão";
+      els.resultAppMessage.textContent = result.transfers.length
+        ? "Anote no You Owe Me quanto falta receber ou pagar. A cada devolução, registre o valor e confira o saldo."
+        : "Na próxima, use o You Owe Me para acompanhar gastos e devoluções por pessoa.";
+    }
     const shouldShow = hasExplicitInteraction && hasValidResult(result);
+    if (isPortugueseOpening) {
+      const breakdown = document.querySelector(".split-result-breakdown");
+      if (breakdown) breakdown.hidden = !hasValidResult(result);
+      els.copySummary.disabled = !shouldShow || portugueseCopyBusy;
+      if (els.shareSummary) els.shareSummary.disabled = !shouldShow || portugueseShareBusy;
+    }
     els.resultActions.hidden = !shouldShow;
     if (shouldShow) emitResultReadyOnce();
     renderTransferOffer(shouldShow && result.issues.length === 0);
@@ -628,7 +656,7 @@
     const api = window.UomiToolTransfer;
     if (!api) return {draft: null, mismatch: false};
     const result = calculate();
-    if (result.issues.length || (locale === "en" && englishMatchingNames)) return {draft: null, mismatch: false};
+    if (result.issues.length || (guardedInterface && englishMatchingNames)) return {draft: null, mismatch: false};
     const organizer = state.expenses[0]?.paidBy;
     const nativeShape = state.people.length >= 2 && state.people.length <= 4
       && state.expenses.length >= 1 && state.expenses.length <= 6
@@ -658,15 +686,19 @@
     // including splits that can also continue through the optional App Clip.
     const ios = /iPhone|iPad|iPod/.test(navigator.userAgent || "")
       || (navigator.platform === "MacIntel" && Number(navigator.maxTouchPoints || 0) > 1);
+    const portuguesePointerDesktop = isPortugueseOpening
+      && !/iPhone|iPad|iPod|Android|Mobile/i.test(navigator.userAgent || "")
+      && /Windows NT|Macintosh|X11|CrOS|Linux x86_64/i.test(navigator.userAgent || "")
+      && window.matchMedia("(hover: hover) and (pointer: fine)").matches;
     if (appCard) {
-      appCard.hidden = !(shouldShow && (ios || isDesktopIphoneHandoffEligible()));
+      appCard.hidden = !(shouldShow && (ios || isDesktopIphoneHandoffEligible() || portuguesePointerDesktop));
       let limit = appCard.querySelector("[data-split-transfer-limit]");
       if (!limit) {
         limit = document.createElement("p"); limit.className = "privacy-note";
         limit.setAttribute("data-split-transfer-limit", ""); appCard.appendChild(limit);
       }
-      limit.hidden = !(locale === "en" && iphone && meaningfulEdit && transfer.mismatch);
-      limit.textContent = limit.hidden ? "" : "This split’s rounding differs from the app transfer. Copy the summary or start a new record in the app.";
+      limit.hidden = !(guardedInterface && iphone && meaningfulEdit && transfer.mismatch);
+      limit.textContent = limit.hidden ? "" : isPortugueseOpening ? "O arredondamento desta divisão é diferente do App Clip. Copie o resumo ou comece um novo registro no app." : "This split’s rounding differs from the app transfer. Copy the summary or start a new record in the app.";
     }
     if (!area.hidden && !transferExposureEmitted) {
       transferExposureEmitted = true;
@@ -675,7 +707,7 @@
   }
 
   function refreshResultContinuationForViewport() {
-    const complete = locale !== "en" || calculate().issues.length === 0;
+    const complete = !guardedInterface || calculate().issues.length === 0;
     renderTransferOffer(!els.resultActions.hidden && complete);
   }
 
@@ -753,6 +785,16 @@
 
   function renderSettlement(result) {
     clearNode(els.settlement);
+    if (isPortugueseOpening && result.issues.length) {
+      const dirty = state.expenses.some(expense => String(expense.amount ?? "").trim() || expense.description.trim());
+      appendEmpty(els.settlement, dirty
+        ? `Despesa ${result.issues[0].index + 1}: ${result.issues[0].message} Complete ou remova a linha para ver o resultado.`
+        : "Adicione uma despesa para ver quem deve pagar a quem.");
+      return;
+    }
+    if (isPortugueseOpening && result.roundedExpenses) {
+      appendEmpty(els.settlement, "Os centavos que sobram são distribuídos na ordem dos participantes de cada despesa.");
+    }
     if (result.issues.length && hasExplicitInteraction && result.validCount > 0) {
       appendEmpty(els.settlement, englishOr("Only complete expenses are included. Complete or remove the other rows before copying or sharing.", "Expenses included") + (locale === "en" ? "" : `: ${result.validCount}/${state.expenses.length}`));
     }
@@ -809,6 +851,11 @@
     });
     state.message = "";
     render();
+    if (isPortugueseOpening) {
+      const details = els.peopleList.closest("details");
+      if (details) details.open = true;
+      document.getElementById(`person-${person.id}`)?.focus();
+    }
   }
 
   function removePerson(id) {
@@ -852,13 +899,14 @@
     hasEditedStructure = true;
     state.expenses.push(createExpense("", "", state.people[0] ? state.people[0].id : ""));
     render();
+    if (isPortugueseOpening) document.getElementById(`amount-${state.expenses.at(-1).id}`)?.focus();
   }
 
   function removeExpense(id) {
     const expense = state.expenses.find(item => item.id === id);
     const hasContent = expense && (String(expense.amount ?? "").trim() || expense.description.trim());
-    if (locale === "en" && hasContent && (meaningfulEdit || hasEditedStructure)
-        && !window.confirm("Remove this expense? This cannot be undone.")) return;
+    if (guardedInterface && hasContent && (meaningfulEdit || hasEditedStructure)
+        && !window.confirm(isPortugueseOpening ? "Remover esta despesa? Não é possível desfazer." : "Remove this expense? This cannot be undone.")) return;
     hasEditedStructure = true;
     clearEnglishActionStatus();
     state.expenses = state.expenses.filter((expense) => expense.id !== id);
@@ -866,6 +914,7 @@
       state.expenses.push(createExpense("", "", state.people[0] ? state.people[0].id : ""));
     }
     render();
+    if (isPortugueseOpening) document.getElementById(`amount-${state.expenses[0].id}`)?.focus();
   }
 
   function setInitialState() {
@@ -875,7 +924,7 @@
     state.people = [createPerson(translate("Person 1")), createPerson(translate("Person 2")), createPerson(translate("Person 3"))];
     state.nextPersonNumber = 4;
     state.expenses = [
-      createExpense(locale === "en" ? "" : translate("Dinner"), locale === "en" ? "" : isJapanese ? "9000" : "90", state.people[0].id, state.people.map((person) => person.id))
+      createExpense(guardedInterface ? "" : translate("Dinner"), guardedInterface ? "" : isJapanese ? "9000" : "90", state.people[0].id, state.people.map((person) => person.id))
     ];
     state.message = "";
   }
@@ -887,7 +936,7 @@
     hasEditedStructure = false;
     meaningfulEdit = false; transferAttempt = null;
     hasExplicitInteraction = explicit;
-    if (locale === "en") englishOrigin = "example";
+    if (guardedInterface) englishOrigin = "example";
     state.currency = defaultCurrency;
     state.nextPersonNumber = 1;
     state.people = (isJapanese ? ["悠太", "美咲", "葵"] : isPortuguese ? ["Lucas", "Marina", "Bruno"] : isItalian ? ["Luca", "Giulia", "Marco"] : isPolish ? ["Anna", "Jakub", "Julia"] : ["Alex", "Mia", "Sam"]).map(name => createPerson(name));
@@ -905,22 +954,23 @@
   }
 
   function clearAll() {
-    if (locale === "en" && (meaningfulEdit || hasEditedStructure)
-        && !window.confirm("Clear all? This removes the people, expenses and currency you entered.")) return;
+    if (guardedInterface && (meaningfulEdit || hasEditedStructure)
+        && !window.confirm(isPortugueseOpening ? "Limpar tudo? Isso remove as pessoas, despesas e moeda que você informou." : "Clear all? This removes the people, expenses and currency you entered.")) return;
     clearEnglishActionStatus();
     hasEditedStructure = false;
     meaningfulEdit = false; transferAttempt = null;
     hasExplicitInteraction = false;
-    if (locale === "en") englishOrigin = "blank";
+    if (guardedInterface) englishOrigin = "blank";
     setInitialState();
     state.expenses[0].description = "";
     state.expenses[0].amount = "";
     els.currency.value = state.currency;
     render();
+    if (isPortugueseOpening) document.getElementById(`amount-${state.expenses[0].id}`)?.focus();
   }
 
   function buildSummaryText(result) {
-    if (result.validCount === 0) return "";
+    if (result.validCount === 0 || (isPortugueseOpening && result.issues.length)) return "";
     const lines = [];
     lines.push(translatePlain("Shared expense summary"), "");
     lines.push(translatePlain("Total shared expenses: {amount}", { amount: formatMoney(result.total) }), "");
@@ -928,7 +978,7 @@
     result.net.forEach((row) => lines.push(translatePlain("{name} paid {amount}", { name: row.name, amount: formatMoney(row.paid) })));
     lines.push("", translatePlain("Fair share:"));
     result.net.forEach((row) => lines.push(translatePlain("{name}'s share: {amount}", { name: row.name, amount: formatMoney(row.share) })));
-    if (locale === "en" && result.roundedExpenses) lines.push("", "Any leftover cents are added to shares in the order people are listed.");
+    if (guardedInterface && result.roundedExpenses) lines.push("", isPortugueseOpening ? "Os centavos que sobram são distribuídos na ordem dos participantes de cada despesa." : "Any leftover cents are added to shares in the order people are listed.");
     lines.push("", translatePlain("Settlement:"));
     if (result.transfers.length === 0) {
       lines.push(translatePlain("Everyone is settled."));
@@ -955,17 +1005,19 @@
     dispatchCalculatorEvent("split_result_ready");
   }
 
-  async function copyTextToClipboard(text) {
+  async function copyTextToClipboard(text, revision = englishActionRevision) {
     try {
       await navigator.clipboard.writeText(text);
       return true;
     } catch (error) {
-      return copyTextWithDocumentFallback(text);
+      if (isPortugueseOpening && revision !== englishActionRevision) return false;
+      return copyTextWithDocumentFallback(text, revision);
     }
   }
 
-  function copyTextWithDocumentFallback(text) {
+  function copyTextWithDocumentFallback(text, revision) {
     let textarea;
+    const previousFocus = isPortugueseOpening ? document.activeElement : null;
     try {
       textarea = document.createElement("textarea");
       textarea.value = text;
@@ -979,6 +1031,7 @@
       return false;
     } finally {
       if (textarea && textarea.parentNode) textarea.parentNode.removeChild(textarea);
+      if (isPortugueseOpening && revision === englishActionRevision) previousFocus?.focus({preventScroll: true});
     }
   }
 
@@ -994,12 +1047,13 @@
     const card = els.expensesList.querySelector(`[id="expense-validation-${issue.expense.id}"]`)?.closest(".expense-card");
     if (card) renderExpenseValidation(issue.expense, card, true);
     const field = document.getElementById(`${issue.field}-${issue.expense.id}`);
-    setActionStatus(englishOr(`Expense ${issue.index + 1}: ${issue.message}`, "Choose who paid for this expense."));
+    setActionStatus(isPortugueseOpening ? `Despesa ${issue.index + 1}: ${issue.message}` : englishOr(`Expense ${issue.index + 1}: ${issue.message}`, "Choose who paid for this expense."));
     field?.focus();
     return false;
   }
 
   async function copySummary() {
+    if (isPortugueseOpening && (els.copySummary.disabled || !completeResultForAction())) return;
     const text = getCurrentSummary();
     if (!text) {
       setActionStatus(translate("Add an expense before copying a summary."));
@@ -1008,9 +1062,12 @@
 
     if (!completeResultForAction()) return;
     const revision = englishActionRevision;
+    const previousFocus = isPortugueseOpening ? document.activeElement : null;
     els.copySummary.disabled = true;
+    if (isPortugueseOpening) portugueseCopyBusy = true;
     try {
-      const copied = await copyTextToClipboard(text);
+      const copied = await copyTextToClipboard(text, revision);
+      if (isPortugueseOpening && revision !== englishActionRevision) return;
       if (!copied) {
         setCurrentActionStatus(translate("Couldn’t copy the result."), revision);
         return;
@@ -1018,12 +1075,15 @@
       setCurrentActionStatus(translate("Copied summary and calculator link."), revision);
       dispatchCalculatorEvent("split_summary_copied");
     } finally {
-      els.copySummary.disabled = false;
+      if (isPortugueseOpening) portugueseCopyBusy = false;
+      els.copySummary.disabled = isPortugueseOpening ? !hasValidResult(calculate()) : false;
+      restorePortugueseActionFocus(els.copySummary, previousFocus, revision);
     }
   }
 
   async function shareSummary() {
     if (!els.shareSummary || typeof navigator.share !== "function") return;
+    if (isPortugueseOpening && (els.shareSummary.disabled || !completeResultForAction())) return;
 
     const text = getCurrentSummary();
     if (!text) {
@@ -1033,7 +1093,9 @@
 
     if (!completeResultForAction()) return;
     const revision = englishActionRevision;
+    const previousFocus = isPortugueseOpening ? document.activeElement : null;
     els.shareSummary.disabled = true;
+    if (isPortugueseOpening) portugueseShareBusy = true;
     setActionStatus("");
     try {
       await navigator.share({
@@ -1041,13 +1103,15 @@
         text,
         url: CANONICAL_CALCULATOR_URL
       });
+      if (isPortugueseOpening && revision !== englishActionRevision) return;
       setCurrentActionStatus(translate("Shared result."), revision);
       dispatchCalculatorEvent("split_summary_shared");
     } catch (error) {
       if (error && error.name === "AbortError") return;
-      if (locale === "en" && revision !== englishActionRevision) return;
+      if (guardedInterface && revision !== englishActionRevision) return;
 
-      const copied = await copyTextToClipboard(text);
+      const copied = await copyTextToClipboard(text, revision);
+      if (isPortugueseOpening && revision !== englishActionRevision) return;
       if (copied) {
         setCurrentActionStatus(translate("Sharing wasn’t available, so the result was copied."), revision);
         dispatchCalculatorEvent("split_share_fallback_copied");
@@ -1055,7 +1119,18 @@
         setCurrentActionStatus(translate("Couldn’t share or copy the result."), revision);
       }
     } finally {
-      els.shareSummary.disabled = false;
+      if (isPortugueseOpening) portugueseShareBusy = false;
+      els.shareSummary.disabled = isPortugueseOpening ? !hasValidResult(calculate()) : false;
+      restorePortugueseActionFocus(els.shareSummary, previousFocus, revision);
+    }
+  }
+
+  function restorePortugueseActionFocus(control, previousFocus, revision) {
+    if (!isPortugueseOpening || revision !== englishActionRevision || control.disabled || previousFocus !== control) return;
+    // Disabling the active action can move focus to body. Restore only that
+    // browser-generated loss, never another field or link chosen while waiting.
+    if (!document.activeElement || document.activeElement === document.body || document.activeElement === control) {
+      control.focus({preventScroll: true});
     }
   }
 
@@ -1109,7 +1184,7 @@
       const control = event.target && event.target.closest("button, input, select, textarea");
       // Only record example activation when it proceeds past confirmation.
       if (exampleReplacementConfirmation && control?.getAttribute("data-action") === "use-example") return;
-      if (locale === "en" && control?.getAttribute("data-action") === "clear-all") return;
+      if (guardedInterface && control?.getAttribute("data-action") === "clear-all") return;
       if (control && root.contains(control)) markInteraction();
     }, true);
   }
@@ -1136,7 +1211,7 @@
     els.shareSummary = document.querySelector('[data-action="share-summary"]');
 
     setInitialState();
-    if (isJapanese || isPortuguese || isItalian || isPolish) {
+    if (isJapanese || (isPortuguese && !isPortugueseOpening) || isItalian || isPolish) {
       useExample({ explicit: !isPortuguese });
       hasExplicitInteraction = false;
     }
@@ -1148,7 +1223,7 @@
         if (restored) {
           Object.assign(state, restored.state); meaningfulEdit = true; hasExplicitInteraction = true;
           transferAttempt = restored.transferAttempt;
-          if (locale === "en") englishOrigin = "restored";
+          if (guardedInterface) englishOrigin = "restored";
         }
       }
     } catch (_) { /* Unavailable session storage does not affect local calculation. */ }

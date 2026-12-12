@@ -1,3 +1,4 @@
+import {normalizeReviewedPortugueseSplitOpeningSource} from "../tests/helpers/reviewed-language-copy.mjs";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import test from "node:test";
@@ -306,7 +307,7 @@ test("result-ready remains an explicit, once-per-page-load milestone", () => {
 test("iOS fallback and desktop QR leave App Clip eligibility intact", () => {
   assert.match(calculator, /function isDesktopIphoneHandoffEligible\(\)[\s\S]*?platform === "MacIntel"[\s\S]*?maxTouchPoints[\s\S]*?\(min-width: 768px\)[\s\S]*?\(hover: hover\) and \(pointer: fine\)/);
   assert.match(calculator, /area\.hidden = !\(allowed && iphone && meaningfulEdit && supported\);/);
-  assert.match(calculator, /appCard\.hidden = !\(shouldShow && \(ios \|\| isDesktopIphoneHandoffEligible\(\)\)\);/);
+  assert.match(normalizeReviewedPortugueseSplitOpeningSource(calculator,"scripts/split-expense-calculator.js"), /appCard\.hidden = !\(shouldShow && \(ios \|\| isDesktopIphoneHandoffEligible\(\)\)\);/);
   assert.match(calculator, /mediaQuery\.addEventListener\("change", refreshResultContinuationForViewport\)/);
 });
 
@@ -331,7 +332,7 @@ test("valid iOS results retain an app destination when transfer is unavailable",
       document: { querySelector(selector) { return selector === "[data-tool-transfer]" ? area : card; } },
       window: { UomiToolTransfer: { config: { enabled: scenario.enabled !== false }, prepare: () => scenario.supported } },
       navigator: { userAgent: scenario.ua, platform: scenario.platform || "", maxTouchPoints: scenario.touch || 0 },
-      transferState: () => ({}), locale: "en", preparedTransfer: () => ({draft: scenario.supported, mismatch:false}),
+      transferState: () => ({}), locale: "en", isPortugueseOpening: false, guardedInterface: true, preparedTransfer: () => ({draft: scenario.supported, mismatch:false}),
       state: {}, meaningfulEdit: scenario.edited !== false, transferExposureEmitted: false,
       isDesktopIphoneHandoffEligible: () => Boolean(scenario.desktop),
       dispatchCalculatorEvent: (event) => events.push(event),

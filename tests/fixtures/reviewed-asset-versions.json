@@ -530,5 +530,17 @@
       "264b394000d9c0bc43f320a356e85cf8effffe91": "3c87b5e19e28c040d169d2d01610322c403b8da8",
       "a45b263e2fd1ff0203872a1e2a7dc6900f349a93d9f89fc7c140cea2de411bb2": "991bfff66ad0d436d991c45d7bc5c452b4a835dce1489fb375f6ee7f6d52e242"
     }
+  },
+  "scripts/split-expense-calculator.js": {
+    "additional": {
+      "a0bd736066db3e69e6a8c51ffb64f552737a808e": "cd10733dec9049e9a968e0fc63012a32a3093efc",
+      "1eeee75e851acb68ecd10afa866645878b779648249e75b5befbc015686162ca": "664ecdd595b7b2d7d1d146ed2f8f68dc5326e643c59631438303cb8f27d3554c"
+    }
+  },
+  "styles/split-expense-pt.css": {
+    "additional": {
+      "39e582a115502ab005d0b1ba0dda705089e00f6a": "bfe44acacbd7fcc02b0dfc41514b80221f0f5ce5",
+      "f081ea9b56e0635b34f79e439960b1585d73e427763f52c523c8765a4e64656a": "bdb5866de91ad68870a9b6735a49f980f47c28a61219bfccbb235e017ebd4358"
+    }
   }
 }

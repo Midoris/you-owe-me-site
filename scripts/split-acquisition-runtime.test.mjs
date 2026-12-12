@@ -58,7 +58,10 @@ test('old same/cross-language accepted snapshots restore after blank initializat
 test('all eight translated seeds and number semantics stay exact; every locale keeps full app beside compatible Clip',()=>{
  for(const lang of Object.keys(paths)){
   const current=runtime(lang),parent=runtime(lang,{parent:true});
-  if(lang!=='en'){assert.deepEqual(plain(cleanState(current.api.state)),plain(cleanState(parent.api.state)),lang+': seed');assert.equal(current.query('[data-example-marker]').hidden,parent.query('[data-example-marker]').hidden,lang+': marker');}
+  if(lang==='pt-BR'){
+   assert.equal(current.api.state.expenses[0].amount,'');assert.equal(current.api.state.expenses[0].description,'');assert.equal(current.api.calculate().validCount,0);assert.equal(current.query('[data-example-marker]').hidden,true);
+   current.action('use-example');assert.deepEqual(plain(cleanState(current.api.state)),plain(cleanState(parent.api.state)),lang+': explicit seed');assert.equal(current.query('[data-example-marker]').hidden,false);
+  }else if(lang!=='en'){assert.deepEqual(plain(cleanState(current.api.state)),plain(cleanState(parent.api.state)),lang+': seed');assert.equal(current.query('[data-example-marker]').hidden,parent.query('[data-example-marker]').hidden,lang+': marker');}
   const people=current.api.state.people;current.api.state.expenses=[{id:'own-cost',description:'Own cost',amount:'',paidBy:people[0].id,includedPeople:people.map(p=>p.id)}];current.api.render();enter(current,'90');assert.equal(current.api.calculate().total,90,lang);assert.ok(current.api.preparedTransfer().draft,lang);assert.equal(current.query('[data-tool-transfer]').hidden,false,lang+': Clip');assert.equal(current.query('.split-result-app-card').hidden,false,lang+': full app');
   for(const amount of ['90.50','0.29','0.01','1000000.00']){
    for(const env of [current,parent]){const ps=env.api.state.people;env.api.state.expenses=[{id:'own-cost',description:'Own cost',amount,paidBy:ps[0].id,includedPeople:ps.map(p=>p.id)}];env.api.render();}
