@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {execFileSync} from 'node:child_process';
+import {createHash} from 'node:crypto';
 import {parseStaticPage} from '../tests/helpers/static-dom.mjs';
 import {assertExactReviewedInverses} from '../tests/helpers/exact-reviewed-inverses.mjs';
 import {normalizeReviewedSpanishHomeOpeningSource,normalizeReviewedSeoSource} from '../tests/helpers/reviewed-language-copy.mjs';
@@ -9,7 +10,19 @@ import {renderLocaleHtml} from './sync-site-locales.mjs';
 import {completedCounterparts} from '../content/site-locales.mjs';
 const base='7db765835444ec408477e067d8e6126f04f32043',file='es/index.html',cssFile='styles/home-es.css',read=f=>readFileSync(new URL('../'+f,import.meta.url),'utf8'),old=f=>execFileSync('git',['show',base+':'+f],{encoding:'utf8',maxBuffer:10*1024*1024}),html=read(file),prior=old(file),doc=parseStaticPage(html),parent=parseStaticPage(prior),attrs=n=>{assert.ok(n);return Object.fromEntries([...n.attributes]);},text=n=>{assert.ok(n);return n.textContent.trim().replace(/\s+/g,' ');},serialize=n=>{assert.ok(n);return {tag:n.tagName,attrs:attrs(n),text:n._text,children:n.children.map(serialize)};};
 
-test('Spanish home exact inverses retain full source, mutation and historical guarantees',()=>assertExactReviewedInverses({files:[file,cssFile,'content/site-locales.mjs','scripts/sync-site-locales.mjs','sitemap.xml'],admissions:JSON.parse(read('tests/fixtures/spanish-home-opening-reviewed-admissions.json')),readSource:read,readBase:old,normalize:normalizeReviewedSpanishHomeOpeningSource,normalizeAll:normalizeReviewedSeoSource}));
+const containerWidthBase='e5d2db3d99124b1e9ae72a21f9d35af4e5092317';
+const containerPrevious=execFileSync('git',['show',containerWidthBase+':'+cssFile],{encoding:'utf8'});
+const containerCorrection=read(cssFile).slice(containerPrevious.length);
+function prepareContainerWidthCorrection(source,path){
+ if(path!==cssFile)return source;
+ assert.ok(source.startsWith(containerPrevious),'Only append to the accepted Spanish stylesheet');
+ assert.ok(containerCorrection.length>0&&containerCorrection!==source,'Proper CSS correction fragment');
+ assert.equal(createHash('sha256').update(containerCorrection).digest('hex'),'9bc8c5f09efa4cd4f527dcb93e3e62fd57d1a4e84b32b48998f049b969de0695','Exact accepted container-width correction');
+ assert.equal(source.split(containerCorrection).length,2,'Unique container-width correction');
+ return source.replace(containerCorrection,'');
+}
+
+test('Spanish home exact inverses retain full source, mutation and historical guarantees',()=>assertExactReviewedInverses({files:[file,cssFile,'content/site-locales.mjs','scripts/sync-site-locales.mjs','sitemap.xml'],admissions:JSON.parse(read('tests/fixtures/spanish-home-opening-reviewed-admissions.json')),readSource:read,readBase:old,prepareCurrent:prepareContainerWidthCorrection,normalize:normalizeReviewedSpanishHomeOpeningSource,normalizeAll:normalizeReviewedSeoSource}));
 
 test('Spanish search and app facts identify iPhone/iPad, twelve app interfaces and the two verified storefront names',()=>{
  const title='You Owe Me | App para registrar deudas, préstamos y pagos',description='Anota lo que prestas, lo que debes y los gastos que compartes. You Owe Me actualiza el saldo de cada persona con cada pago. Para iPhone y iPad, en español.';assert.equal(text(doc.querySelector('title')),title);for(const s of['meta[property="og:title"]','meta[name="twitter:title"]'])assert.equal(doc.querySelector(s).getAttribute('content'),title);for(const s of['meta[name="description"]','meta[property="og:description"]','meta[name="twitter:description"]'])assert.equal(doc.querySelector(s).getAttribute('content'),description);
@@ -30,5 +43,16 @@ test('Spanish ledger and verification message reconcile the same real example wi
 });
 
 test('Spanish style extension remains isolated and free of literal patch markers with explicit keyboard focus',()=>{
- const css=read(cssFile),before=old(cssFile);assert.ok(css.startsWith(before));assert.ok(css.endsWith('\n'));const added=css.slice(before.length).replace(/\/\*[\s\S]*?\*\//g,'');assert.doesNotMatch(added,/^\s*[+-]/m);for(const m of added.matchAll(/([^{}]+)\{/g)){const s=m[1].trim();if(!s.startsWith('@'))assert.ok(s.startsWith('html[lang="es"] body.homepage-page'),s);}assert.match(added,/\.lt-appStoreBtn:focus-visible/);assert.match(html,/home-es\.css\?v=homees20261212-1/);assert.equal(doc.querySelector('meta[name="viewport"]').getAttribute('content'),'width=device-width, initial-scale=1');
+ const css=read(cssFile),before=old(cssFile);assert.ok(css.startsWith(before));assert.ok(css.endsWith('\n'));const added=css.slice(before.length).replace(/\/\*[\s\S]*?\*\//g,'');assert.doesNotMatch(added,/^\s*[+-]/m);for(const m of added.matchAll(/([^{}]+)\{/g)){const s=m[1].trim();if(!s.startsWith('@'))assert.ok(s.startsWith('html[lang="es"] body.homepage-page')||s==='html[lang="es"]:has(> body.homepage-page)',s);}assert.match(added,/\.lt-appStoreBtn:focus-visible/);assert.match(html,/home-es\.css\?v=homees20261212-1/);assert.equal(doc.querySelector('meta[name="viewport"]').getAttribute('content'),'width=device-width, initial-scale=1');
+});
+
+
+test('classic-scrollbar width correction preserves exact HTML and changes only container dimensions',()=>{
+ assert.equal(html,execFileSync('git',['show',containerWidthBase+':'+file],{encoding:'utf8'}),'HTML stays byte-identical');
+ assert.equal(prepareContainerWidthCorrection(read(cssFile),cssFile),containerPrevious);
+ assert.match(containerCorrection,/@media \(max-width: 736px\)/);
+ assert.doesNotMatch(containerCorrection,/overflow|scrollbar-width|scrollbar-gutter|display\s*:\s*none|[0-9]vw/);
+ const allowed=new Set(['width','max-width','min-width','margin-left','margin-right']);let count=0;
+ for(const rule of containerCorrection.matchAll(/\{([^{}]*)\}/g))for(const declaration of rule[1].matchAll(/(?:^|;)\s*([a-z-]+)\s*:/g)){assert.ok(allowed.has(declaration[1]),declaration[1]);count++;}
+ assert.ok(count>0,'Dimension declarations actually checked');
 });

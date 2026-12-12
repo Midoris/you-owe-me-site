@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {execFileSync} from 'node:child_process';
+import {createHash} from 'node:crypto';
 import {parseStaticPage} from '../tests/helpers/static-dom.mjs';
 import {siteLocales,koreanPages,koreanShared,completedCounterparts,localizedSourceRoute} from '../content/site-locales.mjs';
 import {contentRegistry} from '../content/content-registry.mjs';
@@ -49,9 +50,20 @@ test('old artwork, native templates, private hosting and all prior home design f
  const protectedRows=rows.filter(([f])=>f.startsWith('private-continuation/')||f.startsWith('images/')||f.startsWith('downloads/')||f.startsWith('styles/')||f.startsWith('content/roommate-workbooks/')||f.startsWith('assets/css/'));
  const hashes=execFileSync('git',['hash-object','--stdin-paths'],{input:protectedRows.map(([f])=>f).join('\n')+'\n',encoding:'utf8'}).trim().split('\n');
  for (const [i, [file, expectedHash]] of protectedRows.entries()) {
-   let hash = normalizeReviewedAssetHash(file, hashes[i]);
+   let rawHash = hashes[i], scrollbarParentSource = null;
+   // Only the complete accepted ES scrollbar correction may return to its
+   // own immutable e5d2db3d object before the unchanged historical guards.
+   if (file === 'styles/home-es.css') {
+     const current = fs.readFileSync(new URL('../' + file, import.meta.url));
+     if (createHash('sha256').update(current).digest('hex') === 'ab8e7b5d6354ed48e188f325721cc138368cf6288dd242b37bb17761c1c5bff3') {
+       const revision = 'e5d2db3d99124b1e9ae72a21f9d35af4e5092317:' + file;
+       scrollbarParentSource = execFileSync('git', ['show', revision]);
+       rawHash = execFileSync('git', ['rev-parse', revision], {encoding:'utf8'}).trim();
+     }
+   }
+   let hash = normalizeReviewedAssetHash(file, rawHash);
    if (hash !== expectedHash && file.endsWith('.css')) {
-     const source = fs.readFileSync(new URL('../' + file, import.meta.url));
+     const source = scrollbarParentSource || fs.readFileSync(new URL('../' + file, import.meta.url));
      const previous = normalizeReviewedSeoSource(source, file);
      if (previous !== source) {
        hash = execFileSync('git', ['hash-object', '--stdin'], {input:previous, encoding:'utf8'}).trim();
