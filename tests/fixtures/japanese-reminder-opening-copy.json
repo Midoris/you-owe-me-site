@@ -1,0 +1,56 @@
+{
+  "provenance": "Editorial revision of the Japanese LINE messages, 2026-12-12. The original japanese-repayment-copy.json is preserved.",
+  "messages": [
+    {
+      "template": "ja_repayment_first_reminder",
+      "tone": "friendly",
+      "payload": "この前貸した［金額］、いつごろ返せそうかな？"
+    },
+    {
+      "template": "ja_repayment_confirm_date",
+      "tone": "neutral",
+      "payload": "［日付］に返してもらう予定の［金額］、その日で大丈夫そう？ もし難しければ早めに教えてね。"
+    },
+    {
+      "template": "ja_repayment_date_passed",
+      "tone": "clear",
+      "payload": "［日付］に返してもらう予定だった［金額］、まだこちらで確認できていないんだ。いつごろ返せそうかな？ 行き違いだったらごめんね。"
+    },
+    {
+      "template": "ja_repayment_partial_payment",
+      "tone": "friendly",
+      "payload": "［受け取った金額］、返してくれてありがとう！ あと［残額］なんだけど、いつごろ返せそう？"
+    },
+    {
+      "template": "ja_repayment_no_date",
+      "tone": "neutral",
+      "payload": "この前貸した［金額］、返す日を決めてなかったね。いつごろなら都合がいい？"
+    },
+    {
+      "template": "ja_repayment_shared_expense",
+      "tone": "neutral",
+      "payload": "この前立て替えた［食事代など］の分、［金額］をお願いしてもいいかな？ 金額が違っていたら教えてね。"
+    },
+    {
+      "template": "ja_repayment_no_reply",
+      "tone": "clear",
+      "payload": "この前の［残額］の件、メッセージ届いてるかな？ 時間のあるときに返事をもらえると助かるよ。"
+    },
+    {
+      "template": "ja_repayment_more_time",
+      "tone": "friendly",
+      "payload": "教えてくれてありがとう。残りの［残額］、いつごろならいくら返せそう？"
+    },
+    {
+      "template": "ja_repayment_loan_or_gift",
+      "tone": "neutral",
+      "payload": "［用途］で渡した［金額］、私はあとで返してもらうつもりだったんだけど、どう思ってたかな？"
+    },
+    {
+      "template": "ja_repayment_fully_repaid",
+      "tone": "friendly",
+      "payload": "最後の［金額］、受け取ったよ。これで全部返してもらったね。ありがとう！"
+    }
+  ],
+  "record": "相手：［名前］\n用途：［何のために貸したか］\n最初に貸した金額：［金額・通貨］\n貸した日：［日付］\n受け取った返済：［日付 — 金額・通貨。支払いごとに1行］\n返済済みの合計：［金額・通貨］\n残額：［金額・通貨］\n次の返済日、または確認する日：［日付と話し合った内容］\n最終更新日：［日付］"
+}

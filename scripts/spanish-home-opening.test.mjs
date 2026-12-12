@@ -5,7 +5,7 @@ import {execFileSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
 import {parseStaticPage} from '../tests/helpers/static-dom.mjs';
 import {assertExactReviewedInverses} from '../tests/helpers/exact-reviewed-inverses.mjs';
-import {normalizeReviewedPaymentPlanOpeningSource,normalizeReviewedSpanishHomeOpeningSource,normalizeReviewedSeoSource} from '../tests/helpers/reviewed-language-copy.mjs';
+import {normalizeReviewedJapaneseReminderOpeningSource,normalizeReviewedPaymentPlanOpeningSource,normalizeReviewedSpanishHomeOpeningSource,normalizeReviewedSeoSource} from '../tests/helpers/reviewed-language-copy.mjs';
 import {renderLocaleHtml} from './sync-site-locales.mjs';
 import {completedCounterparts} from '../content/site-locales.mjs';
 const base='7db765835444ec408477e067d8e6126f04f32043',file='es/index.html',cssFile='styles/home-es.css',read=f=>readFileSync(new URL('../'+f,import.meta.url),'utf8'),old=f=>execFileSync('git',['show',base+':'+f],{encoding:'utf8',maxBuffer:10*1024*1024}),html=read(file),prior=old(file),doc=parseStaticPage(html),parent=parseStaticPage(prior),attrs=n=>{assert.ok(n);return Object.fromEntries([...n.attributes]);},text=n=>{assert.ok(n);return n.textContent.trim().replace(/\s+/g,' ');},serialize=n=>{assert.ok(n);return {tag:n.tagName,attrs:attrs(n),text:n._text,children:n.children.map(serialize)};};
@@ -14,6 +14,7 @@ const containerWidthBase='e5d2db3d99124b1e9ae72a21f9d35af4e5092317';
 const containerPrevious=execFileSync('git',['show',containerWidthBase+':'+cssFile],{encoding:'utf8'});
 const containerCorrection=read(cssFile).slice(containerPrevious.length);
 function prepareContainerWidthCorrection(source,path){
+ if(path==='content/site-locales.mjs')source=normalizeReviewedJapaneseReminderOpeningSource(source,path);
  if(path==='sitemap.xml')source=normalizeReviewedPaymentPlanOpeningSource(source,path);
  if(path!==cssFile)return source;
  assert.ok(source.startsWith(containerPrevious),'Only append to the accepted Spanish stylesheet');

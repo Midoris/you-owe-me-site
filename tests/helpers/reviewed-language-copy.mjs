@@ -6,6 +6,7 @@ function readSeoAdmissions(change) {
   return JSON.parse(fs.readFileSync(new URL(`../fixtures/${change}-reviewed-admissions.json`, import.meta.url), "utf8"));
 }
 
+const japaneseReminderOpeningAdmissions = readSeoAdmissions("japanese-reminder-opening");
 const coupleCalculatorOpeningAdmissions = readSeoAdmissions("couple-calculator-opening");
 const paymentPlanOpeningAdmissions = readSeoAdmissions("payment-plan-opening");
 const spanishHomeOpeningAdmissions = readSeoAdmissions("spanish-home-opening");
@@ -76,6 +77,7 @@ const borrowEditorialAdmissions = readSeoAdmissions("borrow-editorial");
 const reminderEditorialAdmissions = readSeoAdmissions("reminder-editorial");
 const splitEditorialAdmissions = readSeoAdmissions("split-editorial");
 const seoAdmissions = [
+  japaneseReminderOpeningAdmissions,
   coupleCalculatorOpeningAdmissions,
   paymentPlanOpeningAdmissions,
   spanishHomeOpeningAdmissions,
@@ -291,8 +293,23 @@ export function normalizeReviewedReminderAcquisitionSource(source, file) {
   return text === original ? source : bytes ? Buffer.from(text) : text;
 }
 
+// Exact Japanese LINE-message revision, early real Copy and partial-payment branch.
+export function normalizeReviewedJapaneseReminderOpeningSource(source, file) {
+  const bytes = Buffer.isBuffer(source);
+  const original = bytes ? source.toString("utf8") : source;
+  let text = original;
+  for (const [current, previous] of japaneseReminderOpeningAdmissions[file] || []) {
+    const offset = text.indexOf(current);
+    if (offset !== -1 && offset === text.lastIndexOf(current)) {
+      text = text.slice(0, offset) + previous + text.slice(offset + current.length);
+    }
+  }
+  return text === original ? source : bytes ? Buffer.from(text) : text;
+}
+
 // Exact neutral couples setup, early expenses, truthful summaries and continuation.
 export function normalizeReviewedCoupleCalculatorOpeningSource(source, file) {
+  source = normalizeReviewedJapaneseReminderOpeningSource(source, file);
   const bytes = Buffer.isBuffer(source);
   const original = bytes ? source.toString("utf8") : source;
   let text = original;

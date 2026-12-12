@@ -350,7 +350,7 @@ export const japanesePages = [
   "en": "/blog/how-to-remind-someone-they-owe-you-money-politely/",
   "ja": "/ja/blog/how-to-remind-someone-they-owe-you-money-politely/",
   "title": "返済をお願いする例文",
-  "updated": "2026-11-05",
+  "updated": "2026-12-12",
   "complete": true,
   "discoveryDescription": "友人への返済のお願いに使える例文10選。一部返済後の残額の例と、コピーできる記録テンプレート付き。",
   "registry": {

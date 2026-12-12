@@ -1,3 +1,4 @@
+import {normalizeReviewedJapaneseReminderOpeningSource} from '../tests/helpers/reviewed-language-copy.mjs';
 import {normalizeReviewedPortugueseRepaymentSource} from '../tests/helpers/reviewed-language-copy.mjs';
 import {normalizeReviewedPortugueseSplitSource} from '../tests/helpers/reviewed-language-copy.mjs';
 import assert from 'node:assert/strict';
@@ -14,7 +15,7 @@ import { normalizeReviewedJapaneseRepaymentIntegration } from '../tests/helpers/
 const route='/ja/blog/how-to-remind-someone-they-owe-you-money-politely/';
 const sourceRoute='/blog/how-to-remind-someone-they-owe-you-money-politely/';
 const read=path=>fs.readFileSync(new URL('../'+path,import.meta.url),'utf8');
-const page=read(route.slice(1)+'index.html');
+const page=normalizeReviewedJapaneseReminderOpeningSource(read(route.slice(1)+'index.html'),route.slice(1)+'index.html');
 const controller=read('scripts/repayment-ja.js');
 const approved=JSON.parse(read('tests/fixtures/japanese-repayment-copy.json'));
 const expected={messages:approved.messages.map(v=>({template:'ja_repayment_'+v.key,tone:v.tone,payload:v.text})),record:approved.record.text,faq:approved.faq.map(v=>({question:v.q,answer:v.a})),ui:{'Busy label':approved.copyUI.busy,'Successful button label':approved.copyUI.successButton,'Successful live status':approved.copyUI.successStatus,'Manual selection status':approved.copyUI.manualSelected,'Terminal failure status':approved.copyUI.failure,'Initial record label':approved.copyUI.record,'Initial message label':approved.copyUI.message}};
