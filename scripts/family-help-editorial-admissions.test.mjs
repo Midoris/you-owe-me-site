@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {execFileSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
-import {normalizeReviewedFamilyHelpAcquisitionSource,normalizeReviewedRoommateCalcEditorialSource,normalizeReviewedFamilyHelpEditorialSource,normalizeReviewedSeoSource,normalizeReviewedKoreanMoneyOwedIntegration,normalizeReviewedAssetHash} from '../tests/helpers/reviewed-language-copy.mjs';
+import {normalizeReviewedHomeLedgerSource,normalizeReviewedFamilyHelpAcquisitionSource,normalizeReviewedRoommateCalcEditorialSource,normalizeReviewedFamilyHelpEditorialSource,normalizeReviewedSeoSource,normalizeReviewedKoreanMoneyOwedIntegration,normalizeReviewedAssetHash} from '../tests/helpers/reviewed-language-copy.mjs';
 const read=file=>readFileSync(new URL('../'+file,import.meta.url),'utf8');
 const base='a8f7f138b10a4b23307bf4d785ecb4c8f79dc0af';
 const old=file=>execFileSync('git',['show',base+':'+file],{encoding:'utf8'});
@@ -49,14 +49,14 @@ const acquisitionPaths=['blog/how-to-ask-family-for-temporary-financial-help/ind
 test('family-help acquisition fragments have direct/full-chain parent positive controls and stable unique inverses',()=>{
  assert.deepEqual(Object.keys(acquisitionAdmissions).sort(),acquisitionPaths.sort());
  for(const[file,pairs]of Object.entries(acquisitionAdmissions)){
-  const current=read(file),parent=execFileSync('git',['show',acquisitionBase+':'+file],{encoding:'utf8'});let restored=current;
+  const current=normalizeReviewedHomeLedgerSource(read(file),file),parent=execFileSync('git',['show',acquisitionBase+':'+file],{encoding:'utf8'});let restored=current;
   for(const[now,before]of pairs){assert.ok(now.length>0);assert.notEqual(now,current);assert.equal(restored.split(now).length,2,file);restored=restored.replace(now,()=>before);}
   assert.equal(restored,parent,file);assert.equal(normalizeReviewedFamilyHelpAcquisitionSource(current,file),parent,file+': direct positive');assert.equal(normalizeReviewedFamilyHelpAcquisitionSource(parent,file),parent,file+': parent stability');assert.equal(normalizeReviewedFamilyHelpAcquisitionSource(normalizeReviewedFamilyHelpAcquisitionSource(current,file),file),parent,file+': idempotence');assert.equal(normalizeReviewedFamilyHelpAcquisitionSource(Buffer.from(current),file).toString(),parent,file+': Buffer');assert.equal(normalizeReviewedFamilyHelpAcquisitionSource(current,'unknown/'+file),current,file+': wrong path');assert.equal(normalizeReviewedSeoSource(current,file),normalizeReviewedSeoSource(parent,file),file+': full-chain positive');
  }
 });
 test('family-help acquisition mutations and duplicates stay visible against their calibrated parent',()=>{
  for(const[file,pairs]of Object.entries(acquisitionAdmissions)){
-  const current=read(file),parent=execFileSync('git',['show',acquisitionBase+':'+file],{encoding:'utf8'}),historicalParent=normalizeReviewedSeoSource(parent,file);assert.equal(normalizeReviewedFamilyHelpAcquisitionSource(current,file),parent,file+': unmutated positive');assert.equal(normalizeReviewedSeoSource(current,file),historicalParent,file+': full-chain positive');
+  const current=normalizeReviewedHomeLedgerSource(read(file),file),parent=execFileSync('git',['show',acquisitionBase+':'+file],{encoding:'utf8'}),historicalParent=normalizeReviewedSeoSource(parent,file);assert.equal(normalizeReviewedFamilyHelpAcquisitionSource(current,file),parent,file+': unmutated positive');assert.equal(normalizeReviewedSeoSource(current,file),historicalParent,file+': full-chain positive');
   for(const[now]of pairs){for(const position of[0,Math.floor(now.length/2),now.length]){const changed=current.replace(now,()=>now.slice(0,position)+'\nUNREVIEWED CHANGE\n'+now.slice(position));assert.notEqual(normalizeReviewedFamilyHelpAcquisitionSource(changed,file),parent,file);assert.notEqual(normalizeReviewedSeoSource(changed,file),historicalParent,file);}assert.notEqual(normalizeReviewedFamilyHelpAcquisitionSource(current+now,file),parent,file);assert.notEqual(normalizeReviewedSeoSource(current+now,file),historicalParent,file);}
  }
 });

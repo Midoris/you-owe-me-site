@@ -214,6 +214,22 @@ export function auditRoute(route) {
   return auditHtmlForRoute(normalizedRoute, fs.readFileSync(htmlPath, "utf8"));
 }
 
+// App 7.3.2 also supports Chinese; the browser hint UI has no reviewed Chinese copy.
+export const APP_ONLY_LOCALES = Object.freeze(["zh-Hans", "zh-Hant"]);
+export function auditAppLanguageSets(browserHintLocales, applicationLocales) {
+  const errors = [];
+  const runtimeLocales = [...browserHintLocales].sort();
+  const homepageLocales = [...applicationLocales].sort();
+  if (new Set(runtimeLocales).size !== runtimeLocales.length) errors.push("Locale drift: the runtime locale list contains duplicates");
+  if (new Set(homepageLocales).size !== homepageLocales.length) errors.push("Locale drift: the application locale list contains duplicates");
+  if (APP_ONLY_LOCALES.some(locale => runtimeLocales.includes(locale))) errors.push("Locale drift: app-only Chinese locales must not enter the browser hint set without reviewed UI support");
+  const expectedApplicationLocales = [...runtimeLocales, ...APP_ONLY_LOCALES].sort();
+  if (JSON.stringify(expectedApplicationLocales) !== JSON.stringify(homepageLocales)) {
+    errors.push(`Locale drift: expected application=${expectedApplicationLocales.join(",")} homepage=${homepageLocales.join(",")}`);
+  }
+  return errors;
+}
+
 export function auditWholeSite() {
   const errors = [];
   const files = listIndexHtmlFiles();
@@ -227,13 +243,8 @@ export function auditWholeSite() {
   }
 
   const runtimeLocales = [...languageSupport.SUPPORTED_APP_LOCALES].sort();
-  if (new Set(runtimeLocales).size !== runtimeLocales.length) {
-    errors.push("Locale drift: the runtime locale list contains duplicates");
-  }
-  const homepageLocales = [...softwareApplicationLanguages(fs.readFileSync(path.join(rootDir, "index.html"), "utf8"))].sort();
-  if (JSON.stringify(runtimeLocales) !== JSON.stringify(homepageLocales)) {
-    errors.push(`Locale drift: runtime=${runtimeLocales.join(",")} homepage=${homepageLocales.join(",")}`);
-  }
+  const homepageLocales = softwareApplicationLanguages(fs.readFileSync(path.join(rootDir, "index.html"), "utf8"));
+  errors.push(...auditAppLanguageSets(runtimeLocales, homepageLocales));
 
   const translatedLocales = Object.keys(languageSupport.MESSAGES).sort();
   const expectedTranslations = runtimeLocales.filter((locale) => locale !== "en").sort();

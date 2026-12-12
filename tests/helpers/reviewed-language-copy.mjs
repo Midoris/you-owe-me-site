@@ -4,6 +4,7 @@ function readSeoAdmissions(change) {
   return JSON.parse(fs.readFileSync(new URL(`../fixtures/${change}-reviewed-admissions.json`, import.meta.url), "utf8"));
 }
 
+const homeLedgerAdmissions = readSeoAdmissions("home-ledger");
 const familyHelpAcquisitionAdmissions = readSeoAdmissions("family-help-acquisition");
 const frenchBorrowAcquisitionAdmissions = readSeoAdmissions("french-borrow-acquisition");
 const loanTrackerAcquisitionAdmissions = readSeoAdmissions("loan-tracker-acquisition");
@@ -54,6 +55,7 @@ const borrowEditorialAdmissions = readSeoAdmissions("borrow-editorial");
 const reminderEditorialAdmissions = readSeoAdmissions("reminder-editorial");
 const splitEditorialAdmissions = readSeoAdmissions("split-editorial");
 const seoAdmissions = [
+  homeLedgerAdmissions,
   familyHelpAcquisitionAdmissions,
   frenchBorrowAcquisitionAdmissions,
   loanTrackerAcquisitionAdmissions,
@@ -131,6 +133,7 @@ const seoAdmissions = [
 
 // Exact family gift job/version, search title and receipt-qualified existing-offer route.
 export function normalizeReviewedFamilyHelpAcquisitionSource(source, file) {
+  source = normalizeReviewedHomeLedgerSource(source, file);
   const bytes = Buffer.isBuffer(source);
   const original = bytes ? source.toString("utf8") : source;
   let text = original;
@@ -240,6 +243,20 @@ export function normalizeReviewedReminderAcquisitionSource(source, file) {
   const original = bytes ? source.toString("utf8") : source;
   let text = original;
   for (const [current, previous] of reminderAcquisitionAdmissions[file] || []) {
+    const offset = text.indexOf(current);
+    if (offset !== -1 && offset === text.lastIndexOf(current)) {
+      text = text.slice(0, offset) + previous + text.slice(offset + current.length);
+    }
+  }
+  return text === original ? source : bytes ? Buffer.from(text) : text;
+}
+
+// Exact English homepage ledger, partial-repayment definition and app-only Chinese support.
+export function normalizeReviewedHomeLedgerSource(source, file) {
+  const bytes = Buffer.isBuffer(source);
+  const original = bytes ? source.toString("utf8") : source;
+  let text = original;
+  for (const [current, previous] of homeLedgerAdmissions[file] || []) {
     const offset = text.indexOf(current);
     if (offset !== -1 && offset === text.lastIndexOf(current)) {
       text = text.slice(0, offset) + previous + text.slice(offset + current.length);

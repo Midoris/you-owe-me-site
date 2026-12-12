@@ -1,0 +1,78 @@
+{
+  "index.html": [
+    [
+      "./styles/landing-cleanup.css?v=home20261212-1",
+      "./styles/landing-cleanup.css?v=homeacq20261207-1"
+    ],
+    [
+      "              <div class=\"homepage-balance-example__summary\">\n                <p class=\"homepage-example-label\">Example balance</p>\n                <p class=\"homepage-balance-example__period\">May → August</p>\n                <p class=\"homepage-balance-example__amount\">$160</p>\n                <p class=\"homepage-balance-example__person\">Alex owes you</p>\n                <p class=\"homepage-balance-example__totals\">$340 covered · $180 repaid</p>\n              </div>\n              <ol class=\"homepage-balance-example__ledger\" role=\"list\" aria-label=\"Example transaction history\">\n                <li><span class=\"homepage-balance-example__date\">May 4</span><span>You covered a bill</span><strong>$300</strong></li>\n                <li class=\"homepage-balance-example__repayment\"><span class=\"homepage-balance-example__date\">Jun 9</span><span>Alex paid back</span><strong>$100</strong></li>\n                <li><span class=\"homepage-balance-example__date\">Jul 10</span><span>You covered groceries</span><strong>$40</strong></li>\n                <li class=\"homepage-balance-example__repayment\"><span class=\"homepage-balance-example__date\">Aug 22</span><span>Alex paid back</span><strong>$80</strong></li>\n              </ol>",
+      "              <p class=\"homepage-example-label\">Example balance</p>\n              <p class=\"homepage-balance-example__period\">May → August</p>\n              <p class=\"homepage-balance-example__amount\">$160</p>\n              <p class=\"homepage-balance-example__person\">Alex owes you</p>\n              <p class=\"homepage-balance-example__totals\">$340 covered · $180 repaid</p>"
+    ],
+    [
+      "You Owe Me keeps a running balance and a dated payment history for each person.",
+      "Keep a balance and history for each person. Add amounts and repayments as money changes hands."
+    ],
+    [
+      "Available in 12 languages.",
+      "Available in 10 languages."
+    ],
+    [
+      "You Owe Me supports Arabic, English, French, German, Italian, Japanese, Korean, Polish, Portuguese, Simplified Chinese, Spanish and Traditional Chinese.",
+      "The You Owe Me app interface is thoughtfully localized in 10 languages: English, Arabic, French, German, Italian, Japanese, Korean, Polish, Portuguese, and Spanish."
+    ],
+    [
+      "            \"pt\",\n            \"es\",\n            \"zh-Hans\",\n            \"zh-Hant\"\n",
+      "            \"pt\",\n            \"es\"\n"
+    ],
+    [
+      "<a href=\"https://apps.apple.com/us/app/loan-tracker-you-owe-me/id1147058670?pt=117888502&amp;ct=website_cta&amp;mt=8\" class=\"lt-appStoreBtn\" aria-label=\"Download You Owe Me on the App Store\" data-cta-location=\"homepage-definition\">\n              <span class=\"sr-only\">Download You Owe Me on the App Store</span>\n              <img src=\"/images/shared/app-store/download-on-the-app-store-black.svg\" alt=\"Download You Owe Me on the App Store\" width=\"120\" height=\"40\" />\n            </a>",
+      "<a href=\"https://apps.apple.com/us/app/loan-tracker-you-owe-me/id1147058670?pt=117888502&amp;ct=website_cta&amp;mt=8\" class=\"lt-appStoreBtn\" aria-label=\"Download You Owe Me on the App Store\" data-cta-location=\"homepage-definition\">\n              <span class=\"sr-only\">Download You Owe Me on the App Store</span>\n              <img src=\"https://tools.applemediaservices.com/api/badges/download-on-the-app-store/black/en-us?size=250x83\" alt=\"Download You Owe Me on the App Store\" />\n            </a>"
+    ],
+    [
+      "<a\n                  href=\"https://apps.apple.com/us/app/loan-tracker-you-owe-me/id1147058670?pt=117888502&amp;ct=website_cta&amp;mt=8\"\n                  class=\"lt-appStoreBtn\"\n                  id=\"homepage-primary-download\"\n                  aria-label=\"Download You Owe Me on the App Store for tracking money between people\"\n                  data-cta-location=\"hero\"\n                  data-iphone-handoff-replaceable\n                >\n                  <span class=\"sr-only\">Download You Owe Me on the App Store</span>\n                  <img src=\"/images/shared/app-store/download-on-the-app-store-black.svg\" alt=\"Download You Owe Me on the App Store\" width=\"120\" height=\"40\" />\n                </a>",
+      "<a\n                  href=\"https://apps.apple.com/us/app/loan-tracker-you-owe-me/id1147058670?pt=117888502&amp;ct=website_cta&amp;mt=8\"\n                  class=\"lt-appStoreBtn\"\n                  id=\"homepage-primary-download\"\n                  aria-label=\"Download You Owe Me on the App Store for tracking money between people\"\n                  data-cta-location=\"hero\"\n                  data-iphone-handoff-replaceable\n                >\n                  <span class=\"sr-only\">Download You Owe Me on the App Store</span>\n                  <img src=\"https://tools.applemediaservices.com/api/badges/download-on-the-app-store/black/en-us?size=250x83\" alt=\"Download You Owe Me on the App Store\" />\n                </a>"
+    ],
+    [
+      "<a\n                href=\"https://apps.apple.com/us/app/loan-tracker-you-owe-me/id1147058670?pt=117888502&amp;ct=website_cta&amp;mt=8\"\n                class=\"lt-appStoreBtn\"\n                aria-label=\"Download You Owe Me on the App Store for tracking money between people\"\n                data-cta-location=\"final\"\n              >\n                <span class=\"sr-only\">Download You Owe Me on the App Store</span>\n                <img src=\"/images/shared/app-store/download-on-the-app-store-black.svg\" alt=\"Download You Owe Me on the App Store\" width=\"120\" height=\"40\" />\n              </a>",
+      "<a\n                href=\"https://apps.apple.com/us/app/loan-tracker-you-owe-me/id1147058670?pt=117888502&amp;ct=website_cta&amp;mt=8\"\n                class=\"lt-appStoreBtn\"\n                aria-label=\"Download You Owe Me on the App Store for tracking money between people\"\n                data-cta-location=\"final\"\n              >\n                <span class=\"sr-only\">Download You Owe Me on the App Store</span>\n                <img src=\"https://tools.applemediaservices.com/api/badges/download-on-the-app-store/black/en-us?size=250x83\" alt=\"Download You Owe Me on the App Store\" />\n              </a>"
+    ]
+  ],
+  "styles/landing-cleanup.css": [
+    [
+      "\n/* English homepage: one dated history beside its current example balance. */\nhtml.homepage-editorial-document[lang=\"en\"] body.homepage-page .homepage-balance-example__card {\n  display: grid;\n  grid-template-columns: minmax(0, .85fr) minmax(0, 1.2fr);\n  gap: 2rem;\n  max-width: 800px;\n  min-height: 280px;\n  padding: 28px;\n}\nhtml.homepage-editorial-document[lang=\"en\"] body.homepage-page .homepage-balance-example__summary {\n  min-width: 0;\n}\nhtml.homepage-editorial-document[lang=\"en\"] body.homepage-page #money-story .homepage-example-label {\n  margin-bottom: 4px;\n}\nhtml.homepage-editorial-document[lang=\"en\"] body.homepage-page #money-story p.homepage-balance-example__period {\n  margin-bottom: 10px;\n}\nhtml.homepage-editorial-document[lang=\"en\"] body.homepage-page #money-story p.homepage-balance-example__amount {\n  margin-bottom: 8px;\n  font-size: 80px;\n  font-weight: 600;\n}\nhtml.homepage-editorial-document[lang=\"en\"] body.homepage-page #money-story p.homepage-balance-example__totals {\n  margin-top: 12px;\n  padding-top: 12px;\n  letter-spacing: normal;\n}\nhtml.homepage-editorial-document[lang=\"en\"] body.homepage-page .homepage-balance-example__ledger {\n  min-width: 0;\n  width: 100%;\n  margin: 0;\n  padding: 0 0 0 24px;\n  border-left: 1px solid rgba(53, 84, 40, .16);\n  list-style: none;\n  text-align: left;\n  font-size: 15px;\n  line-height: 1.45;\n  color: #212931;\n}\nhtml.homepage-editorial-document[lang=\"en\"] body.homepage-page .homepage-balance-example__ledger li {\n  display: grid;\n  grid-template-columns: 3.2em minmax(0, 1fr) max-content;\n  gap: 10px;\n  align-items: center;\n  min-height: 52px;\n  padding: 8px 0;\n  border-bottom: 1px solid rgba(53, 84, 40, .12);\n}\nhtml.homepage-editorial-document[lang=\"en\"] body.homepage-page .homepage-balance-example__ledger li:last-child {\n  border-bottom: 0;\n}\nhtml.homepage-editorial-document[lang=\"en\"] body.homepage-page .homepage-balance-example__date {\n  color: #52616d;\n  font-size: 13px;\n  white-space: nowrap;\n}\nhtml.homepage-editorial-document[lang=\"en\"] body.homepage-page .homepage-balance-example__ledger strong {\n  color: #18212b;\n  text-align: right;\n  font-size: 17px;\n  font-weight: 700;\n  font-variant-numeric: tabular-nums;\n  white-space: nowrap;\n}\nhtml.homepage-editorial-document[lang=\"en\"] body.homepage-page .homepage-balance-example__ledger .homepage-balance-example__repayment strong {\n  color: #355428;\n}\n@media (max-width: 736px) {\n  html.homepage-editorial-document[lang=\"en\"] body.homepage-page .homepage-balance-example__card {\n    grid-template-columns: minmax(0, 1fr);\n    max-width: 530px;\n    min-height: 0;\n    gap: 14px;\n    padding: 20px 16px;\n  }\n  html.homepage-editorial-document[lang=\"en\"] body.homepage-page .homepage-balance-example__summary {\n    display: grid;\n    grid-template-columns: minmax(0, 1fr) auto;\n    column-gap: 12px;\n    align-items: baseline;\n  }\n  html.homepage-editorial-document[lang=\"en\"] body.homepage-page #money-story .homepage-example-label {\n    text-align: left;\n  }\n  html.homepage-editorial-document[lang=\"en\"] body.homepage-page #money-story p.homepage-balance-example__period {\n    margin-bottom: 6px;\n    text-align: right;\n  }\n  html.homepage-editorial-document[lang=\"en\"] body.homepage-page .homepage-balance-example__summary > :is(.homepage-balance-example__amount, .homepage-balance-example__person, .homepage-balance-example__totals) {\n    grid-column: 1 / -1;\n  }\n  html.homepage-editorial-document[lang=\"en\"] body.homepage-page #money-story p.homepage-balance-example__amount {\n    font-size: 64px;\n    margin-bottom: 4px;\n  }\n  html.homepage-editorial-document[lang=\"en\"] body.homepage-page #money-story p.homepage-balance-example__totals {\n    border-top: 0;\n    padding-top: 0;\n    margin-top: 8px;\n  }\n  html.homepage-editorial-document[lang=\"en\"] body.homepage-page .homepage-balance-example__ledger {\n    border-left: 0;\n    border-top: 1px solid rgba(53, 84, 40, .16);\n    padding: 8px 0 0;\n    font-size: 14px;\n  }\n  html.homepage-editorial-document[lang=\"en\"] body.homepage-page .homepage-balance-example__ledger li {\n    min-height: 40px;\n    gap: 8px;\n    padding: 6px 0;\n  }\n}\n",
+      ""
+    ]
+  ],
+  "content/content-registry.mjs": [
+    [
+      "    tags: [\"app\", \"overview\", \"money-between-people\", \"running-balance\", \"loan-records\", \"repayment-plans\", \"balance-sync\", \"live-links\", \"twelve-languages\", \"app-localization\"],\n",
+      "    tags: [\"app\", \"overview\", \"money-between-people\", \"running-balance\", \"loan-records\", \"repayment-plans\", \"balance-sync\", \"live-links\", \"ten-languages\", \"app-localization\"],\n"
+    ],
+    [
+      "    updated: \"2026-12-12\",\n    status: \"live\",\n",
+      "    updated: \"2026-12-07\",\n    status: \"live\",\n"
+    ]
+  ],
+  "sitemap.xml": [
+    [
+      "<loc>https://you-owe-me.com/</loc>\n    <lastmod>2026-12-12</lastmod>",
+      "<loc>https://you-owe-me.com/</loc>\n    <lastmod>2026-12-07</lastmod>"
+    ]
+  ],
+  "llms.txt": [
+    [
+      "The You Owe Me app supports Arabic, English, French, German, Italian, Japanese, Korean, Polish, Portuguese, Simplified Chinese, Spanish and Traditional Chinese. The full website is available in English, with selected pages also available in Spanish, German, Arabic, French, Japanese, Portuguese, Italian, Polish and Korean.",
+      "The You Owe Me app interface is localized in 10 languages: English, Arabic, French, German, Italian, Japanese, Korean, Polish, Portuguese, and Spanish. This applies to the app only. The full website at you-owe-me.com is available in English, with selected pages also available in Spanish, German, Arabic, and French."
+    ]
+  ],
+  "scripts/audit-app-language-support.mjs": [
+    [
+      "// App 7.3.2 also supports Chinese; the browser hint UI has no reviewed Chinese copy.\nexport const APP_ONLY_LOCALES = Object.freeze([\"zh-Hans\", \"zh-Hant\"]);\nexport function auditAppLanguageSets(browserHintLocales, applicationLocales) {\n  const errors = [];\n  const runtimeLocales = [...browserHintLocales].sort();\n  const homepageLocales = [...applicationLocales].sort();\n  if (new Set(runtimeLocales).size !== runtimeLocales.length) errors.push(\"Locale drift: the runtime locale list contains duplicates\");\n  if (new Set(homepageLocales).size !== homepageLocales.length) errors.push(\"Locale drift: the application locale list contains duplicates\");\n  if (APP_ONLY_LOCALES.some(locale => runtimeLocales.includes(locale))) errors.push(\"Locale drift: app-only Chinese locales must not enter the browser hint set without reviewed UI support\");\n  const expectedApplicationLocales = [...runtimeLocales, ...APP_ONLY_LOCALES].sort();\n  if (JSON.stringify(expectedApplicationLocales) !== JSON.stringify(homepageLocales)) {\n    errors.push(`Locale drift: expected application=${expectedApplicationLocales.join(\",\")} homepage=${homepageLocales.join(\",\")}`);\n  }\n  return errors;\n}\n\nexport function auditWholeSite() {\n",
+      "export function auditWholeSite() {\n"
+    ],
+    [
+      "  const homepageLocales = softwareApplicationLanguages(fs.readFileSync(path.join(rootDir, \"index.html\"), \"utf8\"));\n  errors.push(...auditAppLanguageSets(runtimeLocales, homepageLocales));\n",
+      "  if (new Set(runtimeLocales).size !== runtimeLocales.length) {\n    errors.push(\"Locale drift: the runtime locale list contains duplicates\");\n  }\n  const homepageLocales = [...softwareApplicationLanguages(fs.readFileSync(path.join(rootDir, \"index.html\"), \"utf8\"))].sort();\n  if (JSON.stringify(runtimeLocales) !== JSON.stringify(homepageLocales)) {\n    errors.push(`Locale drift: runtime=${runtimeLocales.join(\",\")} homepage=${homepageLocales.join(\",\")}`);\n  }\n"
+    ]
+  ]
+}

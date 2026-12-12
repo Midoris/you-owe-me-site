@@ -93,7 +93,9 @@
             "ko",
             "pl",
             "pt",
-            "es"
+            "es",
+            "zh-Hans",
+            "zh-Hant"
           ],
           "url": "https://you-owe-me.com/",
           "downloadUrl": "https://apps.apple.com/us/app/loan-tracker-you-owe-me/id1147058670",
@@ -159,7 +161,7 @@
     <link rel="stylesheet" href="/styles/app-language-support.css" />
     <link rel="stylesheet" href="/styles/anniversary-signals.css?v=anniversary-signals-1" />
       <link rel="stylesheet" href="/styles/loan-import-entry.css?v=20260925-mobile-layout-1" />
-    <link rel="stylesheet" href="./styles/landing-cleanup.css?v=homeacq20261207-1" />
+    <link rel="stylesheet" href="./styles/landing-cleanup.css?v=home20261212-1" />
     <link rel="stylesheet" href="/styles/stats-feature.css?v=20261030-screens" />
   </head>
 
@@ -214,7 +216,7 @@
                   data-iphone-handoff-replaceable
                 >
                   <span class="sr-only">Download You Owe Me on the App Store</span>
-                  <img src="https://tools.applemediaservices.com/api/badges/download-on-the-app-store/black/en-us?size=250x83" alt="Download You Owe Me on the App Store" />
+                  <img src="/images/shared/app-store/download-on-the-app-store-black.svg" alt="Download You Owe Me on the App Store" width="120" height="40" />
                 </a>
                 <span class="lt-salePill" aria-label="Current app sale" hidden>Sale - Now on Sale</span>
                 <p class="homepage-hero-pricing">Free to download · In-app purchases available</p>
@@ -238,11 +240,19 @@
           <section id="money-story" class="homepage-balance-example" aria-labelledby="homepage-balance-example-title">
             <h2 id="homepage-balance-example-title" class="sr-only">A clear balance across months of partial repayments</h2>
             <div class="homepage-balance-example__card">
-              <p class="homepage-example-label">Example balance</p>
-              <p class="homepage-balance-example__period">May → August</p>
-              <p class="homepage-balance-example__amount">$160</p>
-              <p class="homepage-balance-example__person">Alex owes you</p>
-              <p class="homepage-balance-example__totals">$340 covered · $180 repaid</p>
+              <div class="homepage-balance-example__summary">
+                <p class="homepage-example-label">Example balance</p>
+                <p class="homepage-balance-example__period">May → August</p>
+                <p class="homepage-balance-example__amount">$160</p>
+                <p class="homepage-balance-example__person">Alex owes you</p>
+                <p class="homepage-balance-example__totals">$340 covered · $180 repaid</p>
+              </div>
+              <ol class="homepage-balance-example__ledger" role="list" aria-label="Example transaction history">
+                <li><span class="homepage-balance-example__date">May 4</span><span>You covered a bill</span><strong>$300</strong></li>
+                <li class="homepage-balance-example__repayment"><span class="homepage-balance-example__date">Jun 9</span><span>Alex paid back</span><strong>$100</strong></li>
+                <li><span class="homepage-balance-example__date">Jul 10</span><span>You covered groceries</span><strong>$40</strong></li>
+                <li class="homepage-balance-example__repayment"><span class="homepage-balance-example__date">Aug 22</span><span>Alex paid back</span><strong>$80</strong></li>
+              </ol>
             </div>
           </section>
           <div id="money-story-end" tabindex="-1"></div>
@@ -250,7 +260,7 @@
 
           <section class="lt-pageSection lt-definitionPanel" aria-labelledby="what-is-youoweme">
             <h2 id="what-is-youoweme">From the first IOU to the last repayment</h2>
-            <p>Keep a balance and history for each person. Add amounts and repayments as money changes hands.</p>
+            <p>You Owe Me keeps a running balance and a dated payment history for each person.</p>
             <ol class="homepage-basics-steps">
               <li><strong>Add a person.</strong> Record what you lent, borrowed, or paid for them.</li>
               <li><strong>Record a repayment.</strong> See the remaining balance without changing the original amount.</li>
@@ -258,10 +268,10 @@
             </ol>
             <a href="https://apps.apple.com/us/app/loan-tracker-you-owe-me/id1147058670?pt=117888502&amp;ct=website_cta&amp;mt=8" class="lt-appStoreBtn" aria-label="Download You Owe Me on the App Store" data-cta-location="homepage-definition">
               <span class="sr-only">Download You Owe Me on the App Store</span>
-              <img src="https://tools.applemediaservices.com/api/badges/download-on-the-app-store/black/en-us?size=250x83" alt="Download You Owe Me on the App Store" />
+              <img src="/images/shared/app-store/download-on-the-app-store-black.svg" alt="Download You Owe Me on the App Store" width="120" height="40" />
             </a>
             <p><a href="./quick-start/" class="lt-textCta" data-cta-location="quick-start-link">See how to add your first record</a></p>
-            <p class="homepage-definition-trust">Available in 10 languages.</p>
+            <p class="homepage-definition-trust">Available in 12 languages.</p>
           </section>
 
           <!-- Temporarily inactive: retain the original story for a reversible homepage change. -->
@@ -941,7 +951,7 @@
               <article>
                 <details class="homepage-faq-item">
                   <summary><h3>What languages is the You Owe Me app available in?</h3></summary>
-                <p>The You Owe Me app interface is thoughtfully localized in 10 languages: English, Arabic, French, German, Italian, Japanese, Korean, Polish, Portuguese, and Spanish. The full website is available in English, with selected pages also available in Spanish, German, Arabic, French, Japanese, Portuguese, Italian, Polish and Korean.</p>
+                <p>You Owe Me supports Arabic, English, French, German, Italian, Japanese, Korean, Polish, Portuguese, Simplified Chinese, Spanish and Traditional Chinese. The full website is available in English, with selected pages also available in Spanish, German, Arabic, French, Japanese, Portuguese, Italian, Polish and Korean.</p>
                 </details>
               </article>
               <article>
@@ -965,7 +975,7 @@
                 data-cta-location="final"
               >
                 <span class="sr-only">Download You Owe Me on the App Store</span>
-                <img src="https://tools.applemediaservices.com/api/badges/download-on-the-app-store/black/en-us?size=250x83" alt="Download You Owe Me on the App Store" />
+                <img src="/images/shared/app-store/download-on-the-app-store-black.svg" alt="Download You Owe Me on the App Store" width="120" height="40" />
               </a>
               <a href="./solutions/" class="lt-textCta" data-cta-location="final-secondary">Browse solutions</a>
             </div>
