@@ -37,7 +37,7 @@
       "record:friend-borrow-example-record": {
         eyebrow: "Record copied",
         heading: "See what you have left to repay",
-        message: "Create a loan record in You Owe Me. Add each repayment to see what’s left."
+        message: "If you borrow $120 and pay back $30, record both in You Owe Me to see the $90 left and when you made the payment."
       },
       "template:need-more-time-update": {
         eyebrow: "Update copied",

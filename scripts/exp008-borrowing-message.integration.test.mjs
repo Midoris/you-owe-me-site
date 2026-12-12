@@ -1,3 +1,4 @@
+import {normalizeReviewedBorrowHeroSource} from "../tests/helpers/reviewed-language-copy.mjs";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import test from "node:test";
@@ -6,9 +7,9 @@ import vm from "node:vm";
 const root = new URL("../", import.meta.url);
 const routePath = "blog/how-to-ask-to-borrow-money-from-a-friend-without-making-it-awkward/index.html";
 const [page, analytics, sitemap, storyStyles, storyScript] = await Promise.all([
-  readFile(new URL(routePath, root), "utf8"),
+  readFile(new URL(routePath, root), "utf8").then(source => normalizeReviewedBorrowHeroSource(source, routePath)),
   readFile(new URL("scripts/analytics.js", root), "utf8"),
-  readFile(new URL("sitemap.xml", root), "utf8"),
+  readFile(new URL("sitemap.xml", root), "utf8").then(source => normalizeReviewedBorrowHeroSource(source, "sitemap.xml")),
   readFile(new URL("styles/money-story.css", root), "utf8"),
   readFile(new URL("assets/js/money-story.mjs", root), "utf8"),
 ]);

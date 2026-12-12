@@ -728,3 +728,87 @@ body.friend-borrow-money-page #main .friend-borrow-post-copy__price {
     --friend-borrow-page-gutter: 20px;
   }
 }
+
+/* English borrowing hero: a real complete example, copied without a promotion. */
+html[lang="en"] body.friend-borrow-money-page .friend-borrow-hero-example {
+  min-height: 0;
+  max-width: 100%;
+  gap: .55rem;
+  margin: .85rem 0 0;
+  padding: .9rem 1rem;
+}
+html[lang="en"] body.friend-borrow-money-page .friend-borrow-hero-example figcaption {
+  font-size: 14px;
+  line-height: 1.4;
+}
+html[lang="en"] body.friend-borrow-money-page .friend-borrow-hero-example .template-card__message {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  line-height: 1.45;
+  user-select: text;
+}
+html[lang="en"] body.friend-borrow-money-page .friend-borrow-hero-example .template-card__best {
+  margin: 0;
+  font-size: 14px !important;
+  line-height: 1.45 !important;
+}
+html[lang="en"] body.friend-borrow-money-page .friend-borrow-hero-example .copy-button {
+  min-height: 44px;
+  margin: 0;
+  background: #afe780;
+  color: #18212b !important;
+  font-size: max(14px, .95rem);
+  align-self: flex-start;
+}
+html[lang="en"] body.friend-borrow-money-page .friend-borrow-hero-example .copy-button:is(:hover, :active, :focus-visible) {
+  color: #18212b !important;
+  background: #bcf18c;
+}
+html[lang="en"] body.friend-borrow-money-page .friend-borrow-hero-example .copy-button:focus-visible {
+  outline: 3px solid #355428;
+  outline-offset: 3px;
+}
+html[lang="en"] body.friend-borrow-money-page .friend-borrow-hero-example [data-copy-feedback] {
+  min-height: 1.4em;
+  margin: 0 !important;
+  font-size: 14px !important;
+  line-height: 1.4;
+}
+html[lang="en"] body.friend-borrow-money-page .friend-borrow-hero .lt-ctaRow {
+  gap: .4rem .85rem;
+  margin-top: .65rem;
+}
+html[lang="en"] body.friend-borrow-money-page .friend-borrow-hero .lt-ctaRow a {
+  min-height: 44px;
+  padding: .35rem 0;
+  color: #18212b;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  font-size: 14px;
+  text-decoration: underline;
+  text-underline-offset: .15em;
+}
+@media (max-width: 736px) {
+  html[lang="en"] body.friend-borrow-money-page .friend-borrow-hero .lt-heroBody {
+    margin-top: .75rem;
+    font-size: max(16px, 1rem);
+    line-height: 1.5;
+  }
+}
+
+/* The record offer link follows its existing 200px badge, without a wider plate. */
+html[lang="en"] body.friend-borrow-money-page .friend-borrow-post-copy__actions .lt-appStoreBtn {
+  width: min(200px, 100%);
+  height: auto;
+}
+html[lang="en"] body.friend-borrow-money-page .friend-borrow-post-copy__actions .lt-appStoreBtn img {
+  width: 100%;
+  height: auto;
+}
+html[lang="en"] body.friend-borrow-money-page .friend-borrow-post-copy__actions .lt-appStoreBtn:focus-visible {
+  outline: 3px solid #355428;
+  outline-offset: 3px;
+}

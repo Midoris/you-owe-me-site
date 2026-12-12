@@ -1,3 +1,4 @@
+import {normalizeReviewedBorrowHeroSource} from "../tests/helpers/reviewed-language-copy.mjs";
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
@@ -10,7 +11,7 @@ const file = 'blog/how-to-ask-to-borrow-money-from-a-friend-without-making-it-aw
 const canonical = 'https://you-owe-me.com/blog/how-to-ask-to-borrow-money-from-a-friend-without-making-it-awkward/';
 const pdf = '/downloads/borrowing-money-from-a-friend-text-examples.pdf';
 const old = execFileSync('git', ['show', base + ':' + file], {encoding: 'utf8'});
-const current = readFileSync(new URL('../' + file, import.meta.url), 'utf8');
+const current = normalizeReviewedBorrowHeroSource(readFileSync(new URL('../' + file, import.meta.url), 'utf8'),file);
 const before = parseStaticPage(old), after = parseStaticPage(current);
 const attrs = node => Object.fromEntries([...node.attributes]);
 const values = (doc, selector, attribute) => [...new Set(doc.querySelectorAll(selector).map(node => node.getAttribute(attribute)))].sort();

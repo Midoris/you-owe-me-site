@@ -5,7 +5,7 @@ import {execFileSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
 import {parseStaticPage} from '../tests/helpers/static-dom.mjs';
 import {pageRuntime} from '../tests/helpers/additional-page-runtime.mjs';
-import {normalizeReviewedReminderHeroSource,normalizeReviewedSeoSource} from '../tests/helpers/reviewed-language-copy.mjs';
+import {normalizeReviewedBorrowHeroSource,normalizeReviewedReminderHeroSource,normalizeReviewedSeoSource} from '../tests/helpers/reviewed-language-copy.mjs';
 import {renderLocaleHtml} from './sync-site-locales.mjs';
 const read=file=>readFileSync(new URL('../'+file,import.meta.url),'utf8');
 const base='87d4fdd45637b3b8004460abf7f0948ed53cca6e';
@@ -19,7 +19,7 @@ function runtime(options={}){const env=pageRuntime(raw,options);env.run(read('sc
 test('reminder hero exact inverses stay unique, parent-safe, path-bound and mutation-sensitive',()=>{
  assert.deepEqual(Object.keys(admissions).sort(),[file,'styles/polite-money-reminder-answer.css','content/content-registry.mjs','sitemap.xml'].sort());
  for(const[file,pairs]of Object.entries(admissions)){
-  const current=read(file),parent=old(file);let restored=current;
+  const current=normalizeReviewedBorrowHeroSource(read(file),file),parent=old(file);let restored=current;
   for(const[now,before]of pairs){assert.ok(now.length>0);assert.notEqual(now,current);assert.equal(restored.split(now).length,2,file);restored=restored.replace(now,()=>before);}
   assert.equal(restored,parent,file);assert.equal(normalizeReviewedReminderHeroSource(current,file),parent,file);assert.equal(normalizeReviewedReminderHeroSource(parent,file),parent,file+': parent');assert.equal(normalizeReviewedReminderHeroSource(normalizeReviewedReminderHeroSource(current,file),file),parent,file+': idempotence');assert.equal(normalizeReviewedReminderHeroSource(Buffer.from(current),file).toString(),parent,file+': Buffer');assert.equal(normalizeReviewedReminderHeroSource(current,'unknown/'+file),current,file+': path');assert.equal(normalizeReviewedSeoSource(current,file),normalizeReviewedSeoSource(parent,file),file+': full chain');
   for(const[now]of pairs){for(const position of[0,Math.floor(now.length/2),now.length]){const changed=current.replace(now,()=>now.slice(0,position)+'\nUNREVIEWED CHANGE\n'+now.slice(position));assert.notEqual(normalizeReviewedReminderHeroSource(changed,file),parent,file);assert.notEqual(normalizeReviewedSeoSource(changed,file),normalizeReviewedSeoSource(parent,file),file);}assert.notEqual(normalizeReviewedReminderHeroSource(current+now,file),parent,file+': duplicate');}

@@ -41,7 +41,7 @@ function eligible(env, variant) {
   assert.equal(state(env)[2], heading);
   assert.equal(state(env)[3], {
     'reply-after-yes': 'Once you receive the money or your friend covers the expense, add the amount and any repayment date you agreed on. Record each payment as you make it.',
-    'friend-borrow-example-record': 'Create a loan record in You Owe Me. Add each repayment to see what’s left.',
+    'friend-borrow-example-record': 'If you borrow $120 and pay back $30, record both in You Owe Me to see the $90 left and when you made the payment.',
     'need-more-time-update': 'Keep the borrowed amount and actual repayments in You Owe Me. Money Conversations can draft an update from the balance and history; review it and decide what to send.',
   }[id]);
   invariant(env);
@@ -63,9 +63,9 @@ test('authored prompt is visible after the whole grid with ordinary attributed a
   assert.ok(env.prompt.querySelector('[data-track-location="friend_borrow_post_copy_solution_cta"]'));
   assert.equal(env.anchor.hidden, true);
   invariant(env);
-  assert.ok(page.indexOf('/scripts/friend-borrow-post-copy.js?v=friendborrowseo20261207-1') > page.indexOf('/scripts/friend-borrow-money-answer.js'));
-  assert.match(page, /dateModified": "2026-12-07"/);
-  assert.match(page, /Updated <time datetime="2026-12-07">December 7, 2026/);
+  assert.ok(page.indexOf('/scripts/friend-borrow-post-copy.js?v=borrow20261212-1') > page.indexOf('/scripts/friend-borrow-money-answer.js'));
+  assert.match(page, /dateModified": "2026-12-12"/);
+  assert.match(page, /Updated <time datetime="2026-12-12">December 12, 2026/);
   assert.doesNotMatch(controller, /innerHTML|cloneNode|scrollIntoView|\.focus\(|navigator|localStorage|CustomEvent/);
 });
 

@@ -16,10 +16,10 @@ function copyFixture(options) {
   return env;
 }
 
-test('all eight templates copy exactly their visible authored text with local feedback and fixed IDs only', async () => {
+test('all nine templates copy exactly their visible authored text with local feedback and fixed IDs only', async () => {
   const env = copyFixture();
   const buttons = env.document.querySelectorAll('[data-copy-template]');
-  assert.equal(buttons.length, 8);
+  assert.equal(buttons.length, 9);
   const home = env.query('[data-friend-borrow-tracking-home]');
   const prompt = env.query('[data-friend-borrow-post-copy]');
   for (const button of buttons) {
@@ -40,7 +40,7 @@ test('all eight templates copy exactly their visible authored text with local fe
     assert.equal(button.textContent, original);
     assert.equal(card.querySelector('[data-copy-feedback]').textContent, '');
   }
-  assert.equal(env.events.length, 8);
+  assert.equal(env.events.length, 9);
   assert.deepEqual(env.scrolls, []);
 });
 
@@ -53,7 +53,7 @@ for (const fallbackFails of [false, true]) test(`hidden clipboard fallback resto
   assert.equal(env.document.querySelectorAll('textarea').length, 0);
   const feedback = button.closest('.template-card').querySelector('[data-copy-feedback]');
   if (fallbackFails) {
-    assert.equal(feedback.textContent, 'Text selected. Use your keyboard to copy it.');
+    assert.equal(feedback.textContent, 'Text selected. Choose Copy or use your keyboard.');
     assert.equal(env.events.length, 0);
     assert.equal(env.copied.length, 0);
     assert.equal(env.selections[0], button.closest('.template-card').querySelector('.template-card__message'));
