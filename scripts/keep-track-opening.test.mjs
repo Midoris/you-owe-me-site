@@ -5,7 +5,7 @@ import {execFileSync} from 'node:child_process';
 import {parseStaticPage} from '../tests/helpers/static-dom.mjs';
 import {pageRuntime} from '../tests/helpers/additional-page-runtime.mjs';
 import {assertExactReviewedInverses} from '../tests/helpers/exact-reviewed-inverses.mjs';
-import {normalizeReviewedKeepTrackOpeningSource,normalizeReviewedSeoSource} from '../tests/helpers/reviewed-language-copy.mjs';
+import {normalizeReviewedFamilyReimbursementOpeningSource,normalizeReviewedKeepTrackOpeningSource,normalizeReviewedSeoSource} from '../tests/helpers/reviewed-language-copy.mjs';
 import {contentRegistry} from '../content/content-registry.mjs';
 const base='7487b402c3b6f5d2edc32b57820c5fdd52ab78a6',file='blog/how-to-keep-track-of-who-owes-you-money/index.html',cssFile='styles/money-owed-record-answer.css',jsFile='scripts/repayment-reminder-text-examples.js',route='/blog/how-to-keep-track-of-who-owes-you-money/';
 const read=f=>readFileSync(new URL('../'+f,import.meta.url),'utf8'),old=f=>execFileSync('git',['show',base+':'+f],{encoding:'utf8',maxBuffer:10*1024*1024}),html=read(file),prior=old(file),doc=parseStaticPage(html),before=parseStaticPage(prior),text=n=>{assert.ok(n);return n.textContent.replace(/\s+/g,' ').trim();},attrs=n=>Object.fromEntries(n.attributes),measured=n=>Object.fromEntries([...n.attributes].filter(([k])=>k==='href'||k.startsWith('data-'))),serialize=n=>({tag:n.tagName,attrs:attrs(n),text:n._text,children:n.children.map(serialize)});
@@ -18,7 +18,7 @@ const graph=h=>JSON.parse(h.match(/<script type="application\/ld\+json">([\s\S]*
 const flush=async()=>{for(let i=0;i<14;i++)await Promise.resolve();};
 function runtime(options={}){const e=pageRuntime(html,options);e.run(read(jsFile));return e;}
 
-test('keep-track opening inverses retain unique proper fragments and all parent, Buffer, path, mutation and duplicate guarantees',()=>assertExactReviewedInverses({files:[file,cssFile,'content/content-registry.mjs','sitemap.xml'],admissions:JSON.parse(read('tests/fixtures/keep-track-opening-reviewed-admissions.json')),readSource:read,readBase:old,normalize:normalizeReviewedKeepTrackOpeningSource,normalizeAll:normalizeReviewedSeoSource}));
+test('keep-track opening inverses retain unique proper fragments and all parent, Buffer, path, mutation and duplicate guarantees',()=>assertExactReviewedInverses({files:[file,cssFile,'content/content-registry.mjs','sitemap.xml'],admissions:JSON.parse(read('tests/fixtures/keep-track-opening-reviewed-admissions.json')),readSource:read,readBase:old,normalize:normalizeReviewedKeepTrackOpeningSource,normalizeAll:normalizeReviewedSeoSource,prepareCurrent:normalizeReviewedFamilyReimbursementOpeningSource}));
 
 test('template search identity, published date, app entity and visible FAQ agree with the current editorial answer',()=>{
  const title='How to Keep Track of Who Owes You Money (Free Template)',description='Copy a free template for Notes to track who owes you money. See who paid, how to record partial repayments and what to say to check the balance.';

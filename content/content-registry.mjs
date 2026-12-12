@@ -2065,7 +2065,7 @@ export const contentRegistry = [
     relatedSolutions: ["/solutions/elderly-parent-expense-tracker/", "/solutions/temporary-financial-support-tracker/", "/solutions/app-to-track-money-owed/"],
     appStoreCpp: "family-reimbursements",
     tags: ["family", "reimbursements", "parents", "recurring-costs"],
-    updated: "2026-10-18",
+    updated: "2026-12-12",
     status: "live",
     priority: "core",
     primaryCta: "Download You Owe Me",
