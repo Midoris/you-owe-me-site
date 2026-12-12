@@ -975,3 +975,115 @@ html.roommate-editorial-document[lang="en"] body.roommate-template-page .roommat
 html.roommate-editorial-document[lang="en"] body.roommate-template-page .roommate-template-iphone-handoff:not([hidden]) {
   margin-bottom: 1.35rem;
 }
+
+/* English workbook preview: one native route to the complete repayment example. */
+html.roommate-editorial-document[lang="en"] body.roommate-template-page .roommate-template-preview-link {
+  display: block;
+  min-width: 0;
+  min-height: 44px;
+  max-width: 100%;
+  color: #18212b !important;
+  border: 0;
+  border-radius: 22px;
+  text-decoration: none;
+  line-height: 0;
+}
+html.roommate-editorial-document[lang="en"] body.roommate-template-page .roommate-template-preview-caption {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  margin-top: .35rem;
+  color: #18212b;
+  font-size: 14px;
+  line-height: 1.4;
+  text-align: center;
+  text-decoration: underline;
+  text-underline-offset: .15em;
+}
+html.roommate-editorial-document[lang="en"] body.roommate-template-page .roommate-template-preview-link:focus-visible,
+html.roommate-editorial-document[lang="en"] body.roommate-template-page .roommate-template-product-actions .lt-appStoreBtn:focus-visible {
+  outline: 3px solid #355428;
+  outline-offset: 4px;
+}
+html.roommate-editorial-document[lang="en"] body.roommate-template-page #example-title {
+  scroll-margin-top: 5rem;
+}
+html.roommate-editorial-document[lang="en"] body.roommate-template-page .roommate-template-product-actions .lt-appStoreBtn {
+  width: min(250px, 100%);
+  height: auto;
+}
+html.roommate-editorial-document[lang="en"] body.roommate-template-page .roommate-template-product-actions .lt-appStoreBtn img {
+  width: 100%;
+  height: auto;
+}
+
+/* English worked tables: keep each amount beside its owner while swiping. */
+@media (max-width: 736px) {
+  html.roommate-editorial-document[lang="en"] body.roommate-template-page section[aria-labelledby="example-title"] .roommate-template-table-scroll {
+    container-type: inline-size;
+    scroll-snap-type: x proximity;
+    scroll-padding-left: 96px;
+  }
+  html.roommate-editorial-document[lang="en"] body.roommate-template-page section[aria-labelledby="example-title"] .roommate-template-table-scroll table {
+    table-layout: fixed;
+    width: calc(200% - 96px);
+    min-width: 0;
+  }
+  html.roommate-editorial-document[lang="en"] body.roommate-template-page section[aria-labelledby="example-title"] .roommate-template-table-scroll :is(th, td) {
+    padding: .65rem .5rem;
+    font-size: 14px;
+    line-height: 1.45;
+    overflow-wrap: break-word;
+  }
+  html.roommate-editorial-document[lang="en"] body.roommate-template-page section[aria-labelledby="example-title"] .roommate-template-table-scroll :is(thead, tbody) th {
+    font-size: 14px;
+    font-weight: 700;
+    text-transform: none;
+    letter-spacing: normal;
+    overflow-wrap: normal;
+    word-break: normal;
+    hyphens: none;
+  }
+  html.roommate-editorial-document[lang="en"] body.roommate-template-page section[aria-labelledby="example-title"] .roommate-template-table-scroll tr > :first-child {
+    position: sticky;
+    left: 0;
+    z-index: 1;
+    width: 96px;
+    box-shadow: 1px 0 0 rgba(15, 23, 42, .12);
+  }
+  html.roommate-editorial-document[lang="en"] body.roommate-template-page section[aria-labelledby="example-title"] .roommate-template-table-scroll thead th:not(:first-child) {
+    scroll-snap-align: start;
+  }
+  html.roommate-editorial-document[lang="en"] body.roommate-template-page section[aria-labelledby="example-title"] .roommate-template-table-scroll tbody tr:nth-child(odd) > * {
+    background: #fff;
+  }
+  html.roommate-editorial-document[lang="en"] body.roommate-template-page section[aria-labelledby="example-title"] .roommate-template-table-scroll tbody tr:nth-child(even) > * {
+    background: #f8fafc;
+  }
+  html.roommate-editorial-document[lang="en"] body.roommate-template-page section[aria-labelledby="example-title"] .roommate-template-table-scroll thead th {
+    background: #afe67e;
+  }
+  html.roommate-editorial-document[lang="en"] body.roommate-template-page section[aria-labelledby="example-title"] .roommate-template-table-scroll thead th:first-child {
+    z-index: 2;
+  }
+  html.roommate-editorial-document[lang="en"] body.roommate-template-page section[aria-labelledby="example-title"] .roommate-template-table-scroll caption {
+    padding: .65rem .5rem;
+    font-size: 14px;
+    line-height: 1.4;
+    white-space: normal;
+  }
+}
+
+@media (max-width: 359px) {
+  html.roommate-editorial-document[lang="en"] body.roommate-template-page section[aria-labelledby="example-title"] .roommate-template-table-scroll table {
+    width: calc(400% - 288px);
+  }
+}
+@media (max-width: 736px) {
+  @container (min-width: 544px) {
+    html.roommate-editorial-document[lang="en"] body.roommate-template-page section[aria-labelledby="example-title"] .roommate-template-table-scroll table {
+      width: 100%;
+    }
+  }
+}

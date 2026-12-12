@@ -91,7 +91,11 @@
   },
   "styles/roommate-expense-tracker-template.css": {
     "previous": "3cb13808cb8a0b8616033f83e11e7bd2edb1f81a",
-    "current": "788658750f07c70b70de42ce1e8d6b8805a24cf1"
+    "current": "788658750f07c70b70de42ce1e8d6b8805a24cf1",
+    "additional": {
+      "a4940828cf90a0a4890a27949d8fecf5e3bad18f": "3cb13808cb8a0b8616033f83e11e7bd2edb1f81a",
+      "9f005ae485977be2aa4a72ab323529bdd7fec45f8a78e993c5344b83850667d7": "ae26ee60888ed0d384c976980a8495461ada7b2dfa8c81d89ffe45213750d6f6"
+    }
   },
   "scripts/validate-roommate-expense-tracker-integration.mjs": {
     "previous": "fca1788c288256c0e8c42a881bc7e16596c494e7",

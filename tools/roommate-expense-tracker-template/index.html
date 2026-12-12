@@ -45,7 +45,7 @@
           "name": "Roommate Expense Tracker for Excel & Google Sheets",
           "description": "Free Excel and Google Sheets template for 2–6 roommates. Track agreed custom shares and partial repayments, see who owes whom, and carry balances forward.",
           "url": "https://you-owe-me.com/tools/roommate-expense-tracker-template/",
-          "dateModified": "2026-12-07",
+          "dateModified": "2026-12-12",
           "isPartOf": {
             "@type": "CollectionPage",
             "name": "Money Tools and Templates",
@@ -95,7 +95,7 @@
               "name": "Does the template support unequal shares?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Yes. Enter the agreed custom shares for an expense; they should add up to its full amount."
+                "text": "Yes. For $1,800 rent split 50%, 30% and 20%, choose Custom agreed shares. Mark all three roommates Yes under Included? and enter 900, 540 and 360 as amounts. Check that the row says Ready."
               }
             },
             {
@@ -168,7 +168,7 @@
     <noscript><link rel="stylesheet" href="../../assets/css/noscript.css" /></noscript>
     <link rel="stylesheet" href="../../styles/site-nav.css?v=ar20261020" />
     <link rel="stylesheet" href="../../styles/tools.css" />
-    <link rel="stylesheet" href="../../styles/roommate-expense-tracker-template.css?v=editorial20261130-5" />
+    <link rel="stylesheet" href="../../styles/roommate-expense-tracker-template.css?v=roommate20261212-1" />
     <link rel="stylesheet" href="../../styles/iphone-handoff.css?v=iphone-handoff-phase-d-20260914-1" />
     <link rel="stylesheet" href="/styles/app-language-support.css" />
     <link rel="stylesheet" href="../../styles/best-next-step.css" />
@@ -208,8 +208,8 @@
               <header class="major">
                 <h1>Roommate Expense Tracker Template</h1>
               </header>
-              <p class="lt-heroBody">One spreadsheet for shared bills, repayments, and what each roommate still owes. Download the Excel file or make a Google Sheets copy.</p>
-              <p class="lt-heroSupport">For two to six roommates, with equal or agreed custom shares.</p>
+              <p class="lt-heroBody">Split rent, utilities and groceries in one spreadsheet. Track who paid, record repayments and see who still owes whom.</p>
+              <p class="lt-heroSupport">For 2–6 roommates. Split each bill equally or enter agreed amounts.</p>
               <div class="lt-ctaRow roommate-template-hero-actions">
                 <a href="/downloads/roommate-expense-tracker-template.xlsx?v=editorial20261130-5" class="lt-primaryCta" download="roommate-expense-tracker-template.xlsx" data-track-event="site_link_click" data-track-location="roommate_expense_spreadsheet_hero_excel_download">Download the Excel template</a>
                 <a href="https://docs.google.com/spreadsheets/d/1KZc83lodHIoj59chDqy2cgADRiScW4FrPBRwatUrekQ/copy" class="roommate-template-secondaryCta" target="_blank" rel="noopener noreferrer" aria-label="Use in Google Sheets, opens in a new tab" data-track-event="site_link_click" data-track-location="roommate_expense_spreadsheet_hero_google_sheets">Use in Google Sheets</a>
@@ -218,6 +218,7 @@
               <p class="roommate-template-trust">No You Owe Me account needed. Google Sheets requires a Google account to make and save a copy.</p>
             </div>
             <figure class="roommate-template-hero-visual">
+              <a class="roommate-template-preview-link" href="#example-title">
               <img
                 src="/images/tools/roommate-expense-tracker-template/roommate-expense-tracker-spreadsheet-hero.webp"
                 alt="Roommate expense tracker spreadsheet with shared bills, repayments, and a monthly settle-up summary."
@@ -227,6 +228,8 @@
                 width="1536"
                 height="1024"
               />
+                <span class="roommate-template-preview-caption">See how a $200 repayment changes the balances</span>
+              </a>
             </figure>
           </section>
 
@@ -277,13 +280,13 @@
             <p class="roommate-template-mobile-swipe">On a phone, swipe sideways to see all columns.</p>
             <div class="roommate-template-table-scroll" tabindex="0" role="region" aria-label="Example roommate expenses and repayment">
               <table>
-                <caption>Example roommate expenses and repayment</caption>
-                <thead><tr><th scope="col">Entry</th><th scope="col">Paid by / From</th><th scope="col">Amount</th><th scope="col">Included roommates</th><th scope="col">Agreed share</th></tr></thead>
+                <caption>Bills and repayment</caption>
+                <thead><tr><th scope="col">Entry</th><th scope="col">Amount</th><th scope="col">Paid by / From</th><th scope="col">Included roommates</th><th scope="col">Agreed share</th></tr></thead>
                 <tbody>
-                  <tr><th scope="row">Rent</th><td>Maya</td><td>$1,800</td><td>Maya, Alex, Sam</td><td>$600 each</td></tr>
-                  <tr><th scope="row">Internet</th><td>Alex</td><td>$60</td><td>Maya, Alex, Sam</td><td>$20 each</td></tr>
-                  <tr><th scope="row">Groceries</th><td>Sam</td><td>$120</td><td>Maya, Alex, Sam</td><td>$40 each</td></tr>
-                  <tr><th scope="row">Repayment to Maya</th><td>Alex</td><td>$200</td><td>Not an expense</td><td>Recorded separately</td></tr>
+                  <tr><th scope="row">Rent</th><td>$1,800</td><td>Maya</td><td>Maya, Alex, Sam</td><td>$600 each</td></tr>
+                  <tr><th scope="row">Internet</th><td>$60</td><td>Alex</td><td>Maya, Alex, Sam</td><td>$20 each</td></tr>
+                  <tr><th scope="row">Groceries</th><td>$120</td><td>Sam</td><td>Maya, Alex, Sam</td><td>$40 each</td></tr>
+                  <tr><th scope="row">Repayment to Maya</th><td>$200</td><td>Alex</td><td>Not an expense</td><td>Recorded separately</td></tr>
                 </tbody>
               </table>
             </div>
@@ -291,19 +294,19 @@
             <p class="roommate-template-mobile-swipe">On a phone, swipe sideways to see all columns.</p>
             <div class="roommate-template-table-scroll" tabindex="0" role="region" aria-label="Example roommate summary after the repayment">
               <table>
-                <caption>Example roommate summary after the $200 repayment</caption>
-                <thead><tr><th scope="col">Roommate</th><th scope="col">Paid toward expenses</th><th scope="col">Assigned share</th><th scope="col">Repayments</th><th scope="col">Current position</th></tr></thead>
+                <caption>After Alex paid Maya $200</caption>
+                <thead><tr><th scope="col">Roommate</th><th scope="col">Current position</th><th scope="col">Paid toward expenses</th><th scope="col">Assigned share</th><th scope="col">Repayments</th></tr></thead>
                 <tbody>
-                  <tr><th scope="row">Maya</th><td>$1,800</td><td>$660</td><td>Received $200</td><td>Should receive $940</td></tr>
-                  <tr><th scope="row">Alex</th><td>$60</td><td>$660</td><td>Sent $200</td><td>Owes $400</td></tr>
-                  <tr><th scope="row">Sam</th><td>$120</td><td>$660</td><td>None</td><td>Owes $540</td></tr>
+                  <tr><th scope="row">Maya</th><td>Should receive $940</td><td>$1,800</td><td>$660</td><td>Received $200</td></tr>
+                  <tr><th scope="row">Alex</th><td>Owes $400</td><td>$60</td><td>$660</td><td>Sent $200</td></tr>
+                  <tr><th scope="row">Sam</th><td>Owes $540</td><td>$120</td><td>$660</td><td>None</td></tr>
                 </tbody>
               </table>
             </div>
             <aside class="roommate-template-result" aria-label="Suggested settle-up">
               <p class="roommate-template-kicker">Suggested settle-up</p>
               <p class="roommate-template-result-main">Alex pays Maya $400. Sam pays Maya $540.</p>
-              <p>If both suggested transfers are made, the recorded balances for this period become zero.</p>
+              <p>Alex’s $660 share minus the $60 internet bill he paid and the $200 he sent Maya leaves $400 to pay.</p>
             </aside>
             <p>The $200 repayment reduces Alex’s open amount and Maya’s amount to receive. The rent entry stays unchanged.</p>
             <h3>Starting the next month</h3>
@@ -316,7 +319,7 @@
           <section class="roommate-template-section roommate-template-product" aria-labelledby="product-title">
             <p class="lt-sectionEyebrow">KEEP TRACK BETWEEN SETTLE-UPS</p>
             <h2 id="product-title">Keep your own balance with each roommate</h2>
-            <p>For each bill you pay, record the amount each roommate agreed to repay you. Add repayments as they arrive, and keep a balance and history with each person in You Owe Me on iPhone or iPad.</p>
+            <p>If you’re Maya and everyone agrees to the $400 and $540 transfers above, record what Alex and Sam each owe you in You Owe Me on iPhone or iPad. Add repayments as they arrive. Leave out the bills already counted in those balances.</p>
             <p>Add recurring entries and reminders for yourself. Share a Live Link so a roommate can check your record in a browser without installing the app.</p>
             <p class="roommate-template-boundary">You Owe Me does not process payments, collect money, decide disputed shares, or turn an informal record into a legal debt.</p>
             <div data-app-language-support-anchor hidden></div>
@@ -330,7 +333,7 @@
                 data-track-location="roommate_expense_spreadsheet_product_app_store"
               >
                 <span class="sr-only">Download You Owe Me for ongoing roommate expense tracking</span>
-                <img src="https://tools.applemediaservices.com/api/badges/download-on-the-app-store/black/en-us?size=250x83" alt="Download You Owe Me on the App Store" width="250" height="83" />
+                <img src="/images/shared/app-store/download-on-the-app-store-black.svg" alt="Download You Owe Me on the App Store" width="120" height="40" />
               </a>
               <a href="/solutions/roommate-expense-tracker/#roommate-recurring-bill-title" class="lt-textCta">See a recurring bill and partial repayment</a>
               <a href="/privacy-and-data/" class="lt-textCta">Read how privacy and sharing work</a>
@@ -380,7 +383,7 @@
                     data-source-cluster="roommate-expense-template"
                   >
                     <span class="sr-only">Download You Owe Me on the App Store</span>
-                    <img src="https://tools.applemediaservices.com/api/badges/download-on-the-app-store/black/en-us?size=250x83" alt="Download You Owe Me on the App Store" width="250" height="83" />
+                    <img src="/images/shared/app-store/download-on-the-app-store-black.svg" alt="Download You Owe Me on the App Store" width="120" height="40" />
                   </a>
                 </li>
               </ol>
@@ -446,7 +449,7 @@
                           data-iphone-handoff-replaceable
                         >
                           <span class="sr-only">Download You Owe Me on the App Store</span>
-                          <img src="https://tools.applemediaservices.com/api/badges/download-on-the-app-store/black/en-us?size=250x83" alt="Download You Owe Me on the App Store" width="250" height="83" />
+                          <img src="/images/shared/app-store/download-on-the-app-store-black.svg" alt="Download You Owe Me on the App Store" width="120" height="40" />
                       </a>
                       <section class="iphone-handoff money-story__iphone-handoff" data-iphone-handoff data-iphone-handoff-mode="visible" data-cta-location="roommate_expense_story_iphone_handoff" data-iphone-handoff-replaces="roommate-story-primary-download" aria-labelledby="roommate-story-iphone-handoff-title" hidden>
                         <div class="iphone-handoff__visible-layout">
@@ -625,7 +628,7 @@
             <h2 id="faq-title">Roommate spreadsheet questions</h2>
             <div class="roommate-template-faq-list">
               <details open><summary>What is a roommate expense tracker spreadsheet?</summary><p>A reusable record of shared costs, who paid, agreed shares, repayments and open balances.</p></details>
-              <details><summary>Does the template support unequal shares?</summary><p>Yes. Enter the agreed custom shares for an expense; they should add up to its full amount.</p></details>
+              <details><summary>Does the template support unequal shares?</summary><p>Yes. For $1,800 rent split 50%, 30% and 20%, choose Custom agreed shares. Mark all three roommates Yes under Included? and enter 900, 540 and 360 as amounts. Check that the row says Ready.</p></details>
               <details><summary>Can one expense exclude a roommate?</summary><p>Yes. Include only the roommates who shared that cost.</p></details>
               <details><summary>How should roommate repayments be recorded?</summary><p>Record it separately from the expense, with the date, amount, sender and recipient. The workbook reduces the open position without changing the original expense.</p></details>
               <details><summary>Can a balance carry into the next month?</summary><p>Yes. Enter the verified closing positions once as the next period’s opening positions. Don’t count the same expense or repayment again.</p></details>
@@ -651,7 +654,7 @@
             </div>
           </section>
 
-          <p class="lt-pageMeta"><time datetime="2026-12-07">Updated December 7, 2026</time></p>
+          <p class="lt-pageMeta"><time datetime="2026-12-12">Updated December 12, 2026</time></p>
         </article>
       </div>
 

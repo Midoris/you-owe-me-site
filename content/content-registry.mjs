@@ -3152,7 +3152,7 @@ export const contentRegistry = [
       "tracking payments with roommate spreadsheet",
       "shared expenses spreadsheet for roommates",
     ],
-    updated: "2026-12-07",
+    updated: "2026-12-12",
     status: "live",
     priority: "core",
     primaryCta: "Download the Excel template",
