@@ -3539,7 +3539,7 @@ export const contentRegistry = [
     relatedSolutions: ["/solutions/temporary-financial-support-tracker/", "/solutions/personal-loan-repayment-tracker/", "/solutions/app-to-track-money-owed/"],
     appStoreCpp: "money-owed-followups",
     tags: ["partial-repayment", "remaining-balance", "repayment", "money-owed", "iou", "payment-history", "temporary-support", "family-reimbursement", "client-payment", "calculator", "tool"],
-    updated: "2026-10-27",
+    updated: "2026-12-12",
     status: "live",
     priority: "high",
     primaryCta: "Calculate what remains",

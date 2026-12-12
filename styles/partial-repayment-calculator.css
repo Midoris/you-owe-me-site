@@ -903,3 +903,122 @@ body.partial-repayment-calculator-page #main article.post.featured header.major 
     content: "";
   }
 }
+
+/* Scoped partial-payment calculator revision, 12 December 2026. */
+html[lang="en"] body.partial-repayment-calculator-page { overflow-x: visible; }
+html[lang="en"] body.partial-repayment-calculator-page #wrapper { overflow: visible; }
+html[lang="en"] body.partial-repayment-calculator-page #main > article.post.featured { padding-top: 1.25rem !important; text-align: left; }
+html[lang="en"] body.partial-repayment-calculator-page #main :is(h1,h2,h3,h4,p,th,td) { text-align: left; text-transform: none; letter-spacing: normal; }
+html[lang="en"] body.partial-repayment-calculator-page #main .prc-compact-hero { margin: 0 0 1rem; padding: 0; }
+html[lang="en"] body.partial-repayment-calculator-page #main .prc-compact-hero h1 { font-size: clamp(1.9rem,4vw,3rem); line-height: 1.15; margin: 0 0 .65rem; }
+html[lang="en"] body.partial-repayment-calculator-page #main .prc-compact-hero p { margin: 0 0 .55rem; font-size: 16px; line-height: 1.6; }
+html[lang="en"] body.partial-repayment-calculator-page .prc-hero-example { display: flex; flex-wrap: wrap; gap: .4rem 1rem; align-items: center; }
+html[lang="en"] body.partial-repayment-calculator-page #main .prc-hero-example p { margin: 0; }
+html[lang="en"] body.partial-repayment-calculator-page .prc-hero-example span { white-space: nowrap; }
+html[lang="en"] body.partial-repayment-calculator-page #main .prc-scope { color: #52616c; font-size: 14px; margin-top: .5rem; }
+html[lang="en"] body.partial-repayment-calculator-page #main #partial-repayment-calculator { padding: 0; margin-top: 1rem; }
+html[lang="en"] body.partial-repayment-calculator-page .prc-tool-shell { padding: 1rem; border-radius: 20px; gap: 1.5rem; }
+html[lang="en"] body.partial-repayment-calculator-page .prc-calculator-layout { grid-template-columns: minmax(0,1fr) minmax(0,1fr); align-items: start; }
+html[lang="en"] body.partial-repayment-calculator-page .prc-form { display: block; min-width: 0; }
+html[lang="en"] body.partial-repayment-calculator-page .prc-controls { display: block; min-width: 0; margin: 0; padding: 0; border: 0; }
+html[lang="en"] body.partial-repayment-calculator-page .prc-original-grid { display: grid; grid-template-columns: minmax(0,1fr) 6.5rem; gap: .75rem; }
+html[lang="en"] body.partial-repayment-calculator-page #main :is(.prc-field label,.prc-field-label) { display: block; font-size: 16px; line-height: 1.5; margin: 0 0 .3rem; }
+html[lang="en"] body.partial-repayment-calculator-page #main .prc-field input { width: 100%; min-width: 0; min-height: 48px; height: auto; font-size: 16px; padding: .65rem .75rem; }
+html[lang="en"] body.partial-repayment-calculator-page #main .prc-field-hint { font-size: 13px !important; margin: .35rem 0 0; }
+html[lang="en"] body.partial-repayment-calculator-page #main .prc-validation:empty { display: none; }
+html[lang="en"] body.partial-repayment-calculator-page #main .prc-validation { margin: .5rem 0 0; color: #8c2525; }
+html[lang="en"] body.partial-repayment-calculator-page .prc-repayment-rows { gap: .75rem; margin-top: .8rem; }
+html[lang="en"] body.partial-repayment-calculator-page .prc-repayment-row { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: .5rem .75rem; padding: .85rem; border-radius: 16px; align-items: end; }
+html[lang="en"] body.partial-repayment-calculator-page .prc-repayment-row .prc-icon-button { width: auto; min-height: 44px; height: auto; padding: .65rem .75rem; }
+html[lang="en"] body.partial-repayment-calculator-page .prc-row-details { grid-column: 1 / -1; }
+html[lang="en"] body.partial-repayment-calculator-page .prc-row-metadata { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: .75rem; padding-top: .5rem; }
+html[lang="en"] body.partial-repayment-calculator-page #main :is(.prc-options,.prc-adjustment,.prc-result-details) { margin: .65rem 0; padding: .35rem .8rem; border: 1px solid rgba(15,23,42,.08); border-radius: 14px; background: rgba(255,255,255,.8); }
+html[lang="en"] body.partial-repayment-calculator-page #main :is(.prc-options,.prc-adjustment,.prc-row-details,.prc-result-details) > summary { min-height: 44px; padding: .6rem 0; font-size: 16px; font-weight: 700; line-height: 1.5; cursor: pointer; }
+html[lang="en"] body.partial-repayment-calculator-page .prc-options .prc-fieldset { padding: .6rem 0; border: 0; background: transparent; }
+html[lang="en"] body.partial-repayment-calculator-page .prc-entry-actions { display: flex; flex-wrap: wrap; gap: .65rem; margin: .85rem 0 .5rem; }
+html[lang="en"] body.partial-repayment-calculator-page #main :is(.prc-primary-button,.prc-secondary-button,.prc-copy-button) { min-height: 46px; height: auto; padding: .65rem .85rem; font-size: 16px; line-height: 1.5; text-transform: none; white-space: normal; }
+html[lang="en"] body.partial-repayment-calculator-page #main :is(.prc-primary-button,.prc-copy-button):is(:hover,:active,:focus-visible) { color: #18212b !important; box-shadow: inset 0 0 0 2px #355428; }
+html[lang="en"] body.partial-repayment-calculator-page #main :is(a,button,input,summary,[tabindex]):focus-visible { outline: 3px solid #355428; outline-offset: 4px; }
+html[lang="en"] body.partial-repayment-calculator-page #main :is(.prc-form-status,.prc-example-status):empty { display: none; }
+html[lang="en"] body.partial-repayment-calculator-page #main .prc-results { padding: 1rem; margin: 0; border-radius: 20px; min-width: 0; }
+html[lang="en"] body.partial-repayment-calculator-page #main .prc-results h2 { font-size: 1.5rem; margin-bottom: .6rem; }
+html[lang="en"] body.partial-repayment-calculator-page #main .prc-remaining-label { margin: .6rem 0 .25rem; font-size: 16px; line-height: 1.5; }
+html[lang="en"] body.partial-repayment-calculator-page #main .prc-remaining-amount { display: block; font-size: clamp(1.8rem,3.6vw,2.75rem); line-height: 1.2; margin: 0 0 .8rem; overflow-wrap: anywhere; }
+html[lang="en"] body.partial-repayment-calculator-page .prc-summary-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1rem; margin: .75rem 0; }
+html[lang="en"] body.partial-repayment-calculator-page .prc-summary-grid strong { display: block; font-size: 1.15rem; overflow-wrap: anywhere; }
+html[lang="en"] body.partial-repayment-calculator-page #main .prc-results > p { font-size: 15px; line-height: 1.6; }
+html[lang="en"] body.partial-repayment-calculator-page #main .prc-result-note:empty { display: none; }
+html[lang="en"] body.partial-repayment-calculator-page .prc-copy-panel { display: block; padding: 0; margin: 1rem 0; background: transparent; border: 0; box-shadow: none; }
+html[lang="en"] body.partial-repayment-calculator-page #main .prc-copy-panel h3 { font-size: 1.15rem; margin-bottom: .6rem; }
+html[lang="en"] body.partial-repayment-calculator-page #main [data-output] { white-space: pre-wrap; overflow-wrap: anywhere; font-size: 16px; line-height: 1.65; margin: .65rem 0; }
+html[lang="en"] body.partial-repayment-calculator-page #main .prc-copy-status { display: block; margin: .8rem 0 .5rem; color: #18212b; font-size: 14px !important; }
+html[lang="en"] body.partial-repayment-calculator-page #main .prc-copy-status:empty { display: none; }
+html[lang="en"] body.partial-repayment-calculator-page .prc-result-app { display: block; padding: 1rem; border: 1px solid rgba(15,23,42,.08); border-radius: 18px; background: rgba(175,230,126,.15); margin: 1.25rem 0; }
+html[lang="en"] body.partial-repayment-calculator-page #main .prc-result-app h3 { font-size: 1.15rem; margin: 0 0 .65rem; }
+html[lang="en"] body.partial-repayment-calculator-page .prc-store-row { margin: .7rem 0; }
+html[lang="en"] body.partial-repayment-calculator-page #main .prc-result-app .lt-appStoreBtn { display: inline-block; width: 174px; max-width: 100%; min-height: 58px; padding: 0; border: 0; line-height: 0; background: transparent; box-shadow: none; }
+html[lang="en"] body.partial-repayment-calculator-page .prc-result-app .lt-appStoreBtn img { display: block; width: 100%; height: auto; }
+html[lang="en"] body.partial-repayment-calculator-page #main .prc-iphone-handoff { padding: .5rem; margin: .75rem 0 0; }
+html[lang="en"] body.partial-repayment-calculator-page .prc-iphone-handoff .iphone-handoff__visible-layout { display: grid; grid-template-columns: minmax(0,1fr); gap: .6rem; justify-items: center; }
+html[lang="en"] body.partial-repayment-calculator-page .prc-iphone-handoff .iphone-handoff__qr { width: 176px; height: 176px; max-width: 100%; }
+html[lang="en"] body.partial-repayment-calculator-page #main .iphone-handoff__fallback { display: inline-block; min-height: 44px; padding: .6rem 0; color: #18212b !important; border: 0; text-decoration: underline; text-underline-offset: .2em; }
+html[lang="en"] body.partial-repayment-calculator-page #main .prc-presets { margin-top: 1.5rem; }
+html[lang="en"] body.partial-repayment-calculator-page .prc-related-jumps { display: flex; flex-wrap: wrap; gap: .5rem 1.2rem; margin: 1rem 0; }
+html[lang="en"] body.partial-repayment-calculator-page #main .prc-related-jumps a { display: inline-flex; align-items: center; min-height: 44px; background: transparent; border: 0; box-shadow: none; padding: 0; color: #18212b !important; text-decoration: underline; text-underline-offset: .2em; }
+html[lang="en"] body.partial-repayment-calculator-page [hidden] { display: none !important; }
+@media (max-width: 980px) {
+  html[lang="en"] body.partial-repayment-calculator-page #main > article.post.featured { padding-top: 3rem !important; }
+  html[lang="en"] body.partial-repayment-calculator-page .prc-calculator-layout { grid-template-columns: minmax(0,1fr); }
+  html[lang="en"] body.partial-repayment-calculator-page .prc-row-metadata { grid-template-columns: minmax(0,1fr); }
+}
+@media (min-width: 768px) {
+  html[lang="en"] body.partial-repayment-calculator-page .prc-result-app:has(.prc-iphone-handoff:not([hidden])) { display: grid; grid-template-columns: minmax(0,1fr) 200px; gap: 1rem; }
+  html[lang="en"] body.partial-repayment-calculator-page .prc-iphone-handoff:not([hidden]) { grid-column: 2; grid-row: 1; align-self: start; }
+}
+@media (max-width: 767px) {
+  html[lang="en"] body.partial-repayment-calculator-page .prc-iphone-handoff:not([hidden]):focus-within { display: block !important; }
+}
+@media (max-width: 736px) {
+  html[lang="en"] body.partial-repayment-calculator-page .prc-static-table { display: block; min-width: 0; }
+  html[lang="en"] body.partial-repayment-calculator-page .prc-static-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  html[lang="en"] body.partial-repayment-calculator-page .prc-static-table :is(tbody,tr,td) { display: block; width: 100%; }
+  html[lang="en"] body.partial-repayment-calculator-page .prc-static-table td::before { content: attr(data-label) " "; color: #42515c; font-size: 14px; font-weight: 700; }
+  html[lang="en"] body.partial-repayment-calculator-page #main .prc-history-table td { display: block; text-align: left; overflow-wrap: anywhere; }
+  html[lang="en"] body.partial-repayment-calculator-page .prc-history-table caption { display: block; width: 100%; }
+  html[lang="en"] body.partial-repayment-calculator-page .prc-history-table td::before { color: #42515c; font-size: 14px; font-weight: 700; }
+}
+@media (max-width: 480px) {
+  html[lang="en"]:has(> body.partial-repayment-calculator-page) { min-width: 0; }
+  html[lang="en"] body.partial-repayment-calculator-page { min-width: 0; }
+}
+
+html[lang="en"] body.partial-repayment-calculator-page #main :is([data-result-summary],[data-output],.prc-result-note,.prc-copy-status,.prc-history-table td,.prc-static-table td,.prc-status-pill) { min-width: 0; max-width: 100%; overflow-wrap: anywhere; word-break: normal; }
+html[lang="en"] body.partial-repayment-calculator-page #main pre { max-width: 100%; white-space: pre-wrap; overflow-wrap: anywhere; }
+html[lang="en"] body.partial-repayment-calculator-page #main :is(.prc-history-table,.prc-static-table) { width: 100%; min-width: 0; table-layout: fixed; }
+html[lang="en"] body.partial-repayment-calculator-page #main .prc-example-left { white-space: nowrap; }
+html[lang="en"] body.partial-repayment-calculator-page .prc-icon-button:disabled { display: none; }
+html[lang="en"] body.partial-repayment-calculator-page .prc-repayment-row:has(.prc-icon-button:disabled) { grid-template-columns: minmax(0,1fr); }
+html[lang="en"] body.partial-repayment-calculator-page .prc-empty-example { padding: 1rem; border: 1px solid rgba(15,23,42,.08); border-radius: 20px; background: rgba(255,255,255,.85); }
+html[lang="en"] body.partial-repayment-calculator-page .prc-empty-example li { padding-block: .4rem; }
+html[lang="en"] body.partial-repayment-calculator-page .prc-load-help { grid-column: 1 / -1; }
+html[lang="en"] body.partial-repayment-calculator-page .prc-load-help p { margin: 0; }
+html[lang="en"] body.partial-repayment-calculator-page .prc-entry-actions > button:nth-child(-n+2) { flex: 1 1 7rem; }
+html[lang="en"] body.partial-repayment-calculator-page #main [data-action="clear-fields"] { flex-basis: 100%; min-height: 40px; padding: .4rem 0; border: 0; box-shadow: none; background: transparent; text-decoration: underline; text-underline-offset: .2em; }
+html[lang="en"] body.partial-repayment-calculator-page #main .prc-progress-wrap { margin: .6rem 0; }
+@media (max-width: 980px) {
+  html[lang="en"] body.partial-repayment-calculator-page .prc-empty-example { display: none; }
+}
+@media (max-width: 736px) {
+  html[lang="en"] body.partial-repayment-calculator-page #main :is(.prc-history-table td,.prc-static-table td)::before { display: block; margin-bottom: .3rem; }
+  html[lang="en"] body.partial-repayment-calculator-page #main .prc-history-table td { display: block; }
+}
+@media (max-width: 480px) {
+  html[lang="en"] body.partial-repayment-calculator-page #main .prc-hero-example button { font-size: 14px; min-height: 44px; padding: .45rem .7rem; }
+}
+
+html[lang="en"] body.partial-repayment-calculator-page #main .prc-load-help a { text-decoration: underline; text-underline-offset: .2em; color: #18212b !important; }
+html[lang="en"] body.partial-repayment-calculator-page #main .prc-progress-wrap p { margin-bottom: .35rem; }
+
+html[lang="en"] body.partial-repayment-calculator-page .prc-progress span { transition: none; }
+html[lang="en"] body.partial-repayment-calculator-page .prc-example-control { display: inline-flex; align-items: center; width: 150px; min-height: 46px; }
+html[lang="en"] body.partial-repayment-calculator-page #main .prc-example-control :is(a,button) { display: inline-flex; width: 100%; min-height: 46px; align-items: center; justify-content: center; padding: .45rem .7rem; font-size: 14px; text-decoration: none; }

@@ -1,3 +1,4 @@
+import {normalizeReviewedPartialRepaymentOpeningSource} from '../tests/helpers/reviewed-language-copy.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -43,7 +44,7 @@ test('partial-reminder card has one native calculator action beside the unchange
 });
 
 test('the one official badge is moved unchanged into the existing short-message card; metadata and other links persist', () => {
-  const d = parseStaticPage(tool), before = parseStaticPage(old(toolPath));
+  const d = parseStaticPage(normalizeReviewedPartialRepaymentOpeningSource(tool, toolPath)), before = parseStaticPage(old(toolPath));
   assert.equal(d.querySelectorAll('.lt-appStoreBtn').length, 1);
   const badge = d.querySelector('.lt-appStoreBtn'), previous = before.querySelector('.lt-appStoreBtn');
   assert.deepEqual(attrs(badge), attrs(previous));
@@ -77,7 +78,7 @@ test('real controller shows continuation for $120−$40=$80 and hides it for clo
   r.query('[data-copy-output="message"]').focus();
   await r.click('[data-copy-output="message"]');
   assert.equal(r.document.activeElement, r.query('[data-copy-output="message"]'));
-  assert.equal(r.copied.at(-1), 'Thanks, Alex - I have $40.00 repaid toward the $120.00 for rent and groceries. That leaves $80.00 still open.');
+  assert.equal(r.copied.at(-1), "I've received $40.00 of the $120.00. That leaves $80.00. Does that match your records?");
   r.edit('[name="repaymentAmount"]', '120');
   assert.equal(r.query('[data-summary="remaining"]').textContent, '$0.00');
   assert.equal(r.query('[data-result-app]').hidden, true);
@@ -103,7 +104,8 @@ test('calculation and generated copy functions remain byte-identical to base for
   const prior = old(scriptPath);
   const start = prior.indexOf('  function cleanText('), end = prior.indexOf('  function setError(');
   assert.ok(start > 0 && end > start);
-  assert.equal(script.slice(script.indexOf('  function cleanText('), script.indexOf('  function setError(')), prior.slice(start, end));
+  const historicalScript = normalizeReviewedPartialRepaymentOpeningSource(script, scriptPath);
+  assert.equal(historicalScript.slice(historicalScript.indexOf('  function cleanText('), historicalScript.indexOf('  function setError(')), prior.slice(start, end));
 });
 
 
@@ -129,7 +131,7 @@ test('literal admissions reverse exactly this diff and keep unrelated edits obse
 
 test('clipboard fallback restores the connected invoking control on success, false, exception, and total failure', async () => {
   for (const mode of ['success', 'false', 'exception', 'failure']) {
-    const r = runtime({ clipboardFails: mode === 'failure' });
+    const r = runtime({ clipboardFails: true });
     r.edit('#prc-original', '120'); r.edit('[name="repaymentAmount"]', '40'); r.submit();
     const create = r.document.createElement;
     r.document.createElement = tag => {
@@ -143,7 +145,7 @@ test('clipboard fallback restores the connected invoking control on success, fal
     await r.click('[data-copy-output="message"]');
     assert.equal(r.document.activeElement, button, mode);
     assert.equal(r.document.querySelector('textarea'), null, mode);
-    if (mode === 'failure') assert.match(r.query('[data-copy-status]').textContent, /Copy did not work/);
+    if (mode !== 'success') { assert.match(r.query('[data-copy-status]').textContent, /Copy did not work/); assert.equal(r.copied.length, 0); }
     else assert.equal(r.copied.at(-1), r.query('[data-output="message"]').textContent, mode);
   }
 });

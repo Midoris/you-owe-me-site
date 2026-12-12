@@ -17,6 +17,14 @@
   "use strict";
 
   var centsPerUnit = 100;
+  var MAX_MONEY_CENTS = Number.MAX_SAFE_INTEGER;
+  var revision = 0;
+  var copySequence = 0;
+  var copyJobs = new WeakMap();
+  var copyPending = new WeakMap();
+  var firstInvalid = null;
+  var exampleLoaded = false;
+  var exampleEdited = false;
   var els = {};
   var lastOutput = {
     message: "",
@@ -49,17 +57,20 @@
   }
 
   function parseMoney(value) {
-    if (value === "" || value === null || typeof value === "undefined") return null;
-
-    var cleaned = String(value).replace(/[\s,]/g, "");
-    if (!cleaned) return null;
-    if (/[-+]/.test(cleaned)) return NaN;
-    if (!/^(?:\d+|\d*\.\d+)$/.test(cleaned)) return NaN;
-
-    var parsed = Number(cleaned);
-    if (!Number.isFinite(parsed)) return NaN;
-
-    return Math.round(parsed * centsPerUnit);
+    if (value === null || typeof value === "undefined") return null;
+    var text = String(value).trim().replace(/[\u00a0\u202f]/g, " ");
+    if (!text) return null;
+    if (text.length > 120) return NaN;
+    var canonical;
+    if (/^(?:\d+|\d*\.\d{1,2})$/.test(text)) canonical = text;
+    else if (/^\d*,\d{1,2}$/.test(text)) canonical = text.replace(",", ".");
+    else if (/^[1-9]\d{0,2}(?:,\d{3})+(?:\.\d{1,2})?$/.test(text)) canonical = text.replace(/,/g, "");
+    else if (/^[1-9]\d{0,2}(?:\.\d{3})+,\d{1,2}$/.test(text)) canonical = text.replace(/\./g, "").replace(",", ".");
+    else if (/^[1-9]\d{0,2}(?: \d{3})+(?:[.,]\d{1,2})?$/.test(text)) canonical = text.replace(/ /g, "").replace(",", ".");
+    else return NaN;
+    var parts = canonical.split(".");
+    var cents = BigInt(parts[0] || "0") * 100n + BigInt(((parts[1] || "") + "00").slice(0, 2));
+    return cents <= BigInt(MAX_MONEY_CENTS) ? Number(cents) : NaN;
   }
 
   function optionalMoneyToCents(value) {
@@ -69,27 +80,29 @@
 
   function formatMoney(cents, currencySymbol) {
     var symbol = cleanText(currencySymbol, 8) || "$";
-    var amount = Number(cents || 0) / centsPerUnit;
-
-    return symbol + amount.toLocaleString("en-US", {
-      minimumFractionDigits: 2,
-      maximumFractionDigits: 2,
-    });
+    var value = cents === null || typeof cents === "undefined" ? 0 : cents;
+    if (!Number.isSafeInteger(value)) throw new RangeError("Money must be safe integer cents.");
+    var negative = value < 0 ? "-" : "";
+    var digits = String(Math.abs(value)).padStart(3, "0");
+    var whole = digits.slice(0, -2).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+    return symbol + negative + whole + "." + digits.slice(-2);
   }
 
   function formatDate(value) {
     if (!value) return "Undated";
 
     var parts = String(value).split("-");
-    if (parts.length !== 3) return "Undated";
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(String(value))) return "Invalid date";
 
     var year = Number(parts[0]);
     var month = Number(parts[1]) - 1;
     var day = Number(parts[2]);
-    var date = new Date(year, month, day);
+    var date = new Date(0);
+    date.setHours(12, 0, 0, 0);
+    date.setFullYear(year, month, day);
 
     if (
-      !Number.isFinite(year) ||
+      !Number.isFinite(year) || year < 1 || year > 9999 ||
       !Number.isFinite(month) ||
       !Number.isFinite(day) ||
       Number.isNaN(date.getTime()) ||
@@ -97,7 +110,7 @@
       date.getMonth() !== month ||
       date.getDate() !== day
     ) {
-      return "Undated";
+      return "Invalid date";
     }
 
     return new Intl.DateTimeFormat("en-US", {
@@ -115,6 +128,7 @@
 
   function statusFromAmounts(repayableCents, totalRepaidCents, remainingCents) {
     if (repayableCents === 0 && totalRepaidCents === 0) return "Nothing to repay";
+    if (totalRepaidCents === 0) return "No payments yet";
     if (remainingCents > 0) return "Partially repaid";
     if (remainingCents === 0) return "Fully repaid";
     return "Overpaid";
@@ -138,6 +152,10 @@
   }
 
   function calculatePartialRepayment(state) {
+    var monetary = [state.originalAmountCents === undefined ? 0 : state.originalAmountCents, state.startingRepaidCents === undefined ? 0 : state.startingRepaidCents, state.adjustmentAddedCents === undefined ? 0 : state.adjustmentAddedCents, state.adjustmentWaivedCents === undefined ? 0 : state.adjustmentWaivedCents].concat((state.repayments || []).map(function (row) { return row.amountCents; }));
+    if (monetary.some(function (value) { return !Number.isSafeInteger(value) || value < 0; })) throw new RangeError("Use non-negative safe integer cents.");
+    if (monetary.reduce(function (sum, value) { return sum + BigInt(value); }, 0n) > BigInt(MAX_MONEY_CENTS)) throw new RangeError("The sum of all entered amounts exceeds the safe limit.");
+    if ((state.repayments || []).some(function (row) { return row.date && formatDate(row.date) === "Invalid date"; })) throw new RangeError("Enter a valid calendar date or leave it blank.");
     var originalAmountCents = state.originalAmountCents || 0;
     var startingRepaidCents = state.startingRepaidCents || 0;
     var adjustmentAddedCents = state.adjustmentAddedCents || 0;
@@ -155,7 +173,8 @@
     var result;
 
     if (repayableCents > 0) {
-      progressPercent = Math.min(100, Math.max(0, Math.round((totalRepaidCents / repayableCents) * 100)));
+      progressPercent = Math.min(100, Math.max(0, (totalRepaidCents / repayableCents) * 100));
+      if (remainingCents > 0) progressPercent = Math.min(99.99999999999999, progressPercent);
     } else if (totalRepaidCents > 0) {
       progressPercent = 100;
     }
@@ -186,77 +205,52 @@
 
   function peopleAndPurpose(state) {
     return {
-      repaying: cleanText(state.repayingPerson, 60) || "Alex",
-      receiving: cleanText(state.receivingPerson, 60) || "Maya",
-      purpose: cleanText(state.purpose, 120) || "the amount",
+      repaying: cleanText(state.repayingPerson, 60),
+      receiving: cleanText(state.receivingPerson, 60),
+      purpose: cleanText(state.purpose, 120),
     };
   }
 
   function resultSummaryText(state, result) {
     var names = peopleAndPurpose(state);
-    var totalRepaid = formatMoney(result.totalRepaidCents, state.currency);
-    var original = formatMoney(state.originalAmountCents, state.currency);
-    var repayable = formatMoney(result.repayableCents, state.currency);
-    var stillOpen = formatMoney(result.amountStillOpenCents, state.currency);
-    var overpaid = formatMoney(result.overpaymentCents, state.currency);
-    var target = result.repayableCents === state.originalAmountCents ? original : repayable;
+    var paid = formatMoney(result.totalRepaidCents, state.currency);
+    var due = formatMoney(result.repayableCents, state.currency);
+    var remaining = formatMoney(result.amountStillOpenCents, state.currency);
+    var purpose = names.purpose ? " for " + names.purpose : "";
+    var who = names.repaying ? names.repaying + " has paid" + (names.receiving ? " " + names.receiving : "") + " " + paid : "Payments recorded: " + paid;
+    if (result.overpaymentCents > 0) return who + " against " + due + " due" + purpose + ". Overpayment: " + formatMoney(result.overpaymentCents, state.currency) + ". Nothing remains to pay. Check the record before another transfer.";
+    if (result.status === "Nothing to repay") return "No amount remains to repay after adjustments" + purpose + ". No payments are recorded.";
+    if (result.totalRepaidCents === 0) return "No payments are recorded yet. " + due + " is still owed" + purpose + ".";
+    if (result.amountStillOpenCents === 0) return who + ". The " + due + " due" + purpose + " is fully repaid.";
+    return who + " toward " + due + " due" + purpose + ". " + remaining + " is still owed.";
+  }
 
-    if (result.status === "Nothing to repay") {
-      return "Nothing remains to repay for " + names.purpose + ".";
-    }
-
-    if (result.totalRepaidCents === 0) {
-      return "No repayments have been added yet. The full " + target + " is still open.";
-    }
-
-    if (result.status === "Partially repaid") {
-      return names.repaying + " has repaid " + totalRepaid + " toward " + target + " for " + names.purpose + ". " + stillOpen + " is still open.";
-    }
-
-    if (result.status === "Fully repaid") {
-      return names.repaying + " has repaid the full " + target + " for " + names.purpose + ". The balance is now settled.";
-    }
-
-    return names.repaying + " has repaid " + totalRepaid + " toward " + target + " for " + names.purpose + ". That is " + overpaid + " more than the amount owed.";
+  function adjustmentDescription(state, result) {
+    var added = state.adjustmentAddedCents || 0;
+    var waived = state.adjustmentWaivedCents || 0;
+    if (!added && !waived) return "";
+    if (waived > result.adjustedOriginalCents) return (added ? " I added " + formatMoney(added, state.currency) + " to the original amount." : "") + " The entered waiver of " + formatMoney(waived, state.currency) + " removes the full " + formatMoney(result.adjustedOriginalCents, state.currency) + " balance. It is not a payment.";
+    if (added && waived) return " I added " + formatMoney(added, state.currency) + " to the original amount and subtracted " + formatMoney(waived, state.currency) + " that was waived.";
+    if (added) return " I added " + formatMoney(added, state.currency) + " to the original amount.";
+    return " " + formatMoney(waived, state.currency) + " was waived.";
   }
 
   function buildShortMessage(state, result) {
     var names = peopleAndPurpose(state);
-    var totalRepaid = formatMoney(result.totalRepaidCents, state.currency);
-    var original = formatMoney(state.originalAmountCents, state.currency);
-    var repayable = formatMoney(result.repayableCents, state.currency);
-    var stillOpen = formatMoney(result.amountStillOpenCents, state.currency);
-    var overpaid = formatMoney(result.overpaymentCents, state.currency);
-    var target = result.repayableCents === state.originalAmountCents ? original : repayable;
-    var receivedPerspective = state.perspective !== "made";
-
-    if (result.status === "Nothing to repay") {
-      return receivedPerspective
-        ? "Thanks, " + names.repaying + " - nothing remains to repay for " + names.purpose + "."
-        : "Hi " + names.receiving + " - nothing remains to repay for " + names.purpose + ".";
-    }
-
-    if (result.status === "Fully repaid") {
-      return receivedPerspective
-        ? "Thanks, " + names.repaying + " - the " + target + " for " + names.purpose + " is now fully repaid. We're all settled."
-        : "Hi " + names.receiving + " - I have repaid the full " + target + " for " + names.purpose + ". We're all settled.";
-    }
-
-    if (result.status === "Overpaid") {
-      return receivedPerspective
-        ? "Thanks, " + names.repaying + " - I have " + totalRepaid + " repaid toward the " + target + " for " + names.purpose + ". That looks like a " + overpaid + " overpayment, so we should check the record."
-        : "Hi " + names.receiving + " - I have repaid " + totalRepaid + " toward the " + target + " for " + names.purpose + ". That looks like a " + overpaid + " overpayment, so we should check the record.";
-    }
-
-    if (result.totalRepaidCents === 0) {
-      return receivedPerspective
-        ? "Hi " + names.repaying + " - I have the original amount as " + target + " for " + names.purpose + ". No partial repayments are listed yet, so " + stillOpen + " is still open."
-        : "Hi " + names.receiving + " - I have the original amount as " + target + " for " + names.purpose + ". No partial repayments are listed yet, so " + stillOpen + " is still open.";
-    }
-
-    return receivedPerspective
-      ? "Thanks, " + names.repaying + " - I have " + totalRepaid + " repaid toward the " + target + " for " + names.purpose + ". That leaves " + stillOpen + " still open."
-      : "Hi " + names.receiving + " - I have repaid " + totalRepaid + " toward the " + target + " for " + names.purpose + ". That leaves " + stillOpen + " still open, and I'll keep the record updated as I repay the rest.";
+    var received = state.perspective !== "made";
+    var recipient = received ? names.repaying : names.receiving;
+    var prefix = recipient ? "Hi " + recipient + ". " : "";
+    var paid = formatMoney(result.totalRepaidCents, state.currency);
+    var due = formatMoney(result.repayableCents, state.currency);
+    var remaining = formatMoney(result.amountStillOpenCents, state.currency);
+    var purpose = names.purpose ? " for " + names.purpose : "";
+    var adjustment = adjustmentDescription(state, result);
+    var intro = received ? "I've received " : "I've paid back ";
+    if (result.overpaymentCents > 0) return prefix + intro + paid + " against a balance of " + due + purpose + "." + adjustment + " That's an overpayment of " + formatMoney(result.overpaymentCents, state.currency) + ". Nothing remains to pay. Let's check the record before another transfer.";
+    if (result.status === "Nothing to repay") return prefix + "Nothing remains to repay" + purpose + "." + adjustment + " No payments are recorded.";
+    if (result.totalRepaidCents === 0) return prefix + "No payments are recorded yet. " + (received ? "The remaining balance is " : "I still owe you ") + due + purpose + "." + adjustment;
+    if (result.amountStillOpenCents === 0) return prefix + (received ? "I've received the full " : "I've paid back the full ") + due + purpose + ". We're settled." + adjustment;
+    return prefix + intro + paid + " of the " + due + purpose + ". " + (received ? "That leaves " : "I still owe you ") + remaining + ". Does that match your records?" + adjustment;
   }
 
   function buildHistorySummary(state, result) {
@@ -264,10 +258,13 @@
     var lines = [
       "Partial repayment summary:",
       "Original amount: " + formatMoney(state.originalAmountCents, state.currency),
-      "For: " + names.purpose,
+      "Amount due after adjustments: " + formatMoney(result.repayableCents, state.currency),
       "Already repaid before listed payments: " + formatMoney(result.startingRepaidCents, state.currency),
     ];
 
+    if (names.purpose) lines.push("For: " + names.purpose);
+    if (names.repaying) lines.push("Person repaying: " + names.repaying);
+    if (names.receiving) lines.push("Person receiving: " + names.receiving);
     if (state.adjustmentAddedCents > 0) {
       lines.push("Amount added to this same balance: " + formatMoney(state.adjustmentAddedCents, state.currency));
     }
@@ -300,29 +297,8 @@
   }
 
   function buildRecordNote(state, result) {
-    var names = peopleAndPurpose(state);
-    var target = result.repayableCents === state.originalAmountCents
-      ? formatMoney(state.originalAmountCents, state.currency)
-      : formatMoney(result.repayableCents, state.currency);
-    var totalRepaid = formatMoney(result.totalRepaidCents, state.currency);
-    var stillOpen = formatMoney(result.amountStillOpenCents, state.currency);
-    var listed = result.historyRows.length
-      ? result.historyRows.map(function (row) { return formatMoney(row.amountCents, state.currency); }).join(", ")
-      : "none listed";
-
-    if (result.status === "Nothing to repay") {
-      return "Record note: Nothing remains to repay for " + names.purpose + ". Keep future changes connected to the same balance if anything changes.";
-    }
-
-    if (result.status === "Overpaid") {
-      return "Record note: " + names.repaying + " has repaid " + totalRepaid + " toward " + target + " for " + names.purpose + ". This shows an overpayment of " + formatMoney(result.overpaymentCents, state.currency) + ". Check the record before sending another update.";
-    }
-
-    if (result.status === "Fully repaid") {
-      return "Record note: " + names.repaying + " has repaid the full " + target + " for " + names.purpose + ". The balance is settled. Partial repayments listed: " + listed + ".";
-    }
-
-    return "Record note: " + names.repaying + " has repaid " + totalRepaid + " toward " + target + " for " + names.purpose + ". " + stillOpen + " remains open. Partial repayments listed: " + listed + ". Keep future repayments connected to this same balance so the remaining amount stays clear.";
+    var listed = result.historyRows.length ? result.historyRows.map(function (row) { return formatMoney(row.amountCents, state.currency); }).join(", ") : "none";
+    return resultSummaryText(state, result) + "\nListed payments in entry order: " + listed + ".\nEarlier payments: " + formatMoney(result.startingRepaidCents, state.currency) + ". Earlier payments are included once in the total repaid.";
   }
 
   function setError(key, message) {
@@ -340,8 +316,9 @@
       setError(key, "");
     });
 
+    if (els.form) Array.prototype.forEach.call(els.form.querySelectorAll("[aria-invalid]"), function (input) { input.removeAttribute("aria-invalid"); });
     if (els.rows) {
-      Array.prototype.forEach.call(els.rows.querySelectorAll("[data-row-error]"), function (error) {
+      Array.prototype.forEach.call(els.rows.querySelectorAll("[data-row-error], [data-date-error]"), function (error) {
         error.textContent = "";
       });
     }
@@ -363,6 +340,8 @@
 
       return {
         el: row,
+        amountInput: amountInput,
+        dateInput: dateInput,
         date: date,
         amountRaw: amountRaw,
         amountCents: amountCents,
@@ -379,6 +358,7 @@
 
   function getValues() {
     return {
+      currencyRaw: els.currency ? els.currency.value : "",
       currency: cleanText(els.currency ? els.currency.value : "", 8) || "$",
       originalRaw: els.original ? els.original.value : "",
       originalAmountCents: parseMoney(els.original ? els.original.value : ""),
@@ -396,53 +376,37 @@
     };
   }
 
-  function validate(values) {
-    var isValid = true;
+  function validate(values, report) {
     clearErrors();
-
-    if (values.originalRaw === "" || values.originalAmountCents === null) {
-      setError("original", "Enter the original amount owed.");
-      isValid = false;
-    } else if (!Number.isFinite(values.originalAmountCents)) {
-      setError("original", "Enter a valid amount using numbers and a decimal point.");
-      isValid = false;
-    } else if (values.originalAmountCents <= 0) {
-      setError("original", "Enter an original amount greater than zero.");
-      isValid = false;
-    }
-
-    if (!Number.isFinite(values.startingRepaidCents)) {
-      setError("starting", "Leave this blank or enter 0 or more.");
-      isValid = false;
-    }
-
-    if (!Number.isFinite(values.adjustmentAddedCents)) {
-      setError("adjustmentAdded", "Leave this blank or enter 0 or more.");
-      isValid = false;
-    }
-
-    if (!Number.isFinite(values.adjustmentWaivedCents)) {
-      setError("adjustmentWaived", "Leave this blank or enter 0 or more.");
-      isValid = false;
-    }
-
-    values.rows.forEach(function (row) {
-      if (!row.active) return;
-
-      if (row.amountRaw === "" || row.amountCents === null) {
-        setRowError(row, "Enter an amount for this partial repayment.");
-        isValid = false;
-      } else if (!Number.isFinite(row.amountCents) || row.amountCents <= 0) {
-        setRowError(row, "Enter an amount greater than zero.");
-        isValid = false;
+    var failures = [];
+    function problem(input, error, message) {
+      if (input) failures.push(input);
+      if (report) {
+        if (input) input.setAttribute("aria-invalid", "true");
+        if (error) error.textContent = message;
       }
-    });
-
-    if (!isValid && els.formStatus) {
-      els.formStatus.textContent = "Fix the highlighted fields to update the result.";
     }
-
-    return isValid;
+    if (values.currencyRaw.trim() && !/^[\p{Sc}\p{L} ]{1,8}$/u.test(values.currencyRaw.trim())) problem(els.currency, byId("prc-currency-error"), "Use a currency symbol or letters, such as $, NZ$, Rp or €. No digits or signs.");
+    var moneyHint = "Use 1,200.50 or 1200,50, with at most 2 decimal places. No signs.";
+    if (values.originalAmountCents === null || !Number.isSafeInteger(values.originalAmountCents) || values.originalAmountCents <= 0) problem(els.original, els.errors.original, "Enter an original amount greater than zero. " + moneyHint);
+    [[els.startingRepaid, "starting", values.startingRepaidCents], [els.adjustmentAdded, "adjustmentAdded", values.adjustmentAddedCents], [els.adjustmentWaived, "adjustmentWaived", values.adjustmentWaivedCents]].forEach(function (field) {
+      if (!Number.isSafeInteger(field[2])) problem(field[0], els.errors[field[1]], moneyHint);
+    });
+    values.rows.forEach(function (row) {
+      if ((row.dateInput.validity && row.dateInput.validity.badInput)) problem(row.dateInput, row.el.querySelector("[data-date-error]"), "Enter a real calendar date, or leave it blank.");
+      if (!row.active) return;
+      if (!Number.isSafeInteger(row.amountCents) || row.amountCents <= 0) problem(row.amountInput, row.el.querySelector("[data-row-error]"), "Enter a payment greater than zero, or leave the row blank. " + moneyHint);
+      if (row.date && formatDate(row.date) === "Invalid date") problem(row.dateInput, row.el.querySelector("[data-date-error]"), "Enter a real calendar date, or leave it blank.");
+    });
+    if (!failures.length) {
+      var total = 0n;
+      var amounts = [{input: els.original, amount: values.originalAmountCents, error: els.errors.original}, {input: els.startingRepaid, amount: values.startingRepaidCents, error: els.errors.starting}, {input: els.adjustmentAdded, amount: values.adjustmentAddedCents, error: els.errors.adjustmentAdded}, {input: els.adjustmentWaived, amount: values.adjustmentWaivedCents, error: els.errors.adjustmentWaived}].concat(values.rows.filter(function (row) { return row.active; }).map(function (row) { return {input: row.amountInput, amount: row.amountCents, error: row.el.querySelector("[data-row-error]")}; }));
+      amounts.forEach(function (field) { total += BigInt(field.amount); if (total > BigInt(MAX_MONEY_CENTS)) problem(field.input, field.error, "The sum of all entered amounts must not exceed 90,071,992,547,409.91. " + moneyHint); });
+    }
+    var inputs = Array.prototype.slice.call(els.form.querySelectorAll("input"));
+    firstInvalid = inputs.find(function (input) { return failures.indexOf(input) !== -1; }) || null;
+    if (failures.length && report && els.formStatus) els.formStatus.textContent = "Fix the highlighted field to update the result.";
+    return failures.length === 0;
   }
 
   function toCalculationState(values) {
@@ -479,8 +443,38 @@
     });
   }
 
+  function resetCopyFeedback() {
+    revision++;
+    copySequence++;
+    if (els.copyStatus) els.copyStatus.textContent = "";
+    Array.prototype.forEach.call(root.document.querySelectorAll("[data-copy-output]"), function (button) {
+      root.clearTimeout(button.copyTimer);
+      button.textContent = button.getAttribute("data-original-text") || button.textContent;
+      button.removeAttribute("aria-busy");
+    });
+  }
+
+  function focusField(input) {
+    if (!input) return;
+    var parent = input.parentNode;
+    while (parent) { if (String(parent.tagName).toLowerCase() === "details") parent.open = true; parent = parent.parentNode; }
+    input.focus({ preventScroll: true });
+    input.scrollIntoView({ block: "nearest" });
+  }
+
+  function scrollToResult() {
+    if (!els.results) return;
+    els.results.focus({ preventScroll: true });
+    var reduced = root.matchMedia && root.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    els.results.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "start" });
+  }
+
   function renderEmptyState() {
     hasRenderedResult = false;
+    resetCopyFeedback();
+    if (els.results) els.results.hidden = true;
+    var emptyExample = root.document.querySelector("[data-empty-example]");
+    if (emptyExample) emptyExample.hidden = false;
     if (els.resultApp) els.resultApp.hidden = true;
     lastOutput = {
       message: "",
@@ -493,14 +487,11 @@
     setText("[data-summary='remaining']", "\u2014");
     setText("[data-summary='totalRepaid']", "\u2014");
     setText("[data-summary='original']", "\u2014");
-    setText("[data-summary='status']", "Ready");
-    setText("[data-summary='overpayment']", "\u2014");
     setText("[data-output='message']", "Add a valid calculation to create a copyable update message.");
     setText("[data-output='summary']", "Add repayments to create a summary.");
     setText("[data-output='record']", "Add a valid calculation to create a record note.");
 
     if (els.resultNote) els.resultNote.textContent = "";
-    if (els.overpaymentCard) els.overpaymentCard.hidden = true;
     if (els.historyBody) {
       els.historyBody.innerHTML = "<tr><td colspan=\"4\">Add a partial repayment above to see the balance after each payment.</td></tr>";
     }
@@ -514,6 +505,7 @@
     if (els.progressLabel) els.progressLabel.textContent = label;
     if (els.progressBar) {
       els.progressBar.setAttribute("aria-valuenow", String(normalized));
+      els.progressBar.setAttribute("aria-valuetext", label);
     }
     if (els.progressFill) {
       els.progressFill.style.width = normalized + "%";
@@ -521,10 +513,14 @@
   }
 
   function progressLabel(result) {
-    if (result.status === "Fully repaid") return "Fully repaid";
     if (result.status === "Nothing to repay") return "No repayable balance";
-    if (result.status === "Overpaid") return "Overpaid after 100% repaid";
-    return result.progressPercent + "% repaid";
+    if (result.totalRepaidCents === 0) return "No payments yet";
+    if (result.status === "Fully repaid") return "100% repaid";
+    if (result.status === "Overpaid") return "Overpaid";
+    var rounded = Math.round(result.progressPercent);
+    if (rounded === 0) return "<1% repaid";
+    if (rounded >= 100) return ">99% repaid";
+    return rounded + "% repaid";
   }
 
   function renderHistoryRows(state, result) {
@@ -539,6 +535,7 @@
 
     result.historyRows.forEach(function (row) {
       var tr = root.document.createElement("tr");
+      tr.setAttribute("role", "row");
       var cells = [
         { label: "Date", text: row.dateText },
         { label: "Repayment", text: formatMoney(row.amountCents, state.currency) },
@@ -548,6 +545,7 @@
 
       cells.forEach(function (cell) {
         var td = root.document.createElement("td");
+        td.setAttribute("role", "cell");
         td.setAttribute("data-label", cell.label);
         td.textContent = cell.text;
         tr.appendChild(td);
@@ -564,35 +562,35 @@
     var recordNote = buildRecordNote(state, result);
 
     hasRenderedResult = true;
-    if (els.resultApp) els.resultApp.hidden = result.amountStillOpenCents <= 0;
+    resetCopyFeedback();
+    if (els.results) els.results.hidden = false;
+    var emptyExample = root.document.querySelector("[data-empty-example]");
+    if (emptyExample) emptyExample.hidden = true;
+    if (els.resultApp) els.resultApp.hidden = result.status !== "Partially repaid" || result.amountStillOpenCents <= 0 || result.totalRepaidCents <= 0;
     lastOutput.message = shortMessage;
     lastOutput.summary = historySummary;
     lastOutput.record = recordNote;
 
-    setText("[data-result-summary]", summary);
+    var summaryElement = root.document.querySelector("[data-result-summary]");
+    if (summaryElement) {
+      summaryElement.classList.toggle("sr-only", !state.adjustmentAddedCents && !state.adjustmentWaivedCents);
+      summaryElement.textContent = state.adjustmentAddedCents || state.adjustmentWaivedCents ? adjustmentDescription(state, result).trim() + " The amount to repay after adjustments is " + formatMoney(result.repayableCents, state.currency) + "." : summary;
+    }
+    var pill = root.document.querySelector("[data-result-status]");
+    if (pill) pill.hidden = result.overpaymentCents > 0;
+    var progressWrap = root.document.querySelector(".prc-progress-wrap");
+    if (progressWrap) progressWrap.hidden = result.status !== "Partially repaid" && result.status !== "Fully repaid";
     setText("[data-result-status]", result.status);
-    setText("[data-summary='remaining']", formatMoney(result.amountStillOpenCents, state.currency));
+    setText("[data-summary='remaining']", formatMoney(result.overpaymentCents || result.amountStillOpenCents, state.currency));
+    setText("[data-remaining-label]", result.overpaymentCents > 0 ? "Overpayment — check before paying again" : "Remaining balance");
     setText("[data-summary='totalRepaid']", formatMoney(result.totalRepaidCents, state.currency));
     setText("[data-summary='original']", formatMoney(state.originalAmountCents, state.currency));
-    setText("[data-summary='status']", result.status);
-    setText("[data-summary='overpayment']", formatMoney(result.overpaymentCents, state.currency));
     setText("[data-output='message']", shortMessage);
     setText("[data-output='summary']", historySummary);
     setText("[data-output='record']", recordNote);
 
-    if (els.overpaymentCard) {
-      els.overpaymentCard.hidden = result.overpaymentCents === 0;
-    }
 
-    if (els.resultNote) {
-      if (state.adjustmentWaivedCents >= result.adjustedOriginalCents) {
-        els.resultNote.textContent = "The waived amount is greater than or equal to the amount owed, so nothing remains to repay.";
-      } else if (result.overpaymentCents > 0) {
-        els.resultNote.textContent = "The repayments are greater than the amount owed. This is not an error, but both people should check the record.";
-      } else {
-        els.resultNote.textContent = "";
-      }
-    }
+    if (els.resultNote) els.resultNote.textContent = "";
 
     renderHistoryRows(state, result);
     updateProgress(result.progressPercent, progressLabel(result));
@@ -601,25 +599,16 @@
 
   function generate(options) {
     var values = getValues();
-    var state;
-    var result;
-
-    if (!validate(values)) {
+    var report = Boolean(options && options.report);
+    if (!validate(values, report)) {
       renderEmptyState();
-      if (options && options.scroll && els.form) {
-        els.form.scrollIntoView({ behavior: "smooth", block: "start" });
-      }
+      if (report) focusField(firstInvalid);
       return false;
     }
-
-    state = toCalculationState(values);
-    result = calculatePartialRepayment(state);
+    var state = toCalculationState(values);
+    var result = calculatePartialRepayment(state);
     renderResult(state, result);
-
-    if (options && options.scroll && els.results) {
-      els.results.scrollIntoView({ behavior: "smooth", block: "start" });
-    }
-
+    if (options && options.scroll) scrollToResult();
     return true;
   }
 
@@ -634,6 +623,7 @@
       var note = row.querySelector("[name='repaymentNote']");
       var dateHelp = row.querySelector(".prc-field-hint");
       var error = row.querySelector("[data-row-error]");
+      var dateError = row.querySelector("[data-date-error]");
 
       updateInput(row, date, "date", number);
       updateInput(row, amount, "amount", number);
@@ -641,9 +631,10 @@
 
       if (dateHelp) {
         dateHelp.id = "prc-row-" + number + "-date-help";
-        if (date) date.setAttribute("aria-describedby", dateHelp.id);
+        if (date) date.setAttribute("aria-describedby", dateHelp.id + (dateError ? " prc-row-" + number + "-date-error" : ""));
       }
 
+      if (dateError) dateError.id = "prc-row-" + number + "-date-error";
       if (error) {
         error.id = "prc-row-" + number + "-amount-error";
         if (amount) amount.setAttribute("aria-describedby", error.id);
@@ -657,15 +648,13 @@
   }
 
   function updateInput(row, input, type, number) {
-    var label;
-    var id;
-
     if (!input) return;
-
-    label = row.querySelector("label[for='" + input.id + "']");
-    id = "prc-row-" + number + "-" + type;
-    input.id = id;
-    if (label) label.setAttribute("for", id);
+    var label = input.parentNode.querySelector("label");
+    input.id = "prc-row-" + number + "-" + type;
+    if (label) {
+      label.setAttribute("for", input.id);
+      if (type === "amount") label.textContent = "Payment " + number;
+    }
   }
 
   function createRepaymentRow(data) {
@@ -673,29 +662,35 @@
     row.className = "prc-repayment-row";
     row.setAttribute("data-repayment-row", "");
     row.innerHTML = [
-      "<div class=\"prc-field\">",
-      "<label>Date</label>",
-      "<input name=\"repaymentDate\" type=\"date\" />",
-      "<p class=\"prc-field-hint\">Optional.</p>",
-      "</div>",
-      "<div class=\"prc-field\">",
-      "<label>Amount repaid</label>",
-      "<input name=\"repaymentAmount\" type=\"text\" inputmode=\"decimal\" placeholder=\"200\" />",
-      "<p class=\"prc-validation\" data-row-error aria-live=\"polite\"></p>",
-      "</div>",
-      "<div class=\"prc-field\">",
-      "<label>Note</label>",
-      "<input name=\"repaymentNote\" type=\"text\" maxlength=\"120\" placeholder=\"sent after payday\" autocomplete=\"off\" />",
-      "</div>",
-      "<button type=\"button\" class=\"prc-icon-button\" data-remove-row aria-label=\"Remove partial repayment row\">Remove</button>",
+      '<div class="prc-field prc-payment-amount">',
+      '<label>Payment</label>',
+      '<input name="repaymentAmount" type="text" inputmode="decimal" placeholder="200.00">',
+      '<p class="prc-validation" data-row-error aria-live="polite">',
+      '</p>',
+      '</div>',
+      '<button type="button" class="prc-icon-button" data-remove-row>Remove</button>',
+      '<details class="prc-row-details">',
+      '<summary>Date and note (optional)</summary>',
+      '<div class="prc-row-metadata">',
+      '<div class="prc-field">',
+      '<label>Date</label>',
+      '<input name="repaymentDate" type="date">',
+      '<p class="prc-field-hint">Optional.</p>',
+      '<p class="prc-validation" data-date-error aria-live="polite">',
+      '</p>',
+      '</div>',
+      '<div class="prc-field">',
+      '<label>Note</label>',
+      '<input name="repaymentNote" type="text" maxlength="120" placeholder="Payment reference" autocomplete="off">',
+      '</div>',
+      '</div>',
+      '</details>',
     ].join("");
-
     if (data) {
       row.querySelector("[name='repaymentDate']").value = data.date || "";
       row.querySelector("[name='repaymentAmount']").value = data.amount || "";
       row.querySelector("[name='repaymentNote']").value = data.note || "";
     }
-
     return row;
   }
 
@@ -712,8 +707,11 @@
   function addRow(data) {
     if (!els.rows) return;
 
-    els.rows.appendChild(createRepaymentRow(data || {}));
+    var added = createRepaymentRow(data || {});
+    els.rows.appendChild(added);
     updateRowControls();
+    generate();
+    focusField(added.querySelector("[name='repaymentAmount']"));
   }
 
   function loadExample(exampleKey) {
@@ -743,8 +741,8 @@
       "client-payment": {
         original: "600",
         purpose: "design work",
-        repayingPerson: "client",
-        receivingPerson: "you",
+        repayingPerson: "Sam",
+        receivingPerson: "Lee",
         starting: "150",
         rows: [
           { date: "2026-06-12", amount: "300", note: "second payment" },
@@ -752,6 +750,12 @@
       },
     };
     var example = examples[exampleKey] || examples["temporary-support"];
+    var entered = els.currency && els.currency.value.trim() !== "$" || getPerspective() !== "received" || els.original && els.original.value.trim() || els.purpose && els.purpose.value.trim() || els.repayingPerson && els.repayingPerson.value.trim() || els.receivingPerson && els.receivingPerson.value.trim() || [els.startingRepaid, els.adjustmentAdded, els.adjustmentWaived].some(function (input) { return input && input.value.trim() && parseMoney(input.value) !== 0; }) || readRepaymentRows().some(function (row) { return row.active; });
+    if (entered && (!exampleLoaded || exampleEdited) && root.confirm && !root.confirm("Replace your entries with this example?")) { generate(); return; }
+    Array.prototype.forEach.call(root.document.querySelectorAll("input[name='perspective']"), function (radio) { radio.checked = radio.value === "received"; });
+    exampleLoaded = true;
+    exampleEdited = false;
+    setText("[data-example-status]", "Example loaded. Clear fields to start your own calculation.");
 
     if (els.currency) els.currency.value = "$";
     if (els.original) els.original.value = example.original;
@@ -767,18 +771,24 @@
   }
 
   function clearFields() {
+    Array.prototype.forEach.call(root.document.querySelectorAll("input[name='perspective']"), function (radio) { radio.checked = radio.value === "received"; });
     if (els.currency) els.currency.value = "$";
     if (els.original) els.original.value = "";
     if (els.purpose) els.purpose.value = "";
-    if (els.repayingPerson) els.repayingPerson.value = "Alex";
-    if (els.receivingPerson) els.receivingPerson.value = "Maya";
+    if (els.repayingPerson) els.repayingPerson.value = "";
+    if (els.receivingPerson) els.receivingPerson.value = "";
     if (els.startingRepaid) els.startingRepaid.value = "0";
     if (els.adjustmentAdded) els.adjustmentAdded.value = "0";
     if (els.adjustmentWaived) els.adjustmentWaived.value = "0";
 
+    exampleLoaded = false; exampleEdited = false;
+    setText("[data-example-status]", "");
     setRepaymentRows([{}]);
+    if (els.form) Array.prototype.forEach.call(els.form.querySelectorAll("details"), function (details) { details.open = false; });
+    if (els.results) Array.prototype.forEach.call(els.results.querySelectorAll("details"), function (details) { details.open = false; });
     clearErrors();
     renderEmptyState();
+    focusField(els.original);
   }
 
   function fallbackCopyText(text) {
@@ -795,9 +805,8 @@
       textarea.style.top = "-9999px";
       textarea.style.left = "-9999px";
       root.document.body.appendChild(textarea);
-      textarea.select();
-
       try {
+        textarea.select();
         if (root.document.execCommand("copy")) {
           cleanup();
           resolve();
@@ -812,94 +821,84 @@
     });
   }
 
-  function copyText(text) {
-    return fallbackCopyText(text).catch(function () {
-      if (root.navigator && root.navigator.clipboard && root.navigator.clipboard.writeText) {
-        return root.navigator.clipboard.writeText(text);
-      }
-
-      return Promise.reject(new Error("Copy is not available"));
-    });
-  }
-
-  function showCopied(button) {
-    var original = button.getAttribute("data-original-text") || button.textContent;
-    button.setAttribute("data-original-text", original);
-    button.textContent = "Copied";
-
-    if (els.copyStatus) {
-      els.copyStatus.textContent = "Copied";
-      root.clearTimeout(els.copyStatusTimer);
-      els.copyStatusTimer = root.setTimeout(function () {
-        els.copyStatus.textContent = "";
-      }, 1800);
-    }
-
-    root.clearTimeout(button.copyTimer);
-    button.copyTimer = root.setTimeout(function () {
-      button.textContent = original;
-    }, 1800);
+  async function copyText(text, current) {
+    try {
+      var clipboard = root.navigator && root.navigator.clipboard;
+      if (clipboard && typeof clipboard.writeText === "function") { await clipboard.writeText(text); return; }
+    } catch (error) {}
+    if (!current()) throw new Error("Outdated copy");
+    return fallbackCopyText(text);
   }
 
   function copyOutput(target, button) {
     var text = lastOutput[target] || "";
-    if (!text || button.disabled) return;
-
-    copyText(text).then(function () {
-      showCopied(button);
+    if (!text || button.disabled || copyPending.get(button) === revision) return;
+    var job = ++copySequence;
+    var version = revision;
+    var current = function () { return job === copySequence && version === revision && lastOutput[target] === text; };
+    var label = button.getAttribute("data-original-text") || button.textContent;
+    button.setAttribute("data-original-text", label);
+    root.clearTimeout(button.copyTimer);
+    copyJobs.set(button, job);
+    copyPending.set(button, version);
+    button.textContent = "Copying…";
+    button.setAttribute("aria-busy", "true");
+    if (els.copyStatus) { button.insertAdjacentElement("afterend", els.copyStatus); els.copyStatus.textContent = ""; }
+    copyText(text, current).then(function () {
+      if (!current()) return;
+      button.textContent = "Copied";
+      if (els.copyStatus) els.copyStatus.textContent = "Copied.";
+      button.copyTimer = root.setTimeout(function () {
+        if (copyJobs.get(button) !== job) return;
+        button.textContent = label;
+        if (current() && els.copyStatus) els.copyStatus.textContent = "";
+      }, 1800);
     }).catch(function () {
-      if (els.copyStatus) {
-        els.copyStatus.textContent = "Copy did not work. Select the text and copy it manually.";
+      if (!current()) return;
+      button.textContent = label;
+      if (els.copyStatus) els.copyStatus.textContent = "Copy did not work. Select the text and copy it manually.";
+    }).finally(function () {
+      if (copyPending.get(button) === version) copyPending.delete(button);
+      if (copyJobs.get(button) === job) {
+        button.removeAttribute("aria-busy");
+        if (!current()) button.textContent = label;
       }
     });
   }
 
   function bindEvents() {
     if (!els.form) return;
-
-    els.form.addEventListener("submit", function (event) {
-      event.preventDefault();
-      generate({ scroll: true });
-    });
-
-    els.form.addEventListener("input", function () {
-      if (hasRenderedResult) generate();
-    });
-
-    els.form.addEventListener("change", function () {
-      if (hasRenderedResult) generate();
-    });
-
+    els.form.addEventListener("submit", function (event) { event.preventDefault(); generate({ scroll: true, report: true }); });
+    function edited() {
+      if (exampleLoaded) { exampleEdited = true; setText("[data-example-status]", "Editing the example. Clear fields to start your own calculation."); }
+      generate();
+    }
+    els.form.addEventListener("input", edited);
+    els.form.addEventListener("change", edited);
     root.document.addEventListener("click", function (event) {
       var exampleButton = event.target.closest("[data-example]");
       var actionButton = event.target.closest("[data-action]");
       var removeButton = event.target.closest("[data-remove-row]");
       var copyButton = event.target.closest("[data-copy-output]");
-
-      if (exampleButton) {
-        loadExample(exampleButton.getAttribute("data-example"));
-        return;
-      }
-
+      if (exampleButton) { if (!exampleButton.disabled) loadExample(exampleButton.getAttribute("data-example")); return; }
       if (actionButton) {
-        if (actionButton.getAttribute("data-action") === "add-row") addRow();
+        if (actionButton.getAttribute("data-action") === "add-row") { if (exampleLoaded) { exampleEdited = true; setText("[data-example-status]", "Editing the example. Clear fields to start your own calculation."); } addRow(); }
         if (actionButton.getAttribute("data-action") === "clear-fields") clearFields();
         return;
       }
-
       if (removeButton) {
         var row = removeButton.closest("[data-repayment-row]");
-        if (row && els.rows.querySelectorAll("[data-repayment-row]").length > 1) {
-          row.remove();
-          updateRowControls();
-          if (hasRenderedResult) generate();
+        var rows = Array.prototype.slice.call(els.rows.querySelectorAll("[data-repayment-row]"));
+        if (row && rows.length > 1) {
+          var index = rows.indexOf(row); row.parentNode.removeChild(row); updateRowControls();
+          if (exampleLoaded) { exampleEdited = true; setText("[data-example-status]", "Editing the example. Clear fields to start your own calculation."); }
+          generate();
+          var next = els.rows.querySelectorAll("[data-repayment-row]");
+          focusField(next[Math.min(index, next.length - 1)].querySelector("[name='repaymentAmount']"));
         }
         return;
       }
-
-      if (copyButton) {
-        copyOutput(copyButton.getAttribute("data-copy-output"), copyButton);
-      }
+      if (copyButton) copyOutput(copyButton.getAttribute("data-copy-output"), copyButton);
     });
   }
 
@@ -920,13 +919,13 @@
         results: byId("partial-repayment-results"),
         resultNote: root.document.querySelector("[data-result-note]"),
         resultApp: root.document.querySelector("[data-result-app]"),
-        overpaymentCard: root.document.querySelector("[data-overpayment-card]"),
         progressLabel: root.document.querySelector("[data-progress-label]"),
         progressBar: root.document.querySelector("[data-progress-bar]"),
         progressFill: root.document.querySelector("[data-progress-fill]"),
         historyBody: root.document.querySelector("[data-history-body]"),
         copyStatus: root.document.querySelector("[data-copy-status]"),
         errors: {
+          currency: byId("prc-currency-error"),
           original: byId("prc-original-error"),
           starting: byId("prc-starting-repaid-error"),
           adjustmentAdded: byId("prc-adjustment-added-error"),
@@ -937,10 +936,17 @@
       updateRowControls();
       renderEmptyState();
       bindEvents();
+      var controls = root.document.querySelector("[data-prc-controls]");
+      if (controls) controls.disabled = false;
+      var loadingHelp = root.document.querySelector("[data-calculator-fallback]");
+      if (loadingHelp) loadingHelp.hidden = true;
+      Array.prototype.forEach.call(root.document.querySelectorAll("[data-example]"), function (button) { button.disabled = false; if (button.closest(".prc-hero-example")) button.hidden = false; });
     });
   }
 
   return {
+    MAX_MONEY_CENTS: MAX_MONEY_CENTS,
+    progressLabel: progressLabel,
     parseMoney: parseMoney,
     formatMoney: formatMoney,
     calculatePartialRepayment: calculatePartialRepayment,
