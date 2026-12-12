@@ -4,7 +4,7 @@ import {readFileSync,readdirSync} from 'node:fs';
 import {execFileSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
 import {parseStaticPage} from '../tests/helpers/static-dom.mjs';
-import {normalizeReviewedSplitNamesSource,normalizeReviewedSeoSource} from '../tests/helpers/reviewed-language-copy.mjs';
+import {normalizeReviewedMoneyOwedClaritySource,normalizeReviewedSplitNamesSource,normalizeReviewedSeoSource} from '../tests/helpers/reviewed-language-copy.mjs';
 const read=file=>readFileSync(new URL('../'+file,import.meta.url),'utf8');
 const base='f357375b3e175131a8cf9b145e9fa28476da4356';
 const old=file=>execFileSync('git',['show',base+':'+file],{encoding:'utf8'});
@@ -14,7 +14,7 @@ const page=read('tools/split-expense-calculator/index.html'),doc=parseStaticPage
 test('split-names reviewed inverses remain unique, path-bound, byte-exact and mutation-sensitive',()=>{
  assert.deepEqual(Object.keys(admissions).sort(),['scripts/split-expense-calculator.js','tools/split-expense-calculator/index.html','styles/split-expense-calculator.css','content/content-registry.mjs','sitemap.xml','content/site-locales.mjs','assets/css/noscript.css'].sort());
  for(const[file,pairs]of Object.entries(admissions)){
-  const current=read(file),parent=old(file);let restored=current;
+  const current=normalizeReviewedMoneyOwedClaritySource(read(file),file),parent=old(file);let restored=current;
   for(const[now,before]of pairs){assert.ok(now.length>0);assert.notEqual(now,current);assert.equal(restored.split(now).length,2,file);restored=restored.replace(now,()=>before);}
   assert.equal(restored,parent,file);assert.equal(normalizeReviewedSplitNamesSource(current,file),parent,file);assert.equal(normalizeReviewedSplitNamesSource(parent,file),parent,file+': parent stability');assert.equal(normalizeReviewedSplitNamesSource(normalizeReviewedSplitNamesSource(current,file),file),parent,file+': idempotence');assert.equal(normalizeReviewedSplitNamesSource(Buffer.from(current),file).toString(),parent,file+': Buffer');assert.equal(normalizeReviewedSplitNamesSource(current,'unknown/'+file),current,file+': wrong path');assert.equal(normalizeReviewedSeoSource(current,file),normalizeReviewedSeoSource(parent,file),file+': full chain');
   for(const[now]of pairs){for(const position of [0,Math.floor(now.length/2),now.length]){const changed=current.replace(now,()=>now.slice(0,position)+'\nUNREVIEWED CHANGE\n'+now.slice(position));assert.notEqual(normalizeReviewedSplitNamesSource(changed,file),parent,file);assert.notEqual(normalizeReviewedSeoSource(changed,file),normalizeReviewedSeoSource(parent,file),file);}assert.notEqual(normalizeReviewedSplitNamesSource(current+now,file),parent,file+': duplicate');}

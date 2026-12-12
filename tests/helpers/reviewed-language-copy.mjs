@@ -4,6 +4,7 @@ function readSeoAdmissions(change) {
   return JSON.parse(fs.readFileSync(new URL(`../fixtures/${change}-reviewed-admissions.json`, import.meta.url), "utf8"));
 }
 
+const moneyOwedClarityAdmissions = readSeoAdmissions("money-owed-clarity");
 const splitNamesAdmissions = readSeoAdmissions("split-names");
 const homeLedgerAdmissions = readSeoAdmissions("home-ledger");
 const familyHelpAcquisitionAdmissions = readSeoAdmissions("family-help-acquisition");
@@ -56,6 +57,7 @@ const borrowEditorialAdmissions = readSeoAdmissions("borrow-editorial");
 const reminderEditorialAdmissions = readSeoAdmissions("reminder-editorial");
 const splitEditorialAdmissions = readSeoAdmissions("split-editorial");
 const seoAdmissions = [
+  moneyOwedClarityAdmissions,
   splitNamesAdmissions,
   homeLedgerAdmissions,
   familyHelpAcquisitionAdmissions,
@@ -253,8 +255,23 @@ export function normalizeReviewedReminderAcquisitionSource(source, file) {
   return text === original ? source : bytes ? Buffer.from(text) : text;
 }
 
+// Exact English money-owed meaning, discovery copy and native visual inspection.
+export function normalizeReviewedMoneyOwedClaritySource(source, file) {
+  const bytes = Buffer.isBuffer(source);
+  const original = bytes ? source.toString("utf8") : source;
+  let text = original;
+  for (const [current, previous] of moneyOwedClarityAdmissions[file] || []) {
+    const offset = text.indexOf(current);
+    if (offset !== -1 && offset === text.lastIndexOf(current)) {
+      text = text.slice(0, offset) + previous + text.slice(offset + current.length);
+    }
+  }
+  return text === original ? source : bytes ? Buffer.from(text) : text;
+}
+
 // Exact English split-name safety, async-status revisions and scoped source copy.
 export function normalizeReviewedSplitNamesSource(source, file) {
+  source = normalizeReviewedMoneyOwedClaritySource(source, file);
   const bytes = Buffer.isBuffer(source);
   const original = bytes ? source.toString("utf8") : source;
   let text = original;

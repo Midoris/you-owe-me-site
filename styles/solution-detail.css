@@ -2891,3 +2891,76 @@ html.money-owed-editorial-document[lang="en"] body.money-owed-solution-page .mon
   outline: 3px solid rgba(53, 84, 40, .32);
   outline-offset: 3px;
 }
+
+/* English money-owed proof: one native-image link covers its own figure. */
+html.money-owed-editorial-document[lang="en"] body.money-owed-solution-page .money-owed-balance-preview {
+  position: relative;
+}
+html.money-owed-editorial-document[lang="en"] body.money-owed-solution-page .money-owed-balance-preview > figcaption {
+  text-align: center;
+}
+html.money-owed-editorial-document[lang="en"] body.money-owed-solution-page .money-owed-balance-preview > figcaption > a {
+  position: static;
+  justify-content: center;
+  text-align: center;
+}
+html.money-owed-editorial-document[lang="en"] body.money-owed-solution-page .money-owed-balance-preview > figcaption > a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 22px;
+  cursor: zoom-in;
+}
+html.money-owed-editorial-document[lang="en"] body.money-owed-solution-page .money-owed-balance-preview > figcaption > a:focus-visible {
+  outline: 0;
+}
+html.money-owed-editorial-document[lang="en"] body.money-owed-solution-page .money-owed-balance-preview > figcaption > a:focus-visible::after {
+  outline: 3px solid #355428;
+  outline-offset: 4px;
+}
+
+/* Keep the desktop scan/fallback compact beside the existing hero reassurance. */
+@media (min-width: 981px) {
+  html.money-owed-editorial-document[lang="en"] body.money-owed-solution-page .money-owed-hero-iphone-handoff[data-iphone-handoff-mode="visible"] {
+    margin-top: 12px;
+    padding: 14px;
+  }
+  html.money-owed-editorial-document[lang="en"] body.money-owed-solution-page .money-owed-hero-iphone-handoff .iphone-handoff__visible-layout {
+    grid-template-columns: minmax(0, 1fr) 177px;
+    align-items: center;
+    gap: 16px;
+  }
+  html.money-owed-editorial-document[lang="en"] body.money-owed-solution-page .money-owed-hero-iphone-handoff .iphone-handoff__visible-layout:has(.iphone-handoff__qr[hidden]) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  html.money-owed-editorial-document[lang="en"] body.money-owed-solution-page .money-owed-hero-iphone-handoff :is(.iphone-handoff__benefit, .iphone-handoff__reassurance) {
+    display: none;
+  }
+  html.money-owed-editorial-document[lang="en"] body.money-owed-solution-page .money-owed-hero-iphone-handoff #money-owed-iphone-handoff-title {
+    font-size: 1.1rem;
+    line-height: 1.2;
+  }
+  html.money-owed-editorial-document[lang="en"] body.money-owed-solution-page .money-owed-hero-iphone-handoff .iphone-handoff__instruction {
+    margin-top: .35rem;
+    font-size: .9rem;
+    line-height: 1.4;
+  }
+  html.money-owed-editorial-document[lang="en"] body.money-owed-solution-page .money-owed-hero-iphone-handoff .iphone-handoff__fallback {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    margin-top: .35rem;
+    font-size: max(14px, .875rem);
+    line-height: 1.4;
+  }
+  html.money-owed-editorial-document[lang="en"] body.money-owed-solution-page .money-owed-hero-iphone-handoff .iphone-handoff__qr {
+    width: 177px;
+    min-width: 177px;
+    max-width: 177px;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    height: auto;
+    margin: 0;
+  }
+}
