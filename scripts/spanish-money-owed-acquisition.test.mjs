@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {execFileSync} from 'node:child_process';
 import {parseStaticPage} from '../tests/helpers/static-dom.mjs';
-import {normalizeReviewedSpanishMoneyOwedAcquisitionSource,normalizeReviewedSeoSource} from '../tests/helpers/reviewed-language-copy.mjs';
+import {normalizeReviewedSpanishMoneyOwedAcquisitionSource,normalizeReviewedSeoSource,normalizeReviewedFeaturesAcquisitionSource} from '../tests/helpers/reviewed-language-copy.mjs';
 import {renderLocaleHtml} from './sync-site-locales.mjs';
 import {siteLocales} from '../content/site-locales.mjs';
 import {contentRegistry} from '../content/content-registry.mjs';
@@ -19,7 +19,7 @@ const schemas=s=>[...s.matchAll(/<script type="application\/ld\+json">([\s\S]*?)
 test('Spanish solution admissions remain exact, unique, parent-safe, idempotent, Buffer/path bound and mutation-sensitive',()=>{
  assert.deepEqual(Object.keys(admissions).sort(),[file,'scripts/sync-site-locales.mjs','content/site-locales.mjs','sitemap.xml'].sort());
  for(const[f,pairs]of Object.entries(admissions)){
-  const current=read(f),before=old(f);let restored=current;
+  const current=normalizeReviewedFeaturesAcquisitionSource(read(f),f),before=old(f);let restored=current;
   for(const[now,was]of pairs){assert.ok(now);assert.notEqual(now,current);assert.equal(restored.split(now).length,2,f);restored=restored.replace(now,()=>was);}
   assert.equal(restored,before,f);assert.equal(normalizeReviewedSpanishMoneyOwedAcquisitionSource(current,f),before,f);assert.equal(normalizeReviewedSpanishMoneyOwedAcquisitionSource(before,f),before,f+':parent');assert.equal(normalizeReviewedSpanishMoneyOwedAcquisitionSource(normalizeReviewedSpanishMoneyOwedAcquisitionSource(current,f),f),before,f+':idempotent');assert.equal(normalizeReviewedSpanishMoneyOwedAcquisitionSource(Buffer.from(current),f).toString(),before,f+':Buffer');assert.equal(normalizeReviewedSpanishMoneyOwedAcquisitionSource(current,'other/'+f),current,f+':path');assert.equal(normalizeReviewedSeoSource(current,f),normalizeReviewedSeoSource(before,f),f+':chain');
   for(const[now]of pairs){for(const i of[0,Math.floor(now.length/2),now.length]){const changed=current.replace(now,()=>now.slice(0,i)+'\nUNREVIEWED\n'+now.slice(i));assert.notEqual(normalizeReviewedSpanishMoneyOwedAcquisitionSource(changed,f),before,f);assert.notEqual(normalizeReviewedSeoSource(changed,f),normalizeReviewedSeoSource(before,f),f+':chain mutation');}assert.notEqual(normalizeReviewedSpanishMoneyOwedAcquisitionSource(current+now,f),before,f+':duplicate');}

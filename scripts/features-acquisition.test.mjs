@@ -1,0 +1,49 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {execFileSync} from 'node:child_process';
+import {createHash} from 'node:crypto';
+import {parseStaticPage} from '../tests/helpers/static-dom.mjs';
+import {normalizeReviewedFeaturesAcquisitionSource,normalizeReviewedSeoSource} from '../tests/helpers/reviewed-language-copy.mjs';
+import {contentRegistry} from '../content/content-registry.mjs';
+const base='a9c562a777d61ad0b6683355cc6016a29d9f69dd',file='features/index.html',cssFile='styles/features.css';
+const read=f=>readFileSync(new URL('../'+f,import.meta.url),'utf8'),old=f=>execFileSync('git',['show',base+':'+f],{encoding:'utf8',maxBuffer:10*1024*1024}),html=read(file),prior=old(file),doc=parseStaticPage(html),parent=parseStaticPage(prior),attrs=n=>{assert.ok(n);return Object.fromEntries([...n.attributes]);},text=n=>{assert.ok(n);return n.textContent.trim().replace(/\s+/g,' ');};
+const admissions=JSON.parse(read('tests/fixtures/features-acquisition-reviewed-admissions.json')),description='See how You Owe Me tracks IOUs, loan payments and shared expenses on iPhone and iPad. Check free limits, reminders, offline use and sharing options.';
+const schemas=s=>[...s.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map(m=>JSON.parse(m[1]));
+
+test('feature source inverses are exact, unique, idempotent, parent-safe and sensitive to duplicate, path, Buffer and fragment mutations',()=>{
+ assert.deepEqual(Object.keys(admissions).sort(),[file,cssFile,'content/content-registry.mjs','sitemap.xml'].sort());
+ for(const[f,pairs]of Object.entries(admissions)){const current=read(f),previous=old(f);let restored=current;for(const[now,was]of pairs){assert.ok(now);assert.notEqual(now,current);assert.equal(restored.split(now).length,2,f);restored=restored.replace(now,()=>was);}assert.equal(restored,previous,f);assert.equal(normalizeReviewedFeaturesAcquisitionSource(current,f),previous,f);assert.equal(normalizeReviewedFeaturesAcquisitionSource(previous,f),previous,f+':parent');assert.equal(normalizeReviewedFeaturesAcquisitionSource(normalizeReviewedFeaturesAcquisitionSource(current,f),f),previous,f+':idempotence');assert.equal(normalizeReviewedFeaturesAcquisitionSource(Buffer.from(current),f).toString(),previous,f+':Buffer');assert.equal(normalizeReviewedFeaturesAcquisitionSource(current,'unknown/'+f),current,f+':path');assert.equal(normalizeReviewedSeoSource(current,f),normalizeReviewedSeoSource(previous,f),f+':historical chain');for(const[now]of pairs){for(const i of[0,Math.floor(now.length/2),now.length]){const changed=current.replace(now,()=>now.slice(0,i)+'\nUNREVIEWED\n'+now.slice(i));assert.notEqual(normalizeReviewedFeaturesAcquisitionSource(changed,f),previous,f);assert.notEqual(normalizeReviewedSeoSource(changed,f),normalizeReviewedSeoSource(previous,f),f+':chain mutation');}assert.notEqual(normalizeReviewedFeaturesAcquisitionSource(current+now,f),previous,f+':duplicate');}}
+});
+
+test('feature search identity, all existing anchors, screenshots and BNS remain exact while acquisition metadata becomes useful',()=>{
+ for(const selector of['title','h1'])assert.equal(text(doc.querySelector(selector)),text(parent.querySelector(selector)));
+ for(const selector of['meta[property="og:title"]','meta[name="twitter:title"]','link[rel="canonical"]'])assert.deepEqual(attrs(doc.querySelector(selector)),attrs(parent.querySelector(selector)));
+ for(const selector of['meta[name="description"]','meta[property="og:description"]','meta[name="twitter:description"]'])assert.equal(doc.querySelector(selector).getAttribute('content'),description);
+ assert.deepEqual(doc.querySelectorAll('[id]').map(n=>n.id),parent.querySelectorAll('[id]').map(n=>n.id));
+ const remaining=doc.querySelectorAll('a[href]').map(n=>JSON.stringify(attrs(n)));for(const n of parent.querySelectorAll('a[href]')){const value=JSON.stringify(attrs(n)),i=remaining.indexOf(value);assert.notEqual(i,-1,value);remaining.splice(i,1);}assert.deepEqual(remaining.map(s=>JSON.parse(s)),[{href:'#loan-history-import'},{href:'#features-tour-title'}]);
+ const media=d=>d.querySelectorAll('img').filter(n=>!n.getAttribute('alt')?.includes('Download You Owe Me on the App Store')).map(attrs);assert.deepEqual(media(doc),media(parent));
+ const bns=s=>{const m=s.match(/<!-- best-next-step:start -->[\s\S]*?<!-- best-next-step:end -->/);assert.ok(m?.[0]);return m[0];};assert.equal(bns(html),bns(prior));assert.equal(text(doc.querySelector('.features-balance-example')),text(parent.querySelector('.features-balance-example')));
+ const page=schemas(html).find(n=>n['@type']==='CollectionPage'),before=schemas(prior).find(n=>n['@type']==='CollectionPage');assert.equal(page.description,description);assert.deepEqual(page.hasPart,before.hasPart);assert.equal(page.name,before.name);assert.equal(page.dateModified,'2026-12-12');
+});
+
+test('ordinary Store and guides precede all twelve usable task destinations without changing targets, tracking or QR pairing',()=>{
+ const hero=doc.querySelector('.features-hero'),jumps=hero.querySelectorAll('.features-task-jumps a');assert.equal(jumps.length,12);for(const a of jumps)assert.ok(doc.querySelector(a.getAttribute('href')),a.getAttribute('href'));
+ assert.deepEqual(jumps.slice(0,10).map(attrs),parent.querySelectorAll('.features-task-jumps a').map(attrs));assert.deepEqual(jumps.slice(-2).map(text),['Import a loan','App screenshots']);assert.ok(html.indexOf('id="features-primary-download"')<html.indexOf('<nav class="features-task-jumps"'));assert.equal(text(hero.querySelector('.lt-eyebrow')),'For iPhone and iPad');assert.equal(text(hero.querySelector('.features-store-note')),'Free to download with in-app purchases.');
+ const badges=doc.querySelectorAll('.lt-appStoreBtn img');assert.equal(badges.length,3);for(const img of badges){assert.equal(img.getAttribute('src'),'/images/shared/app-store/download-on-the-app-store-black.svg');assert.equal(img.getAttribute('width'),'120');assert.equal(img.getAttribute('height'),'40');}
+ const badge=doc.querySelector('#features-primary-download');assert.equal(badge.hasAttribute('hidden'),false);assert.deepEqual(attrs(badge),attrs(parent.querySelector('#features-primary-download')));const qr=hero.querySelector('[data-iphone-handoff]');assert.deepEqual(attrs(qr),attrs(parent.querySelector('[data-iphone-handoff]')));assert.deepEqual(attrs(qr.querySelector('.iphone-handoff__fallback')),attrs(parent.querySelector('.iphone-handoff__fallback')));assert.equal(text(qr.querySelector('[data-iphone-handoff-instruction]')),'Scan with your iPhone camera to open You Owe Me in the App Store.');
+});
+
+test('one native free disclosure states standard limits and exceptions without adding or changing FAQ schema',()=>{
+ const free=doc.querySelector('.features-free');assert.ok(free);assert.equal(doc.querySelectorAll('.features-free').length,1);assert.equal(free.hasAttribute('open'),false);assert.equal(text(free.querySelector('summary')),'What’s free?');assert.deepEqual(free.querySelectorAll('p').map(text),['The standard free version lets you track up to 3 people and 30 entries, with up to 2 active loans and 1 active repayment plan. Bonuses and past purchases can change your limits.','Voice to Entry has separate limits and needs internet access. Spaces is a separate one-time purchase. Check the app for your current limits and local prices.']);assert.deepEqual(schemas(html).filter(n=>n['@type']==='FAQPage'),schemas(prior).filter(n=>n['@type']==='FAQPage'));
+});
+
+test('feature app languages distinguish twelve interfaces including both Chinese variants from website translation availability',()=>{
+ const card=doc.querySelector('.features-card--languages');assert.equal(text(card.querySelector('h3')),'App interface in 12 languages');const list=card.querySelectorAll('.features-language-list [lang]');assert.deepEqual(list.map(n=>n.getAttribute('lang')),['en','ar','fr','de','it','ja','ko','pl','pt','es','zh-Hans','zh-Hant']);assert.equal(text(list.at(-2)),'简体中文');assert.equal(text(list.at(-1)),'繁體中文');assert.match(text(card),/Simplified Chinese, Spanish or Traditional Chinese/);assert.match(text(card),/website is primarily in English, with selected translated pages/);assert.doesNotMatch(text(card),/polished|thoughtfully/);
+ const entry=contentRegistry.find(n=>n.url==='/features/');assert.equal(entry.updated,'2026-12-12');assert.ok(entry.tags.includes('twelve-languages'));assert.ok(!entry.tags.includes('ten-languages'));assert.match(entry.problemSolved,/12 languages, including Simplified Chinese and Traditional Chinese/);assert.match(read('sitemap.xml'),/<loc>https:\/\/you-owe-me\.com\/features\/<\/loc>\s*<lastmod>2026-12-12<\/lastmod>/);assert.match(html,/<time datetime="2026-12-12">December 12, 2026<\/time>/);
+});
+
+test('feature CSS additions stay page-scoped and exact asset aliases point only to their own accepted predecessor',()=>{
+ const current=read(cssFile),before=old(cssFile);assert.ok(current.startsWith(before));const added=current.slice(before.length).replace(/\/\*[\s\S]*?\*\//g,'');const selectors=[...added.matchAll(/([^{}]+)\{/g)].map(m=>m[1].trim()).filter(s=>!s.startsWith('@'));assert.ok(selectors.length);for(const selector of selectors)assert.ok(selector.startsWith('body.features-page'),selector);
+ const versions=JSON.parse(read('tests/fixtures/reviewed-asset-versions.json'));const currentBlob=execFileSync('git',['hash-object',cssFile],{encoding:'utf8'}).trim(),previousBlob=execFileSync('git',['rev-parse',base+':'+cssFile],{encoding:'utf8'}).trim(),hash=s=>createHash('sha256').update(s).digest('hex');assert.equal(versions[cssFile].additional[currentBlob],previousBlob);assert.equal(versions[cssFile].additional[hash(current)],hash(before));assert.match(html,/features\.css\?v=features20261212-1/);
+});
