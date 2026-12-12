@@ -4,7 +4,7 @@ import {readFileSync} from 'node:fs';
 import {execFileSync} from 'node:child_process';
 import {parseStaticPage} from '../tests/helpers/static-dom.mjs';
 import {assertExactReviewedInverses} from '../tests/helpers/exact-reviewed-inverses.mjs';
-import {normalizeReviewedSharedExpenseOpeningSource,normalizeReviewedSeoSource} from '../tests/helpers/reviewed-language-copy.mjs';
+import {normalizeReviewedGroupPaybackOpeningSource,normalizeReviewedSharedExpenseOpeningSource,normalizeReviewedSeoSource} from '../tests/helpers/reviewed-language-copy.mjs';
 import {contentRegistry} from '../content/content-registry.mjs';
 const base='692d0cfa235281894e0aed09270eea691f82a69b',file='solutions/shared-expense-tracker/index.html',cssFile='styles/shared-expense-tracker.css',route='/solutions/shared-expense-tracker/';
 const read=f=>readFileSync(new URL('../'+f,import.meta.url),'utf8');
@@ -16,7 +16,7 @@ const structured=h=>[...h.matchAll(/<script\b[^>]*type="application\/ld\+json"[^
 const scripts=h=>[...h.matchAll(/<script\b[^>]*\bsrc="[^"]+"[^>]*><\/script>/g)].map(m=>m[0]);
 const store=before.querySelector('#shared-expense-primary-download').getAttribute('href');
 
-test('shared-expense opening inverses restore all four parent sources and retain unique mutation, duplicate, Buffer and path guarantees',()=>assertExactReviewedInverses({files:[file,cssFile,'content/content-registry.mjs','sitemap.xml'],admissions:JSON.parse(read('tests/fixtures/shared-expense-opening-reviewed-admissions.json')),readSource:read,readBase:old,normalize:normalizeReviewedSharedExpenseOpeningSource,normalizeAll:normalizeReviewedSeoSource}));
+test('shared-expense opening inverses restore all four parent sources and retain unique mutation, duplicate, Buffer and path guarantees',()=>assertExactReviewedInverses({files:[file,cssFile,'content/content-registry.mjs','sitemap.xml'],admissions:JSON.parse(read('tests/fixtures/shared-expense-opening-reviewed-admissions.json')),readSource:read,readBase:old,normalize:normalizeReviewedSharedExpenseOpeningSource,normalizeAll:normalizeReviewedSeoSource,prepareCurrent:normalizeReviewedGroupPaybackOpeningSource}));
 
 test('whole JSON-LD scripts parse, current search identity and dates agree, and nine visible FAQ answers exactly match schema',()=>{
  const title='Shared Expense Tracker for iPhone | You Owe Me',description='Track shared bills and repayments with friends, roommates or a partner. See what’s still owed after each payment, even if only you use the app.';

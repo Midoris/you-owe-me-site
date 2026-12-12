@@ -80,12 +80,14 @@ test('borrower supported language travels once with the prompt; English and unsu
 const keys = ['groupUpdate', 'individualReminder', 'partialAcknowledgment', 'closingMessage', 'recordNote'];
 async function checkOutputs(env) {
   const api = env.context.GroupPaybackCalculator, calc = api.calculate();
-  const selected = calc.peopleWithOpen.find(row => row.id === env.query('[data-reminder-select]').value) || calc.peopleWithOpen[0] || null;
-  const expected = [api.buildGroupUpdate(calc), api.buildIndividualReminder(selected, calc), api.buildPartialAcknowledgment(calc), api.buildClosingMessage(calc), api.buildRecordNote(calc)];
+  const selected = calc.rows.find(row => row.id === env.query('[data-reminder-select]').value) || null;
+  const expected = [api.buildGroupUpdate(calc), api.buildIndividualReminder(selected, calc), api.buildPartialAcknowledgment(calc, selected), api.buildClosingMessage(calc), api.buildRecordNote(calc)];
   const valid = calc.hardMessages.length === 0;
+  assert.equal(env.query('[data-result-app]').hidden, !valid || calc.peopleWithOpen.length === 0 || calc.overpaidRows.length > 0, 'app only after useful open result without overpayments');
   for (let index = 0; index < keys.length; index++) {
     const key = keys[index], button = env.query(`[data-copy-output="${key}"]`);
-    const available = valid && (key !== 'individualReminder' || Boolean(selected)) && (key !== 'partialAcknowledgment' || calc.partialRows.length > 0) && (key !== 'closingMessage' || calc.peopleWithOpen.length === 0 && calc.overpaidRows.length === 0);
+    const addressed = selected && !selected.copyNameIssue && selected.name.toLowerCase() !== 'you';
+    const available = valid && (key !== 'groupUpdate' || !calc.copyNameIssue) && (key !== 'individualReminder' || addressed && selected.stillOpenCents > 0) && (key !== 'partialAcknowledgment' || addressed && selected.statusKey === 'partial') && (key !== 'closingMessage' || calc.peopleWithOpen.length === 0 && calc.overpaidRows.length === 0);
     assert.equal(env.query(`[data-output="${key}"]`).textContent, expected[index]);
     assert.equal(button.disabled, !available, key + ' availability matches current entered state');
     const copied = env.copied.length, events = env.events.length;
@@ -109,12 +111,20 @@ test('group status retains all five previews and truthful Copy availability thro
   env.context.dispatchEvent = env.window.dispatchEvent;
   env.context.confirm = () => true;
   env.run(groupController);
+  assert.equal(env.query('#gpc-total').value, '');
+  assert.equal(env.query('#gpc-results').hidden, true);
+  assert.equal(env.document.querySelectorAll('[data-person-row]').length, 2);
+  await env.click('[data-action="load-example"]');
   const results = env.query('.gpc-results'), copyPanel = env.query('.gpc-copy-panel');
   const tool = env.query('#group-payback-calculator'), app = env.query('.gpc-app-cta');
   assert.ok(results.contains(copyPanel));
-  assert.equal(results.contains(app), false, 'optional continuation is outside the live result');
-  assert.equal(app.parentNode, tool.parentNode);
-  assert.ok(tool.parentNode.children.indexOf(app) > tool.parentNode.children.indexOf(tool));
+  assert.equal(results.contains(app), true, 'optional continuation follows the useful live result');
+  assert.equal(app.parentNode, results);
+  assert.equal(copyPanel.parentNode, results);
+  const heading=env.query('.gpc-results-heading');
+  const childIndex=node=>{const i=results.children.indexOf(node);assert.ok(i>=0,'actual direct result child');return i;};
+  assert.ok(childIndex(heading)<childIndex(copyPanel),'result precedes Copy');
+  assert.ok(childIndex(copyPanel)<childIndex(app),'Copy precedes optional app');
   assert.equal(env.document.querySelectorAll('[data-copy-output]').length, 5);
   let calc = await checkOutputs(env);
   assert.equal(calc.stillOpenCents, 15000);

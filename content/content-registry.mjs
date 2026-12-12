@@ -2635,7 +2635,7 @@ export const contentRegistry = [
     analyticsCluster: "group_paybacks",
     conversionRole: "utility",
     tags: ["group-paybacks", "calculator", "paid-first", "split-expense", "partial-paybacks", "still-owes", "group-gift", "tickets", "dinner", "deposit", "booking"],
-    updated: "2026-12-01",
+    updated: "2026-12-12",
     status: "live",
     priority: "high",
     primaryCta: "Calculate group payback status",

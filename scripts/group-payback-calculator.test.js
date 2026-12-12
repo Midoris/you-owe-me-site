@@ -70,8 +70,8 @@ assert(Number.isNaN(calculator.parseAmount("10abc")), "parse rejects mixed text"
 
   const update = calculator.buildGroupUpdate(calc);
   assert(update.includes("Total still open: $150.00."), "group update includes open total");
-  assert(update.includes("Leo has $30.00 still open"), "group update names partial row");
-  assert(update.includes("Sam and Nina each have $60.00 still open"), "group update groups same open amount");
+  assert(update.includes("Leo still owes $30.00"), "group update names partial row");
+  assert(update.includes("Sam and Nina each owe $60.00"), "group update groups same open amount");
 }
 
 {
@@ -196,7 +196,7 @@ assert(Number.isNaN(calculator.parseAmount("10abc")), "parse rejects mixed text"
     ],
   });
 
-  assert(calc.hardMessages.some(message => message.startsWith("Enter a total amount greater than zero.")), "invalid total hard message");
+  assert(calc.hardMessages.some(message => message.startsWith("Enter a total greater than zero,")), "invalid total hard message");
   assert(!calc.warnings.some((message) => message.includes("more than their share")), "invalid total suppresses derived overpayment warnings");
   assert.strictEqual(calculator.buildRecordNote(calc), "Check the highlighted fields before copying a payback update.", "invalid record note");
 }

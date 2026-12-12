@@ -17,7 +17,7 @@
   "use strict";
 
   var maxCents = Number.MAX_SAFE_INTEGER;
-  var moneyError = "Use zero or a positive amount with at most two decimal places, up to 90,071,992,547,409.91.";
+  var moneyError = "Use 0 or a positive amount, like 12.50 or 12,50.";
   var els = {};
   var people = [];
   var personCounter = 0;
@@ -26,10 +26,14 @@
   var lastCalculation = null;
   var currentReminderPersonId = "";
   var baselineSnapshot = "";
+  var renderedSnapshot = "";
   var calculationRevision = 0;
   var copyOperation = 0;
   var copyStates = new WeakMap();
   var feedbackOwners = new WeakMap();
+  var showValidation = false;
+  var exampleLoaded = false;
+  var exampleEdited = false;
 
   function ready(callback) {
     if (!root.document) return;
@@ -68,13 +72,19 @@
   }
 
   function parseAmount(value) {
-    if (value === null || value === undefined || String(value).trim() === "") return null;
-    var text = String(value).trim();
-    if (text.indexOf(",") >= 0 && !/^\d{1,3}(?:,\d{3})+(?:\.\d{1,2})?$/.test(text)) return NaN;
-    text = text.replace(/,/g, "");
-    if (!/^(?:\d+|\d*\.\d{1,2})$/.test(text)) return NaN;
-    var parts = text.split(".");
-    var cents = BigInt(parts[0] || "0") * 100n + BigInt((parts[1] || "").padEnd(2, "0"));
+    if (value === null || typeof value === "undefined") return null;
+    var text = String(value).trim().replace(/[\u00a0\u202f]/g, " ");
+    if (!text) return null;
+    if (text.length > 120) return NaN;
+    var canonical;
+    if (/^(?:\d+|\d*\.\d{1,2})$/.test(text)) canonical = text;
+    else if (/^\d*,\d{1,2}$/.test(text)) canonical = text.replace(",", ".");
+    else if (/^[1-9]\d{0,2}(?:,\d{3})+(?:\.\d{1,2})?$/.test(text)) canonical = text.replace(/,/g, "");
+    else if (/^[1-9]\d{0,2}(?:\.\d{3})+,\d{1,2}$/.test(text)) canonical = text.replace(/\./g, "").replace(",", ".");
+    else if (/^[1-9]\d{0,2}(?: \d{3})+(?:[.,]\d{1,2})?$/.test(text)) canonical = text.replace(/ /g, "").replace(",", ".");
+    else return NaN;
+    var parts = canonical.split(".");
+    var cents = BigInt(parts[0] || "0") * 100n + BigInt(((parts[1] || "") + "00").slice(0, 2));
     return cents <= BigInt(maxCents) ? Number(cents) : NaN;
   }
 
@@ -117,13 +127,15 @@
     return {
       id: "gpc-person-" + personCounter,
       name: name || "",
+      nameRaw: name || "",
       isPayer: Boolean(isPayer),
       customShareCents: customShareCents || 0,
-      customShareRaw: centsToInput(customShareCents || 0),
+      customShareRaw: customShareCents ? centsToInput(customShareCents) : "",
       customDraftEdited: false,
       paidBackCents: paidBackCents || 0,
-      paidBackRaw: centsToInput(paidBackCents || 0),
+      paidBackRaw: paidBackCents ? centsToInput(paidBackCents) : "",
       note: note || "",
+      noteRaw: note || "",
     };
   }
 
@@ -181,12 +193,12 @@
       var paidRaw = existing.isPayer ? "0.00" : paidInput.value;
       var share = parseAmount(shareRaw), paid = parseAmount(paidRaw);
       return {
-        id: id || "gpc-person-" + index, name: cleanText(row.querySelector("[data-person-name]").value, 50), isPayer: Boolean(existing.isPayer),
+        id: id || "gpc-person-" + index, name: cleanText(row.querySelector("[data-person-name]").value, 50), nameRaw: row.querySelector("[data-person-name]").value, isPayer: Boolean(existing.isPayer),
         customShareRaw: shareRaw === undefined ? "" : shareRaw,
         customShareCents: share, customDraftEdited: Boolean(existing.customDraftEdited),
         paidBackRaw: paidRaw, paidBackCents: paid === null ? 0 : paid,
         shareInvalid: share === null || !Number.isSafeInteger(share), paidBackInvalid: paid !== null && !Number.isSafeInteger(paid),
-        note: cleanText(row.querySelector("[data-person-note]").value, 90)
+        note: cleanText(row.querySelector("[data-person-note]").value, 90), noteRaw: row.querySelector("[data-person-note]").value
       };
     });
     people.forEach(function (person,index) {
@@ -201,70 +213,43 @@
     if (!els.payerName || !people.length) return;
 
     var payerIndex = findPayerIndex(people);
-    els.payerName.value = displayPersonName(people[payerIndex], payerIndex);
+    els.payerName.value = people[payerIndex].nameRaw === undefined ? people[payerIndex].name : people[payerIndex].nameRaw;
   }
 
   function syncPayerRowFromName() {
     if (!els.payerName || !people.length) return;
 
-    var name = cleanText(els.payerName.value, 50);
+    var rawName = els.payerName.value;
+    var name = cleanText(rawName, 50);
     var payerIndex = findPayerIndex(people);
     var payerRow = root.document.querySelector("[data-person-id='" + people[payerIndex].id + "']");
     var nameInput = payerRow && payerRow.querySelector("[data-person-name]");
 
     people[payerIndex].name = name;
-    if (nameInput && nameInput.value !== name) {
-      nameInput.value = name;
+    people[payerIndex].nameRaw = rawName;
+    if (nameInput && nameInput.value !== rawName) {
+      nameInput.value = rawName;
     }
   }
 
   function renderPeopleRows() {
     if (!els.peopleList) return;
-
-    var splitMode = getSplitMode();
-    var payerIncluded = isPayerIncluded();
-
-    els.peopleList.innerHTML = people.map(function (person, index) {
-      var enteredName = cleanText(person.name, 50);
-      var displayName = displayPersonName(person, index);
-      var shareDisabled = splitMode === "equal" || (!payerIncluded && person.isPayer);
-      var paidDisabled = person.isPayer;
-      var shareValue = person.customShareRaw === undefined ? centsToInput(person.customShareCents) : person.customShareRaw;
-      var paidBackValue = person.isPayer ? "0.00" : person.paidBackRaw;
-      var shareHelp = splitMode === "equal" ? "Calculated automatically." : "Editable custom share.";
-      var paidHelp = person.isPayer
-        ? (payerIncluded ? "Covered by paying first." : "Paid on behalf of the group.")
-        : "";
-
-      return [
-        "<div class=\"gpc-person-row\" data-person-row data-person-id=\"" + escapeAttr(person.id) + "\">",
-          "<label class=\"gpc-payer-radio\" for=\"gpc-payer-" + escapeAttr(person.id) + "\">",
-            "<input id=\"gpc-payer-" + escapeAttr(person.id) + "\" type=\"radio\" name=\"gpc-paid-first-person\" data-person-payer value=\"" + escapeAttr(person.id) + "\"" + (person.isPayer ? " checked" : "") + " />",
-            "<span><strong>Paid first</strong><small>Mark the person who covered the cost.</small></span>",
-          "</label>",
-          "<div class=\"gpc-field\">",
-            "<label for=\"gpc-name-" + escapeAttr(person.id) + "\">Name</label>",
-            "<input id=\"gpc-name-" + escapeAttr(person.id) + "\" type=\"text\" maxlength=\"50\" value=\"" + escapeAttr(enteredName) + "\" autocomplete=\"off\" data-person-name />",
-          "</div>",
-          "<div class=\"gpc-field\">",
-            "<label for=\"gpc-share-" + escapeAttr(person.id) + "\">Share amount</label>",
-            "<input id=\"gpc-share-" + escapeAttr(person.id) + "\" type=\"text\" inputmode=\"decimal\" value=\"" + escapeAttr(shareValue) + "\" autocomplete=\"off\" aria-describedby=\"gpc-share-hint-" + escapeAttr(person.id) + "\" data-person-share" + (shareDisabled ? " disabled" : "") + " />",
-            "<p class=\"gpc-field-hint\" id=\"gpc-share-hint-" + escapeAttr(person.id) + "\" data-share-hint>" + escapeHtml(shareHelp) + "</p>",
-          "</div>",
-          "<div class=\"gpc-field\">",
-            "<label for=\"gpc-paid-" + escapeAttr(person.id) + "\">Amount already paid back</label>",
-            "<input id=\"gpc-paid-" + escapeAttr(person.id) + "\" type=\"text\" inputmode=\"decimal\" value=\"" + escapeAttr(paidBackValue) + "\" autocomplete=\"off\" aria-describedby=\"gpc-paid-hint-" + escapeAttr(person.id) + "\" data-person-paid-back" + (paidDisabled ? " disabled" : "") + " />",
-            "<p class=\"gpc-field-hint\" id=\"gpc-paid-hint-" + escapeAttr(person.id) + "\" data-paid-hint>" + escapeHtml(paidHelp) + "</p>",
-          "</div>",
-          "<div class=\"gpc-field\">",
-            "<label for=\"gpc-note-" + escapeAttr(person.id) + "\">Optional note</label>",
-            "<input id=\"gpc-note-" + escapeAttr(person.id) + "\" type=\"text\" maxlength=\"90\" value=\"" + escapeAttr(person.note || "") + "\" autocomplete=\"off\" data-person-note />",
-            "<p class=\"gpc-field-hint\" data-row-hint role=\"status\" aria-live=\"polite\"></p>",
-          "</div>",
-          "<button type=\"button\" class=\"gpc-icon-button\" data-action=\"remove-person\" aria-label=\"Remove " + escapeAttr(displayName) + "\">Remove</button>",
-        "</div>",
-      ].join("");
-    }).join("");
+    var mode=getSplitMode(), included=isPayerIncluded();
+    els.peopleList.innerHTML=people.map(function(person,index) {
+      var name=person.nameRaw===undefined?person.name:person.nameRaw;
+      var share=person.customShareRaw===undefined?centsToInput(person.customShareCents):person.customShareRaw;
+      var shareDisabled=mode==="equal" || (!included && person.isPayer);
+      var paid=person.isPayer?"":person.paidBackRaw;
+      var id=escapeAttr(person.id);
+      return '<div class="gpc-person-row" data-person-row data-person-id="'+id+'">'+
+        '<div class="gpc-person-top"><div class="gpc-field"><label for="gpc-name-'+id+'">Name</label><input id="gpc-name-'+id+'" type="text" maxlength="50" value="'+escapeAttr(name)+'" placeholder="Name or initials" autocomplete="off" data-person-name /></div>'+
+        '<label class="gpc-payer-radio" for="gpc-payer-'+id+'"><input id="gpc-payer-'+id+'" type="radio" name="gpc-paid-first-person" data-person-payer value="'+id+'"'+(person.isPayer?' checked':'')+' /><span>Paid first</span></label>'+
+        '<button type="button" class="gpc-icon-button" data-action="remove-person" aria-label="Remove '+escapeAttr(displayPersonName(person,index))+'">Remove</button></div>'+
+        '<div class="gpc-person-money"><div class="gpc-field"><label for="gpc-share-'+id+'">Share</label><input id="gpc-share-'+id+'" type="text" inputmode="decimal" value="'+escapeAttr(share)+'" autocomplete="off" aria-describedby="gpc-share-hint-'+id+'" data-person-share'+(shareDisabled?' disabled':'')+' /><p class="gpc-field-hint" id="gpc-share-hint-'+id+'" data-share-hint>'+(mode==='equal'?'Calculated automatically.':'Editable custom share.')+'</p></div>'+
+        '<div class="gpc-field"><label for="gpc-paid-'+id+'">Paid back</label><input id="gpc-paid-'+id+'" type="text" inputmode="decimal" value="'+escapeAttr(paid)+'" placeholder="0.00" autocomplete="off" aria-describedby="gpc-paid-hint-'+id+'" data-person-paid-back'+(person.isPayer?' disabled':'')+' /><p class="gpc-field-hint" id="gpc-paid-hint-'+id+'" data-paid-hint>'+(person.isPayer?(included?'Own share covered.':'Paid for others.'):'')+'</p></div></div>'+
+        '<details class="gpc-row-note"><summary>Private note</summary><div class="gpc-field"><label for="gpc-note-'+id+'">Optional note</label><input id="gpc-note-'+id+'" type="text" maxlength="90" value="'+escapeAttr(person.noteRaw===undefined?person.note||'':person.noteRaw)+'" autocomplete="off" data-person-note /></div></details>'+
+        '<p class="gpc-field-hint" data-row-hint role="status" aria-live="polite"></p></div>';
+    }).join('');
   }
 
   function loadExample(options) {
@@ -286,12 +271,13 @@
       createPerson("Nina", false, 6000, 0),
     ];
 
+    exampleLoaded = true; exampleEdited = false; showValidation = false;
     renderPeopleRows();
     update();
     baselineSnapshot = snapshot();
 
     if (options && options.scroll && els.tool) {
-      els.tool.scrollIntoView({ behavior: "smooth", block: "start" });
+      focusVisible(root.document.querySelector("[data-result-headline]"));
     }
   }
 
@@ -310,6 +296,9 @@
       createPerson("", false, 0, 0),
     ];
 
+    exampleLoaded = false; exampleEdited = false; showValidation = false;
+    var previousResults = byId("gpc-results");
+    if (previousResults) Array.prototype.forEach.call(previousResults.querySelectorAll("details"),function(node) { node.open = false; });
     renderPeopleRows();
     update();
     baselineSnapshot = snapshot();
@@ -322,14 +311,17 @@
   function addPerson() {
     syncPeopleFromDom();
     people.push(createPerson("", false, 0, 0));
+    markEdited();
     renderPeopleRows();
     update();
+    var rows = root.document.querySelectorAll("[data-person-name]");
+    focusVisible(rows[rows.length - 1]);
   }
 
   function snapshot() {
     return JSON.stringify({ currency: els.currency.value, reason: els.reason.value, total: els.total.value,
       payerName: els.payerName.value, checkIn: els.checkInDate.value, payerIncluded: isPayerIncluded(), splitMode: getSplitMode(),
-      people: people.map(function (person) { return [person.name, person.isPayer, person.customShareRaw, person.customDraftEdited, person.paidBackRaw, person.note]; }) });
+      people: people.map(function (person) { return [person.nameRaw, person.isPayer, person.customShareRaw, person.customDraftEdited, person.paidBackRaw, person.noteRaw]; }) });
   }
 
   function confirmReplacement() {
@@ -355,9 +347,10 @@
     }
     var meaningful = person.name || person.note || person.paidBackRaw.trim() && parseAmount(person.paidBackRaw) !== 0 || person.customDraftEdited;
     if (meaningful && !root.confirm("Remove this person's share and recorded paybacks? This cannot be undone.")) return;
+    markEdited();
     people = people.filter(function (item) { return item.id !== person.id; });
     renderPeopleRows(); update();
-    focusSafely(root.document.querySelector("[data-action='add-person']"));
+    focusVisible(root.document.querySelector("[data-action='add-person']"));
   }
 
   function calculateSharesForPeople(list, totalCents, splitMode, payerIncluded, currency, warnings) {
@@ -488,7 +481,7 @@
     var splitMode = state.splitMode || "equal", included = state.payerIncluded !== false;
     function error(message, field, personId) { errors.push({ message: message, field: field, personId: personId }); }
     function validCents(value) { return Number.isSafeInteger(value) && value >= 0; }
-    if (state.totalInvalid || !validCents(total) || total === 0) error("Enter a total amount greater than zero. " + moneyError, "total");
+    if (state.totalInvalid || !validCents(total) || total === 0) error("Enter a total greater than zero, like 12.50 or 12,50.", "total");
     if (["equal", "custom"].indexOf(splitMode) < 0) error("Choose equal or custom shares.", "people");
     if (list.filter(function (person) { return person.isPayer; }).length !== 1) error("Choose exactly one person who paid first.", "people");
     if (list.length < 2) error("Add at least one person besides the payer to track paybacks.", "people");
@@ -508,7 +501,7 @@
         rows = list.map(function (person, index) {
           var paidBack = person.isPayer ? 0 : person.paidBackCents;
           var status = statusForRow(person, shares[index], paidBack, person.isPayer, included, currency);
-          if (status.overpaidCents > 0) warnings.push(displayPersonName(person, index) + (isYouName(displayPersonName(person,index)) ? " have paid " : " has paid ") + formatMoney(status.overpaidCents,currency) + " more than their share.");
+          if (status.overpaidCents > 0) warnings.push(displayPersonName(person, index) + (isYouName(displayPersonName(person,index)) ? " have paid " : " has paid ") + formatMoney(status.overpaidCents,currency) + " more than " + (isYouName(displayPersonName(person,index)) ? "your share." : "their share."));
           return { id: person.id, name: displayPersonName(person, index), isPayer: person.isPayer,
             shareCents: shares[index], paidBackCents: paidBack, stillOpenCents: status.stillOpenCents, overpaidCents: status.overpaidCents,
             status: status.label, statusDetail: status.detail, statusKey: status.key, note: person.note };
@@ -524,8 +517,13 @@
     if (errors.length) rows = [];
     var nonPayers = rows.filter(function (row) { return !row.isPayer; });
     var payer = rows.find(function (row) { return row.isPayer; });
+    var nameCounts = Object.create(null);
+    list.forEach(function (person) { var key = person.name.toLowerCase(); nameCounts[key] = (nameCounts[key] || 0) + 1; });
+    rows.forEach(function(row,index) { row.copyNameIssue = !list[index].name || nameCounts[list[index].name.toLowerCase()] > 1; row.originalIndex = index; });
+    var copyNameIssue = list.some(function (person) { return !person.name || nameCounts[person.name.toLowerCase()] > 1; })
+      ? "Use distinct names or initials before sharing a group update. You can still copy a private record note." : rows.some(function(row) { return !row.isPayer && isYouName(row.name); }) ? "Replace You with your name before copying a group update. You can still copy a private record note." : "";
     return { valid: !errors.length, errors: errors, hardMessages: errors.map(function (item) { return item.message; }), warnings: warnings,
-      currency: currency, reason: cleanText(state.reason, 90) || "the shared cost", totalCents: total, splitMode: splitMode, payerIncluded: included,
+      copyNameIssue: copyNameIssue, currency: currency, reason: cleanText(state.reason, 90) || "the shared cost", totalCents: total, splitMode: splitMode, payerIncluded: included,
       payerName: payer ? payer.name : cleanText(state.payerName, 50) || "You", payerOwnShareCents: payer && included ? payer.shareCents : 0,
       expectedBackCents: expected, paidBackCents: paid, stillOpenCents: open, overpaidCents: excess, rows: rows,
       paidRows: nonPayers.filter(function (row) { return row.statusKey === "paid"; }), partialRows: nonPayers.filter(function (row) { return row.statusKey === "partial"; }),
@@ -548,11 +546,20 @@
       totalInvalid: totalInvalid,
       payerName: getPayerName(people),
       people: people,
-      checkInDate: els.checkInDate.value,
+      checkInDate: els.checkInDate.validity && els.checkInDate.validity.badInput ? "invalid" : els.checkInDate.value,
     });
   }
 
   function updateCalculatedInputs(calc) {
+    if (calc.hardMessages.length) {
+      Array.prototype.forEach.call(root.document.querySelectorAll("[data-person-row]"), function (row) {
+        var input = row.querySelector("[data-person-share]");
+        if (getSplitMode() === "equal" || input.disabled) input.value = "";
+        var hint = row.querySelector("[data-row-hint]");
+        if (hint) hint.textContent = "";
+      });
+      return;
+    }
     calc.rows.forEach(function (row) {
       var person = people.find(function (item) { return item.id === row.id; });
       if (calc.splitMode === "equal" && person && !person.customDraftEdited) {
@@ -581,6 +588,7 @@
       }
 
       if (shareHint) {
+        shareHint.classList.toggle("sr-only", splitMode === "equal");
         if (splitMode === "equal") {
           shareHint.textContent = "Calculated automatically.";
         } else if (!calc.payerIncluded && row.isPayer) {
@@ -622,19 +630,20 @@
 
     els.statusTable.innerHTML = calc.rows.map(function (row) {
       var actionLabel = actionForRow(row);
+      var copyBlocked = row.copyNameIssue || isYouName(row.name);
       var actionMarkup = actionLabel
-        ? "<button type=\"button\" class=\"gpc-copy-button\" data-row-copy=\"" + escapeAttr(row.id) + "\">" + escapeHtml(actionLabel) + "</button>"
+        ? "<button type=\"button\" class=\"gpc-copy-button\" data-row-copy=\"" + escapeAttr(row.id) + "\"" + (copyBlocked ? " disabled" : "") + ">" + escapeHtml(actionLabel) + "</button>"
         : "<span>No action needed</span>";
       var personLabel = row.name + (row.isPayer ? " (paid first)" : "");
 
       return [
-        "<tr>",
-          "<td data-label=\"Person\"><strong>" + escapeHtml(personLabel) + "</strong></td>",
-          "<td data-label=\"Share\">" + escapeHtml(formatMoney(row.shareCents, calc.currency)) + "</td>",
-          "<td data-label=\"Paid back\">" + escapeHtml(row.isPayer ? row.statusDetail : formatMoney(row.paidBackCents, calc.currency)) + "</td>",
-          "<td data-label=\"Still open\">" + escapeHtml(formatMoney(row.stillOpenCents, calc.currency)) + "</td>",
-          "<td data-label=\"Status\"><span class=\"gpc-status-chip gpc-status-chip--" + escapeAttr(row.statusKey) + "\">" + escapeHtml(row.status) + "</span></td>",
-          "<td data-label=\"Next action\">" + actionMarkup + "<p data-copy-feedback role=\"status\" aria-live=\"polite\"></p></td>",
+        "<tr role=\"row\">",
+          "<td role=\"cell\" data-label=\"Person\"><strong>" + escapeHtml(personLabel) + "</strong></td>",
+          "<td role=\"cell\" data-label=\"Share\">" + escapeHtml(formatMoney(row.shareCents, calc.currency)) + "</td>",
+          "<td role=\"cell\" data-label=\"Paid back\">" + escapeHtml(row.isPayer ? row.statusDetail : formatMoney(row.paidBackCents, calc.currency)) + "</td>",
+          "<td role=\"cell\" data-label=\"Still open\">" + escapeHtml(formatMoney(row.stillOpenCents, calc.currency)) + "</td>",
+          "<td role=\"cell\" data-label=\"Status\"><span class=\"gpc-status-chip gpc-status-chip--" + escapeAttr(row.statusKey) + "\">" + escapeHtml(row.status) + "</span></td>",
+          "<td role=\"cell\" data-label=\"Next action\">" + actionMarkup + "<p data-copy-feedback role=\"status\" aria-live=\"polite\"></p></td>",
         "</tr>",
       ].join("");
     }).join("");
@@ -642,29 +651,20 @@
 
   function buildResultHeadline(calc) {
     if (calc.hardMessages.length) return calc.hardMessages[0];
-    if (calc.overpaidRows.length) return "Check the overpaid amounts before closing this cost.";
-    if (calc.peopleWithOpen.length === 0) return "Everyone is settled";
-
-    return formatMoney(calc.stillOpenCents, calc.currency) + " still open from " + calc.peopleWithOpen.length + " " + plural(calc.peopleWithOpen.length, "person", "people") + ".";
+    if (calc.overpaidRows.length) return "Check " + formatMoney(calc.overpaidCents,calc.currency) + " in extra payments.";
+    if (!calc.peopleWithOpen.length) return "Everyone is settled";
+    return calc.peopleWithOpen.length + " " + plural(calc.peopleWithOpen.length,"person","people") + " still " + (calc.peopleWithOpen.length===1?"owes ":"owe ") + formatMoney(calc.stillOpenCents,calc.currency) + " in total.";
   }
 
   function buildResultSupport(calc) {
     if (calc.hardMessages.length) return "Add a clear total and at least one person besides the payer.";
-    if (calc.overpaidRows.length) return "Extra payments are shown separately; they do not reduce another person's open share.";
-    if (calc.peopleWithOpen.length === 0) return "All non-payer shares are paid or closed.";
-
-    var parts = [];
-    if (calc.partialRows.length) {
-      parts.push(listNames(calc.partialRows.map(function (row) { return row.name; })) + " " + (calc.partialRows.length === 1 ? "partly paid" : "partly paid"));
-    }
-    if (calc.openRows.length) {
-      parts.push(listNames(calc.openRows.map(function (row) { return row.name; })) + " " + (calc.openRows.length === 1 && !isYouName(calc.openRows[0].name) ? "is still open" : "are still open"));
-    }
-    if (calc.overpaidRows.length) {
-      parts.push(listNames(calc.overpaidRows.map(function (row) { return row.name; })) + " " + (calc.overpaidRows.length === 1 ? "overpaid" : "overpaid"));
-    }
-
-    return parts.length ? parts.join(". ") + "." : "";
+    var lines=calc.peopleWithOpen.map(function(row) {
+      var repeated=calc.rows.filter(function(other) { return other.name.toLowerCase()===row.name.toLowerCase(); }).length>1;
+      var name=row.name+(repeated?" (person "+(row.originalIndex+1)+")":"");
+      return name+(isYouName(row.name)?" owe ":" owes ")+formatMoney(row.stillOpenCents,calc.currency)+".";
+    });
+    calc.overpaidRows.forEach(function(row) { var repeated=calc.rows.filter(function(other){return other.name.toLowerCase()===row.name.toLowerCase();}).length>1; var name=row.name+(repeated?" (person "+(row.originalIndex+1)+")":""); lines.push(name+" paid "+formatMoney(row.overpaidCents,calc.currency)+" extra. Check it separately."); });
+    return lines.length?lines.join(" "):"All non-payer shares are paid or zero.";
   }
 
   function updateSummary(calc) {
@@ -678,12 +678,12 @@
     [["paid",calc.paidRows],["partial",calc.partialRows],["open",calc.openRows]].forEach(function (item) {
       setText("[data-summary-" + item[0] + "-count]", valid ? item[1].length + " " + plural(item[1].length,"person","people") : "—");
     });
-    if (els.totalError) els.totalError.textContent = (calc.errors.find(function (error) { return error.field === "total"; }) || {}).message || "";
-    if (els.peopleError) els.peopleError.textContent = (calc.errors.find(function (error) { return error.field === "people"; }) || {}).message || "";
-    if (els.warning) els.warning.textContent = calc.hardMessages.concat(calc.warnings).join(" ");
+    if (els.totalError) els.totalError.textContent = showValidation ? (calc.errors.find(function (error) { return error.field === "total"; }) || {}).message || "" : "";
+    if (els.peopleError) els.peopleError.textContent = showValidation ? (calc.errors.find(function (error) { return error.field === "people"; }) || {}).message || "" : "";
+    if (els.warning) els.warning.textContent = (showValidation ? calc.hardMessages : []).concat(calc.warnings, valid && calc.copyNameIssue ? [calc.copyNameIssue] : []).join(" ");
     [els.total,els.checkInDate].forEach(function (field) { field.setAttribute("aria-invalid","false"); });
     Array.prototype.forEach.call(root.document.querySelectorAll("[data-person-share], [data-person-paid-back]"),function (field) { field.setAttribute("aria-invalid","false"); });
-    calc.errors.forEach(function (error) {
+    (showValidation ? calc.errors : []).forEach(function (error) {
       var field = errorField(error);
       if (field) field.setAttribute("aria-invalid","true");
     });
@@ -695,7 +695,7 @@
         var person = people.find(function (item) { return item.id === id; });
         var baseHint = key === "share" ? (getSplitMode() === "equal" ? "Calculated automatically." : !isPayerIncluded() && person.isPayer ? "Not included in the split." : "Editable custom share.")
           : person.isPayer ? (isPayerIncluded() ? "Covered by paying first." : "Paid on behalf of the group.") : "";
-        if (hint) hint.textContent = error ? error.message : baseHint;
+        if (hint) hint.textContent = error && showValidation ? error.message : baseHint;
       });
       if (!valid) row.querySelector("[data-row-hint]").textContent = "";
     });
@@ -719,7 +719,7 @@
   }
 
   function focusFirstError(calc) {
-    if (calc.errors[0]) focusSafely(errorField(calc.errors[0]));
+    if (calc.errors[0]) focusVisible(errorField(calc.errors[0]));
   }
 
   function setText(selector, value) {
@@ -753,24 +753,17 @@
       var names = group.rows.map(function (row) { return row.name; });
       var amount = formatMoney(group.cents, currency);
 
-      if (names.length === 1) return names[0] + (isYouName(names[0]) ? " have " : " has ") + amount + " still open";
-      return listNames(names) + " each have " + amount + " still open";
+      if (names.length === 1) return names[0] + (isYouName(names[0]) ? " still owe " : " still owes ") + amount;
+      return listNames(names) + " each owe " + amount;
     }).join(". ");
   }
 
   function sharePhrase(calc) {
-    var nonPayerRows = calc.rows.filter(function (row) { return !row.isPayer && row.shareCents > 0; });
-    var firstShare = nonPayerRows.length ? nonPayerRows[0].shareCents : 0;
-    var allSame = nonPayerRows.length > 0 && nonPayerRows.every(function (row) {
-      return row.shareCents === firstShare;
-    });
-
-    if (calc.splitMode === "equal") {
-      if (allSame) return "each share was " + formatMoney(firstShare, calc.currency);
-      return "shares were split equally, with small cent differences to keep the total exact";
-    }
-
-    return "shares were entered individually";
+    var participating = calc.rows.filter(function (row) { return calc.payerIncluded || !row.isPayer; });
+    var share = participating.length ? participating[0].shareCents : 0;
+    var same = participating.length > 0 && participating.every(function (row) { return row.shareCents === share; });
+    if (same) return "each share was " + formatMoney(share, calc.currency);
+    return calc.splitMode === "equal" ? "the shares include cent differences so they add up exactly" : "shares were entered individually";
   }
 
   function buildGroupUpdate(calc) {
@@ -784,7 +777,7 @@
     ];
 
     if (paidNames) {
-      sentences.push(paidNames + (calc.paidRows.length === 1 && !isYouName(paidNames) ? " is paid." : " are paid."));
+      sentences.push(paidNames + (calc.paidRows.length === 1 && !isYouName(paidNames) ? " has paid in full." : " have paid in full."));
     }
 
     if (openRows.length) {
@@ -801,7 +794,7 @@
     }
 
     if (calc.overpaidRows.length) {
-      calc.overpaidRows.forEach(function (row) { sentences.push(row.name + " paid " + formatMoney(row.overpaidCents, calc.currency) + " more than their share; check this extra payment."); });
+      calc.overpaidRows.forEach(function (row) { sentences.push(row.name + " paid " + formatMoney(row.overpaidCents, calc.currency) + " more than " + (isYouName(row.name)?"your":"their") + " share. Check this extra payment."); });
     }
 
     return sentences.join(" ");
@@ -809,22 +802,20 @@
 
   function buildIndividualReminder(row, calc) {
     if (calc.hardMessages.length) return unavailableCopy;
-    if (!row && calc.overpaidRows.length) return "No individual reminder is available. Check the extra payment first.";
-    if (!row) return "Everyone is settled right now, so there is no individual reminder to send.";
-
-    if (row.paidBackCents > 0) {
-      return "Hey " + row.name + ", thanks for sending " + formatMoney(row.paidBackCents, calc.currency) + " for " + calc.reason + ". I marked that down, so " + formatMoney(row.stillOpenCents, calc.currency) + " is still open from your " + formatMoney(row.shareCents, calc.currency) + " share. Just sending the update so we both have the same number.";
-    }
-
-    return "Hey " + row.name + ", quick reminder for " + calc.reason + ": your share is " + formatMoney(row.shareCents, calc.currency) + ". Whenever you get a chance, you can send it over. I'm just keeping the list clear so I don't lose track.";
+    if (!row) return calc.overpaidRows.length ? "No reminder is needed. Check the extra payments first." : "No individual reminder is needed.";
+    if (isYouName(row.name)) return "This is your row. Use the record note, or enter the recipient’s name before copying a reminder.";
+    if (row.statusKey === "none") return row.name + " has no share to repay.";
+    if (!row.stillOpenCents) return row.name + (row.overpaidCents ? " has an extra payment to check. No reminder is needed." : " has paid their share. No reminder is needed.");
+    return "Hey " + row.name + ", your share for " + calc.reason + " was " + formatMoney(row.shareCents,calc.currency) + ". " + (row.paidBackCents ? "Thanks for sending " + formatMoney(row.paidBackCents,calc.currency) + ". That leaves " + formatMoney(row.stillOpenCents,calc.currency) + "." : "Nothing is recorded as paid back yet.") + " Does that match your notes?";
   }
 
-  function buildPartialAcknowledgment(calc) {
+  function buildPartialAcknowledgment(calc, row) {
     if (calc.hardMessages.length) return unavailableCopy;
-    var row = calc.partialRows[0] || null;
-    if (!row) return "When someone sends part of their share, this will create a short acknowledgment with the amount paid back and what remains open.";
-
-    return "Thanks for sending " + formatMoney(row.paidBackCents, calc.currency) + ". I marked it for " + calc.reason + ", so " + formatMoney(row.stillOpenCents, calc.currency) + " is still open from your " + formatMoney(row.shareCents, calc.currency) + " share.";
+    if (arguments.length < 2) row = calc.partialRows[0] || null;
+    if (!row) return "Choose a person who has paid part of their share.";
+    if (isYouName(row.name)) return "This is your row. Use the record note, or enter the recipient’s name before copying a message.";
+    if (row.statusKey !== "partial") return row.name + " has no partial payment to acknowledge. Choose someone marked Partly paid.";
+    return "Thanks, " + row.name + ". I’ve recorded your " + formatMoney(row.paidBackCents,calc.currency) + " payment for " + calc.reason + ". Your share was " + formatMoney(row.shareCents,calc.currency) + ", so " + formatMoney(row.stillOpenCents,calc.currency) + " remains to pay.";
   }
 
   function buildClosingMessage(calc) {
@@ -835,29 +826,18 @@
 
   function buildRecordNote(calc) {
     if (calc.hardMessages.length) return unavailableCopy;
-
-    var lines = [
-      "Group Payback: " + calc.reason + ".",
-      "Total: " + formatMoney(calc.totalCents, calc.currency) + ".",
-      "Paid first by " + calc.payerName + ".",
-      "Share: " + sharePhrase(calc) + ".",
-      "Paid back so far: " + formatMoney(calc.paidBackCents, calc.currency) + ".",
-      "Still open: " + formatMoney(calc.stillOpenCents, calc.currency) + ".",
-    ];
-
-    if (calc.peopleWithOpen.length) {
-      calc.peopleWithOpen.forEach(function (row) {
-        lines.push(row.name + (isYouName(row.name) ? " still owe " : " still owes ") + formatMoney(row.stillOpenCents, calc.currency) + ".");
-      });
-    } else if (!calc.overpaidRows.length) {
-      lines.push("All shares are settled.");
-    }
-    calc.overpaidRows.forEach(function (row) { lines.push(row.name + " paid " + formatMoney(row.overpaidCents, calc.currency) + " more than their share. Check this extra payment separately."); });
-
-    if (calc.checkInDate) {
-      lines.push("Check-in date: " + calc.checkInDate + ".");
-    }
-
+    var lines = ["Group Payback: " + calc.reason + ".", "Total: " + formatMoney(calc.totalCents, calc.currency) + ".", "Paid first by " + calc.payerName + ".", "Share: " + sharePhrase(calc) + "."];
+    calc.rows.forEach(function (row) {
+      if (row.isPayer) {
+        lines.push(row.name + " (paid first): " + (calc.payerIncluded ? "own share " + formatMoney(row.shareCents,calc.currency) + " covered by the original payment." : "not included in the split."));
+      } else {
+        lines.push(row.name + ": share " + formatMoney(row.shareCents,calc.currency) + ", paid back " + formatMoney(row.paidBackCents,calc.currency) + ", still " + (isYouName(row.name)?"owe ":"owes ") + formatMoney(row.stillOpenCents,calc.currency) + (row.overpaidCents ? ", overpaid " + formatMoney(row.overpaidCents,calc.currency) + " to check separately" : "") + ".");
+      }
+    });
+    lines.push("Paid back so far: " + formatMoney(calc.paidBackCents,calc.currency) + ".");
+    lines.push("Still open: " + formatMoney(calc.stillOpenCents,calc.currency) + ".");
+    if (!calc.peopleWithOpen.length && !calc.overpaidRows.length) lines.push("All shares are settled.");
+    if (calc.checkInDate) lines.push("Check-in date: " + calc.checkInDate + ".");
     return lines.join("\n");
   }
 
@@ -865,7 +845,7 @@
     if (calc.hardMessages.length || !row) return "";
 
     if (row.statusKey === "paid") {
-      return "Thanks " + row.name + " - I marked your " + formatMoney(row.paidBackCents, calc.currency) + " payback for " + calc.reason + ". Your share is paid.";
+      return "Thanks, " + row.name + ". I’ve recorded your " + formatMoney(row.paidBackCents, calc.currency) + " payment for " + calc.reason + ". Your share is paid in full.";
     }
 
     if (row.statusKey === "partial") {
@@ -877,7 +857,7 @@
     }
 
     if (row.statusKey === "overpaid") {
-      return row.name + (isYouName(row.name) ? " have paid " : " has paid ") + formatMoney(row.overpaidCents, calc.currency) + " more than their " + formatMoney(row.shareCents, calc.currency) + " share for " + calc.reason + ". Let's check the record so the list stays clear.";
+      return row.name + (isYouName(row.name) ? " have paid " : " has paid ") + formatMoney(row.overpaidCents, calc.currency) + " more than " + (isYouName(row.name)?"your ":"their ") + formatMoney(row.shareCents, calc.currency) + " share for " + calc.reason + ". Let's check the record so the list stays clear.";
     }
 
     return "";
@@ -885,37 +865,30 @@
 
   function updateReminderSelect(calc) {
     if (!els.reminderSelect) return;
-
-    var rows = calc.peopleWithOpen;
+    var rows = calc.rows.filter(function (row) { return !row.isPayer; });
     var previous = currentReminderPersonId || els.reminderSelect.value;
-
-    els.reminderSelect.innerHTML = rows.length
-      ? rows.map(function (row) {
-        return "<option value=\"" + escapeAttr(row.id) + "\">" + escapeHtml(row.name) + "</option>";
-      }).join("")
-      : "<option value=\"\">Everyone settled</option>";
-
-    if (rows.some(function (row) { return row.id === previous; })) {
-      els.reminderSelect.value = previous;
-    } else if (rows.length) {
-      els.reminderSelect.value = rows[0].id;
-    }
-
-    currentReminderPersonId = els.reminderSelect.value;
+    var counts = Object.create(null);
+    rows.forEach(function (row) { var key=row.name.toLowerCase(); counts[key]=(counts[key]||0)+1; });
+    els.reminderSelect.innerHTML = rows.length ? rows.map(function (row,index) {
+      return "<option value=\"" + escapeAttr(row.id) + "\">" + escapeHtml(row.name + (counts[row.name.toLowerCase()]>1 ? " (person " + (row.originalIndex+1) + ")" : "")) + "</option>";
+    }).join("") : "<option value=\"\">" + (calc.hardMessages.length ? "Add or check the entries" : calc.overpaidRows.length ? "Check extra payments" : "No person to select") + "</option>";
+    if (rows.some(function (row) { return row.id === previous; })) els.reminderSelect.value = previous;
+    else els.reminderSelect.value = rows.length ? (calc.partialRows[0] || calc.peopleWithOpen[0] || rows[0]).id : "";
+    if (rows.length) currentReminderPersonId = els.reminderSelect.value;
   }
 
   function updateOutputs(calc) {
     updateReminderSelect(calc);
 
-    var selectedRow = calc.peopleWithOpen.find(function (row) {
+    var selectedRow = calc.rows.find(function (row) {
       return row.id === currentReminderPersonId;
-    }) || calc.peopleWithOpen[0] || null;
+    }) || null;
     var settled = calc.peopleWithOpen.length === 0 && calc.overpaidRows.length === 0 && calc.hardMessages.length === 0;
 
     lastOutputs = {
       groupUpdate: buildGroupUpdate(calc),
       individualReminder: buildIndividualReminder(selectedRow, calc),
-      partialAcknowledgment: buildPartialAcknowledgment(calc),
+      partialAcknowledgment: buildPartialAcknowledgment(calc,selectedRow),
       closingMessage: buildClosingMessage(calc),
       recordNote: buildRecordNote(calc),
     };
@@ -925,7 +898,8 @@
       if (target) target.textContent = lastOutputs[key];
       var button = root.document.querySelector("[data-copy-output='" + key + "']");
       if (button) {
-        var enabled = !calc.hardMessages.length && (key !== "closingMessage" || settled) && (key !== "individualReminder" || Boolean(selectedRow)) && (key !== "partialAcknowledgment" || calc.partialRows.length > 0);
+        var addressed = selectedRow && !selectedRow.copyNameIssue && !isYouName(selectedRow.name);
+        var enabled = !calc.hardMessages.length && (key !== "groupUpdate" || !calc.copyNameIssue) && (key !== "closingMessage" || settled) && (key !== "individualReminder" || addressed && selectedRow.stillOpenCents > 0) && (key !== "partialAcknowledgment" || addressed && selectedRow.statusKey === "partial");
         button.disabled = !enabled;
         button.setAttribute("aria-disabled", enabled ? "false" : "true");
       }
@@ -949,13 +923,37 @@
     updateSummary(calc);
     renderStatusTable(calc);
     updateOutputs(calc);
+    var results = byId("gpc-results");
+    if (results) results.hidden = Boolean(calc.hardMessages.length);
+    var app = root.document.querySelector("[data-result-app]");
+    if (app) app.hidden = Boolean(calc.hardMessages.length || !calc.peopleWithOpen.length || calc.overpaidRows.length);
+    var splitSummary = root.document.querySelector("[data-split-summary]");
+    if (splitSummary) splitSummary.textContent = (getSplitMode() === "custom" ? "Custom shares" : "Equal shares") + (isPayerIncluded() ? " · Payer included" : " · Payer excluded");
+    var marker = root.document.querySelector("[data-example-status]");
+    if (marker) { marker.hidden = !exampleLoaded; marker.textContent = exampleEdited ? "Editing the cabin example. Start over for your own cost." : "Cabin example loaded. Start over for your own cost."; }
+    renderedSnapshot = snapshot();
     return calc;
   }
 
   var unavailableCopy = "Check the highlighted fields before copying a payback update.";
 
+  function markEdited() { if (exampleLoaded) exampleEdited = true; }
+
+  function scrollToVisible(element) {
+    if (!element || typeof element.scrollIntoView !== "function") return;
+    var reduced = root.matchMedia && root.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    element.scrollIntoView({behavior: reduced ? "auto" : "smooth",block: "nearest"});
+  }
+
+  function focusVisible(element) {
+    if (!element) return;
+    var parent = element.parentNode;
+    while (parent) { if (parent.tagName && String(parent.tagName).toLowerCase() === "details") parent.open = true; parent = parent.parentNode; }
+    focusSafely(element); scrollToVisible(element);
+  }
+
   function focusSafely(element) {
-    if (!element || !element.isConnected || typeof element.focus !== "function") return;
+    if (!element || !(element.isConnected || root.document.contains(element)) || typeof element.focus !== "function") return;
     try { element.focus({ preventScroll: true }); } catch (error) { element.focus(); }
   }
 
@@ -979,38 +977,46 @@
   }
 
   function copyText(text, button, current) {
-    if (root.navigator && root.navigator.clipboard && typeof root.navigator.clipboard.writeText === "function") {
-      return Promise.resolve().then(function () {
-        if (!current()) return false;
-        return root.navigator.clipboard.writeText(text);
-      }).then(function (value) { return value === false ? false : true; }, function () {
-        return current() ? legacyCopy(text,button,current) : false;
-      });
-    }
-    return legacyCopy(text,button,current);
+    return Promise.resolve().then(function () {
+      if (!current()) return false;
+      try {
+        var clipboard = root.navigator && root.navigator.clipboard;
+        if (clipboard && typeof clipboard.writeText === "function") {
+          return Promise.resolve(clipboard.writeText(text)).then(function(value) {
+            if (value === false) throw new Error("Copy was unavailable");
+            return true;
+          }).catch(function() { return current() ? legacyCopy(text,button,current) : false; });
+        }
+      } catch (error) { /* The getter or the write may throw synchronously. */ }
+      return current() ? legacyCopy(text,button,current) : false;
+    });
   }
 
   function resetCopyState(button) {
     var state = copyStates.get(button);
     if (!state) return;
-    root.clearTimeout(state.timer); button.textContent = state.label;
+    root.clearTimeout(state.timer); button.textContent = state.label; state.pending = false;
     if (state.feedback && feedbackOwners.get(state.feedback) === state.operation) {
       state.feedback.textContent = ""; feedbackOwners.delete(state.feedback);
     }
   }
 
   function performCopy(text,button,target) {
-    var operation = ++copyOperation, revision = calculationRevision;
     var state = copyStates.get(button);
+    if (state && state.pending && state.revision === calculationRevision) return state.promise;
+    Array.prototype.forEach.call(root.document.querySelectorAll("[data-copy-output], [data-row-copy]"),resetCopyState);
+    var operation = ++copyOperation, revision = calculationRevision;
+    state = copyStates.get(button);
     if (!state) { state = { label:button.textContent }; copyStates.set(button,state); }
     resetCopyState(button);
     var scope = button.closest(".gpc-output-card, td");
     var feedback = scope && scope.querySelector("[data-copy-feedback]") || els.copyStatus;
-    state.feedback = feedback; state.operation = operation;
+    state.feedback = feedback; state.operation = operation; state.revision = revision; state.pending = true;
     if (feedback) { feedback.textContent = ""; feedbackOwners.set(feedback,operation); }
     function current() { return operation === copyOperation && revision === calculationRevision; }
     function finish(success) {
       if (!current()) return;
+      state.pending = false;
       button.textContent = success ? "Copied" : state.label;
       if (feedback) feedback.textContent = success ? "Copied." : "Copy blocked. Select the visible message and copy it manually.";
       if (success) root.dispatchEvent(new root.CustomEvent("youoweme:tool-template-copy", { detail: {
@@ -1022,7 +1028,8 @@
         if (feedback && feedbackOwners.get(feedback) === operation) feedback.textContent = "";
       },1800);
     }
-    return copyText(text,button,current).then(function (success) { if (success) finish(true); },function () { finish(false); });
+    state.promise = copyText(text,button,current).then(function (success) { finish(Boolean(success)); },function () { finish(false); });
+    return state.promise;
   }
 
   function copyOutput(key, button) {
@@ -1035,7 +1042,9 @@
 
   function copyRow(rowId, button) {
     if (!lastCalculation || lastCalculation.hardMessages.length) { if (lastCalculation) focusFirstError(lastCalculation); return; }
-    var text = buildRowCopy(lastRowsById[rowId],lastCalculation);
+    var row = lastRowsById[rowId];
+    if (button.disabled || !row || row.copyNameIssue || isYouName(row.name)) return;
+    var text = buildRowCopy(row,lastCalculation);
     if (text) return performCopy(text,button,"row_update");
   }
 
@@ -1053,7 +1062,7 @@
       var id = row.getAttribute("data-person-id");
       var person = people.find(function (item) { return item.id === id; });
       if (person && person.isPayer && els.payerName) {
-        els.payerName.value = cleanText(event.target.value, 50);
+        els.payerName.value = event.target.value;
       }
     }
 
@@ -1075,6 +1084,7 @@
         if (action === "start-blank") {
           if (!confirmReplacement()) return;
           startBlank();
+          focusVisible(els.total);
           return;
         }
 
@@ -1103,6 +1113,11 @@
 
     if (els.form) {
       els.form.addEventListener("input", function (event) {
+        // Native radios dispatch input before change. Read the old DOM drafts
+        // only in change, before rerendering with the new enabled state.
+        if (event.target.name === "splitMode" || event.target.name === "payerIncluded" || event.target.matches("[data-person-payer]")) return;
+        markEdited();
+        showValidation = true;
         if (event.target === els.payerName) {
           var enteredName = els.payerName.value;
           var selectionStart = els.payerName.selectionStart, selectionEnd = els.payerName.selectionEnd;
@@ -1113,6 +1128,7 @@
           // Keep the active text draft, including a space before the next word.
           els.payerName.value = enteredName;
           if (typeof selectionStart === "number" && typeof els.payerName.setSelectionRange === "function") els.payerName.setSelectionRange(selectionStart,selectionEnd);
+          renderedSnapshot = snapshot();
           return;
         }
 
@@ -1134,6 +1150,7 @@
             actionMessage("Changing who paid first would change who received the recorded paybacks. Clear or correct those paybacks before changing the payer.",event.target);
             return;
           }
+          markEdited();
           people.forEach(function (person) { person.isPayer = person.id === event.target.value; });
           syncPayerNameFromPeople(); renderPeopleRows(); update();
           focusSafely(root.document.querySelector("[data-person-payer][value='" + event.target.value + "']"));
@@ -1141,19 +1158,25 @@
         }
 
         if (event.target.name === "payerIncluded" || event.target.name === "splitMode") {
+          markEdited();
           syncPeopleFromDom();
           renderPeopleRows();
           update();
           return;
         }
 
-        update();
+        // Text inputs already recalculate on input. Avoid replacing a row Copy
+        // button between pointerdown and click when its field blurs unchanged.
+        syncPeopleFromDom();
+        if (snapshot() !== renderedSnapshot) update();
       });
 
       els.form.addEventListener("submit", function (event) {
         event.preventDefault();
+        showValidation = true;
         var result = update();
         if (result.hardMessages.length) focusFirstError(result);
+        else focusVisible(root.document.querySelector("[data-result-headline]"));
       });
     }
 
@@ -1186,8 +1209,14 @@
         copyStatus: root.document.querySelector("[data-copy-status]"),
       };
 
-      loadExample();
+      startBlank();
       bindEvents();
+      var guarded = root.document.querySelector("[data-calculator-fields]");
+      if (guarded) guarded.disabled = false;
+      var readyButtons = root.document.querySelectorAll("button[data-action]");
+      Array.prototype.forEach.call(readyButtons,function(button) { button.disabled = false; });
+      var fallback = root.document.querySelector("[data-calculator-fallback]");
+      if (fallback) fallback.hidden = true;
     });
   }
 
