@@ -13,3 +13,110 @@ html[lang="ar"] body.homepage-page .lt-definitionPanel [data-cta-location="homep
   box-sizing: border-box;
   white-space: nowrap;
 }
+
+/* Arabic home: real RTL flow, container widths and ordinary Store actions. */
+html[lang="ar"]:has(> body.homepage-page) { min-width: 0; }
+html[lang="ar"] body.homepage-page { min-width: 0; overflow-x: visible; }
+html[lang="ar"] body.homepage-page #main,
+html[lang="ar"] body.homepage-page #main > article.post.featured,
+html[lang="ar"] body.homepage-page .ar-home-opening { min-width: 0; overflow: visible; }
+html[lang="ar"] body.homepage-page #main > article.post.featured { padding-top: 0 !important; }
+html[lang="ar"] body.homepage-page .ar-home-opening { width: calc(100% - 6.75rem); margin-inline: auto; }
+html[lang="ar"] body.homepage-page .lt-mobileStickyCta { display: none !important; }
+html[lang="ar"] body.homepage-page #main .site-locale-section { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .25rem 1rem; padding: 1rem; margin: 1rem 0 2rem; width: 100%; box-sizing: border-box; }
+html[lang="ar"] body.homepage-page #main .site-locale-section a { display: flex; align-items: center; min-height: 44px; min-width: 0; padding: .5rem 0; line-height: 1.6; font-size: 15px; text-align: start; }
+html[lang="ar"] body.homepage-page #main .lt-hero { margin: 0; align-items: start; }
+html[lang="ar"] body.homepage-page #main .lt-heroCopy :is(h1, p) { text-align: start !important; margin-inline: 0 !important; }
+html[lang="ar"] body.homepage-page #main .lt-heroCopy .lt-eyebrow { color: #52616c; font-size: 14px; line-height: 1.6; }
+html[lang="ar"] body.homepage-page #main #homepage-hero-title { line-height: 1.35; margin: .4rem 0 .75rem !important; font-size: clamp(2rem, 3.7vw, 3.1rem) !important; }
+html[lang="ar"] body.homepage-page #main .lt-heroLead { font-size: 18px; line-height: 1.8; margin: 0 0 .7rem !important; }
+html[lang="ar"] body.homepage-page #main :is(.homepage-hero-participation, .homepage-hero-pricing) { font-size: 15px; line-height: 1.7; margin: .65rem 0 !important; text-wrap: balance; }
+html[lang="ar"] body.homepage-page #main .lt-appStoreBtn { display: inline-flex; align-items: center; justify-content: center; width: auto; min-height: 58px; padding: 0; border: 0; border-radius: 0; background: transparent; box-shadow: none; line-height: 1; }
+html[lang="ar"] body.homepage-page #main .lt-appStoreBtn[hidden] { display: none; }
+html[lang="ar"] body.homepage-page #main .lt-appStoreBtn img { display: block; width: 174px; height: 58px; }
+html[lang="ar"] body.homepage-page #main .lt-heroCtas { min-height: 58px; margin: .7rem 0; }
+html[lang="ar"] body.homepage-page #main .homepage-android-path { font-size: 16px; line-height: 1.8; margin-top: .8rem !important; }
+html[lang="ar"] body.homepage-page #main :is(.homepage-android-path, .lt-definitionPanel, .lt-researchPanel, .lt-faqSection) a:not(.lt-appStoreBtn) { text-decoration: underline; text-underline-offset: .18em; text-decoration-thickness: 1.5px; border-bottom: 0; }
+html[lang="ar"] body.homepage-page #main :is(a, button, summary):is(:hover, :active, :focus-visible) { color: #18212b !important; }
+html[lang="ar"] body.homepage-page #main :is(a, button, summary):focus-visible { outline: 3px solid #355428 !important; outline-offset: 4px; }
+html[lang="ar"] body.homepage-page #main .homepage-iphone-handoff .iphone-handoff__visible-layout { grid-template-columns: minmax(0, 1fr); justify-items: center; gap: .75rem; }
+html[lang="ar"] body.homepage-page #main .homepage-iphone-handoff .iphone-handoff__qr { width: 176px; height: 176px; min-width: 176px; max-width: 176px; }
+html[lang="ar"] body.homepage-page #main .homepage-iphone-handoff .iphone-handoff__fallback { display: inline-flex; align-items: center; min-height: 44px; text-decoration: underline; text-underline-offset: .18em; }
+html[lang="ar"] body.homepage-page #main .homepage-balance-example { margin-top: 1rem; }
+html[lang="ar"] body.homepage-page #main .homepage-balance-example__card { width: 100%; max-width: 100%; padding: 1.25rem; box-sizing: border-box; text-align: start; }
+html[lang="ar"] body.homepage-page #main :is(.homepage-balance-example__period, .homepage-balance-example__person) { color: #52616c; line-height: 1.6; }
+html[lang="ar"] body.homepage-page #main .homepage-balance-example__amount { margin: .4rem 0; }
+html[lang="ar"] body.homepage-page #main .homepage-balance-example__totals { font-size: 15px; line-height: 1.8; }
+html[lang="ar"] body.homepage-page #main .lt-researchPanel blockquote { font-size: 18px; line-height: 1.8; margin: 1rem 0; padding: .4rem 1rem; border-inline-start: 3px solid #afe67e; border-inline-end: 0; }
+html[lang="ar"] body.homepage-page #main :is(h2, h3, #money-story) { scroll-margin-top: 4.5rem; }
+@media (max-width: 980px) {
+  html[lang="ar"] body.homepage-page .ar-home-opening { margin-top: 0; padding-top: 4.5rem; }
+  html[lang="ar"] body.homepage-page #main .lt-reviewRail { width: 100%; max-width: 100%; margin-left: 0; margin-right: 0; }
+  html[lang="ar"] body.homepage-page #main .site-locale-section { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 767px) {
+  html[lang="ar"] body.homepage-page #main .homepage-iphone-handoff:not([hidden]):focus-within { display: block !important; }
+}
+@media (max-width: 736px) {
+  html[lang="ar"] body.homepage-page #main,
+  html[lang="ar"] body.homepage-page #main > article.post.featured,
+  html[lang="ar"] body.homepage-page .ar-home-opening { width: 100% !important; max-width: 100% !important; }
+  html[lang="ar"] body.homepage-page #main > article.post.featured > *,
+  html[lang="ar"] body.homepage-page .ar-home-opening > * { width: calc(100% - 2.1rem) !important; max-width: calc(100% - 2.1rem) !important; margin-left: auto; margin-right: auto; box-sizing: border-box; }
+  html[lang="ar"] body.homepage-page #main .lt-reviewRail { width: 100%; max-width: 100%; margin-left: 0; margin-right: 0; }
+  html[lang="ar"] body.homepage-page #main :is(h1, h2, h3, p, li, a) { max-width: 100%; }
+  html[lang="ar"] body.homepage-page #main :is(.lt-heroLead, .lt-heroProofList, .lt-sectionHeader, .lt-sectionHeader p, .lt-situationCard h3, .lt-situationCard p, .lt-card h3, .lt-card p, .lt-faqList h3, .lt-faqList p) { max-width: 100% !important; }
+  html[lang="ar"] body.homepage-page #main #homepage-hero-title { font-size: clamp(1.75rem, 7.4vw, 2.15rem) !important; }
+  html[lang="ar"] body.homepage-page #main .lt-heroLead { font-size: 16px; line-height: 1.75; }
+}
+/* Reset the inherited article-only spacing now that the useful opening precedes it. */
+html[lang="ar"] body.homepage-page #main > .ar-home-opening { padding: 0 !important; }
+html[lang="ar"] body.homepage-page #main .ar-home-opening .lt-hero { position: relative; grid-template-columns: minmax(0, 1fr); gap: 1rem; min-height: 0 !important; height: auto !important; padding: 1rem 0 !important; margin: 0 !important; }
+html[lang="ar"] body.homepage-page #main .ar-home-opening .lt-heroCopy { width: 100%; max-width: 40rem !important; min-width: 0; }
+html[lang="ar"] body.homepage-page #main .ar-home-opening #homepage-hero-title { max-width: none !important; width: auto !important; }
+html[lang="ar"] body.homepage-page #main .ar-home-opening .lt-heroCopy p { max-width: 40rem !important; }
+html[lang="ar"] body.homepage-page #main .site-locale-section a { display: block; box-sizing: border-box; min-height: 44px; border: 0; border-bottom: 1px solid rgba(15, 23, 42, .12); padding: .65rem 0; }
+html[lang="ar"] body.homepage-page #main :is(.site-locale-section, #money-story, .lt-researchPanel, .lt-faqSection) bdi { white-space: nowrap; }
+html[lang="ar"] body.homepage-page #main #money-story { padding: 0 !important; min-height: 0 !important; height: auto !important; margin: .5rem auto 1rem !important; }
+html[lang="ar"] body.homepage-page #main #money-story .homepage-balance-example__card { width: 100%; max-width: 620px; margin-inline: auto; }
+html[lang="ar"] body.homepage-page #main #money-story :is(.homepage-balance-example__period, .homepage-balance-example__person, .homepage-balance-example__totals) { font-size: 16px !important; line-height: 1.8; }
+html[lang="ar"] body.homepage-page #main .homepage-iphone-handoff .iphone-handoff__fallback { display: inline-block; }
+html[lang="ar"] body.homepage-page #main .homepage-iphone-handoff :is(h2, p) { text-align: start; }
+html[lang="ar"] body.homepage-page #main .homepage-iphone-handoff h2 { font-size: 18px; line-height: 1.6; }
+html[lang="ar"] body.homepage-page #main .homepage-iphone-handoff p { font-size: 14px; line-height: 1.6; }
+html[lang="ar"] body.homepage-page #main .lt-definitionPanel { text-align: start !important; align-items: flex-start; }
+html[lang="ar"] body.homepage-page #main .lt-definitionPanel .lt-appStoreBtn { align-self: flex-start; justify-self: start; margin-inline-start: 0 !important; margin-inline-end: auto !important; }
+html[lang="ar"] body.homepage-page #main .lt-heroCtas:has(> #homepage-primary-download[hidden]) { min-height: 0; margin: 0; }
+@media (min-width: 768px) and (hover: hover) and (pointer: fine) and (scripting: enabled) {
+  html[lang="ar"] body.homepage-page #main .ar-home-opening .lt-hero { grid-template-columns: minmax(0, 1fr) 240px; gap: 1.5rem; }
+  html[lang="ar"] body.homepage-page #main .ar-home-opening .lt-heroCtas { position: absolute; inset-inline-end: 0; top: 0; width: 240px; margin: 0; justify-content: center; }
+  html[lang="ar"] body.homepage-page #main .lt-hero:has(.iphone-handoff__qr[hidden]) .lt-heroCtas,
+  html[lang="ar"] body.homepage-page #main .lt-hero:has(> .homepage-iphone-handoff:not([hidden])):has(#homepage-primary-download:not([hidden]):focus) .lt-heroCtas { position: static; width: auto; justify-content: flex-start; margin: .7rem 0; }
+}
+@media (max-width: 980px) {
+  html[lang="ar"] body.homepage-page #main > .ar-home-opening { padding-top: 4.5rem !important; margin-top: 0 !important; }
+}
+html[lang="ar"] body.homepage-page #main > .ar-home-opening { max-width: 1040px; margin-top: 0 !important; padding-top: 1rem !important; }
+html[lang="ar"] body.homepage-page #main .ar-home-opening .lt-heroCopy { align-self: start; }
+html[lang="ar"] body.homepage-page #main .ar-home-opening .lt-hero header.major { width: 100% !important; max-width: none !important; }
+html[lang="ar"] body.homepage-page #main #money-story :is(.homepage-balance-example__period, .homepage-balance-example__amount, .homepage-balance-example__person, .homepage-balance-example__totals) { margin-block: 8px !important; }
+html[lang="ar"] body.homepage-page #main #money-story .homepage-balance-example__amount { font-size: clamp(42px, 12vw, 64px) !important; line-height: 1.12 !important; }
+html[lang="ar"] body.homepage-page #main .homepage-iphone-handoff h2 { font-size: 18px !important; line-height: 1.6 !important; }
+html[lang="ar"] body.homepage-page #main .homepage-iphone-handoff .iphone-handoff__fallback bdi { white-space: nowrap; }
+html[lang="ar"] body.homepage-page #main .homepage-iphone-handoff:not([hidden]) { padding: .9rem; align-self: start; }
+@media (min-width: 768px) {
+  html[lang="ar"] body.homepage-page #main .ar-home-opening .lt-hero > .homepage-iphone-handoff:not([hidden]) { grid-column: 2; grid-row: 1; }
+}
+@media (max-width: 980px) {
+  html[lang="ar"] body.homepage-page #main > .ar-home-opening { padding-top: 3rem !important; }
+}
+@media (max-width: 736px) {
+  html[lang="ar"] body.homepage-page #main .ar-home-opening .lt-hero { margin-inline: auto !important; }
+}
+@media (min-width: 981px) {
+  html[lang="ar"] body.homepage-page #main > .ar-home-opening { width: min(1040px, calc(100% - 6.75rem)) !important; max-width: 1040px !important; margin-inline: auto !important; }
+  html[lang="ar"] body.homepage-page #main .ar-home-opening .lt-hero { width: 100% !important; max-width: 100% !important; }
+}
+@media (min-width: 768px) and (max-width: 980px) and (hover: hover) and (pointer: fine) and (scripting: enabled) {
+  html[lang="ar"] body.homepage-page #main .ar-home-opening .lt-hero { min-height: 425px !important; }
+}

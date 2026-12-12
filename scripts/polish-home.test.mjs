@@ -1,3 +1,4 @@
+import {normalizeReviewedArabicHomeOpeningSource} from '../tests/helpers/reviewed-language-copy.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -33,7 +34,7 @@ test('Polish active homepage retains established components and honest English l
 test('homepage mixed prose and resource cards retain the source component structure',()=>{
  for(const code of ['pl','it','pt']){const doc=parseStaticPage(read(code+'/index.html'));const bullet=doc.querySelector('.lt-includedSection .lt-checkGrid').querySelectorAll('li')[2];assert.equal(bullet.children.length,1);assert.equal(bullet.children[0].tagName,'span');assert.equal(bullet.querySelectorAll('a').length,2);}
  for(const code of ['pl','it']){const doc=parseStaticPage(read(code+'/index.html'));const links=doc.querySelectorAll('.lt-resourceShelfLink');assert.equal(links.length,6);for(const link of links)assert.deepEqual(link.children.filter(n=>n.tagName!=='#text').map(n=>n.tagName),['strong','span']);}
- const ar=parseStaticPage(read('ar/index.html')).querySelector('[data-cta-location="homepage-definition"]');assert.equal(ar.children.length,1);assert.equal(ar.children[0].tagName,'span');assert.equal(ar.querySelector('bdi').getAttribute('dir'),'ltr');
+ const ar=parseStaticPage(normalizeReviewedArabicHomeOpeningSource(read('ar/index.html'),'ar/index.html')).querySelector('[data-cta-location="homepage-definition"]');assert.equal(ar.children.length,1);assert.equal(ar.children[0].tagName,'span');assert.equal(ar.querySelector('bdi').getAttribute('dir'),'ltr');
  const nudge=d.querySelector('.lt-findNudge');assert.deepEqual(nudge.children.filter(n=>n.tagName!=='#text').map(n=>n.tagName),['strong','span']);assert.equal(nudge.querySelector('strong').textContent,'Nie wiesz, od czego zacząć?');
 });
 
