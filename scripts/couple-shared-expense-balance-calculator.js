@@ -19,8 +19,8 @@
 
   const state = {
     currency: "$",
-    partner1: "You",
-    partner2: "Alex",
+    partner1: "",
+    partner2: "",
     startingDirection: "none",
     startingAmount: "",
     method: "equal",
@@ -36,6 +36,8 @@
 
   const els = {};
   let baselineSnapshot = "";
+  let loadedExample = "";
+  let exampleEdited = false;
   let outputRevision = 0;
   let copyOperation = 0;
   const copyState = {};
@@ -100,7 +102,7 @@
   }
 
   function getName(key) {
-    return key === "p1" ? cleanName(state.partner1, "You") : cleanName(state.partner2, "Alex");
+    return key === "p1" ? cleanName(state.partner1, "Partner 1") : cleanName(state.partner2, "Partner 2");
   }
 
   function subjectName(key) {
@@ -360,6 +362,9 @@
   }
 
   function renderMethodPanels() {
+    const splitSummary=document.querySelector("[data-split-summary]");
+    if(splitSummary){let split=getSuggestedSplitText();if(state.method==="custom" && !split && getPercentSplit(state.customP1,state.customP2).valid)split=`${getName("p1")} ${state.customP1}% / ${getName("p2")} ${state.customP2}%`;splitSummary.textContent="Split: "+getActiveSplitLabel()+(split ? " · "+split : "")+" · Change";}
+
     document.querySelectorAll("[data-method-panel]").forEach(panel=>{panel.hidden=panel.getAttribute("data-method-panel")!==state.method;});
     const usage=ruleUsage(),custom=getPercentSplit(state.customP1,state.customP2),income=getIncomeSplit();
     els.customValidation.textContent=state.method==="custom" ? !usage.custom ? "This default is not used by the current expense rows." : custom.valid ? "" : custom.message : "";
@@ -370,6 +375,7 @@
   }
 
   function renderStartingLabels() {
+    ["p1","p2"].forEach((key,index)=>{const number=index+1;const share=document.querySelector(`[for="cb-custom-p${number}"]`),income=document.querySelector(`[for="cb-income-p${number}"]`);if(share)share.textContent=possessiveName(key)+" share %";if(income)income.textContent=possessiveName(key)+" monthly income";});
     const p1Label=document.querySelector('[data-starting-label="p1-covered"]'),p2Label=document.querySelector('[data-starting-label="p2-covered"]');
     if (p1Label) p1Label.textContent=`${getName("p1")} ${getName("p1").toLowerCase()==="you" ? "have" : "has"} an existing credit`;
     if (p2Label) p2Label.textContent=`${getName("p2")} ${getName("p2").toLowerCase()==="you" ? "have" : "has"} an existing credit`;
@@ -441,16 +447,8 @@
         </div>
         <div class="cb-expenseFields">
           <div class="cb-rowField">
-            <label for="cb-expense-date-${id}">Date <span class="sr-only">(optional)</span></label>
-            <input id="cb-expense-date-${id}" class="cb-input" type="date" data-field="date" aria-describedby="cb-expense-validation-${id}" value="${escapeHtml(expense.date)}" />
-          </div>
-          <div class="cb-rowField">
-            <label for="cb-expense-description-${id}">Description</label>
-            <input id="cb-expense-description-${id}" class="cb-input" type="text" maxlength="80" data-field="description" value="${escapeHtml(expense.description)}" placeholder="Groceries, rent, utilities, dinner..." />
-          </div>
-          <div class="cb-rowField">
             <label for="cb-expense-amount-${id}">Amount</label>
-            <input id="cb-expense-amount-${id}" class="cb-input" type="text" inputmode="decimal" data-field="amount" value="${escapeHtml(expense.amount)}" aria-describedby="cb-expense-validation-${id}" />
+            <input id="cb-expense-amount-${id}" class="cb-input" type="text" inputmode="decimal" data-field="amount" placeholder="12.50" value="${escapeHtml(expense.amount)}" aria-describedby="cb-expense-validation-${id}" />
           </div>
           <div class="cb-rowField">
             <label for="cb-expense-paid-${id}">Paid by</label>
@@ -458,6 +456,14 @@
               <option value="p1"${expense.paidBy === "p1" ? " selected" : ""}>${escapeHtml(getName("p1"))}</option>
               <option value="p2"${expense.paidBy === "p2" ? " selected" : ""}>${escapeHtml(getName("p2"))}</option>
             </select>
+          </div>
+          <div class="cb-rowField">
+            <label for="cb-expense-date-${id}">Date <span class="sr-only">(optional)</span></label>
+            <input id="cb-expense-date-${id}" class="cb-input" type="date" data-field="date" aria-describedby="cb-expense-validation-${id}" value="${escapeHtml(expense.date)}" />
+          </div>
+          <div class="cb-rowField">
+            <label for="cb-expense-description-${id}">Description</label>
+            <input id="cb-expense-description-${id}" class="cb-input" type="text" maxlength="80" data-field="description" value="${escapeHtml(expense.description)}" placeholder="Groceries, rent, utilities, dinner..." />
           </div>
           <div class="cb-rowField">
             <label for="cb-expense-category-${id}">Category</label>
@@ -604,7 +610,7 @@
     [els.incomeP1,els.incomeP2].forEach(input=>input.setAttribute("aria-describedby",els.incomeValidation.id));
     els.startingAmount.setAttribute("aria-describedby","cb-starting-validation");
     if(els.nameValidation) els.partner2.setAttribute("aria-describedby",els.nameValidation.id);
-    result.errors.forEach(error=>errorControls(error).forEach(input=>{if(input) input.setAttribute("aria-invalid","true");}));
+    result.errors.forEach(error=>errorControls(error).forEach(input=>{if(input){input.setAttribute("aria-invalid","true");openControlDetails(input);}}));
   }
 
   function renderResultCard(result) {
@@ -689,6 +695,13 @@
   function buildSummaryText(result) {
     if(!result.valid || !result.hasData)return "";
     const paidOnly=state.method==="paid-only",splitMethod=getActiveSplitLabel();
+    const simpleSharedExpenses=state.method!=="category" && state.expenses.every(expense=>!expenseHasInput(expense) || (expense.included==="both" && expense.overrideMode==="default"));
+    if(state.summaryTone==="simple" && simpleSharedExpenses && !paidOnly && result.balanceP1!==0 && result.validExpenses>0 && !result.startingBalance && !result.transferOnly){
+      const lines=[`${directionText(result.balanceP1)} to settle up.`,`Shared expenses: ${formatMoney(result.totalExpenses)}`,`Split: ${splitMethod}`];
+      const split=getSuggestedSplitText();if(split)lines.push(split.replace(/\.$/,""));
+      if(result.validTransfers)state.transfers.filter(transfer=>transferHasInput(transfer) && !getTransferErrors(transfer).length).forEach(transfer=>lines.push(`${subjectName(transfer.from)} already sent ${objectName(transfer.to)} ${formatMoney(parseAmountToCents(transfer.amount))}`));
+      return lines.join("\n");
+    }
     let opening;
     if(paidOnly) opening=result.balanceP1===0 ? "We paid the same amount in the expenses entered." : `${subjectName(result.balanceP1>0 ? "p1" : "p2")} paid ${formatMoney(result.balanceP1)} more in the expenses entered.`;
     else if(result.balanceP1===0) opening="The entered amounts leave a zero shared balance.";
@@ -722,6 +735,9 @@
   function renderAll() {
     outputRevision+=1;resetCopyState();
     const result=calculate();
+    const exampleStatus=document.querySelector("[data-example-status]"),exampleWrap=document.querySelector("[data-example-status-wrap]");
+    if(exampleWrap)exampleWrap.hidden=!loadedExample;
+    if(exampleStatus)exampleStatus.textContent=loadedExample ? (exampleEdited ? "Editing the example. Clear all to start your own balance." : loadedExample==="equal" ? "Loaded $16 example: Mia and Alex’s expenses and actual $30 transfer." : "Loaded income example: Mia and Alex.") : "";
     renderStartingLabels();renderStartingAmount(result);renderMethodPanels();renderRowValidations(result);renderResultCard(result);renderBreakdown(result);renderCopyPreview(result);
     [["expense",MAX_EXPENSES,state.expenses.length],["transfer",MAX_TRANSFERS,state.transfers.length]].forEach(([kind,max,count])=>{
       document.querySelectorAll(`[data-action="add-${kind}"]`).forEach(button=>{button.disabled=count>=max;button.setAttribute("aria-disabled",button.disabled ? "true" : "false");});
@@ -759,10 +775,12 @@
   }
 
   function setStarterState() {
+    loadedExample="";
+    exampleEdited=false;
 
     state.currency = "$";
-    state.partner1 = "You";
-    state.partner2 = "Alex";
+    state.partner1 = "";
+    state.partner2 = "";
     state.startingDirection = "none";
     state.startingAmount = "";
     state.method = "equal";
@@ -779,6 +797,7 @@
 
   function loadExample() {
     setStarterState();
+    loadedExample="equal";
     state.currency = "$";
     state.partner1 = "Mia";
     state.partner2 = "Alex";
@@ -802,8 +821,9 @@
 
   function loadIncomeExample() {
     setStarterState();
+    loadedExample="income";
     state.currency = "$";
-    state.partner1 = "You";
+    state.partner1 = "Mia";
     state.partner2 = "Alex";
     state.startingDirection = "none";
     state.startingAmount = "";
@@ -819,23 +839,30 @@
     state.transfers = [];
     syncSetupInputs();
     renderEverything();
+    const splitDetails=document.querySelector(".cb-splitDetails");if(splitDetails)splitDetails.setAttribute("open","");
     baselineSnapshot=snapshot();
   }
 
   function addExpense() {
     if (state.expenses.length >= MAX_EXPENSES) return;
+    if(loadedExample)exampleEdited=true;
 
     state.expenses.push(createExpense());
     renderExpenses();
     renderAll();
+    const row=els.expenseList.querySelector(`[data-expense-id="${state.expenses[state.expenses.length-1].id}"]`);
+    focusAndReveal(row && row.querySelector("[data-field='amount']"));
   }
 
   function addTransfer() {
     if (state.transfers.length >= MAX_TRANSFERS) return;
+    if(loadedExample)exampleEdited=true;
 
     state.transfers.push(createTransfer());
     renderTransfers();
     renderAll();
+    const row=els.transferList.querySelector(`[data-transfer-id="${state.transfers[state.transfers.length-1].id}"]`);
+    focusAndReveal(row && row.querySelector("[data-transfer-field='amount']"));
   }
 
   function snapshot() {
@@ -851,14 +878,38 @@
     try {element.focus({preventScroll:true});}catch(error){element.focus();}
   }
 
+  function openControlDetails(control) {
+    let parent=control.parentNode;
+    while(parent){if(parent.tagName && parent.tagName.toLowerCase()==="details")parent.setAttribute("open","");parent=parent.parentNode;}
+  }
+
+  function seeBalance() {
+    const result=renderAll();
+    if(!result.valid){focusFirstError(result);return;}
+    const results=document.querySelector("#balance-result");
+    if(!results)return;
+    focusSafely(results);
+    const reducedMotion=window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    results.scrollIntoView({behavior:reducedMotion ? "auto" : "smooth",block:"start"});
+  }
+
+  function focusAndReveal(control) {
+    if(!control)return;
+    openControlDetails(control);
+    focusSafely(control);
+    const reducedMotion=window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    control.scrollIntoView({behavior:reducedMotion ? "auto" : "smooth",block:"center"});
+  }
+
   function focusFirstError(result) {
     const controls=result.errors[0] ? errorControls(result.errors[0]) : [];
-    focusSafely(controls.find(Boolean));
+    focusAndReveal(controls.find(Boolean));
   }
 
   function removeExpense(id) {
     const expense=state.expenses.find(expense=>expense.id===id);
     if(expense && expenseHasInput(expense) && !window.confirm("Remove this expense? This cannot be undone."))return;
+    if(loadedExample)exampleEdited=true;
     state.expenses=state.expenses.filter(expense=>expense.id!==id);
     renderExpenses();renderAll();focusSafely(document.querySelector("[data-action='add-expense']"));
   }
@@ -866,23 +917,28 @@
   function removeTransfer(id) {
     const transfer=state.transfers.find(transfer=>transfer.id===id);
     if(transfer && transferHasInput(transfer) && !window.confirm("Remove this transfer? This cannot be undone."))return;
+    if(loadedExample)exampleEdited=true;
     state.transfers=state.transfers.filter(transfer=>transfer.id!==id);
     renderTransfers();renderAll();focusSafely(document.querySelector("[data-action='add-transfer']"));
   }
 
   function clearExpenses() {
     if(state.expenses.some(expenseHasInput) && !window.confirm("Clear all expense entries? Other settings and transfers will be kept."))return;
+    if(loadedExample)exampleEdited=true;
     state.expenses=[];renderExpenses();renderAll();
   }
 
   function clearTransfers() {
     if(state.transfers.some(transferHasInput) && !window.confirm("Clear all transfer entries? Expenses and other settings will be kept."))return;
+    if(loadedExample)exampleEdited=true;
     state.transfers=[];renderTransfers();renderAll();
   }
 
   function clearAll() {
     if(!confirmReplacement("Clear all current calculator entries and settings? This cannot be undone."))return;
     setStarterState();syncSetupInputs();renderEverything();baselineSnapshot=snapshot();
+    document.querySelectorAll(".cb-optionsBar details").forEach(details=>details.removeAttribute("open"));
+    focusAndReveal(els.expenseList.querySelector("[data-field='amount']"));
   }
 
   function resetCopyState() {
@@ -949,6 +1005,7 @@
   }
 
   function handleSetupInput(event) {
+    if(loadedExample)exampleEdited=true;
     const target = event.target;
     if (target === els.currency) state.currency = sanitizeCurrency(target.value);
     if (target === els.partner1) state.partner1 = target.value;
@@ -968,11 +1025,13 @@
   }
 
   function handleStartingDirection(event) {
+    if(loadedExample)exampleEdited=true;
     state.startingDirection = event.target.value;
     renderAll();
   }
 
   function handleMethodChange(event) {
+    if(loadedExample)exampleEdited=true;
     state.method = event.target.value;
     renderExpenses();
     renderAll();
@@ -984,6 +1043,7 @@
   }
 
   function handleExpenseInput(event) {
+    if(loadedExample)exampleEdited=true;
     const row = event.target.closest("[data-expense-id]");
     if (!row) return;
     const expense = state.expenses.find((item) => item.id === row.getAttribute("data-expense-id"));
@@ -1004,6 +1064,7 @@
   }
 
   function handleTransferInput(event) {
+    if(loadedExample)exampleEdited=true;
     const row = event.target.closest("[data-transfer-id]");
     if (!row) return;
     const transfer = state.transfers.find((item) => item.id === row.getAttribute("data-transfer-id"));
@@ -1018,6 +1079,7 @@
   }
 
   function handleCategoryRuleInput(event) {
+    if(loadedExample)exampleEdited=true;
     const row = event.target.closest("[data-category-id]");
     if (!row) return;
     const categoryId = row.getAttribute("data-category-id");
@@ -1070,6 +1132,7 @@
       const transferRow = button.closest("[data-transfer-id]");
 
       if (action === "add-expense") addExpense();
+      if (action === "see-balance") seeBalance();
       if (action === "add-transfer") addTransfer();
       if (action === "remove-expense" && expenseRow) removeExpense(expenseRow.getAttribute("data-expense-id"));
       if (action === "remove-transfer" && transferRow) removeTransfer(transferRow.getAttribute("data-transfer-id"));

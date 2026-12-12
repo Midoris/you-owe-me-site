@@ -36,7 +36,7 @@ test('couple calculator asset aliases admit only exact reviewed hashes and retai
 test('mutations within couple calculator and exact stock QR extension fragments and duplicate fragments remain observable to historical guards',()=>{
  for(const [file,pairs] of Object.entries(admissions)){
   const current=normalizeReviewedLoanSolutionEditorialSource(read(file),file),baseline=normalizeReviewedSeoSource(old(file),file);
-  for(const [now] of pairs){const middle=Math.floor(now.length/2);const changed=current.replace(now,now.slice(0,middle)+'\nUNREVIEWED CHANGE\n'+now.slice(middle));
+  for(const [now] of pairs){assert.equal(current.split(now).length,2,file+':mutation target');const middle=Math.floor(now.length/2);const changed=current.replace(now,now.slice(0,middle)+'\nUNREVIEWED CHANGE\n'+now.slice(middle));assert.notEqual(changed,current,file+':mutation applied');
    assert.notEqual(normalizeReviewedSeoSource(changed,file),baseline,file);
    if(file.endsWith("index.html")){assert.notEqual(normalizeReviewedKoreanMoneyOwedIntegration(changed),normalizeReviewedKoreanMoneyOwedIntegration(old(file)));assert.notEqual(normalizeReviewedKoreanMoneyOwedIntegration(current+now),normalizeReviewedKoreanMoneyOwedIntegration(old(file)));}
    assert.notEqual(normalizeReviewedSeoSource(current+now,file),baseline,file);

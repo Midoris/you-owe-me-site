@@ -1320,3 +1320,89 @@ html.couple-calc-editorial-document[lang="en"] body.couple-balance-page :is(.cb-
   outline: 3px solid rgba(53, 84, 40, 0.32) !important;
   outline-offset: 3px !important;
 }
+
+/* Couples calculator: useful entries first, optional setup in native disclosures. */
+html.couple-calc-editorial-document[lang="en"] body.couple-balance-page #main .cb-hero { padding: 24px; gap: 24px; margin-bottom: 16px; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); }
+html.couple-calc-editorial-document[lang="en"] body.couple-balance-page #main .cb-hero h1 { font-size: clamp(28px, 4vw, 44px); line-height: 1.1; margin: 0 0 12px; }
+html.couple-calc-editorial-document[lang="en"] body.couple-balance-page #main .cb-hero :is(header.major, p) { margin: 0; }
+html.couple-calc-editorial-document[lang="en"] body.couple-balance-page .cb-startActions { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 16px; margin-top: 8px; }
+html.couple-calc-editorial-document[lang="en"] body.couple-balance-page .cb-startActions :is(button, a) { width: auto; min-height: 44px; margin: 0; }
+html.couple-calc-editorial-document[lang="en"] body.couple-balance-page #main .cb-privacyNote { margin: 0 0 12px; font-size: 14px; line-height: 1.45; }
+html.couple-calc-editorial-document[lang="en"] body.couple-balance-page .cb-optionsBar { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+html.couple-calc-editorial-document[lang="en"] body.couple-balance-page .cb-optionsBar > .cb-details { min-width: 0; margin: 0; padding: 0 12px; }
+html.couple-calc-editorial-document[lang="en"] body.couple-balance-page .cb-optionsBar > .cb-details[open] { grid-column: 1 / -1; }
+html.couple-calc-editorial-document[lang="en"] body.couple-balance-page .cb-optionsBar > .cb-details > summary { min-height: 44px; padding: 10px 0; font-size: 14px; }
+html.couple-calc-editorial-document[lang="en"] body.couple-balance-page .cb-panelHeader { margin-bottom: 12px; }
+html.couple-calc-editorial-document[lang="en"] body.couple-balance-page .cb-panelHeader h3 { margin: 0; }
+html.couple-calc-editorial-document[lang="en"] body.couple-balance-page .cb-expenseFields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+html.couple-calc-editorial-document[lang="en"] body.couple-balance-page .cb-expenseFields > .cb-rowField:nth-child(4) { grid-column: 1 / -1; }
+html.couple-calc-editorial-document[lang="en"] body.couple-balance-page :is(.cb-input, .cb-select) { font-size: 16px; min-height: 44px; }
+html.couple-calc-editorial-document[lang="en"] body.couple-balance-page .cb-expenseActions { margin-top: 12px; }
+html.couple-calc-editorial-document[lang="en"] body.couple-balance-page .cb-expenseActions :is(button, a) { min-height: 44px; width: auto; }
+html.couple-calc-editorial-document[lang="en"] body.couple-balance-page .cb-breakdownDetails { margin: 0; padding: 0 16px; }
+html.couple-calc-editorial-document[lang="en"] body.couple-balance-page .cb-results .cb-summaryGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+html.couple-calc-editorial-document[lang="en"] body.couple-balance-page .cb-continuationLinks { grid-column: 1 / -1; }
+html.couple-calc-editorial-document[lang="en"] body.couple-balance-page #main .cb-continuationLinks p { margin: 0 0 8px; }
+html.couple-calc-editorial-document[lang="en"] body.couple-balance-page #main .cb-editorial-product-copy .lt-ctaRow { margin: 16px 0; }
+html.couple-calc-editorial-document[lang="en"] body.couple-balance-page #worked-example .cb-exampleTable { width: 100%; min-width: 0; table-layout: fixed; }
+html.couple-calc-editorial-document[lang="en"] body.couple-balance-page #main #worked-example .cb-exampleTable :is(th, td) { padding: 10px 6px; font-size: 14px; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; text-transform: none; letter-spacing: 0; overflow-wrap: normal; }
+html.couple-calc-editorial-document[lang="en"] body.couple-balance-page #worked-example .cb-exampleTable :is(th, td):first-child { width: 42%; }
+html.couple-calc-editorial-document[lang="en"] body.couple-balance-page #worked-example .cb-exampleTable td:last-child { white-space: nowrap; }
+html.couple-calc-editorial-document[lang="en"] body.couple-balance-page :is(#balance-result, #transfers-title, #worked-example) { scroll-margin-top: 4.5rem; }
+html.couple-calc-editorial-document[lang="en"] body.couple-balance-page #balance-result:focus { outline: 3px solid rgba(53, 84, 40, .32); outline-offset: 8px; border-radius: 20px; }
+@media (max-width: 980px) {
+  html.couple-calc-editorial-document[lang="en"] body.couple-balance-page #main .cb-hero { grid-template-columns: minmax(0, 1fr); padding: 20px 16px; gap: 12px; }
+  html.couple-calc-editorial-document[lang="en"] body.couple-balance-page #main .cb-heroExample p { font-size: 14px; line-height: 1.5; }
+}
+@media (max-width: 600px) {
+  html.couple-calc-editorial-document[lang="en"] body.couple-balance-page .cb-expenseFields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  html.couple-calc-editorial-document[lang="en"] body.couple-balance-page .cb-expenseFields > .cb-rowField:nth-child(n+3) { grid-column: 1 / -1; }
+}
+html.couple-calc-editorial-document[lang="en"] body.couple-balance-page :is(.cb-shell, .cb-editorial-workspace, .cb-workspace, .cb-editor) { gap: 8px; }
+html.couple-calc-editorial-document[lang="en"] body.couple-balance-page .cb-shell { padding: 16px; }
+html.couple-calc-editorial-document[lang="en"] body.couple-balance-page .cb-expenseList { margin-top: 0; }
+html.couple-calc-editorial-document[lang="en"] body.couple-balance-page .cb-rowTop { margin-bottom: 8px; }
+html.couple-calc-editorial-document[lang="en"] body.couple-balance-page .cb-exampleStatus { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+html.couple-calc-editorial-document[lang="en"] body.couple-balance-page #main .cb-exampleStatus p { flex: 1 1 180px; margin: 0; }
+html.couple-calc-editorial-document[lang="en"] body.couple-balance-page .cb-toneSelector { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+html.couple-calc-editorial-document[lang="en"] body.couple-balance-page .cb-toneSelector .cb-radioCard { min-width: 0; padding: 6px; gap: 4px; }
+html.couple-calc-editorial-document[lang="en"] body.couple-balance-page .cb-toneSelector .cb-radioCard span { font-size: 14px; min-height: 44px; display: flex; align-items: center; }
+html.couple-calc-editorial-document[lang="en"] body.couple-balance-page #main .cb-continuationLinks a { display: inline; min-height: 0; padding: 0; border: 0; text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 736px) {
+  html.couple-calc-editorial-document[lang="en"] body.couple-balance-page .cb-rowTop { flex-direction: row; align-items: center; }
+  html.couple-calc-editorial-document[lang="en"] body.couple-balance-page .cb-rowTop .cb-typePill { display: none; }
+  html.couple-calc-editorial-document[lang="en"] body.couple-balance-page .cb-rowCard { padding: 12px; }
+  html.couple-calc-editorial-document[lang="en"] body.couple-balance-page .cb-shell { padding: 12px; }
+  html.couple-calc-editorial-document[lang="en"] body.couple-balance-page #main .cb-hero { padding: 16px; }
+}
+html.couple-calc-editorial-document[lang="en"] body.couple-balance-page .cb-rowTop .cb-removeButton { width: auto; min-width: 0; min-height: 44px; flex: 0 0 auto; padding-inline: 10px; }
+html.couple-calc-editorial-document[lang="en"] body.couple-balance-page .cb-rowTop .cb-rowTitle { min-width: 0; flex: 1 1 auto; }
+html.couple-calc-editorial-document[lang="en"] body.couple-balance-page .cb-rowTitle h4 { white-space: nowrap; }
+html.couple-calc-editorial-document[lang="en"] body.couple-balance-page .cb-toneSelector .cb-radioCard span { justify-content: center; text-align: center; padding-inline: 4px; }
+@media (max-width: 380px) {
+  html.couple-calc-editorial-document[lang="en"] body.couple-balance-page .cb-expenseFields { grid-template-columns: minmax(0, 1fr); }
+  html.couple-calc-editorial-document[lang="en"] body.couple-balance-page .cb-toneSelector .cb-radioCard { padding-inline: 0; }
+  html.couple-calc-editorial-document[lang="en"] body.couple-balance-page .cb-toneSelector .cb-radioCard span { padding-inline: 2px; font-size: 14px; }
+}
+/* Reserve only the initial empty row host; rendering or clearing removes :empty. */
+@media (scripting: enabled) {
+  html.couple-calc-editorial-document[lang="en"] body.couple-balance-page [data-expense-list]:empty { min-height: 548px; }
+}
+@media (scripting: enabled) and (max-width: 380px) {
+  html.couple-calc-editorial-document[lang="en"] body.couple-balance-page [data-expense-list]:empty { min-height: 633px; }
+}
+@media (scripting: enabled) and (min-width: 737px) and (max-width: 1024px) {
+  html.couple-calc-editorial-document[lang="en"] body.couple-balance-page [data-expense-list]:empty { min-height: 554px; }
+}
+@media (scripting: enabled) and (min-width: 1025px) {
+  html.couple-calc-editorial-document[lang="en"] body.couple-balance-page [data-expense-list]:empty { min-height: 565px; }
+}
+html.couple-calc-editorial-document[lang="en"] body.couple-balance-page .cb-calculator select.cb-select {
+  -webkit-appearance: auto;
+  appearance: auto;
+  padding-inline-start: 8px !important;
+  padding-inline-end: 24px !important;
+}
+@media (min-width: 381px) and (max-width: 600px) {
+  html.couple-calc-editorial-document[lang="en"] body.couple-balance-page .cb-expenseFields { grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); }
+}

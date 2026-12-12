@@ -4,12 +4,12 @@ import {readFileSync} from 'node:fs';
 import {execFileSync} from 'node:child_process';
 import {parseStaticPage} from '../tests/helpers/static-dom.mjs';
 import {assertExactReviewedInverses} from '../tests/helpers/exact-reviewed-inverses.mjs';
-import {normalizeReviewedPaymentPlanOpeningSource,normalizeReviewedSeoSource} from '../tests/helpers/reviewed-language-copy.mjs';
+import {normalizeReviewedCoupleCalculatorOpeningSource,normalizeReviewedPaymentPlanOpeningSource,normalizeReviewedSeoSource} from '../tests/helpers/reviewed-language-copy.mjs';
 const base='23e265f7dc699b6f5c1eb132d9776bc452535db8',file='tools/payment-plan-calculator/index.html',cssFile='styles/payment-plan-calculator.css',jsFile='scripts/payment-plan-calculator.js';
 const read=f=>readFileSync(new URL('../'+f,import.meta.url),'utf8'),old=f=>execFileSync('git',['show',base+':'+f],{encoding:'utf8',maxBuffer:10*1024*1024}),html=read(file),prior=old(file),doc=parseStaticPage(html),before=parseStaticPage(prior),attrs=n=>{assert.ok(n);return Object.fromEntries(n.attributes);},text=n=>{assert.ok(n);return n.textContent.trim().replace(/\s+/g,' ');};
 const serialize=n=>({tag:n.tagName,attrs:attrs(n),text:n._text,children:n.children.map(serialize)});
 
-test('payment-plan opening exact inverses preserve all original bytes and historical mutation guarantees',()=>assertExactReviewedInverses({files:[file,cssFile,jsFile,'content/content-registry.mjs','sitemap.xml'],admissions:JSON.parse(read('tests/fixtures/payment-plan-opening-reviewed-admissions.json')),readSource:read,readBase:old,normalize:normalizeReviewedPaymentPlanOpeningSource,normalizeAll:normalizeReviewedSeoSource}));
+test('payment-plan opening exact inverses preserve all original bytes and historical mutation guarantees',()=>assertExactReviewedInverses({files:[file,cssFile,jsFile,'content/content-registry.mjs','sitemap.xml'],admissions:JSON.parse(read('tests/fixtures/payment-plan-opening-reviewed-admissions.json')),readSource:read,readBase:old,prepareCurrent:normalizeReviewedCoupleCalculatorOpeningSource,normalize:normalizeReviewedPaymentPlanOpeningSource,normalizeAll:normalizeReviewedSeoSource}));
 
 test('payment-plan search identity, FAQ, no-JS example, importer, best-next-step and five static templates remain exact',()=>{
  for(const selector of ['title','h1'])assert.equal(text(doc.querySelector(selector)),text(before.querySelector(selector)));

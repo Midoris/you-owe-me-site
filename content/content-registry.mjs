@@ -2790,7 +2790,7 @@ export const contentRegistry = [
   },
   {
     url: "/tools/couple-shared-expense-balance-calculator/",
-    title: "Couple Shared Expense Balance Calculator",
+    title: "Shared Expense Calculator for Couples",
     pageType: "tool",
     cluster: "couples",
     primaryAudience: "Partners who share expenses and want to understand uneven spending without scorekeeping.",
@@ -2802,7 +2802,7 @@ export const contentRegistry = [
     relatedSolutions: ["/solutions/expense-tracker-for-couples/", "/solutions/shared-expense-tracker/"],
     appStoreCpp: "couples-relationship-spending",
     tags: ["couples", "partners", "shared-expenses", "expense-split", "running-balance", "income-split", "custom-split", "settle-up", "relationship-spending"],
-    updated: "2026-12-01",
+    updated: "2026-12-12",
     status: "live",
     priority: "high",
     primaryCta: "Calculate couple balance",
