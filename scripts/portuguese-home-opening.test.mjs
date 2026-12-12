@@ -4,7 +4,7 @@ import {readFileSync} from 'node:fs';
 import {execFileSync} from 'node:child_process';
 import {parseStaticPage} from '../tests/helpers/static-dom.mjs';
 import {assertExactReviewedInverses} from '../tests/helpers/exact-reviewed-inverses.mjs';
-import {normalizeReviewedPortugueseHomeOpeningSource,normalizeReviewedSeoSource} from '../tests/helpers/reviewed-language-copy.mjs';
+import {normalizeReviewedFrenchHomeOpeningSource,normalizeReviewedPortugueseHomeOpeningSource,normalizeReviewedSeoSource} from '../tests/helpers/reviewed-language-copy.mjs';
 import {renderLocaleHtml} from './sync-site-locales.mjs';
 import {siteLocales,portuguesePages,localizedRegistryEntries} from '../content/site-locales.mjs';
 import {contentRegistry} from '../content/content-registry.mjs';
@@ -13,7 +13,7 @@ const read=f=>readFileSync(new URL('../'+f,import.meta.url),'utf8'),old=f=>execF
 const html=read(file),prior=old(file),doc=parseStaticPage(html),before=parseStaticPage(prior),text=n=>{assert.ok(n);return n.textContent.replace(/\s+/g,' ').trim();},attrs=n=>{assert.ok(n);return Object.fromEntries(n.attributes);};
 const graph=h=>{const blocks=[...h.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)];assert.equal(blocks.length,1);return JSON.parse(blocks[0][1])['@graph'];};
 
-test('Portuguese home exact inverses restore four accepted sources with proper literal, mutation, duplicate, Buffer and path guarantees',()=>assertExactReviewedInverses({files:[file,cssFile,'content/site-locales.mjs','sitemap.xml'],admissions:JSON.parse(read('tests/fixtures/portuguese-home-opening-reviewed-admissions.json')),readSource:read,readBase:old,normalize:normalizeReviewedPortugueseHomeOpeningSource,normalizeAll:normalizeReviewedSeoSource}));
+test('Portuguese home exact inverses restore four accepted sources with proper literal, mutation, duplicate, Buffer and path guarantees',()=>assertExactReviewedInverses({files:[file,cssFile,'content/site-locales.mjs','sitemap.xml'],admissions:JSON.parse(read('tests/fixtures/portuguese-home-opening-reviewed-admissions.json')),readSource:read,readBase:old,normalize:normalizeReviewedPortugueseHomeOpeningSource,normalizeAll:normalizeReviewedSeoSource,prepareCurrent:normalizeReviewedFrenchHomeOpeningSource}));
 
 test('the actual authored opening contains the visible answer, example and continuation before the unchanged generated navigation',()=>{
  const main=doc.querySelector('#main'),opening=main.querySelector('.pt-home-opening'),article=main.querySelector('article.post.featured'),guides=main.querySelector('#pt-guides-title');assert.equal(opening.parentNode,main);assert.equal(article.parentNode,main);assert.equal(guides.parentNode,main);const index=n=>{const i=main.children.indexOf(n);assert.ok(i>=0);return i;};assert.ok(index(opening)<index(guides)&&index(guides)<index(article));assert.equal(text(guides),'Guias e ferramentas em português');
