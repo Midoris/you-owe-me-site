@@ -4,6 +4,7 @@ function readSeoAdmissions(change) {
   return JSON.parse(fs.readFileSync(new URL(`../fixtures/${change}-reviewed-admissions.json`, import.meta.url), "utf8"));
 }
 
+const frenchBorrowSmsAdmissions = readSeoAdmissions("french-borrow-sms");
 const loanTrackerSnapshotAdmissions = readSeoAdmissions("loan-tracker-snapshot");
 const roommateCalculatorStatesAdmissions = readSeoAdmissions("roommate-calculator-states");
 const firstRequestDinnerAdmissions = readSeoAdmissions("first-request-dinner");
@@ -64,6 +65,7 @@ const borrowEditorialAdmissions = readSeoAdmissions("borrow-editorial");
 const reminderEditorialAdmissions = readSeoAdmissions("reminder-editorial");
 const splitEditorialAdmissions = readSeoAdmissions("split-editorial");
 const seoAdmissions = [
+  frenchBorrowSmsAdmissions,
   loanTrackerSnapshotAdmissions,
   roommateCalculatorStatesAdmissions,
   firstRequestDinnerAdmissions,
@@ -269,8 +271,23 @@ export function normalizeReviewedReminderAcquisitionSource(source, file) {
   return text === original ? source : bytes ? Buffer.from(text) : text;
 }
 
+// Exact French worked SMS placement and current-intent copy behavior.
+export function normalizeReviewedFrenchBorrowSmsSource(source, file) {
+  const bytes = Buffer.isBuffer(source);
+  const original = bytes ? source.toString("utf8") : source;
+  let text = original;
+  for (const [current, previous] of frenchBorrowSmsAdmissions[file] || []) {
+    const offset = text.indexOf(current);
+    if (offset !== -1 && offset === text.lastIndexOf(current)) {
+      text = text.slice(0, offset) + previous + text.slice(offset + current.length);
+    }
+  }
+  return text === original ? source : bytes ? Buffer.from(text) : text;
+}
+
 // Exact English loan tracker draft guards and truthful snapshot feedback.
 export function normalizeReviewedLoanTrackerSnapshotSource(source, file) {
+  source = normalizeReviewedFrenchBorrowSmsSource(source, file);
   const bytes = Buffer.isBuffer(source);
   const original = bytes ? source.toString("utf8") : source;
   let text = original;

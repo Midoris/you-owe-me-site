@@ -1,3 +1,4 @@
+import {normalizeReviewedFrenchBorrowSmsSource} from '../tests/helpers/reviewed-language-copy.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
@@ -48,5 +49,5 @@ test('two official local badges retain exact links and proportions; owning dates
  const badges=doc.querySelectorAll('img').filter(n=>n.getAttribute('src')==='/images/shared/app-store/download-on-the-app-store-black.svg');assert.equal(badges.length,2);for(const image of badges){assert.equal(image.getAttribute('width'),'120');assert.equal(image.getAttribute('height'),'40');assert.ok(image.getAttribute('alt'));}assert.doesNotMatch(raw,/tools\.applemediaservices\.com\/api\/badges/);assert.equal(createHash('sha256').update(readFileSync(new URL('../images/shared/app-store/download-on-the-app-store-black.svg',import.meta.url))).digest('hex'),'a26fc5b38380272c92e9019a2eb8b45542a66814b3e2b203772db8904b9fb99f');
  assert.match(raw,/solution-detail\.css\?v=moneyowed20261212-1/);assert.equal(renderLocaleHtml(raw,'/solutions/app-to-track-money-owed/','en'),raw);assert.match(raw,/"dateModified": "2026-12-12"/);assert.match(raw,/<time datetime="2026-12-12">December 12, 2026<\/time>/);assert.match(read('sitemap.xml'),/<loc>https:\/\/you-owe-me.com\/solutions\/app-to-track-money-owed\/<\/loc>\s*<lastmod>2026-12-12<\/lastmod>/);
  const css=read('styles/solution-detail.css'),before=old('styles/solution-detail.css');assert.ok(css.startsWith(before));const added=css.slice(before.length).replace(/\/\*[\s\S]*?\*\//g,'');for(const rule of added.matchAll(/([^{}]+)\{([^{}]*)\}/g))assert.ok(rule[1].trim().startsWith('html.money-owed-editorial-document[lang="en"]'),rule[1]);
- for(const file of ['content/site-locales.mjs','scripts/iphone-handoff.mjs','scripts/analytics.js','scripts/loan-import-entry.mjs'])assert.equal(read(file),old(file));
+ for(const file of ['content/site-locales.mjs','scripts/iphone-handoff.mjs','scripts/analytics.js','scripts/loan-import-entry.mjs'])assert.equal(file==='content/site-locales.mjs'?normalizeReviewedFrenchBorrowSmsSource(read(file),file):read(file),old(file));
 });

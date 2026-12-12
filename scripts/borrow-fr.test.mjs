@@ -17,7 +17,8 @@ const read=path=>fs.readFileSync(new URL('../'+path,import.meta.url),'utf8');
 const page=read(route.slice(1)+'index.html');
 const controller=read('scripts/borrow-fr.js');
 const expected=JSON.parse(read('tests/fixtures/french-borrow-copy.json'));
-const records=[...expected.messages,{template:'fr_friend_borrow_record',tone:'clear',category:'record',payload:expected.record}];
+const example={template:'fr_friend_borrow_sms_example',tone:'respectful',category:'friend_borrow',payload:'Salut Hugo, est-ce que tu pourrais me prêter 120 € pour réparer mon vélo ? Je te propose de te rembourser 40 € le 15 de chacun des trois prochains mois. Si ce n’est pas possible pour toi, je comprends.'};
+const records=[...expected.messages,{template:'fr_friend_borrow_record',tone:'clear',category:'record',payload:expected.record},example];
 function runtime(options={}) {
  const env=pageRuntime(page,options);
  const remove=node=>{node.remove=()=>node.parentNode?.removeChild(node);return node;};
@@ -33,7 +34,7 @@ const buttonSelector=record=>`[data-copy-template="${record.template}"]`;
 test('French borrowing guide retains reviewed payloads, matching FAQ, official badge and admitted routing',()=>{
  const env=runtime();
  assert.equal(env.document.querySelectorAll('.template-card').length,8);
- assert.equal(env.document.querySelectorAll('[data-copy-template]').length,9);
+ assert.equal(env.document.querySelectorAll('[data-copy-template]').length,10);
  for(const record of records){
   const button=env.query(buttonSelector(record));
   assert.equal(button.closest('.borrow-fr-card').querySelector('.template-card__message').textContent.trim(),record.payload);
@@ -58,7 +59,7 @@ test('French borrowing guide retains reviewed payloads, matching FAQ, official b
  assert.equal(createHash('sha256').update(fs.readFileSync(new URL('../images/fr/iphone-handoff/app-store.png',import.meta.url))).digest('hex'),createHash('sha256').update(execFileSync('git',['show','7196090:images/fr/iphone-handoff/app-store.png'])).digest('hex'));
 });
 
-for(const scenario of ['api','fallback','manual','terminal','pending'])test(`all nine French controls preserve payload, status and event boundaries through ${scenario}`,async()=>{
+for(const scenario of ['api','fallback','manual','terminal','pending'])test(`all ten French controls preserve payload, status and event boundaries through ${scenario}`,async()=>{
  const env=runtime({clipboardFails:scenario!=='api'&&scenario!=='pending',fallbackFails:scenario==='manual'||scenario==='terminal'});
  if(scenario==='terminal')env.document.createRange=()=>{throw Error('Selection unavailable');};
  for(const record of records){
@@ -86,7 +87,7 @@ for(const scenario of ['api','fallback','manual','terminal','pending'])test(`all
    if(scenario==='manual'){assert.equal(env.window.getSelection().toString(),record.payload);assert.equal(button.textContent,expected.ui['Selected button label']);}
   }
   env.timers.at(-1)();
-  assert.equal(button.textContent,expected.ui[record.template==='fr_friend_borrow_record'?'Initial record label':'Initial message label']);
+  assert.equal(button.textContent,record.template==='fr_friend_borrow_sms_example'?'Copier l’exemple':expected.ui[record.template==='fr_friend_borrow_record'?'Initial record label':'Initial message label']);
  }
  assert.equal(env.document.querySelectorAll('textarea').length,0);
 });

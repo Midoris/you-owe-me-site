@@ -1,3 +1,4 @@
+import {normalizeReviewedFrenchBorrowSmsSource} from '../tests/helpers/reviewed-language-copy.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
@@ -41,7 +42,7 @@ test('raw unequal-shares FAQ matches visible instructions and changes only its a
 });
 
 test('workbook, CSV, builder, validations, copy runtime and all measurement hooks retain exact existing bytes',()=>{
- for(const file of ['downloads/roommate-expense-tracker-template.xlsx','downloads/roommate-expense-tracker-template.csv','scripts/build-roommate-expense-tracker-workbook.mjs','scripts/validate-roommate-expense-tracker-integration.mjs','scripts/roommate-expense-tracker-template.js','scripts/analytics.js','content/site-locales.mjs'])assert.deepEqual(readFileSync(new URL('../'+file,import.meta.url)),execFileSync('git',['show',base+':'+file],{maxBuffer:10*1024*1024}),file);
+ for(const file of ['downloads/roommate-expense-tracker-template.xlsx','downloads/roommate-expense-tracker-template.csv','scripts/build-roommate-expense-tracker-workbook.mjs','scripts/validate-roommate-expense-tracker-integration.mjs','scripts/roommate-expense-tracker-template.js','scripts/analytics.js','content/site-locales.mjs'])assert.deepEqual(normalizeReviewedFrenchBorrowSmsSource(readFileSync(new URL('../'+file,import.meta.url)),file),execFileSync('git',['show',base+':'+file],{maxBuffer:10*1024*1024}),file);
  assert.deepEqual(doc.querySelectorAll('script[src]').map(attrs),parent.querySelectorAll('script[src]').map(attrs));for(const hook of ['data-track-location','data-track-event','data-cta-location','data-step-analytics-id','data-copy-target','data-iphone-handoff','data-iphone-handoff-qr'])assert.deepEqual(doc.querySelectorAll('['+hook+']').map(attrs).map(n=>{const{src,...rest}=n;return rest;}),parent.querySelectorAll('['+hook+']').map(attrs).map(n=>{const{src,...rest}=n;return rest;}));
 });
 

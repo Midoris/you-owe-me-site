@@ -6,7 +6,7 @@ import {createHash} from 'node:crypto';
 import vm from 'node:vm';
 import test from 'node:test';
 import {parseStaticPage} from '../tests/helpers/static-dom.mjs';
-import {normalizeReviewedLoanTrackerSnapshotSource,normalizeReviewedSeoSource} from '../tests/helpers/reviewed-language-copy.mjs';
+import {normalizeReviewedFrenchBorrowSmsSource,normalizeReviewedLoanTrackerSnapshotSource,normalizeReviewedSeoSource} from '../tests/helpers/reviewed-language-copy.mjs';
 import {contentRegistry} from '../content/content-registry.mjs';
 const read=f=>readFileSync(new URL('../'+f,import.meta.url),'utf8'),baseCommit='dc800a65d63a9c19179b85a79a17c19ad881139a',old=f=>execFileSync('git',['show',baseCommit+':'+f],{encoding:'utf8'}),file='tools/personal-loan-payment-tracker/index.html',html=read(file),script=read('scripts/personal-loan-payment-tracker.js'),model=createRequire(import.meta.url)('./personal-loan-payment-tracker.js'),key=model.STORAGE_KEY;
 const base={perspective:'lent',personName:'Alex',loanName:'Synthetic loan',currency:'$',inProgress:false,startBalanceCents:10000,trackingStartDate:'2026-01-01',paidBeforeCents:0,planEnabled:false,regularPaymentCents:0,frequency:'monthly',firstDueDate:'',activities:[]};
@@ -57,7 +57,7 @@ const outputs=['#plpt-copy-summary','#plpt-save-tracker','#plpt-print','#plpt-ex
 test('loan snapshot exact inverses preserve historical parent bytes and detect mutations at every admitted fragment boundary',()=>{
  assert.deepEqual(Object.keys(admissions).sort(),[file,'styles/personal-loan-payment-tracker.css','scripts/personal-loan-payment-tracker.js','content/content-registry.mjs','sitemap.xml'].sort());
  for(const[f,pairs]of Object.entries(admissions)){
-  const current=read(f),parent=old(f);let restored=current;
+  const current=normalizeReviewedFrenchBorrowSmsSource(read(f),f),parent=old(f);let restored=current;
   for(const[now,before]of pairs){assert.ok(now.length>0);assert.notEqual(now,current);assert.equal(restored.split(now).length,2,f);restored=restored.replace(now,()=>before);}
   assert.equal(restored,parent,f);assert.equal(normalizeReviewedLoanTrackerSnapshotSource(current,f),parent,f);assert.equal(normalizeReviewedLoanTrackerSnapshotSource(parent,f),parent,f+': parent');assert.equal(normalizeReviewedLoanTrackerSnapshotSource(normalizeReviewedLoanTrackerSnapshotSource(current,f),f),parent,f+': twice');assert.equal(normalizeReviewedLoanTrackerSnapshotSource(Buffer.from(current),f).toString(),parent,f+': Buffer');assert.equal(normalizeReviewedLoanTrackerSnapshotSource(current,'unknown/'+f),current,f+': path');assert.equal(normalizeReviewedSeoSource(current,f),normalizeReviewedSeoSource(parent,f),f+': chain');
   for(const[now]of pairs){for(const pos of[0,Math.floor(now.length/2),now.length]){const changed=current.replace(now,()=>now.slice(0,pos)+'\nUNREVIEWED CHANGE\n'+now.slice(pos));assert.notEqual(normalizeReviewedLoanTrackerSnapshotSource(changed,f),parent,f);assert.notEqual(normalizeReviewedSeoSource(changed,f),normalizeReviewedSeoSource(parent,f),f);}assert.notEqual(normalizeReviewedLoanTrackerSnapshotSource(current+now,f),parent,f+': duplicate');}
@@ -66,7 +66,7 @@ test('loan snapshot exact inverses preserve historical parent bytes and detect m
 
 test('financial engine, date/history helpers, complete CSV serializer and v1 payload/reader/normalizer stay byte-exact',()=>{
  const before=old('scripts/personal-loan-payment-tracker.js');const section=(s,start,end)=>s.slice(s.indexOf(start),s.indexOf(end,s.indexOf(start)));assert.equal(section(script,'  function calculationError(','  function directionText('),section(before,'  function calculationError(','  function summaryText('));assert.equal(section(script,'  function csvValue(','  function canUseStorage(').replace('    if (!guardCompleteSnapshot()) return;\n',''),section(before,'  function csvValue(','  function canUseStorage('));assert.equal(section(script,'  function savedPayload(','  function syncFormFromState('),section(before,'  function savedPayload(','  function syncFormFromState('));assert.equal(model.STORAGE_VERSION,1);assert.equal(key,'uomi_personal_loan_payment_tracker_v1');assert.equal(section(script,'    var ongoing =','    setHidden(els.simpleNextStep,'),section(before,'    var ongoing =','    setHidden(els.simpleNextStep,'));
- for(const f of['scripts/loan-import-entry.mjs','scripts/loan-import.mjs','scripts/analytics.js','scripts/iphone-handoff.mjs','scripts/iphone-handoff-analytics-bridge.mjs','content/site-locales.mjs'])assert.equal(read(f),old(f),f);
+ for(const f of['scripts/loan-import-entry.mjs','scripts/loan-import.mjs','scripts/analytics.js','scripts/iphone-handoff.mjs','scripts/iphone-handoff-analytics-bridge.mjs','content/site-locales.mjs'])assert.equal(f==='content/site-locales.mjs'?normalizeReviewedFrenchBorrowSmsSource(read(f),f):read(f),old(f),f);
 });
 
 test('saved confirmation is invalidated by committed activity and draft edits, without autosave; restore gets the actual saved snapshot',()=>{

@@ -225,3 +225,171 @@ body.borrow-fr-page #main .borrow-fr-table-hint { font-size: .85rem; line-height
 body.borrow-fr-page .borrow-fr-app-jump .borrow-fr-brand,
 body.borrow-fr-page .borrow-fr-money,
 body.borrow-fr-page .borrow-fr-punctuation { white-space: nowrap; }
+
+/* French borrowing: one genuine example before the optional paths. */
+html[lang="fr"] body.borrow-fr-page .borrow-fr-hero {
+  align-items: start;
+  gap: .9rem 2rem;
+}
+html[lang="fr"] body.borrow-fr-page .borrow-fr-hero-copy {
+  grid-column: 1;
+  grid-row: 1;
+}
+html[lang="fr"] body.borrow-fr-page .borrow-fr-hero-followups {
+  grid-column: 1;
+  grid-row: 2;
+  min-width: 0;
+}
+html[lang="fr"] body.borrow-fr-page .borrow-fr-sms-example {
+  display: block;
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  padding: 1.2rem;
+}
+html[lang="fr"] body.borrow-fr-page #main .borrow-fr-sms-example h2 {
+  font-size: 1.15rem;
+  margin-bottom: .7rem;
+}
+html[lang="fr"] body.borrow-fr-page #main .borrow-fr-sms-example blockquote {
+  margin: 0 0 .8rem;
+  padding-left: .75rem;
+  line-height: 1.5;
+  overflow-wrap: normal;
+}
+html[lang="fr"] body.borrow-fr-page #main .borrow-fr-sms-example .copy-button {
+  width: min(13rem, 100%);
+  min-height: max(44px, calc(2.6em + 1rem));
+  padding: .5rem .8rem;
+  font-size: 16px;
+  line-height: 1.3;
+}
+html[lang="fr"] body.borrow-fr-page #main .borrow-fr-sms-example .borrow-fr-copy-status {
+  min-height: 2.8em;
+  margin-top: .45rem;
+  font-size: 14px;
+  line-height: 1.4;
+}
+html[lang="fr"] body.borrow-fr-page .borrow-fr-hero-followups .borrow-fr-actions {
+  margin-top: 0;
+  gap: .5rem 1rem;
+}
+html[lang="fr"] body.borrow-fr-page #main .borrow-fr-hero-followups .borrow-fr-actions a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: .4rem 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: #18212b;
+  text-decoration: underline;
+  text-underline-offset: .15em;
+  font-size: 14px;
+}
+html[lang="fr"] body.borrow-fr-page #main .borrow-fr-repayment-jump {
+  margin: .4rem 0 0;
+  font-size: 14px;
+  line-height: 1.45;
+}
+html[lang="fr"] body.borrow-fr-page #main .borrow-fr-repayment-jump a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  text-decoration: underline;
+  text-underline-offset: .15em;
+  border: 0;
+}
+html[lang="fr"] body.borrow-fr-page #main .borrow-fr-app-jump {
+  margin-top: .6rem;
+  font-size: 14px;
+  line-height: 1.45;
+}
+html[lang="fr"] body.borrow-fr-page #main .copy-button:focus-visible {
+  outline: 3px solid #355428;
+  outline-offset: 3px;
+}
+@media (max-width: 980px) {
+  html[lang="fr"] body.borrow-fr-page .borrow-fr-hero-copy,
+  html[lang="fr"] body.borrow-fr-page .borrow-fr-sms-example,
+  html[lang="fr"] body.borrow-fr-page .borrow-fr-hero-followups {
+    grid-column: 1;
+    grid-row: auto;
+  }
+}
+@media (max-width: 600px) {
+  html[lang="fr"] body.borrow-fr-page #main {
+    padding-top: .75rem;
+  }
+  html[lang="fr"] body.borrow-fr-page .site-french-disclosure {
+    margin-top: 0;
+    margin-bottom: .65rem;
+  }
+  html[lang="fr"] body.borrow-fr-page .borrow-fr-breadcrumb {
+    margin-bottom: .65rem;
+    font-size: 14px;
+  }
+  html[lang="fr"] body.borrow-fr-page .borrow-fr-hero {
+    padding: 1rem;
+    gap: .8rem;
+  }
+  html[lang="fr"] body.borrow-fr-page #main .borrow-fr-hero h1 {
+    font-size: clamp(1.7rem, 7.5vw, 2rem);
+    line-height: 1.1;
+    margin-bottom: .6rem;
+  }
+  html[lang="fr"] body.borrow-fr-page #main .borrow-fr-eyebrow {
+    margin-bottom: .4rem;
+  }
+  html[lang="fr"] body.borrow-fr-page #main .borrow-fr-lead {
+    margin-bottom: 0;
+    font-size: 16px;
+    line-height: 1.5;
+  }
+  html[lang="fr"] body.borrow-fr-page .borrow-fr-sms-example {
+    padding: .85rem;
+  }
+  html[lang="fr"] body.borrow-fr-page #exemple .borrow-fr-table-wrap table {
+    width: 100%;
+    min-width: 0;
+    table-layout: fixed;
+  }
+  html[lang="fr"] body.borrow-fr-page #main #exemple :is(th, td) {
+    padding: .6rem .4rem;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.45;
+    text-transform: none;
+    letter-spacing: normal;
+    overflow-wrap: anywhere;
+    word-break: normal;
+    hyphens: none;
+  }
+  html[lang="fr"] body.borrow-fr-page #exemple :is(th, td):first-child {
+    width: 30%;
+  }
+  html[lang="fr"] body.borrow-fr-page #exemple :is(th, td):nth-child(2) {
+    width: 38%;
+  }
+  html[lang="fr"] body.borrow-fr-page #exemple :is(th, td):last-child {
+    width: 32%;
+  }
+}
+
+html[lang="fr"] body.borrow-fr-page :is(.borrow-fr-section, .template-card[id], #page-title) {
+  scroll-margin-top: 6rem;
+}
+html[lang="fr"] body.borrow-fr-page #main .iphone-handoff__fallback {
+  border-bottom: 0 !important;
+  text-decoration: underline;
+  text-underline-offset: .15em;
+}
+html[lang="fr"] body.borrow-fr-page #main .iphone-handoff__fallback:is(:hover, :active, :focus-visible) {
+  color: #18212b !important;
+}
+@media (max-width: 600px) {
+  html[lang="fr"] body.borrow-fr-page #main #exemple th,
+  html[lang="fr"] body.borrow-fr-page #main #exemple td:last-child .borrow-fr-money {
+    font-weight: 700;
+  }
+}

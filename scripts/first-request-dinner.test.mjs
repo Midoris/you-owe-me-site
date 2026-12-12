@@ -1,3 +1,4 @@
+import {normalizeReviewedFrenchBorrowSmsSource} from '../tests/helpers/reviewed-language-copy.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
@@ -44,7 +45,7 @@ test('qualified partial-payment offer keeps all links, QR, proof, price and runt
  const offer=doc.querySelector('.first-request-continuation');assert.equal(offer.querySelector('h3').textContent,'What if Alex sends only part of the $45?');const ps=offer.querySelector('.first-request-continuation__copy').children.filter(n=>n.tagName==='p');assert.equal(ps[0].textContent,'If Alex sends $20, that leaves $25. In You Owe Me on iPhone or iPad, record Alex’s $45 share and the $20 payment. You can check both amounts before your next text.');assert.equal(ps[1].textContent,'Start a new record in the app; your message is not imported.');assert.equal(offer.querySelector('.first-request-continuation__price').textContent,parent.querySelector('.first-request-continuation__price').textContent);
  assert.deepEqual(doc.querySelectorAll('a[href]').map(attrs),parent.querySelectorAll('a[href]').map(attrs));assert.deepEqual(doc.querySelectorAll('script[src]').map(attrs),parent.querySelectorAll('script[src]').map(attrs));assert.deepEqual(attrs(doc.querySelector('[data-iphone-handoff]')),attrs(parent.querySelector('[data-iphone-handoff]')));assert.deepEqual(attrs(doc.querySelector('[data-iphone-handoff-qr]')),attrs(parent.querySelector('[data-iphone-handoff-qr]')));
  const image=offer.querySelector('.lt-appStoreBtn img');assert.equal(image.getAttribute('src'),'/images/shared/app-store/download-on-the-app-store-black.svg');assert.equal(image.getAttribute('width'),'120');assert.equal(image.getAttribute('height'),'40');assert.equal(createHash('sha256').update(readFileSync(new URL('../images/shared/app-store/download-on-the-app-store-black.svg',import.meta.url))).digest('hex'),'a26fc5b38380272c92e9019a2eb8b45542a66814b3e2b203772db8904b9fb99f');assert.deepEqual(attrs(doc.querySelector('.first-request-product-proof img')),attrs(parent.querySelector('.first-request-product-proof img')));
- for(const f of['scripts/repayment-reminder-text-examples.js','scripts/iphone-handoff.mjs','scripts/iphone-handoff-analytics-bridge.mjs','scripts/analytics.js','content/site-locales.mjs'])assert.equal(read(f),old(f),f);
+ for(const f of['scripts/repayment-reminder-text-examples.js','scripts/iphone-handoff.mjs','scripts/iphone-handoff-analytics-bridge.mjs','scripts/analytics.js','content/site-locales.mjs'])assert.equal(f==='content/site-locales.mjs'?normalizeReviewedFrenchBorrowSmsSource(read(f),f):read(f),old(f),f);
 });
 
 test('all new CSS is English-page scoped with a stable green touch action, reserved feedback and correctly fitting badge',()=>{

@@ -233,7 +233,7 @@ export const frenchPages = [
     "en": "/blog/how-to-ask-to-borrow-money-from-a-friend-without-making-it-awkward/",
     "fr": "/fr/blog/comment-demander-de-l-argent-a-un-ami/",
     "title": "Demander de l’argent à un ami",
-    "updated": "2026-12-10",
+    "updated": "2026-12-12",
     "complete": true,
     "discoveryDescription": "Comment demander à un ami de te prêter de l’argent ? 8 messages à adapter, un accord clair et un modèle pour suivre les remboursements.",
     "registry": {
