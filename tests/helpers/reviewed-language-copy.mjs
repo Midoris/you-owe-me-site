@@ -4,6 +4,7 @@ function readSeoAdmissions(change) {
   return JSON.parse(fs.readFileSync(new URL(`../fixtures/${change}-reviewed-admissions.json`, import.meta.url), "utf8"));
 }
 
+const politeNoRepliesAdmissions = readSeoAdmissions("polite-no-replies");
 const roommateExampleAdmissions = readSeoAdmissions("roommate-example");
 const borrowHeroAdmissions = readSeoAdmissions("borrow-hero");
 const reminderHeroAdmissions = readSeoAdmissions("reminder-hero");
@@ -60,6 +61,7 @@ const borrowEditorialAdmissions = readSeoAdmissions("borrow-editorial");
 const reminderEditorialAdmissions = readSeoAdmissions("reminder-editorial");
 const splitEditorialAdmissions = readSeoAdmissions("split-editorial");
 const seoAdmissions = [
+  politeNoRepliesAdmissions,
   roommateExampleAdmissions,
   borrowHeroAdmissions,
   reminderHeroAdmissions,
@@ -261,8 +263,23 @@ export function normalizeReviewedReminderAcquisitionSource(source, file) {
   return text === original ? source : bytes ? Buffer.from(text) : text;
 }
 
+// Exact English refusal text utilities, corrected page ownership and scoped QR.
+export function normalizeReviewedPoliteNoRepliesSource(source, file) {
+  const bytes = Buffer.isBuffer(source);
+  const original = bytes ? source.toString("utf8") : source;
+  let text = original;
+  for (const [current, previous] of politeNoRepliesAdmissions[file] || []) {
+    const offset = text.indexOf(current);
+    if (offset !== -1 && offset === text.lastIndexOf(current)) {
+      text = text.slice(0, offset) + previous + text.slice(offset + current.length);
+    }
+  }
+  return text === original ? source : bytes ? Buffer.from(text) : text;
+}
+
 // Exact English workbook example link, custom-share instructions and app boundary.
 export function normalizeReviewedRoommateExampleSource(source, file) {
+  source = normalizeReviewedPoliteNoRepliesSource(source, file);
   const bytes = Buffer.isBuffer(source);
   const original = bytes ? source.toString("utf8") : source;
   let text = original;

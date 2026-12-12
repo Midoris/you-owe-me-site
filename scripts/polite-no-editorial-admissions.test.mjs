@@ -58,14 +58,14 @@ test('mutations within polite refusal fragments and duplicate fragments remain o
  for(const [file,pairs]of Object.entries(acquisitionAdmissions)){
   const current=normalizeReviewedReminderHeroSource(read(file),file),parent=execFileSync('git',['show',acquisitionBase+':'+file],{encoding:'utf8'});
   assert.equal(normalizeReviewedPoliteNoAcquisitionSource(current,file),parent,file+': unmutated positive control');
-  for(const [now]of pairs){const middle=Math.floor(now.length/2);const changed=current.replace(now,now.slice(0,middle)+'\nUNREVIEWED CHANGE\n'+now.slice(middle));
+  for(const [now]of pairs){assert.equal(current.split(now).length,2,file+': calibrated unique mutation target');const middle=Math.floor(now.length/2);const changed=current.replace(now,now.slice(0,middle)+'\nUNREVIEWED CHANGE\n'+now.slice(middle));
    assert.notEqual(normalizeReviewedPoliteNoAcquisitionSource(changed,file),parent,file);
    assert.notEqual(normalizeReviewedPoliteNoAcquisitionSource(current+now,file),parent,file);
   }
  }
- for(const [fixture,normalize] of [[admissions,normalizeReviewedPaybackEditorialSource],[financialHelpAdmissions,(source)=>source]])for(const [file,pairs] of Object.entries(fixture)){
+ for(const [fixture,normalize] of [[admissions,normalizeReviewedPaybackEditorialSource],[financialHelpAdmissions,normalizeReviewedRoommateWorkflowSource]])for(const [file,pairs] of Object.entries(fixture)){
   const current=normalize(read(file),file),baseline=normalizeReviewedSeoSource(old(file),file);
-  for(const [now] of pairs){const middle=Math.floor(now.length/2);const changed=current.replace(now,now.slice(0,middle)+'\nUNREVIEWED CHANGE\n'+now.slice(middle));
+  for(const [now] of pairs){assert.equal(current.split(now).length,2,file+': calibrated unique mutation target');const middle=Math.floor(now.length/2);const changed=current.replace(now,now.slice(0,middle)+'\nUNREVIEWED CHANGE\n'+now.slice(middle));
    assert.notEqual(normalizeReviewedSeoSource(changed,file),baseline,file);
    assert.notEqual(normalizeReviewedSeoSource(current+now,file),baseline,file);
   }

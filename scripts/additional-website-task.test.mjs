@@ -12,27 +12,27 @@ const language = createRequire(import.meta.url)('./app-language-support.js');
 
 // These checks execute the existing copy engines on authored markup. They do
 // not model layout, browser clipboard permissions, keyboard input or zoom.
-test('all fifteen refusal controls copy rendered text and preserve the shared success event schema', async () => {
+test('all seventeen refusal controls copy rendered text and preserve the shared success event schema', async () => {
   const env = pageRuntime(refusal); env.run(sharedCopy);
   const buttons = env.document.querySelectorAll('[data-copy-template]');
-  assert.equal(buttons.length, 15);
+  assert.equal(buttons.length, 17);
   assert.equal(env.document.querySelectorAll('[data-copy-status]').length, 1);
   const ids = buttons.map(button => button.getAttribute('data-copy-template'));
-  assert.equal(new Set(ids).size, 15);
+  assert.equal(new Set(ids).size, 17);
   for (const id of ids) {
     const card = env.query(`[data-template-id="${id}"]`);
     const text = card.querySelector('.template-card__message').textContent.trim();
     await env.click(`[data-copy-template="${id}"]`);
     assert.equal(env.copied.at(-1), text);
     assert.deepEqual(env.events.at(-1), { type: 'youoweme:tool-template-copy', detail: {
-      page: 'repayment_reminder_text_examples', template_id: id,
+      page: 'polite_no_answer', template_id: id,
       tone: card.getAttribute('data-tone'), category: card.getAttribute('data-category'),
     } });
     assert.equal(env.query(`[data-copy-template="${id}"]`).textContent, 'Copied');
     assert.match(card.querySelector('[data-copy-feedback]').textContent, /^Copied /);
     assert.equal(env.query('[data-copy-status]').textContent, '');
   }
-  assert.equal(env.events.length, 15);
+  assert.equal(env.events.length, 17);
 });
 
 test('refusal textarea fallback succeeds and a denied fallback only announces failure', async () => {

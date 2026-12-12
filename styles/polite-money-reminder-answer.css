@@ -1339,3 +1339,148 @@ html.polite-reminder-document[lang="en"] body.polite-reminder-answer-page .polit
 html.polite-reminder-document[lang="en"] body.polite-reminder-answer-page .polite-answer-hero .lt-primaryCta:hover {
   background: #fff;
 }
+
+/* English refusal: useful first text, separate earlier-loan text, one compact scan. */
+html.polite-no-editorial-document[lang="en"] body.polite-no-answer-page #main :is(.polite-no-quick-copy, .polite-no-earlier-loan-copy) {
+  min-height: 0;
+  padding: 1rem;
+  gap: .55rem;
+}
+html.polite-no-editorial-document[lang="en"] body.polite-no-answer-page #main .polite-no-quick-copy h2 {
+  margin: 0 !important;
+  font-size: 1.2rem;
+  line-height: 1.3;
+}
+html.polite-no-editorial-document[lang="en"] body.polite-no-answer-page #main :is(.polite-no-quick-copy, .polite-no-earlier-loan-copy) .template-card__message {
+  margin: 0;
+  padding: .7rem .8rem;
+  line-height: 1.45;
+}
+html.polite-no-editorial-document[lang="en"] body.polite-no-answer-page .copy-button,
+html.polite-no-editorial-document[lang="en"] body.polite-no-answer-page .copy-button:is(:hover, :active, :focus-visible) {
+  color: #18212b !important;
+}
+html.polite-no-editorial-document[lang="en"] body.polite-no-answer-page #main :is(.polite-no-quick-copy, .polite-no-earlier-loan-copy) .copy-button {
+  min-height: 44px;
+  width: fit-content;
+  margin: 0;
+  background: #afe780;
+  font-size: max(14px, .95rem);
+}
+html.polite-no-editorial-document[lang="en"] body.polite-no-answer-page .copy-button:focus-visible {
+  outline: 3px solid #355428;
+  outline-offset: 3px;
+}
+html.polite-no-editorial-document[lang="en"] body.polite-no-answer-page #main :is(.polite-no-quick-copy, .polite-no-earlier-loan-copy) .polite-no-copy-feedback {
+  min-height: 1.4em;
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.4;
+}
+html.polite-no-editorial-document[lang="en"] body.polite-no-answer-page #main .polite-no-quick-note {
+  margin: .55rem 0 0;
+  font-size: 14px;
+  line-height: 1.45;
+}
+html.polite-no-editorial-document[lang="en"] body.polite-no-answer-page .polite-answer-hero .lt-ctaRow {
+  margin-top: .6rem;
+  gap: .4rem 1rem;
+}
+html.polite-no-editorial-document[lang="en"] body.polite-no-answer-page .polite-answer-hero .lt-ctaRow a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: .35rem 0;
+  text-align: center;
+  color: #18212b;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  font-size: 14px;
+  text-decoration: underline;
+  text-underline-offset: .15em;
+}
+html.polite-no-editorial-document[lang="en"] body.polite-no-answer-page #main .polite-no-earlier-loan-copy {
+  margin: 1rem 0;
+}
+html.polite-no-editorial-document[lang="en"] body.polite-no-answer-page .polite-no-balance-offer .lt-appStoreBtn {
+  width: min(250px, 100%);
+  height: auto;
+}
+html.polite-no-editorial-document[lang="en"] body.polite-no-answer-page .polite-no-balance-iphone-handoff[data-iphone-handoff-mode="visible"] {
+  max-width: 540px;
+  margin: 0;
+  padding: .75rem;
+  border: 1px solid rgba(15, 23, 42, .1);
+  border-radius: 16px;
+  background: #f8fafc;
+  box-shadow: none;
+}
+html.polite-no-editorial-document[lang="en"] body.polite-no-answer-page .polite-no-balance-iphone-handoff .iphone-handoff__visible-layout {
+  grid-template-columns: minmax(0, 1fr) 177px;
+  width: 100%;
+  max-width: 540px;
+  justify-content: start;
+  gap: 1rem;
+  align-items: center;
+}
+html.polite-no-editorial-document[lang="en"] body.polite-no-answer-page .polite-no-balance-iphone-handoff .iphone-handoff__visible-layout:has(.iphone-handoff__qr[hidden]) {
+  grid-template-columns: minmax(0, 1fr);
+}
+html.polite-no-editorial-document[lang="en"] body.polite-no-answer-page .polite-no-balance-iphone-handoff :is(.iphone-handoff__instruction, .iphone-handoff__fallback) {
+  font-size: 14px;
+  line-height: 1.4;
+}
+html.polite-no-editorial-document[lang="en"] body.polite-no-answer-page .polite-no-balance-iphone-handoff .iphone-handoff__fallback {
+  border: 0;
+  border-bottom: 0 !important;
+  text-decoration: underline;
+  text-underline-offset: .15em;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+html.polite-no-editorial-document[lang="en"] body.polite-no-answer-page .polite-no-balance-iphone-handoff .iphone-handoff__qr {
+  width: 177px;
+  min-width: 177px;
+  max-width: 177px;
+  height: auto;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+}
+html.polite-no-editorial-document[lang="en"] body.polite-no-answer-page .polite-no-balance-offer:has(#polite-no-balance-primary-download:not([hidden])) .iphone-handoff__fallback:not(:focus) {
+  display: none;
+}
+html.polite-no-editorial-document[lang="en"] body.polite-no-answer-page .polite-no-balance-offer :is(.lt-appStoreBtn, .iphone-handoff__fallback):focus-visible {
+  outline: 3px solid #355428;
+  outline-offset: 3px;
+}
+@media (max-width: 736px) {
+  html.polite-no-editorial-document[lang="en"] body.polite-no-answer-page .polite-answer-hero .lt-heroBody {
+    font-size: max(16px, 1rem);
+    line-height: 1.5;
+  }
+}
+
+@container (max-width: 380px) {
+  html.polite-no-editorial-document[lang="en"] body.polite-no-answer-page .polite-no-balance-iphone-handoff .iphone-handoff__visible-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 736px) {
+  html.polite-no-editorial-document[lang="en"] body.polite-no-answer-page .polite-answer-hero .lt-ctaRow {
+    justify-content: center;
+  }
+  html.polite-no-editorial-document[lang="en"] body.polite-no-answer-page #main .polite-no-balance-offer__figure {
+    justify-self: center;
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
+
+html.polite-no-editorial-document[lang="en"] body.polite-no-answer-page .polite-no-balance-offer:has(#polite-no-balance-primary-download:not([hidden])) .polite-no-balance-iphone-handoff:has(.iphone-handoff__qr[hidden]):not(:focus-within) {
+  display: none;
+}

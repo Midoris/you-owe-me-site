@@ -9,7 +9,7 @@ const route = 'blog/how-to-politely-say-no-when-people-ask-for-money/index.html'
 const html = await read(route);
 const eventName = 'youoweme:tool-template-copy';
 const consumers = [
-  [route,15,'repayment_reminder_text_examples'],
+  [route,17,'polite_no_answer'],
   ['tools/repayment-reminder-text-examples/index.html',23,'repayment_reminder_text_examples'],
   ['blog/how-to-ask-someone-to-pay-you-back-without-being-rude/index.html',3,'blog_how_to_ask_someone_to_pay_you_back_without_being_rude'],
   ['blog/how-to-remind-a-group-to-pay-you-back-without-spamming-everyone/index.html',8,'group_payback_reminder_workflow'],
@@ -27,7 +27,7 @@ const timers = env => {for(const timer of env.timers.splice(0))timer();};
 const flush = async () => {for(let i=0;i<12;i++)await Promise.resolve();};
 const typography = text => text.replace(/[‘’]/g,"'").replace(/[“”]/g,'"').trim();
 
-test('all 93 authored jobs on the 12 shared consumers copy exact displayed text and reset after rapid repeat',async()=>{
+test('all 95 authored jobs on the 12 shared consumers copy exact displayed text and reset after rapid repeat',async()=>{
   let count=0;
   for(const [file,expectedCount,page] of consumers){
     const source=await read(file);assert.match(source,/scripts\/repayment-reminder-text-examples\.js/);
@@ -47,12 +47,12 @@ test('all 93 authored jobs on the 12 shared consumers copy exact displayed text 
     assert.equal(env.events.length,expectedCount*2);
     assert.equal(env.document.querySelectorAll('textarea').length,env.document.querySelectorAll('.repayment-customizer textarea').length);
   }
-  assert.equal(count,93);
+  assert.equal(count,95);
 });
 
-test('all 15 refusal messages have usable static text and copy success/failure feedback at their own card',async()=>{
+test('all 17 refusal messages have usable static text and copy success/failure feedback at their own card',async()=>{
   const options={},env=pageRuntime(html,options);
-  const buttons=env.document.querySelectorAll('[data-copy-template]');assert.equal(buttons.length,15);
+  const buttons=env.document.querySelectorAll('[data-copy-template]');assert.equal(buttons.length,17);
   const originalLabels=new Map();
   for(const button of buttons){
     const id=button.getAttribute('data-copy-template'),card=env.query(`[data-template-id="${id}"]`),quote=card.querySelector('.template-card__message');
@@ -101,5 +101,5 @@ test('two pending clipboard requests resolving out of order cannot replace the o
   await env.click(selector('polite-no-template'));await env.click(selector('polite-no-template'));assert.equal(pending.length,2);
   pending[1]();await flush();pending[0]();await flush();timers(env);
   assert.equal(button.textContent,original);assert.equal(env.copied.length,2,'native completions are not retried or undone');assert.equal(env.events.length,1,'only the current operation updates analytics/UI');
-  for(const event of env.events){assert.deepEqual(Object.keys(event.detail).sort(),['page','template_id','tone','category'].sort());assert.equal(event.detail.page,'repayment_reminder_text_examples');}
+  for(const event of env.events){assert.deepEqual(Object.keys(event.detail).sort(),['page','template_id','tone','category'].sort());assert.equal(event.detail.page,'polite_no_answer');}
 });

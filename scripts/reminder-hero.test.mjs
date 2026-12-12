@@ -5,7 +5,7 @@ import {execFileSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
 import {parseStaticPage} from '../tests/helpers/static-dom.mjs';
 import {pageRuntime} from '../tests/helpers/additional-page-runtime.mjs';
-import {normalizeReviewedBorrowHeroSource,normalizeReviewedReminderHeroSource,normalizeReviewedSeoSource} from '../tests/helpers/reviewed-language-copy.mjs';
+import {normalizeReviewedPoliteNoRepliesSource,normalizeReviewedBorrowHeroSource,normalizeReviewedReminderHeroSource,normalizeReviewedSeoSource} from '../tests/helpers/reviewed-language-copy.mjs';
 import {renderLocaleHtml} from './sync-site-locales.mjs';
 const read=file=>readFileSync(new URL('../'+file,import.meta.url),'utf8');
 const base='87d4fdd45637b3b8004460abf7f0948ed53cca6e';
@@ -56,7 +56,7 @@ test('raw partial-payment app explanation, price, hooks, local badges and owning
 });
 
 test('English-only appended styling keeps manual selection, visible live feedback and high-contrast touch/keyboard states',()=>{
- const css=read('styles/polite-money-reminder-answer.css'),before=old('styles/polite-money-reminder-answer.css');assert.ok(css.startsWith(before));const added=css.slice(before.length).replace(/\/\*[\s\S]*?\*\//g,'');for(const rule of added.matchAll(/([^{}]+)\{([^{}]*)\}/g))for(const selector of rule[1].split(/,\s*\n/))assert.ok(selector.trim().startsWith('html.polite-reminder-document[lang="en"]'),selector);
+ const css=normalizeReviewedPoliteNoRepliesSource(read('styles/polite-money-reminder-answer.css'),'styles/polite-money-reminder-answer.css'),before=old('styles/polite-money-reminder-answer.css');assert.ok(css.startsWith(before));const added=css.slice(before.length).replace(/\/\*[\s\S]*?\*\//g,'');for(const rule of added.matchAll(/([^{}]+)\{([^{}]*)\}/g))for(const selector of rule[1].split(/,\s*\n/))assert.ok(selector.trim().startsWith('html.polite-reminder-document[lang="en"]'),selector);
  assert.match(added,/user-select: text/);assert.match(added,/min-height: 44px/);assert.match(added,/\.copy-button:is\(:hover, :active, :focus-visible\)\s*\{\s*color: #18212b !important/);assert.match(added,/outline: 3px solid #355428/);assert.match(added,/background: #afe780/);assert.match(added,/font-size: max\(14px, \.95rem\)/);assert.doesNotMatch(added,/\[data-copy-feedback\][^{]*\{[^}]*display:\s*none/);assert.match(raw,/<noscript><style>body\.polite-reminder-answer-page \[data-copy-template\]\{display:none\}<\/style>/);assert.match(raw,/Select a message and copy it manually/);
  for(const file of ['scripts/repayment-reminder-text-examples.js','scripts/polite-reminder-post-copy.js','scripts/analytics.js','content/site-locales.mjs'])assert.equal(read(file),old(file));
 });

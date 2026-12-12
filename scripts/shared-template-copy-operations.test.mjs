@@ -23,7 +23,7 @@ function fixture(options={}){
 function feedback(e,b){return b.closest('.template-card').querySelector('[data-copy-feedback]')||e.query('[data-copy-status]');}
 function pendingClipboard(e){const pending=[];e.window.navigator.clipboard.writeText=text=>new Promise((resolve,reject)=>pending.push({text,resolve(){e.copied.push(text);resolve();},reject}));return pending;}
 const click=(e,b)=>e.click(selector(b.getAttribute('data-copy-template')));
-function assertEvent(e,b){const card=b.closest('.template-card');assert.deepEqual(e.events.at(-1),{type:eventName,detail:{page:'repayment_reminder_text_examples',template_id:b.getAttribute('data-copy-template'),tone:card.getAttribute('data-tone'),category:card.getAttribute('data-category')}});}
+function assertEvent(e,b,page='polite_no_answer'){const card=b.closest('.template-card');assert.deepEqual(e.events.at(-1),{type:eventName,detail:{page,template_id:b.getAttribute('data-copy-template'),tone:card.getAttribute('data-tone'),category:card.getAttribute('data-category')}});}
 
 for(const sameCard of[false,true])test(`late old native rejection cannot invoke fallback after a newer Copy; same card=${sameCard}`,async()=>{
   const e=fixture(),pending=pendingClipboard(e),first=e.buttons[0],last=e.buttons[sameCard?0:1];let fallbacks=0;e.document.execCommand=()=>{fallbacks++;return true;};
@@ -73,5 +73,5 @@ test('fallback never restores a control disconnected during the operation',async
 test('personalized tools still copy exact visible text and expose only fixed template metadata',async()=>{
   const e=pageRuntime(read('tools/repayment-reminder-text-examples/index.html'));e.run(script);
   for(const input of e.document.querySelectorAll('.repayment-customizer input'))e.edit('#'+input.id,input.getAttribute('data-placeholder')==='[amount]'?'137.29':'Synthetic private value');
-  const b=e.document.querySelector('[data-copy-template]'),card=b.closest('.template-card'),text=card.querySelector('.template-card__message').textContent.trim();await click(e,b);assert.equal(e.copied.at(-1),text);assertEvent(e,b);assert.deepEqual(Object.keys(e.events.at(-1).detail).sort(),['category','page','template_id','tone']);assert.doesNotMatch(JSON.stringify(e.events),/Synthetic private|137.29/);
+  const b=e.document.querySelector('[data-copy-template]'),card=b.closest('.template-card'),text=card.querySelector('.template-card__message').textContent.trim();await click(e,b);assert.equal(e.copied.at(-1),text);assertEvent(e,b,'repayment_reminder_text_examples');assert.deepEqual(Object.keys(e.events.at(-1).detail).sort(),['category','page','template_id','tone']);assert.doesNotMatch(JSON.stringify(e.events),/Synthetic private|137.29/);
 });
