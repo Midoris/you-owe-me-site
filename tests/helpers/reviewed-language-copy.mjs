@@ -4,6 +4,7 @@ function readSeoAdmissions(change) {
   return JSON.parse(fs.readFileSync(new URL(`../fixtures/${change}-reviewed-admissions.json`, import.meta.url), "utf8"));
 }
 
+const loanTrackerSnapshotAdmissions = readSeoAdmissions("loan-tracker-snapshot");
 const roommateCalculatorStatesAdmissions = readSeoAdmissions("roommate-calculator-states");
 const firstRequestDinnerAdmissions = readSeoAdmissions("first-request-dinner");
 const politeNoRepliesAdmissions = readSeoAdmissions("polite-no-replies");
@@ -63,6 +64,7 @@ const borrowEditorialAdmissions = readSeoAdmissions("borrow-editorial");
 const reminderEditorialAdmissions = readSeoAdmissions("reminder-editorial");
 const splitEditorialAdmissions = readSeoAdmissions("split-editorial");
 const seoAdmissions = [
+  loanTrackerSnapshotAdmissions,
   roommateCalculatorStatesAdmissions,
   firstRequestDinnerAdmissions,
   politeNoRepliesAdmissions,
@@ -267,8 +269,23 @@ export function normalizeReviewedReminderAcquisitionSource(source, file) {
   return text === original ? source : bytes ? Buffer.from(text) : text;
 }
 
+// Exact English loan tracker draft guards and truthful snapshot feedback.
+export function normalizeReviewedLoanTrackerSnapshotSource(source, file) {
+  const bytes = Buffer.isBuffer(source);
+  const original = bytes ? source.toString("utf8") : source;
+  let text = original;
+  for (const [current, previous] of loanTrackerSnapshotAdmissions[file] || []) {
+    const offset = text.indexOf(current);
+    if (offset !== -1 && offset === text.lastIndexOf(current)) {
+      text = text.slice(0, offset) + previous + text.slice(offset + current.length);
+    }
+  }
+  return text === original ? source : bytes ? Buffer.from(text) : text;
+}
+
 // Exact English roommate calculator states, display labels and copy ownership.
 export function normalizeReviewedRoommateCalculatorStatesSource(source, file) {
+  source = normalizeReviewedLoanTrackerSnapshotSource(source, file);
   const bytes = Buffer.isBuffer(source);
   const original = bytes ? source.toString("utf8") : source;
   let text = original;

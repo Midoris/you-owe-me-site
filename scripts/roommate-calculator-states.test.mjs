@@ -6,7 +6,7 @@ import {createRequire} from 'node:module';
 import {createHash} from 'node:crypto';
 import {pageRuntime} from '../tests/helpers/additional-page-runtime.mjs';
 import {parseStaticPage} from '../tests/helpers/static-dom.mjs';
-import {normalizeReviewedRoommateCalculatorStatesSource,normalizeReviewedSeoSource} from '../tests/helpers/reviewed-language-copy.mjs';
+import {normalizeReviewedLoanTrackerSnapshotSource,normalizeReviewedRoommateCalculatorStatesSource,normalizeReviewedSeoSource} from '../tests/helpers/reviewed-language-copy.mjs';
 import {contentRegistry} from '../content/content-registry.mjs';
 const read=f=>readFileSync(new URL('../'+f,import.meta.url),'utf8'),base='6fbe197c652bf1d76d15cdfb4a2e1b613e60e11f',old=f=>execFileSync('git',['show',base+':'+f],{encoding:'utf8'});
 const file='tools/roommate-bill-split-calculator/index.html',html=read(file),source=read('scripts/roommate-bill-split-calculator.js'),model=createRequire(import.meta.url)('./roommate-bill-split-model.js');
@@ -22,7 +22,7 @@ const admissions=JSON.parse(read('tests/fixtures/roommate-calculator-states-revi
 test('roommate states inverses remain exact, parent-safe, idempotent and mutation-sensitive on five scoped paths',()=>{
  assert.deepEqual(Object.keys(admissions).sort(),[file,'styles/roommate-bill-split-calculator.css','scripts/roommate-bill-split-calculator.js','content/content-registry.mjs','sitemap.xml'].sort());
  for(const[f,pairs]of Object.entries(admissions)){
-  const current=read(f),before=old(f);let restored=current;
+  const current=normalizeReviewedLoanTrackerSnapshotSource(read(f),f),before=old(f);let restored=current;
   for(const[now,was]of pairs){assert.ok(now.length>0);assert.notEqual(now,current);assert.equal(restored.split(now).length,2,f);restored=restored.replace(now,()=>was);}
   assert.equal(restored,before,f);assert.equal(normalizeReviewedRoommateCalculatorStatesSource(current,f),before,f);assert.equal(normalizeReviewedRoommateCalculatorStatesSource(before,f),before,f+': parent');assert.equal(normalizeReviewedRoommateCalculatorStatesSource(normalizeReviewedRoommateCalculatorStatesSource(current,f),f),before,f+': twice');assert.equal(normalizeReviewedRoommateCalculatorStatesSource(Buffer.from(current),f).toString(),before,f+': Buffer');assert.equal(normalizeReviewedRoommateCalculatorStatesSource(current,'unknown/'+f),current,f+': path');assert.equal(normalizeReviewedSeoSource(current,f),normalizeReviewedSeoSource(before,f),f+': chain');
   for(const[now]of pairs){for(const pos of[0,Math.floor(now.length/2),now.length]){const changed=current.replace(now,()=>now.slice(0,pos)+'\nUNREVIEWED CHANGE\n'+now.slice(pos));assert.notEqual(normalizeReviewedRoommateCalculatorStatesSource(changed,f),before,f);assert.notEqual(normalizeReviewedSeoSource(changed,f),normalizeReviewedSeoSource(before,f),f);}assert.notEqual(normalizeReviewedRoommateCalculatorStatesSource(current+now,f),before,f+': duplicate');}

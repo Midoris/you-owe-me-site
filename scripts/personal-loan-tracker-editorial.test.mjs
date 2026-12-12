@@ -17,6 +17,7 @@ const code=(fn,value)=>assert.throws(fn,e=>e instanceof RangeError&&e.code===val
 function runtime(options={}){
   const document=parseStaticPage(html),storage=new Map(options.saved||[]),writes=[],blobs=[],downloads=[],copied=[],events=[],confirmations=[],timers=[],listeners=new Map();
   function decorate(node){
+    node.removeAttribute = name => node.attributes.delete(name);
     const matches=node.matches.bind(node);node.matches=s=>(!s.includes(':checked')||node.checked)&&matches(s.replace(':checked',''));
     for(const name of['type','name'])Object.defineProperty(node,name,{get:()=>node.getAttribute(name)||'',set:value=>node.setAttribute(name,value)});
     Object.defineProperty(node,'selected',{get:()=>node.hasAttribute('selected'),set:v=>v?node.setAttribute('selected',''):node.attributes.delete('selected')});
@@ -94,7 +95,7 @@ test('invalid setup updates and activity add/edit preserve the last valid snapsh
   e.edit('#plpt-start-balance','1,2');e.submit('#plpt-starting-form');assert.equal(e.query('#plpt-current-balance').textContent,'$375.00');assert.equal(e.document.activeElement.id,'plpt-start-balance');
   e.edit('#plpt-start-balance','500');e.edit('#plpt-tracking-start','2026-03-01');e.submit('#plpt-starting-form');assert.equal(e.document.activeElement.id,'plpt-tracking-start');assert.equal(e.query('#plpt-current-balance').textContent,'$375.00');
   e.edit('#plpt-tracking-start','2026-01-01');e.submit('#plpt-starting-form');e.add('payment','1.001');assert.equal(e.document.activeElement.id,'plpt-activity-amount');assert.equal(e.query('#plpt-activity-body').children.length,1);
-  e.click('#plpt-activity-body button[data-action="edit-activity"]');e.edit('#plpt-activity-amount','1,2');e.submit('#plpt-activity-form');assert.equal(e.query('#plpt-add-activity').textContent,'Save changes');assert.equal(e.query('#plpt-current-balance').textContent,'$375.00');
+  e.click('#plpt-activity-body button[data-action="edit-activity"]');assert.equal(e.query('#plpt-activity-amount').value,'1.001');assert.equal(e.query('#plpt-add-activity').textContent,'Add payment');assert.equal(e.query('#plpt-pending-activity').hidden,false);e.click('#plpt-cancel-edit');e.click('#plpt-activity-body button[data-action="edit-activity"]');e.edit('#plpt-activity-amount','1,2');e.submit('#plpt-activity-form');assert.equal(e.query('#plpt-add-activity').textContent,'Save changes');assert.equal(e.query('#plpt-current-balance').textContent,'$375.00');
   e.edit('#plpt-activity-amount','100');e.submit('#plpt-activity-form');assert.equal(e.query('#plpt-current-balance').textContent,'$400.00');assert.equal(e.query('#plpt-activity-body').children.length,1);
 });
 
@@ -207,7 +208,7 @@ test('qualified recommendation uses current balance and actual history in both l
     const links=ongoing.querySelectorAll('a[href]');assert.equal(links.length,1);assert.equal(links[0].getAttribute('href'),'#plpt-product-title');assert.equal(links[0].hasAttribute('data-track-event'),false);assert.equal(ongoing.querySelectorAll('h2').length,0);
     assert.equal(e.storage.get(key),raw,label);assert.equal(e.writes.filter(([k])=>k===key).length,0);assert.deepEqual(e.events,[]);
   }
-  assert.match(html,/personal-loan-payment-tracker\.js\?v=loantrackeracq20261207-1/);assert.match(html,/personal-loan-payment-tracker\.css\?v=loantrackeracq20261207-1/);
+  assert.match(html,/personal-loan-payment-tracker\.js\?v=loantracker20261212-1/);assert.match(html,/personal-loan-payment-tracker\.css\?v=loantracker20261212-1/);
 });
 
 test('current recommendation follows valid edits and reset without changing invalid drafts or saving a tracker',()=>{

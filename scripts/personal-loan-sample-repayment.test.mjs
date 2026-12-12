@@ -17,6 +17,7 @@ const route = '/tools/personal-loan-payment-tracker/#worked-example';
 function runtime(saved) {
   const document = parseStaticPage(tool), storage = new Map(saved || []), writes = [];
   const decorate = node => {
+    node.removeAttribute = name => node.attributes.delete(name);
     const matches = node.matches.bind(node);
     node.matches = s => (!s.includes(':checked') || node.checked) && matches(s.replace(':checked', ''));
     Object.defineProperty(node, 'checked', {

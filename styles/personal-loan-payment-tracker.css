@@ -957,3 +957,43 @@ html.loan-tracker-editorial-document[lang="en"] body.personal-loan-payment-track
     outline-offset: 3px;
   }
 }
+
+/* English ongoing record link: keep its native destination visibly actionable. */
+html.loan-tracker-editorial-document[lang="en"] body.personal-loan-payment-tracker-page .plpt-ongoing-recommendation__link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: #18212b;
+  text-decoration: underline;
+  text-underline-offset: .15em;
+  border-bottom: 0;
+}
+html.loan-tracker-editorial-document[lang="en"] body.personal-loan-payment-tracker-page .plpt-ongoing-recommendation__link:focus-visible {
+  outline: 3px solid #355428;
+  outline-offset: 3px;
+}
+
+html.loan-tracker-editorial-document[lang="en"] body.personal-loan-payment-tracker-page .plpt-product-actions .lt-textCta:is(:hover, :active, :focus-visible),
+html.loan-tracker-editorial-document[lang="en"] body.personal-loan-payment-tracker-page .plpt-editorial-iphone-handoff .iphone-handoff__fallback:is(:hover, :active, :focus-visible),
+html.loan-tracker-editorial-document[lang="en"] body.personal-loan-payment-tracker-page .plpt-ongoing-recommendation__link:is(:hover, :active, :focus-visible) {
+  color: #18212b !important;
+}
+html.loan-tracker-editorial-document[lang="en"] body.personal-loan-payment-tracker-page #worked-example > button {
+  margin-block: 8px;
+}
+@media screen and (min-width: 981px) {
+  html.loan-tracker-editorial-document[lang="en"] body.personal-loan-payment-tracker-page #main .plpt-hero .lt-ctaRow {
+    display: grid;
+    grid-template-columns: 1.08fr .92fr 1.04fr;
+    gap: 10px;
+    align-items: stretch;
+  }
+  html.loan-tracker-editorial-document[lang="en"] body.personal-loan-payment-tracker-page #main .plpt-hero .lt-ctaRow > :is(a, button) {
+    min-width: 0;
+    padding-inline: 9px;
+    white-space: normal;
+    line-height: 1.25;
+    text-align: center;
+    text-wrap: balance;
+  }
+}

@@ -29,6 +29,84 @@
   var editingActivityId = null;
   var storageAvailable = null;
   var replacementBaseline = "";
+  var latestSummaryCopy = null;
+  var savedCopyExists = false;
+  var savedStateSignature = null;
+  var savedReadMessage = "";
+  var UNSAVED_MESSAGE = "Changes in this tab are not saved.";
+
+  function startingSignature(state) {
+    return JSON.stringify([state.perspective, state.personName, state.loanName, state.currency,
+      state.inProgress, state.startBalanceCents, state.trackingStartDate, state.inProgress ? state.paidBeforeCents : 0,
+      state.planEnabled, state.planEnabled ? state.regularPaymentCents : null,
+      state.planEnabled ? state.frequency : null, state.planEnabled ? state.firstDueDate : null]);
+  }
+
+  function startingDetailsChanged() {
+    return !!trackerState && startingSignature(collectStartingState()) !== startingSignature(trackerState);
+  }
+
+  function hasActivityDraft() {
+    return !!editingActivityId || !!String(els.activityAmount.value || "").trim() || !!String(els.activityNote.value || "").trim();
+  }
+
+  function stateSignature(state) {
+    return JSON.stringify(normalizeSavedState(state));
+  }
+
+  function hasUnsavedChanges() {
+    return savedCopyExists && !!trackerState && (startingDetailsChanged() || hasActivityDraft() || stateSignature(trackerState) !== savedStateSignature);
+  }
+
+  function outputFeedback(message) {
+    setText("plpt-output-status", message + (hasUnsavedChanges() ? " " + UNSAVED_MESSAGE : ""));
+  }
+
+  function invalidateActionFeedback() {
+    latestSummaryCopy = null;
+    setText("plpt-output-status", hasUnsavedChanges() ? UNSAVED_MESSAGE : "");
+    setText("plpt-saved-status", savedReadMessage);
+    setText("plpt-live-status", "");
+  }
+
+  function guardStartingDetails() {
+    if (!startingDetailsChanged()) return true;
+    setHidden(els.updateWarning, false);
+    setText("plpt-update-warning", "Use Update payment tracker to apply the starting details before continuing.");
+    els.createTracker.setAttribute("aria-describedby", "plpt-update-warning");
+    if (els.replaceDialog.open) closeDialog(els.replaceDialog);
+    els.createTracker.focus();
+    return false;
+  }
+
+  function clearStartingGuard() {
+    setText("plpt-update-warning", "Updating the starting details recalculates the entire browser snapshot. Earlier browser versions are not preserved.");
+    setHidden(els.updateWarning, true);
+    els.createTracker.removeAttribute("aria-describedby");
+  }
+
+  function guardActivityDraft() {
+    if (!hasActivityDraft()) return true;
+    setText("plpt-pending-activity", editingActivityId
+      ? "Use Save changes to finish editing this entry, or Cancel, before continuing."
+      : "Use " + els.addActivity.textContent + " to record this entry, or Clear entry, before continuing.");
+    setHidden(byId("plpt-pending-activity"), false);
+    els.addActivity.setAttribute("aria-describedby", "plpt-pending-activity");
+    if (els.replaceDialog.open) closeDialog(els.replaceDialog);
+    els.addActivity.focus();
+    return false;
+  }
+
+  function clearPendingActivityTip() {
+    setText("plpt-pending-activity", "");
+    setHidden(byId("plpt-pending-activity"), true);
+    els.addActivity.removeAttribute("aria-describedby");
+  }
+
+  function guardCompleteSnapshot() {
+    invalidateActionFeedback();
+    return !!trackerState && !!resultState && guardStartingDetails() && guardActivityDraft();
+  }
 
   function calculationError(code, message) {
     var error = new RangeError(message);
@@ -396,25 +474,33 @@
     return result.projectedPayoffDate ? formatDate(result.projectedPayoffDate) : "Not available";
   }
 
+  function directionText(state) {
+    var person = cleanText(state.personName, 60);
+    return state.perspective === "borrowed"
+      ? "I borrowed money" + (person ? " from " + person : "") + "."
+      : "I lent money" + (person ? " to " + person : "") + ".";
+  }
+
+  function loanLeadText(state) {
+    var loan = cleanText(state.loanName, 120);
+    return (loan ? loan + " — " : "") + directionText(state);
+  }
+
   function summaryText(state, result) {
-    var loan = cleanText(state.loanName, 120) || "this loan";
-    var person = cleanText(state.personName, 60) || "the other person";
     var remaining = formatMoney(result.remainingBalanceCents, state.currency);
     var paid = formatMoney(result.paidSinceCents, state.currency);
     var plan = state.planEnabled
       ? "The agreed plan is " + formatMoney(state.regularPaymentCents, state.currency) + " " + frequencyPhrase(state.frequency) + "."
       : "No regular repayment plan is attached.";
     var next;
-    if (result.overpaymentCents > 0) next = "Check the recorded amounts before using this snapshot.";
+    if (result.overpaymentCents > 0) next = "Payments exceed the recorded balance by " + formatMoney(result.overpaymentCents, state.currency) + ". Check the recorded amounts before using this snapshot.";
     else if (!state.planEnabled) next = result.remainingBalanceCents === 0 ? "The recorded balance is zero." : "No next payment date is set.";
     else if (result.planStatus === "Paid in full") next = "The loan is recorded as paid in full.";
     else if (result.nextInstallment && result.nextInstallment.dueDate < result.asOfDate) next = "The next unpaid amount is " + formatMoney(result.nextInstallment.plannedCents - result.nextInstallment.appliedCents, state.currency) + ", due " + formatDate(result.nextInstallment.dueDate) + ".";
     else if (result.nextInstallment) next = "The next payment is " + formatMoney(result.nextInstallment.plannedCents - result.nextInstallment.appliedCents, state.currency) + " on " + formatDate(result.nextInstallment.dueDate) + ".";
     else next = "Check the recorded amounts before using this snapshot.";
-    if (state.perspective === "borrowed") {
-      return "I have " + remaining + " remaining on " + loan + " with " + person + ". I have paid " + paid + " since tracking began. " + plan + " " + next;
-    }
-    return loan + " with " + person + ": " + remaining + " remains. " + paid + " has been paid since tracking began. " + plan + " " + next;
+    return loanLeadText(state) + " The remaining balance is " + remaining + ". Since tracking began, payments total " + paid +
+      (result.additionalBorrowingCents > 0 ? " and extra borrowing totals " + formatMoney(result.additionalBorrowingCents, state.currency) : "") + ". " + plan + " " + next;
   }
 
   function ready(callback) {
@@ -554,6 +640,7 @@
   }
 
   function renderPlaceholder() {
+    invalidateActionFeedback();
     setHidden(els.activitySection, true);
     setHidden(els.resultContent, true);
     setHidden(els.startOver, true);
@@ -650,6 +737,7 @@
   function renderSnapshot(result, state) {
     setHidden(els.snapshotEmpty, true);
     setHidden(els.snapshotData, false);
+    setText("plpt-snapshot-direction", loanLeadText(state));
     setText("plpt-current-balance", formatMoney(result.remainingBalanceCents, state.currency));
     setText("plpt-paid-since", formatMoney(result.paidSinceCents, state.currency));
     setText("plpt-plan-status", result.planStatus);
@@ -692,6 +780,7 @@
   }
 
   function renderTracker(announcement) {
+    invalidateActionFeedback();
     if (!trackerState) { renderPlaceholder(); return; }
     resultState = calculateTracker(trackerState);
     setHidden(els.activitySection, false);
@@ -705,23 +794,33 @@
   }
 
   function createOrUpdateTracker() {
+    invalidateActionFeedback();
     var nextState = collectStartingState();
     var errors = validateCandidate(nextState);
     if (errors.length) { showErrors(errors); return; }
     clearErrors();
     trackerState = nextState;
     els.createTracker.textContent = "Update payment tracker";
-    setHidden(els.updateWarning, true);
+    clearStartingGuard();
     renderTracker("Payment tracker created. Current remaining balance is " + formatMoney(resultState ? calculateTracker(trackerState).remainingBalanceCents : trackerState.startBalanceCents, trackerState.currency) + ".");
     updateSavedControls();
   }
 
   function onStartingInput() {
+    clearErrors();
     updateDynamicFields();
-    if (trackerState) {
-      els.createTracker.textContent = "Update payment tracker";
-      setHidden(els.updateWarning, false);
-    }
+    invalidateActionFeedback();
+    setText("plpt-update-warning", "Updating the starting details recalculates the entire browser snapshot. Earlier browser versions are not preserved.");
+    els.createTracker.removeAttribute("aria-describedby");
+    if (trackerState) els.createTracker.textContent = "Update payment tracker";
+    setHidden(els.updateWarning, !startingDetailsChanged());
+  }
+
+  function onActivityInput() {
+    clearErrors();
+    clearPendingActivityTip();
+    updateActivityHelper();
+    invalidateActionFeedback();
   }
 
   function validateActivity() {
@@ -742,7 +841,10 @@
     els.activityDate.value = localToday();
     els.addActivity.textContent = "Add payment";
     els.cancelEdit.hidden = true;
+    clearPendingActivityTip();
+    clearErrors();
     updateActivityHelper();
+    invalidateActionFeedback();
   }
 
   function updateActivityHelper() {
@@ -750,9 +852,13 @@
     setText("plpt-activity-help", borrowing ? "Use this when more money was added to the same loan after tracking began." : "Record the full amount that was actually paid.");
     els.activityNote.placeholder = borrowing ? "For example, Repair cost added" : "For example, Bank transfer";
     els.addActivity.textContent = editingActivityId ? "Save changes" : (borrowing ? "Add borrowing" : "Add payment");
+    els.cancelEdit.hidden = !hasActivityDraft();
+    els.cancelEdit.textContent = editingActivityId ? "Cancel" : "Clear entry";
   }
 
   function submitActivity() {
+    invalidateActionFeedback();
+    if (!trackerState || !guardStartingDetails()) return;
     var check = validateActivity();
     if (check.errors.length) { showErrors(check.errors); return; }
     var activity = {
@@ -776,6 +882,9 @@
   }
 
   function editActivity(id) {
+    invalidateActionFeedback();
+    if (!guardStartingDetails() || !guardActivityDraft()) return;
+    clearErrors();
     var activity = trackerState.activities.find(function (item) { return item.id === id; });
     if (!activity) return;
     editingActivityId = id;
@@ -785,7 +894,8 @@
     els.activityNote.value = activity.note;
     els.cancelEdit.hidden = false;
     updateActivityHelper();
-    els.activityForm.scrollIntoView({ behavior: "smooth", block: "center" });
+    invalidateActionFeedback();
+    els.activityForm.scrollIntoView({ behavior: root.matchMedia && root.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "center" });
     els.activityType.focus();
   }
 
@@ -834,7 +944,7 @@
     root.document.querySelector('input[name="plan-mode"][value="regular"]').checked = true;
     els.personName.value = "Alex";
     els.loanName.value = "Laptop purchase";
-    if (!els.currency.value) els.currency.value = "$";
+    els.currency.value = "$";
     els.startBalance.value = "1200";
     els.trackingStart.value = start;
     els.paidBefore.value = "";
@@ -849,9 +959,12 @@
       { id: "example-borrowing", type: "borrowing", date: addDays(today, -5), amountCents: 10000, note: "", order: 2 },
     ];
     editingActivityId = null;
+    clearErrors();
+    clearStartingGuard();
     els.createTracker.textContent = "Update payment tracker";
     resetActivityForm();
     renderTracker("Worked example loaded. The current remaining balance is " + formatMoney(85000, trackerState.currency) + ".");
+    updateSavedControls();
     replacementBaseline = tabSnapshot();
     var target = byId("current-loan-snapshot");
     if (target) {
@@ -860,9 +973,14 @@
     }
   }
 
-  function copyText(text, sourceButton) {
-    if (root.navigator && root.navigator.clipboard && root.navigator.clipboard.writeText) return root.navigator.clipboard.writeText(text);
-    return new Promise(function (resolve, reject) {
+  async function copyText(text, sourceButton, isCurrent) {
+    try {
+      var clipboard = root.navigator && root.navigator.clipboard;
+      if (!clipboard || typeof clipboard.writeText !== "function") throw new Error("clipboard unavailable");
+      await clipboard.writeText(text);
+      return isCurrent();
+    } catch (error) {
+      if (!isCurrent()) return false;
       var previousFocus = root.document.activeElement;
       var textarea = root.document.createElement("textarea");
       try {
@@ -873,17 +991,28 @@
         root.document.body.appendChild(textarea);
         textarea.focus();
         textarea.select();
-        var copied = root.document.execCommand("copy");
-        if (copied) resolve(); else reject(new Error("copy failed"));
-      } catch (error) { reject(error); }
-      finally {
+        if (!root.document.execCommand || !root.document.execCommand("copy")) throw new Error("copy failed");
+        return isCurrent();
+      } finally {
         var restoreFocus = root.document.activeElement === textarea;
         if (textarea.parentNode) textarea.parentNode.removeChild(textarea);
         var focusTarget = previousFocus && previousFocus !== root.document.body && previousFocus !== root.document.documentElement && previousFocus.isConnected !== false && typeof previousFocus.focus === "function" ? previousFocus : sourceButton;
-        if (restoreFocus && focusTarget && typeof focusTarget.focus === "function") {
+        if (isCurrent() && restoreFocus && focusTarget && typeof focusTarget.focus === "function") {
           try { focusTarget.focus({ preventScroll: true }); } catch (focusError) { focusTarget.focus(); }
         }
       }
+    }
+  }
+
+  function copySummary() {
+    if (!guardCompleteSnapshot()) return;
+    var invocation = {};
+    latestSummaryCopy = invocation;
+    var isCurrent = function () { return latestSummaryCopy === invocation; };
+    copyText(els.summary.textContent, byId("plpt-copy-summary"), isCurrent).then(function (copied) {
+      if (copied && isCurrent()) outputFeedback("Loan summary copied.");
+    }).catch(function () {
+      if (isCurrent()) outputFeedback("The summary could not be copied automatically. Select the summary text and copy it manually.");
     });
   }
 
@@ -897,6 +1026,7 @@
 
   function downloadCsv() {
     if (!trackerState || !resultState) { setText("plpt-output-status", "Add a valid starting balance before exporting."); return; }
+    if (!guardCompleteSnapshot()) return;
     var regularPlan = trackerState.planEnabled ? "A regular repayment plan was agreed" : "No regular plan";
     var lines = [
       csvRow(["Field", "Value"]),
@@ -1017,6 +1147,9 @@
 
   function updateSavedControls() {
     var saved = readSaved();
+    savedCopyExists = saved.exists === true;
+    savedStateSignature = saved.state ? stateSignature(saved.state) : null;
+    savedReadMessage = saved.error;
     setHidden(els.savedFound, (!saved.exists && !saved.error) || !!trackerState);
     setHidden(els.removeSaved, saved.exists !== true || !trackerState);
     setHidden(byId("plpt-delete-saved-from-notice"), saved.exists !== true);
@@ -1025,6 +1158,8 @@
     els.saveTracker.textContent = saved.exists ? "Update saved tracker" : "Save this tracker on this device";
     els.saveTracker.disabled = !canUseStorage();
     setHidden(els.storageUnavailable, canUseStorage());
+    if (hasUnsavedChanges()) setText("plpt-output-status", UNSAVED_MESSAGE);
+    else if (byId("plpt-output-status").textContent === UNSAVED_MESSAGE) setText("plpt-output-status", "");
     if (!canUseStorage()) {
       setHidden(els.storageUnavailable, false);
       els.saveTracker.disabled = true;
@@ -1032,7 +1167,7 @@
   }
 
   function saveTracker() {
-    if (!trackerState || !canUseStorage()) return;
+    if (!guardCompleteSnapshot() || !canUseStorage()) return;
     var existing = readSaved();
     if (existing.exists === null) { storageMessage(existing.error); return; }
     if (existing.exists) { openDialog(els.replaceDialog, root.document.activeElement); return; }
@@ -1046,6 +1181,7 @@
   }
 
   function persistTracker() {
+    if (!guardCompleteSnapshot()) return;
     try {
       root.localStorage.setItem(STORAGE_KEY, JSON.stringify(savedPayload()));
       closeDialog(els.replaceDialog);
@@ -1069,6 +1205,7 @@
     syncFormFromState(saved);
     els.createTracker.textContent = "Update payment tracker";
     resetActivityForm();
+    clearStartingGuard();
     renderTracker("Saved tracker restored. Current remaining balance is " + formatMoney(calculateTracker(saved).remainingBalanceCents, saved.currency) + ".");
     updateSavedControls();
   }
@@ -1102,7 +1239,7 @@
     root.document.querySelector('input[name="loan-stage"][value="new"]').checked = true;
     root.document.querySelector('input[name="plan-mode"][value="none"]').checked = true;
     els.createTracker.textContent = "Create payment tracker";
-    setHidden(els.updateWarning, true);
+    clearStartingGuard();
     resetActivityForm();
     updateDynamicFields();
     renderPlaceholder();
@@ -1127,7 +1264,8 @@
       els.startingForm.addEventListener("input", onStartingInput);
       els.startingForm.addEventListener("change", onStartingInput);
       els.activityForm.addEventListener("submit", function (event) { event.preventDefault(); submitActivity(); });
-      els.activityType.addEventListener("change", updateActivityHelper);
+      els.activityForm.addEventListener("input", onActivityInput);
+      els.activityForm.addEventListener("change", onActivityInput);
       els.cancelEdit.addEventListener("click", resetActivityForm);
       els.activityBody.addEventListener("click", function (event) {
         var button = event.target.closest("button[data-action]");
@@ -1137,8 +1275,8 @@
       });
       els.showSchedule.addEventListener("click", function () { els.showSchedule.dataset.expanded = els.showSchedule.dataset.expanded === "true" ? "false" : "true"; renderSchedule(resultState, trackerState); });
       root.document.querySelectorAll('[data-action="load-example"]').forEach(function (button) { button.addEventListener("click", loadExample); button.hidden = false; });
-      byId("plpt-copy-summary").addEventListener("click", function () { if (!trackerState || !resultState) return; copyText(els.summary.textContent, byId("plpt-copy-summary")).then(function () { setText("plpt-output-status", "Loan summary copied."); }).catch(function () { setText("plpt-output-status", "The summary could not be copied automatically. Select the summary text and copy it manually."); }); });
-      byId("plpt-print").addEventListener("click", function () { root.print(); });
+      byId("plpt-copy-summary").addEventListener("click", copySummary);
+      byId("plpt-print").addEventListener("click", function () { if (guardCompleteSnapshot()) root.print(); });
       byId("plpt-export").addEventListener("click", downloadCsv);
       els.saveTracker.addEventListener("click", saveTracker);
       els.removeSaved.addEventListener("click", removeSaved);
