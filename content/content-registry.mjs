@@ -3236,7 +3236,7 @@ export const contentRegistry = [
       "weighted utilities",
       "prorate roommate bills",
     ],
-    updated: "2026-12-07",
+    updated: "2026-12-12",
     status: "live",
     priority: "core",
     primaryCta: "Calculate roommate bills",

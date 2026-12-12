@@ -1379,3 +1379,59 @@ html.roommate-calc-editorial-document[lang="en"] body.roommate-bill-page .roomma
     align-items: center;
   }
 }
+
+/* English calculator states and a native shortcut in the stacked workspace. */
+html.roommate-calc-editorial-document[lang="en"] body.roommate-bill-page .roommate-results-panel [hidden],
+html.roommate-calc-editorial-document[lang="en"] body.roommate-bill-page .roommate-see-result[hidden] {
+  display: none !important;
+}
+html.roommate-calc-editorial-document[lang="en"] body.roommate-bill-page .roommate-see-result {
+  display: none;
+}
+@media (max-width: 1100px) {
+  html.roommate-calc-editorial-document[lang="en"] body.roommate-bill-page .roommate-see-result:not([hidden]) {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    margin-top: .5rem;
+    color: #18212b;
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: .15em;
+    border-bottom: 0;
+  }
+  html.roommate-calc-editorial-document[lang="en"] body.roommate-bill-page .roommate-see-result:focus-visible {
+    outline: 3px solid #355428;
+    outline-offset: 3px;
+  }
+}
+
+html.roommate-calc-editorial-document[lang="en"] body.roommate-bill-page #roommate-result-warning.roommate-empty-instruction {
+  color: rgba(33, 41, 49, .88) !important;
+  margin: .4rem 0 0 !important;
+}
+html.roommate-calc-editorial-document[lang="en"] body.roommate-bill-page .roommate-check-row {
+  text-transform: none;
+  letter-spacing: normal;
+}
+html.roommate-calc-editorial-document[lang="en"] body.roommate-bill-page .roommate-check-row input[type="checkbox"] {
+  z-index: auto;
+  float: none;
+  margin: .2rem 0 0;
+  align-self: flex-start;
+}
+html.roommate-calc-editorial-document[lang="en"] body.roommate-bill-page .roommate-check-row input[type="checkbox"]:focus-visible {
+  outline: 3px solid #355428;
+  outline-offset: 3px;
+}
+html.roommate-calc-editorial-document[lang="en"] body.roommate-bill-page .roommate-electricity-example > #electricity-example {
+  min-width: 0;
+  max-width: 100%;
+}
+html.roommate-calc-editorial-document[lang="en"] body.roommate-bill-page .roommate-electricity-example [data-action="load-preset"] {
+  box-sizing: border-box;
+  width: fit-content;
+  max-width: 100%;
+  padding: .6rem .75rem;
+  white-space: normal;
+}

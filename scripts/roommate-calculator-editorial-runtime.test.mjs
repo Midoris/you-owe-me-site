@@ -19,7 +19,7 @@ function fixture(options={}){
     return prefix?(!prefix[1]||node.tagName===prefix[1])&&(node.getAttribute(prefix[2])||'').startsWith(prefix[3]):matches(part);
   });};
   [e.document,...e.document.querySelectorAll('*')].forEach(decorate);const create=e.document.createElement;e.document.createElement=tag=>{const node=create(tag);decorate(node);return node;};
-  e.confirmations=[];e.window.confirm=text=>{e.confirmations.push(text);return options.confirm!==false;};e.window.RoommateBillSplitModel=model;e.run(script);return e;
+  e.confirmations=[];e.window.confirm=text=>{e.confirmations.push(text);return options.confirm!==false;};e.window.RoommateBillSplitModel=model;e.run(script);if(!options.blank)e.query(action('load-example')).dispatchEvent({type:'click'});return e;
 }
 function inputs(e){return e.document.querySelectorAll('input,select').map(n=>[n.id,n.value,n.checked]);}
 const rooms=[{id:'a',name:'Alex'},{id:'b',name:'Blair'}],bill={id:'bill',amount:'100',description:'Bill',paidBy:'a',includedIds:['a','b'],mode:'simple'};
@@ -82,10 +82,11 @@ test('invalid repayments and previous balances block copying at their own first 
   }
 });
 
-test('repayment-only credits agree across primary result, detail and copied message without inventing an old debt',async()=>{
+test('repayment-only entries require an original bill or previous balance and never expose reverse balances',async()=>{
   const e=fixture();await e.click(action('start-blank'));await e.click(action('add-repayment'));edit(e,controls(e,'repayment-amount-')[0],'15');
-  assert.match(e.query('[data-settlement-list]').textContent,/Roommate 2 owes Roommate 1 \$15.00/);assert.match(e.query('[data-assumptions]').textContent,/do not establish an earlier debt/);
-  for(const a of['copy-generated-message','copy-detailed-summary']){await e.click(action(a));assert.match(e.copied.at(-1),/does not establish an earlier debt|do not establish an earlier debt/);assert.match(e.copied.at(-1),/\$15/);}
+  assert.equal(e.query('[data-result-warning]').textContent,'Add the original bill or previous balance before applying a repayment.');
+  for(const selector of['[data-settlement-list]','[data-balance-summary]','[data-detailed-summary]','[data-generated-message]'])assert.equal(e.query(selector).textContent,'');
+  for(const a of['copy-generated-message','copy-detailed-summary']){await e.click(action(a));assert.equal(e.copied.length,0);}
 });
 
 test('replacement confirmation preserves all edited inputs and results on Cancel, then accepts the requested replacement',async()=>{
@@ -170,14 +171,12 @@ test('raw current neutral tones preserve ordinary bills, computed settlements an
   assert.match(detail,/Billing period: Final move-out costs/);assert.match(e.query('[data-settlement-list]').textContent,/Alex owes Maya \$410.00Sam owes Maya \$550.00/);assert.deepEqual(e.events,[]);
 });
 
-test('all current tones retain empty, incomplete and repayment-only warning precedence over neutral settle-up copy',async()=>{
-  const empty=fixture();await empty.click(action('start-blank'));
-  const repayment=fixture();await repayment.click(action('start-blank'));await repayment.click(action('add-repayment'));edit(repayment,controls(repayment,'repayment-amount-')[0],'15');
+test('all current tones keep no-data and repayment-only messages unavailable while invalid entries block copy',async()=>{
+  const empty=fixture({blank:true}),repayment=fixture({blank:true});await repayment.click(action('add-repayment'));edit(repayment,controls(repayment,'repayment-amount-')[0],'15');
   const invalid=await previousBalanceFixture(0);edit(invalid,controls(invalid,'previous-amount-')[0],'1.001');
   for(const tone of['friendly','direct','short']){
-    empty.edit('#roommate-message-tone',tone,'change');await empty.click(action('copy-generated-message'));assert.equal(empty.copied.at(-1),'Hey everyone - I am adding the shared household bills here so we can settle up from one clear record.');
-    repayment.edit('#roommate-message-tone',tone,'change');await repayment.click(action('copy-generated-message'));assert.equal(repayment.copied.at(-1),'The repayments entered produce these suggested offsets: Roommate 2 owes Roommate 1 $15. No bills or previous balance were entered; this does not establish an earlier debt.');
-    invalid.edit('#roommate-message-tone',tone,'change');assert.equal(invalid.query('[data-generated-message]').textContent,'Fix the highlighted bills or adjustments before preparing a settle-up message.');await invalid.click(action('copy-generated-message'));assert.equal(invalid.copied.length,0);assert.equal(invalid.document.activeElement,controls(invalid,'previous-amount-')[0]);
+    for(const e of[empty,repayment,invalid]){e.edit('#roommate-message-tone',tone,'change');assert.equal(e.query('[data-generated-message]').textContent,'');await e.click(action('copy-generated-message'));assert.equal(e.copied.length,0);}
+    assert.equal(invalid.document.activeElement,controls(invalid,'previous-amount-')[0]);
   }
-  for(const e of[empty,repayment,invalid])assert.deepEqual(e.events,[]);
+  for(const e of [empty,repayment,invalid]) assert.deepEqual(e.events,[]);
 });

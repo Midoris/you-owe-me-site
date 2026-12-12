@@ -37,6 +37,65 @@
   const els = {};
   let baselineInputs = "";
   let latestCopy = null;
+  let participantLabels = new Map();
+  let labelSignature = "";
+
+  function normalizedName(value) {
+    return String(value || "").normalize("NFC").trim().replace(/\s+/gu, " ").toLowerCase();
+  }
+
+  function refreshParticipantLabels() {
+    const entries = state.roommates.map((roommate, index) => ({ id: roommate.id, name: roommate.name.trim() || `Roommate ${index + 1}` }));
+    state.expenses.forEach((expense) => {
+      if (expense.mode === "fixedUsage" && expense.guest && expense.guest.enabled) {
+        entries.push({ id: `guest:${expense.id}`, name: expense.guest.name.trim() || "Guest" });
+      }
+    });
+    const signature = JSON.stringify([entries, state.roommates.map((roommate) => Boolean(roommate.name.trim()))]);
+    if (signature === labelSignature) return;
+    labelSignature = signature;
+    const counts = new Map();
+    entries.forEach(({ name }) => counts.set(normalizedName(name), (counts.get(normalizedName(name)) || 0) + 1));
+    const labels = entries.map(({ name }, index) => counts.get(normalizedName(name)) > 1 ? `${name} (${index + 1})` : name);
+    const collides = new Set(labels.map(normalizedName)).size !== labels.length;
+    participantLabels = new Map(entries.map(({ id, name }, index) => [id, collides ? `${name} (${index + 1})` : labels[index]]));
+    const editor = document.querySelector(".roommate-editor");
+    editor.querySelectorAll("option").forEach((option) => {
+      if (participantLabels.has(option.value) && option.textContent !== participantLabels.get(option.value)) option.textContent = participantLabels.get(option.value);
+    });
+    editor.querySelectorAll("[data-participant-label]").forEach((node) => {
+      const id = node.getAttribute("data-participant-label");
+      const text = participantLabels.get(id) + (node.getAttribute("data-participant-suffix") || "");
+      if (participantLabels.has(id) && node.textContent !== text) node.textContent = text;
+    });
+    editor.querySelectorAll("[data-roommate-remove]").forEach((button) => {
+      const text = `Remove ${participantLabels.get(button.getAttribute("data-roommate-remove")) || "roommate"}`;
+      if (button.getAttribute("aria-label") !== text) button.setAttribute("aria-label", text);
+    });
+    const numbered = entries.some(({ id, name }) => participantLabels.get(id) !== name);
+    const blank = state.roommates.some((roommate) => !roommate.name.trim());
+    if (els.roommateMessage) els.roommateMessage.textContent = [blank ? "Add a name or nickname for each roommate." : "", numbered ? "Matching names are numbered." : ""].filter(Boolean).join(" ");
+  }
+
+  function invalidateGeneratedCopy() {
+    if (latestCopy && latestCopy.generated) latestCopy = null;
+    [els.generatedCopyStatus, els.detailedCopyStatus].forEach((status) => {
+      if (!status) return;
+      window.clearTimeout(status.copyTimer);
+      status.copyOwner = null;
+      status.textContent = "";
+    });
+  }
+
+  function hasOriginalBalance(result) {
+    return result.expenseCount > 0 || result.previousBalanceCount > 0;
+  }
+
+  function emptyResultPrompt(result) {
+    return result.repaymentCount > 0
+      ? "Add the original bill or previous balance before applying a repayment."
+      : "Add a shared bill or previous balance to see who owes whom.";
+  }
 
   function inputSnapshot() {
     return JSON.stringify({
@@ -157,7 +216,7 @@
 
   function getRoommateName(roommate, index) {
     const name = roommate && roommate.name ? roommate.name.trim() : "";
-    return name || `Roommate ${index + 1}`;
+    return participantLabels.get(roommate.id) || name || `Roommate ${index + 1}`;
   }
 
   function getRoommateIndex(id) {
@@ -203,6 +262,11 @@
     const label = document.createElement("label");
     label.htmlFor = control.id;
     label.textContent = labelText;
+    const person = state.roommates.find((roommate) => control.id.endsWith(roommate.id));
+    if (person && (control.id.startsWith("custom-share-") || control.id.startsWith("fixed-custom-"))) {
+      label.setAttribute("data-participant-label", person.id);
+      label.setAttribute("data-participant-suffix", control.id.startsWith("fixed-custom-") ? " fixed share" : "");
+    }
     wrap.appendChild(label);
     wrap.appendChild(control);
 
@@ -280,6 +344,7 @@
 
   function render() {
     normalizeState();
+    refreshParticipantLabels();
     renderRoommates();
     renderExpenses();
     renderRepayments();
@@ -289,8 +354,6 @@
 
   function renderRoommates() {
     clearNode(els.roommateList);
-    const namesHaveBlank = state.roommates.some((roommate) => !roommate.name.trim());
-    els.roommateMessage.textContent = namesHaveBlank ? "Add a name or nickname for each roommate." : "";
 
     state.roommates.forEach((roommate, index) => {
       const row = document.createElement("div");
@@ -303,9 +366,7 @@
       input.addEventListener("input", () => {
         roommate.name = input.value;
         input.setAttribute("aria-invalid", roommate.name.trim() ? "false" : "true");
-        els.roommateMessage.textContent = state.roommates.some((person) => !person.name.trim())
-          ? "Add a name or nickname for each roommate."
-          : "";
+        refreshParticipantLabels();
         renderExpenses();
         renderRepayments();
         renderPreviousBalances();
@@ -317,6 +378,7 @@
       remove.className = "roommate-remove-button";
       remove.textContent = "Remove";
       remove.setAttribute("aria-label", `Remove ${getRoommateName(roommate, index)}`);
+      remove.setAttribute("data-roommate-remove", roommate.id);
       remove.addEventListener("click", () => removeRoommate(roommate.id));
 
       row.append(makeField(`Roommate ${index + 1}`, input), remove);
@@ -351,6 +413,7 @@
       description.maxLength = 70;
       description.addEventListener("input", () => {
         expense.description = description.value;
+        renderExpenseValidation(expense, card);
         updateResults();
       });
 
@@ -398,6 +461,8 @@
       note.maxLength = 100;
       note.addEventListener("input", () => {
         expense.note = note.value;
+        renderExpenseValidation(expense, card);
+        updateResults();
       });
 
       const validation = document.createElement("p");
@@ -452,6 +517,7 @@
 
       const text = document.createElement("span");
       text.textContent = getRoommateName(roommate, index);
+      text.setAttribute("data-participant-label", roommate.id);
       label.append(checkbox, text);
       grid.appendChild(label);
     });
@@ -779,6 +845,7 @@
     group.className = "roommate-usage-person";
     const legend = document.createElement("legend");
     legend.textContent = name;
+    legend.setAttribute("data-participant-label", id);
 
     const days = makeInput(`usage-days-${expense.id}-${id}`, detail.daysPresent, "number");
     days.min = "0";
@@ -845,7 +912,7 @@
     [name, days, weight].forEach((input) => input.setAttribute("aria-describedby", `expense-validation-${expense.id}`));
 
     const responsibility = makeSelect(`guest-responsibility-${expense.id}`);
-    [["direct", "Occupant pays directly"], ["host", "A host is responsible"]].forEach(([value, textValue]) => {
+    [["direct", "Guest pays"], ["host", "Host pays"]].forEach(([value, textValue]) => {
       const option = document.createElement("option");
       option.value = value;
       option.textContent = textValue;
@@ -950,6 +1017,8 @@
       note.maxLength = 100;
       note.addEventListener("input", () => {
         repayment.note = note.value;
+        renderAdjustmentValidation(repayment, card, "repayment");
+        updateResults();
       });
 
       const validation = document.createElement("p");
@@ -1024,6 +1093,8 @@
       note.maxLength = 100;
       note.addEventListener("input", () => {
         balance.note = note.value;
+        renderAdjustmentValidation(balance, card, "previous");
+        updateResults();
       });
 
       const validation = document.createElement("p");
@@ -1044,7 +1115,11 @@
   }
 
   function getExpenseErrors(expense) {
-    return MODEL.validateExpense(expense, state.roommates);
+    const errors = MODEL.validateExpense(expense, state.roommates);
+    if (!String(expense.amount || "").trim() && [expense.description, expense.note].some((value) => String(value || "").trim())) {
+      errors.push({ field: "amount", message: "Enter an amount for this bill." });
+    }
+    return errors;
   }
 
   function renderExpenseValidation(expense, card) {
@@ -1081,7 +1156,11 @@
   }
 
   function validateAdjustment(row, type) {
-    return MODEL.validateAdjustment(row, type, state.roommates);
+    const errors = MODEL.validateAdjustment(row, type, state.roommates);
+    if (!String(row.amount || "").trim() && String(row.note || "").trim()) {
+      errors.push({ field: "amount", message: "Enter an amount for this adjustment." });
+    }
+    return errors;
   }
 
   function renderAdjustmentValidation(row, card, type) {
@@ -1107,7 +1186,26 @@
   }
 
   function calculate() {
-    const raw = MODEL.calculate(state);
+    // Labels are a presentation-only projection; raw inputs and distinct IDs stay intact.
+    const displayState = Object.assign({}, state, {
+      roommates: state.roommates.map((roommate, index) => Object.assign({}, roommate, { name: getRoommateName(roommate, index) })),
+      expenses: state.expenses.map((expense) => Object.assign({}, expense, {
+        guest: Object.assign({}, expense.guest, { name: expense.guest.name.trim() ? (participantLabels.get(`guest:${expense.id}`) || expense.guest.name) : expense.guest.name })
+      }))
+    });
+    const raw = MODEL.calculate(displayState);
+    state.expenses.forEach((expense) => {
+      if (!String(expense.amount || "").trim()) {
+        const errors = getExpenseErrors(expense);
+        if (errors.length) raw.errors.push({ expenseId: expense.id, errors });
+      }
+    });
+    [[state.repayments, "repayment"], [state.previousBalances, "previous"]].forEach(([rows, type]) => rows.forEach((row) => {
+      if (!String(row.amount || "").trim()) {
+        const errors = validateAdjustment(row, type);
+        if (errors.length) raw.adjustmentErrors.push({ type, adjustmentId: row.id, errors });
+      }
+    }));
     const result = {
       raw,
       totalBills: raw.totalBillsCents,
@@ -1143,7 +1241,26 @@
   }
 
   function updateResults() {
+    invalidateGeneratedCopy();
+    refreshParticipantLabels();
     const result = calculate();
+    const hasOriginal = hasOriginalBalance(result);
+    if (!hasOriginal && !isIncomplete(result)) els.resultWarning.classList.add("roommate-empty-instruction");
+    else els.resultWarning.classList.remove("roommate-empty-instruction");
+    els.resultBlocks.forEach((block) => { block.hidden = !hasOriginal; });
+    if (els.resultAudit) els.resultAudit.hidden = !hasOriginal;
+    if (els.resultAppShortcut) els.resultAppShortcut.hidden = !hasOriginal;
+    if (els.seeResult) els.seeResult.hidden = !hasOriginal || isIncomplete(result);
+    if (!hasOriginal) {
+      [els.settlementList, els.balanceSummary, els.monthlySummary, els.billBreakdown, els.assumptions].forEach(clearNode);
+      state.roommateMessage = "";
+      state.detailedSummary = "";
+      els.generatedMessage.textContent = "";
+      els.detailedSummary.textContent = "";
+      els.resultWarning.hidden = false;
+      els.resultWarning.textContent = isIncomplete(result) ? "Fix the highlighted bills or adjustments to calculate a result." : emptyResultPrompt(result);
+      return;
+    }
     if (els.resultWarning) {
       els.resultWarning.hidden = !isIncomplete(result);
       els.resultWarning.textContent = isIncomplete(result)
@@ -1684,7 +1801,8 @@
     render();
     baselineInputs = inputSnapshot();
     const calculator = document.querySelector("#calculator");
-    if (calculator) calculator.scrollIntoView({ behavior: "smooth", block: "start" });
+    const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (calculator) calculator.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
   }
 
   function focusFirstInvalidRow(result) {
@@ -1707,16 +1825,22 @@
       focusFirstInvalidRow(result);
       return;
     }
+    if (!hasOriginalBalance(result)) {
+      invalidateGeneratedCopy();
+      setCopyStatus(status, emptyResultPrompt(result));
+      return;
+    }
     copyText(detailed ? state.detailedSummary : state.roommateMessage, status, button,
       detailed ? els.detailedSummary : els.generatedMessage);
   }
 
   async function copyText(text, statusElement, sourceButton, sourceElement) {
     if (!text) return;
-    const invocation = {};
+    const invocation = { generated: statusElement === els.generatedCopyStatus || statusElement === els.detailedCopyStatus };
     latestCopy = invocation;
     if (statusElement) {
       window.clearTimeout(statusElement.copyTimer);
+      statusElement.copyOwner = null;
       statusElement.textContent = "";
     }
     try {
@@ -1742,7 +1866,7 @@
         const restoreFocus = document.activeElement === textarea;
         if (textarea.parentNode) textarea.parentNode.removeChild(textarea);
         const focusTarget = previousFocus && previousFocus !== document.body && previousFocus !== document.documentElement && previousFocus.isConnected !== false && typeof previousFocus.focus === "function" ? previousFocus : sourceButton;
-        if (restoreFocus && focusTarget && typeof focusTarget.focus === "function") {
+        if (latestCopy === invocation && restoreFocus && focusTarget && typeof focusTarget.focus === "function") {
           try { focusTarget.focus({ preventScroll: true }); } catch (focusError) { focusTarget.focus(); }
         }
       }
@@ -1769,10 +1893,12 @@
 
   function setCopyStatus(statusElement, text) {
     if (!statusElement) return;
+    const owner = {};
+    statusElement.copyOwner = owner;
     statusElement.textContent = text;
     window.clearTimeout(statusElement.copyTimer);
     statusElement.copyTimer = window.setTimeout(() => {
-      if (statusElement.textContent === text) statusElement.textContent = "";
+      if (statusElement.copyOwner === owner) statusElement.textContent = "";
     }, 2400);
   }
 
@@ -1862,8 +1988,12 @@
     els.billingPeriod = document.querySelector("#roommate-billing-period");
     els.messageTone = document.querySelector("#roommate-message-tone");
 
+    els.resultBlocks = document.querySelectorAll(".roommate-results-panel .roommate-result-block");
+    els.resultAudit = document.querySelector(".roommate-audit-details");
+    els.resultAppShortcut = document.querySelector(".roommate-result-app-shortcut");
+    els.seeResult = document.querySelector(".roommate-see-result");
     bindEvents();
-    loadExample();
+    startBlank();
   }
 
   if (document.readyState === "loading") {

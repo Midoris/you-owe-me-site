@@ -4,7 +4,7 @@ import {readFileSync} from 'node:fs';
 import {execFileSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
 import {parseStaticPage} from '../tests/helpers/static-dom.mjs';
-import {normalizeReviewedFirstRequestDinnerSource,normalizeReviewedSeoSource} from '../tests/helpers/reviewed-language-copy.mjs';
+import {normalizeReviewedRoommateCalculatorStatesSource,normalizeReviewedFirstRequestDinnerSource,normalizeReviewedSeoSource} from '../tests/helpers/reviewed-language-copy.mjs';
 import {contentRegistry} from '../content/content-registry.mjs';
 const base='ebd131e221d710110240624421070f0e32b6a5b6',file='blog/how-to-ask-someone-to-pay-you-back-without-being-rude/index.html',route='/blog/how-to-ask-someone-to-pay-you-back-without-being-rude/';
 const read=f=>readFileSync(new URL('../'+f,import.meta.url),'utf8'),old=f=>execFileSync('git',['show',base+':'+f],{encoding:'utf8'}),raw=read(file),previous=old(file),doc=parseStaticPage(raw),parent=parseStaticPage(previous),attrs=n=>Object.fromEntries([...n.attributes]);
@@ -15,7 +15,7 @@ const description='Ask a friend to pay you back. Copy a text for a $45 share of 
 test('dinner example inverses are unique, parent-safe, idempotent, path-bound and sensitive to all fragment mutations',()=>{
  assert.deepEqual(Object.keys(admissions).sort(),[file,'styles/blog-first-repayment-request.css','content/content-registry.mjs','sitemap.xml'].sort());
  for(const[f,pairs]of Object.entries(admissions)){
-  const current=read(f),before=old(f);let restored=current;
+  const current=normalizeReviewedRoommateCalculatorStatesSource(read(f),f),before=old(f);let restored=current;
   for(const[now,was]of pairs){assert.ok(now.length>0);assert.notEqual(now,current);assert.equal(restored.split(now).length,2,f);restored=restored.replace(now,()=>was);}
   assert.equal(restored,before,f);assert.equal(normalizeReviewedFirstRequestDinnerSource(current,f),before,f);assert.equal(normalizeReviewedFirstRequestDinnerSource(before,f),before,f+': parent');assert.equal(normalizeReviewedFirstRequestDinnerSource(normalizeReviewedFirstRequestDinnerSource(current,f),f),before,f+': twice');assert.equal(normalizeReviewedFirstRequestDinnerSource(Buffer.from(current),f).toString(),before,f+': bytes');assert.equal(normalizeReviewedFirstRequestDinnerSource(current,'wrong/'+f),current,f+': path');assert.equal(normalizeReviewedSeoSource(current,f),normalizeReviewedSeoSource(before,f),f+': chain');
   for(const[now]of pairs){for(const pos of[0,Math.floor(now.length/2),now.length]){const changed=current.replace(now,()=>now.slice(0,pos)+'\nUNREVIEWED CHANGE\n'+now.slice(pos));assert.notEqual(normalizeReviewedFirstRequestDinnerSource(changed,f),before,f);assert.notEqual(normalizeReviewedSeoSource(changed,f),normalizeReviewedSeoSource(before,f),f);}assert.notEqual(normalizeReviewedFirstRequestDinnerSource(current+now,f),before,f+': duplicate');}
