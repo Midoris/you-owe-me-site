@@ -4,6 +4,7 @@ function readSeoAdmissions(change) {
   return JSON.parse(fs.readFileSync(new URL(`../fixtures/${change}-reviewed-admissions.json`, import.meta.url), "utf8"));
 }
 
+const splitNamesAdmissions = readSeoAdmissions("split-names");
 const homeLedgerAdmissions = readSeoAdmissions("home-ledger");
 const familyHelpAcquisitionAdmissions = readSeoAdmissions("family-help-acquisition");
 const frenchBorrowAcquisitionAdmissions = readSeoAdmissions("french-borrow-acquisition");
@@ -55,6 +56,7 @@ const borrowEditorialAdmissions = readSeoAdmissions("borrow-editorial");
 const reminderEditorialAdmissions = readSeoAdmissions("reminder-editorial");
 const splitEditorialAdmissions = readSeoAdmissions("split-editorial");
 const seoAdmissions = [
+  splitNamesAdmissions,
   homeLedgerAdmissions,
   familyHelpAcquisitionAdmissions,
   frenchBorrowAcquisitionAdmissions,
@@ -251,8 +253,23 @@ export function normalizeReviewedReminderAcquisitionSource(source, file) {
   return text === original ? source : bytes ? Buffer.from(text) : text;
 }
 
+// Exact English split-name safety, async-status revisions and scoped source copy.
+export function normalizeReviewedSplitNamesSource(source, file) {
+  const bytes = Buffer.isBuffer(source);
+  const original = bytes ? source.toString("utf8") : source;
+  let text = original;
+  for (const [current, previous] of splitNamesAdmissions[file] || []) {
+    const offset = text.indexOf(current);
+    if (offset !== -1 && offset === text.lastIndexOf(current) && (file !== "assets/css/noscript.css" || offset === 0)) {
+      text = text.slice(0, offset) + previous + text.slice(offset + current.length);
+    }
+  }
+  return text === original ? source : bytes ? Buffer.from(text) : text;
+}
+
 // Exact English homepage ledger, partial-repayment definition and app-only Chinese support.
 export function normalizeReviewedHomeLedgerSource(source, file) {
+  source = normalizeReviewedSplitNamesSource(source, file);
   const bytes = Buffer.isBuffer(source);
   const original = bytes ? source.toString("utf8") : source;
   let text = original;
@@ -888,7 +905,7 @@ export function normalizeReviewedSeoSource(source, file) {
   for (const admission of seoAdmissions) {
     for (const [current, previous] of admission[file] || []) {
       const offset = text.indexOf(current);
-      if (offset !== -1 && offset === text.lastIndexOf(current)) {
+      if (offset !== -1 && offset === text.lastIndexOf(current) && (file !== "assets/css/noscript.css" || offset === 0)) {
         text = text.slice(0, offset) + previous + text.slice(offset + current.length);
       }
     }

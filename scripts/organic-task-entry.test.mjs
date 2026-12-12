@@ -126,11 +126,12 @@ test("People disclosure preserves node, open state, identities and results acros
   assert.deepEqual(edited.expenses[0].includedPeople, before.people.slice(0, 2).map(p => p.id));
   assert.equal(edited.expenses[1].paidBy, before.people[0].id);
   assert.equal(env.result().total, 120);
-  assert.deepEqual(env.result().transfers, [{ from: "Alex", to: "Alex", amount: 60 }]);
+  assert.deepEqual(env.result().transfers, [{ from: "Alex (1)", to: "Alex (2)", amount: 60 }]);
   assert.equal(env.query("[data-example-marker]").hidden, true);
   assert.deepEqual(env.fetches, []);
   assert.deepEqual(env.navigations, []);
-  assert.deepEqual(env.events.map(e => e.detail), [{ eventName: "split_result_ready" }, { eventName: "split_transfer_offer_viewed" }]);
+  assert.equal(env.query("[data-tool-transfer]").hidden, true, "Matching names withhold the optional Clip");
+  assert.deepEqual(env.events.map(e => e.detail), [{ eventName: "split_result_ready" }]);
 });
 
 test("expense DOM and keyboard order puts amount and payer before participants and optional description", () => {

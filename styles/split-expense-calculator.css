@@ -1100,3 +1100,29 @@ html[lang="en"] body.calculator-page [data-tool-transfer] > summary:focus-visibl
   outline: 3px solid rgba(53, 84, 40, 0.32);
   outline-offset: 3px;
 }
+
+/* English phone controls: keep the symbol field beside its label and proof calm. */
+@media (max-width: 736px) {
+  html[lang="en"] body.calculator-page .currency-control {
+    display: grid;
+    grid-template-columns: max-content minmax(0, 6.5rem);
+    align-items: center;
+    gap: 0.75rem;
+    flex-basis: 100%;
+  }
+  html[lang="en"] body.calculator-page .currency-control label {
+    margin: 0;
+    white-space: nowrap;
+  }
+  html[lang="en"] body.calculator-page .people-disclosure[open] {
+    flex-basis: 100%;
+  }
+  html[lang="en"] body.calculator-page .split-result-app-card .lt-maintenanceProof {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.2rem;
+  }
+  html[lang="en"] body.calculator-page .split-result-app-card .split-maintenance-separator {
+    display: none;
+  }
+}

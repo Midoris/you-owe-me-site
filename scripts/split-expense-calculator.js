@@ -26,7 +26,7 @@
     : "https://you-owe-me.com/tools/split-expense-calculator/";
 
   const englishCopy = {
-    "People ({count}): edit names or remove people": "People ({count}): edit names",
+    "People ({count}): edit names or remove people": "People ({count}): edit or remove",
     "Split between / included people": "Who shares this expense?",
     "Fair share:": "Share of expenses:",
     "Everyone is settled.": "No reimbursement is needed based on these expenses.",
@@ -147,6 +147,9 @@
   let transferExposureEmitted = false;
   let transferAttempt = null;
   let transferBusy = false;
+  let englishDisplayNames = [];
+  let englishMatchingNames = false;
+  let englishActionRevision = 0;
 
   function makeId(prefix) {
     const random = Math.random().toString(36).slice(2, 8);
@@ -170,9 +173,49 @@
     };
   }
 
-  function getPersonName(person, index) {
+  function rawPersonName(person, index) {
     const name = (person && person.name ? person.name : "").trim();
     return name || translate("Person {number}", { number: index + 1 });
+  }
+
+  // Normalize once per people change/render, not for every expense label.
+  // Typed state and native transfer drafts never receive derived labels.
+  function refreshEnglishDisplayNames() {
+    if (locale !== "en") return;
+    const names = state.people.map(rawPersonName);
+    const keyForName = name => name.normalize("NFC").replace(/\s+/gu, " ").toLocaleLowerCase("en");
+    const keys = names.map(keyForName);
+    const counts = new Map();
+    keys.forEach(key => counts.set(key, (counts.get(key) || 0) + 1));
+    englishMatchingNames = counts.size !== keys.length;
+    englishDisplayNames = names.map((name, index) => counts.get(keys[index]) > 1 ? `${name} (${index + 1})` : name);
+    // A literal name such as "Alex (1)" can collide with a generated suffix.
+    // Numbering all names then guarantees distinct final displayed labels.
+    if (new Set(englishDisplayNames.map(keyForName)).size !== names.length) {
+      englishDisplayNames = names.map((name, index) => `${name} (${index + 1})`);
+    }
+  }
+
+  function getPersonName(person, index) {
+    return locale === "en" ? englishDisplayNames[index] ?? rawPersonName(person, index) : rawPersonName(person, index);
+  }
+
+  function refreshEnglishPeopleLabels() {
+    if (locale !== "en") return;
+    els.peopleMessage.textContent = state.message || (englishMatchingNames ? "Matching names are numbered." : "");
+    els.peopleList.querySelectorAll(".person-row").forEach((row, index) => {
+      row.querySelector("button").setAttribute("aria-label", translatePlain("Remove {name}", { name: getPersonName(state.people[index], index) }));
+    });
+  }
+
+  function clearEnglishActionStatus() {
+    if (locale !== "en") return;
+    englishActionRevision += 1;
+    setActionStatus("");
+  }
+
+  function setCurrentActionStatus(text, revision) {
+    if (locale !== "en" || revision === englishActionRevision) setActionStatus(text);
   }
 
   function getPersonNameById(id) {
@@ -294,6 +337,7 @@
 
   function render() {
     normalizeState();
+    refreshEnglishDisplayNames();
     renderPeople();
     renderExpenses();
     renderResults(calculate());
@@ -324,6 +368,8 @@
         person.name = input.value;
         state.message = "";
         normalizeState();
+        refreshEnglishDisplayNames();
+        refreshEnglishPeopleLabels();
         renderExpenses();
         renderResults(calculate());
       });
@@ -338,6 +384,7 @@
       row.append(makeField(translate("Person {number}", { number: index + 1 }), input), remove);
       els.peopleList.appendChild(row);
     });
+    refreshEnglishPeopleLabels();
   }
 
   function renderExpenses() {
@@ -484,6 +531,7 @@
   }
 
   function calculate() {
+    refreshEnglishDisplayNames();
     const paid = new Map(state.people.map(person => [person.id, 0]));
     const share = new Map(state.people.map(person => [person.id, 0]));
     const issues = [];
@@ -554,8 +602,8 @@
       els.exampleMarker.hidden = meaningfulEdit || !hasValidResult(result);
     }
     if (result.transfers.length > 0) {
-      els.resultAppTitle.textContent = translate(localizedStrings ? "Keep track until everyone has paid" : "Track repayments in You Owe Me");
-      setTranslatedContent(els.resultAppMessage, localizedStrings ? "Keep this balance in You Owe Me on iPhone. Record each full or partial repayment and see what each person still owes." : "Record each payment and see what each person still owes.");
+      els.resultAppTitle.textContent = locale === "en" ? "Getting paid back in parts?" : translate(localizedStrings ? "Keep track until everyone has paid" : "Track repayments in You Owe Me");
+      setTranslatedContent(els.resultAppMessage, locale === "en" ? "Enter what’s owed in You Owe Me. Record each payment to see what’s left. Only you need the app." : localizedStrings ? "Keep this balance in You Owe Me on iPhone. Record each full or partial repayment and see what each person still owes." : "Record each payment and see what each person still owes.");
     } else {
       els.resultAppTitle.textContent = translate("Keep future shared costs in one place");
       setTranslatedContent(els.resultAppMessage, "This split is settled. If you share costs again, You Owe Me on iPhone keeps new expenses and repayments in one balance for each person.");
@@ -580,7 +628,7 @@
     const api = window.UomiToolTransfer;
     if (!api) return {draft: null, mismatch: false};
     const result = calculate();
-    if (result.issues.length) return {draft: null, mismatch: false};
+    if (result.issues.length || (locale === "en" && englishMatchingNames)) return {draft: null, mismatch: false};
     const organizer = state.expenses[0]?.paidBy;
     const nativeShape = state.people.length >= 2 && state.people.length <= 4
       && state.expenses.length >= 1 && state.expenses.length <= 6
@@ -627,7 +675,8 @@
   }
 
   function refreshResultContinuationForViewport() {
-    renderTransferOffer(!els.resultActions.hidden);
+    const complete = locale !== "en" || calculate().issues.length === 0;
+    renderTransferOffer(!els.resultActions.hidden && complete);
   }
 
   ["(min-width: 768px)", "(hover: hover) and (pointer: fine)"].forEach((query) => {
@@ -752,6 +801,7 @@
       return;
     }
     hasEditedStructure = true;
+    clearEnglishActionStatus();
     const person = createPerson();
     state.people.push(person);
     state.expenses.forEach((expense) => {
@@ -783,6 +833,7 @@
       return;
     }
     hasEditedStructure = true;
+    clearEnglishActionStatus();
     state.people = state.people.filter((person) => person.id !== id);
     state.expenses.forEach((expense) => {
       expense.includedPeople = expense.includedPeople.filter((personId) => personId !== id);
@@ -797,6 +848,7 @@
       renderPeople();
       return;
     }
+    clearEnglishActionStatus();
     hasEditedStructure = true;
     state.expenses.push(createExpense("", "", state.people[0] ? state.people[0].id : ""));
     render();
@@ -808,6 +860,7 @@
     if (locale === "en" && hasContent && (meaningfulEdit || hasEditedStructure)
         && !window.confirm("Remove this expense? This cannot be undone.")) return;
     hasEditedStructure = true;
+    clearEnglishActionStatus();
     state.expenses = state.expenses.filter((expense) => expense.id !== id);
     if (state.expenses.length === 0) {
       state.expenses.push(createExpense("", "", state.people[0] ? state.people[0].id : ""));
@@ -830,6 +883,7 @@
   function useExample({ explicit = true } = {}) {
     if (exampleReplacementConfirmation && (meaningfulEdit || hasEditedStructure) &&
         !window.confirm(exampleReplacementConfirmation)) return;
+    clearEnglishActionStatus();
     hasEditedStructure = false;
     meaningfulEdit = false; transferAttempt = null;
     hasExplicitInteraction = explicit;
@@ -853,6 +907,7 @@
   function clearAll() {
     if (locale === "en" && (meaningfulEdit || hasEditedStructure)
         && !window.confirm("Clear all? This removes the people, expenses and currency you entered.")) return;
+    clearEnglishActionStatus();
     hasEditedStructure = false;
     meaningfulEdit = false; transferAttempt = null;
     hasExplicitInteraction = false;
@@ -952,14 +1007,15 @@
     }
 
     if (!completeResultForAction()) return;
+    const revision = englishActionRevision;
     els.copySummary.disabled = true;
     try {
       const copied = await copyTextToClipboard(text);
       if (!copied) {
-        setActionStatus(translate("Couldn’t copy the result."));
+        setCurrentActionStatus(translate("Couldn’t copy the result."), revision);
         return;
       }
-      setActionStatus(translate("Copied summary and calculator link."));
+      setCurrentActionStatus(translate("Copied summary and calculator link."), revision);
       dispatchCalculatorEvent("split_summary_copied");
     } finally {
       els.copySummary.disabled = false;
@@ -976,6 +1032,7 @@
     }
 
     if (!completeResultForAction()) return;
+    const revision = englishActionRevision;
     els.shareSummary.disabled = true;
     setActionStatus("");
     try {
@@ -984,17 +1041,18 @@
         text,
         url: CANONICAL_CALCULATOR_URL
       });
-      setActionStatus(translate("Shared result."));
+      setCurrentActionStatus(translate("Shared result."), revision);
       dispatchCalculatorEvent("split_summary_shared");
     } catch (error) {
       if (error && error.name === "AbortError") return;
+      if (locale === "en" && revision !== englishActionRevision) return;
 
       const copied = await copyTextToClipboard(text);
       if (copied) {
-        setActionStatus(translate("Sharing wasn’t available, so the result was copied."));
+        setCurrentActionStatus(translate("Sharing wasn’t available, so the result was copied."), revision);
         dispatchCalculatorEvent("split_share_fallback_copied");
       } else {
-        setActionStatus(translate("Couldn’t share or copy the result."));
+        setCurrentActionStatus(translate("Couldn’t share or copy the result."), revision);
       }
     } finally {
       els.shareSummary.disabled = false;
@@ -1045,8 +1103,8 @@
       hasExplicitInteraction = true;
     };
 
-    root.addEventListener("input", () => { meaningfulEdit = true; markInteraction(); }, true);
-    root.addEventListener("change", () => { meaningfulEdit = true; markInteraction(); }, true);
+    root.addEventListener("input", () => { clearEnglishActionStatus(); meaningfulEdit = true; markInteraction(); }, true);
+    root.addEventListener("change", () => { clearEnglishActionStatus(); meaningfulEdit = true; markInteraction(); }, true);
     root.addEventListener("click", function (event) {
       const control = event.target && event.target.closest("button, input, select, textarea");
       // Only record example activation when it proceeds past confirmation.

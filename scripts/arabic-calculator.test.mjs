@@ -1,3 +1,4 @@
+import {normalizeReviewedSplitNamesSource} from "../tests/helpers/reviewed-language-copy.mjs";
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
@@ -47,7 +48,10 @@ function localizedCalculator(lang = "ar", options = {}) {
   vm.runInContext(arabicInput, context);
   vm.runInContext(spanishLocale, context);
   vm.runInContext(transferScript, context);
-  vm.runInContext(calculator.replace('  if (document.readyState === "loading")',
+  // Keep the historical English financial oracle exact; current English labels
+  // have separate raw collision tests, while this locale remains unnormalized.
+  const oracle = options.productionEnglishOracle ? normalizeReviewedSplitNamesSource(calculator, "scripts/split-expense-calculator.js") : calculator;
+  vm.runInContext(oracle.replace('  if (document.readyState === "loading")',
     '  window.testCalculator = {state, calculate, render, formatNumber, parseAmount, buildSummaryText, renderExpenseValidation, transferState};\n  if (document.readyState === "loading")'), context);
   const query = selector => { const node = document.querySelector(selector); assert.ok(node, selector); return node; };
   const edit = (selector, value, type = "input") => {
@@ -59,7 +63,7 @@ function localizedCalculator(lang = "ar", options = {}) {
 }
 
 test("Arabic digits preserve the complete existing calculator and native-fixture financial contracts", async () => {
-  const arabic = localizedCalculator(), english = localizedCalculator("en");
+  const arabic = localizedCalculator(), english = localizedCalculator("en", {productionEnglishOracle:true});
   const fixtures = JSON.parse(await readFile(new URL("tests/fixtures/tool-transfer-fixtures.json", root), "utf8"));
   for (const fixture of fixtures) {
     const state = { currency: fixture.draft.currencyLabel, people: fixture.draft.participants,

@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {execFileSync} from 'node:child_process';
 import {parseStaticPage} from '../tests/helpers/static-dom.mjs';
-import {normalizeReviewedHomeLedgerSource,normalizeReviewedSeoSource} from '../tests/helpers/reviewed-language-copy.mjs';
+import {normalizeReviewedSplitNamesSource,normalizeReviewedHomeLedgerSource,normalizeReviewedSeoSource} from '../tests/helpers/reviewed-language-copy.mjs';
 import {auditAppLanguageSets,APP_ONLY_LOCALES} from './audit-app-language-support.mjs';
 import {createRequire} from 'node:module';
 import {createHash} from 'node:crypto';
@@ -17,7 +17,7 @@ const runtime=createRequire(import.meta.url)('./app-language-support.js');
 test('homepage ledger admissions reverse only unique exact fragments and expose mutations',()=>{
   assert.deepEqual(Object.keys(admissions).sort(),['index.html','styles/landing-cleanup.css','content/content-registry.mjs','sitemap.xml','llms.txt','scripts/audit-app-language-support.mjs'].sort());
   for(const [file,pairs] of Object.entries(admissions)){
-    const current=read(file),previous=old(file);let restored=current;
+    const current=normalizeReviewedSplitNamesSource(read(file),file),previous=old(file);let restored=current;
     for(const [now,before] of pairs){
       assert.ok(now.length>0);assert.notEqual(now,current);assert.equal(restored.split(now).length,2,file);restored=restored.replace(now,()=>before);
     }
@@ -66,7 +66,7 @@ test('raw homepage app supports twelve languages while website and runtime langu
   const registry=read('content/content-registry.mjs');const home=registry.slice(registry.indexOf('    url: "/",'),registry.indexOf('  {\n    url: "/10-years/",'));assert.match(home,/"twelve-languages"/);assert.doesNotMatch(home,/"ten-languages"/);
   const attrs=node=>Object.fromEntries([...node.attributes]);
   assert.deepEqual(doc.querySelectorAll('link[rel="alternate"]').map(attrs),parseStaticPage(old('index.html')).querySelectorAll('link[rel="alternate"]').map(attrs));
-  for(const file of ['scripts/app-language-support.js','content/site-locales.mjs'])assert.equal(read(file),old(file));
+  for(const file of ['scripts/app-language-support.js','content/site-locales.mjs'])assert.equal(normalizeReviewedSplitNamesSource(read(file),file),old(file));
   assert.deepEqual(auditAppLanguageSets(runtime.SUPPORTED_APP_LOCALES,app.inLanguage),[]);
 });
 
