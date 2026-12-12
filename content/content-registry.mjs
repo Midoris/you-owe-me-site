@@ -4400,6 +4400,7 @@ export const contentRegistry = [
   {
     url: "/blog/how-to-ask-family-for-temporary-financial-help/",
     title: "How to Ask Family for Financial Help: Text Examples",
+    description: "Copy a short text to ask a parent or sibling for help with rent, bills or groceries. Choose a loan, a gift or a check-in if you’re unsure when you can repay.",
     pageType: "guide",
     cluster: "temporary-support",
     primaryAudience: "People asking family for temporary help while protecting clarity and dignity.",
@@ -4411,7 +4412,7 @@ export const contentRegistry = [
     relatedSolutions: ["/solutions/temporary-financial-support-tracker/", "/solutions/family-reimbursement-tracker/"],
     appStoreCpp: "temporary-financial-support",
     tags: ["guide", "temporary-support", "family-help", "message-templates"],
-    updated: "2026-12-10",
+    updated: "2026-12-12",
     status: "live",
     priority: "core",
     primaryCta: "Use the support record template",

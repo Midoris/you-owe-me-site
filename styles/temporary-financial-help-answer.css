@@ -678,3 +678,173 @@ html.family-help-editorial-document[lang="en"] body.temporary-help-answer-page .
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+/* Opt-in family asker: keep the real first Copy ahead of secondary paths. */
+html.family-help-editorial-document[lang="en"] body.family-ask-page #main .family-ask-hero-example {
+  display: flex;
+  align-items: flex-start;
+  gap: .45rem;
+  margin: .8rem 0 .45rem;
+  padding: .85rem 1rem;
+  border: 1px solid rgba(15, 23, 42, .08);
+  border-radius: 18px;
+  background: rgba(255, 255, 255, .9);
+  box-shadow: none;
+}
+html.family-help-editorial-document[lang="en"] body.family-ask-page #main .family-ask-hero-example h2 {
+  margin: 0;
+  font-size: 1.1rem;
+  line-height: 1.3;
+}
+html.family-help-editorial-document[lang="en"] body.family-ask-page #main .family-ask-hero-example .template-card__message {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font-size: 16px;
+  font-style: normal;
+  line-height: 1.45;
+  user-select: text;
+}
+html.family-help-editorial-document[lang="en"] body.family-ask-page #main .family-ask-example-hint {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.4;
+}
+html.family-help-editorial-document[lang="en"] body.family-ask-page #main .family-ask-hero-example .copy-button {
+  width: min(10rem, 100%);
+  min-height: 44px;
+  margin: 0;
+  padding: .6rem .9rem;
+  color: #18212b !important;
+  background: #afe780;
+  font-size: 16px;
+}
+html.family-help-editorial-document[lang="en"] body.family-ask-page #main [data-copy-feedback] {
+  min-height: 2.8em;
+  margin: .4rem 0 0;
+  font-size: 14px;
+  line-height: 1.4;
+}
+html.family-help-editorial-document[lang="en"] body.family-ask-page #main .family-ask-quick-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .2rem 1rem;
+}
+html.family-help-editorial-document[lang="en"] body.family-ask-page #main :is(.family-ask-quick-links a, .temporary-help-hero .lt-ctaRow a, .family-ask-friend-link a) {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: .35rem 0;
+  border: 0;
+  border-radius: 0;
+  color: #18212b;
+  background: transparent;
+  box-shadow: none;
+  text-decoration: underline;
+  text-underline-offset: .15em;
+  font-size: 14px;
+  line-height: 1.4;
+}
+html.family-help-editorial-document[lang="en"] body.family-ask-page #main .temporary-help-hero .lt-ctaRow {
+  margin-top: .2rem;
+  gap: .2rem 1rem;
+}
+html.family-help-editorial-document[lang="en"] body.family-ask-page #main .family-ask-friend-link {
+  margin-bottom: 0;
+  margin-top: .4rem;
+}
+html.family-help-editorial-document[lang="en"] body.family-ask-page #main [id] {
+  scroll-margin-top: 6rem;
+}
+html.family-help-editorial-document[lang="en"] body.family-ask-page #main :is(.copy-button, .family-ask-quick-links a, .temporary-help-hero .lt-ctaRow a, .family-ask-friend-link a):focus-visible {
+  outline: 3px solid #355428;
+  outline-offset: 3px;
+}
+@media (max-width: 736px) {
+  html.family-help-editorial-document[lang="en"] body.family-ask-page #main .temporary-help-hero h1 {
+    margin-bottom: .65rem;
+  }
+  html.family-help-editorial-document[lang="en"] body.family-ask-page #main .temporary-help-hero .lt-heroBody {
+    margin-bottom: 0;
+    font-size: 16px;
+    line-height: 1.45;
+  }
+  html.family-help-editorial-document[lang="en"] body.family-ask-page #main .family-ask-hero-example {
+    padding: .75rem;
+  }
+}
+
+html.family-help-editorial-document[lang="en"] body.family-ask-page #main .family-ask-example-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .35rem .65rem;
+  width: 100%;
+}
+html.family-help-editorial-document[lang="en"] body.family-ask-page #main .family-ask-example-actions .copy-button {
+  width: min(8.5rem, 100%);
+}
+html.family-help-editorial-document[lang="en"] body.family-ask-page #main .family-ask-hero-example [data-copy-feedback] {
+  flex: 1 1 7rem;
+  min-height: 1.4em;
+  margin: 0;
+}
+html.family-help-editorial-document[lang="en"] body.family-ask-page #main :is(.family-ask-quick-links, .temporary-help-hero .lt-ctaRow) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-start;
+  text-align: left;
+}
+html.family-help-editorial-document[lang="en"] body.family-ask-page #main :is(.family-ask-quick-links a, .temporary-help-hero .lt-ctaRow a) {
+  flex: 0 1 auto;
+  width: auto;
+  justify-content: flex-start;
+  text-align: left;
+}
+html.family-help-editorial-document[lang="en"] body.family-ask-page #main .family-help-continuation__copy > .lt-ctaRow {
+  align-items: center;
+  justify-content: flex-start;
+}
+html.family-help-editorial-document[lang="en"] body.family-ask-page #main .family-help-continuation .lt-primaryCta {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  width: auto;
+  padding: .35rem 0;
+  color: #18212b !important;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  text-decoration: underline;
+  text-underline-offset: .15em;
+}
+html.family-help-editorial-document[lang="en"] body.family-ask-page #main .family-help-continuation .lt-appStoreBtn {
+  width: min(250px, 100%);
+  height: auto;
+  line-height: 0;
+}
+html.family-help-editorial-document[lang="en"] body.family-ask-page #main .family-help-continuation .lt-appStoreBtn img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+html.family-help-editorial-document[lang="en"] body.family-ask-page #main .family-help-iphone-handoff .iphone-handoff__fallback {
+  border-bottom: 0 !important;
+  text-decoration: underline;
+  text-underline-offset: .15em;
+}
+html.family-help-editorial-document[lang="en"] body.family-ask-page #main .family-help-iphone-handoff .iphone-handoff__fallback:is(:hover, :active, :focus-visible) {
+  color: #18212b !important;
+}
+html.family-help-editorial-document[lang="en"] body.family-ask-page #main .template-card:not(.family-ask-hero-example) h3 {
+  margin-top: 0 !important;
+}
+html.family-help-editorial-document[lang="en"] body.family-ask-page #main .template-card:not(.family-ask-hero-example) .template-card__message {
+  margin-top: .45rem;
+}
+html.family-help-editorial-document[lang="en"] body.family-ask-page #main .template-card:not(.family-ask-hero-example) [data-copy-feedback] {
+  min-height: 1.4em;
+}

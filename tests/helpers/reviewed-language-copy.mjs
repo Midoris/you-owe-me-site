@@ -4,6 +4,7 @@ function readSeoAdmissions(change) {
   return JSON.parse(fs.readFileSync(new URL(`../fixtures/${change}-reviewed-admissions.json`, import.meta.url), "utf8"));
 }
 
+const familyAskExampleAdmissions = readSeoAdmissions("family-ask-example");
 const frenchBorrowSmsAdmissions = readSeoAdmissions("french-borrow-sms");
 const loanTrackerSnapshotAdmissions = readSeoAdmissions("loan-tracker-snapshot");
 const roommateCalculatorStatesAdmissions = readSeoAdmissions("roommate-calculator-states");
@@ -65,6 +66,7 @@ const borrowEditorialAdmissions = readSeoAdmissions("borrow-editorial");
 const reminderEditorialAdmissions = readSeoAdmissions("reminder-editorial");
 const splitEditorialAdmissions = readSeoAdmissions("split-editorial");
 const seoAdmissions = [
+  familyAskExampleAdmissions,
   frenchBorrowSmsAdmissions,
   loanTrackerSnapshotAdmissions,
   roommateCalculatorStatesAdmissions,
@@ -271,8 +273,23 @@ export function normalizeReviewedReminderAcquisitionSource(source, file) {
   return text === original ? source : bytes ? Buffer.from(text) : text;
 }
 
+// Exact opt-in family ask example, gift/loan boundary and copy intent.
+export function normalizeReviewedFamilyAskExampleSource(source, file) {
+  const bytes = Buffer.isBuffer(source);
+  const original = bytes ? source.toString("utf8") : source;
+  let text = original;
+  for (const [current, previous] of familyAskExampleAdmissions[file] || []) {
+    const offset = text.indexOf(current);
+    if (offset !== -1 && offset === text.lastIndexOf(current)) {
+      text = text.slice(0, offset) + previous + text.slice(offset + current.length);
+    }
+  }
+  return text === original ? source : bytes ? Buffer.from(text) : text;
+}
+
 // Exact French worked SMS placement and current-intent copy behavior.
 export function normalizeReviewedFrenchBorrowSmsSource(source, file) {
+  source = normalizeReviewedFamilyAskExampleSource(source, file);
   const bytes = Buffer.isBuffer(source);
   const original = bytes ? source.toString("utf8") : source;
   let text = original;
