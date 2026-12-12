@@ -1,0 +1,70 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {execFileSync} from 'node:child_process';
+import {parseStaticPage} from '../tests/helpers/static-dom.mjs';
+import {normalizeReviewedSpanishMoneyOwedAcquisitionSource,normalizeReviewedSeoSource} from '../tests/helpers/reviewed-language-copy.mjs';
+import {renderLocaleHtml} from './sync-site-locales.mjs';
+import {siteLocales} from '../content/site-locales.mjs';
+import {contentRegistry} from '../content/content-registry.mjs';
+
+const base='1f21bcdfa88f5345bcfc5b0c058c65419bfb60d2',route='/es/soluciones/app-para-registrar-dinero-adeudado/',file=route.slice(1)+'index.html';
+const read=f=>readFileSync(new URL('../'+f,import.meta.url),'utf8'),old=f=>execFileSync('git',['show',base+':'+f],{encoding:'utf8',maxBuffer:10*1024*1024});
+const raw=read(file),prior=old(file),doc=parseStaticPage(raw),parent=parseStaticPage(prior),text=n=>{assert.ok(n);return n.textContent.trim().replace(/\s+/g,' ');},attrs=n=>{assert.ok(n);return Object.fromEntries([...n.attributes]);};
+const admissions=JSON.parse(read('tests/fixtures/spanish-money-owed-acquisition-reviewed-admissions.json'));
+const description='Registra en You Owe Me quién te debe dinero, cuánto te ha devuelto y qué saldo queda. Funciona en iPhone y iPad sin que la otra persona instale la app.';
+const answer='Con You Owe Me para iPhone y iPad puedes registrar lo que te debe cada persona, añadir pagos parciales y consultar el historial. Si prestas 120 USD y te devuelven 30 USD, quedan 90 USD pendientes. La otra persona no necesita instalar la app.';
+const schemas=s=>[...s.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map(m=>JSON.parse(m[1]));
+
+test('Spanish solution admissions remain exact, unique, parent-safe, idempotent, Buffer/path bound and mutation-sensitive',()=>{
+ assert.deepEqual(Object.keys(admissions).sort(),[file,'scripts/sync-site-locales.mjs','content/site-locales.mjs','sitemap.xml'].sort());
+ for(const[f,pairs]of Object.entries(admissions)){
+  const current=read(f),before=old(f);let restored=current;
+  for(const[now,was]of pairs){assert.ok(now);assert.notEqual(now,current);assert.equal(restored.split(now).length,2,f);restored=restored.replace(now,()=>was);}
+  assert.equal(restored,before,f);assert.equal(normalizeReviewedSpanishMoneyOwedAcquisitionSource(current,f),before,f);assert.equal(normalizeReviewedSpanishMoneyOwedAcquisitionSource(before,f),before,f+':parent');assert.equal(normalizeReviewedSpanishMoneyOwedAcquisitionSource(normalizeReviewedSpanishMoneyOwedAcquisitionSource(current,f),f),before,f+':idempotent');assert.equal(normalizeReviewedSpanishMoneyOwedAcquisitionSource(Buffer.from(current),f).toString(),before,f+':Buffer');assert.equal(normalizeReviewedSpanishMoneyOwedAcquisitionSource(current,'other/'+f),current,f+':path');assert.equal(normalizeReviewedSeoSource(current,f),normalizeReviewedSeoSource(before,f),f+':chain');
+  for(const[now]of pairs){for(const i of[0,Math.floor(now.length/2),now.length]){const changed=current.replace(now,()=>now.slice(0,i)+'\nUNREVIEWED\n'+now.slice(i));assert.notEqual(normalizeReviewedSpanishMoneyOwedAcquisitionSource(changed,f),before,f);assert.notEqual(normalizeReviewedSeoSource(changed,f),normalizeReviewedSeoSource(before,f),f+':chain mutation');}assert.notEqual(normalizeReviewedSpanishMoneyOwedAcquisitionSource(current+now,f),before,f+':duplicate');}
+ }
+});
+
+test('Spanish search descriptions answer the same precise task while titles, canonical, breadcrumb and every existing link survive',()=>{
+ for(const selector of['title','meta[property="og:title"]','meta[name="twitter:title"]','link[rel="canonical"]'])assert.deepEqual(attrs(doc.querySelector(selector)),attrs(parent.querySelector(selector)),selector);
+ assert.equal(text(doc.querySelector('title')),text(parent.querySelector('title')));
+ assert.equal(text(doc.querySelector('h1')),'App para saber quién te debe dinero');
+ for(const selector of['meta[name="description"]','meta[property="og:description"]','meta[name="twitter:description"]'])assert.equal(doc.querySelector(selector).getAttribute('content'),description);
+ const page=schemas(raw).find(n=>n['@type']==='WebPage'),before=schemas(prior).find(n=>n['@type']==='WebPage');assert.equal(page.name,before.name);assert.equal(page.description,description);assert.equal(page.dateModified,'2026-12-12');
+ assert.deepEqual(schemas(raw).find(n=>n['@type']==='BreadcrumbList'),schemas(prior).find(n=>n['@type']==='BreadcrumbList'));
+ const serialize=n=>({tag:n.tagName,attributes:attrs(n),children:n.children.map(c=>c.tagName==='#text'?{text:c.textContent}:serialize(c))});
+ assert.deepEqual(serialize(doc.querySelector('.lt-breadcrumb')),serialize(parent.querySelector('.lt-breadcrumb')));
+ const linkAttrs=d=>d.querySelectorAll('a[href]').map(n=>{const a=attrs(n);if(a.id==='money-owed-hero-primary-download')delete a.class;return a;});
+ const android=doc.querySelector('.money-owed-es-android a');assert.ok(android);assert.deepEqual(attrs(android),{href:'/es/blog/como-llevar-el-control-de-quien-te-debe-dinero/#simple-record'});assert.equal(text(android),'Copia la plantilla sin instalar nada');
+ assert.deepEqual(linkAttrs(doc).filter(n=>n.href!==android.getAttribute('href')),linkAttrs(parent));
+ assert.deepEqual(doc.querySelectorAll('link[rel="alternate"]').map(attrs),parent.querySelectorAll('link[rel="alternate"]').map(attrs));
+ assert.equal(contentRegistry.find(n=>n.url===route).updated,'2026-12-12');assert.match(raw,/<time datetime="2026-12-12">12 de diciembre de 2026<\/time>/);
+});
+
+test('Spanish example and steps retain original loan and actual payment as separate amounts with an exact visible/schema answer',()=>{
+ const example=doc.querySelector('.money-owed-es-example');assert.equal(text(example.querySelector('.site-locale-example__label')),'Ejemplo de préstamo');assert.equal(text(example.querySelector('strong')),'Alex te debe 90 USD');assert.deepEqual(example.querySelectorAll('dt').map(text),['Le prestaste','Te devolvió']);assert.deepEqual(example.querySelectorAll('dd').map(text),['120 USD','30 USD']);assert.equal(120-30,90);assert.equal(example.querySelectorAll('li,img,button').length,0);
+ const steps=doc.querySelectorAll('.money-owed-first-minute__steps li');assert.equal(steps.length,3);assert.deepEqual(steps.map(n=>text(n.querySelector('strong'))),['Añade a Alex','Anota el préstamo','Registra la devolución']);assert.equal(text(doc.querySelector('#money-owed-first-minute-title')),'Cómo registrar un pago parcial');assert.match(text(steps[2]),/sin cambiar los 120 USD originales\. El saldo baja a 90 USD\./);
+ const question='¿Qué app sencilla puedo usar para registrar quién me debe dinero?',faq=schemas(raw).find(n=>n['@type']==='FAQPage'),oldFaq=schemas(prior).find(n=>n['@type']==='FAQPage');assert.equal(faq.mainEntity.find(n=>n.name===question).acceptedAnswer.text,answer);
+ const visible=doc.querySelectorAll('.solution-faq-item').find(n=>text(n.querySelector('summary'))===question);assert.equal(text(visible.querySelector('p')),answer);
+ assert.deepEqual(faq.mainEntity.filter(n=>n.name!==question),oldFaq.mainEntity.filter(n=>n.name!==question));
+ assert.equal(text(doc.querySelector('.lt-detailHero .lt-eyebrow')),'You Owe Me para iPhone y iPad');assert.equal(doc.querySelector('.lt-detailHero .lt-textCta').getAttribute('href'),'#money-owed-first-minute-title');assert.equal(text(doc.querySelector('.lt-detailHero .lt-textCta')),'Ver los 3 pasos');
+});
+
+test('Spanish native disclosures preserve destination order and open reminder access without a JavaScript dependency',()=>{
+ const top=doc.querySelector('.site-spanish-disclosure'),related=doc.querySelector('.money-owed-es-related');assert.ok(top);assert.ok(related);for(const d of[top,related])assert.equal(d.hasAttribute('open'),false);
+ assert.equal(text(top.querySelector('summary')),'Más guías en español');assert.equal(top.querySelectorAll('a').length,8);assert.deepEqual(top.querySelectorAll('a').map(attrs),parent.querySelectorAll('.site-spanish-section a').map(attrs));
+ assert.equal(text(related.querySelector('summary')),'Ver más herramientas y guías');
+ assert.deepEqual(related.querySelectorAll('.lt-relatedGrid a').map(attrs),parent.querySelectorAll('.lt-relatedGrid a').map(attrs));assert.deepEqual(related.querySelectorAll('.lt-relatedCard h3').map(text),parent.querySelectorAll('.lt-relatedCard h3').map(text));
+ const reminder=doc.querySelector('.lt-detailSection a[href="/es/blog/como-pedir-que-te-devuelvan-dinero/"]');assert.ok(reminder);assert.equal(reminder.closest('details'),null);assert.ok(raw.indexOf('href="/es/blog/como-pedir-que-te-devuelvan-dinero/">mensajes para pedir una devolución')<raw.indexOf('<details class="money-owed-es-related"'));
+ assert.equal(renderLocaleHtml(raw,'/solutions/app-to-track-money-owed/','es'),raw);
+ for(const locale of siteLocales)for(const p of locale.pages.filter(p=>p.complete)){const current=read(p[locale.code].slice(1)+'index.html');assert.equal(renderLocaleHtml(current,p.en,locale.code),current,p[locale.code]+':current generator idempotence');}
+});
+
+test('Spanish ordinary Store and neutral QR retain pairing, routes and hooks through no-JS and failed-image markup states',()=>{
+ const badge=doc.querySelector('#money-owed-hero-primary-download'),previous=parent.querySelector('#money-owed-hero-primary-download'),now=attrs(badge),was=attrs(previous);delete now.class;delete was.class;assert.deepEqual(now,was);assert.equal(badge.hasAttribute('hidden'),false);
+ const img=badge.querySelector('img');assert.equal(img.getAttribute('src'),'/images/es/app-store/download-on-the-app-store-black.svg');assert.equal(img.getAttribute('width'),'120');assert.equal(img.getAttribute('height'),'40');
+ const qr=doc.querySelector('[data-iphone-handoff]'),oldQr=parent.querySelector('[data-iphone-handoff]');assert.deepEqual(attrs(qr),attrs(oldQr));assert.equal(qr.hasAttribute('hidden'),true);assert.deepEqual(attrs(qr.querySelector('[data-iphone-handoff-qr]')),attrs(oldQr.querySelector('[data-iphone-handoff-qr]')));assert.deepEqual(attrs(qr.querySelector('.iphone-handoff__fallback')),attrs(oldQr.querySelector('.iphone-handoff__fallback')));assert.equal(qr.querySelector('.iphone-handoff__fallback').getAttribute('href'),badge.getAttribute('href'));
+ assert.equal(text(qr.querySelector('[data-iphone-handoff-instruction]')),'Escanea el código con la cámara del iPhone para abrir el App Store.');assert.equal(qr.querySelectorAll('.iphone-handoff__reassurance').length,0);assert.equal(doc.querySelectorAll('.money-owed-download-reassurance').length,1);assert.deepEqual(qr.closest('.money-owed-es-side').children.filter(n=>n.tagName!=='#text'),[qr.closest('.money-owed-es-side').querySelector('.money-owed-es-example'),qr]);
+ const comparison=doc.querySelectorAll('.lt-detailSection').find(n=>text(n.querySelector('h2'))==='¿Cuándo basta una nota y cuándo conviene una app?');assert.ok(comparison);assert.equal(comparison.querySelectorAll('.lt-compareGrid,.site-locale-example').length,0);assert.deepEqual(attrs(comparison.querySelector('.lt-sectionClose a')),attrs(parent.querySelector('.lt-sectionClose a')));
+});

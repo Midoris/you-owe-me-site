@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {execFileSync} from 'node:child_process';
 import {parseStaticPage} from '../tests/helpers/static-dom.mjs';
-import {normalizeReviewedJapaneseHomeAcquisitionSource,normalizeReviewedSeoSource} from '../tests/helpers/reviewed-language-copy.mjs';
+import {normalizeReviewedJapaneseHomeAcquisitionSource,normalizeReviewedSeoSource,normalizeReviewedSpanishMoneyOwedAcquisitionSource} from '../tests/helpers/reviewed-language-copy.mjs';
 import {renderLocaleHtml} from './sync-site-locales.mjs';
 import {siteLocales,completedCounterparts,localizedRegistryEntries} from '../content/site-locales.mjs';
 import {contentRegistry} from '../content/content-registry.mjs';
@@ -20,7 +20,7 @@ const admissions=JSON.parse(read('tests/fixtures/japanese-home-acquisition-revie
 test('Japanese acquisition source inverses remain exact, unique, idempotent, path-bound and mutation-sensitive',()=>{
  assert.deepEqual(Object.keys(admissions).sort(),[file,'styles/home-ja.css','scripts/sync-site-locales.mjs','content/site-locales.mjs','sitemap.xml'].sort());
  for(const [f,pairs]of Object.entries(admissions)){
-  const current=read(f),parent=old(f);let restored=current;
+  const current=normalizeReviewedSpanishMoneyOwedAcquisitionSource(read(f),f),parent=old(f);let restored=current;
   for(const[now,was]of pairs){assert.ok(now);assert.notEqual(now,current);assert.equal(restored.split(now).length,2,f);restored=restored.replace(now,()=>was);}
   assert.equal(restored,parent,f);
   assert.equal(normalizeReviewedJapaneseHomeAcquisitionSource(current,f),parent,f);
@@ -61,7 +61,7 @@ test('Japanese disclosure is native, closed by default and preserves all eight d
  for(const locale of siteLocales)for(const p of locale.pages.filter(p=>p.complete)){
   const route=p[locale.code],source=read(route.slice(1)+'index.html');
   assert.equal(renderLocaleHtml(source,p.en,locale.code),source,route+':generator idempotence');
-  if(route!=='/ja/')assert.equal(source,old(route.slice(1)+'index.html'),route+':unmodified');
+  if(route!=='/ja/')assert.equal(normalizeReviewedSpanishMoneyOwedAcquisitionSource(source,route.slice(1)+'index.html'),old(route.slice(1)+'index.html'),route+':unmodified');
  }
 });
 

@@ -1,4 +1,4 @@
-import {normalizeReviewedMoneyOwedAcquisitionSource,normalizeReviewedKeepTrackEditorialSource} from '../tests/helpers/reviewed-language-copy.mjs';
+import {normalizeReviewedMoneyOwedAcquisitionSource,normalizeReviewedKeepTrackEditorialSource,normalizeReviewedSpanishMoneyOwedAcquisitionSource} from '../tests/helpers/reviewed-language-copy.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync,existsSync} from 'node:fs';
@@ -52,7 +52,7 @@ test('four BNS measured paths and the genuine owning registry/sitemap date are c
 test('authored English CSS cache needs no locale metadata edits and all nine translated counterparts stay byte-exact',()=>{
  assert.equal(normalizeReviewedKeepTrackEditorialSource(read('content/site-locales.mjs'),'content/site-locales.mjs'),old('content/site-locales.mjs'));
  const counterparts=completedCounterparts(route).filter(c=>c.code!=='en');assert.equal(counterparts.length,9);
- for(const c of counterparts){const f=c.route.slice(1)+'index.html';assert.equal(read(f),old(f),f);}
+ for(const c of counterparts){const f=c.route.slice(1)+'index.html';assert.equal(normalizeReviewedSpanishMoneyOwedAcquisitionSource(read(f),f),old(f),f);}
  assert.equal(renderLocaleHtml(current,route,'en'),current);
  assert.match(current,/solution-detail\.css\?v=editorial20261130-8/);
 });
