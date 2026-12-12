@@ -6777,7 +6777,7 @@ export const contentRegistry = [
       "scripts",
       "running-balance",
     ],
-    updated: "2026-12-01",
+    updated: "2026-12-12",
     status: "live",
     priority: "high",
     primaryCta: "Track the open balance clearly",

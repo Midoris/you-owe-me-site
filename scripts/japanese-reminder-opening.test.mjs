@@ -5,7 +5,7 @@ import {execFileSync} from 'node:child_process';
 import {parseStaticPage} from '../tests/helpers/static-dom.mjs';
 import {pageRuntime} from '../tests/helpers/additional-page-runtime.mjs';
 import {assertExactReviewedInverses} from '../tests/helpers/exact-reviewed-inverses.mjs';
-import {normalizeReviewedJapaneseReminderOpeningSource,normalizeReviewedSeoSource} from '../tests/helpers/reviewed-language-copy.mjs';
+import {normalizeReviewedRepeatBorrowingOpeningSource,normalizeReviewedJapaneseReminderOpeningSource,normalizeReviewedSeoSource} from '../tests/helpers/reviewed-language-copy.mjs';
 import {renderLocaleHtml} from './sync-site-locales.mjs';
 import {contentRegistry} from '../content/content-registry.mjs';
 const base='1308576faa3713537e4576a2cdae882cff500424',file='ja/blog/how-to-remind-someone-they-owe-you-money-politely/index.html',cssFile='styles/repayment-ja.css',jsFile='scripts/repayment-ja.js',route='/ja/blog/how-to-remind-someone-they-owe-you-money-politely/';
@@ -14,7 +14,7 @@ function runtime(options={}){
  const e=pageRuntime(html,options),remove=n=>{n.remove=()=>n.parentNode?.removeChild(n);return n;};e.document.querySelectorAll('*').forEach(remove);const create=e.document.createElement;e.document.createElement=tag=>remove(create(tag));e.window.getSelection=()=>({removeAllRanges(){},addRange(){},toString:()=>e.selections.at(-1)?.textContent.trim()||''});e.run(read(jsFile));return e;
 }
 
-test('Japanese LINE revision exact inverses retain unique fragments and all historical source/mutation guarantees',()=>assertExactReviewedInverses({files:[file,cssFile,'content/site-locales.mjs','sitemap.xml'],admissions:JSON.parse(read('tests/fixtures/japanese-reminder-opening-reviewed-admissions.json')),readSource:read,readBase:old,normalize:normalizeReviewedJapaneseReminderOpeningSource,normalizeAll:normalizeReviewedSeoSource}));
+test('Japanese LINE revision exact inverses retain unique fragments and all historical source/mutation guarantees',()=>assertExactReviewedInverses({files:[file,cssFile,'content/site-locales.mjs','sitemap.xml'],admissions:JSON.parse(read('tests/fixtures/japanese-reminder-opening-reviewed-admissions.json')),readSource:read,readBase:old,prepareCurrent:normalizeReviewedRepeatBorrowingOpeningSource,normalize:normalizeReviewedJapaneseReminderOpeningSource,normalizeAll:normalizeReviewedSeoSource}));
 
 test('Japanese search identity, published/modified dates, live FAQ and localized metadata agree with the revised answer',()=>{
  const title='友達に貸したお金を返してもらう言い方｜LINEの例文10選 | You Owe Me',h1='友達に貸したお金を返してもらう言い方',description='友達にお金を返してほしいとき、LINEでどう伝える？初めてのお願い、立て替え、約束の日を過ぎたとき、一部だけ返してもらったときなど、状況別にコピーできる例文10選。返済後の残額の計算例も紹介します。';assert.equal(text(doc.querySelector('title')),title);assert.equal(text(doc.querySelector('h1')),h1);for(const selector of ['meta[property="og:title"]','meta[name="twitter:title"]'])assert.equal(doc.querySelector(selector).getAttribute('content'),title);for(const selector of ['meta[name="description"]','meta[property="og:description"]','meta[name="twitter:description"]'])assert.equal(doc.querySelector(selector).getAttribute('content'),description);

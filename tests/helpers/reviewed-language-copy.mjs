@@ -6,6 +6,7 @@ function readSeoAdmissions(change) {
   return JSON.parse(fs.readFileSync(new URL(`../fixtures/${change}-reviewed-admissions.json`, import.meta.url), "utf8"));
 }
 
+const repeatBorrowingOpeningAdmissions = readSeoAdmissions("repeat-borrowing-opening");
 const japaneseReminderOpeningAdmissions = readSeoAdmissions("japanese-reminder-opening");
 const coupleCalculatorOpeningAdmissions = readSeoAdmissions("couple-calculator-opening");
 const paymentPlanOpeningAdmissions = readSeoAdmissions("payment-plan-opening");
@@ -77,6 +78,7 @@ const borrowEditorialAdmissions = readSeoAdmissions("borrow-editorial");
 const reminderEditorialAdmissions = readSeoAdmissions("reminder-editorial");
 const splitEditorialAdmissions = readSeoAdmissions("split-editorial");
 const seoAdmissions = [
+  repeatBorrowingOpeningAdmissions,
   japaneseReminderOpeningAdmissions,
   coupleCalculatorOpeningAdmissions,
   paymentPlanOpeningAdmissions,
@@ -293,8 +295,23 @@ export function normalizeReviewedReminderAcquisitionSource(source, file) {
   return text === original ? source : bytes ? Buffer.from(text) : text;
 }
 
+// Exact recurring-loan refusal, separate prior balance, current Copy and record path.
+export function normalizeReviewedRepeatBorrowingOpeningSource(source, file) {
+  const bytes = Buffer.isBuffer(source);
+  const original = bytes ? source.toString("utf8") : source;
+  let text = original;
+  for (const [current, previous] of repeatBorrowingOpeningAdmissions[file] || []) {
+    const offset = text.indexOf(current);
+    if (offset !== -1 && offset === text.lastIndexOf(current)) {
+      text = text.slice(0, offset) + previous + text.slice(offset + current.length);
+    }
+  }
+  return text === original ? source : bytes ? Buffer.from(text) : text;
+}
+
 // Exact Japanese LINE-message revision, early real Copy and partial-payment branch.
 export function normalizeReviewedJapaneseReminderOpeningSource(source, file) {
+  source = normalizeReviewedRepeatBorrowingOpeningSource(source, file);
   const bytes = Buffer.isBuffer(source);
   const original = bytes ? source.toString("utf8") : source;
   let text = original;
