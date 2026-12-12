@@ -276,7 +276,7 @@ export const japanesePages = [
     "en": "/",
     "ja": "/ja/",
     "title": "お金の貸し借り・立て替えを記録",
-    "updated": "2026-10-31",
+    "updated": "2026-12-12",
     "complete": true,
     "registry": {
       "primaryAudience": "人とのお金の貸し借りや立て替えを、わかりやすく記録したい方。",

@@ -52,3 +52,188 @@ html[lang="ja"] #main .lt-videoPlayButton::before { border-left-color: #18212b; 
     white-space: nowrap;
   }
 }
+
+
+/* Japanese homepage only: native discovery and a readable authored ledger. */
+html[lang="ja"] body.homepage-page #main .site-japanese-disclosure {
+  margin: 0 0 1.25rem;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.74);
+}
+html[lang="ja"] body.homepage-page #main .site-japanese-disclosure > summary {
+  box-sizing: border-box;
+  min-height: 44px;
+  padding: 0.65rem 1rem;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.6;
+  cursor: pointer;
+}
+html[lang="ja"] body.homepage-page #main .site-japanese-disclosure .site-locale-section {
+  margin: 0;
+  padding: 0 1rem 0.75rem;
+  gap: 0.25rem 1rem;
+  font-family: inherit;
+}
+html[lang="ja"] body.homepage-page #main .site-japanese-disclosure a {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding-block: 0.5rem;
+  font-size: 14px;
+}
+html[lang="ja"] body.homepage-page #main :is(.site-japanese-disclosure > summary, .homepage-balance-example__screens):focus-visible {
+  outline: 3px solid rgba(53, 84, 40, 0.32);
+  outline-offset: 3px;
+}
+html[lang="ja"] body.homepage-page #main #money-story {
+  padding: clamp(28px, 4vw, 48px) 0;
+}
+html[lang="ja"] body.homepage-page #main .homepage-balance-example__card {
+  max-width: 930px;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: clamp(24px, 4vw, 48px);
+  padding: clamp(24px, 3vw, 36px);
+  text-align: left;
+}
+html[lang="ja"] body.homepage-page #main #money-story .homepage-balance-example__summary p {
+  text-align: left;
+}
+html[lang="ja"] body.homepage-page #main #money-story p.homepage-balance-example__period {
+  color: #52616c;
+  font-size: 14px;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+html[lang="ja"] body.homepage-page #main #money-story p.homepage-balance-example__amount {
+  font-size: clamp(44px, 5vw, 64px);
+  margin-bottom: 10px;
+  letter-spacing: -0.04em;
+}
+html[lang="ja"] body.homepage-page #main #money-story p.homepage-balance-example__person {
+  color: #52616c;
+  font-size: 14px;
+  line-height: 1.7;
+}
+html[lang="ja"] body.homepage-page #main .homepage-balance-example__screens {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: 8px;
+  color: #212931;
+  font-size: 14px;
+  border: 0;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+html[lang="ja"] body.homepage-page #main .homepage-balance-example__ledger {
+  display: grid;
+  gap: 0;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  text-align: left;
+  font-size: 14px;
+  line-height: 1.7;
+}
+html[lang="ja"] body.homepage-page #main .homepage-balance-example__ledger li {
+  display: grid;
+  grid-template-columns: 4.5em minmax(0, 1fr) max-content;
+  align-items: baseline;
+  gap: 0.55rem;
+  margin: 0;
+  padding: 0.8rem 0;
+  border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+}
+html[lang="ja"] body.homepage-page #main .homepage-balance-example__ledger li:last-child { border-bottom: 0; }
+html[lang="ja"] body.homepage-page #main .homepage-balance-example__ledger :is(.homepage-balance-example__date, strong) {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+html[lang="ja"] body.homepage-page #main .homepage-balance-example__ledger strong {
+  color: #18212b;
+  font-weight: 700;
+  text-align: right;
+}
+html[lang="ja"] body.homepage-page #core-capabilities-title { scroll-margin-top: 5rem; }
+html[lang="ja"] body.homepage-page #main .lt-appStoreBtn img {
+  aspect-ratio: 108.85157 / 40;
+  height: auto;
+}
+@media (max-width: 736px) {
+  html[lang="ja"] body.homepage-page #main .homepage-balance-example__card {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+    padding: 22px 16px 14px;
+    border-radius: 20px;
+  }
+  html[lang="ja"] body.homepage-page #main .homepage-balance-example__ledger {
+    border-top: 1px solid rgba(15, 23, 42, 0.08);
+  }
+  html[lang="ja"] body.homepage-page #main .homepage-balance-example__ledger li {
+    grid-template-columns: 4.4em minmax(0, 1fr) max-content;
+    gap: 0.4rem;
+  }
+}
+
+@media (max-width: 980px) {
+  html[lang="ja"] body.homepage-page #main .site-japanese-disclosure,
+  html[lang="ja"] body.homepage-page #main #money-story {
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
+
+/* Preserve thumbnail size while making the genuine source image inspectable. */
+html[lang="ja"] body.homepage-page #main .lt-coreFeatureCard > .ja-screen-link {
+  display: block;
+  align-self: flex-end;
+  width: min(40%, 8rem);
+  max-width: 8rem;
+  border: 0;
+  line-height: 0;
+  border-radius: 16px;
+}
+html[lang="ja"] body.homepage-page #main .lt-coreFeatureCard > .ja-screen-link > picture {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+}
+html[lang="ja"] body.homepage-page #main .ja-screen-link:focus-visible {
+  outline: 3px solid rgba(53, 84, 40, 0.32);
+  outline-offset: 4px;
+}
+@media (max-width: 736px) {
+  html[lang="ja"] body.homepage-page #main .lt-coreFeatureCard > .ja-screen-link {
+    align-self: center;
+    justify-self: end;
+    width: 100%;
+    max-width: 7rem;
+  }
+}
+@media (max-width: 360px) {
+  html[lang="ja"] body.homepage-page #main .lt-coreFeatureCard > .ja-screen-link {
+    justify-self: start;
+    width: min(42%, 6.5rem);
+  }
+}
+
+@media (min-width: 981px) {
+  html[lang="ja"] body.homepage-page #main .lt-coreFeatureCard { justify-content: flex-start; }
+  html[lang="ja"] body.homepage-page #main .lt-coreFeatureCard > .ja-screen-link {
+    margin-top: auto;
+    align-self: center;
+  }
+  html[lang="ja"] body.homepage-page #main .lt-coreFeatureCard .ja-screen-caption {
+    min-height: 3.3em;
+    text-align: center;
+  }
+}
+@media (min-width: 737px) and (max-width: 980px) {
+  html[lang="ja"] body.homepage-page #main .site-japanese-disclosure { margin-top: 40px; }
+}

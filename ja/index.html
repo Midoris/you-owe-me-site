@@ -82,7 +82,9 @@
         "ko",
         "pl",
         "pt",
-        "es"
+        "es",
+        "zh-Hans",
+        "zh-Hant"
       ],
       "url": "https://you-owe-me.com/ja/",
       "downloadUrl": "https://apps.apple.com/us/app/loan-tracker-you-owe-me/id1147058670",
@@ -129,7 +131,7 @@
         "Face ID・Touch IDによるロック",
         "オフラインでの記録",
         "アカウント登録は必須ではありません",
-        "日本語、英語、アラビア語、フランス語、ドイツ語、イタリア語、韓国語、ポーランド語、ポルトガル語、スペイン語に対応"
+        "日本語、英語、アラビア語、フランス語、ドイツ語、イタリア語、韓国語、ポーランド語、ポルトガル語、スペイン語、中国語（簡体字・繁体字）の12言語に対応"
       ]
     },
     {
@@ -151,7 +153,7 @@
       <link rel="stylesheet" href="/styles/loan-import-entry.css?v=20260925-mobile-layout-1">
     <link rel="stylesheet" href="/styles/landing-cleanup.css?v=20261025-basics-1">
     <link rel="stylesheet" href="/styles/stats-feature.css?v=20261030-screens">
-  <link rel="stylesheet" href="/styles/home-ja.css?v=homequality20261106"><link rel="stylesheet" href="/styles/site-locale.css?v=review20261020"></head>
+  <link rel="stylesheet" href="/styles/home-ja.css?v=jahome20261212-1"><link rel="stylesheet" href="/styles/site-locale.css?v=review20261020"></head>
 
   <body class="is-preload site-nav-page homepage-page">
     <div id="wrapper" class="fade-in">
@@ -170,14 +172,14 @@
       <div id="main">
         <article class="post featured">
           <!-- japanese-section:start -->
-          <nav class="site-locale-section" aria-label="日本語のページ"><a href="/ja/" aria-current="page">お金の貸し借り・立て替えを記録</a>
+          <details class="site-japanese-disclosure"><summary>日本語のガイドとツール</summary><nav class="site-locale-section" aria-label="日本語のページ"><a href="/ja/" aria-current="page">お金の貸し借り・立て替えを記録</a>
               <a href="/ja/solutions/app-to-track-money-owed/">貸したお金の管理アプリ</a>
               <a href="/ja/blog/how-to-keep-track-of-who-owes-you-money/">貸したお金の記録方法</a>
               <a href="/ja/solutions/personal-loan-repayment-tracker/">貸し借りと返済計画の管理</a>
               <a href="/ja/tools/split-expense-calculator/">割り勘・立て替え精算</a>
               <a href="/ja/blog/how-to-remind-someone-they-owe-you-money-politely/">返済をお願いする例文</a>
               <a href="/ja/blog/how-to-ask-to-borrow-money-from-a-friend-without-making-it-awkward/">お金を借りるときの例文</a>
-              <a href="/ja/tools/roommate-expense-tracker-template/">ルームシェアの家計・精算表</a></nav>
+              <a href="/ja/tools/roommate-expense-tracker-template/">ルームシェアの家計・精算表</a></nav></details>
           <!-- japanese-section:end -->
           <section class="lt-hero" aria-labelledby="homepage-hero-title">
             <div class="lt-heroCopy">
@@ -185,14 +187,14 @@
               <header class="major">
                 <h1 id="homepage-hero-title">あといくらか、すぐわかる。</h1>
               </header>
-              <p class="lt-heroLead">貸したお金、借りたお金、誰かのために払った費用を、相手ごとにひとまとめ。少しずつ返してもらう場合も、残りの金額がわかります。</p>
+              <p class="lt-heroLead">You Owe Meなら、貸したお金も借りたお金も、相手ごとに記録できます。立て替えた分や一部返済も反映され、残額がひと目でわかります。</p>
 
-              <p class="homepage-hero-participation">自分だけで記録できます。相手がアプリを使っていなくても大丈夫です。</p>
+              <p class="homepage-hero-participation">相手にアプリを入れてもらう必要はありません。</p>
               <div data-app-language-support-anchor hidden></div>
               <div class="lt-ctaRow lt-heroCtas">
                 <a href="https://apps.apple.com/app/id1147058670?pt=117888502&amp;ct=website_cta&amp;mt=8" class="lt-appStoreBtn" id="homepage-primary-download" aria-label="App StoreでYou Owe Meをダウンロード" data-cta-location="hero" data-iphone-handoff-replaceable="">
                   <span class="sr-only">App StoreでYou Owe Meをダウンロード</span>
-                  <img src="/images/ja/app-store/download-on-the-app-store-black.svg" alt="App StoreでYou Owe Meをダウンロード">
+                  <img src="/images/ja/app-store/download-on-the-app-store-black.svg" alt="App StoreでYou Owe Meをダウンロード" width="109" height="40">
                 </a>
                 <span class="lt-salePill" aria-label="アプリのキャンペーン" hidden="">期間限定のキャンペーン</span>
                 <p class="homepage-hero-pricing">無料でダウンロード・アプリ内課金あり</p>
@@ -216,10 +218,17 @@
           <section id="money-story" class="homepage-balance-example" aria-labelledby="homepage-balance-example-title">
             <h2 id="homepage-balance-example-title" class="sr-only">返済が何回かに分かれても、残額がわかる</h2>
             <div class="homepage-balance-example__card">
-              <p class="homepage-balance-example__period">5月 → 8月</p>
-              <p class="homepage-balance-example__amount">16,000円</p>
-              <p class="homepage-balance-example__person">悠太さんから返してもらう金額</p>
-              <p class="homepage-balance-example__totals">立て替え 34,000円・返済済み 18,000円</p>
+              <div class="homepage-balance-example__summary">
+                <p class="homepage-balance-example__period">記録例</p>
+                <p class="homepage-balance-example__amount">16,000円</p>
+                <p class="homepage-balance-example__person">悠太さんから返してもらう残りの金額</p>
+                <a class="homepage-balance-example__screens" href="#core-capabilities-title">アプリの画面を見る</a>
+              </div>
+              <ul class="homepage-balance-example__ledger">
+                <li><span class="homepage-balance-example__date">5月2日</span><span>宿泊費を立て替え</span><strong>34,000円</strong></li>
+                <li><span class="homepage-balance-example__date">5月9日</span><span>返済を受け取り</span><strong>10,000円</strong></li>
+                <li><span class="homepage-balance-example__date">5月22日</span><span>返済を受け取り</span><strong>8,000円</strong></li>
+              </ul>
             </div>
           </section>
           <div id="money-story-end" tabindex="-1"></div>
@@ -235,9 +244,9 @@
             </ol>
             <a href="https://apps.apple.com/app/id1147058670?pt=117888502&amp;ct=website_cta&amp;mt=8" class="lt-appStoreBtn" aria-label="App StoreでYou Owe Meをダウンロード" data-cta-location="homepage-definition">
               <span class="sr-only">App StoreでYou Owe Meをダウンロード</span>
-              <img src="/images/ja/app-store/download-on-the-app-store-black.svg" alt="App StoreでYou Owe Meをダウンロード">
+              <img src="/images/ja/app-store/download-on-the-app-store-black.svg" alt="App StoreでYou Owe Meをダウンロード" width="109" height="40">
             </a>
-            <p class="homepage-definition-trust">日本語を含む10言語に対応。</p>
+            <p class="homepage-definition-trust">日本語・中国語（簡体字・繁体字）を含む12言語に対応。</p>
           </section>
 
           <!-- Temporarily inactive: retain the original story for a reversible homepage change. -->
@@ -524,9 +533,9 @@
                   <h3>大切な貸し借りは、別々に管理</h3>
                   <p>ひとつひとつに名前を付け、残額と返済の履歴を分けて残せます。</p>
                 </div>
-                <picture>
+                <a class="ja-screen-link" href="/images/ja/home/loan-records.webp" aria-label="貸し借りの一覧を拡大表示"><picture>
                   <img src="/images/ja/home/loan-records.webp" alt="日本語のローン一覧。美咲さんへのカメラレンズ代と、精算済みのホテル予約金を別々に記録した例" loading="lazy" decoding="async" width="1290" height="2796">
-                </picture><p class="ja-screen-caption">日本語表示の画面例です。</p>
+                </picture></a><p class="ja-screen-caption">画像を選ぶと拡大できます。</p>
               </article>
 
               <article class="lt-coreFeatureCard">
@@ -535,9 +544,9 @@
                   <h3>無理のない返済の進め方を考える</h3>
                   <p>1回の金額、目標日、返済回数から計画を立てられます。返済を記録すると、計画にも反映されます。</p>
                 </div>
-                <picture>
+                <a class="ja-screen-link" href="/images/ja/home/repayment-plan.webp" aria-label="返済計画を拡大表示"><picture>
                   <img src="/images/ja/home/repayment-plan.webp" alt="日本語の返済計画画面。支払額を抑える、バランス重視、早く完済の3つの案を比較する例" loading="lazy" decoding="async" width="1290" height="2796">
-                </picture><p class="ja-screen-caption">日本語表示の画面例です。日付や金額の形式は、端末の地域設定によって異なります。</p>
+                </picture></a><p class="ja-screen-caption">日本語表示の画面例です。日付や金額の形式は、端末の地域設定によって異なります。</p>
               </article>
 
               <article class="lt-coreFeatureCard">
@@ -547,10 +556,10 @@
                   <p>Live Linkで残額を共有できます。支払い報告を有効にすると、相手はアプリやアカウントなしで支払った内容を伝えられます。記録に反映するかどうかは、あなたが確認して決めます。</p>
                   <a href="/live-link/" class="lt-cardCta">Live Linkと支払い報告を見る<span class="site-locale-fallback">（英語）</span></a>
                 </div>
-                <picture>
+                <a class="ja-screen-link" href="/images/ja/home/live-link.webp" aria-label="Live Linkの管理画面を拡大表示"><picture>
                   
                   <img src="/images/ja/home/live-link.webp" alt="太郎さんとの記録を共有する、日本語のLive Link管理画面の例" loading="lazy" decoding="async" width="1290" height="2796">
-                </picture><p class="ja-screen-caption">日本語表示の画面例です。</p>
+                </picture></a><p class="ja-screen-caption">日本語表示の画面例です。</p>
               </article>
             </div>
           </section>
@@ -783,7 +792,7 @@
               </article>
               <article>
                 <h3>何語に対応していますか？</h3>
-                <p>アプリは日本語、英語、アラビア語、フランス語、ドイツ語、イタリア語、韓国語、ポーランド語、ポルトガル語、スペイン語の10言語に対応しています。ウェブサイト全体は英語で、一部のページは日本語、スペイン語、ドイツ語、アラビア語、フランス語、ポルトガル語、イタリア語、ポーランド語、韓国語でも読めます。</p>
+                <p>アプリは日本語、英語、アラビア語、フランス語、ドイツ語、イタリア語、韓国語、ポーランド語、ポルトガル語、スペイン語、中国語（簡体字・繁体字）の12言語に対応しています。ウェブサイト全体は英語で、一部のページは日本語、スペイン語、ドイツ語、アラビア語、フランス語、ポルトガル語、イタリア語、ポーランド語、韓国語でも読めます。</p>
               </article>
               <article>
                 <h3>オフラインでも使えますか？</h3>
@@ -799,7 +808,7 @@
             <div class="lt-ctaRow">
               <a href="https://apps.apple.com/app/id1147058670?pt=117888502&amp;ct=website_cta&amp;mt=8" class="lt-appStoreBtn" aria-label="App StoreでYou Owe Meをダウンロード" data-cta-location="final">
                 <span class="sr-only">App StoreでYou Owe Meをダウンロード</span>
-                <img src="/images/ja/app-store/download-on-the-app-store-black.svg" alt="App StoreでYou Owe Meをダウンロード">
+                <img src="/images/ja/app-store/download-on-the-app-store-black.svg" alt="App StoreでYou Owe Meをダウンロード" width="109" height="40">
               </a>
               <a href="/solutions/" class="lt-textCta" data-cta-location="final-secondary">使い方・用途<span class="site-locale-fallback">（英語）</span></a>
             </div>

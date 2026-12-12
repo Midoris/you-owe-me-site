@@ -4,6 +4,7 @@ function readSeoAdmissions(change) {
   return JSON.parse(fs.readFileSync(new URL(`../fixtures/${change}-reviewed-admissions.json`, import.meta.url), "utf8"));
 }
 
+const japaneseHomeAcquisitionAdmissions = readSeoAdmissions("japanese-home-acquisition");
 const familyAskExampleAdmissions = readSeoAdmissions("family-ask-example");
 const frenchBorrowSmsAdmissions = readSeoAdmissions("french-borrow-sms");
 const loanTrackerSnapshotAdmissions = readSeoAdmissions("loan-tracker-snapshot");
@@ -66,6 +67,7 @@ const borrowEditorialAdmissions = readSeoAdmissions("borrow-editorial");
 const reminderEditorialAdmissions = readSeoAdmissions("reminder-editorial");
 const splitEditorialAdmissions = readSeoAdmissions("split-editorial");
 const seoAdmissions = [
+  japaneseHomeAcquisitionAdmissions,
   familyAskExampleAdmissions,
   frenchBorrowSmsAdmissions,
   loanTrackerSnapshotAdmissions,
@@ -273,8 +275,23 @@ export function normalizeReviewedReminderAcquisitionSource(source, file) {
   return text === original ? source : bytes ? Buffer.from(text) : text;
 }
 
+// Exact Japanese homepage acquisition source inverses; preserve older guards.
+export function normalizeReviewedJapaneseHomeAcquisitionSource(source, file) {
+  const bytes = Buffer.isBuffer(source);
+  const original = bytes ? source.toString("utf8") : source;
+  let text = original;
+  for (const [current, previous] of japaneseHomeAcquisitionAdmissions[file] || []) {
+    const offset = text.indexOf(current);
+    if (offset !== -1 && offset === text.lastIndexOf(current)) {
+      text = text.slice(0, offset) + previous + text.slice(offset + current.length);
+    }
+  }
+  return text === original ? source : bytes ? Buffer.from(text) : text;
+}
+
 // Exact opt-in family ask example, gift/loan boundary and copy intent.
 export function normalizeReviewedFamilyAskExampleSource(source, file) {
+  source = normalizeReviewedJapaneseHomeAcquisitionSource(source, file);
   const bytes = Buffer.isBuffer(source);
   const original = bytes ? source.toString("utf8") : source;
   let text = original;
