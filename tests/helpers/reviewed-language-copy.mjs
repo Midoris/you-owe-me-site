@@ -6,6 +6,7 @@ function readSeoAdmissions(change) {
   return JSON.parse(fs.readFileSync(new URL(`../fixtures/${change}-reviewed-admissions.json`, import.meta.url), "utf8"));
 }
 
+const solutionsHubOpeningAdmissions = readSeoAdmissions("solutions-hub-opening");
 const portugueseSplitOpeningAdmissions = readSeoAdmissions("portuguese-split-opening");
 const frenchHomeOpeningAdmissions = readSeoAdmissions("french-home-opening");
 const portugueseHomeOpeningAdmissions = readSeoAdmissions("portuguese-home-opening");
@@ -92,6 +93,7 @@ const borrowEditorialAdmissions = readSeoAdmissions("borrow-editorial");
 const reminderEditorialAdmissions = readSeoAdmissions("reminder-editorial");
 const splitEditorialAdmissions = readSeoAdmissions("split-editorial");
 const seoAdmissions = [
+  solutionsHubOpeningAdmissions,
   portugueseSplitOpeningAdmissions,
   frenchHomeOpeningAdmissions,
   portugueseHomeOpeningAdmissions,
@@ -323,8 +325,23 @@ export function normalizeReviewedReminderAcquisitionSource(source, file) {
   return text === original ? source : bytes ? Buffer.from(text) : text;
 }
 
+// Exact English solutions hub, authored routes and registry-owned next steps.
+export function normalizeReviewedSolutionsHubOpeningSource(source, file) {
+  const bytes = Buffer.isBuffer(source);
+  const original = bytes ? source.toString("utf8") : source;
+  let text = original;
+  for (const [current, previous] of solutionsHubOpeningAdmissions[file] || []) {
+    const offset = text.indexOf(current);
+    if (offset !== -1 && offset === text.lastIndexOf(current)) {
+      text = text.slice(0, offset) + previous + text.slice(offset + current.length);
+    }
+  }
+  return text === original ? source : bytes ? Buffer.from(text) : text;
+}
+
 // Exact opt-in Portuguese calculator UI and guarded shared-controller extension.
 export function normalizeReviewedPortugueseSplitOpeningSource(source, file) {
+  source = normalizeReviewedSolutionsHubOpeningSource(source, file);
   const bytes = Buffer.isBuffer(source);
   const original = bytes ? source.toString("utf8") : source;
   let text = original;

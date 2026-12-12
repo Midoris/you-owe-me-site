@@ -1457,7 +1457,7 @@ export const contentRegistry = [
   },
   {
     url: "/solutions/",
-    title: "Solutions for money between people",
+    title: "Track IOUs, shared expenses and repayments | You Owe Me",
     pageType: "hub",
     cluster: "money-owed",
     primaryAudience: "People choosing the most relevant You Owe Me use case.",
@@ -1469,7 +1469,7 @@ export const contentRegistry = [
     relatedSolutions: ["/solutions/app-to-track-money-owed/", "/solutions/personal-loan-repayment-tracker/", "/solutions/debt-repayment-tracker/", "/solutions/expense-tracker-for-couples/", "/solutions/family-reimbursement-tracker/", "/solutions/roommate-expense-tracker/"],
     appStoreCpp: "general",
     tags: ["solutions", "use-cases", "money-between-people", "formal-debt", "manual-debt-tracking"],
-    updated: "2026-08-23",
+    updated: "2026-12-13",
     status: "live",
     priority: "core",
     primaryCta: "Choose a situation",
@@ -1479,13 +1479,13 @@ export const contentRegistry = [
       variant: "hub",
       placement: "after-router",
       template: "custom",
-      heading: "Choose the next route by situation",
-      intro: "If the solution cards overlap, start with the lowest-friction next action: identify the situation, use a tool, or open the strongest matching solution.",
+      heading: "Do you need a number or a record?",
+      intro: "A calculator works for a single bill. A running balance helps when either of you pays again.",
       steps: [
         {
           label: "Find",
           title: "Find the closest money situation",
-          description: "Use this when your situation overlaps family, roommates, shared expenses, temporary support, or repayments.",
+          description: "Find a starting point for family costs, shared bills or money owed.",
           href: "/find/",
           type: "hub",
           intent: "choose_starting_point",
@@ -1495,7 +1495,7 @@ export const contentRegistry = [
         {
           label: "Tools",
           title: "Use a calculator or template first",
-          description: "Use this if you need the amount, message, receipt, plan, or written record before choosing a solution.",
+          description: "Work out an amount or make a note before you follow up.",
           href: "/tools/",
           type: "hub",
           intent: "choose_starting_point",
@@ -1505,7 +1505,7 @@ export const contentRegistry = [
         {
           label: "Money owed",
           title: "Track IOUs, repayments, and follow-ups",
-          description: "Use this if one balance, one person, partial repayments, or reminders are the main problem.",
+          description: "Keep one person’s payments and remaining balance together.",
           href: "/solutions/app-to-track-money-owed/",
           type: "solution",
           intent: "track_ongoing_balance",
@@ -1515,7 +1515,7 @@ export const contentRegistry = [
         {
           label: "Family",
           title: "Track family reimbursements",
-          description: "Use this if the situation involves parent bills, sibling shares, recurring family charges, or purchases for relatives.",
+          description: "Record bills you covered and what each relative agreed to repay.",
           href: "/solutions/family-reimbursement-tracker/",
           type: "solution",
           intent: "family_record",

@@ -6,7 +6,7 @@ import {webcrypto} from 'node:crypto';
 import {pageRuntime} from '../tests/helpers/additional-page-runtime.mjs';
 import {parseStaticPage} from '../tests/helpers/static-dom.mjs';
 import {assertExactReviewedInverses} from '../tests/helpers/exact-reviewed-inverses.mjs';
-import {normalizeReviewedPortugueseSplitOpeningSource,normalizeReviewedSeoSource} from '../tests/helpers/reviewed-language-copy.mjs';
+import {normalizeReviewedSolutionsHubOpeningSource,normalizeReviewedPortugueseSplitOpeningSource,normalizeReviewedSeoSource} from '../tests/helpers/reviewed-language-copy.mjs';
 import {renderLocaleHtml} from './sync-site-locales.mjs';
 import {siteLocales,portuguesePages} from '../content/site-locales.mjs';
 const base='1c3fed939d6db60e6e0791868305ecaea5d42426',file='pt/ferramentas/calculadora-dividir-despesas/index.html',jsFile='scripts/split-expense-calculator.js',cssFile='styles/split-expense-pt.css';
@@ -28,7 +28,7 @@ const stateShape=s=>({currency:s.currency,people:s.people.map(p=>p.name),expense
 const resultShape=r=>({total:r.total,valid:r.validCount,names:r.net.map(n=>n.name),numbers:r.net.map(n=>[n.paid,n.share,n.net]),transfers:plain(r.transfers),rounded:r.roundedExpenses,issues:r.issues.map(n=>[n.index,n.field,n.message])});
 const metadataOnly=e=>{assert.equal(e.requests.length,0);assert.equal(e.navigations.length,0);for(const event of e.events)assert.deepEqual(Object.keys(event.detail),['eventName']);};
 
-test('PT calculator exact inverse restores five sources with all proper literal, path, Buffer, mutation and duplicate guards',()=>assertExactReviewedInverses({files:[file,jsFile,cssFile,'content/site-locales.mjs','sitemap.xml'],admissions:JSON.parse(read('tests/fixtures/portuguese-split-opening-reviewed-admissions.json')),readSource:read,readBase:old,normalize:normalizeReviewedPortugueseSplitOpeningSource,normalizeAll:normalizeReviewedSeoSource}));
+test('PT calculator exact inverse restores five sources with all proper literal, path, Buffer, mutation and duplicate guards',()=>assertExactReviewedInverses({files:[file,jsFile,cssFile,'content/site-locales.mjs','sitemap.xml'],admissions:JSON.parse(read('tests/fixtures/portuguese-split-opening-reviewed-admissions.json')),readSource:read,readBase:old,normalize:normalizeReviewedPortugueseSplitOpeningSource,normalizeAll:normalizeReviewedSeoSource,prepareCurrent:normalizeReviewedSolutionsHubOpeningSource}));
 
 test('opted-in Portuguese starts blank and honest, with three editable neutral people and no editable zero/demo',()=>{
  const e=runtime();assert.deepEqual(plain(e.api.state.people.map(p=>p.name)),['Pessoa 1','Pessoa 2','Pessoa 3']);assert.equal(e.api.state.expenses.length,1);assert.equal(e.api.state.expenses[0].amount,'');assert.equal(e.api.state.expenses[0].description,'');assert.equal(e.api.calculate().validCount,0);assert.equal(e.query('[data-example-marker]').hidden,true);assert.equal(e.query('[data-result-actions]').hidden,true);assert.equal(e.query('.split-result-breakdown').hidden,true);assert.equal(e.query('[data-summary]').textContent,'');assert.equal(e.query('.expense-validation').textContent,'');assert.equal(e.query('[data-action="copy-summary"]').disabled,true);enter(e,'120');assert.equal(e.api.calculate().total,120);assert.deepEqual(plain(e.api.calculate().transfers.map(n=>n.amount)),[40,40]);assert.equal(e.api.state.expenses.length,1);metadataOnly(e);
