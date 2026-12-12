@@ -305,7 +305,7 @@ export const japanesePages = [
   "en": "/blog/how-to-keep-track-of-who-owes-you-money/",
   "ja": "/ja/blog/how-to-keep-track-of-who-owes-you-money/",
   "title": "貸したお金の記録方法",
-  "updated": "2026-10-31",
+  "updated": "2026-12-12",
   "complete": true,
   "discoveryDescription": "貸したお金や立て替えた費用を、相手・返済・残額に分けて記録する方法。コピーできる記録テンプレートと確認メッセージ、円での記入例、メモ・表計算・アプリの選び方を紹介します。",
   "registry": {
