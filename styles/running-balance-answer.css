@@ -991,3 +991,221 @@ html.running-balance-editorial-document[lang="en"] body.running-balance-answer-p
   outline: 3px solid rgba(53, 84, 40, 0.32);
   outline-offset: 2px;
 }
+
+/* Bank statement and two-person history: this English article only. */
+html.running-balance-editorial-document[lang="en"] body.running-balance-answer-page .rb-answer-hero {
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: 1.5rem 2rem;
+  padding: clamp(1.1rem, 3vw, 2rem);
+}
+html.running-balance-editorial-document[lang="en"] body.running-balance-answer-page #main .rb-answer-hero h1 {
+  max-width: 24ch;
+  margin-bottom: .8rem !important;
+}
+html.running-balance-editorial-document[lang="en"] body.running-balance-answer-page .rb-answer-hero :is(p, h2) {
+  margin: 0 0 .75rem;
+}
+html.running-balance-editorial-document[lang="en"] body.running-balance-answer-page .rb-answer-hero h2 {
+  font-size: clamp(1.15rem, 2vw, 1.45rem);
+  line-height: 1.3;
+}
+html.running-balance-editorial-document[lang="en"] body.running-balance-answer-page .rb-answer-hero :is(.lt-heroBody, .rb-bank-example p, .rb-bank-available p) {
+  font-size: 16px;
+  line-height: 1.65;
+}
+html.running-balance-editorial-document[lang="en"] body.running-balance-answer-page .rb-simpleFormula {
+  border-radius: 12px;
+  margin: .85rem 0 !important;
+}
+html.running-balance-editorial-document[lang="en"] body.running-balance-answer-page :is(.rb-bank-example, .rb-bank-available, .rb-opening-links) {
+  min-width: 0;
+}
+html.running-balance-editorial-document[lang="en"] body.running-balance-answer-page .rb-bank-available {
+  grid-column: 1 / -1;
+  border-top: 1px solid rgba(15, 23, 42, .08);
+  padding-top: 1rem;
+}
+html.running-balance-editorial-document[lang="en"] body.running-balance-answer-page .rb-opening-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .1rem 1.2rem;
+}
+html.running-balance-editorial-document[lang="en"] body.running-balance-answer-page .rb-opening-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 15px;
+  line-height: 1.5;
+}
+html.running-balance-editorial-document[lang="en"] body.running-balance-answer-page :is(.rb-opening-links a, .rb-bank-available a) {
+  text-decoration: underline;
+  text-underline-offset: .18em;
+}
+html.running-balance-editorial-document[lang="en"] body.running-balance-answer-page :is(.rb-opening-links a, .rb-bank-available a):focus-visible {
+  outline: 3px solid rgba(53, 84, 40, .32);
+  outline-offset: 3px;
+}
+html.running-balance-editorial-document[lang="en"] body.running-balance-answer-page :is(.rb-simpleLedger-wrap, .rb-peopleLedger-wrap) {
+  overflow: visible;
+  margin: .75rem 0;
+}
+html.running-balance-editorial-document[lang="en"] body.running-balance-answer-page .rb-answer-table--simple {
+  min-width: 0;
+  width: 100%;
+  table-layout: fixed;
+}
+html.running-balance-editorial-document[lang="en"] body.running-balance-answer-page .rb-answer-table--simple :is(th, td) {
+  font-family: Arial, sans-serif;
+  font-size: 14px;
+  padding: .65rem .45rem;
+  overflow-wrap: normal;
+  letter-spacing: 0;
+}
+html.running-balance-editorial-document[lang="en"] body.running-balance-answer-page .rb-answer-table--simple th:first-child {
+  width: 44%;
+}
+html.running-balance-editorial-document[lang="en"] body.running-balance-answer-page .rb-answer-table--simple :is(td, th):not(:first-child) {
+  white-space: nowrap;
+}
+html.running-balance-editorial-document[lang="en"] body.running-balance-answer-page .rb-answer-table--ledger {
+  min-width: 0;
+  width: 100%;
+  table-layout: fixed;
+}
+html.running-balance-editorial-document[lang="en"] body.running-balance-answer-page .rb-answer-table--ledger th:first-child {
+  width: 57%;
+}
+html.running-balance-editorial-document[lang="en"] body.running-balance-answer-page .rb-answer-table--ledger th:nth-child(2) {
+  width: 15%;
+}
+html.running-balance-editorial-document[lang="en"] body.running-balance-answer-page .rb-ledger-event {
+  display: block;
+  margin-bottom: .25rem;
+  font-weight: 800;
+}
+html.running-balance-editorial-document[lang="en"] body.running-balance-answer-page .rb-ledger-description {
+  font-weight: 400;
+  line-height: 1.5;
+}
+html.running-balance-editorial-document[lang="en"] body.running-balance-answer-page .rb-answer-table--ledger td:nth-child(2) {
+  white-space: nowrap;
+}
+html.running-balance-editorial-document[lang="en"] body.running-balance-answer-page #main .lt-appStoreBtn {
+  display: inline-flex;
+  align-items: center;
+  width: auto;
+  min-height: 58px;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+html.running-balance-editorial-document[lang="en"] body.running-balance-answer-page #main .lt-appStoreBtn[hidden] {
+  display: none;
+}
+html.running-balance-editorial-document[lang="en"] body.running-balance-answer-page #main .lt-appStoreBtn img {
+  display: block;
+  width: 174px;
+  height: 58px;
+}
+html.running-balance-editorial-document[lang="en"] body.running-balance-answer-page #main .rb-desktop-store-label {
+  display: none;
+}
+html.running-balance-editorial-document[lang="en"] body.running-balance-answer-page #main .rb-product-references {
+  font-size: 14px;
+}
+html.running-balance-editorial-document[lang="en"] body.running-balance-answer-page #main :is(h2, h3, summary) {
+  scroll-margin-top: 4.5rem;
+}
+@media (min-width: 768px) and (hover: hover) and (pointer: fine) and (scripting: enabled) {
+  html.running-balance-editorial-document[lang="en"] body.running-balance-answer-page .rb-answer-product .lt-bridgePanel {
+    grid-template-columns: minmax(0, 1fr) 200px;
+    gap: 1.5rem;
+  }
+  html.running-balance-editorial-document[lang="en"] body.running-balance-answer-page .rb-editorial-iphone-handoff {
+    grid-column: 2;
+    grid-row: 1;
+  }
+}
+@media (max-width: 980px) {
+  html.running-balance-editorial-document[lang="en"] body.running-balance-answer-page .rb-answer-hero {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+  }
+  html.running-balance-editorial-document[lang="en"] body.running-balance-answer-page .rb-opening-links {
+    margin-top: .5rem;
+  }
+}
+@media (max-width: 600px) {
+  html.running-balance-editorial-document[lang="en"] body.running-balance-answer-page .rb-answer-table--ledger :is(thead, tbody, tr, th, td) {
+    display: block;
+    width: auto;
+  }
+  html.running-balance-editorial-document[lang="en"] body.running-balance-answer-page .rb-answer-table--ledger thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  html.running-balance-editorial-document[lang="en"] body.running-balance-answer-page .rb-answer-table--ledger tr {
+    padding: .7rem .8rem;
+    border-bottom: 1px solid rgba(15, 23, 42, .08);
+  }
+  html.running-balance-editorial-document[lang="en"] body.running-balance-answer-page .rb-answer-table--ledger tr:last-child {
+    border-bottom: 0;
+  }
+  html.running-balance-editorial-document[lang="en"] body.running-balance-answer-page .rb-answer-table--ledger :is(th, td) {
+    padding: .3rem 0;
+    border: 0;
+    font-size: 15px;
+  }
+  html.running-balance-editorial-document[lang="en"] body.running-balance-answer-page .rb-answer-table--ledger th:first-child {
+    width: auto;
+  }
+  html.running-balance-editorial-document[lang="en"] body.running-balance-answer-page .rb-answer-table--ledger td::before {
+    content: attr(data-label) ": ";
+    font-weight: 700;
+  }
+}
+html.running-balance-editorial-document[lang="en"] body.running-balance-answer-page .rb-answer-table--ledger :is(.rb-ledger-event, .rb-ledger-description),
+html.running-balance-editorial-document[lang="en"] body.running-balance-answer-page .rb-answer-table--simple th {
+  text-transform: none;
+  letter-spacing: normal;
+}
+html.running-balance-editorial-document[lang="en"] body.running-balance-answer-page .rb-answer-table--ledger .rb-ledger-description {
+  font-family: Merriweather, Georgia, serif;
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.65;
+}
+@media (min-width: 981px) {
+  html.running-balance-editorial-document[lang="en"] body.running-balance-answer-page .rb-answer-hero .lt-toolsHeroCopy {
+    grid-column: 1;
+    grid-row: 1;
+  }
+  html.running-balance-editorial-document[lang="en"] body.running-balance-answer-page .rb-bank-example {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+  }
+  html.running-balance-editorial-document[lang="en"] body.running-balance-answer-page .rb-opening-links {
+    grid-column: 1;
+    grid-row: 2;
+    align-self: start;
+  }
+}
+html.running-balance-editorial-document[lang="en"] body.running-balance-answer-page #main .rb-product-references {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .25rem 1rem;
+  margin: 1rem 0 .5rem !important;
+}
+html.running-balance-editorial-document[lang="en"] body.running-balance-answer-page .rb-product-references a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  white-space: nowrap;
+}

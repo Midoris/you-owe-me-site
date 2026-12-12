@@ -6,6 +6,7 @@ function readSeoAdmissions(change) {
   return JSON.parse(fs.readFileSync(new URL(`../fixtures/${change}-reviewed-admissions.json`, import.meta.url), "utf8"));
 }
 
+const runningBalanceOpeningAdmissions = readSeoAdmissions("running-balance-opening");
 const repeatBorrowingOpeningAdmissions = readSeoAdmissions("repeat-borrowing-opening");
 const japaneseReminderOpeningAdmissions = readSeoAdmissions("japanese-reminder-opening");
 const coupleCalculatorOpeningAdmissions = readSeoAdmissions("couple-calculator-opening");
@@ -78,6 +79,7 @@ const borrowEditorialAdmissions = readSeoAdmissions("borrow-editorial");
 const reminderEditorialAdmissions = readSeoAdmissions("reminder-editorial");
 const splitEditorialAdmissions = readSeoAdmissions("split-editorial");
 const seoAdmissions = [
+  runningBalanceOpeningAdmissions,
   repeatBorrowingOpeningAdmissions,
   japaneseReminderOpeningAdmissions,
   coupleCalculatorOpeningAdmissions,
@@ -295,8 +297,23 @@ export function normalizeReviewedReminderAcquisitionSource(source, file) {
   return text === original ? source : bytes ? Buffer.from(text) : text;
 }
 
+// Exact bank-statement answer, two-person ledger and appropriate app continuation.
+export function normalizeReviewedRunningBalanceOpeningSource(source, file) {
+  const bytes = Buffer.isBuffer(source);
+  const original = bytes ? source.toString("utf8") : source;
+  let text = original;
+  for (const [current, previous] of runningBalanceOpeningAdmissions[file] || []) {
+    const offset = text.indexOf(current);
+    if (offset !== -1 && offset === text.lastIndexOf(current)) {
+      text = text.slice(0, offset) + previous + text.slice(offset + current.length);
+    }
+  }
+  return text === original ? source : bytes ? Buffer.from(text) : text;
+}
+
 // Exact recurring-loan refusal, separate prior balance, current Copy and record path.
 export function normalizeReviewedRepeatBorrowingOpeningSource(source, file) {
+  source = normalizeReviewedRunningBalanceOpeningSource(source, file);
   const bytes = Buffer.isBuffer(source);
   const original = bytes ? source.toString("utf8") : source;
   let text = original;

@@ -5,7 +5,7 @@ import {execFileSync} from 'node:child_process';
 import {parseStaticPage} from '../tests/helpers/static-dom.mjs';
 import {pageRuntime} from '../tests/helpers/additional-page-runtime.mjs';
 import {assertExactReviewedInverses} from '../tests/helpers/exact-reviewed-inverses.mjs';
-import {normalizeReviewedRepeatBorrowingOpeningSource,normalizeReviewedSeoSource} from '../tests/helpers/reviewed-language-copy.mjs';
+import {normalizeReviewedRunningBalanceOpeningSource,normalizeReviewedRepeatBorrowingOpeningSource,normalizeReviewedSeoSource} from '../tests/helpers/reviewed-language-copy.mjs';
 import {contentRegistry} from '../content/content-registry.mjs';
 const base='dc8ef1a2f8c6168615ba37a92b6a26574d7a8d94',file='blog/how-to-handle-a-friend-who-keeps-borrowing-money/index.html',cssFile='styles/friend-keeps-borrowing-money.css',jsFile='scripts/repayment-reminder-text-examples.js',route='/blog/how-to-handle-a-friend-who-keeps-borrowing-money/';
 const read=f=>readFileSync(new URL('../'+f,import.meta.url),'utf8'),old=f=>execFileSync('git',['show',base+':'+f],{encoding:'utf8',maxBuffer:10*1024*1024}),html=read(file),prior=old(file),doc=parseStaticPage(html),before=parseStaticPage(prior),attrs=n=>{assert.ok(n);return Object.fromEntries(n.attributes);},text=n=>{assert.ok(n);return n.textContent.trim().replace(/\s+/g,' ');},serialize=n=>({tag:n.tagName,attrs:attrs(n),text:n._text,children:n.children.map(serialize)});
@@ -23,7 +23,7 @@ const payloads={
 const flush=async()=>{for(let i=0;i<14;i++)await Promise.resolve();};
 function runtime(options={}){const e=pageRuntime(html,options);e.run(read(jsFile));return e;}
 
-test('repeat-borrowing opening exact inverses retain unique source, original bytes and all historical mutation guards',()=>assertExactReviewedInverses({files:[file,cssFile,'content/content-registry.mjs','sitemap.xml'],admissions:JSON.parse(read('tests/fixtures/repeat-borrowing-opening-reviewed-admissions.json')),readSource:read,readBase:old,normalize:normalizeReviewedRepeatBorrowingOpeningSource,normalizeAll:normalizeReviewedSeoSource}));
+test('repeat-borrowing opening exact inverses retain unique source, original bytes and all historical mutation guards',()=>assertExactReviewedInverses({files:[file,cssFile,'content/content-registry.mjs','sitemap.xml'],admissions:JSON.parse(read('tests/fixtures/repeat-borrowing-opening-reviewed-admissions.json')),readSource:read,readBase:old,normalize:normalizeReviewedRepeatBorrowingOpeningSource,normalizeAll:normalizeReviewedSeoSource,prepareCurrent:normalizeReviewedRunningBalanceOpeningSource}));
 
 test('growing search identity remains exact while descriptions, dates and visible FAQ agree with the new answer',()=>{
  for(const selector of ['title','h1'])assert.equal(text(doc.querySelector(selector)),text(before.querySelector(selector)));for(const selector of ['meta[property="og:title"]','meta[name="twitter:title"]','link[rel="canonical"]','meta[property="og:image"]','meta[name="twitter:image"]'])assert.deepEqual(attrs(doc.querySelector(selector)),attrs(before.querySelector(selector)),selector);
