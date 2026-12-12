@@ -1,4 +1,6 @@
 import fs from "node:fs";
+import {createHash} from "node:crypto";
+import {execFileSync} from "node:child_process";
 
 function readSeoAdmissions(change) {
   return JSON.parse(fs.readFileSync(new URL(`../fixtures/${change}-reviewed-admissions.json`, import.meta.url), "utf8"));
@@ -1171,6 +1173,12 @@ export function normalizeReviewedSplitEditorialSource(source, file) {
 
 // Reverse only unique, literal fragments from the reviewed changes on these paths.
 export function normalizeReviewedSeoSource(source, file) {
+  // Only this complete reviewed JA-home scrollbar correction returns to its
+  // own immutable parent; all existing literal historical admissions follow.
+  if (file === "styles/home-ja.css" && createHash("sha256").update(source).digest("hex") === "adf2319f15db6d376530cfbe6d178973e365ca83381aaaadfdfdb2629cf73d6b") {
+    const previous = execFileSync("git", ["show", "924c514ff8f29d47afdcc8e0f4352fd06eef7b36:styles/home-ja.css"]);
+    source = Buffer.isBuffer(source) ? previous : previous.toString("utf8");
+  }
   const bytes = Buffer.isBuffer(source);
   const original = bytes ? source.toString("utf8") : source;
   let text = original;

@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {execFileSync} from 'node:child_process';
+import {createHash} from 'node:crypto';
 import {parseStaticPage} from '../tests/helpers/static-dom.mjs';
 import {normalizeReviewedJapaneseHomeAcquisitionSource,normalizeReviewedSeoSource,normalizeReviewedSpanishMoneyOwedAcquisitionSource} from '../tests/helpers/reviewed-language-copy.mjs';
 import {renderLocaleHtml} from './sync-site-locales.mjs';
@@ -17,10 +18,23 @@ const text=n=>{assert.ok(n);return n.textContent.trim().replace(/\s+/g,' ');};
 const attrs=n=>{assert.ok(n);return Object.fromEntries([...n.attributes]);};
 const admissions=JSON.parse(read('tests/fixtures/japanese-home-acquisition-reviewed-admissions.json'));
 
+const containerWidthBase='924c514ff8f29d47afdcc8e0f4352fd06eef7b36',cssFile='styles/home-ja.css';
+const containerPrevious=execFileSync('git',['show',containerWidthBase+':'+cssFile],{encoding:'utf8'});
+const containerCorrection=read(cssFile).slice(containerPrevious.length);
+function prepareContainerWidthCorrection(source,path){
+ if(path!==cssFile)return source;
+ assert.ok(source.startsWith(containerPrevious),'Only append to the accepted Japanese stylesheet');
+ assert.ok(containerCorrection.length>0&&containerCorrection!==source,'Proper CSS correction fragment');
+ assert.equal(createHash('sha256').update(containerCorrection).digest('hex'),'5fb4db36ea659d6e1a4fd898720f5e91bbb83199b5af50cddeee31aa57c085d3','Exact accepted container-width correction');
+ assert.equal(source.split(containerCorrection).length,2,'Unique container-width correction');
+ return source.replace(containerCorrection,'');
+}
+
+
 test('Japanese acquisition source inverses remain exact, unique, idempotent, path-bound and mutation-sensitive',()=>{
  assert.deepEqual(Object.keys(admissions).sort(),[file,'styles/home-ja.css','scripts/sync-site-locales.mjs','content/site-locales.mjs','sitemap.xml'].sort());
  for(const [f,pairs]of Object.entries(admissions)){
-  const current=normalizeReviewedSpanishMoneyOwedAcquisitionSource(read(f),f),parent=old(f);let restored=current;
+  const current=normalizeReviewedSpanishMoneyOwedAcquisitionSource(prepareContainerWidthCorrection(read(f),f),f),parent=old(f);let restored=current;
   for(const[now,was]of pairs){assert.ok(now);assert.notEqual(now,current);assert.equal(restored.split(now).length,2,f);restored=restored.replace(now,()=>was);}
   assert.equal(restored,parent,f);
   assert.equal(normalizeReviewedJapaneseHomeAcquisitionSource(current,f),parent,f);
@@ -95,4 +109,38 @@ test('Japanese app language truth includes both Chinese variants without expandi
  assert.equal(siteLocales.find(n=>n.code==='ja').pages.find(p=>p.ja==='/ja/').updated,'2026-12-12');
  assert.equal(contentRegistry.find(p=>p.url==='/ja/').updated,'2026-12-12');assert.match(read('sitemap.xml'),/<loc>https:\/\/you-owe-me\.com\/ja\/<\/loc>\s*<lastmod>2026-12-12<\/lastmod>/);
  const badges=doc.querySelectorAll('.lt-appStoreBtn img');assert.equal(badges.length,3);for(const n of badges){assert.equal(n.getAttribute('width'),'109');assert.equal(n.getAttribute('height'),'40');}
+});
+
+
+test('Japanese classic-scrollbar correction preserves exact HTML, scrollable rail and homepage-only container dimensions',()=>{
+ assert.equal(html,execFileSync('git',['show',containerWidthBase+':'+file],{encoding:'utf8'}),'HTML stays byte-identical');
+ assert.equal(prepareContainerWidthCorrection(read(cssFile),cssFile),containerPrevious);
+ assert.ok(read(cssFile).endsWith('\n'));
+ assert.doesNotMatch(containerCorrection,/^\s*[+-]/m);
+ assert.doesNotMatch(containerCorrection,/overflow|scrollbar-width|scrollbar-gutter|display\s*:\s*none|[0-9]vw/);
+ const rules=containerCorrection.replace(/\/\*[\s\S]*?\*\//g,'');
+ const media=[...rules.matchAll(/@media\s*([^{}]+)\{/g)];assert.ok(media.length>0);
+ for(const m of media)assert.equal(m[1].trim(),'(max-width: 736px)');
+ for(const m of rules.matchAll(/([^{}]+)\{/g)){
+  const selector=m[1].trim();if(selector.startsWith('@'))continue;
+  for(const part of selector.split(/,\s*(?=html)/))assert.ok(part.startsWith('html[lang="ja"] body.homepage-page')||part==='html[lang="ja"]:has(> body.homepage-page)',part);
+ }
+ const allowed=new Set(['width','max-width','min-width','margin-left','margin-right']);let count=0;
+ for(const rule of rules.matchAll(/\{([^{}]*)\}/g))for(const declaration of rule[1].matchAll(/(?:^|;)\s*([a-z-]+)\s*:/g)){assert.ok(allowed.has(declaration[1]),declaration[1]);count++;}
+ assert.ok(count>0,'Dimension declarations actually checked');
+ assert.match(containerCorrection,/html\[lang="ja"\]:has\(> body\.homepage-page\) \{ min-width: 0; \}/);
+ assert.match(containerCorrection,/body\.homepage-page #main \.lt-reviewRail/);
+ const current=read(cssFile),normalizedParent=normalizeReviewedSeoSource(containerPrevious,cssFile);
+ assert.equal(normalizeReviewedSeoSource(current,cssFile),normalizedParent,'Exact full stylesheet restores its own parent before old admissions');
+ assert.equal(normalizeReviewedSeoSource(Buffer.from(current),cssFile).toString(),normalizedParent,'Buffer preserved');
+ assert.equal(normalizeReviewedSeoSource(normalizedParent,cssFile),normalizedParent,'Historical parent remains idempotent');
+ assert.equal(normalizeReviewedSeoSource(current,'unknown/'+cssFile),current,'Full-hash inverse is path bound');
+ for(const offset of [0,Math.floor(containerCorrection.length/2),containerCorrection.length]){
+  assert.equal(current.split(containerCorrection).length,2);
+  const changed=current.replace(containerCorrection,()=>containerCorrection.slice(0,offset)+'\nUNREVIEWED CSS\n'+containerCorrection.slice(offset));
+  assert.notEqual(changed,current,'Mutation actually applied');
+  assert.notEqual(normalizeReviewedSeoSource(changed,cssFile),normalizedParent,'Mutated correction remains visible');
+ }
+ assert.notEqual(normalizeReviewedSeoSource(current+containerCorrection,cssFile),normalizedParent,'Duplicate correction remains visible');
+
 });

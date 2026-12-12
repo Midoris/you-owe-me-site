@@ -237,3 +237,30 @@ html[lang="ja"] body.homepage-page #main .ja-screen-link:focus-visible {
 @media (min-width: 737px) and (max-width: 980px) {
   html[lang="ja"] body.homepage-page #main .site-japanese-disclosure { margin-top: 40px; }
 }
+
+/* Japanese home: use the available container width, including classic scrollbars. */
+@media (max-width: 736px) {
+  html[lang="ja"] body.homepage-page #main,
+  html[lang="ja"] body.homepage-page #main article.post.featured {
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+  html[lang="ja"] body.homepage-page #main article.post.featured > * {
+    width: calc(100% - 2.1rem) !important;
+    max-width: calc(100% - 2.1rem) !important;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  html[lang="ja"] body.homepage-page #main .lt-reviewRail {
+    width: 100%;
+    max-width: 100%;
+    margin-left: 0;
+    margin-right: 0;
+  }
+  html[lang="ja"] body.homepage-page #main :is(h1, h2, h3, p, li, a) { max-width: 100%; }
+  html[lang="ja"] body.homepage-page #main :is(.lt-heroLead, .lt-heroProofList, .lt-sectionHeader, .lt-sectionHeader p, .lt-situationCard h3, .lt-situationCard p, .lt-card h3, .lt-card p, .lt-faqList h3, .lt-faqList p) { max-width: 100% !important; }
+}
+@media (max-width: 736px) {
+  html[lang="ja"]:has(> body.homepage-page) { min-width: 0; }
+  html[lang="ja"] body.homepage-page { min-width: 0; }
+}
