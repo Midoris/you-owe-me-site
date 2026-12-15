@@ -784,3 +784,7 @@ html.homepage-editorial-document[lang="en"] #money-story .balance-options > span
 html.homepage-editorial-document[lang="en"] #money-story .balance-options > span[hidden] { display: block; visibility: hidden; }
 html.homepage-editorial-document[lang="en"] #money-story .balance-footer button { flex: none; white-space: nowrap; }
 html.homepage-editorial-document[lang="en"] #money-story .balance-footer button:disabled { visibility: hidden; }
+
+html.homepage-editorial-document[lang="en"] .lt-definitionPanel > .lt-appStoreBtn + p {
+  margin-top: 1rem;
+}

@@ -156,6 +156,7 @@ test('loan and ticket repayments work in every order, with announced totals, key
 });
 
 test('raw homepage app supports twelve languages while website and runtime language surfaces stay exact',()=>{
+  assert.equal(doc.querySelector('.lt-hero .homepage-hero-pricing'), null);
   assert.equal(doc.querySelector('.homepage-definition-trust').textContent,'Available in 12 languages.');
   const faq=doc.querySelectorAll('.lt-faqList article').find(node=>node.textContent.includes('What languages'));
   const website='The full website is available in English, with selected pages also available in Spanish, German, Arabic, French, Japanese, Portuguese, Italian, Polish and Korean.';
@@ -182,7 +183,7 @@ test('language audit requires exactly the two additional app-only locales withou
 });
 
 test('only homepage lastmod and stylesheet cache token advance; image bytes remain untouched',()=>{
-  assert.match(raw,/landing-cleanup\.css\?v=home20261215-2/);
+  assert.match(raw,/landing-cleanup\.css\?v=home20261215-3/);
   assert.match(read('sitemap.xml'),/<loc>https:\/\/you-owe-me.com\/<\/loc>\s*<lastmod>2026-12-15<\/lastmod>/);
   const registry=read('content/content-registry.mjs');assert.match(registry.slice(registry.indexOf('    url: "/",'),registry.indexOf('  {\n    url: "/10-years/",')),/updated: "2026-12-15"/);
   const previousCss=old('styles/landing-cleanup.css');assert.ok(read('styles/landing-cleanup.css').startsWith(previousCss));
