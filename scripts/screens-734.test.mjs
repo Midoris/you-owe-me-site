@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import {execFileSync} from 'node:child_process';
 import {readFileSync, readdirSync} from 'node:fs';
 import test from 'node:test';
-import {normalizeReviewedScreensSource as restore} from '../tests/helpers/reviewed-language-copy.mjs';
+import {normalizeReviewedScreenLayoutSource as priorLayout, normalizeReviewedScreensSource as restore} from '../tests/helpers/reviewed-language-copy.mjs';
 import {parseStaticPage} from '../tests/helpers/static-dom.mjs';
 
 const read = file => readFileSync(new URL('../' + file, import.meta.url));
@@ -15,7 +15,7 @@ test('Screenshot edits reverse exactly on their reviewed pages, preserving all u
   assert.equal(pages.length, 42);
   for (const file of pages) {
     const before = execFileSync('git', ['show', parent + ':' + file], {encoding: 'utf8'});
-    const html = read(file).toString();
+    const html = priorLayout(read(file).toString(), file);
     assert.equal(restore(html, file), before, file);
     assert.equal(restore(Buffer.from(html), file).toString(), before, file);
     assert.equal(restore(html, 'elsewhere/' + file), html);
@@ -64,10 +64,21 @@ test('Every versioned screenshot is linked, localized and served as dimensioned 
       const full = href.slice(href.indexOf(folder));
       assert.ok(dimensions(full)[0] >= 1024, full);
       const img = a.querySelector('img');
-      if (img) assert.ok(img.getAttribute('src').endsWith(full.replace('-full.webp', '.webp')), href);
+      if (img) assert.ok(img.getAttribute('src').replace('/guide/', '/').endsWith(full.replace('-full.webp', '.webp').replace('/guide/', '/')), href);
     }
   }
-  assert.equal(paths.size, 93);
+  assert.equal(paths.size, 100);
+  // Keep prior public URLs working, without using bare screens as inline illustrations.
+  const retired = ['alex-screen', 'check-in-screen', 'draft-screen', 'history-screen',
+    'laptop-payment-screen', 'live-link-screen', 'loans-screen', 'monthly-screen',
+    'overview-screen-full', 'overview-screen', 'plan-screen', 'split-screen',
+    'tickets-screen', 'timeline-screen'];
+  for (const name of retired) {
+    const path = folder + 'en/' + name + '.webp';
+    assert.ok(!paths.has(path), path);
+    assert.deepEqual(dimensions(path), name.endsWith('-full') ? [1080, 2347] : [780, 1695]);
+    paths.add(path);
+  }
   for (const path of paths) dimensions(path);
   const files = readdirSync(new URL('../' + folder, import.meta.url), {recursive:true}).filter(x => x.endsWith('.webp'));
   assert.deepEqual(new Set(files.map(f => folder + f)), paths);

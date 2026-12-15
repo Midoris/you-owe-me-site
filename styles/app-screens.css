@@ -1,0 +1,135 @@
+/* Shared media component. The host stylesheet
+   owns the page background, typography, hero surface, actions and focus tokens. */
+/* Screenshot artwork has its own device corners. Keep the outer clipping edge small. */
+#main img[src*="/screens-734/"]:not(.stats-phone > img),
+#main picture:has(> img[src*="/screens-734/"]),
+#main a:has(> img[src*="/screens-734/"]) {
+  border-radius: 10px;
+}
+#main img[src*="/screens-734/"] {
+  box-sizing: border-box;
+  height: auto;
+  max-width: 100%;
+  object-fit: contain;
+}
+
+/* Keep the caption outside the screenshot's intrinsic ratio. */
+html[lang] body #main figure.lt-detailHeroVisual:has(img[src*="/screens-734/"]) {
+  width: min(100%, 320px);
+  max-width: 100%;
+  min-width: 0;
+}
+#main .money-owed-balance-preview {
+  aspect-ratio: auto;
+  grid-template-rows: auto auto;
+  align-self: center;
+}
+html[lang] body #main figure.lt-detailHeroVisual a.money-owed-ja-screen[href*="/screens-734/"],
+html[lang] body #main figure.lt-detailHeroVisual img[src*="/screens-734/"] {
+  width: 100%;
+  height: auto;
+  max-height: none;
+  border-radius: 12px;
+}
+#main .money-owed-balance-preview > figcaption > a::after {
+  border-radius: 12px;
+}
+
+/* Only Stats uses a CSS device bezel. Keep its 7px inset concentric. */
+#main .stats-phone:has(> img[src*="/screens-734/"]) {
+  border-radius: 25px;
+}
+#main .stats-phone img[src*="/screens-734/"] {
+  border-radius: 18px;
+}
+
+/* A preview link owns the column width. Its picture must not take a second percentage of it. */
+html[lang] body.homepage-page #main .lt-coreFeatureCard > a:is(.homepage-preview-link, .ja-screen-link, .pt-screen-link) {
+  display: block;
+  width: min(100%, 148px);
+  max-width: 100%;
+  align-self: center;
+  justify-self: center;
+  border-radius: 5px;
+  text-align: center;
+}
+html[lang] body.homepage-page #main .lt-coreFeatureCard > a[href*="/screens-734/"] > picture {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  border-radius: 5px;
+}
+#main .lt-coreFeatureCard a[href*="/screens-734/"] img {
+  border-radius: 4px;
+}
+#main .pt-screen-link:focus-visible {
+  outline: 3px solid #355428;
+  outline-offset: 4px;
+}
+@media (min-width: 361px) and (max-width: 736px) {
+  #main .lt-coreFeatureCard:has(> a[href*="/screens-734/"]) {
+    grid-template-columns: minmax(0, 1fr) clamp(100px, 28vw, 138px);
+  }
+}
+
+/* Keep app instructions readable at the width of the available column. */
+#main :is(.features-card, .features-tour-card, .qs-feature-card, .qs-hero-media) picture:has(> img[src*="/screens-734/"]) {
+  width: min(100%, 268px);
+  max-width: 100%;
+  justify-self: center;
+}
+#main .features-tour-card picture:has(> img[src*="/screens-734/"]) {
+  width: min(100%, 228px);
+}
+#main .features-opening-screen {
+  max-width: min(100%, 268px);
+  justify-self: center;
+}
+#main .features-opening-screen .features-hero-shot {
+  max-width: 100%;
+}
+#main .qs-first-record .qs-hero-media {
+  justify-items: center;
+}
+@media (min-width: 737px) {
+  #main .features-core-example {
+    grid-template-columns: minmax(0, 1fr) 268px;
+  }
+}
+@media (max-width: 980px) {
+  #main :is(.cp-product-visual, .plrt-product-visual, .plrt-hero__visual, .plpt-app-shot,
+            .drt-product-visual, .rp-product-module figure, .plg-product-shot, .ipmp-product-visual,
+            .reconciliation-product-visual):has(img[src*="/screens-734/"]) {
+    width: min(100%, 292px);
+    max-width: 100%;
+    justify-self: center;
+  }
+}
+
+/* Keep the loan list separate from the download badge sizing. */
+html[lang] body.personal-loan-repayment-tracker-page #main .plrt-fit-layout .plrt-role-screen {
+  width: min(100%, 270px);
+}
+html[lang] body.personal-loan-repayment-tracker-page #main .plrt-role-screen a[href*="/screens-734/"],
+html[lang] body.personal-loan-repayment-tracker-page #main .plrt-role-screen img[src*="/screens-734/"] {
+  width: 100%;
+  border-radius: 10px;
+}
+@media (min-width: 981px) {
+  html[lang] body.personal-loan-repayment-tracker-page #main .plrt-fit-layout:has(.plrt-role-screen) {
+    grid-template-columns: minmax(0, 1fr) 260px;
+  }
+  #main .plg-product-layout:has(.plg-product-shot) {
+    grid-template-columns: minmax(0, 1fr) minmax(260px, 0.34fr);
+  }
+  #main .qs-first-record,
+  #main .features-card:has(picture > img[src*="/screens-734/"]) {
+    grid-template-columns: minmax(0, 1fr) 268px;
+  }
+}
+@media (max-width: 980px) {
+  html[lang] body.personal-loan-repayment-tracker-page #main figure.plrt-product-visual:has(img[src*="/screens-734/"]) {
+    width: min(100%, 288px);
+    max-width: 100%;
+  }
+}

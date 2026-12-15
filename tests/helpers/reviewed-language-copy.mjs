@@ -6,6 +6,7 @@ function readSeoAdmissions(change) {
   return JSON.parse(fs.readFileSync(new URL(`../fixtures/${change}-reviewed-admissions.json`, import.meta.url), "utf8"));
 }
 
+const screenLayoutAdmissions = readSeoAdmissions("screen-layout");
 const screenshotAdmissions = readSeoAdmissions("screens-734");
 const storeNotesAdmissions = readSeoAdmissions("store-notes");
 const homeRepaymentsAdmissions = readSeoAdmissions("home-repayments");
@@ -332,9 +333,25 @@ export function normalizeReviewedReminderAcquisitionSource(source, file) {
   return text === original ? source : bytes ? Buffer.from(text) : text;
 }
 
+// Apply only the exact stylesheet link and preview changes approved for this route.
+export function normalizeReviewedScreenLayoutSource(source, file) {
+  const changes = screenLayoutAdmissions[file];
+  if (!changes) return source;
+  const bytes = Buffer.isBuffer(source);
+  let text = bytes ? source.toString("utf8") : source;
+  for (const [current, previous] of changes) {
+    const index = text.indexOf(current);
+    if (index >= 0 && index === text.lastIndexOf(current)) {
+      text = text.replace(current, () => previous);
+    }
+  }
+  return bytes ? Buffer.from(text) : text;
+}
+
 // Only the approved screenshot tags, image metadata and captions on these paths.
 // Some identical tags are reused in the feature summary and its detail view.
 export function normalizeReviewedScreensSource(source, file) {
+  source = normalizeReviewedScreenLayoutSource(source, file);
   const changes = screenshotAdmissions[file];
   if (!changes) return source;
   const bytes = Buffer.isBuffer(source);

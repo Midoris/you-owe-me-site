@@ -52,7 +52,7 @@ test('the new tracker has one stable canonical route and reuses the family App S
   assert.equal(png.readUInt32BE(20), 472);
   const generator = read('scripts/generate-co-parent-app-qr.swift');
   assert.ok(generator.includes('let target = "' + appStoreCppUrls['family-reimbursements'] + '"'));
-  const screenPath = 'images/shared/screens-734/en/history-screen.webp';
+  const screenPath = 'images/shared/screens-734/en/guide/school-fee.webp';
   assert.ok(html.includes('src="/' + screenPath + '"'));
   const screen = readFileSync(new URL('../' + screenPath, import.meta.url));
   assert.equal(screen.subarray(0, 4).toString(), 'RIFF');
