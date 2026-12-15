@@ -252,6 +252,77 @@
     <link rel="stylesheet" href="/styles/app-language-support.css" />
     <link rel="stylesheet" href="/styles/anniversary-signals.css?v=anniversary-signals-1" />
       <link rel="stylesheet" href="/styles/loan-import-entry.css?v=20260925-mobile-layout-1" />
+    <style>
+      #loan-and-iou-example {
+        container-type: inline-size;
+        scroll-margin-top: 5rem;
+        margin-top: 1.25rem;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr));
+        gap: 1rem 3rem;
+        align-items: center;
+        padding: clamp(16px, 3vw, 36px);
+        border: 1px solid rgba(15, 23, 42, 0.08);
+        border-radius: 20px;
+        background: linear-gradient(115deg, #f3fbea, #fff 45%);
+        box-shadow: 0 14px 36px rgba(15, 23, 42, 0.08);
+        overflow-wrap: anywhere;
+      }
+      #loan-and-iou-example span {
+        display: block;
+        color: #39572c;
+        font: 700 .82rem/1.4 system-ui, sans-serif;
+        letter-spacing: .08em;
+        text-transform: uppercase;
+      }
+      #loan-and-iou-example h3 { margin: .45rem 0 .65rem; font-size: 1.55rem; text-wrap: balance; }
+      #loan-and-iou-example p { margin: 0; text-wrap: pretty; }
+      #loan-and-iou-example table {
+        margin: 0;
+        font: 1.05rem/1.4 system-ui, sans-serif;
+        font-variant-numeric: tabular-nums;
+        border-collapse: separate;
+        overflow-wrap: normal;
+      }
+      #loan-and-iou-example tr, #loan-and-iou-example thead { background: none; border: 0; }
+      #loan-and-iou-example :is(th, td) {
+        font: inherit;
+        letter-spacing: normal;
+        text-transform: none;
+        text-align: right;
+        padding: .65rem clamp(6px, 1.1vw, 14px);
+      }
+      #loan-and-iou-example th:first-child { text-align: left; }
+      #loan-and-iou-example thead th { color: #465461; font-size: .88em; font-weight: 600; }
+      #loan-and-iou-example tr:not(:last-child) > * { border-top: 1px solid #e5eaee; }
+      #loan-and-iou-example tbody tr:last-child > * { background: #e5f6d6; }
+      #loan-and-iou-example tbody tr:last-child th { border-radius: 12px 0 0 12px; }
+      #loan-and-iou-example tbody tr:last-child td:last-child { border-radius: 0 12px 12px 0; }
+      #loan-and-iou-example td:last-child { font-weight: 700; }
+      #loan-and-iou-example:focus-visible, a[href="#loan-and-iou-example"]:focus-visible {
+        outline: 3px solid rgba(53, 84, 40, .32);
+        outline-offset: 3px;
+      }
+      a[href="#loan-and-iou-example"] {
+        display: inline-flex;
+        align-items: center;
+        min-height: 44px;
+        max-width: 100%;
+        border: 0;
+        text-decoration: underline;
+        text-underline-offset: .18em;
+      }
+      @container (width < 18rem) {
+        #loan-and-iou-example thead { position: absolute; clip-path: inset(50%); width: 1px; overflow: hidden; }
+        #loan-and-iou-example tbody tr:last-child { background: #e5f6d6; }
+        #loan-and-iou-example tbody tr { display: block; padding: .5rem; border-radius: 12px; }
+        #loan-and-iou-example tbody tr > :is(th, td) { display: flex; justify-content: space-between; padding: .15rem 0; border: 0; }
+        #loan-and-iou-example tbody th { font-weight: 700; }
+        #loan-and-iou-example td:nth-child(2)::before { content: "Loan" / ""; }
+        #loan-and-iou-example td:nth-child(3)::before { content: "Tickets" / ""; }
+        #loan-and-iou-example td:nth-child(4)::before { content: "Total" / ""; }
+      }
+    </style>
   </head>
 
   <body class="is-preload solutions-page solution-detail-page money-owed-solution-page site-nav-page">
@@ -360,7 +431,7 @@
 
           <section class="lt-detailSection money-owed-capabilities">
             <h2>Keep up with each repayment</h2>
-            <p>Record what changed, check the balance, and keep the history ready when you need it.</p>
+            <p>Record what changed, check the balance, and keep the history ready when you need it. <a href="#loan-and-iou-example">See how a loan and an IOU add up.</a></p>
             <div class="solution-workflow-grid money-owed-core-workflow">
               <article class="solution-workflow-card">
                 <h3>Keep people separate</h3>
@@ -387,6 +458,23 @@
                 <li><a href="/blog/how-do-you-confront-someone-who-owes-you-money-without-ruining-the-relationship/">confrontation guide</a></li>
               </ul>
             </details>
+            <article id="loan-and-iou-example" tabindex="-1">
+              <div>
+                <span>Example &middot; Loan and IOU</span>
+                <h3>The loan is paid off. Why does Mia still owe you $40?</h3>
+                <p>Mia’s $100 and $200 payments covered her $300 interest-free loan. She still owes you $40 for tickets.</p>
+              </div>
+              <table aria-label="What Mia still owes you after each loan payment">
+                <thead>
+                  <tr><th scope="col">Payment</th><th scope="col">Loan</th><th scope="col">Tickets</th><th scope="col">Total</th></tr>
+                </thead>
+                <tbody>
+                  <tr><th scope="row">At the start</th><td>$300</td><td>$40</td><td>$340</td></tr>
+                  <tr><th scope="row">First $100</th><td>$200</td><td>$40</td><td>$240</td></tr>
+                  <tr><th scope="row">Final $200</th><td>$0</td><td>$40</td><td>$40</td></tr>
+                </tbody>
+              </table>
+            </article>
             <details class="money-owed-disclosure money-owed-extra-features">
               <summary>Need a separate loan or repayment plan?</summary>
               <div class="solution-workflow-grid">

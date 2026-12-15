@@ -30,7 +30,37 @@ test('raw discovery and workflow copy keeps both people and reciprocal balances 
  assert.equal(doc.querySelector('.lt-detailHeroContent').children.find(n=>n.tagName==='p'&&!n.className.includes('lt-eyebrow')).textContent,'You Owe Me tracks what you owe and what others owe you. Log each repayment to see the balance with each person.');
  const cards=doc.querySelector('.money-owed-core-workflow').querySelectorAll('article');assert.equal(cards[0].querySelector('h3').textContent,'Keep people separate');assert.equal(cards[0].querySelector('p').textContent,'Alex owes you $90. You owe Sam $20. Record each amount under the right person so you can see both balances.');assert.equal(cards[1].querySelector('h3').textContent,'When you both owe each other');assert.equal(cards[1].querySelector('p').textContent,'If Alex covers $20 for you instead, and you agree to pay him back, record that separately under Alex. He now owes you $70 overall.');
  for(const selector of ['title','h1'])assert.equal(doc.querySelector(selector).textContent,parent.querySelector(selector).textContent);
- assert.deepEqual(doc.querySelectorAll('a[href]').map(attrs),parent.querySelectorAll('a[href]').map(attrs));assert.deepEqual(doc.querySelectorAll('[id]').map(attrs),parent.querySelectorAll('[id]').map(attrs));assert.deepEqual(doc.querySelectorAll('script[src]').map(attrs),parent.querySelectorAll('script[src]').map(attrs));assert.deepEqual(doc.querySelectorAll('link[rel="alternate"]').map(attrs),parent.querySelectorAll('link[rel="alternate"]').map(attrs));
+ const example = doc.querySelector('#loan-and-iou-example');
+ const link = doc.querySelectorAll('a[href]').find(n => n.getAttribute('href') === '#loan-and-iou-example');
+ assert.ok(example && link);
+ assert.equal(example.parentNode, doc.querySelector('.money-owed-capabilities'));
+ assert.equal(example.closest('details'), null);
+ assert.deepEqual(attrs(link), {href: '#loan-and-iou-example'});
+ assert.deepEqual(attrs(example), {id: 'loan-and-iou-example', tabindex: '-1'});
+ assert.deepEqual(doc.querySelectorAll('a[href]').filter(n => n !== link).map(attrs), parent.querySelectorAll('a[href]').map(attrs));
+ assert.deepEqual(doc.querySelectorAll('[id]').filter(n => n !== example).map(attrs), parent.querySelectorAll('[id]').map(attrs));
+ assert.deepEqual(doc.querySelectorAll('script[src]').map(attrs), parent.querySelectorAll('script[src]').map(attrs));
+ assert.deepEqual(doc.querySelectorAll('link[rel="alternate"]').map(attrs), parent.querySelectorAll('link[rel="alternate"]').map(attrs));
+});
+
+test('Mia’s payments reduce only the loan, leaving the separate ticket IOU in her total', () => {
+ const example = doc.querySelector('#loan-and-iou-example');
+ assert.match(example.querySelector('p').textContent, /\$300 interest-free loan.*owes you \$40 for tickets/);
+ assert.doesNotMatch(example.textContent, /Alex|Sam/);
+ const table = example.querySelector('table');
+ const headings = scope => table.querySelectorAll('th[scope="' + scope + '"]').map(n => n.textContent);
+ assert.deepEqual(headings('col'), ['Payment', 'Loan', 'Tickets', 'Total']);
+ assert.deepEqual(headings('row'), ['At the start', 'First $100', 'Final $200']);
+ const rows = table.querySelectorAll('tbody tr');
+ assert.equal(rows.length, 3);
+ let loan = 300;
+ for (const row of rows) {
+  const payment = row.querySelector('th').textContent.match(/\$(\d+)/);
+  if (payment) loan -= Number(payment[1]);
+  const amounts = row.querySelectorAll('td').map(n => n.textContent);
+  assert.deepEqual(amounts, [`$${loan}`, '$40', `$${loan + 40}`]);
+ }
+ assert.equal(loan, 0);
 });
 
 test('one existing native-image link covers only the positioned proof figure and keeps a whole-figure focus indicator',()=>{
