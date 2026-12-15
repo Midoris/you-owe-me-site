@@ -161,7 +161,7 @@
     <link rel="stylesheet" href="/styles/app-language-support.css" />
     <link rel="stylesheet" href="/styles/anniversary-signals.css?v=anniversary-signals-1" />
       <link rel="stylesheet" href="/styles/loan-import-entry.css?v=20260925-mobile-layout-1" />
-    <link rel="stylesheet" href="./styles/landing-cleanup.css?v=home20261212-1" />
+    <link rel="stylesheet" href="./styles/landing-cleanup.css?v=home20261215-1" />
     <link rel="stylesheet" href="/styles/stats-feature.css?v=20261030-screens" />
   </head>
 
@@ -238,22 +238,73 @@
 
           <!-- money-story:start -->
           <section id="money-story" class="homepage-balance-example" aria-labelledby="homepage-balance-example-title">
-            <h2 id="homepage-balance-example-title" class="sr-only">A clear balance across months of partial repayments</h2>
             <div class="homepage-balance-example__card">
-              <div class="homepage-balance-example__summary">
-                <p class="homepage-example-label">Example balance</p>
-                <p class="homepage-balance-example__period">May → August</p>
-                <p class="homepage-balance-example__amount">$160</p>
-                <p class="homepage-balance-example__person">Alex owes you</p>
-                <p class="homepage-balance-example__totals">$340 covered · $180 repaid</p>
+              <div class="balance-summary" aria-live="polite" aria-atomic="true">
+                <div class="balance-label">Owed to you <span>Example</span></div>
+                <strong class="balance-total">$415</strong>
+                <div class="balance-person">Mia <strong data-mia>$340</strong></div>
+                <div class="balance-parts">Loan <b data-loan>$300</b> <span>Tickets <b>$40</b></span></div>
+                <div class="balance-person">Sam <strong>$75</strong></div>
               </div>
-              <ol class="homepage-balance-example__ledger" role="list" aria-label="Example transaction history">
-                <li><span class="homepage-balance-example__date">May 4</span><span>You covered a bill</span><strong>$300</strong></li>
-                <li class="homepage-balance-example__repayment"><span class="homepage-balance-example__date">Jun 9</span><span>Alex paid back</span><strong>$100</strong></li>
-                <li><span class="homepage-balance-example__date">Jul 10</span><span>You covered groceries</span><strong>$40</strong></li>
-                <li class="homepage-balance-example__repayment"><span class="homepage-balance-example__date">Aug 22</span><span>Alex paid back</span><strong>$80</strong></li>
-              </ol>
+              <div class="balance-history">
+                <h2 id="homepage-balance-example-title">How partial repayments work</h2>
+                <ol role="list" aria-label="Mia’s loan repayments">
+                  <li>
+                    <span><time datetime="05-04">May 4</time> Start</span>
+                    <p>You lent Mia $300 interest-free and paid $40 for her tickets.</p>
+                  </li>
+                  <li>
+                    <span><time datetime="06-09">Jun 9</time> $100 back</span>
+                    <p>Mia paid $100 on the loan. That leaves $200 plus $40 for tickets.<span> That’s $240 from Mia and $315 in total.</span></p>
+                  </li>
+                  <li>
+                    <span><time datetime="08-22">Aug 22</time> Final $200</span>
+                    <p>Mia’s loan is paid off. She still owes you $40 for tickets.<span> With Sam’s $75, that’s $115 in total.</span></p>
+                  </li>
+                </ol>
+                <a href="/solutions/app-to-track-money-owed/#loan-and-iou-example">Why is $40 left after the loan is paid off?</a>
+              </div>
             </div>
+            <script>
+              (() => {
+                const story = document.querySelector('#money-story');
+                const historyList = story.querySelector('ol');
+                const notes = document.createElement('div');
+                notes.className = 'balance-notes';
+                const amounts = ['[data-loan]', '[data-mia]', '.balance-total'].map(selector => story.querySelector(selector));
+                const buttons = Array.from(historyList.querySelectorAll('li'), (row, index) => {
+                  const button = document.createElement('button');
+                  button.type = 'button';
+                  button.append(row.querySelector('span'));
+                  notes.append(row.querySelector('p'));
+                  row.append(button);
+                  button.addEventListener('click', () => select(index));
+                  return button;
+                });
+
+                function select(index) {
+                  if (buttons[index].getAttribute('aria-pressed') === 'true') return;
+                  buttons.forEach((button, i) => {
+                    button.setAttribute('aria-pressed', String(index === i));
+                    notes.children[i].hidden = index !== i;
+                  });
+                  const loan = [300, 200, 0][index];
+                  const mia = loan + 40;
+                  const values = [loan, mia, mia + 75];
+                  amounts.forEach((node, i) => {
+                    node.textContent = '$' + values[i];
+                    if (notes.isConnected && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                      node.animate?.([{ color: '#48742a', backgroundColor: '#def6c8' }, {}], 420);
+                    }
+                  });
+                }
+
+                story.querySelector('h2').textContent = 'Try a partial repayment';
+                select(0);
+                historyList.className = 'balance-steps';
+                historyList.after(notes);
+              })();
+            </script>
           </section>
           <div id="money-story-end" tabindex="-1"></div>
           <!-- money-story:end -->

@@ -612,116 +612,130 @@ html.homepage-editorial-document[lang="en"] body.homepage-page .homepage-preview
   }
 }
 
-/* English homepage: one dated history beside its current example balance. */
-html.homepage-editorial-document[lang="en"] body.homepage-page .homepage-balance-example__card {
+/* English homepage: one example, with a dated history when scripts are off. */
+html.homepage-editorial-document[lang="en"] #money-story { scroll-margin-top: 52px; container-type: inline-size; }
+html.homepage-editorial-document[lang="en"] #money-story .homepage-balance-example__card {
   display: grid;
-  grid-template-columns: minmax(0, .85fr) minmax(0, 1.2fr);
+  grid-template-columns: minmax(0, .85fr) minmax(0, 1.25fr);
   gap: 2rem;
-  max-width: 800px;
-  min-height: 280px;
-  padding: 28px;
-}
-html.homepage-editorial-document[lang="en"] body.homepage-page .homepage-balance-example__summary {
-  min-width: 0;
-}
-html.homepage-editorial-document[lang="en"] body.homepage-page #money-story .homepage-example-label {
-  margin-bottom: 4px;
-}
-html.homepage-editorial-document[lang="en"] body.homepage-page #money-story p.homepage-balance-example__period {
-  margin-bottom: 10px;
-}
-html.homepage-editorial-document[lang="en"] body.homepage-page #money-story p.homepage-balance-example__amount {
-  margin-bottom: 8px;
-  font-size: 80px;
-  font-weight: 600;
-}
-html.homepage-editorial-document[lang="en"] body.homepage-page #money-story p.homepage-balance-example__totals {
-  margin-top: 12px;
-  padding-top: 12px;
-  letter-spacing: normal;
-}
-html.homepage-editorial-document[lang="en"] body.homepage-page .homepage-balance-example__ledger {
-  min-width: 0;
-  width: 100%;
-  margin: 0;
-  padding: 0 0 0 24px;
-  border-left: 1px solid rgba(53, 84, 40, .16);
-  list-style: none;
-  text-align: left;
-  font-size: 15px;
-  line-height: 1.45;
-  color: #212931;
-}
-html.homepage-editorial-document[lang="en"] body.homepage-page .homepage-balance-example__ledger li {
-  display: grid;
-  grid-template-columns: 3.2em minmax(0, 1fr) max-content;
-  gap: 10px;
-  align-items: center;
-  min-height: 52px;
-  padding: 8px 0;
-  border-bottom: 1px solid rgba(53, 84, 40, .12);
-}
-html.homepage-editorial-document[lang="en"] body.homepage-page .homepage-balance-example__ledger li:last-child {
-  border-bottom: 0;
-}
-html.homepage-editorial-document[lang="en"] body.homepage-page .homepage-balance-example__date {
-  color: #52616d;
-  font-size: 13px;
-  white-space: nowrap;
-}
-html.homepage-editorial-document[lang="en"] body.homepage-page .homepage-balance-example__ledger strong {
+  max-width: 840px;
+  min-height: 0;
+  padding: 26px 30px;
+  border: 1px solid rgba(15, 23, 42, .08);
+  border-radius: 20px;
+  background: linear-gradient(120deg, #eff9e6, #fff 55%, #f6fafc);
+  box-shadow: 0 14px 36px rgba(15, 23, 42, .08);
   color: #18212b;
-  text-align: right;
-  font-size: 17px;
-  font-weight: 700;
+  text-align: left;
+  font: 1.04rem/1.45 system-ui, sans-serif;
   font-variant-numeric: tabular-nums;
-  white-space: nowrap;
+  overflow-wrap: anywhere;
 }
-html.homepage-editorial-document[lang="en"] body.homepage-page .homepage-balance-example__ledger .homepage-balance-example__repayment strong {
+html.homepage-editorial-document[lang="en"] #money-story .balance-summary {
+  padding-right: 2rem;
+  border-right: 1px solid #dae4d7;
+}
+html.homepage-editorial-document[lang="en"] #money-story :is(.balance-label, .balance-person) {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 1.14em;
+  font-weight: 650;
+}
+html.homepage-editorial-document[lang="en"] #money-story .balance-label { font-size: 1em; }
+html.homepage-editorial-document[lang="en"] #money-story .balance-label span {
+  color: #446038;
+  font-size: .8em;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+html.homepage-editorial-document[lang="en"] #money-story .balance-total {
+  display: block;
+  width: fit-content;
+  margin: 4px 0 14px;
+  font-size: 4em;
+  line-height: 1.1;
+  letter-spacing: -.045em;
+}
+html.homepage-editorial-document[lang="en"] #money-story .balance-parts {
+  padding: 2px 0 10px;
+  border-bottom: 1px solid #dae4d7;
+  margin-bottom: 9px;
+  font-size: .94em;
+  color: #455564;
+}
+html.homepage-editorial-document[lang="en"] #money-story .balance-parts span { display: inline-block; margin-left: .75em; }
+html.homepage-editorial-document[lang="en"] #money-story h2 { margin: 0 0 12px; font-size: 1.65rem; letter-spacing: -.02em; }
+html.homepage-editorial-document[lang="en"] #money-story :is(ol, li) { padding: 0; margin: 0; list-style: none; }
+html.homepage-editorial-document[lang="en"] #money-story li > span { font-weight: 650; }
+html.homepage-editorial-document[lang="en"] #money-story time { color: #465461; margin-right: .5em; }
+html.homepage-editorial-document[lang="en"] #money-story .homepage-balance-example__card p {
+  margin: 0 0 .6em;
+  font: inherit;
+  line-height: 1.5;
+  color: #384759;
+  text-align: left;
+}
+html.homepage-editorial-document[lang="en"] #money-story .balance-steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+html.homepage-editorial-document[lang="en"] #money-story button {
+  width: 100%;
+  height: 100%;
+  min-height: 48px;
+  padding: 8px 2px;
+  box-shadow: none;
+  transition: none;
+  border: 1px solid #c6d5c6;
+  border-radius: 14px;
+  background: white;
+  color: #212931 !important;
+  font: 650 .96em/1.55 system-ui, sans-serif;
+  letter-spacing: normal;
+  text-transform: none;
+  white-space: normal;
+}
+html.homepage-editorial-document[lang="en"] #money-story button time { display: block; margin: 0; font-size: .9em; font-weight: 500; }
+html.homepage-editorial-document[lang="en"] #money-story button:hover { border-color: #659349; }
+html.homepage-editorial-document[lang="en"] #money-story button[aria-pressed="true"] {
+  background: #e1f5ce;
+  border-color: #527d39;
+  box-shadow: inset 0 0 0 1px #527d39;
+}
+html.homepage-editorial-document[lang="en"] #money-story :is(button, a):focus-visible { outline: 3px solid #355428; outline-offset: 2px; }
+html.homepage-editorial-document[lang="en"] #money-story .balance-notes { display: grid; margin-top: 14px; }
+html.homepage-editorial-document[lang="en"] #money-story .balance-notes p { grid-area: 1 / 1; margin: 0; }
+html.homepage-editorial-document[lang="en"] #money-story .balance-notes p[hidden] { display: block !important; visibility: hidden; }
+html.homepage-editorial-document[lang="en"] #money-story .balance-notes span { display: none; }
+html.homepage-editorial-document[lang="en"] #money-story a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  border: 0;
   color: #355428;
+  font-size: .95em;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
-@media (max-width: 736px) {
-  html.homepage-editorial-document[lang="en"] body.homepage-page .homepage-balance-example__card {
+@container (width < 42rem) {
+  html.homepage-editorial-document[lang="en"] #money-story .homepage-balance-example__card {
     grid-template-columns: minmax(0, 1fr);
     max-width: 530px;
-    min-height: 0;
-    gap: 14px;
-    padding: 20px 16px;
+    gap: 16px;
+    padding: 18px 16px 8px;
+    font-size: 1rem;
   }
-  html.homepage-editorial-document[lang="en"] body.homepage-page .homepage-balance-example__summary {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    column-gap: 12px;
-    align-items: baseline;
-  }
-  html.homepage-editorial-document[lang="en"] body.homepage-page #money-story .homepage-example-label {
-    text-align: left;
-  }
-  html.homepage-editorial-document[lang="en"] body.homepage-page #money-story p.homepage-balance-example__period {
-    margin-bottom: 6px;
-    text-align: right;
-  }
-  html.homepage-editorial-document[lang="en"] body.homepage-page .homepage-balance-example__summary > :is(.homepage-balance-example__amount, .homepage-balance-example__person, .homepage-balance-example__totals) {
-    grid-column: 1 / -1;
-  }
-  html.homepage-editorial-document[lang="en"] body.homepage-page #money-story p.homepage-balance-example__amount {
-    font-size: 64px;
-    margin-bottom: 4px;
-  }
-  html.homepage-editorial-document[lang="en"] body.homepage-page #money-story p.homepage-balance-example__totals {
-    border-top: 0;
-    padding-top: 0;
-    margin-top: 8px;
-  }
-  html.homepage-editorial-document[lang="en"] body.homepage-page .homepage-balance-example__ledger {
-    border-left: 0;
-    border-top: 1px solid rgba(53, 84, 40, .16);
-    padding: 8px 0 0;
-    font-size: 14px;
-  }
-  html.homepage-editorial-document[lang="en"] body.homepage-page .homepage-balance-example__ledger li {
-    min-height: 40px;
-    gap: 8px;
-    padding: 6px 0;
-  }
+  html.homepage-editorial-document[lang="en"] #money-story .balance-summary { padding-right: 0; border: 0; }
+  html.homepage-editorial-document[lang="en"] #money-story .balance-total { font-size: min(3.3em, 21cqi); margin-bottom: 10px; }
+  html.homepage-editorial-document[lang="en"] #money-story h2 { font-size: 1.36rem; margin-bottom: 9px; }
+}
+@container (width < 18rem) {
+  html.homepage-editorial-document[lang="en"] #money-story .balance-label { flex-direction: column-reverse; align-items: start; }
+  html.homepage-editorial-document[lang="en"] #money-story .balance-parts span { display: block; margin-left: 0; }
+  html.homepage-editorial-document[lang="en"] #money-story .balance-steps { grid-template-columns: 1fr; }
+  html.homepage-editorial-document[lang="en"] #money-story button time { display: inline; margin-right: .4em; }
 }

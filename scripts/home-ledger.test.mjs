@@ -1,9 +1,10 @@
+import {runInNewContext} from 'node:vm';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {execFileSync} from 'node:child_process';
 import {parseStaticPage} from '../tests/helpers/static-dom.mjs';
-import {normalizeReviewedSplitNamesSource,normalizeReviewedHomeLedgerSource,normalizeReviewedSeoSource} from '../tests/helpers/reviewed-language-copy.mjs';
+import {normalizeReviewedHomeRepaymentsSource,normalizeReviewedSplitNamesSource,normalizeReviewedHomeLedgerSource,normalizeReviewedSeoSource} from '../tests/helpers/reviewed-language-copy.mjs';
 import {auditAppLanguageSets,APP_ONLY_LOCALES} from './audit-app-language-support.mjs';
 import {createRequire} from 'node:module';
 import {createHash} from 'node:crypto';
@@ -39,18 +40,94 @@ test('homepage ledger admissions reverse only unique exact fragments and expose 
   }
 });
 
-test('raw homepage supplies a semantic, exact dated ledger and clear preserved balance',()=>{
-  const card=doc.querySelector('.homepage-balance-example__card'),ledger=card.querySelector('ol.homepage-balance-example__ledger');
-  assert.equal(ledger.getAttribute('aria-label'),'Example transaction history');assert.equal(ledger.getAttribute('role'),'list');
-  const rows=ledger.querySelectorAll('li');assert.equal(rows.length,4);
-  assert.deepEqual(rows.map(row=>row.children.map(node=>node.textContent)),[
-    ['May 4','You covered a bill','$300'],['Jun 9','Alex paid back','$100'],['Jul 10','You covered groceries','$40'],['Aug 22','Alex paid back','$80']
+test('only the reviewed repayment example, styles and home dates differ from the deployed baseline', () => {
+  const pairs = JSON.parse(read('tests/fixtures/home-repayments-reviewed-admissions.json'));
+  assert.deepEqual(Object.keys(pairs).sort(), ['content/content-registry.mjs', 'index.html', 'sitemap.xml', 'styles/landing-cleanup.css']);
+  for (const [file, changes] of Object.entries(pairs)) {
+    const before = execFileSync('git', ['show', '984871329276a10cd4901e6d911ff6213c99983b:' + file], {encoding: 'utf8'});
+    const source = read(file);
+    const restore = value => normalizeReviewedHomeRepaymentsSource(value, file);
+    assert.equal(restore(source), before, file);
+    assert.equal(restore(before), before);
+    assert.equal(restore(Buffer.from(source)).toString(), before);
+    assert.equal(normalizeReviewedSeoSource(source, file), normalizeReviewedSeoSource(before, file));
+    for (const [now] of changes) {
+      assert.equal(source.split(now).length, 2);
+      const mid = Math.floor(now.length / 2);
+      const edited = source.replace(now, () => now.slice(0, mid) + '!' + now.slice(mid));
+      assert.notEqual(restore(edited), before);
+      assert.notEqual(restore(source + now), before);
+    }
+  }
+});
+
+test('one dated balance example works without scripts and preserves the original anchors and backup', () => {
+  const story = doc.querySelector('#money-story');
+  assert.equal(doc.querySelectorAll('#money-story').length, 1);
+  assert.equal(doc.querySelectorAll('#money-story-end').length, 1);
+  assert.equal(story.getAttribute('aria-labelledby'), 'homepage-balance-example-title');
+  assert.ok(story.querySelector('#homepage-balance-example-title'));
+  const card = story.querySelector('.homepage-balance-example__card');
+  const ledger = card.querySelector('ol');
+  assert.equal(ledger.getAttribute('aria-label'), 'Mia’s loan repayments');
+  assert.equal(ledger.getAttribute('role'), 'list');
+  assert.deepEqual(ledger.querySelectorAll('time').map(t => [t.getAttribute('datetime'), t.textContent]), [
+    ['05-04', 'May 4'], ['06-09', 'Jun 9'], ['08-22', 'Aug 22']
   ]);
-  assert.deepEqual(rows.filter(row=>row.className.includes('__repayment')).map(row=>row.children[1].textContent),['Alex paid back','Alex paid back']);
-  for(const text of ['Example balance','May → August','$160','Alex owes you','$340 covered · $180 repaid'])assert.ok(card.textContent.includes(text));
+  const rows = ledger.querySelectorAll('li').map(row => row.textContent.replace(/\s+/g, ' ').trim());
+  assert.equal(rows.length, 3);
+  assert.match(rows[0], /Start.*\$300 interest-free.*\$40 for her tickets/);
+  assert.match(rows[1], /\$100 back.*\$200.*\$40.*\$240.*\$315/);
+  assert.match(rows[2], /Final \$200.*paid off.*\$40 for tickets.*\$75.*\$115/);
+  assert.equal(story.querySelectorAll('button').length, 0);
+  assert.equal(story.querySelectorAll('a').length, 1);
+  const path = '/solutions/app-to-track-money-owed/';
+  const target = card.querySelector('a').getAttribute('href');
+  assert.equal(target, path + '#loan-and-iou-example');
+  const answer = parseStaticPage(read(path.slice(1) + 'index.html')).querySelector('#loan-and-iou-example');
+  assert.ok(answer && !answer.closest('details'));
   assert.match(doc.querySelector('.lt-definitionPanel').textContent,/You Owe Me keeps a running balance and a dated payment history for each person\./);
   assert.equal(doc.querySelectorAll('[data-money-story]').length,0);
   const backup=source=>source.match(/<template id="homepage-interactive-story-backup">[\s\S]*?<\/template>/)[0];assert.equal(backup(raw),backup(old('index.html')));
+});
+
+test('loan payments can be revisited and reset without changing tickets or Sam’s balance', () => {
+  const page = parseStaticPage(html);
+  const story = page.querySelector('#money-story');
+  const summary = story.querySelector('.balance-summary');
+  assert.equal(summary.getAttribute('aria-live'), 'polite');
+  assert.equal(summary.getAttribute('aria-atomic'), 'true');
+  const values = () => summary.textContent.match(/\$\d+/g).map(v => Number(v.slice(1)));
+  assert.deepEqual(values(), [415, 340, 300, 40, 75]);
+  const source = html.split('<!-- money-story:start -->')[1].split('<!-- money-story:end -->')[0];
+  const code = source.match(/<script>([\s\S]*?)<\/script>/)[1];
+  assert.doesNotMatch(code, /localStorage|sessionStorage|fetch\(|data-track|gtag\(/);
+  // The lightweight DOM used here implements append but not sibling insertion.
+  const list = story.querySelector('ol');
+  list.after = node => list.parentNode.append(node);
+  runInNewContext(code, {document: page});
+  const buttons = list.querySelectorAll('button');
+  assert.equal(buttons.length, 3);
+  assert.ok(buttons.every(b => b.type === 'button'));
+  const notes = story.querySelectorAll('.balance-notes p');
+  assert.equal(notes.length, 3);
+  const check = index => {
+    const [total, mia, loan, tickets, sam] = values();
+    assert.equal(loan, 300 - [0, 100, 300][index]);
+    assert.equal(tickets, 40);
+    assert.equal(sam, 75);
+    assert.equal(mia, loan + tickets);
+    assert.equal(total, mia + sam);
+    buttons.forEach((b, i) => {
+      assert.equal(b.getAttribute('aria-pressed'), String(i === index));
+      assert.equal(notes[i].hidden, i !== index);
+    });
+  };
+  check(0);
+  for (const index of [1, 2, 2, 0, 2, 1, 0]) {
+    buttons[index].dispatchEvent({type: 'click'});
+    check(index);
+  }
 });
 
 test('raw homepage app supports twelve languages while website and runtime language surfaces stay exact',()=>{
@@ -80,9 +157,9 @@ test('language audit requires exactly the two additional app-only locales withou
 });
 
 test('only homepage lastmod and stylesheet cache token advance; image bytes remain untouched',()=>{
-  assert.match(raw,/landing-cleanup\.css\?v=home20261212-1/);
-  assert.match(read('sitemap.xml'),/<loc>https:\/\/you-owe-me.com\/<\/loc>\s*<lastmod>2026-12-12<\/lastmod>/);
-  const registry=read('content/content-registry.mjs');assert.match(registry.slice(registry.indexOf('    url: "/",'),registry.indexOf('  {\n    url: "/10-years/",')),/updated: "2026-12-12"/);
+  assert.match(raw,/landing-cleanup\.css\?v=home20261215-1/);
+  assert.match(read('sitemap.xml'),/<loc>https:\/\/you-owe-me.com\/<\/loc>\s*<lastmod>2026-12-15<\/lastmod>/);
+  const registry=read('content/content-registry.mjs');assert.match(registry.slice(registry.indexOf('    url: "/",'),registry.indexOf('  {\n    url: "/10-years/",')),/updated: "2026-12-15"/);
   const previousCss=old('styles/landing-cleanup.css');assert.ok(read('styles/landing-cleanup.css').startsWith(previousCss));
   for(const img of doc.querySelectorAll('.homepage-preview-link img')){
     const file=img.getAttribute('src').replace(/^\.\//,'');

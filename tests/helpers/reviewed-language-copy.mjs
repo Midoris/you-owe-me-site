@@ -6,6 +6,7 @@ function readSeoAdmissions(change) {
   return JSON.parse(fs.readFileSync(new URL(`../fixtures/${change}-reviewed-admissions.json`, import.meta.url), "utf8"));
 }
 
+const homeRepaymentsAdmissions = readSeoAdmissions("home-repayments");
 const japaneseLoanOpeningAdmissions = readSeoAdmissions("japanese-loan-opening");
 const solutionsHubOpeningAdmissions = readSeoAdmissions("solutions-hub-opening");
 const portugueseSplitOpeningAdmissions = readSeoAdmissions("portuguese-split-opening");
@@ -94,6 +95,7 @@ const borrowEditorialAdmissions = readSeoAdmissions("borrow-editorial");
 const reminderEditorialAdmissions = readSeoAdmissions("reminder-editorial");
 const splitEditorialAdmissions = readSeoAdmissions("split-editorial");
 const seoAdmissions = [
+  homeRepaymentsAdmissions,
   japaneseLoanOpeningAdmissions,
   solutionsHubOpeningAdmissions,
   portugueseSplitOpeningAdmissions,
@@ -327,8 +329,23 @@ export function normalizeReviewedReminderAcquisitionSource(source, file) {
   return text === original ? source : bytes ? Buffer.from(text) : text;
 }
 
+// Exact English repayment example, scoped styles and homepage dates.
+export function normalizeReviewedHomeRepaymentsSource(source, file) {
+  const bytes = Buffer.isBuffer(source);
+  const original = bytes ? source.toString("utf8") : source;
+  let text = original;
+  for (const [current, previous] of homeRepaymentsAdmissions[file] || []) {
+    const offset = text.indexOf(current);
+    if (offset !== -1 && offset === text.lastIndexOf(current)) {
+      text = text.slice(0, offset) + previous + text.slice(offset + current.length);
+    }
+  }
+  return text === original ? source : bytes ? Buffer.from(text) : text;
+}
+
 // Exact Japanese loan opening, existing resources and locale editorial date.
 export function normalizeReviewedJapaneseLoanOpeningSource(source, file) {
+  source = normalizeReviewedHomeRepaymentsSource(source, file);
   const bytes = Buffer.isBuffer(source);
   const original = bytes ? source.toString("utf8") : source;
   let text = original;
