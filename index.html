@@ -161,7 +161,7 @@
     <link rel="stylesheet" href="/styles/app-language-support.css" />
     <link rel="stylesheet" href="/styles/anniversary-signals.css?v=anniversary-signals-1" />
       <link rel="stylesheet" href="/styles/loan-import-entry.css?v=20260925-mobile-layout-1" />
-    <link rel="stylesheet" href="./styles/landing-cleanup.css?v=home20261215-1" />
+    <link rel="stylesheet" href="./styles/landing-cleanup.css?v=home20261215-2" />
     <link rel="stylesheet" href="/styles/stats-feature.css?v=20261030-screens" />
   </head>
 
@@ -240,69 +240,113 @@
           <section id="money-story" class="homepage-balance-example" aria-labelledby="homepage-balance-example-title">
             <div class="homepage-balance-example__card">
               <div class="balance-summary" aria-live="polite" aria-atomic="true">
-                <div class="balance-label">Owed to you <span>Example</span></div>
-                <strong class="balance-total">$415</strong>
-                <div class="balance-person">Mia <strong data-mia>$340</strong></div>
-                <div class="balance-parts">Loan <b data-loan>$300</b> <span>Tickets <b>$40</b></span></div>
-                <div class="balance-person">Sam <strong>$75</strong></div>
+                <div class="balance-heading">
+                  <span class="balance-initial" aria-hidden="true">M</span>
+                  <div>
+                    <span class="balance-label">Example</span>
+                    <h2 id="homepage-balance-example-title">Mia owes you</h2>
+                  </div>
+                  <strong class="balance-total">$340</strong>
+                </div>
+                <div class="balance-item">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="12" rx="1.7"/><path d="M4 16l-2 3q0 1 1 1h18q1 0 1-1l-2-3M10 18h4"/></svg>
+                  <span data-loan><span>You lent her <strong>$300</strong> for a laptop.</span></span>
+                </div>
+                <div class="balance-item">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v5a2 2 0 0 0 0 4v5H3v-5a2 2 0 0 0 0-4zM15 5v2m0 4v2m0 4v2"/></svg>
+                  <span data-ticket><span>You paid <strong>$40</strong> for her concert ticket.</span></span>
+                </div>
               </div>
-              <div class="balance-history">
-                <h2 id="homepage-balance-example-title">How partial repayments work</h2>
-                <ol role="list" aria-label="Mia’s loan repayments">
-                  <li>
-                    <span><time datetime="05-04">May 4</time> Start</span>
-                    <p>You lent Mia $300 interest-free and paid $40 for her tickets.</p>
-                  </li>
-                  <li>
-                    <span><time datetime="06-09">Jun 9</time> $100 back</span>
-                    <p>Mia paid $100 on the loan. That leaves $200 plus $40 for tickets.<span> That’s $240 from Mia and $315 in total.</span></p>
-                  </li>
-                  <li>
-                    <span><time datetime="08-22">Aug 22</time> Final $200</span>
-                    <p>Mia’s loan is paid off. She still owes you $40 for tickets.<span> With Sam’s $75, that’s $115 in total.</span></p>
-                  </li>
-                </ol>
-                <a href="/solutions/app-to-track-money-owed/#loan-and-iou-example">Why is $40 left after the loan is paid off?</a>
+              <div class="balance-example">
+                <h3>How partial repayments work</h3>
+                <p>After Mia repays $100 on the loan, she owes you $240. When she repays the last $200 on the loan, only the $40 ticket remains.</p>
+                <div class="balance-footer">
+                  <a href="/solutions/app-to-track-money-owed/#loan-and-iou-example">See a sample payment history</a>
+                </div>
               </div>
             </div>
             <script>
               (() => {
                 const story = document.querySelector('#money-story');
-                const historyList = story.querySelector('ol');
-                const notes = document.createElement('div');
-                notes.className = 'balance-notes';
-                const amounts = ['[data-loan]', '[data-mia]', '.balance-total'].map(selector => story.querySelector(selector));
-                const buttons = Array.from(historyList.querySelectorAll('li'), (row, index) => {
-                  const button = document.createElement('button');
-                  button.type = 'button';
-                  button.append(row.querySelector('span'));
-                  notes.append(row.querySelector('p'));
-                  row.append(button);
-                  button.addEventListener('click', () => select(index));
-                  return button;
-                });
+                const total = story.querySelector('.balance-total');
+                const heading = story.querySelector('h3');
+                const loanLine = story.querySelector('[data-loan]');
+                const ticketLine = story.querySelector('[data-ticket]');
+                const actions = document.createElement('div');
+                actions.className = 'balance-actions';
 
-                function select(index) {
-                  if (buttons[index].getAttribute('aria-pressed') === 'true') return;
-                  buttons.forEach((button, i) => {
-                    button.setAttribute('aria-pressed', String(index === i));
-                    notes.children[i].hidden = index !== i;
+                // Stack alternatives in one grid cell so wrapping never moves the controls.
+                function options(parent, ...labels) {
+                  parent.className = 'balance-options';
+                  const items = labels.map(label => {
+                    const item = typeof label === 'string' ? document.createElement('span') : label;
+                    if (typeof label === 'string') item.textContent = label;
+                    parent.append(item);
+                    return item;
                   });
-                  const loan = [300, 200, 0][index];
-                  const mia = loan + 40;
-                  const values = [loan, mia, mia + 75];
-                  amounts.forEach((node, i) => {
-                    node.textContent = '$' + values[i];
-                    if (notes.isConnected && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-                      node.animate?.([{ color: '#48742a', backgroundColor: '#def6c8' }, {}], 420);
-                    }
-                  });
+                  return index => items.forEach((item, i) => { item.hidden = i !== index; });
                 }
 
-                story.querySelector('h2').textContent = 'Try a partial repayment';
-                select(0);
-                historyList.className = 'balance-steps';
-                historyList.after(notes);
+                function amountLine(before, value, after) {
+                  const amount = document.createElement('strong');
+                  amount.textContent = value;
+                  const line = document.createElement('span');
+                  line.append(before, amount, after);
+                  return line;
+                }
+
+                function button(onClick) {
+                  const control = document.createElement('button');
+                  control.type = 'button';
+                  control.addEventListener('click', onClick);
+                  return control;
+                }
+
+                const loans = [300, 200, 0];
+                let step = 0;
+                let ticket = 40;
+                const repayLoan = button(() => { step++; update(); });
+                const repayTicket = button(() => { ticket = 0; update(); });
+                const reset = button(() => { step = 0; ticket = 40; update(); });
+                reset.textContent = 'Reset';
+
+                const showLoan = options(loanLine, loanLine.firstChild,
+                  amountLine('$100 repaid. ', '$200', ' left on the loan.'),
+                  amountLine('Mia repaid the full ', '$300', ' loan.'));
+                const showTicket = options(ticketLine, ticketLine.firstChild,
+                  amountLine('Mia paid you ', '$40', ' for her ticket.'));
+                heading.textContent = '';
+                const showPrompt = options(heading, 'Try a partial repayment', 'Try another repayment',
+                  'Only the ticket is left', 'All paid back');
+                const loanLabel = options(repayLoan, '$100 on the loan', '$200 on the loan', '✓ Loan settled');
+                const ticketLabel = options(repayTicket, '$40 for the ticket', '✓ Ticket settled');
+
+                function update() {
+                  const focused = document.activeElement;
+                  const loan = loans[step];
+                  const balance = loan + ticket;
+                  total.textContent = '$' + balance;
+                  showLoan(step);
+                  showTicket(ticket ? 0 : 1);
+                  showPrompt(balance ? step : 3);
+                  loanLabel(step);
+                  ticketLabel(ticket ? 0 : 1);
+                  repayLoan.disabled = !loan;
+                  repayTicket.disabled = !ticket;
+                  reset.disabled = balance === 340;
+                  if ([repayLoan, repayTicket, reset].includes(focused) && focused.disabled) {
+                    const next = loan ? repayLoan : ticket ? repayTicket : reset;
+                    next.focus();
+                  }
+                  if (actions.isConnected && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                    total.animate?.([{color: '#396a25', backgroundColor: '#def6c8'}, {}], 420);
+                  }
+                }
+
+                update();
+                actions.append(repayLoan, repayTicket);
+                story.querySelector('p').replaceWith(actions);
+                story.querySelector('.balance-footer').append(reset);
               })();
             </script>
           </section>
