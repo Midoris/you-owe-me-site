@@ -1,3 +1,4 @@
+import {normalizeReviewedStoreNotesSource} from '../tests/helpers/reviewed-language-copy.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
@@ -14,6 +15,7 @@ const containerWidthBase='e5d2db3d99124b1e9ae72a21f9d35af4e5092317';
 const containerPrevious=execFileSync('git',['show',containerWidthBase+':'+cssFile],{encoding:'utf8'});
 const containerCorrection=read(cssFile).slice(containerPrevious.length);
 function prepareContainerWidthCorrection(source,path){
+ if(path===file)source=normalizeReviewedStoreNotesSource(source,path);
  if(path==='content/site-locales.mjs')source=normalizeReviewedJapaneseReminderOpeningSource(source,path);
  if(path==='sitemap.xml')source=normalizeReviewedPaymentPlanOpeningSource(source,path);
  if(path!==cssFile)return source;
@@ -50,7 +52,7 @@ test('Spanish style extension remains isolated and free of literal patch markers
 
 
 test('classic-scrollbar width correction preserves exact HTML and changes only container dimensions',()=>{
- assert.equal(html,execFileSync('git',['show',containerWidthBase+':'+file],{encoding:'utf8'}),'HTML stays byte-identical');
+ assert.equal(normalizeReviewedStoreNotesSource(html,file),execFileSync('git',['show',containerWidthBase+':'+file],{encoding:'utf8'}),'HTML outside reviewed Store notes stays byte-identical');
  assert.equal(prepareContainerWidthCorrection(read(cssFile),cssFile),containerPrevious);
  assert.match(containerCorrection,/@media \(max-width: 736px\)/);
  assert.doesNotMatch(containerCorrection,/overflow|scrollbar-width|scrollbar-gutter|display\s*:\s*none|[0-9]vw/);

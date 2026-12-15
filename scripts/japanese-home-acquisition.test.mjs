@@ -1,3 +1,4 @@
+import {normalizeReviewedStoreNotesSource} from '../tests/helpers/reviewed-language-copy.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
@@ -113,7 +114,7 @@ test('Japanese app language truth includes both Chinese variants without expandi
 
 
 test('Japanese classic-scrollbar correction preserves exact HTML, scrollable rail and homepage-only container dimensions',()=>{
- assert.equal(html,execFileSync('git',['show',containerWidthBase+':'+file],{encoding:'utf8'}),'HTML stays byte-identical');
+ assert.equal(normalizeReviewedStoreNotesSource(html,file),execFileSync('git',['show',containerWidthBase+':'+file],{encoding:'utf8'}),'HTML outside reviewed Store notes stays byte-identical');
  assert.equal(prepareContainerWidthCorrection(read(cssFile),cssFile),containerPrevious);
  assert.ok(read(cssFile).endsWith('\n'));
  assert.doesNotMatch(containerCorrection,/^\s*[+-]/m);

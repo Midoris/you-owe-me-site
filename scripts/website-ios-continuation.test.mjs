@@ -204,7 +204,7 @@ test("roommate authored pairing keeps mobile/no-JS common content and badge inde
   assert.equal(common.querySelector("[data-iphone-handoff]").hidden, true);
   assert.equal(common.querySelector("[data-iphone-handoff-replaceable]").hidden, false);
   assert.equal(common.textContent.split("Your calculator result is not transferred.").length - 1, 1);
-  assert.equal(common.textContent.split("Free download").length - 1, 1);
+  assert.doesNotMatch(common.textContent, /Free download|In-app purchases/i);
 });
 
 test("roommate real markup pairing protects focus, handles load/error and restores badge on resize", () => {

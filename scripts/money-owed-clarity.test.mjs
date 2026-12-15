@@ -71,7 +71,7 @@ test('one existing native-image link covers only the positioned proof figure and
 
 test('desktop QR remains complete while only duplicate desktop benefit and IAP are visually removed',()=>{
  const root=doc.querySelector('.money-owed-hero-iphone-handoff');for(const selector of ['#money-owed-iphone-handoff-title','[data-iphone-handoff-instruction]','[data-iphone-handoff-qr]','.iphone-handoff__fallback'])assert.deepEqual(attrs(root.querySelector(selector)),attrs(parent.querySelector('.money-owed-hero-iphone-handoff').querySelector(selector)));
- assert.match(root.querySelector('[data-iphone-handoff-instruction]').textContent,/Scan with your iPhone camera/);assert.equal(doc.querySelector('.money-owed-download-reassurance').textContent,parent.querySelector('.money-owed-download-reassurance').textContent);
+ assert.match(root.querySelector('[data-iphone-handoff-instruction]').textContent,/Scan with your iPhone camera/);assert.equal(doc.querySelector('.money-owed-download-reassurance').textContent,parent.querySelector('.money-owed-download-reassurance').textContent.replace('                  Free download · In-app purchases available\n',''));
  const added=read('styles/solution-detail.css').slice(old('styles/solution-detail.css').length);assert.match(added,/@media \(min-width: 981px\)/);assert.match(added,/grid-template-columns: minmax\(0, 1fr\) 177px/);assert.match(added,/width: 177px;\s*min-width: 177px;\s*max-width: 177px;\s*padding: 0;\s*border: 0/);assert.match(added,/figcaption\s*\{\s*text-align: center/);assert.match(added,/position: static;\s*justify-content: center;/);assert.match(added,/:is\(\.iphone-handoff__benefit, \.iphone-handoff__reassurance\)\s*\{\s*display: none/);
 });
 
