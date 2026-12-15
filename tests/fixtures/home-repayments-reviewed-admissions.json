@@ -17,14 +17,32 @@
   ],
   "content/content-registry.mjs": [
     [
-      "    updated: \"2026-12-15\",\n    status: \"live\",\n    priority: \"core\",\n    primaryCta: \"Download You Owe Me\",",
-      "    updated: \"2026-12-12\",\n    status: \"live\",\n    priority: \"core\",\n    primaryCta: \"Download You Owe Me\","
+      "    tags: [\"app\", \"overview\", \"money-between-people\", \"running-balance\", \"loan-records\", \"repayment-plans\", \"balance-sync\", \"live-links\", \"twelve-languages\", \"app-localization\"],\n    updated: \"2026-12-15\",\n    status: \"live\",\n    priority: \"core\",\n    primaryCta: \"Download You Owe Me\",",
+      "    tags: [\"app\", \"overview\", \"money-between-people\", \"running-balance\", \"loan-records\", \"repayment-plans\", \"balance-sync\", \"live-links\", \"twelve-languages\", \"app-localization\"],\n    updated: \"2026-12-12\",\n    status: \"live\",\n    priority: \"core\",\n    primaryCta: \"Download You Owe Me\","
+    ],
+    [
+      "    tags: [\"money-owed\", \"iou\", \"repayments\", \"running-balance\", \"simple-app\", \"who-owes-me\", \"money-owed-tracker\", \"spreadsheets\", \"personal-loan-repayments\"],\n    updated: \"2026-12-15\",",
+      "    tags: [\"money-owed\", \"iou\", \"repayments\", \"running-balance\", \"simple-app\", \"who-owes-me\", \"money-owed-tracker\", \"spreadsheets\", \"personal-loan-repayments\"],\n    updated: \"2026-12-12\","
     ]
   ],
   "sitemap.xml": [
     [
       "<loc>https://you-owe-me.com/</loc>\n    <lastmod>2026-12-15</lastmod>",
       "<loc>https://you-owe-me.com/</loc>\n    <lastmod>2026-12-12</lastmod>"
+    ],
+    [
+      "<loc>https://you-owe-me.com/solutions/app-to-track-money-owed/</loc>\n    <lastmod>2026-12-15</lastmod>",
+      "<loc>https://you-owe-me.com/solutions/app-to-track-money-owed/</loc>\n    <lastmod>2026-12-12</lastmod>"
+    ]
+  ],
+  "solutions/app-to-track-money-owed/index.html": [
+    [
+      "\"dateModified\": \"2026-12-15\"",
+      "\"dateModified\": \"2026-12-12\""
+    ],
+    [
+      "<time datetime=\"2026-12-15\">December 15, 2026</time>",
+      "<time datetime=\"2026-12-12\">December 12, 2026</time>"
     ]
   ]
 }

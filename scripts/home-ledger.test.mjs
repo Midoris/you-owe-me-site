@@ -40,9 +40,9 @@ test('homepage ledger admissions reverse only unique exact fragments and expose 
   }
 });
 
-test('only the reviewed repayment example, styles and home dates differ from the deployed baseline', () => {
+test('only the reviewed repayment example, styles and both page dates differ from the deployed baseline', () => {
   const pairs = JSON.parse(read('tests/fixtures/home-repayments-reviewed-admissions.json'));
-  assert.deepEqual(Object.keys(pairs).sort(), ['content/content-registry.mjs', 'index.html', 'sitemap.xml', 'styles/landing-cleanup.css']);
+  assert.deepEqual(Object.keys(pairs).sort(), ['content/content-registry.mjs', 'index.html', 'sitemap.xml', 'solutions/app-to-track-money-owed/index.html', 'styles/landing-cleanup.css']);
   for (const [file, changes] of Object.entries(pairs)) {
     const before = execFileSync('git', ['show', '984871329276a10cd4901e6d911ff6213c99983b:' + file], {encoding: 'utf8'});
     const source = read(file);
