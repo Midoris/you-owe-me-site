@@ -40,7 +40,7 @@
       "name": "Privacy Policy for the YouOweMe iOS App",
       "description": "Privacy Policy for the YouOweMe iOS app.",
       "url": "https://you-owe-me.com/privacy-policy/",
-      "dateModified": "2026-08-11",
+      "dateModified": "2026-12-15",
       "publisher": {
         "@type": "Organization",
         "name": "YouOweMe"
@@ -83,7 +83,7 @@
             <header class="major">
               <h1>Privacy Policy</h1>
             </header>
-            <p class="lt-legalMeta">Last updated: August 11, 2026</p>
+            <p class="lt-legalMeta">Last updated: December 15, 2026</p>
             <p class="lt-heroBody">
               This Privacy Policy explains how information may be handled in the YouOweMe iOS app. It is written to give users and
               App Store reviewers a clear, practical summary of what information may be processed, why it may be processed, and what
@@ -101,7 +101,7 @@
                 <li>Balance Sync is an optional private connection between two authenticated participants. Cloud Firestore and Cloud Functions process and store canonical copies of supported shared entries so both people can edit or delete them. The invitation must be kept private because anyone with the complete link may be able to claim it before it expires or is revoked.</li>
                 <li>If you create snapshot statement links or live links, those pages are public to anyone with the link. Snapshot statement links are temporary and are set to expire after 3 days. Live links may update when related borrower data changes and remain available until they expire, are stopped, are removed, or the related Cloud Account data is deleted.</li>
                 <li>If you use AI features such as voice-to-entry parsing, follow-up generation, repayment update generation, or ask-for-loan generation, the text and related context needed for that feature are sent to Firebase Cloud Functions and then to OpenAI.</li>
-                <li>The app uses crash reporting. Firebase Analytics code is present, but Analytics collection is disabled in the bundled configuration for the app version this policy is intended to cover.</li>
+                <li>We use crash reports to investigate problems and Google Analytics for Firebase to understand app use and in-app purchases. Analytics can run even if you use the app without an account.</li>
                 <li>We do not sell your personal information.</li>
               </ul>
             </div>
@@ -189,6 +189,23 @@
               balances, entry summaries, dates, reasons, locale, and time zone to generate the requested result.
             </p>
 
+            <h3 id="app-analytics">App analytics</h3>
+            <p>
+              You Owe Me sends usage and purchase events to Google Analytics for Firebase. We use these events to understand
+              which features people use, where they run into limits, and how changes to onboarding, plans, and discounts affect purchases.
+            </p>
+            <p>
+              Events can include the number of people and entries in your ledger, actions such as recording a repayment,
+              your access level, and which version of a feature you saw. When you view plans or make an in-app purchase,
+              we may record where you opened the offer, a likely reason such as reaching the free entry limit, the product identifier,
+              and whether a discount applied. These events use counts and categories instead of the names or notes in your ledger.
+            </p>
+            <p>
+              Google Analytics assigns an identifier to each app installation. It may also process device identifiers, device model,
+              operating system, language, app version, time since installation, session activity, approximate location derived from
+              the IP address, and in-app purchase details such as price and currency.
+            </p>
+
             <h3>Support and diagnostics</h3>
             <p>
               If you contact support, we may process your email address, your message, and any system report or diagnostic information
@@ -222,7 +239,7 @@
             <h2>Recipients and sharing</h2>
             <ul class="lt-legalList">
               <li>Recipients may include Apple for Sign in with Apple and iCloud/CloudKit.</li>
-              <li>Recipients may include Google/Firebase for Authentication, Cloud Firestore, Cloud Storage, Cloud Functions, Remote Config, Crashlytics, and App Check.</li>
+              <li>Recipients may include Google/Firebase for Authentication, Cloud Firestore, Cloud Storage, Cloud Functions, Remote Config, Google Analytics for Firebase, Crashlytics, and App Check.</li>
               <li>If you use Balance Sync, the other authenticated participant receives supported shared entries and later connected changes in their own local app storage.</li>
               <li>Recipients may include OpenAI for AI feature requests.</li>
               <li>Recipients may include ExchangeRate-API for currency rate lookups.</li>
@@ -254,6 +271,11 @@
               available until they expire, are stopped, are removed, or the related Cloud Account data is deleted. Backend cleanup or
               physical deletion timing may vary. Crash and diagnostic data are retained under provider settings. Support emails are
               retained in the support mailbox until deleted.
+            </p>
+            <p>
+              Google Analytics retains event and user data according to the
+              <a href="https://support.google.com/analytics/answer/7667196">retention settings</a> for our Analytics property.
+              Aggregated reports may remain available after individual events expire.
             </p>
             <p>
               Disconnecting Balance Sync stops future synchronization immediately. Both participants keep their local borrower and entry
@@ -308,10 +330,10 @@
             <h2>Your choices</h2>
             <ul class="lt-legalList">
               <li>You can use the app without creating a YouOweMe account.</li>
-              <li>You can avoid optional Cloud Accounts if you prefer not to store selected data in Firebase services.</li>
+              <li>You can skip Cloud Accounts to keep your ledger out of that service. This choice does not turn off app analytics or crash reporting.</li>
               <li>You can choose not to start or accept Balance Sync. After connecting, either participant can disconnect to stop future synchronization while keeping their local records.</li>
               <li>You can manage iCloud/CloudKit sync through your Apple account and device settings where applicable.</li>
-              <li>You can contact support if you have questions about privacy or want to request an update about information you shared directly with support.</li>
+              <li>You can <a href="/contact/">contact support</a> with privacy questions or requests about your data, including app analytics.</li>
             </ul>
           </section>
 
