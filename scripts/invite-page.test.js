@@ -165,10 +165,29 @@ test("invite page has local-only privacy, CSP, accessibility, and restrained Boo
 });
 
 test("canonical invitation fragments show the ready state and copy only after a click", async () => {
-  for (const finalCharacter of ["A", "Q", "g", "w"]) {
+  // Derive every valid ending from the same byte length as the iOS app.
+  // Keep this independent from the presentation check in invite.js.
+  const examples = new Set();
+  for (let n = 0; n < 256; n++) {
+    const data = Buffer.alloc(32);
+    data[31] = n;
+    examples.add(data.toString("base64url").slice(-1));
+  }
+  assert.equal(examples.size, 16);
+  const alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_";
+  for (const finalCharacter of alphabet) {
     const token = "A".repeat(42) + finalCharacter;
     const invitationURL = "https://you-owe-me.com/invite/#t=" + token;
     const page = runInvitePage(invitationURL);
+    if (!examples.has(finalCharacter)) {
+      assert.equal(page.elements["invitation-ready"].hidden, true);
+      assert.equal(page.elements["invitation-missing"].hidden, false);
+      assert.equal(page.elements["copy-invitation"].listener("click"), undefined);
+      assert.deepEqual(page.clipboardWrites, []);
+      assert.deepEqual(page.networkCalls, []);
+      assert.deepEqual(page.logCalls, []);
+      continue;
+    }
     assert.equal(page.elements["invitation-ready"].hidden, false);
     assert.equal(page.elements["invitation-missing"].hidden, true);
     assert.deepEqual(page.clipboardWrites, []);

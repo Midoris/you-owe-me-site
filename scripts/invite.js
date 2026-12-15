@@ -8,8 +8,9 @@
 
   if (!invitationPanel || !missingPanel || !copyButton || !copyStatus) return;
 
+  // 32 bytes leave four data bits in the last unpadded base64url character.
   const hasCanonicalInvitation = function () {
-    return /^https:\/\/you-owe-me\.com\/invite\/?#t=[A-Za-z0-9_-]{42}[AQgw]$/.test(
+    return /^https:\/\/you-owe-me\.com\/invite\/?#t=[A-Za-z0-9_-]{42}[AEIMQUYcgkosw048]$/.test(
       window.location.href
     );
   };
