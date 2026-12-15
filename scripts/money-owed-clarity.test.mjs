@@ -1,4 +1,4 @@
-import {normalizeReviewedFrenchBorrowSmsSource} from '../tests/helpers/reviewed-language-copy.mjs';
+import {normalizeReviewedScreensSource,normalizeReviewedFrenchBorrowSmsSource} from '../tests/helpers/reviewed-language-copy.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
@@ -7,7 +7,7 @@ import {createHash} from 'node:crypto';
 import {parseStaticPage} from '../tests/helpers/static-dom.mjs';
 import {normalizeReviewedReminderHeroSource,normalizeReviewedMoneyOwedClaritySource,normalizeReviewedSeoSource} from '../tests/helpers/reviewed-language-copy.mjs';
 import {renderLocaleHtml} from './sync-site-locales.mjs';
-const read=file=>readFileSync(new URL('../'+file,import.meta.url),'utf8');
+const read=file=>normalizeReviewedScreensSource(readFileSync(new URL('../'+file,import.meta.url),'utf8'), file);
 const base='f1cd0a162780fa00511d71105824dae82890a5fd';
 const old=file=>execFileSync('git',['show',base+':'+file],{encoding:'utf8'});
 const file='solutions/app-to-track-money-owed/index.html',raw=read(file),doc=parseStaticPage(raw),parent=parseStaticPage(old(file)),attrs=n=>Object.fromEntries([...n.attributes]);

@@ -4,10 +4,10 @@ import {readFileSync} from 'node:fs';
 import {execFileSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
 import {parseStaticPage} from '../tests/helpers/static-dom.mjs';
-import {normalizeReviewedFeaturesSyncCorrectionSource,normalizeReviewedFeaturesAcquisitionSource,normalizeReviewedSeoSource,normalizeReviewedPersonalLoanOpeningSource} from '../tests/helpers/reviewed-language-copy.mjs';
+import {normalizeReviewedScreensSource,normalizeReviewedFeaturesSyncCorrectionSource,normalizeReviewedFeaturesAcquisitionSource,normalizeReviewedSeoSource,normalizeReviewedPersonalLoanOpeningSource} from '../tests/helpers/reviewed-language-copy.mjs';
 import {contentRegistry} from '../content/content-registry.mjs';
 const base='a9c562a777d61ad0b6683355cc6016a29d9f69dd',file='features/index.html',cssFile='styles/features.css';
-const read=f=>readFileSync(new URL('../'+f,import.meta.url),'utf8'),old=f=>execFileSync('git',['show',base+':'+f],{encoding:'utf8',maxBuffer:10*1024*1024}),html=read(file),prior=old(file),doc=parseStaticPage(html),parent=parseStaticPage(prior),attrs=n=>{assert.ok(n);return Object.fromEntries([...n.attributes]);},text=n=>{assert.ok(n);return n.textContent.trim().replace(/\s+/g,' ');};
+const read=f=>normalizeReviewedScreensSource(readFileSync(new URL('../'+f,import.meta.url),'utf8'), f),old=f=>execFileSync('git',['show',base+':'+f],{encoding:'utf8',maxBuffer:10*1024*1024}),html=read(file),prior=old(file),doc=parseStaticPage(html),parent=parseStaticPage(prior),attrs=n=>{assert.ok(n);return Object.fromEntries([...n.attributes]);},text=n=>{assert.ok(n);return n.textContent.trim().replace(/\s+/g,' ');};
 const admissions=JSON.parse(read('tests/fixtures/features-acquisition-reviewed-admissions.json')),description='See how You Owe Me tracks IOUs, loan payments and shared expenses on iPhone and iPad. Check free limits, reminders, offline use and sharing options.';
 const schemas=s=>[...s.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map(m=>JSON.parse(m[1]));
 

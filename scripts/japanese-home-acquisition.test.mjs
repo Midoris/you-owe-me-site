@@ -1,4 +1,4 @@
-import {normalizeReviewedStoreNotesSource} from '../tests/helpers/reviewed-language-copy.mjs';
+import {normalizeReviewedScreensSource,normalizeReviewedStoreNotesSource} from '../tests/helpers/reviewed-language-copy.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
@@ -12,7 +12,7 @@ import {contentRegistry} from '../content/content-registry.mjs';
 
 const base='39fcca562f558ce62369e2e0719f2de7c782686f';
 const file='ja/index.html';
-const read=f=>readFileSync(new URL('../'+f,import.meta.url),'utf8');
+const read=f=>normalizeReviewedScreensSource(readFileSync(new URL('../'+f,import.meta.url),'utf8'), f);
 const old=f=>execFileSync('git',['show',base+':'+f],{encoding:'utf8',maxBuffer:10*1024*1024});
 const html=read(file),prior=old(file),doc=parseStaticPage(html),before=parseStaticPage(prior);
 const text=n=>{assert.ok(n);return n.textContent.trim().replace(/\s+/g,' ');};

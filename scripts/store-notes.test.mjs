@@ -2,9 +2,9 @@ import assert from 'node:assert/strict';
 import {execFileSync} from 'node:child_process';
 import {readFileSync} from 'node:fs';
 import test from 'node:test';
-import {normalizeReviewedStoreNotesSource as restore} from '../tests/helpers/reviewed-language-copy.mjs';
+import {normalizeReviewedScreensSource,normalizeReviewedStoreNotesSource as restore} from '../tests/helpers/reviewed-language-copy.mjs';
 
-const read = file => readFileSync(new URL('../' + file, import.meta.url), 'utf8');
+const read = file => normalizeReviewedScreensSource(readFileSync(new URL('../' + file, import.meta.url), 'utf8'), file);
 const notes = JSON.parse(read('tests/fixtures/store-notes-reviewed-admissions.json'));
 const parent = 'e108f48ad4cca4581fb1e4088a2205fcb0871c8c';
 

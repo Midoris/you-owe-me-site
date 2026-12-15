@@ -5,12 +5,12 @@ import {execFileSync,spawnSync} from 'node:child_process';
 import {parseStaticPage} from '../tests/helpers/static-dom.mjs';
 import {pageRuntime} from '../tests/helpers/additional-page-runtime.mjs';
 import {assertExactReviewedInverses} from '../tests/helpers/exact-reviewed-inverses.mjs';
-import {normalizeReviewedArabicHomeOpeningSource,normalizeReviewedFamilyReimbursementOpeningSource,normalizeReviewedSeoSource} from '../tests/helpers/reviewed-language-copy.mjs';
+import {normalizeReviewedScreensSource,normalizeReviewedArabicHomeOpeningSource,normalizeReviewedFamilyReimbursementOpeningSource,normalizeReviewedSeoSource} from '../tests/helpers/reviewed-language-copy.mjs';
 import {createIphoneHandoff,IPHONE_QR_VIEWED_EVENT} from './iphone-handoff.mjs';
 import {bindIphoneHandoffAnalytics} from './iphone-handoff-analytics-bridge.mjs';
 import {contentRegistry} from '../content/content-registry.mjs';
 const base='758f34bb4ad5459b049d5829034c10d2471addac',file='solutions/family-reimbursement-tracker/index.html',cssFile='styles/family-reimbursement.css',route='/solutions/family-reimbursement-tracker/';
-const read=f=>readFileSync(new URL('../'+f,import.meta.url),'utf8'),old=f=>execFileSync('git',['show',base+':'+f],{encoding:'utf8',maxBuffer:10*1024*1024}),html=read(file),prior=old(file),doc=parseStaticPage(html),before=parseStaticPage(prior),text=n=>{assert.ok(n);return n.textContent.replace(/\s+/g,' ').trim();},attrs=n=>Object.fromEntries(n.attributes),serialize=n=>({tag:n.tagName,attrs:attrs(n),text:n._text,children:n.children.map(serialize)});
+const read=f=>normalizeReviewedScreensSource(readFileSync(new URL('../'+f,import.meta.url),'utf8'), f),old=f=>execFileSync('git',['show',base+':'+f],{encoding:'utf8',maxBuffer:10*1024*1024}),html=read(file),prior=old(file),doc=parseStaticPage(html),before=parseStaticPage(prior),text=n=>{assert.ok(n);return n.textContent.replace(/\s+/g,' ').trim();},attrs=n=>Object.fromEntries(n.attributes),serialize=n=>({tag:n.tagName,attrs:attrs(n),text:n._text,children:n.children.map(serialize)});
 const structured=h=>[...h.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map(n=>JSON.parse(n[1]));
 const store='https://apps.apple.com/us/app/loan-tracker-you-owe-me/id1147058670?ppid=bc366b6c-90ff-4cde-9ae7-d420c6512e7a&pt=117888502&ct=website_cta&mt=8';
 

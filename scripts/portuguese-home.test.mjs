@@ -1,4 +1,4 @@
-import {normalizeReviewedPortugueseHomeOpeningSource} from '../tests/helpers/reviewed-language-copy.mjs';
+import {normalizeReviewedScreensSource,normalizeReviewedPortugueseHomeOpeningSource} from '../tests/helpers/reviewed-language-copy.mjs';
 import {normalizeReviewedPortugueseSplitSource} from '../tests/helpers/reviewed-language-copy.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -10,7 +10,7 @@ import {siteLocales,portuguesePages,completedCounterparts,localizedRegistryEntri
 import {contentRegistry} from '../content/content-registry.mjs';
 import {renderLocaleHtml,renderLocaleDiscovery} from './sync-site-locales.mjs';
 import {normalizeReviewedPortugueseHomeIntegration} from '../tests/helpers/reviewed-language-copy.mjs';
-const read=f=>fs.readFileSync(new URL('../'+f,import.meta.url),'utf8');
+const read=f=>normalizeReviewedScreensSource(fs.readFileSync(new URL('../'+f,import.meta.url),'utf8'), f);
 const base='390c493b04d6fe5feede3088ac1c5de940b6121d',page=read('pt/index.html'),d=parseStaticPage(page);
 const hash=b=>createHash('sha256').update(b).digest('hex');
 

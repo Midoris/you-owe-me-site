@@ -3,9 +3,9 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {execFileSync} from 'node:child_process';
 import {parseStaticPage} from '../tests/helpers/static-dom.mjs';
-import {normalizeReviewedJapaneseLenderOpeningSource,normalizeReviewedSeoSource,normalizeReviewedSpanishHomeOpeningSource} from '../tests/helpers/reviewed-language-copy.mjs';
+import {normalizeReviewedScreensSource,normalizeReviewedJapaneseLenderOpeningSource,normalizeReviewedSeoSource,normalizeReviewedSpanishHomeOpeningSource} from '../tests/helpers/reviewed-language-copy.mjs';
 import {renderLocaleHtml} from './sync-site-locales.mjs';
-const base='9d401bc21969781cf60e8e6033ba7426ddc415c2',file='ja/solutions/app-to-track-money-owed/index.html',cssFile='styles/money-owed-ja.css',read=f=>readFileSync(new URL('../'+f,import.meta.url),'utf8'),old=f=>execFileSync('git',['show',base+':'+f],{encoding:'utf8',maxBuffer:10*1024*1024}),html=read(file),prior=old(file),doc=parseStaticPage(html),parent=parseStaticPage(prior),attrs=n=>{assert.ok(n);return Object.fromEntries([...n.attributes]);},text=n=>{assert.ok(n);return n.textContent.trim().replace(/\s+/g,' ');};
+const base='9d401bc21969781cf60e8e6033ba7426ddc415c2',file='ja/solutions/app-to-track-money-owed/index.html',cssFile='styles/money-owed-ja.css',read=f=>normalizeReviewedScreensSource(readFileSync(new URL('../'+f,import.meta.url),'utf8'), f),old=f=>execFileSync('git',['show',base+':'+f],{encoding:'utf8',maxBuffer:10*1024*1024}),html=read(file),prior=old(file),doc=parseStaticPage(html),parent=parseStaticPage(prior),attrs=n=>{assert.ok(n);return Object.fromEntries([...n.attributes]);},text=n=>{assert.ok(n);return n.textContent.trim().replace(/\s+/g,' ');};
 const admissions=JSON.parse(read('tests/fixtures/japanese-lender-opening-reviewed-admissions.json'));
 
 test('Japanese lender opening inverses remain exact, unique, idempotent, parent-safe and sensitive to path, Buffer, mutation and duplicates',()=>{

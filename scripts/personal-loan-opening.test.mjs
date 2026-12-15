@@ -4,9 +4,9 @@ import {readFileSync} from 'node:fs';
 import {execFileSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
 import {parseStaticPage} from '../tests/helpers/static-dom.mjs';
-import {normalizeReviewedPersonalLoanOpeningSource,normalizeReviewedSeoSource,normalizeReviewedJapaneseLenderOpeningSource} from '../tests/helpers/reviewed-language-copy.mjs';
+import {normalizeReviewedScreensSource,normalizeReviewedPersonalLoanOpeningSource,normalizeReviewedSeoSource,normalizeReviewedJapaneseLenderOpeningSource} from '../tests/helpers/reviewed-language-copy.mjs';
 import {contentRegistry} from '../content/content-registry.mjs';
-const base='458576dbfd6be272a43282a7208eccfafad67887',file='solutions/personal-loan-repayment-tracker/index.html',cssFile='styles/personal-loan-repayment-tracker.css',read=f=>readFileSync(new URL('../'+f,import.meta.url),'utf8'),old=f=>execFileSync('git',['show',base+':'+f],{encoding:'utf8',maxBuffer:10*1024*1024});
+const base='458576dbfd6be272a43282a7208eccfafad67887',file='solutions/personal-loan-repayment-tracker/index.html',cssFile='styles/personal-loan-repayment-tracker.css',read=f=>normalizeReviewedScreensSource(readFileSync(new URL('../'+f,import.meta.url),'utf8'), f),old=f=>execFileSync('git',['show',base+':'+f],{encoding:'utf8',maxBuffer:10*1024*1024});
 const html=read(file),prior=old(file),doc=parseStaticPage(html),parent=parseStaticPage(prior),attrs=n=>{assert.ok(n);return Object.fromEntries([...n.attributes]);},text=n=>{assert.ok(n);return n.textContent.trim().replace(/\s+/g,' ');};
 const admissions=JSON.parse(read('tests/fixtures/personal-loan-opening-reviewed-admissions.json'));
 

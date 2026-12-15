@@ -1,4 +1,4 @@
-import {normalizeReviewedFrenchBorrowSmsSource} from '../tests/helpers/reviewed-language-copy.mjs';
+import {normalizeReviewedScreensSource,normalizeReviewedFrenchBorrowSmsSource} from '../tests/helpers/reviewed-language-copy.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
@@ -8,7 +8,7 @@ import {parseStaticPage} from '../tests/helpers/static-dom.mjs';
 import {normalizeReviewedRoommateCalculatorStatesSource,normalizeReviewedFirstRequestDinnerSource,normalizeReviewedSeoSource} from '../tests/helpers/reviewed-language-copy.mjs';
 import {contentRegistry} from '../content/content-registry.mjs';
 const base='ebd131e221d710110240624421070f0e32b6a5b6',file='blog/how-to-ask-someone-to-pay-you-back-without-being-rude/index.html',route='/blog/how-to-ask-someone-to-pay-you-back-without-being-rude/';
-const read=f=>readFileSync(new URL('../'+f,import.meta.url),'utf8'),old=f=>execFileSync('git',['show',base+':'+f],{encoding:'utf8'}),raw=read(file),previous=old(file),doc=parseStaticPage(raw),parent=parseStaticPage(previous),attrs=n=>Object.fromEntries([...n.attributes]);
+const read=f=>normalizeReviewedScreensSource(readFileSync(new URL('../'+f,import.meta.url),'utf8'), f),old=f=>execFileSync('git',['show',base+':'+f],{encoding:'utf8'}),raw=read(file),previous=old(file),doc=parseStaticPage(raw),parent=parseStaticPage(previous),attrs=n=>Object.fromEntries([...n.attributes]);
 const admissions=JSON.parse(read('tests/fixtures/first-request-dinner-reviewed-admissions.json'));
 const message='Hey Alex, your share of Saturday’s dinner was $45. Could you send it by Friday, or let me know another date that works?';
 const description='Ask a friend to pay you back. Copy a text for a $45 share of dinner or use three templates for shared bills, loans without a due date or a tight budget.';

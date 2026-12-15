@@ -1,4 +1,4 @@
-import {normalizeReviewedItalianHomeIntegration} from '../tests/helpers/reviewed-language-copy.mjs';
+import {normalizeReviewedScreensSource,normalizeReviewedItalianHomeIntegration} from '../tests/helpers/reviewed-language-copy.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -6,7 +6,7 @@ import {execFileSync} from 'node:child_process';
 import {parseStaticPage} from '../tests/helpers/static-dom.mjs';
 import {siteLocales,japanesePages,completedCounterparts,sharedAssetVersions,localeAssetVersion} from '../content/site-locales.mjs';
 import {renderLocaleHtml} from './sync-site-locales.mjs';
-const read=p=>fs.readFileSync(new URL('../'+p,import.meta.url),'utf8');
+const read=p=>normalizeReviewedScreensSource(fs.readFileSync(new URL('../'+p,import.meta.url),'utf8'), p);
 const page=read('ja/index.html'),doc=parseStaticPage(page),expected=JSON.parse(read('tests/fixtures/japanese-home-copy.json'));
 const text=n=>n.textContent.trim().replace(/\s+/g,' ');
 const currentLanguages='アプリは日本語、英語、アラビア語、フランス語、ドイツ語、イタリア語、韓国語、ポーランド語、ポルトガル語、スペイン語、中国語（簡体字・繁体字）の12言語に対応しています。ウェブサイト全体は英語で、一部のページは日本語、スペイン語、ドイツ語、アラビア語、フランス語、ポルトガル語、イタリア語、ポーランド語、韓国語でも読めます。';

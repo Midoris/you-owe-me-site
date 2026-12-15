@@ -6,6 +6,7 @@ function readSeoAdmissions(change) {
   return JSON.parse(fs.readFileSync(new URL(`../fixtures/${change}-reviewed-admissions.json`, import.meta.url), "utf8"));
 }
 
+const screenshotAdmissions = readSeoAdmissions("screens-734");
 const storeNotesAdmissions = readSeoAdmissions("store-notes");
 const homeRepaymentsAdmissions = readSeoAdmissions("home-repayments");
 const japaneseLoanOpeningAdmissions = readSeoAdmissions("japanese-loan-opening");
@@ -331,8 +332,24 @@ export function normalizeReviewedReminderAcquisitionSource(source, file) {
   return text === original ? source : bytes ? Buffer.from(text) : text;
 }
 
+// Only the approved screenshot tags, image metadata and captions on these paths.
+// Some identical tags are reused in the feature summary and its detail view.
+export function normalizeReviewedScreensSource(source, file) {
+  const changes = screenshotAdmissions[file];
+  if (!changes) return source;
+  const bytes = Buffer.isBuffer(source);
+  let text = bytes ? source.toString("utf8") : source;
+  for (const [current, previous, count] of changes) {
+    if (text.split(current).length === count + 1) {
+      text = text.replaceAll(current, () => previous);
+    }
+  }
+  return bytes ? Buffer.from(text) : text;
+}
+
 // Exact removals of the download and purchase notes beside Store links.
 export function normalizeReviewedStoreNotesSource(source, file) {
+  source = normalizeReviewedScreensSource(source, file);
   const bytes = Buffer.isBuffer(source);
   const original = bytes ? source.toString("utf8") : source;
   let text = original;
@@ -1547,6 +1564,7 @@ export function normalizeReviewedSplitEditorialSource(source, file) {
 
 // Reverse only unique, literal fragments from the reviewed changes on these paths.
 export function normalizeReviewedSeoSource(source, file) {
+  source = normalizeReviewedScreensSource(source, file);
   // Only this complete reviewed JA-home scrollbar correction returns to its
   // own immutable parent; all existing literal historical admissions follow.
   if (file === "styles/home-ja.css" && createHash("sha256").update(source).digest("hex") === "adf2319f15db6d376530cfbe6d178973e365ca83381aaaadfdfdb2629cf73d6b") {

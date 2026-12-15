@@ -1,4 +1,4 @@
-import {normalizeReviewedFrenchBorrowSmsSource} from '../tests/helpers/reviewed-language-copy.mjs';
+import {normalizeReviewedScreensSource,normalizeReviewedFrenchBorrowSmsSource} from '../tests/helpers/reviewed-language-copy.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
@@ -11,7 +11,7 @@ import {contentRegistry} from '../content/content-registry.mjs';
 import {renderLocaleHtml} from './sync-site-locales.mjs';
 import {createIphoneHandoff} from './iphone-handoff.mjs';
 import {bindIphoneHandoffAnalytics,IPHONE_QR_VIEWED_EVENT} from './iphone-handoff-analytics-bridge.mjs';
-const read=file=>readFileSync(new URL('../'+file,import.meta.url),'utf8');
+const read=file=>normalizeReviewedScreensSource(readFileSync(new URL('../'+file,import.meta.url),'utf8'), file);
 const base='d8cb624a04b214a3213f7e72e269dafac41f8436';
 const old=file=>execFileSync('git',['show',base+':'+file],{encoding:'utf8'});
 const file='blog/how-to-politely-say-no-when-people-ask-for-money/index.html',raw=read(file),doc=parseStaticPage(raw),parent=parseStaticPage(old(file)),attrs=n=>Object.fromEntries([...n.attributes]);

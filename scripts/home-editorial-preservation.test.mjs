@@ -4,11 +4,11 @@ import {readFileSync} from 'node:fs';
 import {execFileSync} from 'node:child_process';
 import {parseStaticPage} from '../tests/helpers/static-dom.mjs';
 import {renderLocaleHtml} from './sync-site-locales.mjs';
-import {normalizeReviewedHomeAcquisitionSource,normalizeReviewedRoommateEditorialSource} from '../tests/helpers/reviewed-language-copy.mjs';
+import {normalizeReviewedScreensSource,normalizeReviewedHomeAcquisitionSource,normalizeReviewedRoommateEditorialSource} from '../tests/helpers/reviewed-language-copy.mjs';
 
 const base = 'f051d9e90efba8a06c9713b3269d25de7452ae29';
 const old = file => execFileSync('git', ['show', base + ':' + file], {encoding: 'utf8'});
-const read = file => readFileSync(new URL('../' + file, import.meta.url), 'utf8');
+const read = file => normalizeReviewedScreensSource(readFileSync(new URL('../' + file, import.meta.url), 'utf8'), file);
 const rawCurrent = read('index.html');
 const previous = old('index.html'), current = normalizeReviewedHomeAcquisitionSource(rawCurrent,'index.html');
 const stripTemplates = html => html.replace(/<template\b[^>]*>[\s\S]*?<\/template>/g, '');
