@@ -84,6 +84,8 @@ const APP_STORE_CPP_BY_PPID = {
 };
 
 const PAGE_METADATA = {
+  "/solutions/debt-payoff-planner/": { page_type: "solution", cluster: "long_term_interest_balances", app_store_cpp: "default" },
+  "/tools/debt-payoff-calculator/": { page_type: "tool", cluster: "long_term_interest_balances", app_store_cpp: "default" },
   "/": { page_type: "hub", cluster: "multi_cluster", app_store_cpp: "default" },
   "/index.html": { page_type: "hub", cluster: "multi_cluster", app_store_cpp: "default" },
   "/find/": { page_type: "hub", cluster: "multi_cluster", app_store_cpp: "default" },

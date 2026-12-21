@@ -1,0 +1,280 @@
+body.payoff-page {
+  overflow-x: clip;
+  background: #f4f6f8;
+  --payoff-text: #212931;
+  --payoff-heading: #18212b;
+  --payoff-border: rgba(15, 23, 42, 0.08);
+  --payoff-focus: rgba(53, 84, 40, 0.32);
+}
+
+body.payoff-page #header {
+  display: none !important;
+}
+
+body.payoff-page #wrapper {
+  overflow: visible;
+}
+
+body.payoff-page #wrapper > .bg {
+  display: none !important;
+}
+
+body.payoff-page #wrapper.fade-in:before {
+  background: #f4f6f8;
+}
+
+body.payoff-page #nav,
+body.payoff-page #main,
+body.payoff-page #copyright {
+  width: 100% !important;
+  max-width: none !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+}
+
+body.payoff-page #nav {
+  margin-top: 0 !important;
+  padding: 0 clamp(1rem, 3.5vw, 3rem);
+  background: rgba(30, 37, 45, 0.9);
+  backdrop-filter: blur(10px);
+}
+
+body.payoff-page #main {
+  background:
+    radial-gradient(circle at top left, rgba(175, 230, 126, 0.16), transparent 30%),
+    linear-gradient(180deg, #fbfdff 0%, #f4f6f8 76%);
+  padding: clamp(1rem, 2.25vw, 1.85rem) clamp(1rem, 3.5vw, 3rem) 0;
+}
+
+body.payoff-page #main > * {
+  width: 100% !important;
+  max-width: none !important;
+  padding: 0 !important;
+  border-top: 0 !important;
+}
+
+body.payoff-page article.post.featured {
+  width: min(1240px, calc(100% - 2rem));
+  margin: 0 auto;
+  padding: clamp(1.85rem, 4vw, 3.75rem) clamp(0.65rem, 1.2vw, 1.25rem) 4rem;
+  color: var(--payoff-text);
+  text-align: left !important;
+}
+
+body.payoff-page article.post.featured h1,
+body.payoff-page article.post.featured h2,
+body.payoff-page article.post.featured h3 {
+  color: var(--payoff-heading);
+  letter-spacing: -0.02em;
+  text-transform: none;
+  text-wrap: balance;
+}
+
+body.payoff-page article.post.featured h1 {
+  margin: 0;
+  font-size: clamp(2.25rem, 4vw, 4rem);
+  font-weight: 900;
+  line-height: 1.04;
+}
+
+body.payoff-page article.post.featured h2 {
+  margin: 0 0 0.95rem;
+  font-size: clamp(1.65rem, 1.28rem + 1.15vw, 2.35rem);
+  font-weight: 900;
+  line-height: 1.15;
+}
+
+body.payoff-page article.post.featured h3 {
+  margin: 0 0 0.6rem;
+  font-size: clamp(1.08rem, 0.98rem + 0.45vw, 1.3rem);
+  font-weight: 900;
+  line-height: 1.3;
+}
+
+body.payoff-page article.post.featured p,
+body.payoff-page article.post.featured li,
+body.payoff-page article.post.featured td,
+body.payoff-page article.post.featured th,
+body.payoff-page article.post.featured dt,
+body.payoff-page article.post.featured dd {
+  color: rgba(33, 41, 49, 0.88);
+  font-size: clamp(0.98rem, 0.95rem + 0.16vw, 1.08rem);
+  line-height: 1.7;
+  text-align: left;
+}
+
+body.payoff-page article.post.featured a {
+  border-bottom: 0;
+}
+
+body.payoff-page a:focus-visible,
+body.payoff-page button:focus-visible,
+body.payoff-page summary:focus-visible,
+body.payoff-page pre:focus-visible {
+  outline: 3px solid rgba(53, 84, 40, 0.32);
+  outline-offset: 3px;
+}
+
+body.payoff-page .lt-breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.42rem;
+  margin: 0 0 1.65rem;
+  color: rgba(24, 33, 43, 0.62);
+  font-size: 0.92rem;
+  line-height: 1.5;
+}
+
+body.payoff-page .lt-breadcrumb a {
+  color: #355428;
+  font-weight: 700;
+}
+
+body.payoff-page .lt-breadcrumb [aria-current="page"] {
+  color: rgba(24, 33, 43, 0.78);
+  font-weight: 700;
+}
+
+.payoff-page #main [hidden] { display:none !important; }
+.payoff-page #main :is(.hero,.panel,.strategy) {
+  min-width:0;
+  padding:clamp(1.1rem, 3vw, 2.5rem);
+  border:1px solid rgba(15, 23, 42, 0.08);
+  border-radius:20px;
+  background:white;
+  box-shadow:0 14px 36px rgba(15, 23, 42, 0.08);
+}
+.payoff-page #main .hero {
+  border-radius:24px;
+  align-items:center;
+  background:linear-gradient(135deg, rgba(175, 230, 126, 0.22), rgba(255, 255, 255, 0.98) 48%, rgba(228, 238, 248, 0.92));
+  box-shadow:0 18px 42px rgba(15, 23, 42, 0.08);
+}
+.payoff-page #main :is(.panel,h1 + h2,#results,.action) { margin-top:1.5rem; }
+.payoff-page #main :is(p,li,details) { margin:0 0 .8rem; }
+.payoff-page #main .pair, .payoff-page #main .app {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:clamp(1rem,3vw,2.5rem);
+}
+.payoff-page #main .app { grid-template-columns:1.3fr 1fr; align-items:center; }
+.payoff-page #main .label {
+  font:700 .88rem/1.5 "Source Sans Pro",sans-serif;
+  text-transform:uppercase;
+  letter-spacing:.08em;
+}
+.payoff-page #main :is(.interest,.strategy h3) {
+  display:block;
+  font:900 clamp(1.45rem,2.4vw,2rem)/1.2 "Source Sans Pro",sans-serif;
+  color:#234f2c;
+  overflow-wrap:anywhere;
+}
+.payoff-page #main :is(button,.action) {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  padding:.6rem 1.1rem;
+  min-height:44px;
+  height:auto;
+  border-radius:14px;
+  background:white;
+  color:#18212b !important;
+  text-transform:none;
+  letter-spacing:0;
+  font:900 1.1rem/1.3 "Source Sans Pro",sans-serif;
+  white-space:normal;
+}
+.payoff-page #main :is(.action,button[aria-pressed=true]) {background:#afe67e;}
+.payoff-page #main :is(.action,button):hover {background:#bcf18c;}
+.payoff-page #choices {display:flex; gap:.5rem; margin:1rem 0;}
+.payoff-page #main #choices button {flex:1; padding:.5rem; max-width:9rem;}
+.payoff-page #main .payments div {
+  display:flex;
+  justify-content:space-between;
+  gap:.4rem;
+  flex-wrap:wrap;
+  margin-bottom:1rem;
+  padding-bottom:.4rem;
+  background:linear-gradient(90deg,#4d852f var(--share),#e7ece4 var(--share)) bottom/100% 6px no-repeat;
+}
+.payoff-page #main .strategy + .strategy .payments div {
+  background-image:linear-gradient(90deg,#356890 var(--share),#e3ecf4 var(--share));
+}
+.payoff-page #main .summary { margin:1.2rem 0; padding:1rem; background:#ecf8df; border-radius:14px; font-weight:bold; }
+.payoff-page #main summary {cursor:pointer; font-weight:bold;}
+.payoff-page #main p a {text-decoration:underline; color:#315828;}
+.payoff-page #main figure {margin:0; text-align:center;}
+.payoff-page #main .phone {
+  display:block;
+  box-sizing:border-box;
+  width:min(100%,320px);
+  margin:auto;
+  padding:6px;
+  border:1px solid rgba(15,23,42,.78);
+  border-radius:25px;
+  background:#17212c;
+  box-shadow:0 18px 38px rgba(15, 23, 42, 0.1);
+}
+.payoff-page #main .phone img {display:block;width:100%;height:auto;border-radius:18px;}
+.payoff-page #main figcaption {font-size:.85rem;margin-top:1rem;}
+.payoff-page #main .lt-appStoreBtn img {width:156px;height:auto;}
+@media(max-width:780px) {
+  .payoff-page #main :is(.pair,.app) { grid-template-columns:minmax(0,1fr); }
+  .payoff-page #main .hero {border-radius:20px;}
+  body.payoff-page #main article.post.featured {padding:1rem 0;}
+}
+.payoff-page #main a.lt-appStoreBtn {
+  display:inline-block !important;
+  width:156px !important;
+  min-width:0 !important;
+  max-width:100%;
+  height:auto !important;
+  line-height:0;
+  padding:0 !important;
+  background:transparent !important;
+  box-shadow:none !important;
+}
+.payoff-page #main a.lt-appStoreBtn[hidden] { display:none !important; }
+.payoff-page #main .hero-links,.payoff-page #main .controls {
+  display:flex;flex-wrap:wrap;align-items:center;gap:1rem;margin:1rem 0;
+}
+.payoff-page #main .hero-links a {font-weight:bold;text-decoration:underline;}
+.payoff-page #main .hero .phone {aspect-ratio:320 / 570;overflow:hidden;}
+.payoff-page #main .strategy {padding:1.3rem;}
+.payoff-page #main .strategy p {margin-bottom:.25rem;}
+.payoff-page #main .payments div {margin-bottom:.5rem;}
+.payoff-page #main .controls .action {margin-top:0;}
+.payoff-page #main #calculator label {font-size:1rem;text-transform:none;letter-spacing:0;margin:0;}
+.payoff-page #calculator input {width:100%;min-width:0;background:white;border-radius:10px;color:#18212b;}
+.payoff-page #calculator #budget {max-width:20rem;}
+.payoff-page #main #loans fieldset {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.7rem;min-width:0;margin:0 0 .6rem;}
+.payoff-page #main #loans legend {font-weight:bold;}
+.payoff-page #main #error {color:#932d21;background:white;padding:1rem;}
+.payoff-page #calculator [aria-invalid=true] {border:2px solid #932d21;}
+@media(max-width:780px) {
+  .payoff-page #main .strategy {padding:1rem;}
+  .payoff-page #main .strategy p {line-height:1.4;}
+  .payoff-page #main #loans fieldset {gap:.4rem;}
+  .payoff-page #main #loans input {padding:0 .35rem;}
+  .payoff-page #main .controls {gap:.5rem;}
+  .payoff-page #main .controls button {padding:.55rem .75rem;}
+}
+.payoff-page #comparison {scroll-margin-top:3rem;}
+.payoff-page #main #calculator input {font-size:16px;}
+.payoff-page #main .controls button:not(.action) {
+  box-shadow:none;
+  border:0;
+  text-decoration:underline;
+  background:transparent;
+  padding:.25rem;
+  font-size:1rem;
+}
+.payoff-page #main .controls {margin:.4rem 0;}
+.payoff-page #main #calculator .controls .action {box-shadow:none;}
+@media(max-width:600px) {
+  .payoff-page #main .controls:has(.action) {justify-content:space-evenly;gap:0;}
+  .payoff-page #main .controls .action {width:100%;margin-top:.45rem;}
+  .payoff-page #main #loans label {font-size:.9rem;}
+}
+.payoff-page #main fieldset #error {grid-column:1 / -1;}
