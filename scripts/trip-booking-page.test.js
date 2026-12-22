@@ -14,7 +14,7 @@ assert(html.includes("<title>Should Friends Pay You Back Before a Group Trip? A 
 assert(html.includes('content="Decide which hotel, Airbnb, ticket, and deposit costs friends should repay before travel, what can wait, and how to set a clear deadline, refund rule, and message."'), "exact meta description");
 assert(html.includes('<link rel="canonical" href="https://you-owe-me.com/blog/when-to-collect-money-before-a-group-trip/"'), "exact canonical");
 assert.strictEqual((html.match(/<h1\b/g) || []).length, 1, "exactly one H1");
-assert(html.includes("<h1 id=\"hero-title\">When to Collect Hotel and Booking Money Before a Group Trip</h1>"), "exact H1");
+assert(html.includes("<h1 id=\"hero-title\">When to Collect Hotel and Booking Money <em>Before a Group Trip</em></h1>"), "exact H1");
 assert(!/lt-appStoreBtn[\s\S]{0,1500}tbp-hero/.test(html), "no App Store CTA before hero");
 assert(html.indexOf("When You Owe Me becomes useful") > html.indexOf("Choose the right tool for what happens next"), "product bridge appears after tool choice");
 assert(html.indexOf("apps.apple.com") > html.indexOf("When You Owe Me becomes useful"), "App Store CTA appears only in late product section");
