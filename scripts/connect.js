@@ -8,23 +8,21 @@
 
   if (!invitationPanel || !missingPanel || !copyButton || !copyStatus) return;
 
-  const location = window.location;
-  const isCanonicalInvitation =
-    location.protocol === "https:" &&
-    location.hostname.toLowerCase() === "you-owe-me.com" &&
-    location.port === "" &&
-    location.username === "" &&
-    location.password === "" &&
-    (location.pathname === "/connect" || location.pathname === "/connect/") &&
-    location.search === "" &&
-    /^#t=[A-Za-z0-9_-]{43}$/.test(location.hash);
+  // Location has no username/password fields. Match the serialized URL as a whole.
+  // 32 bytes leave four data bits in the last unpadded base64url character.
+  const hasCanonicalInvitation = function () {
+    return /^https:\/\/you-owe-me\.com\/connect\/?#t=[A-Za-z0-9_-]{42}[AEIMQUYcgkosw048]$/.test(
+      window.location.href
+    );
+  };
+  let copyListenerInstalled = false;
 
-  invitationPanel.hidden = !isCanonicalInvitation;
-  missingPanel.hidden = isCanonicalInvitation;
+  const copyInvitation = async function () {
+    if (!hasCanonicalInvitation()) {
+      renderInvitationState();
+      return;
+    }
 
-  if (!isCanonicalInvitation) return;
-
-  copyButton.addEventListener("click", async function () {
     copyButton.disabled = true;
     copyButton.textContent = "Copying…";
     let invitationURL = window.location.href;
@@ -33,7 +31,6 @@
       if (!navigator.clipboard || typeof navigator.clipboard.writeText !== "function") {
         throw new Error("Clipboard API unavailable");
       }
-
       await navigator.clipboard.writeText(invitationURL);
       copyStatus.textContent = "Invitation link copied. Share it only with the person you intend to invite.";
     } catch (_error) {
@@ -43,5 +40,20 @@
       copyButton.textContent = "Copy Invitation Link";
       copyButton.disabled = false;
     }
-  });
+  };
+
+  function renderInvitationState() {
+    const isCanonicalInvitation = hasCanonicalInvitation();
+    invitationPanel.hidden = !isCanonicalInvitation;
+    missingPanel.hidden = isCanonicalInvitation;
+
+    if (isCanonicalInvitation && !copyListenerInstalled) {
+      copyButton.addEventListener("click", copyInvitation);
+      copyListenerInstalled = true;
+    }
+  }
+
+  renderInvitationState();
+  window.addEventListener("hashchange", renderInvitationState);
+  window.addEventListener("pageshow", renderInvitationState);
 })();

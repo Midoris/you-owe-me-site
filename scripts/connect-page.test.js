@@ -30,8 +30,6 @@ function browserLocation(rawURL) {
     protocol: url.protocol,
     hostname: url.hostname,
     port: url.port,
-    username: url.username,
-    password: url.password,
     pathname: url.pathname,
     search: url.search,
     hash: url.hash,
@@ -57,8 +55,10 @@ function runConnectPage(rawURL, writeText) {
     },
   };
 
+  const handlers = new Map();
+  const location = browserLocation(rawURL);
   const context = {
-    window: { location: browserLocation(rawURL) },
+    window: { location, addEventListener(type, listener) { handlers.set(type, listener); } },
     document: {
       getElementById(id) {
         return elements[id] || null;
@@ -90,7 +90,7 @@ function runConnectPage(rawURL, writeText) {
   };
 
   vm.runInNewContext(connectJS, context, { filename: "scripts/connect.js" });
-  return { elements, clipboardWrites, networkCalls, logCalls };
+  return { elements, clipboardWrites, networkCalls, logCalls, location, handlers };
 }
 
 test("connect page has static privacy, security, and accessibility protections", () => {
@@ -200,9 +200,11 @@ test("a canonical fragment invitation is never rendered, logged, or networked an
 });
 
 test("missing, misplaced, malformed, and noncanonical invitations show only the missing state", () => {
-  const opaqueValue = "B".repeat(43);
+  const opaqueValue = "B".repeat(42) + "E";
   const rejectedURLs = [
     "https://you-owe-me.com/connect/",
+    "https://you-owe-me.com/connect/#t=" + "B".repeat(43),
+    `https://you-owe-me.com/connect/?#t=${opaqueValue}`,
     `https://you-owe-me.com/connect/?t=${opaqueValue}`,
     "https://you-owe-me.com/connect/#t=short",
     `https://you-owe-me.com/connect/#t=${opaqueValue}&t=${opaqueValue}`,
@@ -225,8 +227,33 @@ test("missing, misplaced, malformed, and noncanonical invitations show only the 
   }
 });
 
+test("accepts iOS link endings with or without the trailing slash, including after navigation", async () => {
+  const base = "https://you-owe-me.com/connect";
+  const page = runConnectPage(base);
+  const ready = page.elements["invitation-ready"];
+  const button = page.elements["copy-invitation"];
+  const bytes = Buffer.alloc(32);
+  for (let i = 0; i < 16; i++) {
+    bytes[31] = i;
+    page.location.href = base + (i % 2 ? "/" : "") + "#t=" + bytes.toString("base64url");
+    page.handlers.get("hashchange")();
+    assert.equal(ready.hidden, false);
+    await button.listener("click")();
+    assert.equal(page.clipboardWrites.at(-1), page.location.href);
+  }
+  page.location.href = base + "/#t=broken";
+  await button.listener("click")();
+  assert.equal(ready.hidden, true);
+  assert.equal(page.clipboardWrites.length, 16);
+  page.location.href = base + "/#t=" + bytes.toString("base64url");
+  page.handlers.get("pageshow")();
+  assert.equal(ready.hidden, false);
+  assert.deepEqual(page.networkCalls, []);
+  assert.deepEqual(page.logCalls, []);
+});
+
 test("clipboard failure gives recovery guidance without exposing the invitation", async () => {
-  const opaqueValue = "C".repeat(43);
+  const opaqueValue = "C".repeat(42) + "0";
   const invitationURL = `https://you-owe-me.com/connect/#t=${opaqueValue}`;
   const page = runConnectPage(invitationURL, async () => {
     throw new Error("Denied");
@@ -272,8 +299,8 @@ test("both privacy pages disclose the same Balance Sync lifecycle and data bound
     assert.match(policy, pattern, `privacy policy missing ${pattern}`);
   }
 
-  assert.match(overview, /Updated <time datetime="2026-10-18">October 18, 2026<\/time>/);
-  assert.match(policy, /Last updated: August 11, 2026/);
-  assert.match(overview, /"dateModified": "2026-10-18"/);
-  assert.match(policy, /"dateModified": "2026-08-11"/);
+  assert.match(overview, /Updated <time datetime="2026-12-15">December 15, 2026<\/time>/);
+  assert.match(policy, /Last updated: December 15, 2026/);
+  assert.match(overview, /"dateModified": "2026-12-15"/);
+  assert.match(policy, /"dateModified": "2026-12-15"/);
 });
