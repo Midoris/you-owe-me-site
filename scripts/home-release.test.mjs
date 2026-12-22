@@ -6,7 +6,7 @@ import { renderLocaleHtml } from './sync-site-locales.mjs'
 import { completedCounterparts, localeOrigin } from '../content/site-locales.mjs'
 
 const pages = completedCounterparts('/')
-const released = ['en', 'es', 'de', 'ar', 'fr']
+const released = ['en', 'es', 'de', 'ar', 'fr', 'ja']
 const file = name => new URL('..' + name, import.meta.url)
 
 for (const { code, route } of pages.filter(p => released.includes(p.code))) {
