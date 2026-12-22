@@ -28,7 +28,10 @@ export function renderLocaleHtml(html, englishRoute, lang, locales = siteLocales
   html = html.replace(/\s*<!-- locale-switch:start -->[\s\S]*?<!-- locale-switch:end -->/g, "");
   const switchLinks = counterparts.map(({ code, route }) => `<a href="${route}" lang="${code}"${code === "ar" ? ' dir="rtl"' : lang === "ar" ? ' dir="ltr"' : ""} hreflang="${code}"${lang === code ? ' aria-current="page"' : ""}>${locales.find(locale => locale.code === code).label}</a>`).join('<span aria-hidden="true"> · </span>');
   const switcher = `\n        <!-- locale-switch:start -->\n        <li class="site-language-switch" aria-label="${esc(locale.shared.languageLabel)}">${switchLinks}</li>\n        <!-- locale-switch:end -->`;
-  html = html.replace(/(<div id="copyright">\s*<ul>)/, "$1" + switcher);
+  const productHome = englishRoute === "/" && html.includes('class="links langs"');
+  html = productHome
+    ? html.replace('<ul class="links langs">', match => match + switcher)
+    : html.replace(/(<div id="copyright">\s*<ul>)/, "$1" + switcher);
   // Shared correctness fixes also need fresh URLs in the English sources.
   // Preserve authored relative/absolute paths; only the cache query is owned.
   const assets = lang === "en" ? Object.keys(sharedAssetVersions) : locale.versionedAssets;
@@ -87,6 +90,10 @@ export function renderLocaleHtml(html, englishRoute, lang, locales = siteLocales
       : lang === "pt" && ["/pt/blog/como-cobrar-um-amigo-com-educacao/", "/pt/blog/como-pedir-dinheiro-emprestado-a-um-amigo/", "/pt/ferramentas/planilha-despesas-casa-compartilhada/"].includes(route)
       ? `<details class="site-portuguese-disclosure"><summary>${esc(locale.shared.sectionLabel)}</summary>${sectionNav}</details>`
       : sectionNav;
+  if (productHome) {
+    // Keep the reviewed language index with the other guides, outside the example.
+    return html.replace("<!-- home-guides -->", match => match + `\n          <!-- ${marker}-section:start -->\n          ${sectionContent}\n          <!-- ${marker}-section:end -->`);
+  }
   html = html.replace(/(<article\b[^>]*>)/, `$1\n          <!-- ${marker}-section:start -->\n          ${sectionContent}\n          <!-- ${marker}-section:end -->`);
   return html;
 }

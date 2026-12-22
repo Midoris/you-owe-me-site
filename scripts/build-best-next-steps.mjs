@@ -25,7 +25,7 @@ function htmlPathFromPage(filePath, targetPath) {
 }
 
 function ensureStylesheet(html, filePath) {
-  if (html.includes("styles/best-next-step.css")) return html;
+  if (html.includes("styles/best-next-step.css") || html.includes('href="/styles/home.css"')) return html;
 
   const stylesheetPath = path.join(rootDir, "styles", "best-next-step.css");
   const href = htmlPathFromPage(filePath, stylesheetPath);

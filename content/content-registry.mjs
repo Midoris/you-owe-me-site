@@ -871,7 +871,7 @@ export const contentRegistry = [
     relatedSolutions: ["/solutions/app-to-track-money-owed/", "/solutions/shared-expense-tracker/", "/solutions/personal-loan-repayment-tracker/", "/solutions/family-reimbursement-tracker/"],
     appStoreCpp: "general",
     tags: ["app", "overview", "money-between-people", "running-balance", "loan-records", "repayment-plans", "balance-sync", "live-links", "thirteen-languages", "debt-payoff", "app-localization"],
-    updated: "2026-12-15",
+    updated: "2026-12-22",
     status: "live",
     priority: "core",
     primaryCta: "Download You Owe Me",
@@ -882,12 +882,12 @@ export const contentRegistry = [
       placement: "after-definition",
       template: "custom",
       eyebrow: "Find your situation",
-      heading: "See how it fits your situation",
+      heading: "What are you tracking?",
       intro: "Start with the record you need to keep.",
       steps: [
         {
           label: "Money owed",
-          title: "Someone owes me money",
+          title: "Money someone owes me",
           description: "Keep the amount, repayments and remaining balance together.",
           href: "/solutions/app-to-track-money-owed/",
           type: "solution",
@@ -897,7 +897,7 @@ export const contentRegistry = [
         },
         {
           label: "Personal loans",
-          title: "A loan is being repaid",
+          title: "A personal loan",
           description: "Keep one loan’s payments, balance and repayment plan together.",
           href: "/solutions/personal-loan-repayment-tracker/",
           type: "solution",
@@ -907,7 +907,7 @@ export const contentRegistry = [
         },
         {
           label: "Family costs",
-          title: "I pay costs for family",
+          title: "Bills I pay for family",
           description: "Keep purchases, bills and reimbursements clear with each person.",
           href: "/solutions/family-reimbursement-tracker/",
           type: "solution",
