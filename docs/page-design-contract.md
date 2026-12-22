@@ -87,3 +87,23 @@ node scripts/audit-page-design.mjs /page-route/
 ```
 
 The audit checks the page-specific CSS for shell rules, canonical gradients, canonical CTA/card tokens, and common legacy color drift.
+
+## Opt-in reading and tool layout
+
+Pages with both the first page class `reader-page` and a direct link to
+`/styles/reader.css` follow the approved home and inner-page prototypes.
+The audit selects this contract only for that pair. Other routes keep the
+original checks. Keep any layout extensions in a linked `reader-*.css` file.
+
+Use a white canvas, a mint radial wash, Manrope headings (#121e1b), DM Sans
+copy (#485954 for secondary text), #287258 accents and focus outlines, and
+white labels on #103e32 primary actions (#1b5945 on hover). The wide hero
+and full-width navigation frame a narrower reading column and adjacent
+contents list. Tool forms use the wider column for data entry. Keep dates
+in their original time elements after the article, before onward navigation.
+Retain generated next-step markers. Their layout is included in reader.css.
+
+Keep essential content in HTML. Use the shared menu, progress and outline
+script at the end of the body. Mark looping scenes with `data-motion` so
+offscreen movement pauses. Disable motion for reduced-motion preferences.
+Test at 320, 390, 834 and 1440 pixels and with scripting disabled.

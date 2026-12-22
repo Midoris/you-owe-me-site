@@ -34,6 +34,24 @@ const requiredTokens = [
   ["standard focus outline", "rgba(53, 84, 40, 0.32)"],
 ];
 
+// The opt-in reading shell has its own palette and typography. Keep the
+// original contract for all other pages, including direct CSS audits.
+const readerTokens = [
+  ["white canvas", "body.reader-page #main{background:#fff}"],
+  ["mint wash", "radial-gradient(ellipse at 77% 64%,#ccf4e4,transparent 50%)"],
+  ["heading color", "--ink:#121e1b"],
+  ["secondary text", "--sub:#485954"],
+  ["inline accent", "--green:#287258"],
+  ["primary CTA", "--hot:#103e32"],
+  ["primary CTA hover", "background:#1b5945"],
+  ["display type", "--display:Man,system-ui,sans-serif"],
+  ["body type", "DM,-apple-system,sans-serif"],
+  ["content border", "1px solid rgba(15, 23, 42, 0.08)"],
+  ["card shadow", "0 14px 36px rgba(15, 23, 42, 0.08)"],
+  ["focus ring", "outline:3px solid var(--green)"],
+  ["reduced motion", "@media(prefers-reduced-motion:reduce)"],
+];
+
 const forbiddenTokens = [
   ["legacy brown accent", /#6f4a25\b/i],
   ["legacy cream chip background", /#fff7ef\b/i],
@@ -153,7 +171,9 @@ function auditTarget(target) {
     errors.push("No local stylesheet links were found for this target.");
   }
 
-  for (const [label, token] of requiredTokens) {
+  const reader = target.bodyClass === "reader-page"
+    && target.auditCssFiles.includes(path.join(rootDir, "styles/reader.css"));
+  for (const [label, token] of reader ? readerTokens : requiredTokens) {
     if (!compactCss.includes(compact(token))) {
       errors.push(`Missing canonical ${label}: ${token}`);
     }
