@@ -715,7 +715,7 @@ export const polishPages = [
     "en": "/",
     "pl": "/pl/",
     "title": "Pożyczone pieniądze, wspólne wydatki i spłaty",
-    "updated": "2026-11-06",
+    "updated": "2026-12-22",
     "complete": true,
     "registry": {
       "primaryAudience": "Osoby, które chcą zapisywać pożyczone pieniądze, wydatki opłacone za innych i kwoty do zwrotu.",
