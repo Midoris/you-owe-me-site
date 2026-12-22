@@ -3,7 +3,7 @@
   <head>
     <title>Compare Ways to Track Money Owed, Shared Expenses, and Repayments | You Owe Me</title>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="apple-itunes-app" content="app-id=1147058670, affiliate-data=pt=117888502&amp;ct=website_smart_banner" />
     <meta name="robots" content="index, follow" />
 
@@ -145,38 +145,40 @@
     }
     </script>
 
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="/assets/css/fontawesome-all.min.css" />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Merriweather:300,700,300italic,700italic%7CSource+Sans+Pro:900&amp;display=swap" />
-    <link rel="stylesheet" href="../assets/css/main.css" />
-    <noscript><link rel="stylesheet" href="../assets/css/noscript.css" /></noscript>
-    <link rel="stylesheet" href="../styles/site-nav.css" />
+
+
+    <noscript></noscript>
+
     <link rel="stylesheet" href="../styles/solutions.css" />
     <link rel="stylesheet" href="../styles/compare.css" />
     <link rel="stylesheet" href="../styles/best-next-step.css" />
     <link rel="stylesheet" href="/styles/app-language-support.css" />
-  </head>
+    <link rel="preload" href="/assets/home/manrope.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/assets/home/dm-sans.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/styles/reader.css" />
+    <link rel="stylesheet" href="/styles/reader-hubs.css">
+</head>
 
-  <body class="is-preload solutions-page solutions-index-page compare-page compare-index-page site-nav-page">
+  <body class="reader-page hub-page hub-compare solutions-page solutions-index-page compare-page compare-index-page site-nav-page">
     <div id="wrapper" class="fade-in">
       <header id="header">
         <a href="/" class="logo">You Owe Me</a>
       </header>
 
       <nav id="nav">
-        <ul class="links">
-          <li><a href="/">You Owe Me</a></li>
+        <a href="/" class="identity"><img src="/images/shared/brand/icon_3_0.png" alt="" width="36" height="36">You Owe Me</a><ul class="links" id="navigation">
+
           <li><a href="/solutions/">Solutions</a></li>
           <li><a href="/features/">Features</a></li>
           <li><a href="/reviews/">Reviews</a></li>
           <li><a href="/tools/">Tools</a></li>
-          <li class="active"><a href="/compare/">Compare</a></li>
+          <li class="active"><a href="/compare/" aria-current="page">Compare</a></li>
           <li><a href="/blog/">Blog</a></li>
         </ul>
-      </nav>
+      <div class="navend"><a class="get" href="https://apps.apple.com/us/app/loan-tracker-you-owe-me/id1147058670?pt=117888502&amp;ct=website_cta&amp;mt=8" data-cta-location="navigation">Get the app <svg class="sym next" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"></path></svg></a><button class="menu" type="button" aria-controls="navigation" aria-label="Open menu" aria-expanded="false"><svg class="sym menu" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24"><path d="M3 8h18M3 16h18"></path></svg><svg class="sym close" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"></path></svg></button></div></nav>
 
-      <div id="main">
+      <div class="read-progress" aria-hidden="true"></div><div id="main" role="main">
         <article class="post featured">
           <nav class="lt-breadcrumb" aria-label="Breadcrumb">
             <a href="../">Home</a>
@@ -189,48 +191,33 @@
               <div class="compare-hero-copy">
                 <p class="lt-eyebrow">Compare money-tracking methods</p>
                 <header class="major">
-                  <h1>Compare ways to track money owed, shared expenses, and repayments</h1>
+                  <h1>Compare ways to track money owed, <span class="hub-heading-accent">shared expenses, and repayments</span></h1>
                 </header>
                 <p class="lt-heroBody">
                   There is no single best way to track money between people. A spreadsheet can be perfect for a simple record. A calculator can solve one moment. Notes or chat history can work when the situation is tiny. You Owe Me helps when expenses, repayments, reminders, and conversations keep changing over time.
                 </p>
-                <p class="lt-heroSupport">
-                  Use these comparisons to choose the clearest setup for your situation before the balance turns into memory, screenshots, or an awkward follow-up.
-                </p>
-                <p class="lt-heroSupport">
-                  If your decision depends on sensitive records, optional cloud features, sharing, AI tools, exports, or App Lock, read <a href="/privacy-and-data/">Privacy and Data in You Owe Me</a>.
-                </p>
+
+
                 <div class="lt-ctaRow">
-                  <a href="/compare/best-way-to-track-ious-between-people/" class="lt-cardCta">Compare IOU tracking methods</a>
+                  <a href="/compare/best-way-to-track-ious-between-people/" class="lt-cardCta lt-primaryCta">Compare IOU tracking methods</a>
                   <a href="/tools/" class="lt-textCta">Browse tools</a>
                 </div>
-                <div class="compare-hero-chips" aria-label="Comparison categories">
+
+              </div>
+              <div class="hub-scene hub-scene--compare" data-motion aria-hidden="true"><div class="hub-orbit"></div><img class="hub-object " src="/assets/home/objects/coin.webp" alt="" width="256" height="256"><div class="hub-mini hub-mini--top"><span>One moment</span><strong>A calculation.</strong><div class="hub-equation">Share → Amount</div></div><div class="hub-mini hub-mini--bottom"><span>Over time</span><strong>A running record.</strong><div class="hub-equation">Expense → Repayment → Balance</div></div></div>
+            </div>
+          </section>
+<div class="hub-secondary-intro"><p class="lt-heroSupport">
+                  If your decision depends on sensitive records, optional cloud features, sharing, AI tools, exports, or App Lock, read <a href="/privacy-and-data/">Privacy and Data in You Owe Me</a>.
+                </p><p class="lt-heroSupport">
+                  Use these comparisons to choose the clearest setup for your situation before the balance turns into memory, screenshots, or an awkward follow-up.
+                </p><div class="compare-hero-chips" aria-label="Comparison categories">
                   <span>Spreadsheets</span>
                   <span>Notes &amp; chats</span>
                   <span>Calculators</span>
                   <span>Shared expense apps</span>
                   <span>Running balances</span>
-                </div>
-              </div>
-              <figure class="compare-hero-media">
-                <picture>
-                  <source
-                    srcset="/images/compare/compare-money-tracking-methods-hero-800.webp 800w, /images/compare/compare-money-tracking-methods-hero-1200.webp 1200w, /images/compare/compare-money-tracking-methods-hero-1600.webp 1600w"
-                    sizes="(max-width: 980px) calc(100vw - 3rem), 46vw"
-                    type="image/webp"
-                  />
-                  <img
-                    src="/images/compare/compare-money-tracking-methods-hero-1200.webp"
-                    alt="Comparison of a spreadsheet, receipts, and messages next to a clear running balance on a phone."
-                    width="1600"
-                    height="1024"
-                    loading="eager"
-                    fetchpriority="high"
-                  />
-                </picture>
-              </figure>
-            </div>
-          </section>
+                </div></div>
 
           <section class="lt-solutionsSection">
             <p class="lt-sectionEyebrow">Available comparisons</p>
@@ -588,14 +575,8 @@
 
     <script src="../scripts/sales.js?v=kohome20261106"></script>
     <script type="module" src="../scripts/analytics.js?v=komoney20261106"></script>
-    <script src="../assets/js/jquery.min.js"></script>
-    <script src="../assets/js/jquery.scrollex.min.js"></script>
-    <script src="../assets/js/jquery.scrolly.min.js"></script>
-    <script src="../assets/js/browser.min.js"></script>
-    <script src="../assets/js/breakpoints.min.js"></script>
-    <script src="../assets/js/util.js"></script>
-    <script src="../assets/js/main.js?v=kohome20261106"></script>
     <script src="/scripts/app-language-support.js?v=kohome20261106"></script>
   <script type="module" src="/scripts/loan-import.mjs"></script>
+<script src="/scripts/reader.js"></script>
 </body>
 </html>

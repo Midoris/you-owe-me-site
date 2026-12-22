@@ -248,13 +248,11 @@
     }
     </script>
 
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="/assets/css/fontawesome-all.min.css" />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Merriweather:300,700,300italic,700italic%7CSource+Sans+Pro:900&amp;display=swap" />
-    <link rel="stylesheet" href="../assets/css/main.css" />
-    <noscript><link rel="stylesheet" href="../assets/css/noscript.css" /></noscript>
-    <link rel="stylesheet" href="../styles/site-nav.css" />
+
+
+    <noscript></noscript>
+
     <link rel="stylesheet" href="../styles/solutions.css?v=features-base-1" />
     <link rel="stylesheet" href="../styles/features.css?v=features20261212-2" />
     <link rel="stylesheet" href="/styles/stats-feature.css?v=20261030-screens" />
@@ -264,9 +262,13 @@
     <link rel="stylesheet" href="/styles/anniversary-signals.css?v=anniversary-signals-1" />
     <script src="/scripts/stats-showcase.js?v=20261030" defer></script>
     <link rel="stylesheet" href="/styles/app-screens.css?v=20261215-1" />
-  </head>
+    <link rel="preload" href="/assets/home/manrope.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/assets/home/dm-sans.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/styles/reader.css" />
+    <link rel="stylesheet" href="/styles/reader-hubs.css">
+</head>
 
-  <body class="is-preload features-page solutions-page site-nav-page">
+  <body class="reader-page hub-page hub-features features-page solutions-page site-nav-page">
     <a href="#main" class="features-skip-link">Skip to content</a>
     <div id="wrapper" class="fade-in">
       <header id="header">
@@ -274,8 +276,8 @@
       </header>
 
       <nav id="nav" aria-label="Main navigation">
-        <ul class="links">
-          <li><a href="/">You Owe Me</a></li>
+        <a href="/" class="identity"><img src="/images/shared/brand/icon_3_0.png" alt="" width="36" height="36">You Owe Me</a><ul class="links" id="navigation">
+
           <li><a href="/solutions/">Solutions</a></li>
           <li class="active"><a href="/features/" aria-current="page">Features</a></li>
           <li><a href="/reviews/">Reviews</a></li>
@@ -283,9 +285,9 @@
           <li><a href="/compare/">Compare</a></li>
           <li><a href="/blog/">Blog</a></li>
         </ul>
-      </nav>
+      <div class="navend"><a class="get" href="https://apps.apple.com/us/app/loan-tracker-you-owe-me/id1147058670?pt=117888502&amp;ct=website_cta&amp;mt=8" data-cta-location="navigation">Get the app <svg class="sym next" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"></path></svg></a><button class="menu" type="button" aria-controls="navigation" aria-label="Open menu" aria-expanded="false"><svg class="sym menu" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24"><path d="M3 8h18M3 16h18"></path></svg><svg class="sym close" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"></path></svg></button></div></nav>
 
-      <main id="main">
+      <div class="read-progress" aria-hidden="true"></div><main id="main">
         <article class="post featured">
           <nav class="lt-breadcrumb" aria-label="Breadcrumb">
             <a href="../">Home</a>
@@ -293,11 +295,11 @@
             <span>Features</span>
           </nav>
 
-          <section class="lt-solutionsHero features-hero">
+          <section class="lt-solutionsHero features-hero"><div class="hub-scene hub-scene--features" data-motion aria-hidden="true"><div class="hub-orbit"></div><div class="hub-real-screen"><img src="/images/shared/screens-734/en/guide/running-balance.webp" alt="" width="828" height="1799"></div><img class="hub-object " src="/assets/home/objects/coin.webp" alt="" width="256" height="256"><div class="hub-mini hub-mini--bottom"><span>One person. One history.</span><strong>A clear balance.</strong></div></div>
             <div>
               <p class="lt-eyebrow">For iPhone and iPad</p>
               <header class="major">
-                <h1>You Owe Me App Features</h1>
+                <h1>You Owe Me <span class="hub-heading-accent">App Features</span></h1>
               </header>
               <p class="lt-heroBody">
                 Track what you owe and what others owe you. Log a partial payment, see what’s left and set a reminder for the rest. You can keep your own records offline without an account.
@@ -318,24 +320,25 @@
                 <a href="/solutions/" class="lt-textCta">Browse solutions</a>
               </div>
 
-              <div class="features-plan-options">
+
+
+
+
+            </div>
+
+
+          </section>
+<div class="hub-secondary-intro"><div class="features-plan-options">
                 <details class="features-free">
                   <summary>What’s free?</summary>
                   <p>The standard free version lets you track up to 3 people and 30 entries, with up to 2 active loans and 1 active repayment plan. Bonuses and past purchases can change your limits.</p>
                   <p>Voice to Entry has separate limits and needs internet access. Spaces is a separate one-time purchase. Check the app for your current limits and local prices.</p>
                 </details>
-              </div>
-              <nav class="features-task-jumps" aria-label="Find a feature by task">
+              </div><nav class="features-task-jumps" aria-label="Find a feature by task">
                 <a href="#balance-records-title">Balances &amp; history</a><a href="#voice-to-entry">Voice or text entry</a><a href="#shared-costs-title">Split shared costs</a><a href="#loan-records">Track a loan</a><a href="#spaces">Spaces</a><a href="#stats">Stats</a><a href="#communication-sharing-title">Reminders &amp; messages</a><a href="#participation-title">Sharing options</a><a href="#formal-records-title">PDF statements</a><a href="#convenience-privacy-title">Privacy &amp; offline</a><a href="#loan-history-import">Import a loan</a><a href="#features-tour-title">App screenshots</a>
-              </nav>
-
-
-            </div>
-
-              <section class="iphone-handoff features-main-handoff" data-iphone-handoff data-iphone-handoff-mode="visible" data-cta-location="features_hero" data-iphone-handoff-replaces="features-primary-download" aria-label="Get You Owe Me on iPhone" hidden>
+              </nav><section class="iphone-handoff features-main-handoff" data-iphone-handoff data-iphone-handoff-mode="visible" data-cta-location="features_hero" data-iphone-handoff-replaces="features-primary-download" aria-label="Get You Owe Me on iPhone" hidden>
                 <div class="iphone-handoff__visible-layout"><div class="iphone-handoff__visible-copy"><p class="iphone-handoff__instruction" data-iphone-handoff-instruction>Scan with your iPhone camera to open You Owe Me in the App Store.</p><a class="iphone-handoff__fallback" href="https://apps.apple.com/us/app/loan-tracker-you-owe-me/id1147058670?pt=117888502&amp;ct=website_cta&amp;mt=8" data-cta-location="features_hero">View app details on the App Store</a></div><img class="iphone-handoff__qr" data-iphone-handoff-qr src="/images/shared/iphone-handoff/home.png" width="408" height="408" alt="QR code to open You Owe Me on the App Store." loading="eager" /></div>
-              </section>
-          </section>
+              </section></div>
 
           <section class="lt-solutionsSection features-section" aria-labelledby="balance-records-title">
             <h2 id="balance-records-title">Balance &amp; records</h2>
@@ -1724,14 +1727,8 @@
     <script src="../scripts/sales.js?v=kohome20261106"></script>
     <script src="/scripts/anniversary-announcement.js?v=kohome20261106"></script>
     <script type="module" src="../scripts/analytics.js?v=komoney20261106"></script>
-    <script src="../assets/js/jquery.min.js"></script>
-    <script src="../assets/js/jquery.scrollex.min.js"></script>
-    <script src="../assets/js/jquery.scrolly.min.js"></script>
-    <script src="../assets/js/browser.min.js"></script>
-    <script src="../assets/js/breakpoints.min.js"></script>
-    <script src="../assets/js/util.js"></script>
-    <script src="../assets/js/main.js?v=kohome20261106"></script>
     <script type="module" src="/scripts/iphone-handoff.mjs?v=iphone-handoff-phase-d-20260914-1"></script>
     <script src="/scripts/app-language-support.js?v=kohome20261106"></script>
-  </body>
+  <script src="/scripts/reader.js"></script>
+</body>
 </html>

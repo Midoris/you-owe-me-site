@@ -80,13 +80,11 @@
     }
     </script>
 
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="/assets/css/fontawesome-all.min.css" />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Merriweather:300,700,300italic,700italic%7CSource+Sans+Pro:900&amp;display=swap" />
-    <link rel="stylesheet" href="../assets/css/main.css" />
-    <noscript><link rel="stylesheet" href="../assets/css/noscript.css" /></noscript>
-    <link rel="stylesheet" href="../styles/site-nav.css" />
+
+
+    <noscript></noscript>
+
     <link rel="stylesheet" href="../styles/solutions.css?v=features-base-1" />
     <link rel="stylesheet" href="../styles/quick-start.css?v=editorial20261203-1" />
     <link rel="stylesheet" href="../styles/best-next-step.css" />
@@ -94,17 +92,21 @@
     <link rel="stylesheet" href="/styles/app-language-support.css" />
     <link rel="stylesheet" href="/styles/anniversary-signals.css?v=anniversary-signals-1" />
     <link rel="stylesheet" href="/styles/app-screens.css?v=20261215-1" />
-  </head>
+    <link rel="preload" href="/assets/home/manrope.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/assets/home/dm-sans.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/styles/reader.css" />
+    <link rel="stylesheet" href="/styles/reader-hubs.css">
+</head>
 
-  <body class="is-preload solutions-page quick-start-page site-nav-page">
+  <body class="reader-page hub-page hub-quick-start solutions-page quick-start-page site-nav-page">
     <div id="wrapper" class="fade-in">
       <header id="header">
         <a href="/" class="logo">You Owe Me</a>
       </header>
 
       <nav id="nav">
-        <ul class="links">
-          <li><a href="/">You Owe Me</a></li>
+        <a href="/" class="identity"><img src="/images/shared/brand/icon_3_0.png" alt="" width="36" height="36">You Owe Me</a><ul class="links" id="navigation">
+
           <li><a href="/solutions/">Solutions</a></li>
           <li><a href="/features/">Features</a></li>
           <li><a href="/reviews/">Reviews</a></li>
@@ -112,9 +114,9 @@
           <li><a href="/compare/">Compare</a></li>
           <li><a href="/blog/">Blog</a></li>
         </ul>
-      </nav>
+      <div class="navend"><a class="get" href="https://apps.apple.com/us/app/loan-tracker-you-owe-me/id1147058670?pt=117888502&amp;ct=website_cta&amp;mt=8" data-cta-location="navigation">Get the app <svg class="sym next" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"></path></svg></a><button class="menu" type="button" aria-controls="navigation" aria-label="Open menu" aria-expanded="false"><svg class="sym menu" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24"><path d="M3 8h18M3 16h18"></path></svg><svg class="sym close" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"></path></svg></button></div></nav>
 
-      <div id="main">
+      <div class="read-progress" aria-hidden="true"></div><div id="main" role="main">
         <article class="post featured">
           <nav class="qs-breadcrumb" aria-label="Breadcrumb">
             <a href="../">Home</a>
@@ -122,15 +124,16 @@
             <span>Quick Start Guide</span>
           </nav>
 
-          <section class="qs-hero" aria-labelledby="quick-start-title">
+          <section class="qs-hero" aria-labelledby="quick-start-title"><div class="hub-scene hub-scene--steps" data-motion aria-hidden="true"><div class="hub-orbit"></div><img class="hub-object " src="/assets/home/objects/coin.webp" alt="" width="256" height="256"><div class="hub-mini hub-mini--top"><span>01 / Record</span><strong>$60 <small>lent to Alex</small></strong></div><div class="hub-mini hub-mini--middle"><span>02 / Add a repayment</span><strong>− $20</strong></div><div class="hub-mini hub-mini--bottom"><span>03 / See what’s left</span><strong>$40 <small>still owed</small></strong></div></div>
             <div class="qs-hero-copy">
               <p class="qs-eyebrow">Quick start guide</p>
-              <header class="major"><h1 id="quick-start-title">Get started with You Owe Me</h1></header>
+              <header class="major"><h1 id="quick-start-title">Get started with <span class="hub-heading-accent">You Owe Me</span></h1></header>
               <p class="qs-hero-lead">Keep track of money between you and another person. Record what happened, add repayments as they arrive, and see who still owes what.</p>
               <div class="lt-ctaRow"><a href="#model-title" class="lt-button">See the first steps</a><a href="#final-title" class="lt-textCta">Get the iPhone app</a></div>
-              <nav class="qs-jumps" aria-label="Quick start topics"><a href="#voice-to-entry">Speak or type an entry</a><a href="#core-system-title">Choose a next step</a><a href="#modes-title">Tracking modes</a></nav>
+
             </div>
           </section>
+<div class="hub-secondary-intro"><nav class="qs-jumps" aria-label="Quick start topics"><a href="#voice-to-entry">Speak or type an entry</a><a href="#core-system-title">Choose a next step</a><a href="#modes-title">Tracking modes</a></nav></div>
 
           <section class="qs-section qs-model-section" aria-labelledby="model-title">
             <div class="qs-first-record">
@@ -170,7 +173,7 @@
                 id="quick-start-primary-download" data-iphone-handoff-replaceable
               >
                 <span class="sr-only">Download You Owe Me on the App Store</span>
-                <img src="https://tools.applemediaservices.com/api/badges/download-on-the-app-store/black/en-us?size=250x83" alt="Download You Owe Me on the App Store" width="250" height="83" />
+                <img src="/images/shared/app-store/download-on-the-app-store-black.svg" alt="Download You Owe Me on the App Store" width="120" height="40" />
               </a>
               <section class="iphone-handoff" data-iphone-handoff data-iphone-handoff-mode="visible" data-cta-location="quick_start_final" data-iphone-handoff-replaces="quick-start-primary-download" aria-label="Get You Owe Me on iPhone" hidden>
                 <div class="iphone-handoff__visible-layout"><div class="iphone-handoff__visible-copy"><p class="iphone-handoff__instruction" data-iphone-handoff-instruction>Scan with your iPhone camera to get You Owe Me.</p><a class="iphone-handoff__fallback" href="https://apps.apple.com/us/app/loan-tracker-you-owe-me/id1147058670?pt=117888502&amp;ct=website_cta&amp;mt=8" data-cta-location="quick_start_final">View app details on the App Store</a></div><img class="iphone-handoff__qr" data-iphone-handoff-qr src="/images/shared/iphone-handoff/home.png" width="408" height="408" alt="QR code to open You Owe Me on the App Store." loading="eager" /></div>
@@ -561,14 +564,8 @@
     <script src="../scripts/sales.js?v=kohome20261106"></script>
     <script src="/scripts/anniversary-announcement.js?v=kohome20261106"></script>
     <script type="module" src="../scripts/analytics.js?v=komoney20261106"></script>
-    <script src="../assets/js/jquery.min.js"></script>
-    <script src="../assets/js/jquery.scrollex.min.js"></script>
-    <script src="../assets/js/jquery.scrolly.min.js"></script>
-    <script src="../assets/js/browser.min.js"></script>
-    <script src="../assets/js/breakpoints.min.js"></script>
-    <script src="../assets/js/util.js"></script>
-    <script src="../assets/js/main.js?v=kohome20261106"></script>
     <script type="module" src="/scripts/iphone-handoff.mjs?v=iphone-handoff-phase-d-20260914-1"></script>
     <script src="/scripts/app-language-support.js?v=kohome20261106"></script>
-  </body>
+  <script src="/scripts/reader.js"></script>
+</body>
 </html>

@@ -139,63 +139,66 @@
 }
     </script>
 
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="/assets/css/fontawesome-all.min.css" />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Merriweather:300,700,300italic,700italic%7CSource+Sans+Pro:900&amp;display=swap" />
-    <link rel="stylesheet" href="../assets/css/main.css" />
-    <noscript><link rel="stylesheet" href="../assets/css/noscript.css" /></noscript>
-    <link rel="stylesheet" href="../styles/site-nav.css" />
+
+
+    <noscript></noscript>
+
     <link rel="stylesheet" href="../styles/solutions.css?v=hub-layout-2" />
     <link rel="stylesheet" href="../styles/best-next-step.css" />
     <link rel="stylesheet" href="/styles/app-language-support.css" />
     <link rel="stylesheet" href="/styles/iphone-handoff.css?v=iphone-handoff-phase-d-20260914-1" />
     <link rel="stylesheet" href="/styles/solutions-opening.css?v=solutionsopening20261213-1" />
-  </head>
+    <link rel="preload" href="/assets/home/manrope.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/assets/home/dm-sans.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/styles/reader.css" />
+    <link rel="stylesheet" href="/styles/reader-hubs.css">
+</head>
 
-  <body class="is-preload solutions-page solutions-index-page site-nav-page">
+  <body class="reader-page hub-page hub-solutions solutions-page solutions-index-page site-nav-page">
     <div id="wrapper" class="fade-in">
       <header id="header">
         <a href="/" class="logo">You Owe Me</a>
       </header>
 
       <nav id="nav">
-        <ul class="links">
-          <li><a href="/">You Owe Me</a></li>
-          <li class="active"><a href="/solutions/">Solutions</a></li>
+        <a href="/" class="identity"><img src="/images/shared/brand/icon_3_0.png" alt="" width="36" height="36">You Owe Me</a><ul class="links" id="navigation">
+
+          <li class="active"><a href="/solutions/" aria-current="page">Solutions</a></li>
           <li><a href="/features/">Features</a></li>
           <li><a href="/reviews/">Reviews</a></li>
           <li><a href="/tools/">Tools</a></li>
           <li><a href="/compare/">Compare</a></li>
           <li><a href="/blog/">Blog</a></li>
         </ul>
-      </nav>
+      <div class="navend"><a class="get" href="https://apps.apple.com/us/app/loan-tracker-you-owe-me/id1147058670?pt=117888502&amp;ct=website_cta&amp;mt=8" data-cta-location="navigation">Get the app <svg class="sym next" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"></path></svg></a><button class="menu" type="button" aria-controls="navigation" aria-label="Open menu" aria-expanded="false"><svg class="sym menu" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24"><path d="M3 8h18M3 16h18"></path></svg><svg class="sym close" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"></path></svg></button></div></nav>
 
-      <div id="main">
+      <div class="read-progress" aria-hidden="true"></div><div id="main" role="main">
         <article class="post featured">
-          <section class="lt-solutionsHero solutions-opening" aria-labelledby="solutions-title">
+          <section class="lt-solutionsHero solutions-opening" aria-labelledby="solutions-title"><div class="hub-scene hub-scene--solutions" data-motion aria-hidden="true"><div class="hub-orbit"></div><img class="hub-object " src="/assets/home/objects/pizza.webp" alt="" width="256" height="256"><div class="hub-mini hub-mini--top"><span>Dinner for two</span><strong>$84 ÷ 2 = $42</strong></div><div class="hub-mini hub-mini--bottom"><span>After $25 paid back</span><strong>$17 <small>left</small></strong><div class="hub-meter"><i></i></div></div></div>
             <div class="lt-solutionsHeroCopy">
-              <header class="major"><h1 id="solutions-title">Who owes whom, and how much?</h1></header>
+              <header class="major"><h1 id="solutions-title">Who owes whom, and <span class="hub-heading-accent">how much?</span></h1></header>
               <div class="solutions-dinner-example" aria-label="Dinner and a partial repayment">
                 <p>You paid <span class="solutions-money">$84</span> for dinner for two. Your friend sent you <span class="solutions-money">$25</span>.</p>
                 <p class="solutions-dinner-formula"><span>Split equally</span><strong>$84 ÷ 2 = $42</strong><strong>$42 − $25 = $17 left</strong></p>
               </div>
-              <nav class="solutions-quick-paths" aria-label="Choose your next step"><a href="/tools/split-expense-calculator/">Split a bill</a><a href="/tools/partial-repayment-calculator/">Check a partial repayment</a><a href="#situations">Choose a situation</a></nav>
-              <p class="solutions-app-benefit">Keep the original share and each repayment together in You Owe Me. The balance updates as you record payments.</p>
+              <nav class="solutions-quick-paths" aria-label="Choose your next step"><a href="/tools/split-expense-calculator/" class="lt-primaryCta">Split a bill</a><a href="/tools/partial-repayment-calculator/">Check a partial repayment</a><a href="#situations">Choose a situation</a></nav>
+
               <div data-app-language-support-anchor hidden></div>
-              <p class="solutions-platform"><span class="solutions-platform-device">iPhone and iPad.</span></p>
+
               <div class="lt-ctaRow solutions-hero-cta">
                 <a href="https://apps.apple.com/us/app/loan-tracker-you-owe-me/id1147058670?pt=117888502&amp;ct=website_cta&amp;mt=8" class="lt-appStoreBtn" id="solutions-primary-download" aria-label="Download on the App Store — You Owe Me" data-track-location="solutions_hero_primary_cta" data-iphone-handoff-replaceable><span class="sr-only">Download on the App Store</span><img src="/images/shared/app-store/download-on-the-app-store-black.svg" width="120" height="40" alt="" /></a>
               </div>
               <a href="/blog/" class="lt-textCta solutions-hero-guides" data-track-location="solutions_hero_secondary_cta">Browse practical guides</a>
             </div>
-            <section class="iphone-handoff solutions-handoff" data-iphone-handoff data-iphone-handoff-mode="visible" data-cta-location="solutions_hero_primary_cta" data-iphone-handoff-replaces="solutions-primary-download" aria-labelledby="solutions-handoff-title" hidden>
+
+          </section>
+<div class="hub-secondary-intro"><p class="solutions-app-benefit">Keep the original share and each repayment together in You Owe Me. The balance updates as you record payments.</p><p class="solutions-platform"><span class="solutions-platform-device">iPhone and iPad.</span></p><section class="iphone-handoff solutions-handoff" data-iphone-handoff data-iphone-handoff-mode="visible" data-cta-location="solutions_hero_primary_cta" data-iphone-handoff-replaces="solutions-primary-download" aria-labelledby="solutions-handoff-title" hidden>
               <div class="iphone-handoff__visible-layout">
                 <div class="iphone-handoff__visible-copy"><h2 id="solutions-handoff-title">You Owe Me on iPhone</h2><p class="iphone-handoff__instruction" data-iphone-handoff-instruction>Scan with your iPhone camera to open You Owe Me in the App Store.</p><a class="iphone-handoff__fallback" href="https://apps.apple.com/us/app/loan-tracker-you-owe-me/id1147058670?pt=117888502&amp;ct=website_cta&amp;mt=8" data-track-location="solutions_hero_primary_cta">View on the App Store</a></div>
                 <img class="iphone-handoff__qr" data-iphone-handoff-qr src="/images/shared/iphone-handoff/home.png" width="408" height="408" alt="QR code to open You Owe Me in the App Store." loading="eager" />
               </div>
-            </section>
-          </section>
+            </section></div>
 
           <section class="lt-solutionsSection solutions-situations" id="situations" aria-labelledby="situations-title">
             <h2 id="situations-title">What do you need to track?</h2>
@@ -350,14 +353,8 @@
 
     <script src="../scripts/sales.js?v=kohome20261106"></script>
     <script type="module" src="../scripts/analytics.js?v=komoney20261106"></script>
-    <script src="../assets/js/jquery.min.js"></script>
-    <script src="../assets/js/jquery.scrollex.min.js"></script>
-    <script src="../assets/js/jquery.scrolly.min.js"></script>
-    <script src="../assets/js/browser.min.js"></script>
-    <script src="../assets/js/breakpoints.min.js"></script>
-    <script src="../assets/js/util.js"></script>
-    <script src="../assets/js/main.js?v=kohome20261106"></script>
     <script src="/scripts/app-language-support.js?v=kohome20261106"></script>
     <script type="module" src="/scripts/iphone-handoff.mjs?v=iphone-handoff-phase-d-20260914-1"></script>
-  </body>
+  <script src="/scripts/reader.js"></script>
+</body>
 </html>
