@@ -7,7 +7,7 @@ function mountMotion(field, reduce, labels) {
   let paused=false
   const wakeModels=detailMotion(groups,reduce,()=>paused)
   const chapterArt=[
-    ['.story','laptop ticket coin'],
+    ['.story',Array.from(document.querySelectorAll('.ledger img'),img=>img.dataset.mark).concat('coin').join(' ')],
     ['.theatre','bell receipt money_with_wings'],
     ['.basics','hot_beverage coin'],
     ['.paths','house pizza shopping_bags'],

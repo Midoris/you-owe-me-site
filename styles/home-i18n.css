@@ -1,0 +1,100 @@
+/* The localized landing pages use the product layout in home.css.
+   Keep the section links and the translated, longer payment examples readable. */
+.home.localized .hero h1{max-width:100%;line-height:1.08}
+.home.localized .hero h1 em{display:block;white-space:normal}
+.home.localized .copy{width:100%}
+.home.localized .hero .lead{max-width:min(100%,42em)}
+.home.localized .hero .trust{max-width:100%}
+.home.localized .nav nav{gap:clamp(14px,1.65vw,32px)}
+.home.localized .pay{align-items:stretch}
+.home.localized .pay button{line-height:1.28;text-wrap:balance}
+.home.localized .ledger b{white-space:nowrap}
+.home.localized .initial{flex-shrink:0}
+.home.localized .changeNote{height:auto;line-height:1.45}
+.home.localized .story .samplecard .sum{font-size:clamp(44px,5vw,76px)}
+.home.localized .chapter :is(summary,a,li,h3),.home.localized .foot{overflow-wrap:anywhere}
+.home.localized .proof blockquote{max-width:32ch;line-height:1.21}
+.home.localized .feat>div a{line-height:1.4}
+.home.localized .site-locale-fallback{font-size:.87em;font-weight:500}
+.home.localized .best-next-step__card>.site-locale-fallback:not(:empty){display:block;margin-inline-start:auto}
+.home.localized .native nav,.home.localized .library{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,295px),1fr));gap:12px 32px;padding:10px 0 35px
+}
+.home.localized :is(.library,.native,.explanation,.import-actions) a{
+  color:var(--accent);font-weight:620;text-decoration:underline;text-underline-offset:4px;text-decoration-color:#18614a44
+}
+.home.localized .native a{display:flex;align-items:center;min-height:44px;padding:6px 0}
+.home.localized .library{row-gap:28px}
+.home.localized .library p,.home.localized .explanation p,.home.localized .lt-resourceShelfLink>span{
+  font-size:16px;line-height:1.55;color:var(--sub);font-weight:450
+}
+.home.localized .library>div:last-child{grid-column:1/-1;display:grid;grid-template-columns:inherit;gap:14px 32px}
+.home.localized .library>div:last-child h3{grid-column:1/-1}
+.home.localized .lt-resourceShelfLink>*{display:block}
+.home.localized .library .lt-resourceShelfLink{text-decoration:none;border-top:1px solid var(--line);padding-block:17px}
+.home.localized .lt-resourceShelfLink>span:last-child{color:var(--accent);font-weight:620;margin-top:6px}
+.home.localized .explanation{margin-top:18px}
+.home.localized .explanation p{margin:0 0 16px;max-width:72ch}
+.home.localized .import-actions{display:flex;flex-wrap:wrap;gap:10px 20px;margin-top:26px;align-items:center}
+.home.localized .import-actions a{display:flex;align-items:center;min-height:44px;font-size:16px;line-height:1.4}
+.home.localized .import-actions a:first-child{
+  background:var(--hot);color:var(--on);border-radius:30px;padding:14px 22px;text-decoration:none;justify-content:center
+}
+.home.localized .import-actions a+a{display:block;margin:0;padding:11px 0}
+.home.localized:lang(ko){word-break:keep-all}
+.home.localized:is(:lang(ja),:lang(ko)) :is(h1,h2,h3,blockquote,summary){line-height:1.32;letter-spacing:-.035em}
+.home.localized:is(:lang(ja),:lang(ko)) .chapter p{line-height:1.7}
+.home.localized:lang(ar) :is(h1,h2,h3,summary,p,button,blockquote,.eye,.best-next-step__eyebrow,.sum,.lead,.trust){
+  letter-spacing:normal;line-height:1.42
+}
+.home.localized:lang(ar) .hero h1{line-height:1.28}
+.home.localized:lang(ar) .story .samplecard .sum{transform-origin:right center;letter-spacing:normal}
+.home.localized:lang(ar) :is(.reset,.dismiss,.ledger b){margin-left:0;margin-right:auto}
+.home.localized:lang(ar) .arrows button svg,.home.localized:lang(ar) .paths .best-next-step__card:after{transform:scaleX(-1)}
+.home.localized:lang(ar) .arrows span{direction:ltr}
+.home.localized:lang(ar) .idleSwitch{margin-inline:0 8px}
+.home.localized:lang(ar) .paidMark{margin-inline:12px 0}
+@media(min-width:761px) and (max-width:960px){
+  .home.localized .nav nav a:nth-child(n+4){display:none}
+  .home.localized .nav nav{font-size:13px}
+  .home.localized .ledger>div{font-size:15px;gap:7px}
+}
+@media(max-width:760px){
+  .home.localized .hero h1{font-size:min(var(--headline,10.5vw),74px)}
+  .home.localized:lang(de){--headline:13vw}
+  .home.localized:lang(ar){--headline:9.2vw}
+  .home.localized:lang(ja){--headline:13vw}
+  .home.localized:lang(ko){--headline:11.6vw}
+  .home.localized:lang(pl){--headline:11.6vw}
+  .home.localized:lang(it){--headline:8.9vw}
+  .home.localized .hero .lead{font-size:clamp(15px,4vw,19px);max-width:100%}
+  .home.localized .hero .studioTabs{max-width:100%}
+  .home.localized .studioTabs button[aria-pressed]{min-width:0;flex:1 0 auto;padding-inline:clamp(12px,4.1vw,23px)}
+  .home.localized .story .samplecard .sum{font-size:clamp(37px,11.8vw,56px)}
+  .home.localized .story .ledger>div{gap:8px;font-size:16px}
+  .home.localized .chapter .pay button{padding:10px 7px}
+  .home.localized .library,.home.localized .native nav{grid-template-columns:minmax(0,1fr)}
+  .home.localized .best-next-step__card>.site-locale-fallback:not(:empty){font-size:13px}
+  .home.localized .chapter h2{font-size:clamp(28px,8.3vw,45px)}
+  .home.localized:lang(ar) .menu{margin:0 0 0 -6px}
+}
+@media(max-width:369px){
+  .home.localized .studioTabs button[aria-pressed]{padding-inline:10px;font-size:13px}
+  .home.localized .story .ledger>div{font-size:14px}
+  .home.localized .hero .trust{gap:3px;font-size:12px}
+  .home.localized .hero .trust i{margin:0 3px}
+}
+.home.localized .basics .homepage-definition-trust,.home.localized .bring .loan-import-offer__formats{
+  font-size:15px;color:var(--sub);font-weight:570;margin:14px 0
+}
+.home.localized .bring .loan-import-offer__limits{font-size:16px}
+.home.localized .explanation :is(blockquote,nav,ol){margin:16px 0;font-size:17px;letter-spacing:normal;line-height:1.52}
+.home.localized .explanation nav a{display:block;padding-block:9px}
+.home.localized:lang(ar){--display:Man,system-ui,sans-serif;font-family:DM,system-ui,sans-serif}
+.home.localized:lang(ar) .story .samplecard .sum{font-family:Man,system-ui,sans-serif}
+.home.localized:lang(ar) .basics li{padding-inline:54px 0}
+.home.localized:lang(ar) .basics li:before{left:auto;right:0}
+.home.localized:lang(ar) .toolbox ul{padding-inline:20px 0}
+.home.localized:lang(ar) .proof details,.home.localized:lang(ar) .qrVisible{text-align:start}
+.home.localized:lang(ar) .full{margin-inline:12px 0}
+.home.localized:lang(ar) :is(.getapp,.story a,.steps a,.extra a) svg{transform:scaleX(-1)}

@@ -84,14 +84,14 @@ function landingSequence(groups,canMove,wakeModels){
     }
     for(const o of g.objects){
       const {key,x,s}=o
-      const coin=key==='coin',laptop=key==='laptop'
+      const coin=key==='coin',primary=key===story.names[0]
       const side=coin?-1:1
-      const t=laptop?ramp(p,.29,.70):coin?ramp(p,.285,.731):ramp(p,.39,.902)
+      const t=primary?ramp(p,.29,.70):coin?ramp(p,.285,.731):ramp(p,.39,.902)
       const air=Math.sin(Math.PI*t)
       const settle=coin?ramp(p,.731,.935):ramp(p,.902,1)
-      const floor=g.h-7-s*(laptop ? .395:coin ? .41:.335)
+      const floor=g.h-7-s*(primary ? .395:coin ? .41:.335)
       let px=x,py,alpha=1,tilt
-      if(laptop){
+      if(primary){
         py=Math.max(s*.51,mix(floor-6,floor,t*t))
         tilt=mix(-8,0,ease(t))
       }else{
@@ -106,7 +106,7 @@ function landingSequence(groups,canMove,wakeModels){
       }
       o.dive=air
       o.roll=coin?mix(-112,0,ease(t)):0
-      place(o,px,py,tilt,alpha,laptop ? .94+.06*t:.86+.14*t,1-t)
+      place(o,px,py,tilt,alpha,primary ? .94+.06*t:.86+.14*t,1-t)
     }
   }
 
@@ -263,7 +263,7 @@ function landingSequence(groups,canMove,wakeModels){
     canvas.setAttribute('aria-hidden','true')
     img.replaceWith(sprite)
     sprite.append(img,canvas)
-    return {key:i?'ticket':'laptop',canvas,el:sprite,s:40}
+    return {key:img.dataset.mark,canvas,el:sprite,s:40}
   })
   let settleTimer
   function unfreeze(){

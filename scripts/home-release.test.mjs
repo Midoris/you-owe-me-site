@@ -6,7 +6,7 @@ import { renderLocaleHtml } from './sync-site-locales.mjs'
 import { completedCounterparts, localeOrigin } from '../content/site-locales.mjs'
 
 const pages = completedCounterparts('/')
-const released = ['en']
+const released = ['en', 'es']
 const file = name => new URL('..' + name, import.meta.url)
 
 for (const { code, route } of pages.filter(p => released.includes(p.code))) {
@@ -26,7 +26,7 @@ for (const { code, route } of pages.filter(p => released.includes(p.code))) {
     for (const other of pages) {
       const attr = '[hreflang="' + other.code + '"]'
       assert.equal(get('link' + attr, 'href'), localeOrigin + other.route)
-      assert.equal(get('a' + attr, 'href'), other.route)
+      assert.equal(doc.querySelector('.langs').querySelector('a' + attr)?.getAttribute('href'), other.route)
     }
     assert.equal(renderLocaleHtml(html, '/', code), html, 'locale sync should be idempotent')
     for (const a of all('.brand')) assert.equal(a.getAttribute('href'), route)
@@ -38,6 +38,15 @@ for (const { code, route } of pages.filter(p => released.includes(p.code))) {
     assert.equal(all('a[data-step-position]').length, 3)
     assert.equal(all('.quote').length, 21)
     assert.equal(all('.feat').length, 4)
+    assert.equal(all('.ledger')[0].querySelectorAll('img[data-mark]').length, 2)
+    if (code !== 'en') {
+      const native = doc.querySelector('.native')
+      assert.equal(native.querySelector('a[aria-current="page"]').getAttribute('href'), route)
+      for (const img of doc.querySelector('.display').querySelectorAll('img')) {
+        assert.ok(img.getAttribute('src').startsWith('/images/home/' + code + '/'))
+        assert.ok(img.getAttribute('alt').length)
+      }
+    }
     assert.equal(all('[data-pos]').length, 3)
     assert.equal(all('.studioTabs')[0].querySelectorAll('button').length, 3)
     for (const node of [...all('[data-screen]'), ...all('img[src]')]) {
