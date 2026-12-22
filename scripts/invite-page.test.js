@@ -159,7 +159,10 @@ test("invite page has local-only privacy, CSP, accessibility, and restrained Boo
   assert.match(connectCSS, /@media screen and \(max-width: 980px\)/);
   assert.match(connectCSS, /@media screen and \(max-width: 736px\)/);
   assert.match(connectCSS, /outline: 3px solid rgba\(53, 84, 40, 0\.32\)/);
-  assert.match(connectCSS, /\.connect-skip-link:focus/);
+  assert.match(connectCSS, /:focus-visible/);
+  // The invitation comes first. A hash-based skip link would erase the bearer.
+  assert.ok(inviteHTML.indexOf("<main") < inviteHTML.indexOf("<nav"));
+  assert.doesNotMatch(inviteHTML, /href="#/);
   assert.doesNotMatch(inviteJS, /\b(?:fetch|XMLHttpRequest|sendBeacon|console\.)\b/);
   assert.doesNotMatch(inviteJS, /innerHTML|outerHTML|\.dataset\b|location\.assign|location\.replace/);
 });

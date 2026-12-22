@@ -32,7 +32,7 @@
         throw new Error("Clipboard API unavailable");
       }
       await navigator.clipboard.writeText(invitationURL);
-      copyStatus.textContent = "Invitation link copied. Share it only with the person you intend to invite.";
+      copyStatus.textContent = "Invitation link copied. Keep it private.";
     } catch (_error) {
       copyStatus.textContent = "Copy failed. Return to the original message and use its invitation link.";
     } finally {
@@ -43,6 +43,7 @@
   };
 
   function renderInvitationState() {
+    copyStatus.textContent = "";
     const isCanonicalInvitation = hasCanonicalInvitation();
     invitationPanel.hidden = !isCanonicalInvitation;
     missingPanel.hidden = isCanonicalInvitation;
