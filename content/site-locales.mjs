@@ -569,7 +569,7 @@ export const italianPages = [
     "en": "/",
     "it": "/it/",
     "title": "Soldi prestati, spese anticipate e rimborsi",
-    "updated": "2026-11-06",
+    "updated": "2026-12-22",
     "complete": true,
     "registry": {
       "primaryAudience": "Chi vuole tenere il conto dei soldi prestati, delle spese anticipate e degli importi da restituire.",
