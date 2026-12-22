@@ -801,7 +801,7 @@ export const koreanPages = [
     "en": "/",
     "ko": "/ko/",
     "title": "빌려준 돈과 함께 쓴 돈 관리",
-    "updated": "2026-11-06",
+    "updated": "2026-12-22",
     "complete": true,
     "registry": {
       "primaryAudience": "빌려준 돈, 대신 낸 비용, 돌려받거나 갚아야 할 금액을 기록하려는 사람.",
