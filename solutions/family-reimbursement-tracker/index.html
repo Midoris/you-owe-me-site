@@ -163,42 +163,34 @@
       ]
     }
     </script>
-
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="/assets/css/fontawesome-all.min.css" />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Merriweather:300,700,300italic,700italic%7CSource+Sans+Pro:900&amp;display=swap" />
-    <link rel="stylesheet" href="../../assets/css/main.css" />
-    <noscript><link rel="stylesheet" href="../../assets/css/noscript.css" /></noscript>
-    <link rel="stylesheet" href="../../styles/site-nav.css" />
-    <link rel="stylesheet" href="../../styles/solutions.css" />
-    <link rel="stylesheet" href="../../styles/solution-detail.css" />
-    <link rel="stylesheet" href="../../styles/best-next-step.css" />
+
     <link rel="stylesheet" href="/styles/app-language-support.css" />
     <link rel="stylesheet" href="/styles/iphone-handoff.css?v=iphone-handoff-phase-d-20260914-1" />
-    <link rel="stylesheet" href="/styles/family-reimbursement.css?v=opening20261212-1" />
     <link rel="stylesheet" href="/styles/app-screens.css?v=20261215-1" />
+    <link rel="preload" href="/assets/home/manrope.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/assets/home/dm-sans.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/styles/reader.css" />
+    <link rel="stylesheet" href="/styles/reader-solutions.css" />
   </head>
 
-  <body class="is-preload solutions-page solution-detail-page family-reimbursement-page site-nav-page">
+  <body class="reader-page reader-solution solutions-page solution-detail-page family-reimbursement-page">
     <div id="wrapper" class="fade-in">
       <header id="header">
         <a href="/" class="logo">You Owe Me</a>
       </header>
 
-      <nav id="nav">
-        <ul class="links">
-          <li><a href="/">You Owe Me</a></li>
+      <nav id="nav"><a href="/" class="identity"><img width="36" height="36" alt="" src="/images/shared/brand/icon_3_0.png">You Owe Me</a><ul class="links" id="navigation">
+
           <li class="active"><a href="/solutions/">Solutions</a></li>
           <li><a href="/features/">Features</a></li>
           <li><a href="/reviews/">Reviews</a></li>
           <li><a href="/tools/">Tools</a></li>
           <li><a href="/compare/">Compare</a></li>
           <li><a href="/blog/">Blog</a></li>
-        </ul>
-      </nav>
+        </ul><div class="navend"><a class="get" href="https://apps.apple.com/us/app/loan-tracker-you-owe-me/id1147058670?ppid=bc366b6c-90ff-4cde-9ae7-d420c6512e7a&amp;pt=117888502&amp;ct=website_cta&amp;mt=8" data-cta-location="navigation">Get the app <svg class="sym" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a><button class="menu" type="button" aria-controls="navigation" aria-label="Open menu" aria-expanded="false"><svg class="sym menu" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24"><path d="M3 8h18M3 16h18"/></svg><svg class="sym close" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button></div></nav><div class="read-progress" aria-hidden="true"></div>
 
-      <div id="main">
+      <div id="main" role="main">
         <article class="post featured">
           <nav class="lt-breadcrumb" aria-label="Breadcrumb">
             <a href="/">Home</a>
@@ -210,33 +202,24 @@
 
           <section class="lt-detailHero family-hero" aria-labelledby="family-hero-title">
             <div class="lt-detailHeroGrid">
-              <div class="lt-detailHeroContent">
-                <header class="major"><h1 id="family-hero-title">Family Reimbursement Tracker</h1></header>
-                <p class="family-answer">Use You Owe Me to track what you paid for a relative, who agreed to pay you back and how much is still owed.</p>
-                <div class="family-example" aria-label="Example of an agreed reimbursement">
-                  <p>You pay Dad’s $90 phone bill. Your sister agreed to cover half and has sent you $20.</p>
-                  <dl class="family-example-amounts"><div><dt>Her share</dt><dd>$45</dd></div><div><dt>Received</dt><dd>$20</dd></div><div><dt>Still owed</dt><dd>$25</dd></div></dl>
-                  <p class="family-dad">Dad owes nothing.</p>
-                </div>
-                <p class="family-pricing">For iPhone and iPad.</p>
-                <div class="lt-ctaRow"><a
+              <div class="lt-detailHeroContent"><header class="major"><h1 id="family-hero-title">Family <span class="solution-heading-accent">Reimbursement Tracker</span></h1></header><p class="family-answer">Use You Owe Me to track what you paid for a relative, who agreed to pay you back and how much is still owed.</p><div class="lt-ctaRow"><a
                     href="https://apps.apple.com/us/app/loan-tracker-you-owe-me/id1147058670?ppid=bc366b6c-90ff-4cde-9ae7-d420c6512e7a&amp;pt=117888502&amp;ct=website_cta&amp;mt=8"
                     class="lt-appStoreBtn" id="family-reimbursement-primary-download" data-iphone-handoff-replaceable
                     aria-label="Download You Owe Me on the App Store for tracking family reimbursements"
                     data-track-location="solution_family_reimbursement_hero_primary_cta"
-                  ><span class="sr-only">Download You Owe Me on the App Store</span><img src="/images/shared/app-store/download-on-the-app-store-black.svg" alt="Download You Owe Me on the App Store" width="120" height="40" /></a></div>
-                <div data-app-language-support-anchor hidden></div>
-                <p class="family-manual">You can keep the record yourself. Your family doesn’t need the app. Payments happen separately.</p>
-                <p><a href="/tools/family-reimbursement-tracker-template/">Use the free family template — Excel, CSV and PDF</a></p>
-              </div>
-              <section class="iphone-handoff family-handoff" data-iphone-handoff data-iphone-handoff-mode="visible" data-cta-location="family_reimbursement_iphone_handoff" data-iphone-handoff-replaces="family-reimbursement-primary-download" aria-labelledby="family-hero-title" hidden>
+                  ><span class="sr-only">Download You Owe Me on the App Store</span><img src="/images/shared/app-store/download-on-the-app-store-black.svg" alt="Download You Owe Me on the App Store" width="120" height="40" /></a></div><div data-app-language-support-anchor hidden></div><section class="iphone-handoff family-handoff" data-iphone-handoff data-iphone-handoff-mode="visible" data-cta-location="family_reimbursement_iphone_handoff" data-iphone-handoff-replaces="family-reimbursement-primary-download" aria-labelledby="family-hero-title" hidden>
                 <div class="iphone-handoff__visible-layout">
                   <div class="iphone-handoff__visible-copy"><p class="iphone-handoff__instruction" data-iphone-handoff-instruction>Scan with your iPhone camera to open You Owe Me in the App Store.</p><a class="iphone-handoff__fallback" href="https://apps.apple.com/us/app/loan-tracker-you-owe-me/id1147058670?ppid=bc366b6c-90ff-4cde-9ae7-d420c6512e7a&amp;pt=117888502&amp;ct=website_cta&amp;mt=8">View app details on the App Store</a></div>
                   <img class="iphone-handoff__qr" data-iphone-handoff-qr src="/images/tools/co-parent-expense-reimbursement-tracker/app-store-qr.png" width="472" height="472" alt="QR code to open You Owe Me on the App Store." loading="eager" />
                 </div>
-              </section>
-            </div>
-          </section>
+              </section></div>
+
+            <div class="solution-scene scene-family-reimbursement-tracker" data-motion aria-label="Illustrative example: Dad’s phone bill"><div class="scene-orbit" aria-hidden="true"></div><img class="scene-object" src="/assets/home/objects/shopping_bags.webp" width="320" height="320" alt="" decoding="async"/><div class="scene-record"><span class="scene-kicker">Agreed reimbursement</span><strong class="scene-title">Dad’s phone bill</strong><div class="scene-rows"><div><span>Sister’s share</span><b>$45</b></div><div><span>Received</span><b>−$20</b></div></div><div class="scene-total"><span>✓</span><strong>$25 still owed</strong></div></div><span class="scene-spark" aria-hidden="true">✦</span></div></div>
+          </section><div class="solution-intro"><div class="family-example" aria-label="Example of an agreed reimbursement">
+                  <p>You pay Dad’s $90 phone bill. Your sister agreed to cover half and has sent you $20.</p>
+                  <dl class="family-example-amounts"><div><dt>Her share</dt><dd>$45</dd></div><div><dt>Received</dt><dd>$20</dd></div><div><dt>Still owed</dt><dd>$25</dd></div></dl>
+                  <p class="family-dad">Dad owes nothing.</p>
+                </div><p class="family-pricing">For iPhone and iPad.</p><p class="family-manual">You can keep the record yourself. Your family doesn’t need the app. Payments happen separately.</p><p><a href="/tools/family-reimbursement-tracker-template/">Use the free family template — Excel, CSV and PDF</a></p></div>
 
           <section class="lt-detailSection family-process" aria-labelledby="family-record-title">
             <h2 id="family-record-title">What to put in your sister’s record</h2>
@@ -403,14 +386,7 @@
 
     <script src="../../scripts/sales.js?v=kohome20261106"></script>
     <script type="module" src="../../scripts/analytics.js?v=komoney20261106"></script>
-    <script src="../../assets/js/jquery.min.js"></script>
-    <script src="../../assets/js/jquery.scrollex.min.js"></script>
-    <script src="../../assets/js/jquery.scrolly.min.js"></script>
-    <script src="../../assets/js/browser.min.js"></script>
-    <script src="../../assets/js/breakpoints.min.js"></script>
-    <script src="../../assets/js/util.js"></script>
-    <script src="../../assets/js/main.js?v=kohome20261106"></script>
     <script src="/scripts/app-language-support.js?v=kohome20261106"></script>
     <script type="module" src="/scripts/iphone-handoff.mjs?v=iphone-handoff-phase-d-20260914-1"></script>
-  </body>
+  <script src="/scripts/reader.js"></script></body>
 </html>
