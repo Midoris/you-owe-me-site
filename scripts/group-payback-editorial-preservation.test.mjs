@@ -3,6 +3,7 @@ import {normalizeReviewedPaymentPlanOpeningSource} from '../tests/helpers/review
 import {normalizeReviewedLoanTrackerAcquisitionSource} from '../tests/helpers/reviewed-language-copy.mjs';
 import {normalizeReviewedPoliteNoAcquisitionSource} from '../tests/helpers/reviewed-language-copy.mjs';
 import test from 'node:test';
+import {createHash} from 'node:crypto';
 import {normalizeReviewedKeepTrackEditorialSource} from '../tests/helpers/reviewed-language-copy.mjs';
 import assert from 'node:assert/strict';
 import {readFileSync,existsSync} from 'node:fs';
@@ -11,7 +12,16 @@ import {parseStaticPage} from '../tests/helpers/static-dom.mjs';
 import {contentRegistry} from '../content/content-registry.mjs';
 import {renderBestNextStep} from './best-next-step-component.mjs';
 const base='3498cbd25f10b9f81bf71b841e357f5ec8e5ab17',file='tools/group-payback-calculator/index.html',route='/tools/group-payback-calculator/';
-const read=f=>{const source=readFileSync(new URL('../'+f,import.meta.url),'utf8');const previous=normalizeReviewedGroupPaybackOpeningSource(source,f);return ['scripts/payment-plan-calculator.js','styles/payment-plan-calculator.css'].includes(f)?normalizeReviewedPaymentPlanOpeningSource(previous,f):previous;},old=f=>execFileSync('git',['show',base+':'+f],{encoding:'utf8'}),previous=old(file),current=read(file),before=parseStaticPage(previous),after=parseStaticPage(current),attrs=n=>Object.fromEntries([...n.attributes]);
+
+// This suite reconstructs the December 1 layout. Reverse only the exact reviewed
+// reader revision before applying the existing December 12 inverse. Any edit
+// (including a duplicate) must remain observable. Live DOM checks are in
+// reader-pages.test.mjs, group-payback-opening and group-payback-runtime.
+function beforeReader(source, path) {
+  if (path !== file || createHash('sha256').update(source).digest('hex') !== 'db9b5c5d6284d37943f5c5e163a46593776c65fa0f6e014fcb8feb7067e137d3') return source;
+  return execFileSync('git', ['show', 'a98816c9f7f48d0701dcd08362b9276715e89dae:' + file], {encoding:'utf8'});
+}
+const read=f=>{const source=beforeReader(readFileSync(new URL('../'+f,import.meta.url),'utf8'),f);const previous=normalizeReviewedGroupPaybackOpeningSource(source,f);return ['scripts/payment-plan-calculator.js','styles/payment-plan-calculator.css'].includes(f)?normalizeReviewedPaymentPlanOpeningSource(previous,f):previous;},old=f=>execFileSync('git',['show',base+':'+f],{encoding:'utf8'}),previous=old(file),current=read(file),before=parseStaticPage(previous),after=parseStaticPage(current),attrs=n=>Object.fromEntries([...n.attributes]);
 const scripts=h=>[...h.matchAll(/<script\b[^>]*\bsrc="[^"]+"[^>]*><\/script>/g)].map(m=>m[0]);
 const text=n=>n.textContent.replace(/\s+/g,' ').trim();
 test('group payback preserves full search head except precise zoom modified-date and two dependency additions',()=>{
