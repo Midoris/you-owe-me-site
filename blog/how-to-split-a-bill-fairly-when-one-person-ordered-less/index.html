@@ -3,7 +3,7 @@
   <head>
     <title>How to Split a Bill Fairly When One Person Ordered Less</title>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="apple-itunes-app" content="app-id=1147058670, app-argument=https://you-owe-me.com/blog/how-to-split-a-bill-fairly-when-one-person-ordered-less/, affiliate-data=pt=117888502&amp;ct=website_smart_banner" />
     <meta name="robots" content="index, follow" />
 
@@ -168,43 +168,34 @@
     }
     </script>
 
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="stylesheet" href="/assets/css/fontawesome-all.min.css" />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Merriweather:300,700,300italic,700italic%7CSource+Sans+Pro:900&amp;display=swap" />
-    <link rel="stylesheet" href="/assets/css/main.css" />
-    <noscript><link rel="stylesheet" href="/assets/css/noscript.css" /></noscript>
-    <link rel="stylesheet" href="/styles/blog.css" />
-    <link rel="stylesheet" href="/styles/site-nav.css" />
-    <link rel="stylesheet" href="/styles/tools.css" />
-    <link rel="stylesheet" href="/styles/running-balance-answer.css" />
-    <link rel="stylesheet" href="/styles/repayment-reminder-text-examples.css" />
-    <link rel="stylesheet" href="/styles/best-next-step.css" />
-    <link rel="stylesheet" href="/styles/split-bill-fairly-answer.css" />
+    <link rel="preload" href="/assets/home/manrope.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/assets/home/dm-sans.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/styles/reader.css" />
+    <link rel="stylesheet" href="/styles/reader-articles.css" />
+    <link rel="stylesheet" href="/styles/reader-different-orders.css" />
     <link rel="stylesheet" href="/styles/app-language-support.css" />
   </head>
 
-  <body class="split-bill-fairly-page is-preload blog-page site-nav-page">
+  <body class="reader-page article split-bill-fairly-page blog-page site-nav-page">
     <div id="wrapper" class="fade-in">
       <header id="header">
         <a href="/" class="logo">You Owe Me</a>
       </header>
 
       <nav id="nav">
-        <ul class="links">
-          <li><a href="/">You Owe Me</a></li>
+        <a href="/" class="identity"><img width="36" height="36" alt="" src="/images/shared/brand/icon_3_0.png">You Owe Me</a><ul class="links" id="navigation">
           <li><a href="/solutions/">Solutions</a></li>
           <li><a href="/features/">Features</a></li>
           <li><a href="/reviews/">Reviews</a></li>
           <li><a href="/tools/">Tools</a></li>
           <li><a href="/compare/">Compare</a></li>
-          <li class="active"><a href="/blog/">Blog</a></li>
+          <li class="active"><a href="/blog/" aria-current="page">Blog</a></li>
         </ul>
-      </nav>
+      <div class="navend"><a class="get" href="https://apps.apple.com/us/app/loan-tracker-you-owe-me/id1147058670?ppid=d333ba53-318b-44d7-ad07-f29841091043&amp;pt=117888502&amp;ct=website_cta&amp;mt=8" data-cta-location="navigation">Get the app <svg class="sym next" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"></path></svg></a><button class="menu" type="button" aria-controls="navigation" aria-label="Open menu" aria-expanded="false"><svg class="sym menu" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24"><path d="M3 8h18M3 16h18"></path></svg><svg class="sym close" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"></path></svg></button></div></nav>
 
-      <div id="main">
+      <div class="read-progress" aria-hidden="true"></div><div id="main" role="main">
         <article class="post featured">
-          <nav class="lt-breadcrumb" aria-label="Breadcrumb">
+          <div class="banner orders-banner"><div class="bound"><nav class="lt-breadcrumb" aria-label="Breadcrumb">
             <a href="/">Home</a>
             <span aria-hidden="true">/</span>
             <a href="/blog/">Blog</a>
@@ -216,9 +207,8 @@
             <div class="lt-toolsHeroCopy">
               <p class="lt-eyebrow">SHARED EXPENSES</p>
               <header class="major">
-                <h1>How to Split a Bill Fairly When One Person Ordered Less</h1>
+                <h1>How to Split a Bill Fairly When One Person <em>Ordered Less</em></h1>
               </header>
-              <p class="lt-heroBody">An even split is usually reasonable when everyone ordered roughly the same amount or agreed to split evenly beforehand. When one person ordered much less, the clearest default is usually to keep personal items with the people who ordered them and divide only the items that were genuinely shared.</p>
               <p class="lt-heroSupport">Choose the method that fits your bill, then calculate the exact shares.</p>
               <div class="lt-ctaRow">
                 <a href="#choose-the-fairest-split" class="lt-primaryCta">Choose the fairest split</a>
@@ -238,6 +228,8 @@
             </figure>
           </section>
 
+</div></div><div class="reading bound"><div class="copy">
+              <p class="lt-heroBody">An even split is usually reasonable when everyone ordered roughly the same amount or agreed to split evenly beforehand. When one person ordered much less, the clearest default is usually to keep personal items with the people who ordered them and divide only the items that were genuinely shared.</p>
           <aside class="sbf-quick-answer" aria-labelledby="quick-answer-title">
             <h2 id="quick-answer-title">Quick answer</h2>
             <div class="sbf-quick-grid">
@@ -321,19 +313,19 @@
             <p>Three friends share one appetizer, but their personal orders are very different. The amounts below are illustrative, and the same method works in any currency.</p>
 
             <div class="sbf-table-wrap">
-              <table class="sbf-responsive-table sbf-bill-table">
+              <table role="table" class="sbf-responsive-table sbf-bill-table">
                 <caption>The bill</caption>
-                <thead>
-                  <tr>
-                    <th scope="col">Person</th>
-                    <th scope="col">Personal order</th>
-                    <th scope="col">Shared appetizer</th>
+                <thead role="rowgroup">
+                  <tr role="row">
+                    <th scope="col" role="columnheader" id="orders-t1-c0">Person</th>
+                    <th scope="col" role="columnheader" id="orders-t1-c1">Personal order</th>
+                    <th scope="col" role="columnheader" id="orders-t1-c2">Shared appetizer</th>
                   </tr>
                 </thead>
-                <tbody>
-                  <tr><th scope="row">Maya</th><td data-label="Personal order">$18 salad</td><td data-label="Shared appetizer">Included</td></tr>
-                  <tr><th scope="row">Alex</th><td data-label="Personal order">$52 steak and wine</td><td data-label="Shared appetizer">Included</td></tr>
-                  <tr><th scope="row">Sam</th><td data-label="Personal order">$38 pasta and cocktail</td><td data-label="Shared appetizer">Included</td></tr>
+                <tbody role="rowgroup">
+                  <tr role="row"><th scope="row" role="rowheader" id="orders-t1-r1">Maya</th><td data-label="Personal order" role="cell" headers="orders-t1-c1 orders-t1-r1">$18 salad</td><td data-label="Shared appetizer" role="cell" headers="orders-t1-c2 orders-t1-r1">Included</td></tr>
+                  <tr role="row"><th scope="row" role="rowheader" id="orders-t1-r2">Alex</th><td data-label="Personal order" role="cell" headers="orders-t1-c1 orders-t1-r2">$52 steak and wine</td><td data-label="Shared appetizer" role="cell" headers="orders-t1-c2 orders-t1-r2">Included</td></tr>
+                  <tr role="row"><th scope="row" role="rowheader" id="orders-t1-r3">Sam</th><td data-label="Personal order" role="cell" headers="orders-t1-c1 orders-t1-r3">$38 pasta and cocktail</td><td data-label="Shared appetizer" role="cell" headers="orders-t1-c2 orders-t1-r3">Included</td></tr>
                 </tbody>
               </table>
             </div>
@@ -358,28 +350,29 @@
             </div>
 
             <div class="sbf-table-wrap">
-              <table class="sbf-responsive-table sbf-result-table">
+              <table role="table" class="sbf-responsive-table sbf-result-table">
                 <caption class="sr-only">Hybrid split</caption>
-                <thead>
-                  <tr>
-                    <th scope="col">Person</th>
-                    <th scope="col">Personal items</th>
-                    <th scope="col">Shared item</th>
-                    <th scope="col">Tax and tip</th>
-                    <th scope="col">Fair share</th>
+                <thead role="rowgroup">
+                  <tr role="row">
+                    <th scope="col" role="columnheader" id="orders-t2-c0">Person</th>
+                    <th scope="col" role="columnheader" id="orders-t2-c1">Personal items</th>
+                    <th scope="col" role="columnheader" id="orders-t2-c2">Shared item</th>
+                    <th scope="col" role="columnheader" id="orders-t2-c3">Tax and tip</th>
+                    <th scope="col" role="columnheader" id="orders-t2-c4">Fair share</th>
                   </tr>
                 </thead>
-                <tbody>
-                  <tr><th scope="row">Maya</th><td data-label="Personal items">$18.00</td><td data-label="Shared item">$6.00</td><td data-label="Tax and tip">$6.00</td><td data-label="Fair share"><strong>$30.00</strong></td></tr>
-                  <tr><th scope="row">Alex</th><td data-label="Personal items">$52.00</td><td data-label="Shared item">$6.00</td><td data-label="Tax and tip">$14.50</td><td data-label="Fair share"><strong>$72.50</strong></td></tr>
-                  <tr><th scope="row">Sam</th><td data-label="Personal items">$38.00</td><td data-label="Shared item">$6.00</td><td data-label="Tax and tip">$11.00</td><td data-label="Fair share"><strong>$55.00</strong></td></tr>
-                  <tr class="sbf-total-row"><th scope="row">Total</th><td data-label="Personal items">$108.00</td><td data-label="Shared item">$18.00</td><td data-label="Tax and tip">$31.50</td><td data-label="Fair share"><strong>$157.50</strong></td></tr>
+                <tbody role="rowgroup">
+                  <tr role="row"><th scope="row" role="rowheader" id="orders-t2-r1">Maya</th><td data-label="Personal items" role="cell" headers="orders-t2-c1 orders-t2-r1">$18.00</td><td data-label="Shared item" role="cell" headers="orders-t2-c2 orders-t2-r1">$6.00</td><td data-label="Tax and tip" role="cell" headers="orders-t2-c3 orders-t2-r1">$6.00</td><td data-label="Fair share" role="cell" headers="orders-t2-c4 orders-t2-r1"><strong>$30.00</strong></td></tr>
+                  <tr role="row"><th scope="row" role="rowheader" id="orders-t2-r2">Alex</th><td data-label="Personal items" role="cell" headers="orders-t2-c1 orders-t2-r2">$52.00</td><td data-label="Shared item" role="cell" headers="orders-t2-c2 orders-t2-r2">$6.00</td><td data-label="Tax and tip" role="cell" headers="orders-t2-c3 orders-t2-r2">$14.50</td><td data-label="Fair share" role="cell" headers="orders-t2-c4 orders-t2-r2"><strong>$72.50</strong></td></tr>
+                  <tr role="row"><th scope="row" role="rowheader" id="orders-t2-r3">Sam</th><td data-label="Personal items" role="cell" headers="orders-t2-c1 orders-t2-r3">$38.00</td><td data-label="Shared item" role="cell" headers="orders-t2-c2 orders-t2-r3">$6.00</td><td data-label="Tax and tip" role="cell" headers="orders-t2-c3 orders-t2-r3">$11.00</td><td data-label="Fair share" role="cell" headers="orders-t2-c4 orders-t2-r3"><strong>$55.00</strong></td></tr>
+                  <tr class="sbf-total-row" role="row"><th scope="row" role="rowheader" id="orders-t2-r4">Total</th><td data-label="Personal items" role="cell" headers="orders-t2-c1 orders-t2-r4">$108.00</td><td data-label="Shared item" role="cell" headers="orders-t2-c2 orders-t2-r4">$18.00</td><td data-label="Tax and tip" role="cell" headers="orders-t2-c3 orders-t2-r4">$31.50</td><td data-label="Fair share" role="cell" headers="orders-t2-c4 orders-t2-r4"><strong>$157.50</strong></td></tr>
                 </tbody>
               </table>
             </div>
 
             <aside class="sbf-result-callout" aria-labelledby="maya-difference-title">
-              <h3 id="maya-difference-title">The difference for Maya: $22.50</h3>
+              <div class="orders-share motion-paused" data-motion aria-hidden="true"><div class="orders-share-row"><div><span>Equal split</span><b>$52.50</b></div><div class="orders-share-track"><i></i></div></div><div class="orders-share-row orders-share-hybrid"><div><span>Hybrid split</span><b>$30.00</b></div><div class="orders-share-track"><i></i></div></div></div>
+              <h3 id="maya-difference-title">The difference for Maya: <span class="orders-difference-amount">$22.50</span></h3>
               <p>With an equal split, Maya pays $52.50. With the hybrid split, she pays $30.00. The hybrid method keeps personal orders personal while still dividing the appetizer that everyone shared.</p>
             </aside>
             <p>An equal split is not dishonest; it is a convenience method. The hybrid split is clearer in this example because the personal orders differ substantially.</p>
@@ -408,37 +401,37 @@
               <article class="template-card" data-template-id="before-ordering">
                 <div class="template-card__meta"><span>Before ordering</span></div>
                 <blockquote class="template-card__message">Are we thinking an even split tonight, or should we each cover our own items and divide anything shared?</blockquote>
-                <button type="button" class="copy-button" data-copy-text aria-label="Copy text">Copy text</button>
+                <button type="button" class="copy-button" data-copy-text aria-label="Copy text">Copy text</button><div class="orders-feedback-slot"></div>
               </article>
               <article class="template-card" data-template-id="bill-arrives">
                 <div class="template-card__meta"><span>When the bill arrives</span></div>
                 <blockquote class="template-card__message">My order was quite a bit lower this time. Would it work if I cover mine and we split the shared items?</blockquote>
-                <button type="button" class="copy-button" data-copy-text aria-label="Copy text">Copy text</button>
+                <button type="button" class="copy-button" data-copy-text aria-label="Copy text">Copy text</button><div class="orders-feedback-slot"></div>
               </article>
               <article class="template-card" data-template-id="some-drinks">
                 <div class="template-card__meta"><span>When only some people ordered drinks</span></div>
                 <blockquote class="template-card__message">Could we keep drinks with whoever ordered them and split the shared food between everyone?</blockquote>
-                <button type="button" class="copy-button" data-copy-text aria-label="Copy text">Copy text</button>
+                <button type="button" class="copy-button" data-copy-text aria-label="Copy text">Copy text</button><div class="orders-feedback-slot"></div>
               </article>
               <article class="template-card" data-template-id="normally-even">
                 <div class="template-card__meta"><span>When the group normally splits evenly</span></div>
                 <blockquote class="template-card__message">I know we normally split evenly, but the totals are pretty different tonight. Could we itemize this one?</blockquote>
-                <button type="button" class="copy-button" data-copy-text aria-label="Copy text">Copy text</button>
+                <button type="button" class="copy-button" data-copy-text aria-label="Copy text">Copy text</button><div class="orders-feedback-slot"></div>
               </article>
               <article class="template-card" data-template-id="too-complicated">
                 <div class="template-card__meta"><span>When someone says itemizing is too complicated</span></div>
                 <blockquote class="template-card__message">We don&rsquo;t need to calculate every tiny thing. We can keep personal orders separate and split the shared items evenly.</blockquote>
-                <button type="button" class="copy-button" data-copy-text aria-label="Copy text">Copy text</button>
+                <button type="button" class="copy-button" data-copy-text aria-label="Copy text">Copy text</button><div class="orders-feedback-slot"></div>
               </article>
               <article class="template-card" data-template-id="already-paid">
                 <div class="template-card__meta"><span>When one person already paid</span></div>
                 <blockquote class="template-card__message">Thanks for covering it. Let&rsquo;s separate the personal items and shared items first, then we can send the correct amounts.</blockquote>
-                <button type="button" class="copy-button" data-copy-text aria-label="Copy text">Copy text</button>
+                <button type="button" class="copy-button" data-copy-text aria-label="Copy text">Copy text</button><div class="orders-feedback-slot"></div>
               </article>
               <article class="template-card" data-template-id="called-cheap">
                 <div class="template-card__meta"><span>When someone calls it cheap</span></div>
                 <blockquote class="template-card__message">I&rsquo;m not trying to make the meal awkward. I just think paying for what we ordered and splitting the shared items is the clearest option.</blockquote>
-                <button type="button" class="copy-button" data-copy-text aria-label="Copy text">Copy text</button>
+                <button type="button" class="copy-button" data-copy-text aria-label="Copy text">Copy text</button><div class="orders-feedback-slot"></div>
               </article>
             </div>
             <p>A short, neutral sentence usually works better than a long explanation. State the method you are suggesting, then let the group respond.</p>
@@ -477,14 +470,14 @@
               <p class="lt-paragraphGap">If the original split was clear but the cost changed later because someone canceled or a refund arrived, <a href="/blog/how-to-split-shared-costs-when-someone-cancels/">recalculate the shared cost after the cancellation</a>.</p>
 
               <div class="sbf-table-wrap">
-                <table class="sbf-responsive-table sbf-next-action-table">
+                <table role="table" class="sbf-responsive-table sbf-next-action-table">
                   <caption class="sr-only">What happens next</caption>
-                  <thead><tr><th scope="col">What happens next</th><th scope="col">Best next action</th></tr></thead>
-                  <tbody>
-                    <tr><th scope="row">Everyone pays immediately</th><td data-label="Best next action">The Split Expense Calculator is enough.</td></tr>
-                    <tr><th scope="row">One person paid and everyone else will repay later</th><td data-label="Best next action">Use the Group Payback Calculator to check paid and open shares.</td></tr>
-                    <tr><th scope="row">Some people paid only part</th><td data-label="Best next action">Keep the original share, the amount paid, and the amount still open as separate values.</td></tr>
-                    <tr><th scope="row">The same people share costs repeatedly</th><td data-label="Best next action">Use a running balance or Shared Expense Tracker instead of rebuilding one restaurant bill each time.</td></tr>
+                  <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader" id="orders-t3-c0">What happens next</th><th scope="col" role="columnheader" id="orders-t3-c1">Best next action</th></tr></thead>
+                  <tbody role="rowgroup">
+                    <tr role="row"><th scope="row" role="rowheader" id="orders-t3-r1">Everyone pays immediately</th><td data-label="Best next action" role="cell" headers="orders-t3-c1 orders-t3-r1">The Split Expense Calculator is enough.</td></tr>
+                    <tr role="row"><th scope="row" role="rowheader" id="orders-t3-r2">One person paid and everyone else will repay later</th><td data-label="Best next action" role="cell" headers="orders-t3-c1 orders-t3-r2">Use the Group Payback Calculator to check paid and open shares.</td></tr>
+                    <tr role="row"><th scope="row" role="rowheader" id="orders-t3-r3">Some people paid only part</th><td data-label="Best next action" role="cell" headers="orders-t3-c1 orders-t3-r3">Keep the original share, the amount paid, and the amount still open as separate values.</td></tr>
+                    <tr role="row"><th scope="row" role="rowheader" id="orders-t3-r4">The same people share costs repeatedly</th><td data-label="Best next action" role="cell" headers="orders-t3-c1 orders-t3-r4">Use a running balance or Shared Expense Tracker instead of rebuilding one restaurant bill each time.</td></tr>
                   </tbody>
                 </table>
               </div>
@@ -501,7 +494,7 @@
                     data-source-cluster="shared-expenses"
                     data-step-destination="app-store:group-paybacks"
                   >
-                    <img src="https://tools.applemediaservices.com/api/badges/download-on-the-app-store/black/en-us?size=250x83" alt="Download You Owe Me on the App Store" loading="lazy" width="250" height="83" />
+                    <img src="/images/shared/app-store/download-on-the-app-store-black.svg" alt="Download You Owe Me on the App Store" loading="lazy" width="250" height="83" />
                   </a>
                   <a href="/tools/group-payback-calculator/" class="lt-primaryCta">Check who has paid</a>
                   <a href="/solutions/group-payback-tracker/" class="lt-textCta">See how Group Paybacks works</a>
@@ -606,7 +599,7 @@
                 data-source-cluster="shared-expenses"
                 data-step-destination="app-store:group-paybacks"
               >
-                <img src="https://tools.applemediaservices.com/api/badges/download-on-the-app-store/black/en-us?size=250x83" alt="Download You Owe Me on the App Store" loading="lazy" width="250" height="83" />
+                <img src="/images/shared/app-store/download-on-the-app-store-black.svg" alt="Download You Owe Me on the App Store" loading="lazy" width="250" height="83" />
               </a>
               <a href="/tools/split-expense-calculator/" class="lt-primaryCta">Calculate the original split</a>
               <a href="/solutions/group-payback-tracker/" class="lt-textCta">See how Group Paybacks works</a>
@@ -619,7 +612,7 @@
             <li><a href="/blog/" class="button">Back to blog</a></li>
             <li><a href="/tools/split-expense-calculator/" class="button">Split Expense Calculator</a></li>
           </ul>
-        </article>
+        </div><aside><details class="outline" open><summary>On this page</summary><nav aria-label="On this page"><a href="#quick-answer-title">Quick answer</a><a href="#even-split-title">Should the bill still be split evenly?</a><a href="#choose-the-fairest-split-title">Choose the fairest split</a><a href="#worked-example-title">Worked example: equal split versus hybrid split</a><a href="#common-situations-title">Common situations that change the answer</a><a href="#scripts-title">What to say without sounding cheap</a><a href="#calculator-title">How to calculate different orders with the Split Expense Calculator</a><a href="#payback-title">When one person paid first, the problem changes</a><a href="#best-next-step-blog_how_to_split_a_bill_fairly_when_one_person_ordered_less-title">Choose your next step</a><a href="#clear-split-title">Aim for a clear split, not a perfect accounting exercise</a><a href="#faq-title">Frequently asked questions</a><a href="#final-cta-title">Choose the shares first. Track the paybacks only if they stay open.</a></nav></details></aside></div></article>
       </div>
 
       <div id="copyright">
@@ -640,15 +633,9 @@
     </div>
 
     <script src="/scripts/sales.js?v=kohome20261106"></script>
-    <script src="/scripts/split-bill-fairly-answer.js"></script>
+    <script src="/scripts/split-bill-fairly-answer.js?v=differentorders20261223-1"></script>
     <script type="module" src="/scripts/analytics.js?v=komoney20261106"></script>
-    <script src="/assets/js/jquery.min.js"></script>
-    <script src="/assets/js/jquery.scrollex.min.js"></script>
-    <script src="/assets/js/jquery.scrolly.min.js"></script>
-    <script src="/assets/js/browser.min.js"></script>
-    <script src="/assets/js/breakpoints.min.js"></script>
-    <script src="/assets/js/util.js"></script>
-    <script src="/assets/js/main.js?v=kohome20261106"></script>
     <script src="/scripts/app-language-support.js?v=kohome20261106"></script>
+    <script src="/scripts/reader.js"></script>
   </body>
 </html>
