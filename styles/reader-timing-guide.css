@@ -1,0 +1,75 @@
+/* The approved home/reader palette and type replace the former article sheet.
+   The timeline is a reading guide, not a schedule or a live notification. */
+.timing-guide-page .timing-banner{padding:28px 0 65px}
+.timing-guide-page .timing-blog{display:inline-flex;align-items:center;min-height:30px;font-size:14px;margin-bottom:41px;text-decoration:none}
+.timing-guide-page .timing-hero{display:grid;grid-template-columns:1.4fr 1fr;gap:6%;align-items:center}
+.timing-guide-page .timing-hero .major{margin:0}
+.timing-guide-page .timing-hero h1{font-size:clamp(44px,4vw,58px);line-height:1.09;letter-spacing:-.052em;text-wrap:balance}
+.timing-guide-page .timing-hero h1 em{display:inline}
+.timing-guide-page .timing-hero .lt-lead{font-size:20px;line-height:1.55;letter-spacing:-.022em;color:var(--sub);margin-top:28px;max-width:34em}
+.timing-guide-page .timing-hero-photo{margin:0}
+.timing-guide-page .timing-hero-photo img{width:100%;border-radius:30px;box-shadow:0 24px 50px #103e3212}
+.timing-guide-page .copy>h2{margin-top:2.1em}
+.timing-guide-page .timing-timeline{margin:0 0 47px}
+.timing-guide-page .timing-timeline>h2{margin-top:0}
+.timing-guide-page .timing-event{position:relative;margin-left:8px;padding:24px 0 27px 33px;border-left:1px solid #a5c5b3}
+.timing-guide-page .timing-event:before{content:"";position:absolute;left:-6px;top:36px;width:11px;height:11px;border:2px solid #679e7e;border-radius:50%;background:#fff;box-shadow:0 0 0 6px #fff}
+.timing-guide-page .timing-event h3{font-size:26px;line-height:1.25;margin:0 0 17px;letter-spacing:-.035em}
+.timing-guide-page .timing-event p{font-size:18px;line-height:1.65;margin:0}
+.timing-guide-page .timing-event--current:before{background:#287258;border-color:#287258;box-shadow:0 0 0 6px #e4f6eb}
+.timing-guide-page .timing-marker{content:"";position:absolute;left:-12px;top:30px;width:23px;height:23px;border:1px solid #81b79a;border-radius:50%;opacity:.8;pointer-events:none}
+body.reader-ready.timing-guide-page .timing-marker{animation:timing-marker .85s ease-out both}
+body.reader-ready.timing-guide-page .timing-marker.motion-paused{animation-play-state:paused}
+@keyframes timing-marker{from{transform:scale(.65);opacity:.2}to{transform:scale(1);opacity:.8}}
+.timing-guide-page .timing-moment{position:relative;margin:37px 0 37px;padding:28px;border:1px solid #d7e9df;border-radius:26px 26px 26px 6px;background:#edf9f2}
+.timing-guide-page .timing-moment h3{font-size:30px;line-height:1.2;margin:0 0 20px;padding-right:45px}
+.timing-guide-page .timing-moment>p:first-of-type{font-size:23px;line-height:1.45;font-weight:600;color:var(--hot);letter-spacing:-.025em;margin-bottom:23px}
+.timing-guide-page .timing-moment:before{content:"";position:absolute;right:29px;top:41px;width:25px;height:1px;background:#287258}
+.timing-guide-page .timing-moment:after{content:"";position:absolute;right:29px;top:37px;width:8px;height:8px;border-top:1px solid #287258;border-right:1px solid #287258;transform:rotate(45deg)}
+.timing-guide-page .timing-update{border-radius:26px 26px 6px 26px;background:#fff;border-color:#a5c8b4;margin-left:27px}
+.timing-guide-page .timing-followup{margin-right:27px}
+.timing-guide-page .timing-update:after{right:47px;transform:rotate(-135deg)}
+.timing-guide-page .copy .lt-articleImage{margin:42px 0}
+.timing-guide-page .copy .lt-articleImage img{width:100%;border-radius:26px;border:1px solid #e0ebe5}
+.timing-guide-page .timing-life{margin-top:62px}
+.timing-guide-page .timing-life>h2{margin-top:0}
+.timing-guide-page .timing-life article{border-top:1px solid var(--line);padding:29px 0;margin-top:27px}
+.timing-guide-page .timing-life h3{font-size:29px;margin-top:0}
+.timing-guide-page .copy>.lt-cta{display:flex;align-items:center;padding:27px;background:#edf9f2;border-radius:25px;box-shadow:none}
+.timing-guide-page .lt-appStoreBtn{margin:0}
+.timing-guide-page .lt-appStoreBtn img{width:154px;height:auto}
+.timing-guide-page .copy>ul.timing-related{padding:0;list-style:none;margin:28px 0}
+.timing-guide-page .copy>ul.timing-related>li{margin:0;padding:17px 0;border-bottom:1px solid var(--line)}
+.timing-guide-page .copy>ul.timing-related a{display:block;min-height:44px;padding-block:8px}
+.timing-guide-page .copy hr{border:0;border-top:1px solid var(--line);margin:43px 0}
+.timing-guide-page .copy .lt-pageMeta{font-size:14px;line-height:1.65;color:var(--sub)}
+.timing-guide-page .copy .lt-actions a.button{white-space:normal;min-height:48px;height:auto;padding-block:12px;line-height:1.4;text-align:center;max-width:100%}
+.timing-guide-page .outline{max-height:calc(100svh - 80px);overflow:auto;padding:3px 5px 8px}
+@media(max-width:1100px) and (min-width:761px){
+ .timing-guide-page .timing-hero{grid-template-columns:1fr;gap:0}
+ .timing-guide-page .timing-hero h1{font-size:49px;max-width:23ch}
+ .timing-guide-page .timing-hero .lt-lead{max-width:36em}
+ .timing-guide-page .timing-hero-photo{margin-top:35px;max-width:100%}
+ .timing-guide-page .timing-hero-photo img{aspect-ratio:1.9;object-fit:cover;object-position:center 55%}
+}
+@media(max-width:760px){
+ .timing-guide-page .timing-banner{padding:17px 0 35px}
+ .timing-guide-page .timing-blog{font-size:13px;margin-bottom:26px}
+ .timing-guide-page .timing-hero{display:block}
+ .timing-guide-page .timing-hero h1{font-size:clamp(32px,9.3vw,45px);line-height:1.1}
+ .timing-guide-page .timing-hero .lt-lead{font-size:18px;line-height:1.55;margin-top:25px}
+ .timing-guide-page .timing-hero-photo{margin-top:30px}
+ .timing-guide-page .timing-hero-photo img{border-radius:24px}
+ .timing-guide-page .timing-event{padding-left:25px;margin-left:7px}
+ .timing-guide-page .timing-event h3{font-size:24px}
+ .timing-guide-page .timing-event p{font-size:18px}
+ .timing-guide-page .timing-moment{padding:23px;margin-inline:0}
+ .timing-guide-page .timing-moment h3{font-size:27px}
+ .timing-guide-page .timing-moment>p:first-of-type{font-size:21px}
+ .timing-guide-page .timing-moment:before{right:24px;top:36px}
+ .timing-guide-page .timing-moment:after{right:24px;top:32px}
+ .timing-guide-page .timing-update:after{right:42px}
+ .timing-guide-page .timing-life h3{font-size:26px}
+}
+@media(prefers-reduced-motion:reduce){.timing-guide-page .timing-marker{animation:none!important;transform:none}}
+@media print{.timing-guide-page .timing-hero{display:block}.timing-guide-page .outline{display:none}.timing-guide-page .reading{display:block}.timing-guide-page .timing-marker{animation:none!important}.timing-guide-page .timing-moment{break-inside:avoid}@page{margin:15mm}}
