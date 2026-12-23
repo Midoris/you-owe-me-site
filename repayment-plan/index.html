@@ -47,11 +47,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Repayment plans | You Owe Me</title>
     <link rel="icon" href="/images/shared/brand/icon_3_0.png" type="image/png" />
-    <link rel="stylesheet" href="/styles/repayment-proposal-recipient.css" />
+    <link rel="stylesheet" href="/styles/reader.css" />
+    <link rel="stylesheet" href="/styles/reader-repayment-plan.css" />
     <script type="module" src="/scripts/repayment-proposal-recipient.mjs"></script>
   </head>
 
-  <body class="repayment-proposal-recipient-page">
+  <body class="reader-page repayment-proposal-recipient-page">
     <div id="wrapper">
       <div id="nav">
         <div class="rp-brand">
@@ -104,6 +105,7 @@
         </article>
 
         <section class="rp-view rp-hero rp-empty" id="saved-library" aria-labelledby="library-title" hidden>
+          <div class="rp-library-art" aria-hidden="true"><div class="rp-paper rp-paper-back"></div><div class="rp-paper rp-paper-middle"></div><div class="rp-paper rp-paper-front"><svg viewBox="0 0 64 64" width="64" height="64"><path d="M16 13h32a5 5 0 0 1 5 5v31a5 5 0 0 1-5 5H16a5 5 0 0 1-5-5V18a5 5 0 0 1 5-5ZM11 25h42M22 8v11M42 8v11"></path><path d="M21 35h3m7 0h3m7 0h3M21 44h3m7 0h3m7 0h3"></path></svg><i></i><i></i></div></div>
           <h1 id="library-title" tabindex="-1">Saved repayment plans</h1>
           <p id="library-description"></p>
           <ul class="rp-library" id="saved-plans"></ul>
@@ -111,6 +113,7 @@
         </section>
 
         <section class="rp-view rp-hero rp-empty" id="invalid-link" aria-labelledby="invalid-title" hidden>
+          <div class="rp-link-art" aria-hidden="true"><svg viewBox="0 0 96 96" width="96" height="96"><path d="m37 61-8 8a14 14 0 0 1-20-20l14-14a14 14 0 0 1 20 0M59 35l8-8a14 14 0 0 1 20 20L73 61a14 14 0 0 1-20 0M30 55l11-11M55 52l11-11M44 24l4-10M50 72l-4 10"></path></svg></div>
           <h1 id="invalid-title" tabindex="-1">This plan link couldn’t be opened</h1>
           <p>Try opening the complete link from the original message, or ask the sender for a new link.</p>
           <button class="rp-secondary" type="button" id="invalid-show-saved" hidden>View saved plans</button>
