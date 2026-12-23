@@ -1,3 +1,7 @@
+import {
+  normalizeReviewedRepeatedBorrowingReaderSource, assertRepeatedBorrowingReader,
+  repeatedBorrowingReaderReview, repeatedBorrowingReaderFragments,
+} from '../tests/helpers/reviewed-repeated-borrowing-reader.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
@@ -8,7 +12,7 @@ import {assertExactReviewedInverses} from '../tests/helpers/exact-reviewed-inver
 import {normalizeReviewedRunningBalanceOpeningSource,normalizeReviewedRepeatBorrowingOpeningSource,normalizeReviewedSeoSource} from '../tests/helpers/reviewed-language-copy.mjs';
 import {contentRegistry} from '../content/content-registry.mjs';
 const base='dc8ef1a2f8c6168615ba37a92b6a26574d7a8d94',file='blog/how-to-handle-a-friend-who-keeps-borrowing-money/index.html',cssFile='styles/friend-keeps-borrowing-money.css',jsFile='scripts/repayment-reminder-text-examples.js',route='/blog/how-to-handle-a-friend-who-keeps-borrowing-money/';
-const read=f=>readFileSync(new URL('../'+f,import.meta.url),'utf8'),old=f=>execFileSync('git',['show',base+':'+f],{encoding:'utf8',maxBuffer:10*1024*1024}),html=read(file),prior=old(file),doc=parseStaticPage(html),before=parseStaticPage(prior),attrs=n=>{assert.ok(n);return Object.fromEntries(n.attributes);},text=n=>{assert.ok(n);return n.textContent.trim().replace(/\s+/g,' ');},serialize=n=>({tag:n.tagName,attrs:attrs(n),text:n._text,children:n.children.map(serialize)});
+const read=f=>normalizeReviewedRepeatedBorrowingReaderSource(readFileSync(new URL('../'+f,import.meta.url),'utf8'),f),old=f=>execFileSync('git',['show',base+':'+f],{encoding:'utf8',maxBuffer:10*1024*1024}),html=read(file),prior=old(file),doc=parseStaticPage(html),before=parseStaticPage(prior),attrs=n=>{assert.ok(n);return Object.fromEntries(n.attributes);},text=n=>{assert.ok(n);return n.textContent.trim().replace(/\s+/g,' ');},serialize=n=>({tag:n.tagName,attrs:attrs(n),text:n._text,children:n.children.map(serialize)});
 // Editorial revision, 2026-12-12. These expectations are independent of the page DOM.
 const payloads={
  'friend-stop-pattern':"I care about you, but I'm going to stop lending money. Please don't ask me for another loan.",
@@ -57,4 +61,159 @@ for(const scenario of ['api','fallback','denied','pending'])test('all eight curr
 
 test('older pending denial cannot fallback, steal focus or announce a previous script after a newer successful Copy',async()=>{
  const e=runtime();let reject;e.context.navigator.clipboard.writeText=()=>new Promise((_,no)=>{reject=no;});await e.click('[data-copy-template="friend-stop-pattern"]');e.context.navigator.clipboard.writeText=async value=>{e.copied.push(value);};const button=e.query('[data-copy-template="friend-still-owes"]');button.focus();await e.click('[data-copy-template="friend-still-owes"]');let attempts=0;e.document.execCommand=()=>{attempts++;return true;};reject(Error('older denied'));await flush();assert.equal(attempts,0);assert.equal(e.document.activeElement,button);assert.deepEqual(e.copied,[payloads['friend-still-owes']]);assert.equal(e.events.length,1);assert.equal(e.events[0].detail.template_id,'friend-still-owes');assert.equal(button.closest('.template-card').querySelector('[data-copy-feedback]').textContent,'Copied message.');
+});
+
+// Reader review 074. Historical tests above still read the exact reviewed 9f
+// representation; these tests deliberately execute the actual current page.
+const active074 = readFileSync(new URL('../' + file, import.meta.url), 'utf8');
+const activeCss074 = readFileSync(new URL('../styles/reader-repeated-borrowing.css', import.meta.url), 'utf8');
+const source074 = execFileSync('git', ['show', '9f9ffa29:' + file], {encoding: 'utf8'});
+const ui074 = readFileSync(new URL('../scripts/reader-repeated-borrowing.js', import.meta.url), 'utf8');
+const controller074 = readFileSync(new URL('../scripts/repayment-reminder-text-examples.js', import.meta.url), 'utf8');
+const digest074 = source => createHash074('sha256').update(source).digest('hex');
+import {createHash as createHash074} from 'node:crypto';
+
+function assertActive074(source = active074, css = activeCss074) {
+  assertRepeatedBorrowingReader(source, css, source074);
+}
+
+test('074 actual reader preserves all source blocks, metadata, copy jobs, table associations, QR and separate request', () => {
+  assert.equal(digest074(active074), repeatedBorrowingReaderReview.after);
+  assert.equal(digest074(activeCss074), repeatedBorrowingReaderReview.css);
+  assert.equal(digest074(ui074), repeatedBorrowingReaderReview.ui);
+  assert.equal(digest074(controller074), '6b70a81912b99e0b812efaedff05508deaa3d155722b1057660f64e0ed23deb0');
+  assertActive074();
+});
+
+test('074 live assertions reject each15cell, each4Store target, each8message and new display/history/UI mutations without a page-hash shortcut', () => {
+  assertActive074();
+  const replaceAt = (match, replacement) => active074.slice(0, match.index)
+    + replacement + active074.slice(match.index + match[0].length);
+  const cells = [...active074.matchAll(/<(?:th|td)\b[^>]*>[\s\S]*?<\/(?:th|td)>/g)];
+  assert.equal(cells.length, 15);
+  for (const match of cells) {
+    assert.throws(() => assertActive074(replaceAt(match, match[0].replace('>', '>Changed '))), String(match.index));
+  }
+  const stores = [...active074.matchAll(/ppid=0ad25f49-9026-4d8b-99ea-9581a98702db/g)];
+  assert.equal(stores.length, 4);
+  for (const match of stores) assert.throws(() => assertActive074(replaceAt(match, 'ppid=WRONG')), String(match.index));
+  const messages = [...active074.matchAll(/<blockquote\b[^>]*class="template-card__message"[^>]*>[\s\S]*?<\/blockquote>/g)];
+  assert.equal(messages.length, 8);
+  for (const match of messages) {
+    assert.throws(() => assertActive074(replaceAt(match, match[0].replace('>', '>Changed '))), String(match.index));
+  }
+  const probes = [
+    ['<title>', '<title>Changed '],
+    ['headers="repeat-borrowing-col-1"', 'headers="wrong"'],
+    ['data-label="Open on this item"', 'data-label="Wrong"'],
+    ['<span>June 3</span>', '<span>July 3</span>'],
+    ['<strong>−$10</strong>', '<strong>−$11</strong>'],
+    ['<span>Still owed</span><strong>$65</strong>', '<span>Still owed</span><strong>$115</strong>'],
+    ['<span>July 2 — new request</span><strong>$50</strong>', '<span>July 2 — new request</span><strong>$65</strong>'],
+    ['Borrow<wbr>ing', 'Borrowing<wbr>'],
+    ['data-iphone-handoff-replaces="friend-borrowing-primary-download"', 'data-iphone-handoff-replaces="wrong"'],
+    ['datetime="2026-12-12"', 'datetime="2026-12-13"'],
+    ['data-track-location="friend_borrowing_final_app_store_cta"', 'data-track-location="wrong"'],
+    ['<script src="/scripts/reader-repeated-borrowing.js"></script>', ''],
+    ['<script src="/scripts/reader-article-feedback.js"></script>', ''],
+  ];
+  for (const [from, to] of probes) {
+    assert.ok(active074.includes(from), from);
+    assert.throws(() => assertActive074(active074.replace(from, to)), from);
+  }
+  for (const [from, to] of [
+    ['max-width:35em', 'max-width:5em'],
+    ['min-width:1100px', 'min-width:0px'],
+    ['hyphens:manual', 'hyphens:auto'],
+    ['inline-size:max-content;max-inline-size:100%', 'inline-size:5px;max-inline-size:100%'],
+    ['scroll-margin-block:16px', 'scroll-margin-block:0'],
+    ['background:#e6f8ef', 'background:#000'],
+    ['.reader-repeated-borrowing .template-card{', '.wrong .template-card{'],
+  ]) {
+    assert.ok(activeCss074.includes(from), from);
+    assert.throws(() => assertActive074(active074, activeCss074.replace(from, to)), from);
+  }
+});
+
+test('074 reviewed inverse is exact and path-scoped; changed bytes and duplicate literal fragments remain visible', () => {
+  assert.equal(normalizeReviewedRepeatedBorrowingReaderSource(active074, file), source074);
+  assert.equal(normalizeReviewedRepeatedBorrowingReaderSource(Buffer.from(active074), file).toString(), source074);
+  assert.equal(normalizeReviewedRepeatedBorrowingReaderSource(active074, 'another/index.html'), active074);
+  for (const [fragment] of repeatedBorrowingReaderFragments) {
+    assert.equal(active074.split(fragment).length, 2);
+    const altered = active074.replace(fragment, fragment + '\nUNREVIEWED\n');
+    assert.equal(normalizeReviewedRepeatedBorrowingReaderSource(altered, file), altered);
+    assert.notEqual(altered, source074);
+    assert.equal(normalizeReviewedRepeatedBorrowingReaderSource(active074 + fragment, file), active074 + fragment);
+  }
+});
+
+function touchFocusRuntime074(script = ui074) {
+  const runtime = pageRuntime(active074);
+  runtime.run(script);
+  const cardA = runtime.query('#friend-stop-pattern');
+  const cardB = runtime.query('#friend-one-last-time');
+  const buttonA = cardA.querySelector('[data-copy-template]');
+  const buttonB = cardB.querySelector('[data-copy-template]');
+  return {runtime, cardA, cardB, buttonA, buttonB};
+}
+
+async function checkTouchFocus074(script) {
+  const {runtime, cardA, cardB, buttonA, buttonB} = touchFocusRuntime074(script);
+  for (const [focused, expected] of [
+    [cardA, buttonA], [cardB, cardB], [buttonB, buttonB], [runtime.document.body, runtime.document.body],
+  ]) {
+    runtime.document.activeElement = focused;
+    await runtime.click('[data-copy-template="friend-stop-pattern"]');
+    assert.equal(runtime.document.activeElement, expected, 'only current article focus changes');
+  }
+  assert.equal(runtime.timers.length, 0);
+  assert.equal(runtime.scrolls.length, 0);
+  assert.equal(runtime.events.length, 0);
+  assert.equal(runtime.copied.length, 0);
+}
+
+test('074 touch focus guard executes only for the current source card, with no timers, scrolling, data or event side effects', async () => {
+  await checkTouchFocus074(ui074);
+  await assert.rejects(() => checkTouchFocus074(ui074.replace('document.activeElement === card', 'document.activeElement !== card')));
+  await assert.rejects(() => checkTouchFocus074(ui074.replace('button.focus({preventScroll: true});', '{}')));
+  const runtime = pageRuntime(active074.replace('reader-page article reader-repeated-borrowing', 'reader-page article another-page'));
+  runtime.run(ui074);
+  const card = runtime.query('#friend-stop-pattern');
+  runtime.document.activeElement = card;
+  await runtime.click('[data-copy-template="friend-stop-pattern"]');
+  assert.equal(runtime.document.activeElement, card, 'no opt-in, no focus correction');
+});
+
+test('074 actual current eight copy jobs keep exact source payloads/events and visible local feedback on success and failure', async () => {
+  const expected = parseStaticPage(source074).querySelectorAll('[data-template-id]');
+  for (const denied of [false, true]) {
+    const runtime = pageRuntime(active074, {clipboardFails: denied, fallbackFails: denied});
+    runtime.run(ui074);
+    runtime.run(controller074);
+    for (const was of expected) {
+      const id = was.getAttribute('data-template-id');
+      const card = runtime.query('[data-template-id="' + id + '"]');
+      const button = card.querySelector('[data-copy-template]');
+      runtime.document.activeElement = card;
+      await runtime.click('[data-copy-template="' + id + '"]');
+      assert.equal(runtime.document.activeElement, button);
+      assert.equal(runtime.document.querySelectorAll('textarea').length, 0);
+      if (denied) {
+        assert.equal(card.querySelector('[data-copy-feedback]').textContent,
+          'Copy did not work. Select the message text and copy it manually.');
+        assert.equal(runtime.events.length, 0);
+      } else {
+        assert.equal(runtime.copied.at(-1), was.querySelector('.template-card__message').textContent.trim());
+        assert.equal(card.querySelector('[data-copy-feedback]').textContent, 'Copied message.');
+        assert.deepEqual(runtime.events.at(-1), {
+          type: 'youoweme:tool-template-copy',
+          detail: {
+            page: 'friend_keeps_borrowing_money', template_id: id,
+            tone: was.getAttribute('data-tone'), category: was.getAttribute('data-category'),
+          },
+        });
+      }
+    }
+  }
 });
