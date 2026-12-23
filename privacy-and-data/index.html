@@ -3,7 +3,7 @@
   <head>
     <title>Privacy and Data | You Owe Me</title>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="apple-itunes-app" content="app-id=1147058670, affiliate-data=pt=117888502&amp;ct=website_smart_banner" />
     <meta name="robots" content="index, follow" />
 
@@ -178,27 +178,19 @@
     }
     </script>
 
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="stylesheet" href="/assets/css/fontawesome-all.min.css" />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Merriweather:300,700,300italic,700italic%7CSource+Sans+Pro:900&amp;display=swap" />
-    <link rel="stylesheet" href="../assets/css/main.css" />
-    <noscript><link rel="stylesheet" href="../assets/css/noscript.css" /></noscript>
-    <link rel="stylesheet" href="../styles/site-nav.css" />
-    <link rel="stylesheet" href="../styles/solutions.css" />
-    <link rel="stylesheet" href="../styles/best-next-step.css" />
-    <link rel="stylesheet" href="../styles/privacy-data.css" />
+    <link rel="stylesheet" href="/styles/reader.css" />
+    <link rel="stylesheet" href="/styles/reader-privacy.css" />
   </head>
 
-  <body class="is-preload privacy-data-page site-nav-page">
+  <body class="reader-page privacy-data-page site-nav-page">
     <div id="wrapper" class="fade-in">
       <header id="header">
         <a href="/" class="logo">You Owe Me</a>
       </header>
 
       <nav id="nav">
-        <ul class="links">
-          <li><a href="/">You Owe Me</a></li>
+        <a href="/" class="identity"><img width="36" height="36" alt="" src="/images/shared/brand/icon_3_0.png">You Owe Me</a>
+        <ul class="links" id="navigation">
           <li><a href="/solutions/">Solutions</a></li>
           <li><a href="/features/">Features</a></li>
           <li><a href="/reviews/">Reviews</a></li>
@@ -206,7 +198,9 @@
           <li><a href="/compare/">Compare</a></li>
           <li><a href="/blog/">Blog</a></li>
         </ul>
+        <div class="navend"><a class="get" href="https://apps.apple.com/us/app/loan-tracker-you-owe-me/id1147058670?pt=117888502&amp;ct=website_cta&amp;mt=8" data-cta-location="navigation">Get the app <svg class="sym next" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"></path></svg></a><button class="menu" type="button" aria-controls="navigation" aria-label="Open menu" aria-expanded="false"><svg class="sym menu" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24"><path d="M3 8h18M3 16h18"></path></svg><svg class="sym close" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"></path></svg></button></div>
       </nav>
+      <div class="read-progress" aria-hidden="true"></div>
 
       <div id="main">
         <article class="post featured">
@@ -220,11 +214,35 @@
             <div class="pd-hero-copy">
               <p class="pd-eyebrow">Privacy &amp; data clarity</p>
               <header class="major">
-                <h1 id="privacy-data-title">Privacy and Data in You Owe Me</h1>
+                <h1 id="privacy-data-title">Privacy and <span>Data in <span class="pd-brand-word">You Owe Me</span></span></h1>
               </header>
               <p class="pd-hero-lead">
                 A plain-English guide to what stays in the app, what can sync, what happens when you share a link, and how optional AI features work.
               </p>
+              <div class="pd-cta-row">
+                <a href="/privacy-policy/" class="pd-policy-cta" data-track-location="privacy_data_hero_policy">Read the full Privacy Policy <span aria-hidden="true">↗</span></a>
+                <a
+                  href="https://apps.apple.com/us/app/loan-tracker-you-owe-me/id1147058670?pt=117888502&amp;ct=website_cta&amp;mt=8"
+                  class="pd-primary-cta"
+                  data-track-location="privacy_data_hero_app_store"
+                >
+                  Download You Owe Me
+                </a>
+                <a href="/quick-start/" class="lt-textCta pd-tertiary-link" data-track-location="privacy_data_hero_quick_start">See how the app works</a>
+              </div>
+              <p class="pd-cta-note">Free download. Core tracking works without a mandatory You Owe Me account.</p>
+            </div>
+            <figure class="pd-privacy-scene" data-motion aria-hidden="true">
+              <div class="pd-scene-orbit"></div>
+              <div class="pd-scene-ledger"><img src="/assets/home/objects/receipt.webp" alt="" width="320" height="320" decoding="async"><span>Local ledger</span></div>
+              <svg class="pd-scene-lock" width="102" height="112" viewBox="0 0 102 112" fill="none"><path class="pd-shackle" d="M27 49V31C27 17.7 37.7 7 51 7S75 17.7 75 31V49" stroke="#287258" stroke-width="10" stroke-linecap="round"/><rect x="11" y="43" width="80" height="62" rx="21" fill="#103e32"/><circle cx="51" cy="68" r="7" fill="#d7f7e7"/><path d="M51 73V82" stroke="#d7f7e7" stroke-width="5" stroke-linecap="round"/></svg>
+              <div class="pd-scene-branch pd-scene-cloud"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6.5 19a4.5 4.5 0 0 1-.6-9 6.2 6.2 0 0 1 11.7-1.8A5.5 5.5 0 0 1 18 19H6.5Z"/></svg><span>Optional cloud features</span></div>
+              <div class="pd-scene-branch pd-scene-share"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="m10 14 4-4M8.5 16.5l-1 1a4.25 4.25 0 0 1-6-6l4-4a4.25 4.25 0 0 1 6 0m1 9a4.25 4.25 0 0 0 6 0l4-4a4.25 4.25 0 0 0-6-6l-1 1" transform="translate(1 0) scale(.9)"/></svg><span>User-chosen sharing</span></div>
+            </figure>
+          </section>
+
+          <section class="pd-context" aria-label="Privacy and data overview">
+            <div class="pd-context-copy">
               <p>
                 Money records are sensitive. You Owe Me is designed to help you keep a clear record of balances, repayments, shared expenses, reminders, notes, statements, and money conversations between real people. The core tracking experience can work without a mandatory You Owe Me account, and your working ledger is stored in the app's local database. Some features, such as iCloud sync, Cloud Accounts, Balance Sync, Live Links, temporary statement links, AI drafting, support, diagnostics, and exchange-rate lookup, use network services when you choose or enable them.
               </p>
@@ -235,18 +253,6 @@
                 <span>User-chosen sharing</span>
                 <span>Not a payment app</span>
               </div>
-              <div class="pd-cta-row">
-                <a
-                  href="https://apps.apple.com/us/app/loan-tracker-you-owe-me/id1147058670?pt=117888502&amp;ct=website_cta&amp;mt=8"
-                  class="pd-primary-cta"
-                  data-track-location="privacy_data_hero_app_store"
-                >
-                  Download You Owe Me
-                </a>
-                <a href="/privacy-policy/" class="lt-textCta" data-track-location="privacy_data_hero_policy">Read the full Privacy Policy</a>
-                <a href="/quick-start/" class="lt-textCta pd-tertiary-link" data-track-location="privacy_data_hero_quick_start">See how the app works</a>
-              </div>
-              <p class="pd-cta-note">Free download. Core tracking works without a mandatory You Owe Me account.</p>
             </div>
             <figure class="pd-hero-media">
               <picture>
@@ -254,9 +260,8 @@
                 <img
                   src="../images/privacy-data-hero.png"
                   alt="You Owe Me privacy and data illustration showing a phone ledger, optional cloud sync, a share link, and user-controlled exports."
-                  loading="eager"
+                  loading="lazy"
                   decoding="async"
-                  fetchpriority="high"
                   width="1586"
                   height="992"
                 />
@@ -294,7 +299,7 @@
             </div>
           </section>
 
-          <section class="pd-section" aria-labelledby="split-transfer-title">
+          <section class="pd-section pd-editorial" aria-labelledby="split-transfer-title">
             <div class="pd-section-heading">
               <h2 id="split-transfer-title">Optional prepared split transfer</h2>
             </div>
@@ -304,7 +309,7 @@
             </div>
           </section>
 
-          <section id="loan-import-privacy" class="pd-section" aria-labelledby="loan-import-title">
+          <section id="loan-import-privacy" class="pd-section pd-editorial" aria-labelledby="loan-import-title">
             <div class="pd-section-heading">
               <h2 id="loan-import-title">Optional loan-history import</h2>
             </div>
@@ -316,7 +321,7 @@
             </div>
           </section>
 
-          <section id="repayment-proposal-privacy" class="pd-section" aria-labelledby="repayment-proposal-privacy-title">
+          <section id="repayment-proposal-privacy" class="pd-section pd-editorial" aria-labelledby="repayment-proposal-privacy-title">
             <div class="pd-section-heading">
               <h2 id="repayment-proposal-privacy-title">Shared repayment proposals</h2>
             </div>
@@ -365,7 +370,7 @@
               <h2 id="storage-title">Where your records can be stored</h2>
               <p>The exact places involved depend on which features you use, which Apple account and device settings are active, and whether you enable cloud or sharing features.</p>
             </div>
-            <div class="pd-table-wrap">
+            <div class="pd-table-wrap" role="region" aria-labelledby="storage-title" tabindex="0">
               <table class="pd-table">
                 <thead>
                   <tr>
@@ -449,7 +454,7 @@
               <h2 id="sharing-title">What happens when you share a record</h2>
               <p>Sharing is always something you choose. The app can help you share different levels of detail depending on what the other person needs.</p>
             </div>
-            <div class="pd-table-wrap">
+            <div class="pd-table-wrap" role="region" aria-labelledby="sharing-title" tabindex="0">
               <table class="pd-table pd-decision-table">
                 <thead>
                   <tr>
@@ -551,7 +556,7 @@
             </div>
           </section>
 
-          <section class="pd-section" aria-labelledby="ai-title">
+          <section class="pd-section pd-editorial" aria-labelledby="ai-title">
             <div class="pd-section-heading">
               <p class="pd-eyebrow">AI-assisted tools</p>
               <h2 id="ai-title">AI features draft and parse, they do not send messages for you</h2>
@@ -598,7 +603,7 @@
               <p>You can turn on App Lock to require Face ID, Touch ID, or your device passcode before opening the app. This is useful when your phone contains personal, family, client, or repayment records you do not want visible to someone who picks up your device.</p>
             </div>
             <div class="pd-lock-card" aria-label="App Lock summary">
-              <span class="pd-lock-icon icon solid fa-lock" aria-hidden="true"></span>
+              <span class="pd-lock-icon" aria-hidden="true"><svg width="38" height="44" viewBox="0 0 38 44" fill="none"><path d="M9 19V12a10 10 0 0 1 20 0v7" stroke="currentColor" stroke-width="3"/><rect x="2" y="17" width="34" height="25" rx="8" fill="currentColor"/><path d="M19 27v6" stroke="#e6f8ef" stroke-width="3" stroke-linecap="round"/></svg></span>
               <h3>App Lock</h3>
               <p>Face ID / Touch ID / passcode</p>
               <strong>Extra privacy for everyday money records</strong>
@@ -639,7 +644,7 @@
             <p class="pd-section-note">You do not need every permission for every workflow. The app asks when a feature needs access.</p>
           </section>
 
-          <section class="pd-section" aria-labelledby="reliability-title">
+          <section class="pd-section pd-editorial" aria-labelledby="reliability-title">
             <div class="pd-section-heading">
               <p class="pd-eyebrow">Reliability</p>
               <h2 id="reliability-title">Reliability and support data</h2>
@@ -796,7 +801,7 @@
             <h2 id="final-cta-title">Keep the record clear, then share only what you choose</h2>
             <p>You Owe Me gives you one place to record what happened, what changed, what remains open, and what you may want to say next. Start with your own record. Add iCloud sync, Balance Sync, sharing, statements, reminders, Live Links, or AI drafting only when they help your situation.</p>
             <div class="pd-cta-row">
-              <a href="https://apps.apple.com/us/app/loan-tracker-you-owe-me/id1147058670?pt=117888502&amp;ct=website_cta&amp;mt=8" class="pd-primary-cta" data-track-location="privacy_data_final_cta_app_store">Download You Owe Me on the App Store</a>
+              <a href="https://apps.apple.com/us/app/loan-tracker-you-owe-me/id1147058670?pt=117888502&amp;ct=website_cta&amp;mt=8" class="pd-primary-cta" data-track-location="privacy_data_final_cta_app_store"><span>Download You Owe Me on the App Store</span></a>
               <a href="/privacy-policy/" class="lt-textCta" data-track-location="privacy_data_final_policy">Read the full Privacy Policy</a>
             </div>
             <p class="pd-cta-note">Free download. Core tracking works without a mandatory You Owe Me cloud account.</p>
@@ -822,14 +827,8 @@
       </div>
     </div>
 
-    <script src="../assets/js/jquery.min.js"></script>
-    <script src="../assets/js/jquery.scrollex.min.js"></script>
-    <script src="../assets/js/jquery.scrolly.min.js"></script>
-    <script src="../assets/js/browser.min.js"></script>
-    <script src="../assets/js/breakpoints.min.js"></script>
-    <script src="../assets/js/util.js"></script>
     <script type="module" src="../scripts/analytics.js?v=komoney20261106"></script>
-    <script src="../assets/js/main.js?v=kohome20261106"></script>
-  <script type="module" src="/scripts/loan-import.mjs"></script>
+    <script type="module" src="/scripts/loan-import.mjs"></script>
+    <script src="/scripts/reader.js"></script>
 </body>
 </html>
