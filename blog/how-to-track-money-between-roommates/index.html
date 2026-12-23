@@ -215,65 +215,51 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="stylesheet" href="/assets/css/fontawesome-all.min.css" />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Merriweather:300,700,300italic,700italic%7CSource+Sans+Pro:900&amp;display=swap" />
-    <link rel="stylesheet" href="/assets/css/main.css" />
-    <noscript><link rel="stylesheet" href="/assets/css/noscript.css" /></noscript>
-    <link rel="stylesheet" href="/styles/blog.css" />
-    <link rel="stylesheet" href="/styles/site-nav.css" />
-    <link rel="stylesheet" href="/styles/tools.css" />
-    <link rel="stylesheet" href="/styles/roommate-money-tracking.css" />
-    <link rel="stylesheet" href="../../styles/best-next-step.css" />
     <link rel="stylesheet" href="/styles/app-language-support.css" />
+    <link rel="preload" href="/assets/home/manrope.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/assets/home/dm-sans.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/styles/reader.css" />
+    <link rel="stylesheet" href="/styles/reader-articles.css" />
+    <link rel="stylesheet" href="/styles/reader-roommate-history.css" />
   </head>
 
-  <body class="is-preload blog-page blog-article-page roommate-tracking-page site-nav-page">
+  <body class="reader-page article blog-page blog-article-page roommate-tracking-page reader-roommate-history site-nav-page">
     <div id="wrapper" class="fade-in">
       <header id="header">
         <a href="../../" class="logo">You Owe Me</a>
       </header>
 
       <nav id="nav">
-        <ul class="links">
-          <li><a href="/">You Owe Me</a></li>
+        <a href="/" class="identity"><img width="36" height="36" alt="" src="/images/shared/brand/icon_3_0.png">You Owe Me</a><ul class="links" id="navigation">
           <li><a href="/solutions/">Solutions</a></li>
           <li><a href="/features/">Features</a></li>
           <li><a href="/reviews/">Reviews</a></li>
           <li><a href="/tools/">Tools</a></li>
           <li><a href="/compare/">Compare</a></li>
-          <li class="active"><a href="/blog/">Blog</a></li>
+          <li class="active"><a href="/blog/" aria-current="page">Blog</a></li>
         </ul>
-      </nav>
+      <div class="navend"><a class="get" href="https://apps.apple.com/us/app/loan-tracker-you-owe-me/id1147058670?ppid=18039f2b-da9e-4d5f-9ba1-b60f117ecf12&amp;pt=117888502&amp;ct=website_cta&amp;mt=8" data-cta-location="navigation">Get the app <svg class="sym next" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"></path></svg></a><button class="menu" type="button" aria-controls="navigation" aria-label="Open menu" aria-expanded="false"><svg class="sym menu" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24"><path d="M3 8h18M3 16h18"></path></svg><svg class="sym close" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"></path></svg></button></div></nav>
 
-      <div id="main">
+      <div class="read-progress" aria-hidden="true"></div><div id="main" role="main">
         <article class="post featured">
-          <nav class="lt-breadcrumb" aria-label="Breadcrumb">
+
+
+          <section class="banner rm-hero rh-hero"><div class="bound"><nav class="lt-breadcrumb" aria-label="Breadcrumb">
             <a href="../../">Home</a>
             <span aria-hidden="true">/</span>
             <a href="../">Blog</a>
             <span aria-hidden="true">/</span>
             <span aria-current="page">How to Track Money Between Roommates</span>
-          </nav>
-
-          <section class="lt-toolsHero rm-hero">
-            <div class="lt-toolsHeroCopy rm-hero-copy">
+          </nav><div class="rh-hero-grid"><div class="lt-toolsHeroCopy rm-hero-copy">
               <p class="lt-eyebrow">Roommate money guide</p>
               <header class="major">
-                <h1>How to Track Money Between Roommates Without Rebuilding Bills Every Month</h1>
+                <h1>How to Track Money <em>Between Roommates</em> <span class="rh-heading-tail">Without Rebuilding Bills Every Month</span></h1>
               </header>
               <p class="lt-heroBody">
                 To track money between roommates, record each shared bill once, note who paid, who was included, count any repayments already made, and keep the remaining balance visible. For one monthly settle-up, a calculator is enough. For ongoing rent, utilities, groceries, and partial repayments, a running balance is easier.
               </p>
-              <p class="lt-heroSupport">
-                The goal is not to turn your home into an accounting project. The goal is to make the shared record clear enough that nobody has to search old chats, receipts, or bank alerts at the end of every month. If the idea is new, start with the plain-English guide to <a href="/blog/what-is-a-running-balance-between-two-people/">what a running balance means</a>.
-              </p>
-              <div class="rm-chip-row" aria-label="Roommate tracking topics">
-                <span>Rent and utilities</span>
-                <span>Groceries and supplies</span>
-                <span>Partial repayments</span>
-                <span>Monthly settle-ups</span>
-                <span>Running balances</span>
-              </div>
+
+
               <div data-app-language-support-anchor hidden></div>
               <div class="lt-ctaRow">
                 <a
@@ -283,23 +269,28 @@
                   data-track-location="roommate_tracking_hero_app_store"
                 >
                   <span class="sr-only">Download You Owe Me on the App Store</span>
-                  <img src="https://tools.applemediaservices.com/api/badges/download-on-the-app-store/black/en-us?size=250x83" alt="Download You Owe Me on the App Store" width="250" height="83" />
+                  <img src="/images/shared/app-store/download-on-the-app-store-black.svg" alt="Download You Owe Me on the App Store" width="250" height="83" />
                 </a>
                 <a href="/tools/roommate-bill-split-calculator/" class="lt-textCta" data-track-location="roommate_tracking_hero_calculator">Use the roommate bill calculator</a>
               </div>
-            </div>
-            <figure class="rm-hero-visual">
-              <img
-                src="/images/blog/roommate-money-tracking-hero.webp"
-                alt="Shared roommate bills, household expense cards, and a clear running balance summary on a calm apartment table."
-                width="1568"
-                height="1003"
-                sizes="(max-width: 980px) 100vw, 34rem"
-                decoding="async"
-                fetchpriority="high"
-              />
-            </figure>
-          </section>
+            </div><figure class="rh-scene" aria-label="Alex owes Maya $410 and Sam owes Maya $550 after Alex’s $200 repayment is counted.">
+ <img class="rh-house" src="/assets/home/objects/house.webp" alt="" width="132" height="132" aria-hidden="true" />
+ <div class="rh-network">
+  <div class="rh-source rh-alex"><span>Alex</span><strong>$410</strong></div>
+  <div class="rh-source rh-sam"><span>Sam</span><strong>$550</strong></div>
+  <svg class="rh-paths motion-paused" data-motion aria-hidden="true" viewBox="0 0 100 180" fill="none"><path vector-effect="non-scaling-stroke" class="rh-path-guide" d="M2 42C50 42 42 80 94 80M2 138C50 138 42 100 94 100"/><path vector-effect="non-scaling-stroke" class="rh-path" pathLength="1" d="M2 42C50 42 42 80 94 80"/><path vector-effect="non-scaling-stroke" class="rh-path" pathLength="1" d="M2 138C50 138 42 100 94 100"/><path vector-effect="non-scaling-stroke" class="rh-arrow" d="m86 74 8 6-8 6m0 8 8 6-8 6"/></svg>
+  <div class="rh-maya"><span>Maya</span></div>
+ </div>
+ <figcaption>After Alex’s $200 repayment is counted<br/><a href="#example-title">Final monthly result <span aria-hidden="true">↓</span></a></figcaption>
+</figure></div></div></section><div class="bound rh-reading"><div class="copy"><div class="rh-intro"><p class="lt-heroSupport">
+                The goal is not to turn your home into an accounting project. The goal is to make the shared record clear enough that nobody has to search old chats, receipts, or bank alerts at the end of every month. If the idea is new, start with the plain-English guide to <a href="/blog/what-is-a-running-balance-between-two-people/">what a running balance means</a>.
+              </p><div class="rm-chip-row" aria-label="Roommate tracking topics">
+                <span>Rent and utilities</span>
+                <span>Groceries and supplies</span>
+                <span>Partial repayments</span>
+                <span>Monthly settle-ups</span>
+                <span>Running balances</span>
+              </div></div>
 
           <section class="lt-toolsSection rm-section rm-answer-card" aria-labelledby="simple-way-title">
             <p class="lt-sectionEyebrow">Direct answer</p>
@@ -360,7 +351,17 @@
             <p>This is why roommate money often becomes a memory problem instead of a math problem. The numbers may be small, but the history gets scattered across messages, receipts, bank notifications, and &ldquo;I&rsquo;ll send it later&rdquo; promises.</p>
           </section>
 
-          <section class="lt-toolsSection rm-section" aria-labelledby="method-title">
+          <section class="lt-toolsSection rm-section" aria-labelledby="method-title"><figure class="rm-hero-visual">
+              <img
+                src="/images/blog/roommate-money-tracking-hero.webp"
+                alt="Shared roommate bills, household expense cards, and a clear running balance summary on a calm apartment table."
+                width="1568"
+                height="1003"
+                sizes="(max-width: 980px) 100vw, 34rem"
+                loading="lazy"
+                decoding="async"
+              />
+            </figure>
             <h2 id="method-title">A practical roommate expense tracking method</h2>
             <p>Use this workflow whether you track bills in an app, a calculator, a spreadsheet, or a shared note. The important part is that every shared cost follows the same pattern.</p>
             <p>If you want to use this method manually, open the <a href="/tools/roommate-expense-tracker-template/">Roommate Expense Tracker Spreadsheet</a>. It keeps expenses, agreed shares, repayments, opening positions, and a monthly summary in one workbook.</p>
@@ -402,46 +403,46 @@
             <p>Here is a simple example of how the record works when different roommates pay for different things.</p>
             <p class="rm-scenario">Maya, Alex, and Sam share an apartment. Maya paid rent and cleaning supplies. Alex paid internet. Sam paid groceries. Alex already sent Maya a partial repayment before the final monthly settle-up.</p>
             <div class="rm-table-wrap" role="region" aria-label="Monthly roommate record table" tabindex="0">
-              <table class="rm-table">
+              <table role="table" class="rm-table">
                 <caption>Monthly roommate record</caption>
-                <thead>
-                  <tr>
-                    <th scope="col">Item</th>
-                    <th scope="col">Paid by</th>
-                    <th scope="col">Amount</th>
-                    <th scope="col">Shared by</th>
+                <thead role="rowgroup">
+                  <tr role="row">
+                    <th scope="col" role="columnheader">Item</th>
+                    <th scope="col" role="columnheader">Paid by</th>
+                    <th scope="col" role="columnheader">Amount</th>
+                    <th scope="col" role="columnheader">Shared by</th>
                   </tr>
                 </thead>
-                <tbody>
-                  <tr>
-                    <th scope="row">Rent</th>
-                    <td>Maya</td>
-                    <td>$1,800</td>
-                    <td>Maya, Alex, Sam</td>
+                <tbody role="rowgroup">
+                  <tr role="row">
+                    <th scope="row" role="rowheader" data-label="Item">Rent</th>
+                    <td role="cell" data-label="Paid by">Maya</td>
+                    <td role="cell" data-label="Amount">$1,800</td>
+                    <td role="cell" data-label="Shared by">Maya, Alex, Sam</td>
                   </tr>
-                  <tr>
-                    <th scope="row">Internet</th>
-                    <td>Alex</td>
-                    <td>$60</td>
-                    <td>Maya, Alex, Sam</td>
+                  <tr role="row">
+                    <th scope="row" role="rowheader" data-label="Item">Internet</th>
+                    <td role="cell" data-label="Paid by">Alex</td>
+                    <td role="cell" data-label="Amount">$60</td>
+                    <td role="cell" data-label="Shared by">Maya, Alex, Sam</td>
                   </tr>
-                  <tr>
-                    <th scope="row">Groceries</th>
-                    <td>Sam</td>
-                    <td>$120</td>
-                    <td>Maya, Alex, Sam</td>
+                  <tr role="row">
+                    <th scope="row" role="rowheader" data-label="Item">Groceries</th>
+                    <td role="cell" data-label="Paid by">Sam</td>
+                    <td role="cell" data-label="Amount">$120</td>
+                    <td role="cell" data-label="Shared by">Maya, Alex, Sam</td>
                   </tr>
-                  <tr>
-                    <th scope="row">Cleaning supplies</th>
-                    <td>Maya</td>
-                    <td>$30</td>
-                    <td>Maya, Alex, Sam</td>
+                  <tr role="row">
+                    <th scope="row" role="rowheader" data-label="Item">Cleaning supplies</th>
+                    <td role="cell" data-label="Paid by">Maya</td>
+                    <td role="cell" data-label="Amount">$30</td>
+                    <td role="cell" data-label="Shared by">Maya, Alex, Sam</td>
                   </tr>
-                  <tr>
-                    <th scope="row">Partial repayment</th>
-                    <td>Alex &rarr; Maya</td>
-                    <td>$200</td>
-                    <td>Already paid</td>
+                  <tr role="row">
+                    <th scope="row" role="rowheader" data-label="Item">Partial repayment</th>
+                    <td role="cell" data-label="Paid by">Alex &rarr; Maya</td>
+                    <td role="cell" data-label="Amount">$200</td>
+                    <td role="cell" data-label="Shared by">Already paid</td>
                   </tr>
                 </tbody>
               </table>
@@ -500,40 +501,40 @@
             <h2 id="carry-forward-title">Example: when the balance carries into next month</h2>
             <p>Some roommate balances do not end cleanly at the end of the month. If someone only pays part of what they owe, the remaining amount should carry forward instead of disappearing into a new calculation.</p>
             <div class="rm-table-wrap" role="region" aria-label="Ongoing roommate balance example table" tabindex="0">
-              <table class="rm-table rm-table--ongoing">
+              <table role="table" class="rm-table rm-table--ongoing">
                 <caption>Ongoing roommate balance example</caption>
-                <thead>
-                  <tr>
-                    <th scope="col">Date</th>
-                    <th scope="col">What happened</th>
-                    <th scope="col">Balance effect</th>
-                    <th scope="col">Current balance</th>
+                <thead role="rowgroup">
+                  <tr role="row">
+                    <th scope="col" role="columnheader">Date</th>
+                    <th scope="col" role="columnheader">What happened</th>
+                    <th scope="col" role="columnheader">Balance effect</th>
+                    <th scope="col" role="columnheader">Current balance</th>
                   </tr>
                 </thead>
-                <tbody>
-                  <tr>
-                    <td>May 31</td>
-                    <th scope="row">Alex still owed Maya from last month</th>
-                    <td>Starting balance +$40</td>
-                    <td>Alex owes Maya $40</td>
+                <tbody role="rowgroup">
+                  <tr role="row">
+                    <td role="cell" data-label="Date">May 31</td>
+                    <th scope="row" role="rowheader" data-label="What happened">Alex still owed Maya from last month</th>
+                    <td role="cell" data-label="Balance effect">Starting balance +$40</td>
+                    <td role="cell" data-label="Current balance">Alex owes Maya $40</td>
                   </tr>
-                  <tr>
-                    <td>June 5</td>
-                    <th scope="row">Maya paid $90 for electricity, split three ways</th>
-                    <td>Alex&rsquo;s share +$30</td>
-                    <td>Alex owes Maya $70</td>
+                  <tr role="row">
+                    <td role="cell" data-label="Date">June 5</td>
+                    <th scope="row" role="rowheader" data-label="What happened">Maya paid $90 for electricity, split three ways</th>
+                    <td role="cell" data-label="Balance effect">Alex&rsquo;s share +$30</td>
+                    <td role="cell" data-label="Current balance">Alex owes Maya $70</td>
                   </tr>
-                  <tr>
-                    <td>June 12</td>
-                    <th scope="row">Alex paid Maya back part of the balance</th>
-                    <td>Repayment -$25</td>
-                    <td>Alex owes Maya $45</td>
+                  <tr role="row">
+                    <td role="cell" data-label="Date">June 12</td>
+                    <th scope="row" role="rowheader" data-label="What happened">Alex paid Maya back part of the balance</th>
+                    <td role="cell" data-label="Balance effect">Repayment -$25</td>
+                    <td role="cell" data-label="Current balance">Alex owes Maya $45</td>
                   </tr>
-                  <tr>
-                    <td>June 18</td>
-                    <th scope="row">Alex paid $60 for internet, split three ways</th>
-                    <td>Maya&rsquo;s share -$20</td>
-                    <td>Alex owes Maya $25</td>
+                  <tr role="row">
+                    <td role="cell" data-label="Date">June 18</td>
+                    <th scope="row" role="rowheader" data-label="What happened">Alex paid $60 for internet, split three ways</th>
+                    <td role="cell" data-label="Balance effect">Maya&rsquo;s share -$20</td>
+                    <td role="cell" data-label="Current balance">Alex owes Maya $25</td>
                   </tr>
                 </tbody>
               </table>
@@ -626,55 +627,55 @@
             <h2 id="template-title">A simple roommate expense tracking template</h2>
             <p>If you are starting manually, use this structure for each shared cost.</p>
             <div class="rm-table-wrap" role="region" aria-label="Roommate expense tracking template table" tabindex="0">
-              <table class="rm-table rm-table--template">
+              <table role="table" class="rm-table rm-table--template">
                 <caption>Roommate expense tracking template</caption>
-                <thead>
-                  <tr>
-                    <th scope="col">Date</th>
-                    <th scope="col">Item</th>
-                    <th scope="col">Paid by</th>
-                    <th scope="col">Amount</th>
-                    <th scope="col">Shared by</th>
-                    <th scope="col">Repayment?</th>
-                    <th scope="col">Notes</th>
+                <thead role="rowgroup">
+                  <tr role="row">
+                    <th scope="col" role="columnheader">Date</th>
+                    <th scope="col" role="columnheader">Item</th>
+                    <th scope="col" role="columnheader">Paid by</th>
+                    <th scope="col" role="columnheader">Amount</th>
+                    <th scope="col" role="columnheader">Shared by</th>
+                    <th scope="col" role="columnheader">Repayment?</th>
+                    <th scope="col" role="columnheader">Notes</th>
                   </tr>
                 </thead>
-                <tbody>
-                  <tr>
-                    <td>May 1</td>
-                    <th scope="row">Rent</th>
-                    <td>Maya</td>
-                    <td>$1,800</td>
-                    <td>Maya, Alex, Sam</td>
-                    <td>No</td>
-                    <td>Equal split</td>
+                <tbody role="rowgroup">
+                  <tr role="row">
+                    <td role="cell" data-label="Date">May 1</td>
+                    <th scope="row" role="rowheader" data-label="Item">Rent</th>
+                    <td role="cell" data-label="Paid by">Maya</td>
+                    <td role="cell" data-label="Amount">$1,800</td>
+                    <td role="cell" data-label="Shared by">Maya, Alex, Sam</td>
+                    <td role="cell" data-label="Repayment?">No</td>
+                    <td role="cell" data-label="Notes">Equal split</td>
                   </tr>
-                  <tr>
-                    <td>May 5</td>
-                    <th scope="row">Internet</th>
-                    <td>Alex</td>
-                    <td>$60</td>
-                    <td>Maya, Alex, Sam</td>
-                    <td>No</td>
-                    <td>Monthly bill</td>
+                  <tr role="row">
+                    <td role="cell" data-label="Date">May 5</td>
+                    <th scope="row" role="rowheader" data-label="Item">Internet</th>
+                    <td role="cell" data-label="Paid by">Alex</td>
+                    <td role="cell" data-label="Amount">$60</td>
+                    <td role="cell" data-label="Shared by">Maya, Alex, Sam</td>
+                    <td role="cell" data-label="Repayment?">No</td>
+                    <td role="cell" data-label="Notes">Monthly bill</td>
                   </tr>
-                  <tr>
-                    <td>May 12</td>
-                    <th scope="row">Groceries</th>
-                    <td>Sam</td>
-                    <td>$120</td>
-                    <td>Maya, Alex, Sam</td>
-                    <td>No</td>
-                    <td>Shared kitchen groceries</td>
+                  <tr role="row">
+                    <td role="cell" data-label="Date">May 12</td>
+                    <th scope="row" role="rowheader" data-label="Item">Groceries</th>
+                    <td role="cell" data-label="Paid by">Sam</td>
+                    <td role="cell" data-label="Amount">$120</td>
+                    <td role="cell" data-label="Shared by">Maya, Alex, Sam</td>
+                    <td role="cell" data-label="Repayment?">No</td>
+                    <td role="cell" data-label="Notes">Shared kitchen groceries</td>
                   </tr>
-                  <tr>
-                    <td>May 20</td>
-                    <th scope="row">Partial repayment</th>
-                    <td>Alex &rarr; Maya</td>
-                    <td>$200</td>
-                    <td>Alex, Maya</td>
-                    <td>Yes</td>
-                    <td>Counts against Alex&rsquo;s balance</td>
+                  <tr role="row">
+                    <td role="cell" data-label="Date">May 20</td>
+                    <th scope="row" role="rowheader" data-label="Item">Partial repayment</th>
+                    <td role="cell" data-label="Paid by">Alex &rarr; Maya</td>
+                    <td role="cell" data-label="Amount">$200</td>
+                    <td role="cell" data-label="Shared by">Alex, Maya</td>
+                    <td role="cell" data-label="Repayment?">Yes</td>
+                    <td role="cell" data-label="Notes">Counts against Alex&rsquo;s balance</td>
                   </tr>
                 </tbody>
               </table>
@@ -764,7 +765,7 @@
                 data-track-location="roommate_tracking_final_app_store"
               >
                 <span class="sr-only">Download You Owe Me on the App Store</span>
-                <img src="https://tools.applemediaservices.com/api/badges/download-on-the-app-store/black/en-us?size=250x83" alt="Download You Owe Me on the App Store" width="250" height="83" />
+                <img src="/images/shared/app-store/download-on-the-app-store-black.svg" alt="Download You Owe Me on the App Store" width="250" height="83" />
               </a>
               <a href="/solutions/roommate-expense-tracker/" class="lt-textCta" data-track-location="roommate_tracking_final_solution">View roommate expense tracker</a>
               <a href="/tools/roommate-bill-split-calculator/" class="lt-textCta" data-track-location="roommate_tracking_final_calculator">Try the roommate bill calculator</a>
@@ -863,7 +864,7 @@
             <li><a href="/blog/" class="button">Back to blog</a></li>
             <li><a href="/tools/" class="button">Browse free tools</a></li>
           </ul>
-        </article>
+        </div></div></article>
       </div>
 
       <div id="copyright">
@@ -885,13 +886,7 @@
 
     <script src="/scripts/sales.js?v=kohome20261106"></script>
     <script type="module" src="/scripts/analytics.js?v=komoney20261106"></script>
-    <script src="/assets/js/jquery.min.js"></script>
-    <script src="/assets/js/jquery.scrollex.min.js"></script>
-    <script src="/assets/js/jquery.scrolly.min.js"></script>
-    <script src="/assets/js/browser.min.js"></script>
-    <script src="/assets/js/breakpoints.min.js"></script>
-    <script src="/assets/js/util.js"></script>
-    <script src="/assets/js/main.js?v=kohome20261106"></script>
     <script src="/scripts/app-language-support.js?v=kohome20261106"></script>
+    <script src="/scripts/reader.js"></script>
   </body>
 </html>

@@ -1,0 +1,141 @@
+/* Reader opt-in: page-only home/conversation design extension. Original tables,
+   messages, metadata, links and script events remain native and available. */
+body.reader-roommate-history{background:#fff}
+.reader-roommate-history .rh-hero{padding-block:27px 68px}
+.reader-roommate-history .lt-breadcrumb{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:35px;font-size:13px;color:var(--sub)}
+.reader-roommate-history .rh-hero-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:8%;align-items:center}
+.reader-roommate-history .lt-eyebrow{font-size:14px;font-weight:740;color:var(--green);margin-bottom:18px}
+.reader-roommate-history h1{font-size:clamp(43px,4.1vw,61px)}
+.reader-roommate-history h1 em{font-style:normal;color:var(--green)}
+.reader-roommate-history .rh-heading-tail{display:block;font-size:.53em;line-height:1.3;letter-spacing:-.035em;margin-top:17px;max-width:24ch;color:var(--sub)}
+.reader-roommate-history .lt-heroBody{font-size:18px;line-height:1.6;max-width:57ch;color:var(--sub);margin-top:25px}
+.reader-roommate-history .lt-ctaRow{display:flex;flex-wrap:wrap;align-items:center;gap:19px;margin-top:27px}
+.reader-roommate-history .lt-appStoreBtn{display:inline-block;line-height:0;flex:none}
+.reader-roommate-history .lt-appStoreBtn img{width:145px;height:auto}
+.reader-roommate-history .rm-hero .lt-textCta{display:flex;align-items:center;justify-content:center;background:var(--hot);color:#fff;border-radius:35px;padding:11px 21px;min-height:46px;font-size:15px;line-height:1.45;text-align:center;text-decoration:none;max-width:29ch}
+.reader-roommate-history .rm-hero .lt-textCta:hover{background:#1b5945}
+.reader-roommate-history .rh-scene{position:relative;isolation:isolate;background:#ffffffed;border:1px solid #ffffffd9;border-radius:30px;box-shadow:0 20px 50px #103e3210;padding:37px 28px 24px;margin-top:45px}
+.reader-roommate-history .rh-house{position:absolute;width:116px;height:116px;right:18px;top:-84px;object-fit:contain;filter:drop-shadow(0 9px 11px #103e3211);transform:rotate(7deg)}
+.reader-roommate-history .rh-network{display:grid;grid-template-columns:minmax(100px,1fr) 90px minmax(90px,1fr);grid-template-rows:1fr 1fr;align-items:center;min-height:204px}
+.reader-roommate-history .rh-source{grid-column:1;padding-block:15px}
+.reader-roommate-history .rh-alex{grid-row:1}
+.reader-roommate-history .rh-sam{grid-row:2}
+.reader-roommate-history .rh-source span{font-size:16px;font-weight:600;color:var(--sub)}
+.reader-roommate-history .rh-source strong{display:block;font:740 38px/1.2 Man,sans-serif;letter-spacing:-.05em;margin-top:6px;white-space:nowrap}
+.reader-roommate-history .rh-maya{grid-column:3;grid-row:1/3;display:grid;place-items:center;border:1px solid #c5e7d6;background:#e7f8ef;border-radius:22px;min-height:92px;font:760 23px/1.3 Man,sans-serif;letter-spacing:-.035em;color:var(--hot)}
+.reader-roommate-history .rh-paths{grid-column:2;grid-row:1/3;width:100%;height:183px;overflow:visible}
+.reader-roommate-history .rh-path-guide{stroke:#639a7e;stroke-width:2;stroke-linecap:round}
+.reader-roommate-history .rh-path{stroke:#287258;stroke-width:2;stroke-linecap:round;stroke-dasharray:none;stroke-dashoffset:0}
+.reader-roommate-history .rh-arrow{stroke:#287258;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.reader-roommate-history .rh-scene figcaption{font-size:14px;line-height:1.6;color:var(--sub);border-top:1px solid var(--line);padding-top:20px;margin-top:15px}
+.reader-roommate-history .rh-scene figcaption a{display:inline-block;margin-top:10px;font-size:14px}
+@keyframes rh-connect{0%{stroke-dasharray:1;stroke-dashoffset:1}99.9%{stroke-dasharray:1;stroke-dashoffset:0}100%{stroke-dasharray:none;stroke-dashoffset:0}}
+@media(prefers-reduced-motion:no-preference){.reader-roommate-history.reader-ready .rh-path{animation:rh-connect 1000ms 150ms both cubic-bezier(.3,.6,.3,1)}.reader-roommate-history.reader-ready .rh-path:nth-of-type(3){animation-delay:300ms}}
+.reader-roommate-history .rh-reading{padding-block:55px 85px}
+.reader-roommate-history .rh-reading>.copy{max-width:960px;margin-inline:auto}
+.reader-roommate-history .rh-intro{margin-bottom:60px;max-width:78ch}
+.reader-roommate-history .rh-intro .lt-heroSupport{font-size:21px;line-height:1.6;margin:0;color:var(--ink)}
+.reader-roommate-history .rm-chip-row{display:flex;flex-wrap:wrap;gap:12px 25px;margin-top:30px;padding-block:22px;border-block:1px solid var(--line);font-size:14px;color:var(--green);font-weight:700}
+.reader-roommate-history .copy .rm-section{margin-block:65px;clear:both}
+.reader-roommate-history .copy .rm-section>h2:first-child{margin-top:0}
+.reader-roommate-history .rm-answer-card{padding:30px;background:#effaf4;border-radius:27px}
+.reader-roommate-history .rm-answer-card>h2{margin-top:12px}
+.reader-roommate-history .rm-simple-grid{display:grid;grid-template-columns:1fr 1fr;gap:25px;margin-block:25px}
+.reader-roommate-history :is(.rm-card,.rm-step,.rm-feature-grid article,.lt-toolCard,.rm-faq-item){padding-block:25px;border-top:1px solid var(--line)}
+.reader-roommate-history :is(.rm-card,.rm-step,.rm-feature-grid article,.lt-toolCard,.rm-faq-item)>h3{margin-top:0}
+.reader-roommate-history .rm-grid,.reader-roommate-history .rm-card-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px 35px;margin-block:30px}
+.reader-roommate-history .rm-card p{font-size:18px}
+.reader-roommate-history .rm-method-list{padding:0!important;list-style:none;counter-reset:rm-steps;margin-block:30px}
+.reader-roommate-history .rm-method-list>li{counter-increment:rm-steps;padding:28px 0;border-top:1px solid var(--line);margin:0}
+.reader-roommate-history .rm-method-list>li h3:before{content:counter(rm-steps,decimal-leading-zero) " / ";font-size:17px;color:var(--green);margin-right:9px;letter-spacing:-.02em}
+.reader-roommate-history .rm-hero-visual{float:right;width:min(42%,350px);margin:7px 0 28px 32px}
+.reader-roommate-history .rm-hero-visual img,.reader-roommate-history .rm-article-image img{width:100%;height:auto;border-radius:25px}
+.reader-roommate-history .rm-article-image{margin-block:35px}
+.reader-roommate-history .rm-scenario,.reader-roommate-history .rm-note{font-size:17px;line-height:1.65;color:var(--sub);margin-block:25px}
+.reader-roommate-history .copy .rm-table-wrap{margin-block:30px;border:1px solid var(--line);border-radius:24px;overflow:auto;max-width:100%}
+.reader-roommate-history .copy table.rm-table{width:100%;min-width:0;border-collapse:collapse;margin:0;font-size:15px;line-height:1.55;table-layout:fixed}
+.reader-roommate-history .copy table.rm-table caption{padding:18px 20px;text-align:left;font-size:15px;color:var(--green);font-weight:730;background:#fff}
+.reader-roommate-history .copy table.rm-table th,.reader-roommate-history .copy table.rm-table td{padding:16px 15px;border-bottom:1px solid var(--line);vertical-align:top;overflow-wrap:break-word}
+.reader-roommate-history .copy table.rm-table thead th{background:#edf9f2;color:var(--ink);font-size:14px}
+.reader-roommate-history .copy table.rm-table tbody th{font-weight:700;color:var(--ink);background:#fff}
+.reader-roommate-history .rm-result-card{padding:27px 30px;background:#e9f9f0;border-radius:25px;border:1px solid #c5e7d6;margin-block:28px}
+.reader-roommate-history .rm-result-card h3{margin-top:0;font-size:26px}
+.reader-roommate-history .rm-compare-grid{display:grid;grid-template-columns:1fr 1fr;gap:25px;margin-block:30px}
+.reader-roommate-history .rm-compare-card{padding:27px;border:1px solid var(--line);border-radius:25px}
+.reader-roommate-history .rm-compare-card h3{margin-top:0;font-size:26px}
+.reader-roommate-history .rm-compare-card--highlight{background:#f0faf5}
+.reader-roommate-history .rm-message-grid{display:grid;gap:25px;margin-block:28px}
+.reader-roommate-history .rm-message-card{padding:28px;border:1px solid var(--line);border-radius:25px;background:#f3fbf7}
+.reader-roommate-history .rm-message-card:nth-child(even){background:#fff}
+.reader-roommate-history .rm-message-card h3{margin-top:0;font-size:23px}
+.reader-roommate-history .rm-message-card p{font-size:21px;line-height:1.6;color:var(--hot);user-select:text;-webkit-user-select:text}
+.reader-roommate-history .rm-feature-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px 35px;margin-top:30px}
+.reader-roommate-history .lt-bridgePanel{padding:30px;border:1px solid var(--line);border-radius:26px;background:#f0faf5}
+.reader-roommate-history .lt-bridgePanel>h2{margin-top:15px}
+.reader-roommate-history .lt-toolGrid{display:grid;grid-template-columns:1fr 1fr;gap:15px 35px;margin-block:30px}
+.reader-roommate-history .lt-toolCard h3{font-size:24px}
+.reader-roommate-history .rm-faq-item h3{font-size:23px}
+.reader-roommate-history .rm-faq-item p{font-size:18px}
+.reader-roommate-history .rm-key-takeaway{padding:30px;background:#f0faf5;border-radius:25px}
+.reader-roommate-history .rm-key-takeaway h2{margin-top:0}
+.reader-roommate-history .lt-finalCta .lt-appStoreBtn{margin-top:20px}
+.reader-roommate-history .copy .lt-actions{padding:0;gap:16px;flex-wrap:wrap;margin-top:28px}
+@media(max-width:1000px){.reader-roommate-history .rh-hero-grid{gap:5%;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}.reader-roommate-history h1{font-size:43px}.reader-roommate-history .lt-heroBody{font-size:17px}.reader-roommate-history .rh-network{grid-template-columns:minmax(80px,1fr) 65px minmax(75px,1fr)}.reader-roommate-history .rh-scene{padding:30px 23px 22px}.reader-roommate-history .rh-source strong{font-size:32px}.reader-roommate-history .rh-maya{font-size:20px}.reader-roommate-history .rh-house{width:100px;height:100px;top:-71px}}
+@media(max-width:760px){
+.reader-roommate-history .rh-hero{padding-block:17px 38px;border-radius:0 0 33px 33px}
+.reader-roommate-history .lt-breadcrumb{font-size:11px;gap:6px;margin-bottom:23px}
+.reader-roommate-history .rh-hero-grid{display:flex;flex-direction:column;gap:0;align-items:stretch}
+.reader-roommate-history h1{font-size:clamp(34px,9vw,40px);line-height:1.08}
+.reader-roommate-history .rh-heading-tail{font-size:.63em;line-height:1.35;margin-top:13px;max-width:24ch}
+.reader-roommate-history .lt-eyebrow{font-size:12px;margin-bottom:13px}
+.reader-roommate-history .lt-heroBody{font-size:16px;line-height:1.55;margin-top:20px}
+.reader-roommate-history .lt-ctaRow{display:grid;grid-template-columns:128px minmax(0,1fr);gap:16px;margin-top:24px}
+.reader-roommate-history .lt-appStoreBtn img{width:128px}
+.reader-roommate-history .rm-hero .lt-textCta{padding:10px 14px;font-size:13px;line-height:1.45;min-height:48px;max-width:none}
+.reader-roommate-history .rh-scene{padding:28px 24px 23px;margin:65px 0 0}
+.reader-roommate-history .rh-house{width:85px;height:85px;top:-60px;right:20px}
+.reader-roommate-history .rh-network{grid-template-columns:minmax(80px,1fr) 83px minmax(80px,1fr);min-height:185px}
+.reader-roommate-history .rh-source strong{font-size:35px}
+.reader-roommate-history .rh-maya{font-size:22px;min-height:85px}
+.reader-roommate-history .rh-scene figcaption{font-size:13px;margin-top:9px;padding-top:18px}
+.reader-roommate-history .rh-reading{padding-block:42px 55px}
+.reader-roommate-history .rh-intro{margin-bottom:45px}
+.reader-roommate-history .rh-intro .lt-heroSupport{font-size:20px}
+.reader-roommate-history .rm-chip-row{font-size:13px;gap:12px 22px;margin-top:25px}
+.reader-roommate-history .copy .rm-section{margin-block:45px}
+.reader-roommate-history .rm-answer-card,.reader-roommate-history .lt-bridgePanel{padding:24px 20px;border-radius:25px}
+.reader-roommate-history .rm-hero-visual{float:none;width:100%;margin:0 0 30px}
+.reader-roommate-history .rm-grid,.reader-roommate-history .rm-card-grid,.reader-roommate-history .rm-simple-grid,.reader-roommate-history .rm-compare-grid,.reader-roommate-history .rm-feature-grid,.reader-roommate-history .lt-toolGrid{grid-template-columns:1fr;gap:0}
+.reader-roommate-history .rm-message-card{padding:24px 21px}
+.reader-roommate-history .rm-message-card p{font-size:20px}
+.reader-roommate-history .rm-result-card{padding:24px 21px}
+.reader-roommate-history .rm-compare-card{margin-bottom:20px;padding:24px 21px}
+.reader-roommate-history .copy .rm-table-wrap{border:0;overflow:visible}
+.reader-roommate-history .copy table.rm-table{display:block;min-width:0;table-layout:auto}
+.reader-roommate-history .copy table.rm-table caption{display:block;padding:0 0 18px;background:transparent}
+.reader-roommate-history .rm-table thead{position:absolute;overflow:hidden;width:1px;height:1px;clip-path:inset(50%);white-space:nowrap}
+.reader-roommate-history .rm-table tbody{display:grid;gap:20px}
+.reader-roommate-history .rm-table tbody tr{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:22px;overflow:clip;background:#fff}
+.reader-roommate-history .copy table.rm-table tbody th,.reader-roommate-history .copy table.rm-table tbody td{display:block;padding:16px 15px;overflow-wrap:anywhere;width:auto;background:transparent}
+.reader-roommate-history .rm-table tbody :is(th,td):before{content:attr(data-label);display:block;font-size:12px;line-height:1.45;font-weight:650;color:var(--sub);margin-bottom:7px}
+.reader-roommate-history .rm-table tbody th{grid-column:1/-1;font-size:18px}
+.reader-roommate-history .rm-table:not(.rm-table--ongoing):not(.rm-table--template) tbody td:last-child{grid-column:1/-1}
+.reader-roommate-history .rm-table--ongoing tbody td:first-child,.reader-roommate-history .rm-table--template tbody td:first-child,.reader-roommate-history .rm-table--template tbody td:last-child{grid-column:1/-1}
+.reader-roommate-history .rm-faq-item h3{font-size:22px}
+.reader-roommate-history .rm-key-takeaway{padding:24px 21px}
+}
+@media(max-width:350px){.reader-roommate-history h1{font-size:32px}.reader-roommate-history .lt-heroBody{font-size:15px}.reader-roommate-history .lt-ctaRow{grid-template-columns:119px minmax(0,1fr);gap:13px}.reader-roommate-history .lt-appStoreBtn img{width:119px}.reader-roommate-history .rm-hero .lt-textCta{padding-inline:10px;font-size:12px}.reader-roommate-history .rh-scene{padding-inline:20px}.reader-roommate-history .rh-network{grid-template-columns:minmax(70px,1fr) 63px minmax(70px,1fr)}.reader-roommate-history .rh-source strong{font-size:32px}}
+
+.reader-roommate-history .copy .rm-table-wrap:focus-visible{outline-offset:10px}
+@media(max-width:760px){.reader-roommate-history .copy .rm-table-wrap{border-radius:10px}}
+/* Give the long question header its full word on iPad; financial cells retain
+   enough measure for the original amounts and names. */
+@media(min-width:761px){
+.reader-roommate-history .rm-table--template th:nth-child(1){width:10%}
+.reader-roommate-history .rm-table--template th:nth-child(2){width:17%}
+.reader-roommate-history .rm-table--template th:nth-child(3){width:10%}
+.reader-roommate-history .rm-table--template th:nth-child(4){width:12%}
+.reader-roommate-history .rm-table--template th:nth-child(5){width:15%}
+.reader-roommate-history .rm-table--template th:nth-child(6){width:16%}
+.reader-roommate-history .rm-table--template th:nth-child(7){width:20%}
+}
