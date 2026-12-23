@@ -1,0 +1,120 @@
+/* Approved reader exception: white/mint, local Manrope/DM Sans, forest controls.
+   Shared comparison primitives belong to reader-compare.css; this route only
+   adds its ticket/payment scene and varied editorial rhythm. */
+.reader-shared-balance .rc-hero{padding-top:53px}
+.reader-shared-balance .rc-hero-grid{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:7%}
+.reader-shared-balance .rc-hero h1{font-size:clamp(43px,4.6vw,65px);line-height:1.07;text-wrap:balance}
+.reader-shared-balance .rc-hero-grid>div>p{font-size:19px;line-height:1.65;margin-top:25px;max-width:60ch}
+.reader-shared-balance .rc-hero-grid>div>p.lt-eyebrow{font-size:12px;text-transform:uppercase;letter-spacing:.08em;font-weight:750;color:var(--green);margin:0 0 22px}
+.reader-shared-balance .rc-hero-grid>div>p.lt-trustNote{font-size:12px;margin-top:23px}
+.reader-shared-balance .rc-hero .rc-actions{gap:12px 22px;max-width:620px}
+.reader-shared-balance .rc-hero .lt-appStoreBtn{flex-basis:148px;margin-top:5px}
+.reader-shared-balance .rc-primary:after{content:'↓';font-size:18px;margin-left:10px}
+.reader-shared-balance .sb-scene{min-height:430px;margin:0 0 20px;padding-top:15px}
+.reader-shared-balance .sb-orbit{position:absolute;z-index:-1;width:112%;aspect-ratio:1;left:-6%;top:0;border:1px solid #ffffffc7;border-radius:50%;background:#ffffff30}
+.reader-shared-balance .sb-orbit:before,.reader-shared-balance .sb-orbit:after{content:'';position:absolute;inset:11%;border:1px solid #fff;border-radius:50%}
+.reader-shared-balance .sb-orbit:after{inset:23%}
+.reader-shared-balance .sb-ticket{position:absolute;width:41%;height:auto;right:-1%;top:-12%;z-index:2;rotate:10deg;filter:drop-shadow(0 15px 20px #234d3517)}
+.reader-shared-balance .sb-split-receipt{width:87%;padding:30px 28px 25px;justify-self:start;align-self:start;transform:rotate(-3deg);margin-top:17px}
+.reader-shared-balance .sb-scene-label{display:block;font-size:12px;color:var(--green);font-weight:700;letter-spacing:.04em;line-height:1.5}
+.reader-shared-balance .sb-split-sum{display:flex;gap:22px;align-items:baseline;margin:20px 0 25px}
+.reader-shared-balance .sb-split-sum strong{font:760 58px/1.1 Man,sans-serif;letter-spacing:-.06em;color:var(--ink)}
+.reader-shared-balance .sb-split-sum>span{font-size:22px;color:var(--sub)}
+.reader-shared-balance .sb-share-row{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding-top:20px;border-top:1px solid var(--line)}
+.reader-shared-balance .sb-share-row span{text-align:center;border-radius:8px;background:#eff7f2;padding:10px 0;font-size:16px;color:var(--ink);font-weight:700}
+.reader-shared-balance .sb-payments-receipt{position:relative;justify-self:end;align-self:end;width:81%;margin-top:-18px;padding:25px;background:#e9f8ee;border-color:#d5ebde;transform:rotate(2deg);z-index:1}
+.reader-shared-balance .sb-payments-receipt:after{display:none}
+.reader-shared-balance .sb-payments{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:21px}
+.reader-shared-balance .sb-payments>div{display:flex;flex-direction:column;align-items:center;gap:12px;animation:sb-payment-enter 640ms cubic-bezier(.2,.7,.3,1) both}
+.reader-shared-balance .sb-payments>div:nth-child(2){animation-delay:180ms}.reader-shared-balance .sb-payments>div:nth-child(3){animation-delay:360ms}
+.reader-shared-balance .sb-payments i{display:grid;place-items:center;width:32px;height:32px;font-style:normal;background:#c9e9d7;color:#28654d;border:1px solid #bbd8c7;border-radius:50%;font-size:19px}
+.reader-shared-balance .sb-payments>div:nth-child(2) i{background:#eef8f0}.reader-shared-balance .sb-payments>div:last-child i{background:#fff}
+.reader-shared-balance .sb-payments strong{font:750 27px/1.1 Man,sans-serif;letter-spacing:-.04em;color:var(--green)}
+@keyframes sb-payment-enter{from{translate:0 7px}to{translate:0 0}}
+.reader-shared-balance:not(.reader-ready) .sb-payments>div{animation:none;translate:none}
+.reader-shared-balance .sb-intro{display:grid;grid-template-columns:1.1fr .9fr;gap:18px 8%;padding-block:42px}
+.reader-shared-balance .sb-intro>p{grid-column:1;margin:0;font-size:18px;line-height:1.75;max-width:69ch}
+.reader-shared-balance .compare-hero-chips{grid-column:2;grid-row:1/3;display:grid;grid-template-columns:1fr 1fr;gap:15px;align-content:start}
+.reader-shared-balance .compare-hero-chips span{font-size:13px;color:var(--green);padding:13px 0;border-top:1px solid #d5e6da;font-weight:650}
+.reader-shared-balance .rc-section>p{max-width:75ch}
+.reader-shared-balance .rc-section>.lt-eyebrow{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--green);font-weight:700}
+.reader-shared-balance .shared-vs-balance-verdict-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 50px;counter-reset:verdict}
+.reader-shared-balance .shared-vs-balance-verdict-grid>.rc-card{position:relative;padding:30px 0 30px 47px;counter-increment:verdict}
+.reader-shared-balance .shared-vs-balance-verdict-grid>.rc-card:before{content:counter(verdict,decimal-leading-zero);position:absolute;left:0;top:34px;font-size:12px;color:var(--green);font-weight:700}
+.reader-shared-balance .shared-vs-balance-verdict-grid>.rc-card:last-child{grid-column:1/-1;max-width:760px}
+.reader-shared-balance .compare-card--active{border-top:2px solid #83b89a}
+.reader-shared-balance .compare-link-list{display:flex;flex-wrap:wrap;gap:5px 20px;margin-top:18px}
+.reader-shared-balance .compare-link-list a{display:inline-flex;align-items:center;min-height:44px;font-size:14px;line-height:1.5;font-weight:650}
+.reader-shared-balance .sb-original-visual{margin:35px 0 40px;max-width:850px;background:#f0f9f4;border-radius:28px;overflow:hidden}
+.reader-shared-balance .sb-original-visual img{display:block;width:100%;height:auto}
+.reader-shared-balance .shared-vs-balance-model-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:35px}
+.reader-shared-balance .compare-panel{padding:28px 0;border-top:1px solid var(--line)}
+.reader-shared-balance .compare-panel .lt-eyebrow{font-size:12px;color:var(--green);font-weight:700;letter-spacing:.06em;text-transform:uppercase;margin-bottom:16px}
+.reader-shared-balance .compare-panel li{font-size:17px;line-height:1.7;margin-bottom:15px}
+.reader-shared-balance .shared-vs-balance-highlight-panel{padding:28px;background:#f0f9f4;border-radius:24px;border:0}
+.reader-shared-balance .rc-table thead th{font-size:13px}
+.reader-shared-balance .shared-vs-balance-decision-table th:first-child{width:20%}
+.reader-shared-balance .shared-vs-balance-decision-table th:nth-child(2){width:24%}
+.reader-shared-balance .shared-vs-balance-decision-table th:nth-child(3){width:28%}
+.reader-shared-balance .rc-table td[role=rowheader]{font:700 17px/1.5 Man,sans-serif;color:var(--ink);letter-spacing:-.025em}
+.reader-shared-balance .compare-table--example th:first-child{width:22%}
+.reader-shared-balance .compare-table--example th:nth-child(2){width:36%}
+.reader-shared-balance .shared-vs-balance-media-grid{display:grid;grid-template-columns:1fr 1fr;gap:45px;align-items:center;margin-bottom:35px}
+.reader-shared-balance .shared-vs-balance-media-grid p{font-size:18px;line-height:1.7;color:var(--sub)}
+.reader-shared-balance .shared-vs-balance-section-media{margin:0;overflow:hidden;border-radius:25px}
+.reader-shared-balance .shared-vs-balance-section-media img{display:block;width:100%;height:auto}
+.reader-shared-balance .shared-vs-balance-product-grid,.reader-shared-balance .shared-vs-balance-running-grid{grid-template-columns:1fr 1fr;gap:0 45px}
+.reader-shared-balance .shared-vs-balance-running-grid .rc-card,.reader-shared-balance .shared-vs-balance-product-grid .rc-card{padding-block:28px}
+.reader-shared-balance .shared-vs-balance-honest-grid{background:#f0f9f4;border-radius:27px;padding:30px;gap:28px 35px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.reader-shared-balance .shared-vs-balance-honest-grid .rc-card{border:0;padding:0}
+.reader-shared-balance .shared-vs-balance-relationship-grid,.reader-shared-balance .shared-vs-balance-related-grid{grid-template-columns:1fr 1fr;gap:30px 45px}
+.reader-shared-balance .shared-vs-balance-product-wide{grid-column:1/-1}
+.reader-shared-balance .shared-vs-balance-app-bridge{background:#eff9f3;border:1px solid var(--line);border-radius:25px;padding:30px;margin-top:30px}
+.reader-shared-balance .shared-vs-balance-app-bridge h3{font-size:29px}
+.reader-shared-balance .shared-vs-balance-proof-module{margin-top:60px}
+.reader-shared-balance .compare-section-close{font-size:15px!important;line-height:1.7!important;margin-top:28px!important;max-width:80ch}
+.reader-shared-balance .shared-vs-balance-final-cta{background:#ecf8f1;border:0;border-radius:30px;padding:35px;margin-block:40px}
+.reader-shared-balance .shared-vs-balance-final-cta .lt-ctaRow{gap:13px 25px}
+.reader-shared-balance .shared-vs-balance-final-cta .lt-appStoreBtn{flex-basis:148px}
+@media(max-width:1100px) and (min-width:801px){.reader-shared-balance .rc-hero h1{font-size:44px}.reader-shared-balance .rc-hero-grid{gap:5%}.reader-shared-balance .sb-scene{min-height:380px}.reader-shared-balance .sb-ticket{width:43%;right:-3%;top:-7%}.reader-shared-balance .sb-split-sum strong{font-size:48px}.reader-shared-balance .sb-split-receipt{padding:25px 23px;width:94%}.reader-shared-balance .sb-payments-receipt{width:94%;padding:23px}.reader-shared-balance .sb-payments strong{font-size:25px}.reader-shared-balance .sb-share-row{gap:5px}.reader-shared-balance .sb-share-row span{font-size:14px}.reader-shared-balance .rc-table td[role=rowheader]{font-size:15px}}
+@media(max-width:800px){
+.reader-shared-balance .rc-hero{padding-top:28px}
+.reader-shared-balance .rc-hero-grid{grid-template-columns:1fr;gap:34px}
+.reader-shared-balance .rc-hero h1{font-size:clamp(36px,9.7vw,55px)}
+.reader-shared-balance .rc-hero-grid>div>p{font-size:18px;line-height:1.65;margin-top:23px}
+.reader-shared-balance .rc-hero-grid>div>p.lt-trustNote{font-size:12px;margin-top:20px}
+.reader-shared-balance .sb-scene{width:min(100%,370px);min-height:400px;margin:20px auto 0}
+.reader-shared-balance .sb-ticket{width:38%;right:0;top:-8%}
+.reader-shared-balance .sb-split-receipt{width:91%;padding:28px 25px;margin-top:10px}
+.reader-shared-balance .sb-split-sum strong{font-size:53px}
+.reader-shared-balance .sb-payments-receipt{width:85%;margin-top:-5px;padding:25px 23px}
+.reader-shared-balance .sb-intro{grid-template-columns:1fr;gap:22px;padding-block:38px}
+.reader-shared-balance .sb-intro>p{font-size:17px}
+.reader-shared-balance .compare-hero-chips{grid-column:1;grid-row:auto;gap:0 20px;margin-top:10px}
+.reader-shared-balance .shared-vs-balance-verdict-grid,.reader-shared-balance .shared-vs-balance-model-grid,.reader-shared-balance .shared-vs-balance-media-grid,.reader-shared-balance .shared-vs-balance-product-grid,.reader-shared-balance .shared-vs-balance-running-grid,.reader-shared-balance .shared-vs-balance-honest-grid,.reader-shared-balance .shared-vs-balance-relationship-grid,.reader-shared-balance .shared-vs-balance-related-grid{grid-template-columns:1fr;gap:25px}
+.reader-shared-balance .shared-vs-balance-verdict-grid>.rc-card{padding:25px 0 25px 36px}
+.reader-shared-balance .shared-vs-balance-verdict-grid>.rc-card:before{top:28px}
+.reader-shared-balance .shared-vs-balance-verdict-grid>.rc-card:last-child{grid-column:auto}
+.reader-shared-balance .shared-vs-balance-highlight-panel{padding:25px}
+.reader-shared-balance .shared-vs-balance-honest-grid{padding:25px}
+.reader-shared-balance .shared-vs-balance-final-cta{padding:27px}
+.reader-shared-balance .rc-table-wrap{border:0;border-radius:0;overflow:visible}
+.reader-shared-balance .rc-table--stack{display:block;width:100%;table-layout:auto}
+.reader-shared-balance .rc-table--stack thead{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden;white-space:nowrap}
+.reader-shared-balance .rc-table--stack tbody{display:grid;gap:18px}
+.reader-shared-balance .rc-table--stack tr{display:grid;grid-template-columns:minmax(0,1fr);border:1px solid #183d3320;border-radius:22px;background:#fff}
+.reader-shared-balance .rc-table--stack :is(td,th){display:block;width:auto;min-width:0;padding:17px 21px;font-size:16px;line-height:1.7;border-bottom:1px solid var(--line)}
+.reader-shared-balance .rc-table--stack td[role=rowheader]{font:700 22px/1.35 Man,sans-serif;background:#eff8f3;border-radius:21px 21px 0 0;padding-block:21px}
+.reader-shared-balance .rc-table--stack :is(td,th):before{content:attr(data-label);display:block;font:650 12px/1.5 DM,sans-serif;color:var(--green);margin-bottom:9px}
+.reader-shared-balance .rc-table--stack tr>*:last-child{border:0;padding-bottom:21px}
+}
+@media(max-width:370px){.reader-shared-balance .rc-hero h1{font-size:34px}.reader-shared-balance .rc-hero-grid>div>p{font-size:17px}.reader-shared-balance .sb-scene{min-height:370px}.reader-shared-balance .sb-split-sum strong{font-size:47px}.reader-shared-balance .sb-split-receipt{padding:26px 22px}.reader-shared-balance .sb-share-row span{font-size:14px}.reader-shared-balance .sb-share-row{gap:5px}.reader-shared-balance .sb-payments strong{font-size:24px}}
+@media(prefers-reduced-motion:reduce){.reader-shared-balance .sb-payments>div{animation:none!important;translate:none}}
+
+/* Keep the two models together rather than balancing across the colour break. */
+.reader-shared-balance .sb-heading-prefix{display:block;text-wrap:balance}
+.reader-shared-balance .sb-title-unit{white-space:nowrap}
+.reader-shared-balance .sb-split-sum>span{font-size:28px;font-weight:650;letter-spacing:.025em;color:#485f55}
+@media(min-width:1101px){.reader-shared-balance .rc-hero h1{font-size:58px}.reader-shared-balance .sb-heading-prefix,.reader-shared-balance .rc-heading-accent{white-space:nowrap}}
+@media(max-width:800px){.reader-shared-balance .rc-hero h1{font-size:36px;line-height:1.1}.reader-shared-balance .sb-title-tail{display:block}.reader-shared-balance .sb-heading-prefix,.reader-shared-balance .rc-heading-accent{text-wrap:normal}.reader-shared-balance .sb-split-sum>span{font-size:27px}}
+@media(max-width:370px){.reader-shared-balance .rc-hero h1{font-size:32px}.reader-shared-balance .sb-split-sum>span{font-size:25px}}
