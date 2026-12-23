@@ -1,3 +1,4 @@
+import {normalizeReviewedPartialRepaymentReaderSource,partialRepaymentReaderReview,partialRepaymentReaderFragments,assertActivePartialRepaymentReader} from '../tests/helpers/reviewed-partial-repayment-reader.mjs';
 import {normalizeReviewedPartialRepaymentOpeningSource} from '../tests/helpers/reviewed-language-copy.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -8,7 +9,7 @@ import { pageRuntime } from '../tests/helpers/additional-page-runtime.mjs';
 import { normalizeReviewedSeoSource, normalizeReviewedReminderEditorialSource } from '../tests/helpers/reviewed-language-copy.mjs';
 
 const base = '6fa28c172e835cf894b7417550caf7f0f5ca3e33';
-const read = path => readFileSync(new URL('../' + path, import.meta.url), 'utf8');
+const read = path => {const source=readFileSync(new URL('../' + path, import.meta.url), 'utf8');return path==='tools/partial-repayment-calculator/index.html'?normalizeReviewedPartialRepaymentReaderSource(source,path):source;};
 const old = path => execFileSync('git', ['show', base + ':' + path], { encoding: 'utf8' });
 const articlePath = 'blog/how-to-remind-someone-they-owe-you-money-politely/index.html';
 const toolPath = 'tools/partial-repayment-calculator/index.html';
@@ -148,4 +149,46 @@ test('clipboard fallback restores the connected invoking control on success, fal
     if (mode !== 'success') { assert.match(r.query('[data-copy-status]').textContent, /Copy did not work/); assert.equal(r.copied.length, 0); }
     else assert.equal(r.copied.at(-1), r.query('[data-output="message"]').textContent, mode);
   }
+});
+
+
+// Current reader assertions run against the real source, never its historical inverse.
+const readerRaw = path => readFileSync(new URL('../' + path, import.meta.url), 'utf8');
+const reviewed = partialRepaymentReaderReview;
+const currentReader = () => [readerRaw(reviewed.file), execFileSync('git',['show','9f9ffa29:'+reviewed.file],{encoding:'utf8'}),readerRaw(reviewed.cssFile),readerRaw(reviewed.controllerFile),readerRaw(reviewed.presentationFile)];
+test('039 active source independently retains all copy, tables, controls, metadata, analytics and QR contracts',()=>{
+ const sources=currentReader();assertActivePartialRepaymentReader(...sources);assertActivePartialRepaymentReader(...sources,{verifyDigests:false});
+});
+test('039 exact reader inverse is unique, path and digest gated, Buffer safe, idempotent and preserves unrelated edits',()=>{
+ const [actual,original]=currentReader();
+ assert.equal(normalizeReviewedPartialRepaymentReaderSource(actual,reviewed.file),original);
+ assert.deepEqual(normalizeReviewedPartialRepaymentReaderSource(Buffer.from(actual),reviewed.file),Buffer.from(original));
+ assert.equal(normalizeReviewedPartialRepaymentReaderSource(original,reviewed.file),original);
+ assert.equal(normalizeReviewedPartialRepaymentReaderSource(actual,'other/index.html'),actual);
+ for(const [now]of partialRepaymentReaderFragments){assert.equal(actual.split(now).length,2);for(const changed of [actual.replace(now,now+'<!-- changed -->'),actual.replace(now,''),actual.replace(now,now+now)])assert.equal(normalizeReviewedPartialRepaymentReaderSource(changed,reviewed.file),changed)}
+ const changed=actual+'<!-- unrelated -->';assert.equal(normalizeReviewedPartialRepaymentReaderSource(changed,reviewed.file),changed);
+});
+test('039 real DOM, styles and presentation reject negative mutations independently of full-source pins',()=>{
+ const sources=currentReader(),reject=(index,from,to)=>{assert.ok(sources[index].includes(from),from);const copy=[...sources];copy[index]=copy[index].split(from).join(to);assert.throws(()=>assertActivePartialRepaymentReader(...copy),from+' digest');assert.throws(()=>assertActivePartialRepaymentReader(...copy,{verifyDigests:false}),from+' independent');};
+ for(const [from,to]of [
+ ['<title>','<title>Changed '],['rel="canonical"','rel="wrong"'],['property="og:title"','property="wrong"'],['Partial Repayment</span> Calculator','Changed</span> Calculator'],
+ ['id="prc-original"','id="changed"'],['name="repaymentAmount"','name="changed"'],['data-example="temporary-support"','data-example="changed"'],['data-copy-output="record"','data-copy-output="changed"'],['data-copy-status','data-wrong-status'],['data-prc-copy-feedback="summary"','data-prc-copy-feedback="wrong"'],
+ ['src="/images/shared/iphone-handoff/money-owed.png"','src="/images/shared/iphone-handoff/wrong.png"'],['data-iphone-handoff-mode="visible"','data-iphone-handoff-mode="wrong"'],['ct=website_cta','ct=wrong'],['pt=117888502','pt=0'],['ppid=0ad25f49','ppid=changed'],['analytics.js?v=komoney20261106','analytics.js?v=changed'],['/scripts/reader.js','/scripts/missing.js'],['tabindex="0" role="region"','tabindex="-1" role="region"'],['role="table"','role="presentation"'],['−$200','−$201'],['$270<span>.00','＄270<span>.00'],['<time ','<span ']
+ ])reject(0,from,to);
+ for(const cell of [...sources[0].matchAll(/<(?:td|th)\b[^>]*>[\s\S]*?<\/(?:td|th)>/g)])reject(0,cell[0],cell[0].replace('>','>Changed '));
+ for(const [from,to]of [['200fr 150fr 100fr 270fr','1fr 1fr 1fr 1fr'],['prefers-reduced-motion:reduce','prefers-reduced-motion:wrong'],['animation-play-state:paused','animation-play-state:running'],['scroll-margin-block:16px','scroll-margin-block:0'],['.prc-summary-grid>div>span{','.prc-summary-grid span{'],['td.prc-long-money{min-width:14rem}','td.prc-long-money{min-width:0}'],['clamp(1rem,calc(175cqw / var(--prc-money-chars)),2.625rem)','clamp(8px,calc(175cqw / var(--prc-money-chars)),2.625rem)']])reject(2,from,to);
+ for(const [from,to]of [["if (element.querySelector('.prc-money-pack')) return","if (false) return"],['currency.length + match[1].length > 8','currency.length + match[1].length > 14'],["block:'nearest', inline:'nearest', behavior:'instant'","block:'start', inline:'nearest', behavior:'instant'"],['box.top < 16 || box.bottom > innerHeight - 16','box.top < 0'],['let pending = false;','let pending = false; localStorage.setItem("amount", "1");']])reject(4,from,to);
+ const changed=[...sources];changed[3]+='\n/* changed controller */';assert.throws(()=>assertActivePartialRepaymentReader(...changed));
+});
+
+
+test('039 both independent scene grids reject a single changed share while the other stays correct',()=>{
+ const sources=currentReader();
+ for(const selector of ['prc-phone-trail','prc-scene-pieces']){
+  const from='.reader-partial-repayment .'+selector+'{display:grid;grid-template-columns:200fr 150fr 100fr 270fr';
+  assert.equal(sources[2].split(from).length,2);
+  const copy=[...sources];copy[2]=copy[2].replace(from,from.replace('200fr 150fr 100fr 270fr','1fr 1fr 1fr 1fr'));
+  assert.equal(copy[2].split('200fr 150fr 100fr 270fr').length,2,'the other source-proportional grid is untouched');
+  assert.throws(()=>assertActivePartialRepaymentReader(...copy,{verifyDigests:false}),new RegExp(selector+' exact proportional source amounts'));
+ }
 });

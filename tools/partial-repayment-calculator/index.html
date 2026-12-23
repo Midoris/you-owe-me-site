@@ -156,39 +156,29 @@
 }
 </script>
 
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="stylesheet" href="/assets/css/fontawesome-all.min.css" />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Merriweather:300,700,300italic,700italic%7CSource+Sans+Pro:900&amp;display=swap" />
-    <link rel="stylesheet" href="../../assets/css/main.css" />
-    <noscript><link rel="stylesheet" href="../../assets/css/noscript.css" /></noscript>
-    <link rel="stylesheet" href="../../styles/site-nav.css" />
-    <link rel="stylesheet" href="../../styles/tools.css" />
-    <link rel="stylesheet" href="../../styles/best-next-step.css" />
-    <link rel="stylesheet" href="../../styles/partial-repayment-calculator.css?v=partial20261212-1" />
+    <link rel="stylesheet" href="/styles/reader.css" />
+    <link rel="stylesheet" href="/styles/reader-loan-import.css" />
+    <link rel="stylesheet" href="/styles/reader-partial-repayment.css" />
     <link rel="stylesheet" href="/styles/app-language-support.css" />
       <link rel="stylesheet" href="/styles/loan-import-entry.css?v=20260925-mobile-layout-1" />
   <link rel="stylesheet" href="/styles/iphone-handoff.css?v=iphone-handoff-phase-d-20260914-1"></head>
 
-  <body class="is-preload tools-page partial-repayment-calculator-page site-nav-page">
+  <body class="reader-page reader-partial-repayment is-preload tools-page partial-repayment-calculator-page site-nav-page">
     <div id="wrapper" class="fade-in">
       <header id="header">
         <a href="/" class="logo">You Owe Me</a>
       </header>
 
-      <nav id="nav">
-        <ul class="links">
-          <li><a href="/">You Owe Me</a></li>
+      <nav id="nav"><a href="/" class="identity"><img width="36" height="36" alt="" src="/images/shared/brand/icon_3_0.png">You Owe Me</a><ul class="links" id="navigation">
           <li><a href="/solutions/">Solutions</a></li>
           <li><a href="/features/">Features</a></li>
           <li><a href="/reviews/">Reviews</a></li>
           <li class="active"><a href="/tools/">Tools</a></li>
           <li><a href="/compare/">Compare</a></li>
           <li><a href="/blog/">Blog</a></li>
-        </ul>
-      </nav>
+        </ul><div class="navend"><a class="get" href="https://apps.apple.com/us/app/loan-tracker-you-owe-me/id1147058670?ppid=0ad25f49-9026-4d8b-99ea-9581a98702db&amp;pt=117888502&amp;ct=website_cta&amp;mt=8" data-cta-location="navigation">Get the app <svg class="sym" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a><button class="menu" type="button" aria-controls="navigation" aria-label="Open menu" aria-expanded="false"><svg class="sym menu" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24"><path d="M3 8h18M3 16h18"/></svg><svg class="sym close" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button></div></nav><div class="read-progress" aria-hidden="true"></div>
 
-      <div id="main">
+      <div id="main" role="main">
         <article class="post featured">
           <nav class="lt-breadcrumb" aria-label="Breadcrumb">
             <a href="../../">Home</a>
@@ -199,17 +189,26 @@
           </nav>
 
 <section class="prc-compact-hero">
-<h1>Partial Repayment Calculator</h1>
+<div class="prc-hero-copy"><h1><span>Partial Repayment</span> Calculator</h1>
 <p>Start with one amount owed. Subtract each payment to see what’s left.</p>
+<p class="prc-scope">No interest or fees calculated.</p>
+<a class="prc-primary-button prc-start" href="#partial-repayment-calculator">Calculate the remaining balance</a>
 <div class="prc-hero-example">
 <p id="prc-featured-example-title">Example: <span>$720</span> − <span>$200</span> − <span>$150</span> − <span>$100</span> = <strong class="prc-example-left">$270 left.</strong>
 </p>
+<div class="prc-phone-trail" data-motion aria-hidden="true"><i></i><i></i><i></i><i></i></div>
 <span class="prc-example-control"><a class="prc-secondary-button" data-calculator-fallback href="#partial-repayment-example">Worked example</a><button type="button" class="prc-secondary-button" data-example="temporary-support" disabled hidden>Try this example</button></span>
 </div>
-<p class="prc-scope">No interest or fees calculated.</p>
+</div>
+<div class="prc-split-scene" data-motion aria-hidden="true">
+<div class="prc-scene-start"><span>Original amount</span><b>$720</b></div>
+<div class="prc-scene-pieces"><div><i></i><span>−$200</span></div><div><i></i><span>−$150</span></div><div><i></i><span>−$100</span></div><div><i></i></div></div>
+<div class="prc-scene-remainder"><span>Remaining balance</span><strong>$270<span>.00</span></strong></div>
+</div>
 </section>
 <section class="lt-toolsSection prc-tool-section" id="partial-repayment-calculator" tabindex="-1" aria-labelledby="partial-repayment-calculator-title">
 <h2 id="partial-repayment-calculator-title" class="sr-only">Calculate the remaining balance</h2>
+<p class="prc-privacy-note">This page doesn’t save your entries. Copy your result before leaving. No interest or fees are calculated.</p>
 <div class="prc-tool-shell prc-calculator-layout">
 <form class="prc-form" id="partial-repayment-form" novalidate>
 <fieldset class="prc-controls" data-prc-controls disabled>
@@ -357,7 +356,6 @@
                     <p class="prc-soft-note">If new expenses keep being added over time, this tool is no longer the best fit. Use a running balance instead.</p>
                   </div>
                 </details>
-<p class="prc-privacy-note">This page doesn’t save your entries. Copy your result before leaving. No interest or fees are calculated.</p>
 </fieldset>
 </form>
 <aside class="prc-empty-example" data-empty-example aria-labelledby="prc-empty-example-title">
@@ -400,13 +398,13 @@
 <h3 id="prc-copy-title">Message to compare records</h3>
 <p class="prc-output-text" data-output="message">Calculate a balance to create a message.</p>
 <button type="button" class="prc-copy-button" data-copy-output="message" aria-label="Copy message to compare records" disabled>Copy message</button>
-<span class="prc-copy-status" aria-live="polite" data-copy-status>
-</span>
+<div class="prc-copy-feedback" data-prc-copy-feedback="message"><span class="prc-copy-status" aria-live="polite" data-copy-status>
+</span></div>
 </section>
 <details class="prc-result-details">
 <summary>Balance after each payment</summary>
 <p>Payments stay in the order you entered them. Earlier payments and adjustments are applied once before this list.</p>
-<div class="prc-table-wrap">
+<div class="prc-table-wrap" tabindex="0" role="region" aria-label="Remaining balance after each listed payment">
 <table class="prc-history-table" role="table">
 <caption>Remaining balance after each listed payment</caption>
 <thead role="rowgroup">
@@ -456,12 +454,14 @@
 <pre class="prc-output-pre" data-output="summary">
 </pre>
 <button type="button" class="prc-copy-button" data-copy-output="summary" aria-label="Copy summary of repayments" disabled>Copy summary</button>
+<div class="prc-copy-feedback" data-prc-copy-feedback="summary"></div>
 </details>
 <details class="prc-result-details">
 <summary>Record note</summary>
 <p class="prc-output-text" data-output="record">
 </p>
 <button type="button" class="prc-copy-button" data-copy-output="record" aria-label="Copy record note" disabled>Copy record note</button>
+<div class="prc-copy-feedback" data-prc-copy-feedback="record"></div>
 </details>
 </section>
 </div>
@@ -524,7 +524,7 @@
             <p class="lt-paragraphGap">For example: $720 &minus; ($200 + $150 + $100) = <strong>$270 still owed</strong>. If you start from a current balance that already includes earlier repayments, do not subtract those payments again.</p>
             <h3>Example: partial repayments toward one amount</h3>
             <p>Maya covered $720 for rent and groceries. Alex repaid $200 first, then $150, then $100. The total repaid is $450, so $270 is still open.</p>
-            <div class="prc-static-table-wrap">
+            <div class="prc-static-table-wrap" tabindex="0" role="region" aria-label="Example partial repayments toward one amount">
               <table role="table" class="prc-static-table">
                 <thead role="rowgroup">
                   <tr role="row">
@@ -701,17 +701,12 @@
       </div>
     </div>
 
-    <script src="../../assets/js/jquery.min.js"></script>
-    <script src="../../assets/js/jquery.scrollex.min.js"></script>
-    <script src="../../assets/js/jquery.scrolly.min.js"></script>
-    <script src="../../assets/js/browser.min.js"></script>
-    <script src="../../assets/js/breakpoints.min.js"></script>
-    <script src="../../assets/js/util.js"></script>
-    <script src="../../assets/js/main.js?v=kohome20261106"></script>
     <script type="module" src="../../scripts/analytics.js?v=komoney20261106"></script>
     <script src="../../scripts/partial-repayment-calculator.js?v=partial20261212-1"></script>
     <script src="/scripts/app-language-support.js?v=kohome20261106"></script>
       <script type="module" src="/scripts/loan-import-entry.mjs?v=20261018-review1"></script>
   <script type="module" src="/scripts/iphone-handoff.mjs?v=iphone-handoff-phase-d-20260914-1"></script>
+    <script src="/scripts/reader.js"></script>
+    <script src="/scripts/reader-partial-repayment.js"></script>
 </body>
 </html>

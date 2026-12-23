@@ -1,0 +1,296 @@
+/* 039: actual past payments separate from one original amount. Reader canvas,
+   native controls, original calculations and original output words retained. */
+.reader-partial-repayment .post.featured{padding:0}
+.reader-partial-repayment .lt-breadcrumb{margin:22px var(--side) 18px;font-size:13px;line-height:1.6}
+.reader-partial-repayment .prc-compact-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.95fr);gap:8%;align-items:center;padding:39px var(--side) 53px;border-radius:0 0 48px 48px;background:radial-gradient(ellipse at 83% 63%,#c9efdbd4,transparent 53%),linear-gradient(#fff,#effaf4)}
+.reader-partial-repayment h1{font-size:clamp(43px,4.3vw,62px);line-height:1.1;letter-spacing:-.058em;margin:0;max-width:17ch}
+.reader-partial-repayment h1 span{color:var(--green)}
+.reader-partial-repayment .prc-hero-copy>p:first-of-type{font-size:21px;line-height:1.65;color:var(--sub);margin-top:23px;max-width:44ch}
+.reader-partial-repayment :is(.prc-primary-button,.prc-secondary-button,.prc-copy-button){display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 23px;border-radius:99px;font-size:14px;font-weight:720;line-height:1.45;text-align:center;max-width:100%;text-decoration:none;white-space:normal}
+.reader-partial-repayment .prc-primary-button{background:var(--hot);border:1px solid var(--hot);color:#fff}
+.reader-partial-repayment .prc-primary-button:hover{background:#1b5945;color:#fff;border-color:#1b5945;transform:translateY(-2px)}
+.reader-partial-repayment :is(.prc-secondary-button,.prc-copy-button){border:1px solid #9fbea9;background:#fff;color:var(--hot)}
+.reader-partial-repayment :is(.prc-secondary-button,.prc-copy-button):hover{background:#edf8f1;border-color:var(--green);transform:translateY(-1px)}
+.reader-partial-repayment .prc-start{margin-top:26px}
+.reader-partial-repayment .prc-hero-example{margin-top:27px}
+.reader-partial-repayment #prc-featured-example-title{font-size:17px;line-height:1.75;color:var(--sub);margin:0;max-width:45ch}
+.reader-partial-repayment .prc-example-left{color:var(--green);white-space:nowrap;font-weight:750}
+.reader-partial-repayment .prc-example-control{display:flex;flex-wrap:wrap;gap:15px;align-items:center;margin-top:17px}
+.reader-partial-repayment .prc-example-control :is(a,button){min-height:44px;padding:8px 0;border:0;border-radius:0;background:transparent;font-size:14px;color:var(--green);text-decoration:underline;text-underline-offset:.17em}
+.reader-partial-repayment .prc-scope{font-size:13px;line-height:1.65;color:var(--sub);margin-top:16px}
+.reader-partial-repayment .prc-privacy-note{font-size:13px;line-height:1.75;color:var(--sub);margin-top:12px;max-width:61ch}
+.reader-partial-repayment .prc-split-scene{padding:24px 0;position:relative;min-width:0}
+.reader-partial-repayment .prc-scene-start{display:flex;align-items:baseline;justify-content:space-between;padding-bottom:21px;border-bottom:1px solid #a5d1b8;color:var(--sub);font-size:14px;line-height:1.6}
+.reader-partial-repayment .prc-scene-start b{font:730 32px/1.2 Man,system-ui,sans-serif;letter-spacing:-.045em;color:var(--sub)}
+.reader-partial-repayment .prc-scene-pieces{display:grid;grid-template-columns:200fr 150fr 100fr 270fr;gap:6px;margin-top:24px;position:relative}
+.reader-partial-repayment .prc-scene-pieces>div{position:relative;min-width:0}
+.reader-partial-repayment .prc-scene-pieces i{display:block;height:37px;border-radius:7px;background:#79b99b;transform:translateY(13px)}
+.reader-partial-repayment .prc-scene-pieces>div:nth-child(2) i{background:#94c9ad}
+.reader-partial-repayment .prc-scene-pieces>div:nth-child(3) i{background:#b0d9c1}
+.reader-partial-repayment .prc-scene-pieces>div:last-child i{background:#c5efd6;transform:none;outline:1px solid #a6d9bb}
+.reader-partial-repayment .prc-scene-pieces span{display:block;width:100%;font-size:15px;line-height:1.5;font-weight:700;letter-spacing:-.02em;color:#1d5e47;margin-top:28px;white-space:nowrap;text-align:center;font-variant-numeric:tabular-nums}
+.reader-partial-repayment .prc-scene-remainder{margin:20px 0 0 auto;width:37.5%;display:flex;flex-direction:column;gap:9px;align-items:flex-start}
+.reader-partial-repayment .prc-scene-remainder>span{font-size:13px;line-height:1.5;font-weight:650;color:var(--green);max-width:15ch}
+.reader-partial-repayment .prc-scene-remainder strong{font:760 clamp(40px,4.1vw,59px)/1.2 Man,system-ui,sans-serif;letter-spacing:-.065em;color:var(--green);white-space:nowrap;font-variant-numeric:tabular-nums}
+.reader-partial-repayment .prc-scene-remainder strong span{font-size:.45em;color:#527864;letter-spacing:-.04em;margin-left:2px}
+.reader-partial-repayment .prc-phone-trail{display:none}
+.reader-partial-repayment .prc-tool-section{padding:36px var(--side) 53px;background:linear-gradient(#f1faf5,#fff 87%)}
+.reader-partial-repayment .prc-calculator-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.95fr);gap:5%;align-items:start}
+.reader-partial-repayment .prc-form{min-width:0;background:#fff;border:1px solid #d9e7de;padding:32px;border-radius:28px;box-shadow:0 14px 36px #184b3408;margin:0}
+.reader-partial-repayment .prc-controls{padding:0;margin:0;border:0;min-width:0}
+.reader-partial-repayment .prc-controls:disabled{opacity:.68}
+.reader-partial-repayment .prc-original-grid{display:grid;grid-template-columns:minmax(0,1fr) 100px;gap:22px}
+.reader-partial-repayment .prc-field{min-width:0}
+.reader-partial-repayment .prc-field label,.reader-partial-repayment .prc-field-label{display:block;font-size:15px;line-height:1.45;font-weight:680;color:var(--ink);margin-bottom:10px}
+.reader-partial-repayment .prc-field :is(input,select){width:100%;max-width:100%;min-width:0;min-height:53px;height:53px;padding:13px 15px;border:1px solid #abc5b6;border-radius:12px;background:#fff;box-shadow:none;font:480 17px/1.4 DM,system-ui,sans-serif;letter-spacing:-.015em;appearance:auto}
+.reader-partial-repayment .prc-field input::placeholder{color:#71837b;opacity:1}
+.reader-partial-repayment .prc-field input:hover{border-color:var(--green)}
+.reader-partial-repayment .prc-field input:focus-visible{border-color:var(--green);outline:3px solid var(--green);outline-offset:3px}
+.reader-partial-repayment .prc-field input[aria-invalid=true]{border-color:#873826}
+.reader-partial-repayment .prc-field input[aria-invalid=true]:focus-visible{border-color:#873826;outline-color:var(--green)}
+.reader-partial-repayment .prc-field-hint{font-size:13px;line-height:1.7;color:var(--sub);margin-top:10px}
+.reader-partial-repayment :is(.prc-validation,.prc-form-status){font-size:14px;line-height:1.65;color:#873826;margin-top:9px}
+.reader-partial-repayment :is(.prc-validation,.prc-form-status):empty{display:none}
+.reader-partial-repayment .prc-repayment-rows{margin-top:30px}
+.reader-partial-repayment .prc-repayment-row{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;gap:14px 19px;border-top:1px solid var(--line);padding-top:25px;margin-top:24px}
+.reader-partial-repayment .prc-repayment-row:first-child{margin-top:0}
+.reader-partial-repayment .prc-icon-button{align-self:start;min-height:44px;padding:8px 0;margin-top:29px;font-size:13px;line-height:1.5;font-weight:650;color:var(--green);text-decoration:underline;text-underline-offset:.17em}
+.reader-partial-repayment .prc-icon-button:disabled{visibility:hidden}
+.reader-partial-repayment .prc-row-details{grid-column:1/-1}
+.reader-partial-repayment summary{min-height:44px;font:720 19px/1.45 Man,system-ui,sans-serif;letter-spacing:-.03em}
+.reader-partial-repayment .prc-row-details>summary{font:650 14px/1.5 DM,system-ui,sans-serif;letter-spacing:0;color:var(--green)}
+.reader-partial-repayment .prc-row-metadata{display:grid;grid-template-columns:1fr 1.25fr;gap:21px;margin-top:21px}
+.reader-partial-repayment .prc-actions{display:flex;align-items:center;flex-wrap:wrap;gap:11px 15px;margin-top:25px}
+.reader-partial-repayment .prc-actions .prc-primary-button{flex:1;order:1}
+.reader-partial-repayment .prc-actions [data-action=add-row]{order:0}
+.reader-partial-repayment .prc-actions [data-action=clear-fields]{flex-basis:100%;order:2;min-height:44px;padding:8px 0;border:0;background:transparent;text-decoration:underline;text-underline-offset:.17em}
+.reader-partial-repayment .prc-example-status{font-size:13px;line-height:1.7;color:var(--sub);margin-top:17px}
+.reader-partial-repayment .prc-example-status:empty{display:none}
+.reader-partial-repayment :is(.prc-options,.prc-adjustment){margin-top:25px;border-top:1px solid var(--line);padding-top:21px}
+.reader-partial-repayment :is(.prc-options,.prc-adjustment)[open]>summary{margin-bottom:22px}
+.reader-partial-repayment .prc-fieldset{padding:0;margin:0;border:0;min-width:0}
+.reader-partial-repayment .prc-field-grid{display:grid;grid-template-columns:1fr 1fr;gap:25px 22px}
+.reader-partial-repayment .prc-field--wide{grid-column:1/-1}
+.reader-partial-repayment .prc-field-grid--single{grid-template-columns:1fr}
+.reader-partial-repayment .prc-mode-grid{display:grid;grid-template-columns:1fr;gap:12px;margin-top:16px}
+.reader-partial-repayment .prc-mode-card{display:flex!important;align-items:flex-start;gap:13px;padding:17px 20px;border:1px solid #c6dccd;border-radius:17px;min-height:68px;background:#fff;font-weight:550!important;margin:0!important}
+.reader-partial-repayment .prc-mode-card:has(input:checked){background:#edf8f1;border-color:#83b397}
+.reader-partial-repayment .prc-mode-card input{width:18px!important;height:18px!important;min-height:18px!important;min-width:18px!important;margin:3px 0 0;accent-color:var(--green)}
+.reader-partial-repayment .prc-mode-card span{font-size:15px;line-height:1.65}
+.reader-partial-repayment .prc-soft-note{border-left:2px solid #a5cdb5;padding-left:20px;margin-top:24px;font-size:16px;line-height:1.75;color:var(--sub)}
+.reader-partial-repayment .prc-empty-example{padding:31px 29px;min-width:0;margin:0;background:linear-gradient(135deg,#e9f8ef,#f8fcf9);border-radius:27px;border:1px solid #d4e9dc}
+.reader-partial-repayment .prc-empty-example h3{font-size:29px;line-height:1.25;margin:0 0 24px}
+.reader-partial-repayment .prc-empty-example ol{list-style:none;padding:0;margin:0}
+.reader-partial-repayment .prc-empty-example li{padding:19px 0;border-top:1px solid #c4dfce;font-size:19px;line-height:1.6;color:var(--hot);font-variant-numeric:tabular-nums}
+.reader-partial-repayment .prc-empty-example>p{font-size:14px;line-height:1.75;color:var(--sub);margin-top:21px}
+.reader-partial-repayment .prc-results{padding:31px 29px;min-width:0;background:#f0f9f3;border-radius:27px;border:1px solid #d1e7d9}
+.reader-partial-repayment .prc-results:focus{outline:3px solid #28725870;outline-offset:7px}
+.reader-partial-repayment .prc-results h2{font-size:35px;line-height:1.2;letter-spacing:-.045em;margin:0 0 20px}
+.reader-partial-repayment .prc-status-pill{display:inline-flex;padding:7px 13px;min-height:33px;font-size:12px;line-height:1.5;font-weight:650;color:var(--green);background:#e1f2e7;border:1px solid #c0dcca;border-radius:99px;margin:0 0 27px}
+.reader-partial-repayment .prc-remaining-label{font-size:13px;line-height:1.65;color:var(--sub);margin:0 0 9px}
+.reader-partial-repayment .prc-remaining-amount{display:block;max-width:100%;font:760 clamp(34px,4vw,58px)/1.3 Man,system-ui,sans-serif;letter-spacing:-.065em;color:var(--green);white-space:nowrap;overflow-x:auto;overflow-wrap:normal;font-variant-numeric:tabular-nums;scrollbar-width:thin;scrollbar-color:#8fbaa1 #edf7f0;padding-bottom:6px}
+.reader-partial-repayment .prc-summary-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;border-block:1px solid #c7dfd0;padding:23px 0;margin-top:22px}
+.reader-partial-repayment .prc-summary-grid>div>span{display:block;font-size:12px;line-height:1.6;color:var(--sub)}
+.reader-partial-repayment .prc-summary-grid strong{display:block;max-width:100%;overflow-x:auto;white-space:nowrap;font:735 25px/1.4 Man,system-ui,sans-serif;letter-spacing:-.035em;color:var(--ink);margin-top:9px;padding-bottom:5px;scrollbar-width:thin;font-variant-numeric:tabular-nums}
+.reader-partial-repayment [data-result-summary]{font-size:16px;line-height:1.75;color:var(--sub);margin-top:22px}
+.reader-partial-repayment .prc-result-note{font-size:14px;line-height:1.75;color:var(--sub);margin-top:14px}
+.reader-partial-repayment .prc-result-note:empty{display:none}
+.reader-partial-repayment .prc-progress-wrap{margin-top:24px}
+.reader-partial-repayment .prc-progress-wrap>p{font-size:13px;line-height:1.65;font-weight:650;color:var(--green)}
+.reader-partial-repayment .prc-progress{height:8px;background:#c8e7d4;border-radius:99px;margin-top:11px}
+.reader-partial-repayment .prc-progress>span{display:block;height:100%;background:#287258;border-radius:inherit;max-width:100%;transition:width .4s ease-out}
+.reader-partial-repayment .prc-copy-panel{border-top:1px solid #c3dfce;padding-top:25px;margin-top:28px}
+.reader-partial-repayment .prc-copy-panel h3{font-size:26px;line-height:1.3;margin:0 0 19px}
+.reader-partial-repayment :is(.prc-output-text,.prc-output-pre){font:470 17px/1.75 DM,system-ui,sans-serif;color:var(--hot);white-space:pre-wrap;overflow-wrap:anywhere;margin:0 0 23px;user-select:text}
+.reader-partial-repayment .prc-output-text{font-size:18px}
+.reader-partial-repayment .prc-copy-feedback{min-height:83px;padding-top:13px}
+.reader-partial-repayment .prc-copy-status{display:block;font-size:14px;line-height:1.65;color:var(--hot);scroll-margin-block:16px;overflow-wrap:anywhere}
+.reader-partial-repayment .prc-result-details{border-top:1px solid #c5dfd0;padding-top:20px;margin-top:21px}
+.reader-partial-repayment .prc-result-details>summary{font-size:22px;line-height:1.4}
+.reader-partial-repayment .prc-result-details[open]>summary{margin-bottom:21px}
+.reader-partial-repayment .prc-result-details>p:not(.prc-output-text){font-size:15px;line-height:1.75;color:var(--sub);margin-bottom:22px}
+.reader-partial-repayment :is(.prc-table-wrap,.prc-static-table-wrap){width:100%;max-width:100%;overflow-x:auto;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;border:1px solid #d5e6db;border-radius:20px;background:#fff;margin:23px 0;scrollbar-color:#8fbaa1 #edf7f0;scrollbar-width:thin}
+.reader-partial-repayment :is(.prc-history-table,.prc-static-table){width:100%;min-width:730px;border-collapse:separate;border-spacing:0;table-layout:auto;color:var(--sub);font-size:16px;line-height:1.65;font-variant-numeric:tabular-nums}
+.reader-partial-repayment .prc-history-table caption{font:720 18px/1.4 Man,system-ui,sans-serif;letter-spacing:-.03em;text-align:left;color:var(--ink);padding:20px}
+.reader-partial-repayment :is(.prc-history-table,.prc-static-table) :is(th,td){padding:20px 17px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.reader-partial-repayment :is(.prc-history-table,.prc-static-table) th{font-size:12px;line-height:1.55;font-weight:750;color:var(--green);background:#edf8f1}
+.reader-partial-repayment :is(.prc-history-table,.prc-static-table) tbody tr:nth-child(even)>*{background:#f7fbf8}
+.reader-partial-repayment :is(.prc-history-table,.prc-static-table) tbody tr:last-child>*{border-bottom:0}
+.reader-partial-repayment .prc-history-table td:nth-child(2){white-space:nowrap;color:var(--green);font-weight:720}
+.reader-partial-repayment .prc-history-table td:nth-child(3){min-width:160px;max-width:26ch;overflow-wrap:anywhere}
+.reader-partial-repayment .prc-history-table td:last-child{min-width:170px}
+.reader-partial-repayment .prc-result-app{padding:27px 24px;border:1px solid #c8e0d1;border-radius:23px;background:#ffffffb3;margin-top:29px}
+.reader-partial-repayment .prc-result-app h3{font-size:27px;line-height:1.3;margin:0 0 20px}
+.reader-partial-repayment .prc-result-app p{font-size:16px;line-height:1.75;color:var(--sub)}
+.reader-partial-repayment .prc-store-row{margin-top:22px}
+.reader-partial-repayment .lt-appStoreBtn{display:inline-flex;width:148px;margin:0;line-height:0;border-radius:8px}
+.reader-partial-repayment .lt-appStoreBtn img{width:100%;height:auto}
+.reader-partial-repayment .iphone-handoff[data-iphone-handoff-mode=visible]{margin:24px 0 0;padding:20px;background:#fff;border:1px solid #c9dfd1;border-radius:20px;box-shadow:none;width:100%;max-width:100%}
+.reader-partial-repayment .iphone-handoff[data-iphone-handoff-mode=visible] .iphone-handoff__visible-layout{display:flex;gap:20px;align-items:center;flex-direction:row-reverse}
+.reader-partial-repayment .iphone-handoff[data-iphone-handoff-mode=visible] .iphone-handoff__visible-copy{flex:1;min-width:0}
+.reader-partial-repayment .iphone-handoff[data-iphone-handoff-mode=visible] .iphone-handoff__qr{width:116px;height:116px;flex:none}
+.reader-partial-repayment .iphone-handoff[data-iphone-handoff-mode=visible] .iphone-handoff__instruction{font-size:14px;line-height:1.65;color:var(--sub)}
+.reader-partial-repayment .iphone-handoff__fallback{display:inline-flex;align-items:center;min-height:44px;font-size:13px;line-height:1.6;margin-top:7px}
+.reader-partial-repayment [data-iphone-handoff][hidden],.reader-partial-repayment [data-iphone-handoff] [hidden],.reader-partial-repayment [data-iphone-handoff-replaceable][hidden]{display:none!important}
+.reader-partial-repayment [data-iphone-handoff]:not([hidden]):focus-within{display:block!important}
+.reader-partial-repayment .prc-presets{margin:0 var(--side);padding:0 0 46px;border-bottom:1px solid var(--line)}
+.reader-partial-repayment .prc-presets h3{font-size:29px;line-height:1.3;margin:0 0 28px}
+.reader-partial-repayment .prc-preset-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}
+.reader-partial-repayment .prc-preset-card{min-width:0;border-top:1px solid var(--line);padding-top:26px;display:flex;flex-direction:column;align-items:start}
+.reader-partial-repayment .prc-preset-card h4{font-size:23px;line-height:1.3;margin:0 0 17px;letter-spacing:-.035em}
+.reader-partial-repayment .prc-preset-card p{font-size:17px;line-height:1.75;color:var(--sub);margin-bottom:25px}
+.reader-partial-repayment .prc-preset-card button{font-size:13px;margin-top:auto;padding-inline:19px}
+.reader-partial-repayment .prc-related-jumps{display:flex;flex-wrap:wrap;gap:14px 28px;margin:0 var(--side);padding:27px 0;font-size:15px;line-height:1.7}
+.reader-partial-repayment .prc-related-jumps a{min-height:44px;display:inline-flex;align-items:center}
+.reader-partial-repayment .prc-content-section,.reader-partial-repayment .prc-faq-section{margin:0 var(--side);padding:56px 0;border-bottom:1px solid var(--line)}
+.reader-partial-repayment .prc-content-section h2,.reader-partial-repayment .prc-faq-section h2{font-size:clamp(33px,3.1vw,44px);line-height:1.18;letter-spacing:-.05em;margin:0 0 25px;max-width:29ch}
+.reader-partial-repayment .prc-content-section>p{font-size:18px;line-height:1.75;color:var(--sub);max-width:91ch}
+.reader-partial-repayment .prc-content-section h3{font-size:28px;line-height:1.3;letter-spacing:-.035em;margin:31px 0 22px}
+.reader-partial-repayment .prc-content-section ul{padding-left:1.2em;margin:24px 0;max-width:87ch}
+.reader-partial-repayment .prc-content-section li{font-size:18px;line-height:1.75;color:var(--sub)}
+.reader-partial-repayment .prc-content-section li+li{margin-top:12px}
+.reader-partial-repayment .prc-content-section li::marker{color:var(--green)}
+.reader-partial-repayment .prc-related-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:31px;margin-top:31px}
+.reader-partial-repayment .prc-related-grid article{padding-top:26px;border-top:1px solid var(--line);min-width:0}
+.reader-partial-repayment .prc-related-grid h3{font-size:25px;line-height:1.3;margin:0 0 18px}
+.reader-partial-repayment .prc-related-grid p{font-size:17px;line-height:1.75;color:var(--sub)}
+.reader-partial-repayment .prc-related-grid a{display:inline-flex;min-height:44px;align-items:center;font-size:15px;line-height:1.6;margin-top:13px}
+.reader-partial-repayment .prc-faq-list{max-width:950px;margin-top:30px}
+.reader-partial-repayment .prc-faq-list details{padding:24px 0;border-top:1px solid var(--line)}
+.reader-partial-repayment .prc-faq-list summary{font:730 23px/1.4 Man,system-ui,sans-serif;letter-spacing:-.03em}
+.reader-partial-repayment .prc-faq-list p{font-size:18px;line-height:1.75;color:var(--sub);margin-top:17px;max-width:84ch}
+.reader-partial-repayment .lt-sectionEyebrow{font-size:12px;line-height:1.6;letter-spacing:.08em;text-transform:uppercase;font-weight:720;color:var(--green);margin:0 0 16px}
+.reader-partial-repayment .best-next-step{margin:0 var(--side);padding:36px 0 52px;border-bottom:1px solid var(--line)}
+.reader-partial-repayment .best-next-step h2{font-size:clamp(32px,3vw,43px);max-width:29ch}
+.reader-partial-repayment .lt-pageMeta{margin:27px var(--side) 0;padding-bottom:41px;font-size:13px;line-height:1.65;color:var(--sub)}
+.reader-partial-repayment .prc-noscript{background:#fff;border:1px solid #d4e6da;border-radius:24px;padding:29px;margin-top:29px}
+.reader-partial-repayment .prc-noscript h3{font-size:28px;line-height:1.3;margin:0 0 22px}
+.reader-partial-repayment .prc-noscript p{font-size:17px;line-height:1.75;color:var(--sub)}
+.reader-partial-repayment #main .loan-import-entry{margin:33px var(--side);font-family:DM,system-ui,sans-serif}
+.reader-partial-repayment #main .loan-import-offer{padding:34px;border:1px solid #d5e8dc;border-radius:27px;background:#f0f9f3;box-shadow:none}
+.reader-partial-repayment #main .loan-import-offer h2{font:750 33px/1.2 Man,system-ui,sans-serif;letter-spacing:-.045em;margin-bottom:22px;color:var(--ink)}
+.reader-partial-repayment #main .loan-import-offer p{font-family:DM,system-ui,sans-serif;color:var(--sub);line-height:1.75}
+.reader-partial-repayment #main .loan-import-offer__button{background:var(--hot);color:#fff!important;border-radius:99px;font:700 14px/1.45 DM,system-ui,sans-serif;padding:13px 23px;min-height:48px}
+.reader-partial-repayment #main .loan-import-offer__button:hover{background:#1b5945}
+.reader-partial-repayment #main .loan-import-offer__guide{color:var(--green);font-family:DM,system-ui,sans-serif;min-height:44px}
+.reader-partial-repayment #main :is(.loan-import-offer__button,.loan-import-offer__guide):focus-visible{outline:3px solid var(--green);outline-offset:4px}
+.reader-partial-repayment :is([id],summary){scroll-margin-top:6rem}
+html:has(body.reader-partial-repayment .prc-copy-button:focus){scroll-behavior:auto}
+@media(min-width:761px) and (max-width:1100px){.reader-partial-repayment .prc-compact-hero{grid-template-columns:1fr .85fr;gap:5%}.reader-partial-repayment h1{font-size:44px}.reader-partial-repayment .prc-hero-copy>p:first-of-type{font-size:19px}.reader-partial-repayment .prc-scene-start b{font-size:28px}.reader-partial-repayment .prc-scene-pieces{gap:4px}.reader-partial-repayment .prc-scene-pieces span{font-size:13px}.reader-partial-repayment .prc-scene-remainder strong{font-size:38px}.reader-partial-repayment .prc-calculator-layout{grid-template-columns:1fr;gap:29px}.reader-partial-repayment .prc-form{padding:30px}.reader-partial-repayment .prc-empty-example ol{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 30px}.reader-partial-repayment .prc-results{padding:31px}.reader-partial-repayment .prc-remaining-amount{font-size:56px}.reader-partial-repayment .prc-preset-grid{gap:25px}.reader-partial-repayment .prc-preset-card button{font-size:12px;padding-inline:15px}.reader-partial-repayment .prc-related-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){
+.reader-partial-repayment .lt-breadcrumb{font-size:12px;gap:8px;margin-block:17px}
+.reader-partial-repayment .prc-compact-hero{grid-template-columns:1fr;padding:23px var(--side) 29px;gap:0;border-radius:0 0 31px 31px}
+.reader-partial-repayment h1{font-size:clamp(35px,10vw,49px);line-height:1.1;max-width:18ch}
+.reader-partial-repayment .prc-hero-copy>p:first-of-type{font-size:17px;line-height:1.65;margin-top:20px;max-width:none}
+.reader-partial-repayment .prc-start{margin-top:21px;width:100%;font-size:14px;min-height:49px}
+.reader-partial-repayment .prc-hero-example{margin-top:23px}
+.reader-partial-repayment #prc-featured-example-title{font-size:16px;line-height:1.75;max-width:none}
+.reader-partial-repayment .prc-example-control{margin-top:13px;gap:12px}
+.reader-partial-repayment .prc-example-control :is(a,button){font-size:14px;min-height:44px;padding-block:8px}
+.reader-partial-repayment .prc-scope{font-size:12px;line-height:1.7;margin-top:12px}
+.reader-partial-repayment .prc-privacy-note{font-size:12px;line-height:1.75;margin-top:10px}
+.reader-partial-repayment .prc-split-scene{display:none}
+.reader-partial-repayment .prc-phone-trail{display:grid;grid-template-columns:200fr 150fr 100fr 270fr;gap:4px;height:6px;margin-top:15px}
+.reader-partial-repayment .prc-phone-trail i{display:block;background:#79b99b;border-radius:9px;transform:translateY(2px)}
+.reader-partial-repayment .prc-phone-trail i:nth-child(2){background:#94c9ad}
+.reader-partial-repayment .prc-phone-trail i:nth-child(3){background:#b0d9c1}
+.reader-partial-repayment .prc-phone-trail i:last-child{background:#c5efd6;transform:none;outline:1px solid #a6d9bb}
+.reader-partial-repayment .prc-tool-section{padding:27px var(--side) 39px}
+.reader-partial-repayment .prc-calculator-layout{grid-template-columns:1fr;gap:26px}
+.reader-partial-repayment .prc-form{padding:26px 23px;border-radius:25px}
+.reader-partial-repayment .prc-original-grid{grid-template-columns:minmax(0,1fr) 82px;gap:17px}
+.reader-partial-repayment .prc-field label,.reader-partial-repayment .prc-field-label{font-size:15px;line-height:1.45;margin-bottom:9px}
+.reader-partial-repayment .prc-field input{font-size:17px;min-height:53px;padding-inline:14px}
+.reader-partial-repayment .prc-field-hint{font-size:12px;line-height:1.75;margin-top:9px}
+.reader-partial-repayment .prc-repayment-rows{margin-top:26px}
+.reader-partial-repayment .prc-repayment-row{padding-top:22px;margin-top:21px;gap:11px 16px}
+.reader-partial-repayment .prc-icon-button{font-size:12px;margin-top:29px}
+.reader-partial-repayment .prc-row-details>summary{font-size:14px}
+.reader-partial-repayment .prc-row-metadata{grid-template-columns:1fr;gap:22px;margin-top:19px}
+.reader-partial-repayment .prc-actions{gap:11px;margin-top:21px}
+.reader-partial-repayment .prc-actions :is(.prc-primary-button,.prc-secondary-button){font-size:13px;padding:12px 18px}
+.reader-partial-repayment .prc-actions [data-action=clear-fields]{padding-block:8px}
+.reader-partial-repayment :is(.prc-options,.prc-adjustment){margin-top:23px;padding-top:19px}
+.reader-partial-repayment summary{font-size:19px}
+.reader-partial-repayment .prc-field-grid{grid-template-columns:1fr;gap:23px}
+.reader-partial-repayment .prc-mode-card{padding:17px}
+.reader-partial-repayment .prc-mode-card span{font-size:14px}
+.reader-partial-repayment .prc-soft-note{font-size:15px;line-height:1.75;padding-left:17px;margin-top:22px}
+.reader-partial-repayment .prc-empty-example{padding:27px 24px;border-radius:24px}
+.reader-partial-repayment .prc-empty-example h3{font-size:28px;margin-bottom:21px}
+.reader-partial-repayment .prc-empty-example li{font-size:18px;padding-block:17px}
+.reader-partial-repayment .prc-empty-example>p{font-size:13px}
+.reader-partial-repayment .prc-results{padding:28px 24px;border-radius:25px}
+.reader-partial-repayment .prc-results h2{font-size:32px}
+.reader-partial-repayment .prc-status-pill{font-size:12px;margin-bottom:24px}
+.reader-partial-repayment .prc-remaining-amount{font-size:47px;line-height:1.3}
+.reader-partial-repayment .prc-summary-grid{gap:20px;padding-block:22px;margin-top:20px}
+.reader-partial-repayment .prc-summary-grid strong{font-size:23px}
+.reader-partial-repayment [data-result-summary]{font-size:15px}
+.reader-partial-repayment .prc-progress-wrap{margin-top:21px}
+.reader-partial-repayment .prc-copy-panel{padding-top:23px;margin-top:25px}
+.reader-partial-repayment .prc-copy-panel h3{font-size:26px}
+.reader-partial-repayment :is(.prc-output-text,.prc-output-pre){font-size:17px;line-height:1.75}
+.reader-partial-repayment .prc-copy-button{width:100%;font-size:14px}
+.reader-partial-repayment .prc-copy-feedback{min-height:86px}
+.reader-partial-repayment .prc-result-details>summary{font-size:21px;line-height:1.45}
+.reader-partial-repayment .prc-result-details>p:not(.prc-output-text){font-size:14px;line-height:1.75}
+.reader-partial-repayment :is(.prc-history-table,.prc-static-table),.reader-partial-repayment :is(.prc-history-table,.prc-static-table) :is(tbody,tr){display:block;width:100%;min-width:0}
+.reader-partial-repayment :is(.prc-history-table,.prc-static-table) thead{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}
+.reader-partial-repayment .prc-history-table caption{display:block;text-align:left;width:100%;font-size:18px;line-height:1.4;padding:21px 19px}
+.reader-partial-repayment :is(.prc-history-table,.prc-static-table) tbody tr{padding:9px 20px 22px;border-top:1px solid #d5e6db;background:#fff}
+.reader-partial-repayment :is(.prc-history-table,.prc-static-table) tbody tr:nth-child(even){background:#f7fbf8}
+.reader-partial-repayment :is(.prc-history-table,.prc-static-table) tbody td{display:block;width:100%;min-width:0;max-width:none;padding:15px 0 0;border:0!important;background:transparent!important;font-size:16px;line-height:1.7;overflow-wrap:anywhere}
+.reader-partial-repayment :is(.prc-history-table,.prc-static-table) tbody td:before{content:attr(data-label);display:block;font-size:12px;line-height:1.6;font-weight:750;letter-spacing:0;color:var(--green);margin-bottom:7px;white-space:normal}
+.reader-partial-repayment .prc-history-table td:nth-child(2){white-space:nowrap;overflow-wrap:normal}
+.reader-partial-repayment .prc-history-table td:last-child{font-weight:700;color:var(--green)}
+.reader-partial-repayment .prc-result-app{padding:25px 21px;border-radius:22px;margin-top:25px}
+.reader-partial-repayment .prc-result-app h3{font-size:25px}
+.reader-partial-repayment .prc-result-app p{font-size:15px}
+.reader-partial-repayment .prc-presets{padding-bottom:39px}
+.reader-partial-repayment .prc-presets h3{font-size:28px;margin-bottom:25px}
+.reader-partial-repayment .prc-preset-grid{grid-template-columns:1fr;gap:27px}
+.reader-partial-repayment .prc-preset-card h4{font-size:25px}
+.reader-partial-repayment .prc-preset-card p{font-size:17px;line-height:1.75;margin-bottom:22px}
+.reader-partial-repayment .prc-preset-card button{font-size:14px}
+.reader-partial-repayment .prc-related-jumps{font-size:14px;gap:10px 23px;padding-block:24px}
+.reader-partial-repayment .prc-content-section,.reader-partial-repayment .prc-faq-section{padding-block:43px}
+.reader-partial-repayment .prc-content-section h2,.reader-partial-repayment .prc-faq-section h2{font-size:33px;line-height:1.18;margin-bottom:23px}
+.reader-partial-repayment .prc-content-section>p{font-size:17px;line-height:1.75}
+.reader-partial-repayment .prc-content-section h3{font-size:27px;margin-top:28px}
+.reader-partial-repayment .prc-content-section li{font-size:17px;line-height:1.75}
+.reader-partial-repayment .prc-related-grid{grid-template-columns:1fr;gap:27px;margin-top:27px}
+.reader-partial-repayment .prc-related-grid h3{font-size:26px}
+.reader-partial-repayment .prc-related-grid p{font-size:17px}
+.reader-partial-repayment .prc-faq-list{margin-top:25px}
+.reader-partial-repayment .prc-faq-list details{padding:22px 0}
+.reader-partial-repayment .prc-faq-list summary{font-size:21px}
+.reader-partial-repayment .prc-faq-list p{font-size:17px}
+.reader-partial-repayment .best-next-step{padding-block:30px 42px}
+.reader-partial-repayment .best-next-step h2{font-size:32px}
+.reader-partial-repayment .lt-pageMeta{font-size:12px;padding-bottom:34px}
+.reader-partial-repayment .prc-noscript{padding:26px 23px;border-radius:24px}
+.reader-partial-repayment .prc-noscript h3{font-size:26px}
+.reader-partial-repayment .prc-noscript p{font-size:16px}
+.reader-partial-repayment #main .loan-import-entry{margin-block:28px}
+.reader-partial-repayment #main .loan-import-offer{padding:27px 24px;border-radius:25px}
+.reader-partial-repayment #main .loan-import-offer h2{font-size:30px}
+}
+@media(max-width:370px){.reader-partial-repayment h1{font-size:34px}.reader-partial-repayment .prc-hero-copy>p:first-of-type{font-size:16px}.reader-partial-repayment .prc-start{font-size:13px;padding-inline:17px}.reader-partial-repayment #prc-featured-example-title{font-size:15px}.reader-partial-repayment .prc-form{padding-inline:21px}.reader-partial-repayment .prc-original-grid{grid-template-columns:minmax(0,1fr) 74px;gap:13px}.reader-partial-repayment .prc-field input{padding-inline:11px;font-size:16px}.reader-partial-repayment .prc-actions :is(.prc-primary-button,.prc-secondary-button){font-size:12px;padding-inline:14px}.reader-partial-repayment .prc-results{padding-inline:21px}.reader-partial-repayment .prc-remaining-amount{font-size:42px}.reader-partial-repayment .prc-summary-grid strong{font-size:21px}.reader-partial-repayment .prc-result-app{padding-inline:19px}.reader-partial-repayment .prc-content-section h2,.reader-partial-repayment .prc-faq-section h2{font-size:30px}}
+@media(prefers-reduced-motion:no-preference){.reader-partial-repayment .prc-scene-pieces>div:not(:last-child) i{animation:prc-separate .7s ease-out both}.reader-partial-repayment .prc-scene-pieces>div:nth-child(2) i{animation-delay:.17s}.reader-partial-repayment .prc-scene-pieces>div:nth-child(3) i{animation-delay:.34s}.reader-partial-repayment .prc-split-scene.motion-paused i{animation-play-state:paused}.reader-partial-repayment .prc-phone-trail i:not(:last-child){animation:prc-phone-separate .7s ease-out both}.reader-partial-repayment .prc-phone-trail i:nth-child(2){animation-delay:.17s}.reader-partial-repayment .prc-phone-trail i:nth-child(3){animation-delay:.34s}.reader-partial-repayment .prc-phone-trail.motion-paused i{animation-play-state:paused}@keyframes prc-separate{from{transform:translateY(0)}to{transform:translateY(13px)}}@keyframes prc-phone-separate{from{transform:translateY(0)}to{transform:translateY(2px)}}}
+@media(prefers-reduced-motion:reduce),(scripting:none){.reader-partial-repayment .prc-scene-pieces i,.reader-partial-repayment .prc-phone-trail i{animation:none}.reader-partial-repayment .prc-progress>span{transition:none}}
+@media(scripting:none){.reader-partial-repayment .prc-start,.reader-partial-repayment .prc-copy-feedback{display:none}}
+
+.reader-partial-repayment .prc-tool-section>.prc-privacy-note{font-size:14px;line-height:1.75;max-width:91ch;margin:0 0 23px}
+@media(max-width:760px){.reader-partial-repayment .prc-tool-section>.prc-privacy-note{font-size:13px;line-height:1.75;margin-bottom:22px}.reader-partial-repayment .prc-start{margin-top:19px}}
+
+/* Long supported money strings retain every digit, with no input mutations. */
+.reader-partial-repayment .prc-summary-grid>div:has(.prc-long-money){grid-column:1/-1}
+.reader-partial-repayment .prc-money-pack{display:block;width:100%;container-type:inline-size;overflow-x:auto;scrollbar-width:thin;scrollbar-color:#8fbaa1 #edf7f0;letter-spacing:-.025em}
+.reader-partial-repayment .prc-money-prefix,.reader-partial-repayment .prc-money-symbol{display:block;font:650 .95rem/1.5 DM,system-ui,sans-serif;letter-spacing:0;margin-bottom:5px;white-space:pre-wrap}
+.reader-partial-repayment .prc-money-number{display:block;font-size:clamp(1rem,calc(175cqw / var(--prc-money-chars)),2.625rem);font-variant-numeric:tabular-nums;line-height:1.35;white-space:nowrap;overflow-wrap:normal}
+.reader-partial-repayment .prc-money-tail{display:block;font:550 1rem/1.6 DM,system-ui,sans-serif;letter-spacing:0;white-space:pre-wrap;margin-top:5px}
+.reader-partial-repayment .prc-history-table .prc-money-symbol,.reader-partial-repayment .prc-history-table .prc-money-prefix{font-size:.875rem}
+.reader-partial-repayment .prc-history-table .prc-money-number{font-size:clamp(.875rem,calc(175cqw / var(--prc-money-chars)),1.25rem)}
+
+@media(min-width:761px){.reader-partial-repayment .prc-history-table td.prc-long-money{min-width:14rem}}
