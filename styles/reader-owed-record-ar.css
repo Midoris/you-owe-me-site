@@ -1,0 +1,111 @@
+/* Arabic record guide: the approved076 structure uses the Arabic home system
+   font, connected script and logical spacing. The ticket illustrates the
+   original fictional80/30/50 record; it is never an application screen. */
+body.reader-owed-record-ar{--copy:var(--display);font-family:var(--display);letter-spacing:normal;line-height:1.8}
+.reader-owed-record-ar :is(h1,h2,h3,h4,p,a,li,strong,b,button,summary,span){letter-spacing:normal;word-spacing:normal}
+.reader-owed-record-ar :is(h1,h2,h3,h4,p,a,li,button,summary,.or-copy-action,.or-button-reserve){font-family:var(--display)}
+.reader-owed-record-ar .read-progress{transform-origin:100% 0;left:auto;right:0}
+.reader-owed-record-ar .or-banner{padding-block:24px 65px}
+.reader-owed-record-ar .lt-breadcrumb{align-items:baseline;line-height:1.8;margin-bottom:36px;container-type:inline-size;container-name:or-ar-crumb}
+.reader-owed-record-ar .lt-breadcrumb a{max-width:100%;white-space:normal}
+.reader-owed-record-ar .or-hero{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);grid-template-areas:"intro scene" "context scene";gap:22px 7%;align-items:start}
+.reader-owed-record-ar .lt-toolsHeroCopy{grid-area:intro}
+.reader-owed-record-ar .or-ar-context{grid-area:context}
+.reader-owed-record-ar .or-record-scene{grid-area:scene;align-self:center;margin-block:36px 0;padding:32px 30px 26px;container-type:inline-size;border-radius:27px;background:linear-gradient(135deg,#fff,#fcfffd)}
+.reader-owed-record-ar .lt-eyebrow{font-size:14px;font-weight:700;line-height:1.7;margin-bottom:15px}
+.reader-owed-record-ar h1{font-size:clamp(38px,3.9vw,56px);line-height:1.32;max-width:21ch;font-weight:760;text-wrap:balance}
+.reader-owed-record-ar h1 em{font-style:normal;display:block}
+.reader-owed-record-ar .lt-heroBody{font-size:19px;line-height:1.85;margin:0;max-width:52ch}
+.reader-owed-record-ar .lt-heroSupport{font-size:17px;line-height:1.85;color:var(--sub);margin-top:18px}
+.reader-owed-record-ar .lt-ctaRow{margin-top:23px;gap:13px 23px}
+.reader-owed-record-ar :is(.lt-primaryCta,.site-locale-store-link){font-size:16px;line-height:1.65;gap:.28em;min-height:48px;max-width:100%;white-space:normal}
+.reader-owed-record-ar .lt-textCta{font-size:15px;line-height:1.7;max-width:100%}
+.reader-owed-record-ar .or-ticket{inset:auto;inset-block-start:-50px;inset-inline-end:9px;transform:rotate(-9deg);width:108px;height:108px}
+.reader-owed-record-ar .or-example-date{font-size:14px;line-height:1.8;margin-bottom:20px}
+.reader-owed-record-ar .or-record-scene>strong{font-size:27px;line-height:1.55;max-width:24ch;text-wrap:balance}
+.reader-owed-record-ar .or-record-scene ul{margin-top:20px}
+.reader-owed-record-ar .or-record-scene li{display:grid;grid-template-columns:minmax(0,1fr) max-content;align-items:center;gap:12px;padding-block:14px;font-size:16px;line-height:1.8}
+.reader-owed-record-ar .or-record-scene li>span{grid-area:1/1;min-width:0}
+.reader-owed-record-ar .or-record-scene li>b{grid-area:1/2;justify-self:end;color:var(--green);font:700 26px/1.5 var(--display)}
+.reader-owed-record-ar .or-record-scene li.or-balance{background:#edf8f1;border-top:1px dashed #96bda9;padding:18px 12px;margin:0 -12px;border-radius:0 0 12px 12px;animation:none}
+.reader-owed-record-ar .or-record-scene li.or-balance>b{font-size:35px;color:var(--hot)}
+.reader-owed-record-ar bdi{font-family:inherit;letter-spacing:normal;word-spacing:normal}
+.reader-owed-record-ar .or-ar-meter{height:8px;position:relative;background:#d6eade;border-radius:99px;overflow:hidden;margin-top:15px;direction:rtl}
+.reader-owed-record-ar .or-ar-paid{display:block;width:37.5%;height:100%;background:#287258;border-radius:99px;position:relative;isolation:isolate}
+.reader-owed-record-ar .or-ar-paid:after{content:"";position:absolute;inset:0;background:#d6eade;transform:scaleX(0);transform-origin:0 50%}
+.reader-owed-record-ar .site-locale-example__note{font-size:13px;line-height:1.8;margin-top:16px}
+.reader-owed-record-ar .rb-answer-chipRow{font-size:14px;line-height:1.7;gap:12px 22px;margin-top:24px}
+.reader-owed-record-ar .or-reading{max-width:1120px;padding-block:58px 90px}
+.reader-owed-record-ar .or-reading>.copy{max-width:900px;font-size:19px;line-height:1.9}
+.reader-owed-record-ar .copy h2{font:730 clamp(28px,2.5vw,36px)/1.55 var(--display);max-width:39ch;letter-spacing:normal}
+.reader-owed-record-ar .copy h3{font:700 24px/1.65 var(--display);letter-spacing:normal}
+.reader-owed-record-ar .copy p{line-height:1.9}
+.reader-owed-record-ar .lt-sectionEyebrow{font-size:14px;color:var(--green);margin-bottom:12px}
+.reader-owed-record-ar .copy .mow-formula{padding:24px;line-height:1.9}
+.reader-owed-record-ar .copy .mow-checklist{line-height:1.9;font-size:17px;list-style-position:outside;padding-inline-start:24px}
+.reader-owed-record-ar .copy :is(.rb-definitionCard,.rb-relatedCard) p{line-height:1.9}
+body.reader-owed-record-ar.article .copy .template-card__message{font:550 20px/1.9 var(--display);letter-spacing:normal;border-radius:24px 24px 6px 24px;padding:25px;overflow-wrap:anywhere}
+.reader-owed-record-ar .copy .template-card>p:not(.template-card__message){line-height:1.9}
+.reader-owed-record-ar .or-copy-action{font:480 14px/1.85 var(--display);gap:12px 23px}
+.reader-owed-record-ar .or-button-reserve{font:700 16px/1.65 var(--display)}
+.reader-owed-record-ar .or-button-reserve:before,.reader-owed-record-ar .or-button-reserve button{padding:10px 22px;min-height:48px}
+.reader-owed-record-ar .or-feedback-slot:before{content:"تعذّر النسخ. حدّد النص وانسخه يدويًا."}
+.reader-owed-record-ar .or-table tbody :is(th,td):before{content:attr(data-label) / ""}
+.reader-owed-record-ar .copy .rb-tableWrap caption{font-family:var(--display);letter-spacing:normal;line-height:1.8}
+.reader-owed-record-ar .copy .rb-tableWrap :is(th,td){line-height:1.9;overflow-wrap:normal;word-break:normal}
+.reader-owed-record-ar .mow-status{font-size:14px}
+body.reader-owed-record-ar.locale-page #main .or-ar-reading .loan-import-entry{margin-inline:0;margin-block:65px;font-family:var(--display);letter-spacing:normal}
+body.reader-owed-record-ar.locale-page #main .or-ar-reading .loan-import-offer :is(p,a,h2){font-family:var(--display);letter-spacing:normal;line-height:1.85}
+.reader-owed-record-ar .copy .faq-list summary{display:block;position:relative;font:700 20px/1.9 var(--display);letter-spacing:normal;padding-inline:0 34px}
+.reader-owed-record-ar .copy .faq-list summary:after{position:absolute;inset-inline-end:2px;inset-block-start:.2em;margin:0}
+.reader-owed-record-ar .copy .faq-list p{line-height:1.9}
+.reader-owed-record-ar .copy .lt-actions a.button{white-space:normal;line-height:1.8;padding-block:12px}
+.reader-owed-record-ar .copy .lt-pageMeta{font-size:14px;line-height:1.9}
+@container or-ar-crumb (max-width:22em){.reader-owed-record-ar .lt-breadcrumb>[aria-hidden]{display:none}.reader-owed-record-ar .lt-breadcrumb>a{flex-basis:100%}}
+@container(max-width:12em){.reader-owed-record-ar .or-record-scene li{grid-template-columns:1fr;gap:4px}.reader-owed-record-ar .or-record-scene li>b{grid-area:2/1;justify-self:start}.reader-owed-record-ar .or-table tbody :is(th,td){display:block}.reader-owed-record-ar .or-table tbody :is(th,td):before{display:block;margin-bottom:8px}}
+@media(max-width:960px){.reader-owed-record-ar .or-hero{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px 5%}.reader-owed-record-ar h1{font-size:38px}.reader-owed-record-ar .or-record-scene{padding-inline:23px}.reader-owed-record-ar .or-record-scene>strong{font-size:25px}.reader-owed-record-ar .lt-heroBody{font-size:18px}}
+@media(max-width:760px){
+ .reader-owed-record-ar .or-banner{padding-block:19px 40px}
+ .reader-owed-record-ar .lt-breadcrumb{margin-bottom:24px;font-size:12px}
+ .reader-owed-record-ar .lt-breadcrumb>span[aria-hidden]:has(+[aria-current]){display:none}
+ .reader-owed-record-ar .or-hero{grid-template-columns:1fr;grid-template-areas:"intro" "scene" "context";gap:25px}
+ .reader-owed-record-ar h1{font-size:clamp(33px,8.8vw,43px);line-height:1.4;max-width:23ch}
+ .reader-owed-record-ar .lt-eyebrow{margin-bottom:12px}
+ .reader-owed-record-ar .lt-ctaRow{margin-top:18px;gap:12px 18px}
+ .reader-owed-record-ar .or-record-scene{margin-top:30px;width:100%;padding:25px 24px 21px;max-width:500px}
+ .reader-owed-record-ar .or-ticket{width:87px;height:87px;inset-block-start:-40px;inset-inline-end:10px}
+ .reader-owed-record-ar .or-record-scene>strong{font-size:25px;line-height:1.55}
+ .reader-owed-record-ar .or-example-date{margin-bottom:16px;font-size:13px}
+ .reader-owed-record-ar .or-record-scene ul{margin-top:15px}
+ .reader-owed-record-ar .or-record-scene li{padding-block:11px;font-size:16px}
+ .reader-owed-record-ar .or-record-scene li>b{font-size:25px}
+ .reader-owed-record-ar .or-record-scene li.or-balance>b{font-size:32px}
+ .reader-owed-record-ar .lt-heroBody{font-size:18px;line-height:1.85;margin:7px 0 0}
+ .reader-owed-record-ar .or-reading{padding-block:38px 65px}
+ .reader-owed-record-ar .or-reading>.copy{font-size:18px;line-height:1.9}
+ .reader-owed-record-ar .copy h2{font-size:28px;line-height:1.6}
+ .reader-owed-record-ar .copy h3{font-size:23px;line-height:1.7}
+ body.reader-owed-record-ar.article .copy .template-card__message{font-size:19px;line-height:1.9;padding:23px 20px}
+ .reader-owed-record-ar .copy .faq-list summary{font-size:19px;line-height:1.9}
+}
+@media(max-width:360px){.reader-owed-record-ar .or-record-scene{padding-inline:21px}.reader-owed-record-ar .or-record-scene li{font-size:15px}.reader-owed-record-ar .or-record-scene li>b{font-size:24px}.reader-owed-record-ar .or-record-scene li.or-balance>b{font-size:31px}}
+@media(scripting:none){.reader-owed-record-ar .or-copy-action{display:none}}
+@keyframes or-ar-paid-mark{from{transform:scaleX(1)}to{transform:scaleX(0)}}
+@media(prefers-reduced-motion:no-preference){body.reader-ready.reader-owed-record-ar .or-ar-paid:after{animation:or-ar-paid-mark .55s ease-out both}body.reader-ready.reader-owed-record-ar .or-ar-paid.motion-paused:after{animation-play-state:paused}}
+
+/* Keep the actual remaining amount in the390px first screen, without
+   reducing the type or the article rhythm. The ticket retains its clearance. */
+@media(min-width:375px) and (max-width:430px){
+ .reader-owed-record-ar .or-banner{padding-block-start:15px}
+ .reader-owed-record-ar .lt-breadcrumb{margin-bottom:17px}
+ .reader-owed-record-ar .lt-ctaRow{margin-top:15px}
+ .reader-owed-record-ar .or-hero{row-gap:20px}
+ .reader-owed-record-ar .or-record-scene{margin-top:24px;padding-block-start:21px}
+ .reader-owed-record-ar .or-example-date{margin-bottom:12px}
+ .reader-owed-record-ar .or-record-scene ul{margin-top:10px}
+ .reader-owed-record-ar .or-record-scene li{padding-block:8px}
+}
+/* Keep the original LTR amount and USD as one readable unit inside quotes. */
+.reader-owed-record-ar :is(.or-record-scene,.mow-ledger-table,.mow-note-examples) bdi[dir=ltr]{white-space:nowrap}
+
+.reader-owed-record-ar.reader-ready .or-record-scene li.or-balance{animation:none}

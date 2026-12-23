@@ -53,22 +53,15 @@
 
     
 
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="stylesheet" href="/assets/css/fontawesome-all.min.css" />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Merriweather:300,700,300italic,700italic%7CSource+Sans+Pro:900&amp;display=swap" />
-    <link rel="stylesheet" href="/assets/css/main.css" />
-    <noscript><link rel="stylesheet" href="/assets/css/noscript.css" /></noscript>
-    <link rel="stylesheet" href="/styles/blog.css" />
-    <link rel="stylesheet" href="/styles/site-nav.css?v=ar20261020" />
-    <link rel="stylesheet" href="/styles/site-locale.css?v=review20261020" />
-    <link rel="stylesheet" href="/styles/tools.css" />
-    <link rel="stylesheet" href="/styles/running-balance-answer.css" />
-    <link rel="stylesheet" href="/styles/repayment-reminder-text-examples.css" />
-    <link rel="stylesheet" href="/styles/best-next-step.css" />
-    <link rel="stylesheet" href="/styles/money-owed-record-answer.css?v=20260920" />
+    <link rel="preload" href="/scripts/reader-locale-guides.js" as="script" />
     <link rel="stylesheet" href="/styles/app-language-support.css" />
-      <link rel="stylesheet" href="/styles/loan-import-entry.css?v=20260925-mobile-layout-1" />
+    <link rel="stylesheet" href="/styles/loan-import-entry.css?v=20260925-mobile-layout-1" />
+    <link rel="stylesheet" href="/styles/reader.css" />
+    <link rel="stylesheet" href="/styles/reader-articles.css" />
+    <link rel="stylesheet" href="/styles/reader-locales.css" />
+    <link rel="stylesheet" href="/styles/reader-locale-start.css" />
+    <link rel="stylesheet" href="/styles/reader-owed-record-es.css" />
+    <link rel="stylesheet" href="/styles/reader-owed-record-ar.css" />
     <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -231,20 +224,20 @@
     </script>
   </head>
 
-  <body class="is-preload blog-page running-balance-answer-page money-owed-record-page site-nav-page">
+  <body class="reader-page article locale-page reader-owed-record-es reader-owed-record-ar blog-page running-balance-answer-page money-owed-record-page site-nav-page">
     <div id="wrapper" class="fade-in">
       <header id="header">
         <a href="/ar/" class="logo"><bdi dir="ltr">You Owe Me</bdi></a>
       </header>
 
-      <nav id="nav">
-        <ul class="links">
-          <li><a href="/ar/"><bdi dir="ltr">You Owe Me</bdi></a></li><li><a href="/solutions/">الحلول (بالإنجليزية)</a></li><li><a href="/features/">المزايا (بالإنجليزية)</a></li><li><a href="/reviews/">التقييمات (بالإنجليزية)</a></li><li><a href="/tools/">الأدوات (بالإنجليزية)</a></li><li><a href="/compare/">المقارنة (بالإنجليزية)</a></li><li class="active"><a href="/blog/">المدونة (بالإنجليزية)</a></li>
+      <div class="read-progress" aria-hidden="true"></div><nav id="nav"><div class="identity"><a href="/ar/"><img src="/images/shared/brand/icon_3_0.png" alt="" width="36" height="36"><bdi dir="ltr">You Owe Me</bdi></a></div>
+        <ul class="links" id="navigation">
+          <li><a href="/solutions/">الحلول (بالإنجليزية)</a></li><li><a href="/features/">المزايا (بالإنجليزية)</a></li><li><a href="/reviews/">التقييمات (بالإنجليزية)</a></li><li><a href="/tools/">الأدوات (بالإنجليزية)</a></li><li><a href="/compare/">المقارنة (بالإنجليزية)</a></li><li class="active"><a href="/blog/">المدونة (بالإنجليزية)</a></li>
         </ul>
-      </nav>
+      <div class="navend"><button class="menu" type="button" aria-expanded="false" aria-controls="navigation" aria-label="فتح القائمة" aria-labelledby="toggle-label"><span class="sr-only" id="toggle-label"><span class="menu">فتح القائمة</span><span class="close">إغلاق</span></span><svg class="sym menu" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg><svg class="sym close" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M5 19 19 5"/></svg></button></div></nav>
 
       <div id="main">
-        <article class="post featured">
+        <article class="post featured" data-reader-locale-status data-reader-article-feedback>
           <!-- arabic-section:start -->
           <nav class="site-locale-section" aria-label="صفحات بالعربية"><a href="/ar/"><bdi dir="ltr">You Owe Me</bdi>: تابع الديون والقروض والمصروفات</a>
               <a href="/ar/solutions/app-to-track-money-owed/">تطبيق لتتبّع المبالغ المستحقة لك</a>
@@ -255,6 +248,8 @@
               <a href="/ar/blog/how-to-ask-to-borrow-money-from-a-friend-without-making-it-awkward/">طلب المال من صديق</a>
               <a href="/ar/tools/roommate-expense-tracker-template/">قالب مصاريف السكن</a></nav>
           <!-- arabic-section:end -->
+          <script src="/scripts/reader-locale-guides.js"></script>
+          <div class="banner or-banner"><div class="bound">
           <nav class="lt-breadcrumb" aria-label="مسار التنقّل">
             <a href="/ar/">الرئيسية</a>
             <span aria-hidden="true">/</span>
@@ -263,13 +258,19 @@
             <span aria-current="page">كيف تسجّل من يدين لك بالمال</span>
           </nav>
 
-          <section class="lt-toolsHero rb-answer-hero mow-hero">
+          <section class="lt-toolsHero rb-answer-hero mow-hero or-hero">
             <div class="lt-toolsHeroCopy">
               <p class="lt-eyebrow">الأموال المستحقة لك</p>
               <header class="major">
-                <h1>كيف تسجّل من يدين لك بالمال</h1>
+                <h1>كيف تسجّل <em>من يدين لك بالمال</em></h1>
               </header>
-              <p class="lt-heroBody">
+              <div class="lt-ctaRow">
+                <a href="#simple-record" class="lt-primaryCta" data-track-location="money_owed_record_hero_record">انسخ سجلًّا بسيطًا</a>
+                <a href="/compare/best-way-to-track-ious-between-people/" class="lt-textCta" data-track-location="money_owed_record_hero_compare">قارن طرق التسجيل (بالإنجليزية)</a>
+              </div>
+            </div>
+            <div class="site-locale-example or-record-scene" lang="ar"><img class="or-ticket" src="/assets/home/objects/ticket.webp" alt="" width="112" height="112"><p class="or-example-date">10 يونيو · عشاء وتذاكر</p><p class="site-locale-example__label">مثال توضيحي</p><strong>ما الذي لا يزال مستحقًا الآن؟</strong><ul><li><span>أليكس · المبلغ الأصلي:</span> <b><bdi dir="ltr">80 USD</bdi></b></li><li class="or-paid"><span>سُدِّد:</span> <b><bdi dir="ltr">30 USD</bdi></b></li><li class="or-balance"><span>المتبقي:</span> <b><bdi dir="ltr">50 USD</bdi></b></li></ul><div class="or-ar-meter" aria-hidden="true"><i class="or-ar-paid motion-paused" data-motion></i></div><p class="site-locale-example__note">ليس لقطة شاشة من التطبيق.</p></div>
+          <div class="or-ar-context">              <p class="lt-heroBody">
                 لتتبّع من يدين لك بالمال، دوّن الشخص والمبلغ والسبب والتاريخ وحالة السداد وما سُدِّد وما تبقّى الآن. قد تكفي ملاحظة لمبلغ صغير واحد. أمّا إذا وُجدت دفعات سداد أو سداد جزئي أو مصروفات متكررة أو تذكيرات، فاستخدم رصيدًا جاريًا ليظلّ المبلغ الحالي واضحًا.
               </p>
               <p class="lt-heroSupport">
@@ -282,13 +283,9 @@
                 <span>الرصيد المتبقي</span>
                 <span>الخطوة التالية بهدوء</span>
               </div>
-              <div class="lt-ctaRow">
-                <a href="#simple-record" class="lt-primaryCta" data-track-location="money_owed_record_hero_record">انسخ سجلًّا بسيطًا</a>
-                <a href="/compare/best-way-to-track-ious-between-people/" class="lt-textCta" data-track-location="money_owed_record_hero_compare">قارن طرق التسجيل (بالإنجليزية)</a>
-              </div>
-            </div>
-            <div class="site-locale-example" lang="ar"><p class="site-locale-example__label">مثال توضيحي</p><strong>ما الذي لا يزال مستحقًا الآن؟</strong><ul><li>أليكس · المبلغ الأصلي: <bdi dir="ltr">80 USD</bdi></li><li>سُدِّد: <bdi dir="ltr">30 USD</bdi></li><li>المتبقي: <bdi dir="ltr">50 USD</bdi></li></ul><p class="site-locale-example__note">ليس لقطة شاشة من التطبيق.</p></div>
-          </section>
+</div></section>
+</div></div>
+<div class="bound reading or-reading or-ar-reading"><div class="copy">
 
           <section class="lt-toolsSection rb-answer-card rb-answer-card--short" aria-labelledby="direct-answer-title">
             <p class="lt-sectionEyebrow">الإجابة المباشرة</p>
@@ -316,10 +313,10 @@
 المتبقي: [المبلغ الأصلي ناقص مجموع ما سُدِّد]
 حالة السداد: [غير مسدّد / مسدّد جزئيًا / مسدّد / يحتاج إلى مراجعة]
 الدفعة أو المتابعة التالية: [التاريخ أو لم يُتّفق عليه بعد]</p>
-                <button type="button" class="copy-button" data-copy-template="money-owed-blank-record" aria-label="نسخ سجلّ فارغ للأموال المستحقة">نسخ السجلّ</button>
+                <div class="or-copy-action"><span class="or-button-reserve" data-reader-button-label="نسخ السجلّ"><button type="button" class="copy-button" data-copy-template="money-owed-blank-record" aria-label="نسخ سجلّ فارغ للأموال المستحقة">نسخ السجلّ</button></span><div class="or-feedback-slot" data-reader-status-slot data-reader-status-success="تم نسخ: انسخ هذا السجلّ للأموال المستحقة."><p class="repayment-copy-status mow-copy-status" aria-live="polite" data-copy-status></p></div></div>
               </article>
             </div>
-            <p class="repayment-copy-status mow-copy-status" aria-live="polite" data-copy-status></p>
+
             <p>لقرض واحد له جدول سداد، استخدم <a href="/blog/how-to-track-a-personal-loan-between-friends-or-family/#personal-loan-record">قالب سجلّ القرض الشخصي وخطة السداد (بالإنجليزية)</a>. وإذا أردت فقط حساب المتبقي، فاستخدم <a href="/tools/partial-repayment-calculator/">حاسبة السداد الجزئي (بالإنجليزية)</a>.</p>
             <div class="mow-checklist-card" aria-labelledby="minimum-record-checklist-title">
               <h3 id="minimum-record-checklist-title">قائمة الحد الأدنى من البيانات</h3>
@@ -361,61 +358,61 @@
           <section class="lt-toolsSection rb-answer-section" aria-labelledby="example-ledger-title">
             <h2 id="example-ledger-title">مثال لسجلّ الأموال المستحقة</h2>
             <p>يوضّح هذا المثال البسيط كيف تمنع السجلات الواضحة الالتباس لاحقًا.</p>
-            <div class="rb-tableWrap" role="region" aria-label="مثال لسجلّ الأموال المستحقة" tabindex="0">
-              <table class="rb-answer-table mow-ledger-table">
-                <caption>مثال لتسجيل المبالغ المستحقة والسداد والمتبقي · جميع المبالغ بعملة <bdi dir="ltr">USD</bdi></caption>
-                <thead>
-                  <tr>
-                    <th scope="col">التاريخ</th>
-                    <th scope="col">الشخص</th>
-                    <th scope="col">السبب</th>
-                    <th scope="col">المبلغ الأصلي</th>
-                    <th scope="col">المسدّد</th>
-                    <th scope="col">المتبقي</th>
-                    <th scope="col">حالة السداد</th>
-                    <th scope="col">الخطوة التالية</th>
+            <div class="rb-tableWrap or-table" role="region" aria-label="مثال لسجلّ الأموال المستحقة" tabindex="0">
+              <table class="rb-answer-table mow-ledger-table" role="table" id="or-ar-table-1" aria-labelledby="or-ar-table-1-caption">
+                <caption id="or-ar-table-1-caption">مثال لتسجيل المبالغ المستحقة والسداد والمتبقي · جميع المبالغ بعملة <bdi dir="ltr">USD</bdi></caption>
+                <thead role="rowgroup">
+                  <tr role="row">
+                    <th scope="col" id="or-ar-1-c1" role="columnheader">التاريخ</th>
+                    <th scope="col" id="or-ar-1-c2" role="columnheader">الشخص</th>
+                    <th scope="col" id="or-ar-1-c3" role="columnheader">السبب</th>
+                    <th scope="col" id="or-ar-1-c4" role="columnheader">المبلغ الأصلي</th>
+                    <th scope="col" id="or-ar-1-c5" role="columnheader">المسدّد</th>
+                    <th scope="col" id="or-ar-1-c6" role="columnheader">المتبقي</th>
+                    <th scope="col" id="or-ar-1-c7" role="columnheader">حالة السداد</th>
+                    <th scope="col" id="or-ar-1-c8" role="columnheader">الخطوة التالية</th>
                   </tr>
                 </thead>
-                <tbody>
-                  <tr>
-                    <th scope="row">10 يونيو</th>
-                    <td>أليكس</td>
-                    <td>عشاء وتذاكر</td>
-                    <td><bdi dir="ltr">80 USD</bdi></td>
-                    <td><bdi dir="ltr">30 USD</bdi></td>
-                    <td><bdi dir="ltr">50 USD</bdi></td>
-                    <td><span class="mow-status mow-status--partial">مسدّد جزئيًا</span></td>
-                    <td>المتابعة يوم الجمعة</td>
+                <tbody role="rowgroup">
+                  <tr role="row">
+                    <th scope="row" role="rowheader" data-label="التاريخ" headers="or-ar-1-c1" id="or-ar-1-r1">10 يونيو</th>
+                    <td role="cell" data-label="الشخص" headers="or-ar-1-c2 or-ar-1-r1">أليكس</td>
+                    <td role="cell" data-label="السبب" headers="or-ar-1-c3 or-ar-1-r1">عشاء وتذاكر</td>
+                    <td role="cell" data-label="المبلغ الأصلي" headers="or-ar-1-c4 or-ar-1-r1"><bdi dir="ltr">80 USD</bdi></td>
+                    <td role="cell" data-label="المسدّد" headers="or-ar-1-c5 or-ar-1-r1"><bdi dir="ltr">30 USD</bdi></td>
+                    <td role="cell" data-label="المتبقي" headers="or-ar-1-c6 or-ar-1-r1"><bdi dir="ltr">50 USD</bdi></td>
+                    <td role="cell" data-label="حالة السداد" headers="or-ar-1-c7 or-ar-1-r1"><span class="mow-status mow-status--partial">مسدّد جزئيًا</span></td>
+                    <td role="cell" data-label="الخطوة التالية" headers="or-ar-1-c8 or-ar-1-r1">المتابعة يوم الجمعة</td>
                   </tr>
-                  <tr>
-                    <th scope="row">12 يونيو</th>
-                    <td>مايا</td>
-                    <td>حصة من تكلفة سيارة أجرة</td>
-                    <td><bdi dir="ltr">18 USD</bdi></td>
-                    <td><bdi dir="ltr">18 USD</bdi></td>
-                    <td><bdi dir="ltr">0 USD</bdi></td>
-                    <td><span class="mow-status mow-status--paid">مسدّد</span></td>
-                    <td>لا إجراء مطلوب</td>
+                  <tr role="row">
+                    <th scope="row" role="rowheader" data-label="التاريخ" headers="or-ar-1-c1" id="or-ar-1-r2">12 يونيو</th>
+                    <td role="cell" data-label="الشخص" headers="or-ar-1-c2 or-ar-1-r2">مايا</td>
+                    <td role="cell" data-label="السبب" headers="or-ar-1-c3 or-ar-1-r2">حصة من تكلفة سيارة أجرة</td>
+                    <td role="cell" data-label="المبلغ الأصلي" headers="or-ar-1-c4 or-ar-1-r2"><bdi dir="ltr">18 USD</bdi></td>
+                    <td role="cell" data-label="المسدّد" headers="or-ar-1-c5 or-ar-1-r2"><bdi dir="ltr">18 USD</bdi></td>
+                    <td role="cell" data-label="المتبقي" headers="or-ar-1-c6 or-ar-1-r2"><bdi dir="ltr">0 USD</bdi></td>
+                    <td role="cell" data-label="حالة السداد" headers="or-ar-1-c7 or-ar-1-r2"><span class="mow-status mow-status--paid">مسدّد</span></td>
+                    <td role="cell" data-label="الخطوة التالية" headers="or-ar-1-c8 or-ar-1-r2">لا إجراء مطلوب</td>
                   </tr>
-                  <tr>
-                    <th scope="row">15 يونيو</th>
-                    <td>كريس</td>
-                    <td>مشتريات المنزل</td>
-                    <td><bdi dir="ltr">42 USD</bdi></td>
-                    <td><bdi dir="ltr">0 USD</bdi></td>
-                    <td><bdi dir="ltr">42 USD</bdi></td>
-                    <td><span class="mow-status mow-status--open">غير مسدّد</span></td>
-                    <td>التذكير الأسبوع المقبل</td>
+                  <tr role="row">
+                    <th scope="row" role="rowheader" data-label="التاريخ" headers="or-ar-1-c1" id="or-ar-1-r3">15 يونيو</th>
+                    <td role="cell" data-label="الشخص" headers="or-ar-1-c2 or-ar-1-r3">كريس</td>
+                    <td role="cell" data-label="السبب" headers="or-ar-1-c3 or-ar-1-r3">مشتريات المنزل</td>
+                    <td role="cell" data-label="المبلغ الأصلي" headers="or-ar-1-c4 or-ar-1-r3"><bdi dir="ltr">42 USD</bdi></td>
+                    <td role="cell" data-label="المسدّد" headers="or-ar-1-c5 or-ar-1-r3"><bdi dir="ltr">0 USD</bdi></td>
+                    <td role="cell" data-label="المتبقي" headers="or-ar-1-c6 or-ar-1-r3"><bdi dir="ltr">42 USD</bdi></td>
+                    <td role="cell" data-label="حالة السداد" headers="or-ar-1-c7 or-ar-1-r3"><span class="mow-status mow-status--open">غير مسدّد</span></td>
+                    <td role="cell" data-label="الخطوة التالية" headers="or-ar-1-c8 or-ar-1-r3">التذكير الأسبوع المقبل</td>
                   </tr>
-                  <tr>
-                    <th scope="row">18 يونيو</th>
-                    <td>هدية جماعية</td>
-                    <td>هدية عيد ميلاد مشتركة</td>
-                    <td><bdi dir="ltr">120 USD</bdi></td>
-                    <td><bdi dir="ltr">75 USD</bdi></td>
-                    <td><bdi dir="ltr">45 USD</bdi></td>
-                    <td><span class="mow-status mow-status--partial">مسدّد جزئيًا</span></td>
-                    <td>متابعة الأشخاص الذين لم يسدّدوا حصصهم بعد</td>
+                  <tr role="row">
+                    <th scope="row" role="rowheader" data-label="التاريخ" headers="or-ar-1-c1" id="or-ar-1-r4">18 يونيو</th>
+                    <td role="cell" data-label="الشخص" headers="or-ar-1-c2 or-ar-1-r4">هدية جماعية</td>
+                    <td role="cell" data-label="السبب" headers="or-ar-1-c3 or-ar-1-r4">هدية عيد ميلاد مشتركة</td>
+                    <td role="cell" data-label="المبلغ الأصلي" headers="or-ar-1-c4 or-ar-1-r4"><bdi dir="ltr">120 USD</bdi></td>
+                    <td role="cell" data-label="المسدّد" headers="or-ar-1-c5 or-ar-1-r4"><bdi dir="ltr">75 USD</bdi></td>
+                    <td role="cell" data-label="المتبقي" headers="or-ar-1-c6 or-ar-1-r4"><bdi dir="ltr">45 USD</bdi></td>
+                    <td role="cell" data-label="حالة السداد" headers="or-ar-1-c7 or-ar-1-r4"><span class="mow-status mow-status--partial">مسدّد جزئيًا</span></td>
+                    <td role="cell" data-label="الخطوة التالية" headers="or-ar-1-c8 or-ar-1-r4">متابعة الأشخاص الذين لم يسدّدوا حصصهم بعد</td>
                   </tr>
                 </tbody>
               </table>
@@ -458,41 +455,41 @@
           <section class="lt-toolsSection rb-answer-section" aria-labelledby="method-choice-title">
             <h2 id="method-choice-title">اختر أبسط طريقة تفي بالغرض</h2>
             <p>لا تحتاج إلى نظام معقّد لكل حالة. ابدأ بأبسط طريقة تُبقي المبلغ الحالي واضحًا.</p>
-            <div class="rb-tableWrap" role="region" aria-label="جدول اختيار طريقة لتسجيل الأموال المستحقة" tabindex="0">
-              <table class="rb-answer-table mow-method-table">
-                <caption>كيف تختار بين ملاحظة وحاسبة ورصيد جارٍ وسجلّ جماعي وتطبيق</caption>
-                <thead>
-                  <tr>
-                    <th scope="col">الحالة</th>
-                    <th scope="col">ما يكفي عادةً</th>
-                    <th scope="col">السبب</th>
+            <div class="rb-tableWrap or-table" role="region" aria-label="جدول اختيار طريقة لتسجيل الأموال المستحقة" tabindex="0">
+              <table class="rb-answer-table mow-method-table" role="table" id="or-ar-table-2" aria-labelledby="or-ar-table-2-caption">
+                <caption id="or-ar-table-2-caption">كيف تختار بين ملاحظة وحاسبة ورصيد جارٍ وسجلّ جماعي وتطبيق</caption>
+                <thead role="rowgroup">
+                  <tr role="row">
+                    <th scope="col" id="or-ar-2-c1" role="columnheader">الحالة</th>
+                    <th scope="col" id="or-ar-2-c2" role="columnheader">ما يكفي عادةً</th>
+                    <th scope="col" id="or-ar-2-c3" role="columnheader">السبب</th>
                   </tr>
                 </thead>
-                <tbody>
-                  <tr>
-                    <th scope="row">مبلغ صغير واحد يُتوقَّع سداده قريبًا</th>
-                    <td>ملاحظة أو رسالة</td>
-                    <td>هناك مبلغ واحد فقط، ولا يوجد سجلّ سداد بعد.</td>
+                <tbody role="rowgroup">
+                  <tr role="row">
+                    <th scope="row" role="rowheader" data-label="الحالة" headers="or-ar-2-c1" id="or-ar-2-r1">مبلغ صغير واحد يُتوقَّع سداده قريبًا</th>
+                    <td role="cell" data-label="ما يكفي عادةً" headers="or-ar-2-c2 or-ar-2-r1">ملاحظة أو رسالة</td>
+                    <td role="cell" data-label="السبب" headers="or-ar-2-c3 or-ar-2-r1">هناك مبلغ واحد فقط، ولا يوجد سجلّ سداد بعد.</td>
                   </tr>
-                  <tr>
-                    <th scope="row">مبلغ واحد مع دفعة سداد جزئية</th>
-                    <td><a href="/tools/partial-repayment-calculator/">حاسبة السداد الجزئي (بالإنجليزية)</a></td>
-                    <td>تحتاج إلى طرح ما دُفع وإظهار المتبقي.</td>
+                  <tr role="row">
+                    <th scope="row" role="rowheader" data-label="الحالة" headers="or-ar-2-c1" id="or-ar-2-r2">مبلغ واحد مع دفعة سداد جزئية</th>
+                    <td role="cell" data-label="ما يكفي عادةً" headers="or-ar-2-c2 or-ar-2-r2"><a href="/tools/partial-repayment-calculator/">حاسبة السداد الجزئي (بالإنجليزية)</a></td>
+                    <td role="cell" data-label="السبب" headers="or-ar-2-c3 or-ar-2-r2">تحتاج إلى طرح ما دُفع وإظهار المتبقي.</td>
                   </tr>
-                  <tr>
-                    <th scope="row">مصروفات ودفعات سداد متبادلة عدة مع شخص واحد</th>
-                    <td><a href="/tools/running-balance-calculator/">حاسبة الرصيد الجاري (بالإنجليزية)</a> أو تطبيق للرصيد الجاري</td>
-                    <td>يتغيّر المبلغ الحالي بعد كل مصروف جديد أو دفعة سداد.</td>
+                  <tr role="row">
+                    <th scope="row" role="rowheader" data-label="الحالة" headers="or-ar-2-c1" id="or-ar-2-r3">مصروفات ودفعات سداد متبادلة عدة مع شخص واحد</th>
+                    <td role="cell" data-label="ما يكفي عادةً" headers="or-ar-2-c2 or-ar-2-r3"><a href="/tools/running-balance-calculator/">حاسبة الرصيد الجاري (بالإنجليزية)</a> أو تطبيق للرصيد الجاري</td>
+                    <td role="cell" data-label="السبب" headers="or-ar-2-c3 or-ar-2-r3">يتغيّر المبلغ الحالي بعد كل مصروف جديد أو دفعة سداد.</td>
                   </tr>
-                  <tr>
-                    <th scope="row">دفعت عن مجموعة أولًا</th>
-                    <td><a href="/tools/group-payback-calculator/">حاسبة السداد الجماعي (بالإنجليزية)</a></td>
-                    <td>تحتاج إلى معرفة من سدّد ومن سدّد جزئيًا ومن لا يزال مدينًا.</td>
+                  <tr role="row">
+                    <th scope="row" role="rowheader" data-label="الحالة" headers="or-ar-2-c1" id="or-ar-2-r4">دفعت عن مجموعة أولًا</th>
+                    <td role="cell" data-label="ما يكفي عادةً" headers="or-ar-2-c2 or-ar-2-r4"><a href="/tools/group-payback-calculator/">حاسبة السداد الجماعي (بالإنجليزية)</a></td>
+                    <td role="cell" data-label="السبب" headers="or-ar-2-c3 or-ar-2-r4">تحتاج إلى معرفة من سدّد ومن سدّد جزئيًا ومن لا يزال مدينًا.</td>
                   </tr>
-                  <tr>
-                    <th scope="row">يتكرّر الأمر أو يشمل عدة أشخاص</th>
-                    <td><bdi dir="ltr">You Owe Me</bdi></td>
-                    <td>تحتاج إلى سجلّ وتذكيرات وإيصالات وسداد جزئي ومكان واضح لجمع التفاصيل.</td>
+                  <tr role="row">
+                    <th scope="row" role="rowheader" data-label="الحالة" headers="or-ar-2-c1" id="or-ar-2-r5">يتكرّر الأمر أو يشمل عدة أشخاص</th>
+                    <td role="cell" data-label="ما يكفي عادةً" headers="or-ar-2-c2 or-ar-2-r5"><bdi dir="ltr">You Owe Me</bdi></td>
+                    <td role="cell" data-label="السبب" headers="or-ar-2-c3 or-ar-2-r5">تحتاج إلى سجلّ وتذكيرات وإيصالات وسداد جزئي ومكان واضح لجمع التفاصيل.</td>
                   </tr>
                 </tbody>
               </table>
@@ -602,12 +599,12 @@
               <article class="mow-message-card template-card" data-template-id="record-confirmation-full" data-tone="clear" data-category="confirmation">
                 <h3>تأكيد المبلغ الأصلي والمتبقي</h3>
                 <blockquote class="template-card__message" data-template="أراجع ملاحظاتي للتأكد من وضوحها: المبلغ الأصلي لـ[السبب] هو [المبلغ]، وسُدِّد منه [المبلغ المسدّد]، والمتبقي [المبلغ المتبقي]. هل يتوافق هذا مع سجلك؟">«أراجع ملاحظاتي للتأكد من وضوحها: المبلغ الأصلي لـ[السبب] هو [المبلغ]، وسُدِّد منه [المبلغ المسدّد]، والمتبقي [المبلغ المتبقي]. هل يتوافق هذا مع سجلك؟»</blockquote>
-                <button type="button" class="copy-button" data-copy-template="record-confirmation-full" aria-label="نسخ رسالة تأكيد السجلّ">نسخ النص</button>
+                <div class="or-copy-action"><span class="or-button-reserve" data-reader-button-label="نسخ النص"><button type="button" class="copy-button" data-copy-template="record-confirmation-full" aria-label="نسخ رسالة تأكيد السجلّ">نسخ النص</button></span><div class="or-feedback-slot" data-reader-status-slot data-reader-status-success="تم نسخ: تأكيد المبلغ الأصلي والمتبقي."></div></div>
               </article>
               <article class="mow-message-card template-card" data-template-id="record-confirmation-short" data-tone="clear" data-category="confirmation">
                 <h3>تأكيد المبلغ المتبقي حاليًا</h3>
                 <blockquote class="template-card__message" data-template="أُحدّث سجلّي كي لا تختلط عليّ الأمور. المبلغ المتبقي في سجلّي عن [السبب] هو [المبلغ المتبقي]. أخبرني من فضلك إذا فاتني شيء.">«أُحدّث سجلّي كي لا تختلط عليّ الأمور. المبلغ المتبقي في سجلّي عن [السبب] هو [المبلغ المتبقي]. أخبرني من فضلك إذا فاتني شيء.»</blockquote>
-                <button type="button" class="copy-button" data-copy-template="record-confirmation-short" aria-label="نسخ رسالة قصيرة لتأكيد السجلّ">نسخ النص</button>
+                <div class="or-copy-action"><span class="or-button-reserve" data-reader-button-label="نسخ النص"><button type="button" class="copy-button" data-copy-template="record-confirmation-short" aria-label="نسخ رسالة قصيرة لتأكيد السجلّ">نسخ النص</button></span><div class="or-feedback-slot" data-reader-status-slot data-reader-status-success="تم نسخ: تأكيد المبلغ المتبقي حاليًا."></div></div>
               </article>
             </div>
             <p>تبدأ هذه الرسالة بتوضيح الوقائع، وتمنح الشخص الآخر فرصة لتصحيح السجلّ قبل أن تصبح المحادثة محرجة.</p>
@@ -701,6 +698,7 @@
             <li><a href="/blog/" class="button">العودة إلى المدونة (بالإنجليزية)</a></li>
             <li><a href="/tools/partial-repayment-calculator/" class="button">حاسبة السداد الجزئي (بالإنجليزية)</a></li>
           </ul>
+</div></div>
         </article>
       </div>
 
@@ -739,13 +737,16 @@
 <script src="/scripts/sales.js?v=kohome20261106"></script>
 <script src="/scripts/recordkeeping-guide-es.js?v=itrecord20261106"></script>
 <script type="module" src="/scripts/analytics.js?v=komoney20261106"></script>
-<script src="/assets/js/jquery.min.js"></script>
-<script src="/assets/js/jquery.scrollex.min.js"></script>
-<script src="/assets/js/jquery.scrolly.min.js"></script>
-<script src="/assets/js/browser.min.js"></script>
-<script src="/assets/js/breakpoints.min.js"></script>
-<script src="/assets/js/util.js"></script>
-<script src="/assets/js/main.js?v=kohome20261106"></script>
+
+
+
+
+
+
+
 <script src="/scripts/app-language-support.js?v=kohome20261106"></script>
+<script src="/scripts/reader.js"></script><span hidden></span>
+<script src="/scripts/reader-locale-status.js"></script>
+<script src="/scripts/reader-article-feedback.js"></script>
   </body>
 </html>

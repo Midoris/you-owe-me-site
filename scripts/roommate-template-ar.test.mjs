@@ -1,3 +1,4 @@
+import {normalizeReviewedOwedRecordArReaderSource} from '../tests/helpers/reviewed-owed-record-ar-reader.mjs';
 import {normalizeReviewedRoommateDeReaderSource,roommateDeReaderReview,roommateDeReaderFragments,assertRoommateDeReaderCurrent,assertRoommateDeReaderSemantics} from '../tests/helpers/reviewed-roommate-de-reader.mjs';
 import {normalizeReviewedRoommateEsReaderSource,roommateEsReaderReview,roommateEsReaderFragments,assertReviewedRoommateReaderCurrent,assertReviewedRoommateReaderSemantics} from '../tests/helpers/reviewed-roommate-es-reader.mjs';
 import {normalizeReviewedRoommateTemplateReaderSource} from '../tests/helpers/reviewed-roommate-template-reader.mjs';
@@ -106,7 +107,17 @@ test('English workbook,CSV,hero,builder,story and Arabic Store assets remain byt
    const path=new URL(reference,'https://you-owe-me.com/tools/roommate-expense-tracker-template/').pathname;
    return sharedAssetVersions[path]?start+reference+'?v=approved-cache'+end:original;
   });
- for(const file of ['tools/roommate-expense-tracker-template/index.html','es/herramientas/plantilla-gastos-piso-compartido/index.html','de/tools/wg-kasse-vorlage/index.html','ar/tools/split-expense-calculator/index.html','ar/blog/how-to-keep-track-of-who-owes-you-money/index.html'])assert.equal(normalize(file==='de/tools/wg-kasse-vorlage/index.html'?normalizeReviewedRoommateDeReaderSource(read(file),file):file==='es/herramientas/plantilla-gastos-piso-compartido/index.html'?normalizeReviewedRoommateEsReaderSource(read(file),file):read(file)),normalize(execFileSync('git',['show','5d543c6:'+file],{encoding:'utf8'})),file);
+ const readers = new Map([
+  ['de/tools/wg-kasse-vorlage/index.html', normalizeReviewedRoommateDeReaderSource],
+  ['es/herramientas/plantilla-gastos-piso-compartido/index.html', normalizeReviewedRoommateEsReaderSource],
+  ['ar/blog/how-to-keep-track-of-who-owes-you-money/index.html', normalizeReviewedOwedRecordArReaderSource],
+ ]);
+ for(const file of ['tools/roommate-expense-tracker-template/index.html','es/herramientas/plantilla-gastos-piso-compartido/index.html','de/tools/wg-kasse-vorlage/index.html','ar/tools/split-expense-calculator/index.html','ar/blog/how-to-keep-track-of-who-owes-you-money/index.html']){
+  const source = read(file);
+  const restore = readers.get(file);
+  const authored = restore ? restore(source,file) : source;
+  assert.equal(normalize(authored),normalize(execFileSync('git',['show','5d543c6:'+file],{encoding:'utf8'})),file);
+ }
 });
 
 //081: historical restoration above is restricted to the one Spanish filename.
