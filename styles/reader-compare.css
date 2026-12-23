@@ -125,5 +125,5 @@
 .reader-comparison .rc-template pre:focus{outline:3px solid #287258;outline-offset:8px;border-radius:5px}
 .reader-comparison.best-way-ious-page .best-way-ious-copy-button:is(:hover,:active,:focus-visible){color:#fff;background:#1b5945}
 /* The original polite region announces success, while the button provides its one visible confirmation. Errors stay visible regardless of focus. */
-.reader-comparison.best-way-ious-page .best-way-ious-copy-status[data-copy-success="true"]{position:absolute;width:1px;height:1px;min-height:0;padding:0;margin:0;clip-path:inset(50%);overflow:hidden;white-space:nowrap}
+.reader-comparison.best-way-ious-page .best-way-ious-copy-status[data-copy-success="true"]{height:24px;clip-path:inset(50%);overflow:hidden;white-space:nowrap}
 .reader-comparison.best-way-ious-page .best-way-ious-copy-status:not(:empty):not([data-copy-success="true"]){color:#873826}

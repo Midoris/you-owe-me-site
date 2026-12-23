@@ -82,7 +82,7 @@ function assertReaderComparison(source,css){
  assert.doesNotMatch(css,/\.best-way-ious-decision-table th:first-child\{/);
  rule('.reader-comparison .rc-template pre:focus',['outline:3px solid #287258','outline-offset:8px']);
  rule('.reader-comparison.best-way-ious-page .best-way-ious-copy-button:is(:hover,:active,:focus-visible)',['color:#fff','background:#1b5945']);
- rule('.reader-comparison.best-way-ious-page .best-way-ious-copy-status[data-copy-success="true"]',['position:absolute','width:1px','height:1px','clip-path:inset(50%)']);
+ rule('.reader-comparison.best-way-ious-page .best-way-ious-copy-status[data-copy-success="true"]',['height:24px','clip-path:inset(50%)']);
  rule('.reader-comparison.best-way-ious-page .best-way-ious-copy-status:not(:empty):not([data-copy-success="true"])',['color:#873826']);
  rule('.reader-comparison [data-iphone-handoff][hidden],.reader-comparison [data-iphone-handoff] [hidden],.reader-comparison [data-iphone-handoff-replaceable][hidden]',['display:none!important']);
  rule('.reader-comparison [data-iphone-handoff]:not([hidden]):focus-within',['display:block!important']);
