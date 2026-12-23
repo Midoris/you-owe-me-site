@@ -119,3 +119,5 @@
 /* Three editorial steps use the full approved content row, without an empty
    image column inherited from the Spanish page's separate screenshot. */
 .reader-owed-de.locale-page .money-owed-first-minute{display:block}
+/* Keep the first steps in place when the paired QR replaces the download link. Match its type and padding. */
+.reader-owed-de:lang(de) .lt-ctaRow:has(>#money-owed-hero-primary-download[hidden])::after{content:"Im App Store laden";visibility:hidden;pointer-events:none;display:inline-flex;align-items:center;justify-content:center;flex:none;box-sizing:border-box;max-width:100%;min-height:48px;padding:14px 22px;font:650 calc(8em / 9)/1.5 DM,-apple-system,sans-serif;letter-spacing:inherit;white-space:normal;text-wrap:balance;text-align:center}
