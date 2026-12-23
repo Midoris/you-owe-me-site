@@ -1,0 +1,180 @@
+/* Portuguese workbook guide, in the immutable home/Group Payback reader system.
+   The actual XLSX/CSV, Google URL, original image and controller remain owners. */
+body.reader-casa-pt{--display:Man,system-ui,sans-serif;font-family:DM,system-ui,sans-serif;letter-spacing:0;line-height:1.85;line-break:auto;word-break:normal}
+body.reader-casa-pt #main{container:rcp-main / inline-size}
+body.reader-casa-pt :is(h1,h2,h3,h4,summary,button,.lt-eyebrow,.lt-sectionEyebrow,.roommate-template-kicker){letter-spacing:0;text-transform:none;line-break:auto;word-break:normal;hyphens:manual;-webkit-hyphens:manual}
+body.reader-casa-pt .roommate-template-hero{padding-top:26px;padding-bottom:34px;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6%}
+
+body.reader-casa-pt h1 em{display:inline;color:var(--green);font-style:normal}
+
+
+
+body.reader-casa-pt .lt-eyebrow{font-size:12px;line-height:1.8;letter-spacing:0}
+body.reader-casa-pt .lt-heroBody{font-size:20px;line-height:1.9;margin-top:21px;max-width:34em}
+body.reader-casa-pt .roommate-template-hero-actions{display:flex;gap:12px;align-items:start}
+body.reader-casa-pt :is(.lt-primaryCta,.roommate-template-secondaryCta){max-width:100%;white-space:normal;line-height:1.8;font-size:14px}
+body.reader-casa-pt .roommate-template-hero-actions>a{flex:0 1 auto}
+body.reader-casa-pt .roommate-template-hero-visual{padding:10px;border:1px solid #e2eee7;border-radius:24px;background:#ffffffe6;box-shadow:0 19px 42px #1c503313}
+body.reader-casa-pt .roommate-template-hero-visual img{display:block;width:100%;height:auto;border-radius:15px}
+body.reader-casa-pt .rcp-intro{margin:0 var(--side);padding:33px 0 27px;border-bottom:1px solid var(--line);max-width:none}
+body.reader-casa-pt .rcp-intro>p{font-size:17px;line-height:1.95;color:var(--sub);max-width:61em;margin-top:18px}
+body.reader-casa-pt .rcp-intro>p:first-child{margin-top:0}
+body.reader-casa-pt .rcp-intro .roommate-template-trust{font-size:14px;max-width:68em}
+body.reader-casa-pt .rr-moving-note{margin:30px var(--side) 0;padding-bottom:28px;font-size:16px;line-height:1.85;max-width:none}
+
+
+body.reader-casa-pt .roommate-template-section :is(p,li){line-height:1.95}
+body.reader-casa-pt .roommate-template-section>p{font-size:17px;max-width:66em}
+body.reader-casa-pt .roommate-template-download-card h3{font-size:27px;line-height:1.7}
+body.reader-casa-pt .roommate-template-download-card :is(p,li){font-size:16px;line-height:1.85}
+body.reader-casa-pt .roommate-template-csv h3{line-height:1.7}
+body.reader-casa-pt .roommate-template-csv{grid-template-columns:minmax(0,.65fr) minmax(0,1.3fr) auto;gap:22px;align-items:center}
+body.reader-casa-pt .roommate-template-amount{white-space:nowrap;font:inherit;letter-spacing:inherit}
+body.reader-casa-pt .rcp-settle{position:relative;container:rcp-settle / inline-size;margin:30px 0 36px;padding:28px;display:grid;grid-template-columns:minmax(0,1fr) 170px minmax(0,1fr);grid-template-rows:1fr 1fr auto;gap:14px 0;align-items:center;border-radius:26px;background:#eaf7ef;max-width:970px}
+body.reader-casa-pt .rcp-payer,body.reader-casa-pt .rcp-recipient{padding:18px 22px;background:#fff;border:1px solid #deece4;border-radius:19px;display:flex;justify-content:space-between;align-items:center;gap:15px;min-width:0}
+body.reader-casa-pt .rcp-payer>span,body.reader-casa-pt .rcp-recipient>span{font-size:16px;color:var(--sub)}
+body.reader-casa-pt .rcp-payer>strong{font:750 26px/1.5 var(--display);letter-spacing:0;color:var(--green);white-space:nowrap}
+body.reader-casa-pt .rcp-payer--one{grid-column:1;grid-row:1}
+body.reader-casa-pt .rcp-payer--two{grid-column:1;grid-row:2}
+body.reader-casa-pt .rcp-settle>svg{grid-column:2;grid-row:1/3;width:100%;height:120px;overflow:visible;fill:none;stroke:#55916e;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+body.reader-casa-pt .rcp-settle>svg path{vector-effect:non-scaling-stroke;stroke-dasharray:400;stroke-dashoffset:0}
+body.reader-casa-pt .rcp-settle>svg .rcp-head{stroke-dasharray:none}
+body.reader-casa-pt .rcp-settle>svg.rcp-lines--narrow{display:none}
+body.reader-casa-pt .rcp-recipient{grid-column:3;grid-row:1/3;min-height:112px;flex-direction:column;align-items:flex-start;justify-content:center;font-size:36px;container:rcp-result / inline-size}
+body.reader-casa-pt .rcp-recipient>strong{font:780 36px/1.5 var(--display);letter-spacing:0;color:var(--hot);white-space:nowrap;background:linear-gradient(#b6ddc7,#b6ddc7) 0 88%/100% 32% no-repeat}
+body.reader-casa-pt .rcp-recipient>strong{font-size:min(1em,17cqi)!important}
+body.reader-casa-pt .rcp-already{grid-column:1/-1;grid-row:3;display:flex;gap:16px;flex-wrap:wrap;padding-top:15px;border-top:1px solid #cfe4d7;font-size:14px;line-height:1.9;color:var(--sub)}
+body.reader-casa-pt .rcp-already b{font-weight:650;white-space:nowrap}
+@keyframes rcp-connect{from{stroke-dashoffset:400}to{stroke-dashoffset:0}}
+@keyframes rcp-remaining{from{background-size:0% 32%}to{background-size:100% 32%}}
+@media(prefers-reduced-motion:no-preference){body.reader-casa-pt.reader-ready .rcp-settle>svg path:not(.rcp-head){animation:rcp-connect 900ms ease-out both}body.reader-casa-pt.reader-ready .rcp-recipient>strong{animation:rcp-remaining 750ms 250ms ease-out both}body.reader-casa-pt.reader-ready .rcp-settle.motion-paused>svg path,body.reader-casa-pt.reader-ready .rcp-settle.motion-paused .rcp-recipient>strong{animation-play-state:paused}}
+@keyframes rcp-arrival{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:no-preference){body.reader-casa-pt.reader-ready .rcp-settle>svg .rcp-head{animation:rcp-arrival 150ms 900ms ease-out both}}
+body.reader-casa-pt .roommate-template-table-scroll{container:rcp-table / inline-size;overflow:visible;position:relative;border:0;border-radius:0;padding:0;margin-top:28px}
+body.reader-casa-pt .roommate-template-table-scroll table{min-width:0;width:100%;table-layout:fixed;font-size:16px}
+body.reader-casa-pt .roommate-template-table-scroll caption{font-size:17px;line-height:1.85;text-align:start;padding:0 0 18px}
+body.reader-casa-pt .roommate-template-table-scroll :is(th,td){font-size:15px;line-height:1.9;letter-spacing:0;overflow-wrap:normal;word-break:normal;padding:18px 16px;vertical-align:top}
+body.reader-casa-pt .roommate-template-table-scroll thead th{font-size:13px;line-height:1.85}
+body.reader-casa-pt .roommate-template-table-scroll:focus-visible{outline:3px solid var(--green);outline-offset:8px}
+body.reader-casa-pt .roommate-template-faq-list summary{display:block;position:relative;list-style:none;padding-inline-end:36px;font-size:21px;line-height:1.85;text-wrap:pretty}
+body.reader-casa-pt summary::-webkit-details-marker{display:none}
+body.reader-casa-pt .roommate-template-faq-list summary:after{content:'';position:absolute;inset-inline-end:3px;inset-block-start:.65em;width:9px;height:9px;border:1.5px solid currentColor;border-top:0;border-left:0;transform:rotate(45deg)}
+body.reader-casa-pt .roommate-template-faq-list details[open]>summary:after{transform:rotate(225deg)}
+body.reader-casa-pt #roommate-summary-message{font-size:21px;line-height:1.95;letter-spacing:0;user-select:text;-webkit-user-select:text}
+body.reader-casa-pt .roommate-template-copy-row{display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:'button' 'feedback';gap:15px;align-items:start}
+body.reader-casa-pt .rcp-button-wrap{grid-area:button;display:grid;justify-self:start;max-width:100%;font:700 14px/1.85 DM,system-ui,sans-serif}
+body.reader-casa-pt .rcp-button-wrap:before,body.reader-casa-pt .rcp-button-wrap:after{visibility:hidden;pointer-events:none;grid-area:1/1;padding:13px 22px;border:1px solid transparent;min-height:48px;box-sizing:border-box;font:inherit;text-align:center;white-space:normal}
+body.reader-casa-pt .rcp-button-wrap:before{content:'Copiando…'}
+body.reader-casa-pt .rcp-button-wrap:after{content:'Copiar mensagem'}
+body.reader-casa-pt .roommate-template-copy-button{grid-area:1/1;align-self:stretch;width:100%;font:inherit;line-height:inherit;max-width:100%;white-space:normal;transform:none!important}
+body.reader-casa-pt .roommate-template-copy-status,body.reader-casa-pt .rcp-feedback-measure{grid-area:feedback;font:470 14px/1.85 DM,system-ui,sans-serif;color:var(--hot);max-width:100%;scroll-margin-block:20px;letter-spacing:0}
+body.reader-casa-pt .rcp-feedback-measure{display:grid;visibility:hidden;pointer-events:none}
+body.reader-casa-pt .rcp-feedback-measure>span{grid-area:1/1;font:inherit}
+body.reader-casa-pt .rcp-feedback-measure>span:before{content:attr(data-reserve)}
+body.reader-casa-pt .roommate-template-copy-row:has(button[hidden]){display:none}
+@media(scripting:enabled){body.reader-casa-pt .roommate-template-copy-row:has(button[hidden]){display:grid;visibility:hidden}}
+html:has(body.reader-casa-pt[data-reader-workbook-feedback].rt-es-feedback-visible){scroll-behavior:auto}
+body.reader-casa-pt .roommate-template-iphone-handoff[data-iphone-handoff-mode='visible']{margin:30px var(--side);width:calc(100% - 2 * var(--side));max-width:none;padding:27px;background:#f0faf4;border-radius:24px}
+body.reader-casa-pt .roommate-template-iphone-handoff[data-iphone-handoff-mode='visible'] .iphone-handoff__visible-layout{display:grid;grid-template-columns:minmax(0,1fr) 180px;gap:26px;align-items:center}
+body.reader-casa-pt .roommate-template-iphone-handoff .iphone-handoff__visible-copy{display:flex;flex-direction:column;align-items:stretch;min-width:0;font-size:16px}
+body.reader-casa-pt .roommate-template-iphone-handoff h2{font-size:27px;line-height:1.65;letter-spacing:0;margin-bottom:15px}
+body.reader-casa-pt .roommate-template-iphone-handoff p{font-size:16px;line-height:1.85;margin-top:12px}
+body.reader-casa-pt .roommate-template-iphone-handoff .iphone-handoff__instruction{font-size:1em;line-height:1.5}
+body.reader-casa-pt .roommate-template-iphone-handoff .iphone-handoff__fallback{align-self:start;max-width:100%;white-space:normal;line-height:1.85}
+body.reader-casa-pt .roommate-template-iphone-handoff .iphone-handoff__qr{width:180px;height:180px;flex:none}
+body.reader-casa-pt .roommate-template-iphone-handoff .iphone-handoff__visible-layout:has(>[data-iphone-handoff-qr][hidden]):after{content:'';grid-column:2;grid-row:1;inline-size:180px;block-size:180px;visibility:hidden;pointer-events:none}
+body.reader-casa-pt .roommate-template-iphone-handoff .iphone-handoff__visible-copy:has(>[data-iphone-handoff-instruction][hidden]):after{content:'Aponte a câmera do iPhone ou iPad para o código.';display:block;margin-top:.55rem;font-size:1em;line-height:1.5;visibility:hidden;pointer-events:none}
+body.reader-casa-pt .lt-pageMeta{margin:28px var(--side) 0;padding-bottom:38px;font-size:13px;line-height:1.85;color:var(--sub)}
+body.reader-casa-pt .best-next-step__card strong{display:block;position:relative;padding-inline-end:1.35em;text-wrap:balance;line-height:1.75;letter-spacing:0}
+body.reader-casa-pt .best-next-step__card strong:after{content:'↗' / '';position:absolute;inset-inline-end:0;inset-block-start:0;margin:0}
+body.reader-casa-pt .rcp-crumb{display:inline-flex;align-items:baseline;gap:8px;min-width:0;max-width:100%}
+body.reader-casa-pt .rcp-crumb>[aria-hidden]{flex:none}
+body.reader-casa-pt .rcp-crumb>a,body.reader-casa-pt .rcp-crumb>[aria-current]{min-width:0;max-width:100%}
+@container rcp-table (max-width:45em){body.reader-casa-pt .roommate-template-table-scroll table{display:block;width:100%}body.reader-casa-pt .roommate-template-table-scroll caption{display:block;width:100%;max-width:none}body.reader-casa-pt .roommate-template-table-scroll thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}body.reader-casa-pt .roommate-template-table-scroll thead tr{display:flex;width:max-content;max-width:none}body.reader-casa-pt .roommate-template-table-scroll thead th{flex:none;width:auto!important;max-width:none;padding:0;white-space:nowrap}body.reader-casa-pt .roommate-template-table-scroll tbody{display:grid;gap:17px}body.reader-casa-pt .roommate-template-table-scroll tbody tr{display:block;padding:20px;border:1px solid var(--line);border-radius:23px;background:#f1faf5}body.reader-casa-pt .roommate-template-table-scroll tbody :is(th,td){display:block;width:100%;max-width:100%;padding:16px 0 0;border:0;line-height:1.85;font-size:16px}body.reader-casa-pt .roommate-template-table-scroll tbody :is(th,td):first-child{padding-top:0}body.reader-casa-pt .roommate-template-table-scroll tbody :is(th,td):before{content:attr(data-label) / '';display:block;font-size:12px;font-weight:650;color:var(--sub);margin-bottom:6px}}
+@container rcp-main (max-width:50em){body.reader-casa-pt .roommate-template-mobile-swipe{display:none}body.reader-casa-pt .roommate-template-csv{grid-template-columns:1fr}body.reader-casa-pt .roommate-template-csv>a{grid-column:auto;justify-self:start}}
+@container rcp-settle (max-width:35em){body.reader-casa-pt .rcp-payer,body.reader-casa-pt .rcp-recipient{flex-direction:column;align-items:start}body.reader-casa-pt .rcp-payer>strong{font-size:22px}body.reader-casa-pt .rcp-recipient>strong{font-size:28px}}
+@media(max-width:1100px){body.reader-casa-pt .roommate-template-hero-actions>a{flex:0 1 auto}}
+@media(max-width:760px){body.reader-casa-pt .roommate-template-hero{padding-top:20px;padding-bottom:28px;gap:27px}body.reader-casa-pt .lt-heroBody{font-size:18px;line-height:1.85;margin-top:18px}body.reader-casa-pt .roommate-template-hero-actions{flex-direction:column;align-items:start;margin-top:22px;gap:12px}body.reader-casa-pt .roommate-template-hero-actions>a{width:auto;max-width:100%;font-size:13px;padding-inline:17px}body.reader-casa-pt .rcp-intro{padding-block:29px 25px}body.reader-casa-pt .rcp-intro>p{font-size:16px}body.reader-casa-pt .rcp-settle{grid-template-columns:minmax(0,1fr) 62px minmax(0,1fr);padding:18px;gap:12px 0}body.reader-casa-pt .rcp-payer,body.reader-casa-pt .rcp-recipient{padding:13px;flex-direction:column;align-items:start;gap:6px}body.reader-casa-pt .rcp-payer>strong{font-size:17px}body.reader-casa-pt .rcp-recipient>strong{font-size:20px}body.reader-casa-pt .rcp-settle>svg{height:125px}body.reader-casa-pt .roommate-template-faq-list summary{font-size:19px}body.reader-casa-pt .roommate-template-iphone-handoff[data-iphone-handoff-mode='visible'] .iphone-handoff__visible-layout{grid-template-columns:minmax(0,1fr) 106px;gap:18px}body.reader-casa-pt .roommate-template-iphone-handoff .iphone-handoff__qr{width:106px;height:106px}body.reader-casa-pt .roommate-template-iphone-handoff .iphone-handoff__visible-layout:has(>[data-iphone-handoff-qr][hidden]):after{inline-size:106px;block-size:106px}}
+@media(prefers-reduced-motion:reduce),print{body.reader-casa-pt .rcp-settle :is(path,strong){animation:none!important}}
+@media(scripting:none){body.reader-casa-pt .rcp-settle :is(path,strong){animation:none!important}}
+@media(max-width:760px){body.reader-casa-pt .roommate-template-hero{grid-template-columns:minmax(0,1fr)}}
+@container rcp-main (max-width:42em){body.reader-casa-pt .roommate-template-hero{grid-template-columns:minmax(0,1fr)}body.reader-casa-pt .roommate-template-hero-actions{flex-direction:column;width:100%;align-items:stretch}body.reader-casa-pt .roommate-template-hero-actions>a{width:100%;flex:none}body.reader-casa-pt .roommate-template-hero-visual{width:min(100%,340px);justify-self:center}}
+@container rcp-main (max-width:35em){body.reader-casa-pt .rcp-settle{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto 60px auto auto;gap:14px;padding:20px}body.reader-casa-pt .rcp-payer--one{grid-column:1;grid-row:1}body.reader-casa-pt .rcp-payer--two{grid-column:2;grid-row:1}body.reader-casa-pt .rcp-settle>svg.rcp-lines--wide{display:none}body.reader-casa-pt .rcp-settle>svg.rcp-lines--narrow{display:block;grid-column:1/-1;grid-row:2;height:60px}body.reader-casa-pt .rcp-recipient{grid-column:1/-1;grid-row:3;align-items:center;min-height:0;gap:6px}body.reader-casa-pt .rcp-recipient>strong{font-size:31px}body.reader-casa-pt .rcp-already{grid-row:4}}
+@container rcp-main (max-width:16.5em){body.reader-casa-pt .rcp-settle{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto 60px auto auto}body.reader-casa-pt .rcp-payer--one{grid-column:1;grid-row:1}body.reader-casa-pt .rcp-payer--two{grid-column:1;grid-row:2}body.reader-casa-pt .rcp-settle>svg.rcp-lines--narrow{grid-row:3}body.reader-casa-pt .rcp-recipient{grid-row:4}body.reader-casa-pt .rcp-already{grid-row:5}}
+@container rcp-main (max-width:35em){body.reader-casa-pt .rcp-recipient{font-size:31px}}
+
+/* Every table fits or becomes labelled records; the source swipe hint remains in HTML. */
+body.reader-casa-pt .roommate-template-mobile-swipe{display:none}
+
+/* Portuguese reading measure: the actual workbook and original actions lead. */
+body.reader-casa-pt{letter-spacing:0;line-height:1.75;line-break:auto}
+body.reader-casa-pt :is(h1,h2,h3,h4,summary,button){line-break:auto;hyphens:manual;-webkit-hyphens:manual;overflow-wrap:anywhere;text-wrap:pretty}
+body.reader-casa-pt .roommate-template-hero{padding-top:30px;padding-bottom:40px;gap:5%;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr)}
+body.reader-casa-pt h1{font-size:clamp(41px,4vw,57px);line-height:1.12;letter-spacing:-.05em;max-width:17ch;text-wrap:balance}
+body.reader-casa-pt h1 em{display:inline;white-space:normal}
+body.reader-casa-pt .lt-eyebrow{font-size:12px;line-height:1.6;letter-spacing:.065em}
+body.reader-casa-pt .lt-heroBody{font-size:17px;line-height:1.7;margin-top:20px;max-width:54ch}
+body.reader-casa-pt .roommate-template-hero-actions{display:flex;flex-wrap:wrap;align-items:stretch;gap:12px;margin-top:24px}
+body.reader-casa-pt .roommate-template-hero-actions>a{width:auto;flex:0 1 auto;font-size:14px;line-height:1.5;padding:13px 19px;min-height:48px}
+body.reader-casa-pt .roommate-template-hero-visual{padding:8px;max-width:none;background:#fff;border-radius:24px;box-shadow:0 20px 40px #1c503314}
+body.reader-casa-pt .roommate-template-hero-visual img{width:100%;height:auto;display:block;border-radius:17px}
+body.reader-casa-pt .rcp-file-details{display:flex;gap:8px 20px;flex-wrap:wrap;margin-top:17px;font-size:12px;line-height:1.6;color:var(--sub)}
+body.reader-casa-pt .rcp-file-details :is(p,ul,li){margin:0;padding:0;font:inherit;list-style:none}
+body.reader-casa-pt .rcp-intro{padding:28px 0 24px}
+body.reader-casa-pt .rcp-intro>p{font-size:16px;line-height:1.8;max-width:70em}
+body.reader-casa-pt .rcp-intro .roommate-template-trust{font-size:14px;line-height:1.75}
+body.reader-casa-pt .roommate-template-section h2{font-size:clamp(30px,3vw,42px);line-height:1.22;letter-spacing:-.035em;max-width:30ch;text-wrap:pretty}
+body.reader-casa-pt .roommate-template-section h3{font-size:26px;line-height:1.3;letter-spacing:-.025em}
+body.reader-casa-pt .roommate-template-section :is(p,li){line-height:1.75}
+body.reader-casa-pt .roommate-template-download-card h3{font-size:27px;line-height:1.3}
+body.reader-casa-pt .roommate-template-callout-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px;margin-top:32px}
+body.reader-casa-pt .roommate-template-callout-grid>article{padding:22px 0 0;border-top:2px solid #b6d9c6;min-width:0}
+body.reader-casa-pt .roommate-template-callout-grid h3{font-size:22px;line-height:1.35}
+body.reader-casa-pt .roommate-template-callout-grid p{font-size:16px;color:var(--sub)}
+body.reader-casa-pt .roommate-template-section.roommate-template-product{padding:36px}
+body.reader-casa-pt .roommate-template-faq-list summary{font-size:22px;line-height:1.45;letter-spacing:-.015em}
+body.reader-casa-pt .roommate-template-faq-list details{padding-block:25px}
+body.reader-casa-pt .roommate-template-faq-list p{font-size:17px;line-height:1.75}
+body.reader-casa-pt .roommate-template-final h2{line-height:1.2;text-wrap:pretty}
+body.reader-casa-pt .roommate-template-trust-chips{display:flex;flex-wrap:wrap;gap:12px 23px;margin-top:23px;color:var(--green);font-size:13px;line-height:1.7}
+body.reader-casa-pt .roommate-template-result-main{font-size:24px;line-height:1.5}
+body.reader-casa-pt #roommate-summary-message{font-size:20px;line-height:1.7;letter-spacing:-.01em}
+body.reader-casa-pt .roommate-template-copy-status,body.reader-casa-pt .rcp-feedback-measure{font-size:14px;line-height:1.7}
+body.reader-casa-pt .rcp-button-wrap{font:700 14px/1.5 DM,system-ui,sans-serif}
+body.reader-casa-pt .roommate-template-copy-status:before{content:'';display:block;visibility:hidden;pointer-events:none;height:48px;margin-top:-63px;margin-bottom:15px}
+body.reader-casa-pt .rcp-button-wrap{position:relative;z-index:1}
+body.reader-casa-pt .roommate-template-table-scroll :is(th,td){line-height:1.7;overflow-wrap:anywhere}
+body.reader-casa-pt .roommate-template-table-scroll caption{line-height:1.6}
+body.reader-casa-pt .lt-breadcrumb{display:flex;flex-wrap:wrap;gap:6px 0;line-height:1.7}
+body.reader-casa-pt .lt-breadcrumb>[aria-hidden]{display:none}
+body.reader-casa-pt .lt-breadcrumb>a~a,body.reader-casa-pt .lt-breadcrumb>[aria-current]{position:relative;padding-inline-start:19px}
+body.reader-casa-pt .lt-breadcrumb>a~a:before,body.reader-casa-pt .lt-breadcrumb>[aria-current]:before{content:'/' / '';position:absolute;inset-inline-start:7px;color:#779183}
+body.reader-casa-pt .best-next-step__card strong{max-width:100%;width:100%;line-height:1.4}
+body.reader-casa-pt .best-next-step__card strong .site-locale-fallback{white-space:nowrap}
+body.reader-casa-pt :is(.lt-textCta,.actions .button){white-space:normal;text-align:center;max-width:100%}
+body.reader-casa-pt .rcp-recipient small{font-size:13px;line-height:1.6;color:var(--sub)}
+body.reader-casa-pt .roommate-template-iphone-handoff[data-iphone-handoff-mode='visible'] .iphone-handoff__visible-layout{grid-template-columns:minmax(0,1fr) 106px}
+body.reader-casa-pt .roommate-template-iphone-handoff[data-iphone-handoff-mode='visible'] .iphone-handoff__qr{width:106px;height:106px}
+body.reader-casa-pt .roommate-template-iphone-handoff h2{font-size:27px;line-height:1.3}
+body.reader-casa-pt .roommate-template-iphone-handoff p{line-height:1.7}
+body.reader-casa-pt .roommate-template-iphone-handoff .iphone-handoff__visible-layout:has(>[data-iphone-handoff-qr][hidden]):after{inline-size:106px;block-size:106px}
+body.reader-casa-pt .roommate-template-iphone-handoff .iphone-handoff__fallback{min-height:44px}
+@media(min-width:1201px){body.reader-casa-pt #nav{column-gap:20px;padding-inline:var(--side)}body.reader-casa-pt #nav .links{gap:18px}body.reader-casa-pt #nav .links a{font-size:14px}}
+@media(min-width:961px) and (max-width:1200px){body.reader-casa-pt #nav .links{grid-template-columns:repeat(4,minmax(0,auto));gap:7px 20px}}
+@media(max-width:760px){body.reader-casa-pt .roommate-template-hero{grid-template-columns:minmax(0,1fr);gap:28px;padding-top:20px;padding-bottom:28px}body.reader-casa-pt h1{font-size:clamp(34px,9vw,42px);line-height:1.13;max-width:19ch}body.reader-casa-pt .roommate-template-hero-actions{flex-direction:column;align-items:stretch;gap:10px;margin-top:21px}body.reader-casa-pt .roommate-template-hero-actions>a{width:100%;min-height:48px;border-radius:99px}body.reader-casa-pt .roommate-template-hero-visual{width:min(100%,430px)}body.reader-casa-pt .lt-heroBody{font-size:16px;line-height:1.7}body.reader-casa-pt .rcp-file-details{margin-top:13px}body.reader-casa-pt .roommate-template-section h2{font-size:30px;line-height:1.25}body.reader-casa-pt .roommate-template-section h3{font-size:24px;line-height:1.35}body.reader-casa-pt .roommate-template-faq-list summary{font-size:20px}body.reader-casa-pt .roommate-template-section.roommate-template-product{padding:28px 22px}body.reader-casa-pt .roommate-template-iphone-handoff[data-iphone-handoff-mode='visible']{padding:23px}body.reader-casa-pt .roommate-template-iphone-handoff h2{font-size:24px;line-height:1.35}}
+@container rcp-main (max-width:42em){body.reader-casa-pt .roommate-template-callout-grid{grid-template-columns:minmax(0,1fr);gap:12px}body.reader-casa-pt .roommate-template-hero{grid-template-columns:minmax(0,1fr)}body.reader-casa-pt .roommate-template-hero-visual{width:min(100%,430px)}body.reader-casa-pt .roommate-template-download-grid,body.reader-casa-pt .roommate-template-review-grid{grid-template-columns:minmax(0,1fr)}body.reader-casa-pt .roommate-template-csv{grid-template-columns:minmax(0,1fr)}body.reader-casa-pt .roommate-template-hero-actions>a{width:100%;flex:none}body.reader-casa-pt .roommate-template-product-actions{align-items:start;flex-direction:column}}
+@container rcp-main (max-width:17em){body.reader-casa-pt #main :is(h1,h2,h3,h4,summary){hyphens:auto;-webkit-hyphens:auto;hyphenate-limit-chars:7 3 3;-webkit-hyphenate-limit-before:3;-webkit-hyphenate-limit-after:3;text-wrap:pretty}}
+@container rcp-result (max-width:12em){body.reader-casa-pt .rcp-recipient{font-size:31px}}
+@media(min-width:961px){body.reader-casa-pt #navigation{grid-template-columns:repeat(7,minmax(0,1fr));font-size:14px;gap:0 18px}}
+@media(min-width:961px) and (max-width:1200px){body.reader-casa-pt #navigation{grid-template-columns:repeat(4,minmax(0,1fr))}}
+body.reader-casa-pt #nav .identity{display:flex;align-items:center;gap:9px}
+
+body.reader-casa-pt .lt-pageMeta time{white-space:normal}
+@media(max-width:350px){body.reader-casa-pt h1{font-size:32px;line-height:1.15;text-wrap:balance}}
+@container rcp-table (max-width:45em){body.reader-casa-pt .roommate-template-table-scroll tbody :is(th,td){background:transparent}}
+/* The status box includes the real button row, so native nearest keeps both visible. */
+body.reader-casa-pt .roommate-template-copy-status{grid-area:1 / 1 / 3 / 2;align-self:start;position:relative}
+body.reader-casa-pt .roommate-template-copy-status:before{content:'Copiar mensagem';display:block;box-sizing:border-box;font:700 1em/1.5 DM,system-ui,sans-serif;text-align:center;white-space:normal;padding:13px 22px;border:1px solid transparent;min-height:48px;height:auto;margin:0 0 15px;visibility:hidden;pointer-events:none}
+
+@container rcp-main (max-width:17em){body.reader-casa-pt #main .roommate-template-final h2{hyphenate-limit-chars:5 2 2;-webkit-hyphenate-limit-before:2;-webkit-hyphenate-limit-after:2}}
+@container rcp-table (max-width:45em){body.reader-casa-pt .roommate-template-table-scroll tbody .roommate-template-amount{display:inline-block;max-inline-size:100%;vertical-align:baseline}}
