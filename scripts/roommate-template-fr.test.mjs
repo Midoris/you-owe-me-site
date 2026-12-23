@@ -1,3 +1,4 @@
+import {normalizeReviewedRoommateArReaderSource,assertRoommateArReaderCurrent,assertRoommateArReaderSemantics,roommateArReaderReview,roommateArReaderFragments} from '../tests/helpers/reviewed-roommate-ar-reader.mjs';
 import {normalizeReviewedRoommateDeReaderSource} from '../tests/helpers/reviewed-roommate-de-reader.mjs';
 import {normalizeReviewedRoommateEsReaderSource} from '../tests/helpers/reviewed-roommate-es-reader.mjs';
 import {normalizeReviewedRoommateTemplateReaderSource} from '../tests/helpers/reviewed-roommate-template-reader.mjs';
@@ -106,5 +107,65 @@ test('English workbook,CSV,hero,builder,story and French Store assets remain byt
    const path=new URL(reference,'https://you-owe-me.com/tools/roommate-expense-tracker-template/').pathname;
    return sharedAssetVersions[path]?start+reference+'?v=approved-cache'+end:original;
   });
- for(const file of ['tools/roommate-expense-tracker-template/index.html','es/herramientas/plantilla-gastos-piso-compartido/index.html','de/tools/wg-kasse-vorlage/index.html','ar/tools/roommate-expense-tracker-template/index.html','fr/outils/calculateur-partage-depenses/index.html','fr/blog/suivre-qui-vous-doit-de-l-argent/index.html'])assert.equal(normalize(file==='de/tools/wg-kasse-vorlage/index.html'?normalizeReviewedRoommateDeReaderSource(read(file),file):file==='es/herramientas/plantilla-gastos-piso-compartido/index.html'?normalizeReviewedRoommateEsReaderSource(read(file),file):read(file)),normalize(execFileSync('git',['show','19c0038:'+file],{encoding:'utf8'})),file);
+ for(const file of ['tools/roommate-expense-tracker-template/index.html','es/herramientas/plantilla-gastos-piso-compartido/index.html','de/tools/wg-kasse-vorlage/index.html','ar/tools/roommate-expense-tracker-template/index.html','fr/outils/calculateur-partage-depenses/index.html','fr/blog/suivre-qui-vous-doit-de-l-argent/index.html'])assert.equal(normalize(file==='de/tools/wg-kasse-vorlage/index.html'?normalizeReviewedRoommateDeReaderSource(read(file),file):file==='es/herramientas/plantilla-gastos-piso-compartido/index.html'?normalizeReviewedRoommateEsReaderSource(read(file),file):file==='ar/tools/roommate-expense-tracker-template/index.html'?normalizeReviewedRoommateArReaderSource(read(file),file):read(file)),normalize(execFileSync('git',['show','19c0038:'+file],{encoding:'utf8'})),file);
+});
+
+
+// 095 Arabic inverse belongs only to the historical comparison above. These
+// assertions read the active page and reject individual real DOM mutations.
+const ar095Bytes=file=>fs.readFileSync(new URL('../'+file,import.meta.url));
+const ar095Baseline=execFileSync('git',['show','9f9ffa29:'+roommateArReaderReview.file],{encoding:'utf8'});
+test('095 active Arabic workbook preserves the complete source, actions, isolates and unique inverse',()=>{
+ const current=ar095Bytes(roommateArReaderReview.file).toString();
+ assertRoommateArReaderCurrent(current,ar095Baseline,ar095Bytes);
+ assert.equal(normalizeReviewedRoommateArReaderSource(current,roommateArReaderReview.file),ar095Baseline);
+ assert.equal(normalizeReviewedRoommateArReaderSource(Buffer.from(current),roommateArReaderReview.file).toString(),ar095Baseline);
+ assert.equal(normalizeReviewedRoommateArReaderSource(current,'unrelated/'+roommateArReaderReview.file),current);
+ for(const [now,prior] of roommateArReaderFragments){
+  assert.equal(current.split(now).length,2);assert.equal(ar095Baseline.split(prior).length,2);
+  const duplicate=current.replace(now,now+now);
+  assert.equal(normalizeReviewedRoommateArReaderSource(duplicate,roommateArReaderReview.file),duplicate,'duplicate fragment is never inverted');
+  assert.throws(()=>assertRoommateArReaderCurrent(duplicate,ar095Baseline,ar095Bytes),undefined,'duplicate active fragment');
+ }
+});
+test('095 independent active semantics reject every individual link, money, table, UI and metadata mutation',()=>{
+ const current=ar095Bytes(roommateArReaderReview.file).toString(),mutants=[];
+ const each=(re,change)=>{for(const m of current.matchAll(re))mutants.push(current.slice(0,m.index)+change(m)+current.slice(m.index+m[0].length))};
+ each(/<a\b[^>]*>/g,m=>m[0].replace(/href="([^"]*)"/,'href="$1?changed=1"'));
+ each(/<bdi\b[^>]*>[\s\S]*?<\/bdi>/g,m=>m[0].replace('>','>9'));
+ each(/<bdi\b[^>]*>/g,m=>m[0].replace(/dir="[^"]*"/,'dir="auto"'));
+ each(/<t[hd]\b[^>]*>[\s\S]*?<\/t[hd]>/g,m=>m[0].replace('>','>changed '));
+ each(/<p\b[^>]*>[\s\S]*?<\/p>/g,m=>m[0].replace('>','>changed '));
+ each(/<meta\b[^>]*>/g,m=>m[0].replace(/(content|charset)="/,'$1="changed '));
+ each(/(?:data-copy-target|data-track-event|data-track-location|data-cta-location|data-step-analytics-id|data-source-page|headers|scope|data-label|aria-live|aria-labelledby|aria-controls|aria-label|datetime|download)="[^"]*"/g,m=>m[0].replace('="','="changed-'));
+ each(/<script\b[^>]*src="[^"]+"[^>]*><\/script>/g,m=>m[0].replace('src="','src="/changed'));
+ each(/<span class="roommate-template-amount">/g,m=>m[0].replace('roommate-template-amount','changed-money'));
+ each(/(?:فتح القائمة|إغلاق)/g,m=>'changed-'+m[0]);
+ for(let i=0;i<mutants.length;i++){
+  assert.notEqual(mutants[i],current,'mutation '+i);
+  assert.throws(()=>assertRoommateArReaderSemantics(mutants[i],ar095Baseline,ar095Bytes),undefined,'active mutation '+i);
+  assert.equal(normalizeReviewedRoommateArReaderSource(mutants[i],roommateArReaderReview.file),mutants[i],'mutation is never inverted '+i);
+ }
+ for(const [file,token] of [[roommateArReaderReview.cssFile,'animation-play-state:paused'],['styles/reader-roommate-template.css','prefers-reduced-motion'],['scripts/reader-roommate-template-feedback.js','700'],['scripts/roommate-expense-tracker-template-ar.js','2400']]){
+  const bytes=ar095Bytes(file).toString(),changed=bytes.replace(token,'changed');assert.notEqual(changed,bytes);
+  assert.throws(()=>assertRoommateArReaderSemantics(current,ar095Baseline,f=>f===file?changed:ar095Bytes(f)),undefined,file);
+ }
+});
+test('095 actual Arabic controller copies, selects and rejects safely on the real active HTML',async()=>{
+ const payload=JSON.parse(ar095Bytes('tests/fixtures/arabic-roommate-template-copy.json'));
+ for(const mode of ['api','fallback','manual','terminal','pending']){
+  const env=pageRuntime(ar095Bytes(roommateArReaderReview.file).toString(),{clipboardFails:!['api','pending'].includes(mode),fallbackFails:['manual','terminal'].includes(mode)});
+  const decorate=node=>{node.remove=()=>node.parentNode?.removeChild(node);return node};env.document.querySelectorAll('*').forEach(decorate);const create=env.document.createElement;env.document.createElement=tag=>decorate(create(tag));
+  env.window.getSelection=()=>({removeAllRanges(){},addRange(){},toString:()=>env.selections.at(-1)?.textContent.trim()||''});
+  if(mode==='terminal')env.document.createRange=()=>{throw Error('Local selection denied')};
+  env.run(ar095Bytes('scripts/roommate-expense-tracker-template-ar.js').toString());
+  const button=env.query('[data-copy-target]'),status=env.query('.roommate-template-copy-status');button.focus();let release;
+  if(mode==='pending')env.context.navigator.clipboard.writeText=text=>new Promise(resolve=>release=()=>{env.copied.push(text);resolve()});
+  await env.click('[data-copy-target]');
+  if(mode==='pending'){assert.equal(button.getAttribute('aria-busy'),'true');await env.click('[data-copy-target]');assert.equal(env.copied.length,0);release();for(let i=0;i<12;i++)await Promise.resolve()}
+  assert.equal(button.hasAttribute('aria-busy'),false);assert.equal(env.document.activeElement,button);
+  if(['api','fallback','pending'].includes(mode)){assert.deepEqual(env.copied,[payload.message]);assert.equal(status.textContent,payload.ui.successStatus)}
+  else{assert.equal(env.copied.length,0);assert.equal(status.textContent,payload.ui[mode==='manual'?'manual':'failure']);if(mode==='manual')assert.equal(env.window.getSelection().toString(),payload.message)}
+  assert.deepEqual(env.events,[]);assert.equal(env.document.querySelectorAll('textarea').length,0);env.timers.at(-1)();assert.equal(button.textContent,payload.ui.initial);
+ }
 });

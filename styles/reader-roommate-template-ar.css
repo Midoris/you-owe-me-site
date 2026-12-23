@@ -1,0 +1,194 @@
+/* Arabic workbook page reuses the reviewed English template and locale shell.
+   The picture is the original workbook preview; the equal marks illustrate
+   the source's fictional1980/660 example, never a working spreadsheet UI. */
+.roommate-template-ar-reader .lt-breadcrumb{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px;font-size:13px;line-height:1.6}
+.roommate-template-ar-reader .roommate-template-hero{padding-top:28px;gap:5%}
+.roommate-template-ar-reader h1{font-size:clamp(36px,3.9vw,56px);max-width:21ch;text-wrap:balance;letter-spacing:-.045em}
+.roommate-template-ar-reader .roommate-template-hero-visual{padding:10px;border:1px solid #dce9e1;border-radius:27px;background:#f4faf6;box-shadow:0 20px 40px #164c3412}
+.roommate-template-ar-reader .roommate-template-hero-visual img{width:100%;height:auto;border-radius:19px}
+.roommate-template-ar-reader .roommate-template-hero-actions>a{white-space:normal;max-width:100%;text-wrap:balance}
+.roommate-template-ar-reader .roommate-template-section{container-type:inline-size}
+.roommate-template-ar-reader .roommate-template-section>p{max-width:83ch}
+.roommate-template-ar-reader .roommate-template-csv{margin:28px 0 0;padding:25px 0;grid-template-columns:minmax(0,.7fr) minmax(0,1.4fr) minmax(0,.8fr);gap:25px}
+.roommate-template-ar-reader .roommate-template-csv h3{font-size:22px;line-height:1.35}
+.roommate-template-ar-reader .roommate-template-csv a{font-size:14px;white-space:normal}
+.roommate-template-ar-reader .roommate-template-boundary{max-width:90ch}
+.roommate-template-ar-reader .roommate-template-amount{white-space:nowrap;font:inherit;color:inherit}
+.roommate-template-ar-reader .roommate-template-mobile-swipe{display:none}
+body.reader-roommate-template.roommate-template-ar-reader .roommate-template-table-scroll table{width:100%;min-width:0;table-layout:fixed}
+body.reader-roommate-template.roommate-template-ar-reader .roommate-template-table-scroll :is(th,td){padding:19px 14px;line-height:1.65;font-size:16px;overflow-wrap:break-word;hyphens:auto}
+body.reader-roommate-template.roommate-template-ar-reader .roommate-template-table-scroll thead th{font-size:13px;line-height:1.6}
+.roommate-template-ar-reader #rt-ar-table-1 tbody tr:last-child>*{background:#ecf8f0;border-top:2px solid #bcdcc9}
+.roommate-template-ar-reader .roommate-template-callout-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px;margin-top:34px}
+.roommate-template-ar-reader .roommate-template-callout-grid article{border-top:1px solid var(--line);padding-top:25px}
+.roommate-template-ar-reader .roommate-template-callout-grid p{font-size:17px;line-height:1.75;color:var(--sub)}
+.roommate-template-ar-reader .roommate-template-copy-row{display:grid;grid-template-columns:1fr;grid-template-areas:'button' 'feedback';gap:14px;align-items:start}
+.roommate-template-ar-reader .roommate-template-copy-row:has(>button[hidden]){display:none}
+.roommate-template-ar-reader .roommate-template-copy-button{grid-area:button;justify-self:start;max-width:100%;min-height:68px;white-space:normal;transform:none!important}
+.roommate-template-ar-reader .roommate-template-copy-status,.roommate-template-ar-reader .rt-ar-feedback-measure{grid-area:feedback;font-size:14px;line-height:1.65;color:var(--hot);scroll-margin-block:18px}
+.roommate-template-ar-reader .rt-ar-feedback-measure{display:grid;visibility:hidden;pointer-events:none}
+.roommate-template-ar-reader .rt-ar-feedback-measure>span{grid-area:1/1}
+.roommate-template-ar-reader .rt-ar-feedback-measure>span:before{content:attr(data-reserve)}
+.roommate-template-ar-reader .roommate-template-product-actions{align-items:center}
+.roommate-template-ar-reader .roommate-template-trust-chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.roommate-template-ar-reader .roommate-template-trust-chips span{font-size:13px;line-height:1.65;padding:7px 12px;border:1px solid #cfe4d7;border-radius:10px;background:#fff8;color:var(--sub)}
+.roommate-template-ar-reader .lt-pageMeta{font-size:13px;line-height:1.7;color:var(--sub);margin:28px var(--side) 0;padding-bottom:40px}
+.roommate-template-ar-reader .roommate-template-iphone-handoff{margin-inline:var(--side);max-width:900px;padding:29px;background:#f0f9f3}
+.roommate-template-ar-reader .roommate-template-iphone-handoff h2{font-size:28px;line-height:1.25;letter-spacing:-.035em;margin-bottom:18px}
+.roommate-template-ar-reader .iphone-handoff__benefit{font-size:17px;line-height:1.65;color:var(--sub);margin-bottom:18px}
+.roommate-template-ar-reader .iphone-handoff__clarification{font-size:14px;line-height:1.65;margin-top:14px;color:var(--sub)}
+.roommate-template-ar-reader .roommate-template-iphone-handoff .iphone-handoff__qr{width:180px;height:180px}
+@media(max-width:1100px){.roommate-template-ar-reader .roommate-template-csv{grid-template-columns:1fr 1.4fr}.roommate-template-ar-reader .roommate-template-csv>a{grid-column:2;justify-self:start}.roommate-template-ar-reader .roommate-template-callout-grid{grid-template-columns:1fr;gap:27px}}
+@media(max-width:760px){
+.roommate-template-ar-reader .lt-breadcrumb{font-size:12px;gap:7px}
+.roommate-template-ar-reader .roommate-template-hero{padding-top:12px;gap:27px}
+.roommate-template-ar-reader h1{font-size:clamp(32px,9.3vw,43px);max-width:22ch;line-height:1.12}
+.roommate-template-ar-reader .lt-heroBody{font-size:17px;line-height:1.65}
+.roommate-template-ar-reader .lt-heroSupport{font-size:15px;line-height:1.65;margin-top:14px}
+.roommate-template-ar-reader .roommate-template-hero-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.roommate-template-ar-reader .roommate-template-hero-actions>a{padding:12px 11px;font-size:14px;min-height:68px}
+.roommate-template-ar-reader .roommate-template-hero-visual{padding:7px;border-radius:20px}
+.roommate-template-ar-reader .roommate-template-hero-visual img{border-radius:14px}
+.roommate-template-ar-reader .roommate-template-csv{grid-template-columns:1fr;gap:15px;padding-block:24px}
+.roommate-template-ar-reader .roommate-template-csv>a{grid-column:auto;justify-self:start}
+.roommate-template-ar-reader .roommate-template-copy-button{width:100%;font-size:14px}
+.roommate-template-ar-reader .roommate-template-iphone-handoff{padding:24px}
+.roommate-template-ar-reader .roommate-template-iphone-handoff .iphone-handoff__visible-layout{flex-wrap:wrap}
+.roommate-template-ar-reader .roommate-template-iphone-handoff .iphone-handoff__qr{width:160px;height:160px}
+}
+@container(max-width:38em){
+body.reader-roommate-template.roommate-template-ar-reader .roommate-template-table-scroll{overflow:visible;border:0;border-radius:0}
+body.reader-roommate-template.roommate-template-ar-reader .roommate-template-table-scroll :is(table,tbody){display:block;min-width:0;width:100%}
+body.reader-roommate-template.roommate-template-ar-reader .roommate-template-table-scroll caption{display:block;position:static;width:100%;max-width:100%;padding:0 0 20px;background:transparent;font-size:20px;line-height:1.5;text-align:start}
+body.reader-roommate-template.roommate-template-ar-reader .roommate-template-table-scroll thead{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}
+body.reader-roommate-template.roommate-template-ar-reader .roommate-template-table-scroll thead tr{display:flex;width:max-content;max-width:none}
+body.reader-roommate-template.roommate-template-ar-reader .roommate-template-table-scroll thead th{flex:none;width:auto;max-width:none;white-space:nowrap}
+body.reader-roommate-template.roommate-template-ar-reader .roommate-template-table-scroll tbody tr{display:block;width:100%;padding:9px 23px 20px;border:1px solid #d5e7dc;border-radius:23px;background:#f5fbf7;margin-bottom:20px}
+body.reader-roommate-template.roommate-template-ar-reader .roommate-template-table-scroll tbody :is(th,td){display:block;position:static;box-shadow:none;width:100%;max-width:100%;border:0;border-bottom:1px solid var(--line);padding:16px 0;background:transparent!important;font-size:17px;line-height:1.7}
+body.reader-roommate-template.roommate-template-ar-reader .roommate-template-table-scroll tbody tr>:last-child{border-bottom:0;padding-bottom:0}
+body.reader-roommate-template.roommate-template-ar-reader .roommate-template-table-scroll tbody th{font:730 22px/1.5 var(--display);letter-spacing:-.025em;color:var(--ink)}
+body.reader-roommate-template.roommate-template-ar-reader .roommate-template-table-scroll tbody :is(th,td):before{content:attr(data-label) / "";display:block;font:700 13px/1.6 var(--display);letter-spacing:0;color:var(--green);margin-bottom:6px}
+}
+
+.roommate-template-ar-reader h1>span{text-wrap:wrap}
+@media(max-width:760px){.roommate-template-ar-reader .lt-eyebrow{margin-bottom:12px}}
+@container(max-width:38em){
+body.reader-roommate-template.roommate-template-ar-reader #rt-ar-table-1 tbody tr:last-child{background:#e9f7ef;border-color:#b6d9c5}
+body.reader-roommate-template.roommate-template-ar-reader #rt-ar-table-1 tbody tr:last-child>:is(th,td){border-top:0}
+body.reader-roommate-template.roommate-template-ar-reader #rt-ar-table-1 tbody tr:last-child td:nth-child(3){font-weight:750;color:var(--green)}
+}
+@media(max-width:340px){
+.roommate-template-ar-reader .lt-breadcrumb{margin-bottom:10px}
+.roommate-template-ar-reader .roommate-template-hero{padding-top:0}
+.roommate-template-ar-reader .lt-eyebrow{margin-bottom:7px}
+.roommate-template-ar-reader .lt-heroBody{margin-top:8px;line-height:1.53}
+.roommate-template-ar-reader .roommate-template-hero-actions{margin-top:9px}
+}
+
+html:has([data-reader-workbook-feedback].rt-es-feedback-visible){scroll-behavior:auto}
+.roommate-template-ar-reader .lt-pageMeta time{white-space:normal;overflow-wrap:normal}
+
+
+/* The original controller replaces button.textContent. Its sibling measure
+   keeps the initial label's real dimensions while the shorter Arabic busy/success text is shorter. */
+.roommate-template-ar-reader .roommate-template-copy-button{justify-self:stretch;width:100%;align-self:stretch}
+.roommate-template-ar-reader .rt-ar-button-measure{grid-area:button;display:flex;align-items:center;justify-content:center;width:100%;max-width:100%;min-height:68px;padding:13px 22px;border:1px solid transparent;font:700 14px/1.4 var(--display);text-align:center;visibility:hidden;pointer-events:none;white-space:normal}
+.roommate-template-ar-reader .rt-ar-button-measure:before{content:attr(data-reserve)}
+
+/* The standalone handoff shares the content row. Its later global stylesheet
+   has a margin shorthand, so this local selector deliberately wins the cascade. */
+body.reader-page.roommate-template-ar-reader .roommate-template-iphone-handoff[data-iphone-handoff-mode="visible"]{width:calc(100% - var(--side) - var(--side));max-width:none;margin:44px var(--side) 48px;padding:29px;border-radius:26px;background:#f0f9f3;box-shadow:none}
+body.reader-page.roommate-template-ar-reader .roommate-template-iphone-handoff h2{font-size:28px;line-height:1.3;letter-spacing:-.035em}
+@media(max-width:760px){body.reader-page.roommate-template-ar-reader .roommate-template-iphone-handoff[data-iphone-handoff-mode="visible"]{padding:24px}}
+/* Keep each decorative breadcrumb slash with the following item, including
+   at enlarged text. Source links and their accessible names stay unchanged. */
+.roommate-template-ar-reader .lt-breadcrumb>[aria-hidden="true"]{display:none}
+.roommate-template-ar-reader .lt-breadcrumb>a~a:before,.roommate-template-ar-reader .lt-breadcrumb>span:not([aria-hidden]):before{content:"/" / "";display:inline;margin-inline-end:7px;color:var(--sub);font-weight:470}
+
+.roommate-template-ar-reader :is(h1,h2,h3,summary){hyphens:auto;-webkit-hyphens:auto;hyphenate-limit-chars:7 3 3;-webkit-hyphenate-limit-before:3;-webkit-hyphenate-limit-after:3;overflow-wrap:anywhere}
+.roommate-template-ar-reader .roommate-template-hero-actions>a{hyphens:auto;-webkit-hyphens:auto}
+
+/* Arabic is a connected script: native local font, logical offsets, no tracking. */
+body.roommate-template-ar-reader{font-family:var(--display);letter-spacing:normal;line-height:1.9}
+body.roommate-template-ar-reader :is(h1,h2,h3,h4,p,li,span,a,button,summary,caption,th,td){font-family:var(--display);letter-spacing:normal;word-spacing:normal}
+body.roommate-template-ar-reader :is(h1,h2,h3,summary){hyphens:manual;-webkit-hyphens:manual;line-height:1.6;text-wrap:balance}
+body.roommate-template-ar-reader h1{font-size:clamp(32px,3.4vw,49px);max-width:none;line-height:1.5}
+body.roommate-template-ar-reader h1 em{color:var(--green)}
+body.roommate-template-ar-reader #main{container:roommate-ar-main / inline-size}
+body.roommate-template-ar-reader .read-progress{transform-origin:right center}
+body.roommate-template-ar-reader .roommate-template-hero{direction:rtl;align-items:center}
+body.roommate-template-ar-reader .roommate-template-hero-visual{transform:none}
+body.roommate-template-ar-reader .roommate-template-hero-visual img{transform:none;filter:none}
+body.roommate-template-ar-reader .lt-heroBody{line-height:1.9}
+body.roommate-template-ar-reader .lt-heroSupport{line-height:1.85}
+body.roommate-template-ar-reader .roommate-template-hero-actions{margin-top:21px}
+body.roommate-template-ar-reader .roommate-template-cta-label{font:inherit}
+body.roommate-template-ar-reader .roommate-template-hero-actions>a{display:inline-flex;gap:0}
+body.roommate-template-ar-reader .roommate-template-check-list{padding:0}
+body.roommate-template-ar-reader .roommate-template-check-list li{padding-inline-start:27px;padding-inline-end:0}
+body.roommate-template-ar-reader .roommate-template-check-list li:before{left:auto;inset-inline-start:1px}
+body.roommate-template-ar-reader .roommate-template-section>p{line-height:1.95}
+body.roommate-template-ar-reader .roommate-template-section :is(h2,h3){max-width:none;line-height:1.6}
+body.roommate-template-ar-reader .roommate-template-section h2{font-size:clamp(29px,3vw,39px)}
+body.roommate-template-ar-reader .roommate-template-section h3{font-size:25px}
+body.roommate-template-ar-reader .roommate-template-section :is(p,li){overflow-wrap:anywhere}
+body.roommate-template-ar-reader .roommate-template-section bdi{white-space:nowrap;font:inherit;unicode-bidi:isolate}
+body.roommate-template-ar-reader .roommate-template-boundary,body.roommate-template-ar-reader .roommate-template-tip{border-left:0;border-inline-start:2px solid #a4cdb5;padding:4px 21px 4px 0}
+body.roommate-template-ar-reader .roommate-template-table-scroll{min-width:0;max-width:100%}
+body.roommate-template-ar-reader .roommate-template-table-scroll :is(th,td,caption){text-align:start;letter-spacing:normal;hyphens:manual;line-height:1.9}
+body.roommate-template-ar-reader .roommate-template-table-scroll caption{font-family:var(--display);line-height:1.8}
+body.roommate-template-ar-reader .rt-ar-math{margin-block:30px;padding:26px 29px;border:1px solid #cae5d5;border-radius:24px;background:#edf9f2;font-size:22px!important;line-height:1.95;color:var(--hot)!important}
+body.roommate-template-ar-reader .rt-ar-payment{display:inline-block;position:relative;isolation:isolate;font:inherit;font-weight:750;white-space:nowrap}
+body.roommate-template-ar-reader .rt-ar-payment:after{content:"";position:absolute;inset-inline:0;bottom:1px;height:5px;background:#9fd0b2;border-radius:3px;z-index:-1;transform-origin:right center}
+@keyframes rt-ar-paid{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@media(prefers-reduced-motion:no-preference){body.reader-ready.roommate-template-ar-reader .rt-ar-payment:after{animation:rt-ar-paid .7s ease-out both}body.reader-ready.roommate-template-ar-reader .rt-ar-payment.motion-paused:after{animation-play-state:paused}}
+@media(prefers-reduced-motion:reduce),print{body.roommate-template-ar-reader .rt-ar-payment:after{animation:none}}
+body.roommate-template-ar-reader .roommate-template-copy-status,body.roommate-template-ar-reader .rt-ar-feedback-measure{font:400 15px/1.9 var(--display);overflow-wrap:anywhere;scroll-margin-block:18px}
+body.roommate-template-ar-reader .rt-ar-button-measure{font:700 15px/1.9 var(--display)}
+body.roommate-template-ar-reader .roommate-template-copy-button{font:700 15px/1.9 var(--display)}
+body.roommate-template-ar-reader .roommate-template-faq-list summary{display:block;direction:rtl;position:relative;padding-inline-end:32px;font:700 22px/1.85 var(--display);text-wrap:pretty}
+body.roommate-template-ar-reader .roommate-template-faq-list summary bdi{white-space:nowrap;font:inherit}
+body.roommate-template-ar-reader .roommate-template-faq-list summary:after{position:absolute;inset-inline-end:4px;inset-block-start:.75em;margin:0}
+body.roommate-template-ar-reader .roommate-template-faq-list details p{font-size:18px;line-height:1.95}
+body.roommate-template-ar-reader .roommate-template-iphone-handoff h2{font-size:29px;line-height:1.7;letter-spacing:normal}
+body.roommate-template-ar-reader .iphone-handoff__benefit{line-height:1.9}
+body.roommate-template-ar-reader .lt-pageMeta{font-family:var(--display);line-height:1.9}
+@container roommate-ar-main (max-width:60em){body.roommate-template-ar-reader .roommate-template-hero{grid-template-columns:minmax(0,1fr)}}
+@container(max-width:38em){body.reader-roommate-template.roommate-template-ar-reader .roommate-template-table-scroll thead th{padding:0;width:auto;max-width:none}body.reader-roommate-template.roommate-template-ar-reader .roommate-template-table-scroll tbody th{font-family:var(--display);letter-spacing:normal;line-height:1.8}}
+@container roommate-ar-main (max-width:17em){body.roommate-template-ar-reader .roommate-template-faq-list summary bdi{white-space:normal;overflow-wrap:normal}}
+@media(max-width:760px){
+ body.roommate-template-ar-reader .roommate-template-hero{padding-block:15px 36px}
+ body.roommate-template-ar-reader h1{font-size:clamp(27px,7.6vw,35px);line-height:1.5}
+ body.roommate-template-ar-reader .lt-eyebrow{font-size:12px;line-height:1.8;margin-bottom:12px}
+ body.roommate-template-ar-reader .lt-heroBody{font-size:16px;line-height:1.85;margin-top:13px}
+ body.roommate-template-ar-reader .roommate-template-hero-actions{margin-top:18px}
+ body.roommate-template-ar-reader .roommate-template-hero-actions>a{font-size:14px;line-height:1.8;min-height:64px;padding:11px 8px}
+ body.roommate-template-ar-reader .lt-heroSupport{font-size:14px;line-height:1.85;margin-top:16px}
+ body.roommate-template-ar-reader .roommate-template-trust{font-size:13px;line-height:1.85}
+ body.roommate-template-ar-reader .roommate-template-section{padding-block:44px}
+ body.roommate-template-ar-reader .rt-ar-math{font-size:20px!important;padding:22px}
+}
+
+body.roommate-template-ar-reader :is(.lt-eyebrow,.lt-sectionEyebrow,.roommate-template-kicker){text-transform:none;letter-spacing:normal}
+@media(min-width:761px) and (max-width:1100px){
+ body.roommate-template-ar-reader .roommate-template-hero-actions,
+ body.roommate-template-ar-reader .roommate-template-final .lt-ctaRow{display:flex;flex-direction:row;flex-wrap:wrap;justify-content:flex-start;align-items:stretch;gap:12px;width:100%;max-width:100%}
+ body.roommate-template-ar-reader .roommate-template-hero-actions>a,
+ body.roommate-template-ar-reader .roommate-template-final .lt-ctaRow>a{flex:0 1 auto;width:auto;max-width:100%;padding-inline:22px}
+ body.roommate-template-ar-reader .roommate-template-hero-actions>a,
+ body.roommate-template-ar-reader .roommate-template-final :is(.lt-primaryCta,.roommate-template-secondaryCta){min-inline-size:min(11em,100%)}
+}
+
+/* Product names may wrap at their authored space in both mixed questions and answers. */
+@container roommate-ar-main (max-width:17em){body.roommate-template-ar-reader .roommate-template-faq-list bdi[dir=ltr]{white-space:normal;overflow-wrap:normal;word-break:normal;direction:ltr;unicode-bidi:isolate}}
+
+@container roommate-ar-main (max-width:17em){body.roommate-template-ar-reader .roommate-template-download-card h3 bdi[dir=ltr]{white-space:normal;overflow-wrap:normal;word-break:normal;direction:ltr;unicode-bidi:isolate}}
+
+/* The visible QR handoff inherits a global LTR alignment. Keep its RTL copy
+   together on the right, and the unchanged code on the left. */
+body.roommate-template-ar-reader .roommate-template-iphone-handoff[data-iphone-handoff-mode="visible"] .iphone-handoff__visible-layout{display:grid;grid-template-columns:minmax(0,1fr) 180px;gap:clamp(24px,4vw,48px);align-items:start;direction:rtl}
+body.roommate-template-ar-reader .roommate-template-iphone-handoff[data-iphone-handoff-mode="visible"] .iphone-handoff__visible-copy{display:flex;flex-direction:column;align-items:stretch;text-align:start;direction:rtl;min-width:0}
+body.roommate-template-ar-reader .roommate-template-iphone-handoff[data-iphone-handoff-mode="visible"] .iphone-handoff__visible-copy>*{text-align:start;direction:rtl;margin-inline:0;max-width:none}
+body.roommate-template-ar-reader .roommate-template-iphone-handoff[data-iphone-handoff-mode="visible"] .iphone-handoff__fallback{align-self:flex-start;justify-content:flex-start;width:auto;max-width:100%;white-space:normal}
+body.roommate-template-ar-reader .roommate-template-iphone-handoff[data-iphone-handoff-mode="visible"] .iphone-handoff__qr{width:180px;height:180px;justify-self:end;align-self:start}
+body.roommate-template-ar-reader .roommate-template-iphone-handoff[data-iphone-handoff-mode="visible"] .iphone-handoff__visible-layout:has(.iphone-handoff__qr[hidden]){grid-template-columns:minmax(0,1fr)}
