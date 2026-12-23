@@ -10,7 +10,7 @@ export const owedEsReaderReview=Object.freeze({
   "styles": {
     "styles/reader-locales.css": "a95aa63dfd6bc3a855050f226839ac8916a657a784a4e63cf54397170855f5f7",
     "styles/reader-locale-start.css": "1967a5eac78c8c2413108a71a6ad52937a9f9c122c9d38f01ac3dff4609f7e30",
-    "styles/reader-owed-es.css": "54373e7574db0eabcef6a16f65a0579f261c7153c6a149ebd6b4edf6ee54e36d"
+    "styles/reader-owed-es.css": "53dcac890aacc56bb320f7c8855a08b74d714611d9c377d883f82eb799fb0ed1"
   },
   "controllers": {
     "scripts/sales.js": "00965c91d934c981e1c5574d5c9b6f29156ae52103a132a52cd079c7a15ebc86",

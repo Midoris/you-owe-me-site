@@ -122,3 +122,10 @@
 .money-owed-solution-page.locale-page .money-owed-es-example dd{margin-inline-start:auto;max-width:100%}
 .money-owed-solution-page.locale-page .lt-pageMeta time{white-space:normal}
 .money-owed-solution-page.locale-page .lt-relatedCard>h3{width:100%;max-width:100%;hyphens:auto}
+
+/* Shared ES/DE breadcrumb: enlarged text keeps each source destination together. */
+.money-owed-solution-page.locale-page .lt-breadcrumb{container-type:inline-size;container-name:owed-breadcrumb}
+@container owed-breadcrumb (width < 14em){
+ .money-owed-solution-page.locale-page .lt-breadcrumb>[aria-hidden="true"]{display:none}
+ .money-owed-solution-page.locale-page .lt-breadcrumb>:not([aria-hidden="true"]){flex-basis:100%;max-inline-size:100%}
+}
