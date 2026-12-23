@@ -629,7 +629,7 @@
 
   function resetCopyState() {
     window.clearTimeout(copyState.timer);
-    if (els.copyButton && copyState.label!==undefined) els.copyButton.textContent = copyState.label;
+    if (els.copyButton && copyState.label!==undefined && els.copyButton.textContent !== copyState.label) els.copyButton.textContent = copyState.label;
     if (els.copyStatus) els.copyStatus.textContent="";
   }
 

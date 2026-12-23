@@ -1,3 +1,4 @@
+import {normalizeReviewedRunningBalanceReaderSource,assertRunningBalanceReaderSemantics,assertRunningBalanceReaderPins,runningBalanceReaderReview,runningBalanceReaderFragments} from '../tests/helpers/reviewed-running-balance-reader.mjs';
 import {normalizeReviewedGroupPaybackOpeningSource} from '../tests/helpers/reviewed-language-copy.mjs';
 import {normalizeReviewedKeepTrackOpeningSource} from '../tests/helpers/reviewed-language-copy.mjs';
 import {normalizeReviewedPaymentPlanOpeningSource} from '../tests/helpers/reviewed-language-copy.mjs';
@@ -7,6 +8,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync,existsSync} from 'node:fs';
 import {execFileSync} from 'node:child_process';
+import {createHash} from 'node:crypto';
 import {parseStaticPage} from '../tests/helpers/static-dom.mjs';
 import {contentRegistry} from '../content/content-registry.mjs';
 import {renderBestNextStep} from './best-next-step-component.mjs';
@@ -15,15 +17,18 @@ const read=f=>{const source=readFileSync(new URL('../'+f,import.meta.url),'utf8'
 const scripts=h=>[...h.matchAll(/<script\b[^>]*\bsrc="[^"]+"[^>]*><\/script>/g)].map(m=>m[0]);
 const text=n=>n.textContent.replace(/\s+/g,' ').trim();
 test('running calculator full head retains search identity with exact zoom Dec1 stylesheet and noJS stock integration',()=>{
+ const current=normalizeReviewedRunningBalanceReaderSource(read(file),file),after=parseStaticPage(current);
  for(const selector of ['title','h1'])assert.equal(after.querySelector(selector).textContent,before.querySelector(selector).textContent);
  const head=h=>h.match(/<head>[\s\S]*?<\/head>/)[0];let expected=head(previous).replace(', user-scalable=no','').replace('"dateModified": "2026-10-18"','"dateModified": "2026-12-01"').replace('../../styles/running-balance-calculator.css"','../../styles/running-balance-calculator.css?v=editorial20261201-18"');const language='    <link rel="stylesheet" href="/styles/app-language-support.css" />';expected=expected.replace(language,language+'\n    <link rel="stylesheet" href="/styles/iphone-handoff.css?v=iphone-handoff-phase-d-20260914-1" />\n    <noscript><style>html.running-calc-editorial-document[lang="en"] body.running-balance-page :is(.rb-editorial-workspace, .rb-exampleCta, button[data-action]) { display: none !important; }</style></noscript>');assert.equal(head(current),expected);assert.equal(after.querySelector('html').getAttribute('lang'),'en');assert.ok(after.querySelector('html').className.split(/\s+/).includes('running-calc-editorial-document'));assert.equal(after.querySelectorAll('link[hreflang]').length,0);
 });
 test('all80 old anchor attrs and24IDs remain; only old Store pairing and sameURL fallback are added',()=>{
+ const current=normalizeReviewedRunningBalanceReaderSource(read(file),file),after=parseStaticPage(current);
  const was=before.querySelectorAll('a[href]'),now=after.querySelectorAll('a[href]');assert.equal(was.length,80);assert.equal(now.length,81);const selector='[data-track-location="running_balance_result_app_store_cta"]',oldBadge=before.querySelector(selector),badge=after.querySelector(selector),a=attrs(badge);assert.equal(a.id,'running-calculator-primary-download');assert.equal(a['data-iphone-handoff-replaceable'],'');delete a.id;delete a['data-iphone-handoff-replaceable'];assert.deepEqual(a,attrs(oldBadge));const key=n=>JSON.stringify(Object.fromEntries(Object.entries(attrs(n)).sort())),remaining=now.filter(n=>n!==badge).map(key);
  for(const node of was.filter(n=>n!==oldBadge)){const value=key(node),index=remaining.indexOf(value);assert.notEqual(index,-1,value);remaining.splice(index,1);}assert.equal(remaining.length,1);assert.equal(remaining[0],key(after.querySelector('.iphone-handoff__fallback')));assert.equal(after.querySelector('.iphone-handoff__fallback').getAttribute('href'),oldBadge.getAttribute('href'));
  assert.equal(before.querySelectorAll('[id]').length,24);for(const node of before.querySelectorAll('[id]'))assert.ok(after.querySelector('[id="'+node.id+'"]'),node.id);const ids=after.querySelectorAll('[id]').map(n=>n.id);assert.equal(ids.length,new Set(ids).size);
 });
 test('all17 authored controls keep exact jobs except the agreed opening money raw-text input',()=>{
+ const current=normalizeReviewedRunningBalanceReaderSource(read(file),file),after=parseStaticPage(current);
  const controls=d=>d.querySelectorAll('input,select,textarea,button,form'),was=controls(before),now=controls(after);assert.equal(was.length,17);assert.equal(now.length,17);const key=(tag,map)=>JSON.stringify({tag,attrs:Object.fromEntries(Object.entries(map).sort())}),remaining=now.map(n=>key(n.tagName,attrs(n)));
  for(const node of was){const map=attrs(node);if(node.id==='rb-starting-amount'){map.type='text';delete map.min;delete map.step;}const value=key(node.tagName,map),index=remaining.indexOf(value);assert.notEqual(index,-1,value);remaining.splice(index,1);}assert.deepEqual(remaining,[]);assert.deepEqual(after.querySelectorAll('input[name="rb-starting-direction"]').map(attrs),before.querySelectorAll('input[name="rb-starting-direction"]').map(attrs));assert.equal(after.querySelectorAll('[data-action="load-example"]').length,3);assert.equal(after.querySelectorAll('[data-action="load-couple"]').length,1);assert.equal(after.querySelectorAll('[data-action="load-roommate"]').length,1);
 });
@@ -40,6 +45,7 @@ test('static four-row example preserves every event and balance, with only plain
  const example=after.querySelector('.rb-copyExample'),was=before.querySelector('.rb-copyExample');assert.deepEqual(example.querySelectorAll('p,li').map(text),was.querySelectorAll('p,li').map(text));assert.equal(example.closest('.rb-editorial-workspace'),null);assert.ok(example.closest('details'));assert.equal(after.querySelector('#example-result-title').closest('.rb-editorial-workspace'),null);
 });
 test('the original app continuation is always independent with one official badge, matching stock QR and common price context',()=>{
+ const current=normalizeReviewedRunningBalanceReaderSource(read(file),file),after=parseStaticPage(current);
  const app=after.querySelector('[data-app-continuation]'),oldApp=attrs(before.querySelector('[data-app-continuation]'));delete oldApp.hidden;assert.deepEqual(attrs(app),oldApp);assert.equal(app.closest('.rb-editorial-workspace'),null);assert.equal(app.closest('#calculator'),null);assert.equal(app.closest('details'),null);const product=after.querySelector('.rb-editorial-product-copy');assert.doesNotMatch(product.textContent,/in-app purchases/i);assert.match(product.textContent,/separate record/);assert.match(product.textContent,/does not transfer/);assert.match(product.textContent,/Payments happen separately/);assert.equal(product.closest('[data-iphone-handoff]'),null);
  const handoff=after.querySelector('[data-iphone-handoff]');assert.equal(after.querySelectorAll('[data-iphone-handoff]').length,1);assert.equal(handoff.getAttribute('data-cta-location'),'running_balance_calculator_iphone_handoff');assert.equal(handoff.getAttribute('data-iphone-handoff-replaces'),'running-calculator-primary-download');assert.equal(handoff.querySelector('[data-iphone-handoff-qr]').getAttribute('src'),'/images/shared/iphone-handoff/split.png');const stores=after.querySelectorAll('a[href]').filter(n=>n.getAttribute('href').startsWith('https://apps.apple.com'));assert.equal(stores.length,2);for(const node of stores){assert.match(node.getAttribute('href'),/ppid=7f9074ac-4090-4e07-aebe-c5722e76eedc/);assert.match(node.getAttribute('href'),/ct=website_cta/);}assert.equal(after.querySelectorAll('img').filter(n=>n.getAttribute('src').startsWith('https://tools.applemediaservices.com/')).length,1);
 });
@@ -57,4 +63,41 @@ test('two BNS paths retain full context measuredattrs and intended Dec1 metadata
 });
 test('every appended calculator stylesheet selector is English scoped and the entire old prefix is exact',()=>{
  const css=read('styles/running-balance-calculator.css'),prefix=old('styles/running-balance-calculator.css');assert.ok(css.startsWith(prefix));const added=css.slice(prefix.length).replace(/\/\*[\s\S]*?\*\//g,'');const rules=[...added.matchAll(/([^{}]+)\{([^{}]*)\}/g)];assert.ok(rules.length>0);const split=value=>{const result=[];let depth=0,start=0;for(let i=0;i<value.length;i++){if(value[i]==='('||value[i]==='[')depth++;if(value[i]===')'||value[i]===']')depth--;if(value[i]===','&&depth===0){result.push(value.slice(start,i));start=i+1;}}result.push(value.slice(start));return result;};for(const rule of rules)for(const selector of split(rule[1]))assert.ok(selector.trim().startsWith('html.running-calc-editorial-document[lang="en"]'),selector);
+});
+
+// These inspect active source directly. No historical normalizer is used here.
+test('041 active DOM independently preserves SEO, content, controls, original controller, diagrams and accessible live regions',()=>{
+ const r=runningBalanceReaderReview,raw=f=>readFileSync(new URL('../'+f,import.meta.url),'utf8');assertRunningBalanceReaderSemantics(raw(r.file),execFileSync('git',['show','9f9ffa29:'+r.file],{encoding:'utf8'}),raw(r.controllerFile),execFileSync('git',['show','9f9ffa29:'+r.controllerFile],{encoding:'utf8'}));
+});
+test('041 exact review pins and unique inverse remain bounded to this page only',()=>{
+ const r=runningBalanceReaderReview,raw=f=>readFileSync(new URL('../'+f,import.meta.url),'utf8'),actual=raw(r.file),base=execFileSync('git',['show','9f9ffa29:'+r.file],{encoding:'utf8'});assertRunningBalanceReaderPins(actual,base,raw(r.cssFile),raw(r.controllerFile));assert.equal(normalizeReviewedRunningBalanceReaderSource(actual,'different/index.html'),actual);assert.ok(Buffer.isBuffer(normalizeReviewedRunningBalanceReaderSource(Buffer.from(actual),r.file)));assert.equal(normalizeReviewedRunningBalanceReaderSource(base,r.file),base);
+});
+test('041 independent semantic mutations and unknown partial duplicate review fragments cannot be absorbed',()=>{
+ const r=runningBalanceReaderReview,raw=f=>readFileSync(new URL('../'+f,import.meta.url),'utf8'),actual=raw(r.file),base=execFileSync('git',['show','9f9ffa29:'+r.file],{encoding:'utf8'}),controller=raw(r.controllerFile),oldController=execFileSync('git',['show','9f9ffa29:'+r.controllerFile],{encoding:'utf8'}),css=raw(r.cssFile);
+ const mutations=[
+  ['Running Balance Calculator for Money Between Two People | You Owe Me','Changed title'],
+  ['href="https://you-owe-me.com/tools/running-balance-calculator/"','href="https://you-owe-me.com/wrong/"'],
+  ['name="robots" content="index, follow"','name="robots" content="noindex"'],
+  ['data-result-text role="status" aria-live="polite"','data-result-text role="status" aria-live="off"'],
+  ['/images/shared/iphone-handoff/split.png','/images/shared/iphone-handoff/home.png'],
+  ['ppid=7f9074ac-4090-4e07-aebe-c5722e76eedc','ppid=00000000-0000-0000-0000-000000000000'],
+  ['data-action="load-couple"','data-action="load-roommate"'],
+  ['Add shared expenses and actual repayments to see who owes whom now.','Changed authored lead.'],
+  ['<td>Alex owes $8</td>','<td>Alex owes $9</td>'],
+  ['cx="24" cy="34"','cx="24" cy="35"'],
+  ['<text x="24" y="15">$21</text>','<text x="24" y="15">$22</text>'],
+  ['viewBox="0 0 360 142"','viewBox="0 0 360 180"'],
+  ['class="rb-example-curve motion-paused" data-motion','class="rb-example-curve motion-paused"'],
+  ['class="rb-timelineTable" role="table"','class="rb-timelineTable" role="presentation"'],
+  ['Without JavaScript, read the worked $8 example below.','Without JavaScript.'],
+  ['class="rb-exampleTable"','class="rb-exampleTable" aria-hidden="true"']
+ ];for(const[from,to]of mutations){assert.ok(actual.includes(from),from);const bad=actual.replace(from,to);assert.notEqual(bad,actual);assert.throws(()=>assertRunningBalanceReaderSemantics(bad,base,controller,oldController),from);assert.equal(normalizeReviewedRunningBalanceReaderSource(bad,r.file),bad)}
+ for(const[now]of runningBalanceReaderFragments)for(const bad of[actual.replace(now,now.replace(/\w/,'Z')),actual.replace(now,now.slice(1)),actual.replace(now,now+now)]){assert.equal(normalizeReviewedRunningBalanceReaderSource(bad,r.file),bad);assert.throws(()=>assertRunningBalanceReaderPins(bad,base,css,controller))}
+ assert.throws(()=>assertRunningBalanceReaderSemantics(actual,base,controller+' ',oldController));assert.throws(()=>assertRunningBalanceReaderPins(actual,base,css+' ',controller));
+});
+test('041 copy reset guard changes exactly one original assignment and rejects negative mutations',()=>{
+ const r=runningBalanceReaderReview,raw=f=>readFileSync(new URL('../'+f,import.meta.url),'utf8'),controller=raw(r.controllerFile),original=execFileSync('git',['show','9f9ffa29:'+r.controllerFile],{encoding:'utf8'}),actual=raw(r.file),base=execFileSync('git',['show','9f9ffa29:'+r.file],{encoding:'utf8'}),oldGuard='if (els.copyButton && copyState.label!==undefined) els.copyButton.textContent = copyState.label;',newGuard='if (els.copyButton && copyState.label!==undefined && els.copyButton.textContent !== copyState.label) els.copyButton.textContent = copyState.label;';
+ assert.equal(createHash('sha256').update(original).digest('hex'),r.originalController);assert.equal(original.split(oldGuard).length,2);assert.equal(controller.split(newGuard).length,2);assert.equal(controller.replace(newGuard,oldGuard),original);assertRunningBalanceReaderSemantics(actual,base,controller,original);
+ for(const bad of [controller.replace(newGuard,oldGuard),controller.replace('els.copyButton.textContent !== copyState.label','els.copyButton.textContent === copyState.label'),controller.replace(newGuard,newGuard+'\n'+newGuard),controller.replace('2800','2801')])assert.throws(()=>assertRunningBalanceReaderSemantics(actual,base,bad,original));
+ assert.equal(scripts(actual).filter(n=>n.includes('running-balance-calculator.js')).length,1);assert.match(actual,/running-balance-calculator\.js\?v=running20261223-1/);
 });
