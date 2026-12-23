@@ -162,39 +162,28 @@
     }
     </script>
 
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="stylesheet" href="/assets/css/fontawesome-all.min.css" />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Merriweather:300,700,300italic,700italic%7CSource+Sans+Pro:900&amp;display=swap" />
-    <link rel="stylesheet" href="../../assets/css/main.css" />
-    <noscript><link rel="stylesheet" href="../../assets/css/noscript.css" /></noscript>
-    <link rel="stylesheet" href="../../styles/site-nav.css" />
-    <link rel="stylesheet" href="../../styles/solutions.css" />
-    <link rel="stylesheet" href="../../styles/solution-detail.css" />
-    <link rel="stylesheet" href="../../styles/compare.css" />
-    <link rel="stylesheet" href="../../styles/best-next-step.css" />
+    <link rel="stylesheet" href="/styles/reader.css" />
+    <link rel="stylesheet" href="/styles/reader-compare.css" />
+    <link rel="stylesheet" href="/styles/reader-spreadsheet.css" />
     <link rel="stylesheet" href="/styles/app-language-support.css" />
   </head>
 
-  <body class="is-preload solutions-page solution-detail-page compare-page compare-detail-page site-nav-page">
+  <body class="reader-page reader-comparison reader-spreadsheet is-preload solutions-page solution-detail-page compare-page compare-detail-page site-nav-page">
     <div id="wrapper" class="fade-in">
       <header id="header">
         <a href="/" class="logo">You Owe Me</a>
       </header>
 
-      <nav id="nav">
-        <ul class="links">
-          <li><a href="/">You Owe Me</a></li>
+      <nav id="nav"><a href="/" class="identity"><img width="36" height="36" alt="" src="/images/shared/brand/icon_3_0.png">You Owe Me</a><ul class="links" id="navigation">
           <li><a href="/solutions/">Solutions</a></li>
           <li><a href="/features/">Features</a></li>
           <li><a href="/reviews/">Reviews</a></li>
           <li><a href="/tools/">Tools</a></li>
           <li class="active"><a href="/compare/">Compare</a></li>
           <li><a href="/blog/">Blog</a></li>
-        </ul>
-      </nav>
+        </ul><div class="navend"><a class="get" href="https://apps.apple.com/us/app/loan-tracker-you-owe-me/id1147058670?ppid=0ad25f49-9026-4d8b-99ea-9581a98702db&amp;pt=117888502&amp;ct=website_cta&amp;mt=8" data-cta-location="navigation">Get the app <svg class="sym" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a><button class="menu" type="button" aria-controls="navigation" aria-label="Open menu" aria-expanded="false"><svg class="sym menu" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24"><path d="M3 8h18M3 16h18"/></svg><svg class="sym close" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button></div></nav><div class="read-progress" aria-hidden="true"></div>
 
-      <div id="main">
+      <div id="main" role="main">
         <article class="post featured">
           <nav class="lt-breadcrumb" aria-label="Breadcrumb">
             <a href="../../">Home</a>
@@ -204,26 +193,42 @@
             <span aria-current="page">Spreadsheet vs App for Tracking Money Owed</span>
           </nav>
 
-          <section class="lt-detailHero">
-            <div class="compare-hero-grid">
+          <section class="lt-detailHero rc-hero">
+            <div class="compare-hero-grid rc-hero-grid ss-hero-grid">
               <div class="compare-hero-copy">
                 <p class="lt-eyebrow">Comparison guide</p>
                 <header class="major">
-                  <h1>How to Track Who Owes You Money Without Spreadsheets</h1>
+                  <h1>How to Track Who Owes You Money <span class="rc-heading-accent">Without Spreadsheets</span></h1>
                 </header>
                 <p>A spreadsheet can calculate a balance. The harder question is whether you will still record every real repayment correctly&mdash;especially on a phone&mdash;three months from now. A spreadsheet is a valid choice when you want full control and will maintain it carefully.</p>
+                <div class="lt-ctaRow rc-actions">
+                  <a href="#comparison-table" class="lt-cardCta rc-primary">Compare the options</a>
+                  <a href="/tools/running-balance-calculator/" class="lt-textCta">Try a running balance</a>
+                </div>
+              </div>
+              <div class="ss-ledger-scene rc-scene" aria-hidden="true">
+                <div class="ss-ledger-orbit"></div>
+                <div class="ss-ledger-paper">
+                  <div class="ss-ledger-name">Alex</div>
+                  <div class="ss-ledger-head"><span>Date</span><span>What happened</span><span>Balance after</span></div>
+                  <div class="ss-ledger-row"><span>May 3</span><span>Dinner</span><strong>$42</strong></div>
+                  <div class="ss-ledger-row"><span>May 5</span><span>Partial repayment</span><strong>$22</strong></div>
+                  <div class="ss-ledger-row"><span>May 8</span><span>Groceries</span><strong class="ss-ledger-result" data-motion>$40</strong></div>
+                </div>
+              </div>
+            </div>
+          </section>
+          <section class="rc-section ss-verdict-section">
+            <div class="ss-verdict-grid">
+              <div>
                 <div class="compare-verdict">
                   <h2>Quick verdict</h2>
                   <p>Use a spreadsheet if you will record actual payments promptly, keep formulas correct as the sheet grows, and separate future plans from payment history. Use You Owe Me when entries, real repayments, history, and the current balance need to stay connected without maintaining a custom formula system.</p>
                 </div>
                 <p>If you have not decided what belongs in the record yet, start with <a href="/blog/how-to-keep-track-of-who-owes-you-money/">how to keep track of who owes you money</a> before comparing spreadsheet columns with app tracking.</p>
                 <p>This comparison is for money owed between people. If you are repaying a bank, credit union, vehicle-finance provider, or another formal lender, use the <a href="/solutions/debt-repayment-tracker/">manual Debt Repayment Tracker workflow</a> instead and reconcile it with the lender's current statements.</p>
-                <div class="lt-ctaRow">
-                  <a href="#comparison-table" class="lt-cardCta">Compare the options</a>
-                  <a href="/tools/running-balance-calculator/" class="lt-textCta">Try a running balance</a>
-                </div>
               </div>
-              <figure class="compare-hero-media">
+              <figure class="compare-hero-media ss-original-illustration">
                 <picture>
                   <source
                     srcset="/images/compare/spreadsheet-vs-app-money-owed-hero-800.webp 800w, /images/compare/spreadsheet-vs-app-money-owed-hero-1200.webp 1200w, /images/compare/spreadsheet-vs-app-money-owed-hero-1600.webp 1600w"
@@ -243,39 +248,39 @@
             </div>
           </section>
 
-          <section class="lt-detailSection" id="without-spreadsheets-answer">
+          <section class="lt-detailSection rc-section" id="without-spreadsheets-answer">
             <p class="lt-eyebrow">Direct answer</p>
             <h2>How to track who owes you money without spreadsheets</h2>
             <p>If you want to track who owes you money without spreadsheets, use one running balance per person: record the original amount, every new expense, every repayment, and any reminder or note that changes what is still open.</p>
             <p>The choice is not only whether a spreadsheet can calculate the balance. It is whether every repayment will still be entered correctly after months of updates on a phone, skipped payments, partial payments, changed amounts, and new rows. A spreadsheet remains trustworthy when someone maintains that record carefully; an app reduces the custom maintenance when those changes are common.</p>
           </section>
 
-          <section class="lt-detailSection" id="three-month-maintenance-test">
+          <section class="lt-detailSection rc-section" id="three-month-maintenance-test">
             <p class="lt-eyebrow">Maintenance reliability</p>
             <h2>The three-month maintenance test</h2>
             <p>Before trusting a spreadsheet long term, imagine using it after the initial setup has stopped feeling new. A sheet is a sound choice if you can still answer yes to all six questions.</p>
-            <div class="compare-card-grid">
-              <article class="compare-card">
+            <div class="compare-card-grid rc-card-grid">
+              <article class="compare-card rc-card">
                 <h3>Fast phone entry</h3>
                 <p>Can you record a repayment quickly on your phone when it happens?</p>
               </article>
-              <article class="compare-card">
+              <article class="compare-card rc-card">
                 <h3>Reliable formulas</h3>
                 <p>Will formulas remain correct when you add rows or another month?</p>
               </article>
-              <article class="compare-card">
+              <article class="compare-card rc-card">
                 <h3>Real payment changes</h3>
                 <p>Can it handle skipped, partial, late, or larger-than-expected repayments?</p>
               </article>
-              <article class="compare-card">
+              <article class="compare-card rc-card">
                 <h3>Plan versus history</h3>
                 <p>Can it keep planned payments separate from payments that actually happened?</p>
               </article>
-              <article class="compare-card">
+              <article class="compare-card rc-card">
                 <h3>Recurring carryover</h3>
                 <p>Can it handle recurring charges and carry an open balance into the next period?</p>
               </article>
-              <article class="compare-card">
+              <article class="compare-card rc-card">
                 <h3>Relevant sharing</h3>
                 <p>Can you share only the relevant balance or history without exposing the entire sheet?</p>
               </article>
@@ -283,7 +288,7 @@
             <p class="compare-section-close">If yes, keep the spreadsheet. If several answers depend on remembering a later cleanup, the risk is not the spreadsheet&rsquo;s arithmetic&mdash;it is whether the record will remain complete, current, and trustworthy.</p>
           </section>
 
-          <section class="lt-detailSection">
+          <section class="lt-detailSection rc-section">
             <h2>The short answer</h2>
             <div class="compare-two-column">
               <div class="compare-panel">
@@ -312,49 +317,49 @@
             <p class="compare-section-close">A spreadsheet stores rows. A good money-between-people app should preserve the story: what happened, what changed, what is still open, and what to say next.</p>
           </section>
 
-          <section class="lt-detailSection">
+          <section class="lt-detailSection rc-section">
             <h2>The real question: will the balance keep changing?</h2>
             <p>If the situation is finished after one calculation, use a calculator. If you only need a private note, use a note. If you need a flexible table, use a spreadsheet. But if the same person keeps owing, repaying, adding new costs, or asking what the balance is, you are no longer just tracking numbers. You are maintaining a shared-money history.</p>
 
             <div class="compare-example-grid">
-              <article class="compare-card">
+              <article class="compare-card rc-card">
                 <h3>One simple IOU</h3>
                 <p>You paid $24 for lunch and your friend will repay you tonight. A note or calculator is enough.</p>
               </article>
-              <article class="compare-card">
+              <article class="compare-card rc-card">
                 <h3>Ongoing friend balance</h3>
                 <p>You paid for lunch, they paid for tickets, you covered groceries, and they sent a partial repayment. Now the <a href="/blog/what-is-a-running-balance-between-two-people/">current balance</a> matters more than any single row.</p>
               </article>
-              <article class="compare-card">
+              <article class="compare-card rc-card">
                 <h3>Partial repayment after a shared expense</h3>
                 <p>You paid $90 for tickets. Your friend sent $40, then you later covered a $12 ride. The question is no longer just "who paid for tickets?" It is "what is the current remaining balance after everything?"</p>
               </article>
-              <article class="compare-card">
+              <article class="compare-card rc-card">
                 <h3>Family reimbursements</h3>
                 <p>You pay for pharmacy items, subscriptions, groceries, and online orders for a parent or relative. A spreadsheet can start the record, but reminders and repayment history become important over time.</p>
                 <p>If the record is mainly for an elderly parent &mdash; parent bills, subscriptions, groceries, pharmacy purchases, sibling reimbursements, and monthly reviews &mdash; start with the <a href="/solutions/elderly-parent-expense-tracker/">Elderly Parent Expense Tracker</a>.</p>
               </article>
-              <article class="compare-card">
+              <article class="compare-card rc-card">
                 <h3>Roommate household costs</h3>
                 <p>Rent, utilities, groceries, supplies, and previous balances can make one monthly settle-up hard to reconstruct from chat messages.</p>
               </article>
             </div>
           </section>
 
-          <section class="lt-detailSection">
+          <section class="lt-detailSection rc-section">
             <h2>What about notes and chat history?</h2>
             <p>Notes and chat messages can be enough for tiny favors. They are fast, familiar, and usually fine when the amount is small and repayment happens right away. The problem starts when old messages become the only record of expenses, partial repayments, and what is still open.</p>
             <p>If you are still comparing notes, chat history, payment history, calculators, split apps, spreadsheets, and You Owe Me, start with the broader <a href="/compare/best-way-to-track-ious-between-people/">best way to track IOUs between people</a> guide.</p>
             <div class="compare-feature-grid compare-note-grid">
-              <article class="compare-card">
+              <article class="compare-card rc-card">
                 <h3>Notes</h3>
                 <p>Good for a quick private reminder. Weak when the balance changes or needs to be explained later.</p>
               </article>
-              <article class="compare-card">
+              <article class="compare-card rc-card">
                 <h3>Chat history</h3>
                 <p>Good for context. Weak as a ledger because numbers get buried under normal conversation.</p>
               </article>
-              <article class="compare-card">
+              <article class="compare-card rc-card">
                 <h3>Spreadsheet or app</h3>
                 <p>Better when you need a real balance, not just scattered proof that something happened.</p>
               </article>
@@ -362,84 +367,84 @@
             <p class="compare-section-close">If you already have to search old messages before following up, the system is probably too fragile.</p>
           </section>
 
-          <section class="lt-detailSection" id="comparison-table">
+          <section class="lt-detailSection rc-section" id="comparison-table">
             <h2>Spreadsheet vs app comparison table</h2>
-            <div class="compare-table-wrap">
-              <table class="compare-table compare-table--comparison">
-                <thead>
-                  <tr>
-                    <th scope="col">Question</th>
-                    <th scope="col">Spreadsheet</th>
-                    <th scope="col">You Owe Me</th>
+            <div class="compare-table-wrap rc-table-wrap">
+              <table id="ss-table-options" role="table" class="rc-table rc-table--stack ss-table ss-table-options compare-table compare-table--comparison">
+                <thead role="rowgroup">
+                  <tr role="row">
+                    <th id="ss-t1-c1" role="columnheader" scope="col">Question</th>
+                    <th id="ss-t1-c2" role="columnheader" scope="col">Spreadsheet</th>
+                    <th id="ss-t1-c3" role="columnheader" scope="col">You Owe Me</th>
                   </tr>
                 </thead>
-                <tbody>
-                  <tr>
-                    <td data-label="Question">Setup</td>
-                    <td data-label="Spreadsheet">Very flexible, but you must create the structure yourself.</td>
-                    <td data-label="You Owe Me">Ready for people, entries, repayments, reminders, and running balances.</td>
+                <tbody role="rowgroup">
+                  <tr role="row">
+                    <td id="ss-t1-r1" role="rowheader" headers="ss-t1-c1" data-label="Question">Setup</td>
+                    <td role="cell" headers="ss-t1-c2 ss-t1-r1" data-label="Spreadsheet">Very flexible, but you must create the structure yourself.</td>
+                    <td role="cell" headers="ss-t1-c3 ss-t1-r1" data-label="You Owe Me">Ready for people, entries, repayments, reminders, and running balances.</td>
                   </tr>
-                  <tr>
-                    <td data-label="Question">Best for</td>
-                    <td data-label="Spreadsheet">Manual records, custom formulas, exports, and people who like maintaining tables.</td>
-                    <td data-label="You Owe Me">IOUs, shared expenses, family reimbursements, roommate costs, couple spending, and repayment history between real people.</td>
+                  <tr role="row">
+                    <td id="ss-t1-r2" role="rowheader" headers="ss-t1-c1" data-label="Question">Best for</td>
+                    <td role="cell" headers="ss-t1-c2 ss-t1-r2" data-label="Spreadsheet">Manual records, custom formulas, exports, and people who like maintaining tables.</td>
+                    <td role="cell" headers="ss-t1-c3 ss-t1-r2" data-label="You Owe Me">IOUs, shared expenses, family reimbursements, roommate costs, couple spending, and repayment history between real people.</td>
                   </tr>
-                  <tr>
-                    <td data-label="Question">Current balance</td>
-                    <td data-label="Spreadsheet">Possible with formulas, but easy to break or misread if rows are inconsistent.</td>
-                    <td data-label="You Owe Me">Each entry updates the current balance with that person.</td>
+                  <tr role="row">
+                    <td id="ss-t1-r3" role="rowheader" headers="ss-t1-c1" data-label="Question">Current balance</td>
+                    <td role="cell" headers="ss-t1-c2 ss-t1-r3" data-label="Spreadsheet">Possible with formulas, but easy to break or misread if rows are inconsistent.</td>
+                    <td role="cell" headers="ss-t1-c3 ss-t1-r3" data-label="You Owe Me">Each entry updates the current balance with that person.</td>
                   </tr>
-                  <tr>
-                    <td data-label="Question">Repayments over time</td>
-                    <td data-label="Spreadsheet">Use date filters, formulas, or pivot tables to summarize repayments and balance changes.</td>
-                    <td data-label="You Owe Me"><a href="/features/#stats">Stats</a> brings repayments and changes in amounts owed into ready-made charts, with time-period and group filters.</td>
+                  <tr role="row">
+                    <td id="ss-t1-r4" role="rowheader" headers="ss-t1-c1" data-label="Question">Repayments over time</td>
+                    <td role="cell" headers="ss-t1-c2 ss-t1-r4" data-label="Spreadsheet">Use date filters, formulas, or pivot tables to summarize repayments and balance changes.</td>
+                    <td role="cell" headers="ss-t1-c3 ss-t1-r4" data-label="You Owe Me"><a href="/features/#stats">Stats</a> brings repayments and changes in amounts owed into ready-made charts, with time-period and group filters.</td>
                   </tr>
-                  <tr>
-                    <td data-label="Question">Partial repayments</td>
-                    <td data-label="Spreadsheet">Works if you record every repayment correctly and keep formulas clean.</td>
-                    <td data-label="You Owe Me">Repayments become part of the same history, so the remaining balance stays easier to see.</td>
+                  <tr role="row">
+                    <td id="ss-t1-r5" role="rowheader" headers="ss-t1-c1" data-label="Question">Partial repayments</td>
+                    <td role="cell" headers="ss-t1-c2 ss-t1-r5" data-label="Spreadsheet">Works if you record every repayment correctly and keep formulas clean.</td>
+                    <td role="cell" headers="ss-t1-c3 ss-t1-r5" data-label="You Owe Me">Repayments become part of the same history, so the remaining balance stays easier to see.</td>
                   </tr>
-                  <tr>
-                    <td data-label="Question">An IOU will not be repaid</td>
-                    <td data-label="Spreadsheet">Keep the original rows and record a separate write-off adjustment, with formulas that distinguish it from a repayment.</td>
-                    <td data-label="You Owe Me"><a href="/features/#close-as-unpaid">Close an eligible individual entry as unpaid</a>. The balance updates, the history stays, and no payment is recorded. Reopen the debt if needed.</td>
+                  <tr role="row">
+                    <td id="ss-t1-r6" role="rowheader" headers="ss-t1-c1" data-label="Question">An IOU will not be repaid</td>
+                    <td role="cell" headers="ss-t1-c2 ss-t1-r6" data-label="Spreadsheet">Keep the original rows and record a separate write-off adjustment, with formulas that distinguish it from a repayment.</td>
+                    <td role="cell" headers="ss-t1-c3 ss-t1-r6" data-label="You Owe Me"><a href="/features/#close-as-unpaid">Close an eligible individual entry as unpaid</a>. The balance updates, the history stays, and no payment is recorded. Reopen the debt if needed.</td>
                   </tr>
-                  <tr>
-                    <td data-label="Question">Recurring costs</td>
-                    <td data-label="Spreadsheet">Requires manual rows, copied formulas, or reminders outside the sheet.</td>
-                    <td data-label="You Owe Me">Recurring entries and reminders are built for ongoing balances.</td>
+                  <tr role="row">
+                    <td id="ss-t1-r7" role="rowheader" headers="ss-t1-c1" data-label="Question">Recurring costs</td>
+                    <td role="cell" headers="ss-t1-c2 ss-t1-r7" data-label="Spreadsheet">Requires manual rows, copied formulas, or reminders outside the sheet.</td>
+                    <td role="cell" headers="ss-t1-c3 ss-t1-r7" data-label="You Owe Me">Recurring entries and reminders are built for ongoing balances.</td>
                   </tr>
-                  <tr>
-                    <td data-label="Question">Follow-up messages</td>
-                    <td data-label="Spreadsheet">Gives you the number, but not the wording.</td>
-                    <td data-label="You Owe Me">Money Conversations can help turn the balance and history into a calmer message.</td>
+                  <tr role="row">
+                    <td id="ss-t1-r8" role="rowheader" headers="ss-t1-c1" data-label="Question">Follow-up messages</td>
+                    <td role="cell" headers="ss-t1-c2 ss-t1-r8" data-label="Spreadsheet">Gives you the number, but not the wording.</td>
+                    <td role="cell" headers="ss-t1-c3 ss-t1-r8" data-label="You Owe Me">Money Conversations can help turn the balance and history into a calmer message.</td>
                   </tr>
-                  <tr>
-                    <td data-label="Question">Sharing the record</td>
-                    <td data-label="Spreadsheet">Share the whole sheet or export a copy, which may expose more than needed.</td>
-                    <td data-label="You Owe Me">Live Links and PDF statements can share a clearer balance or selected history when needed. For one standalone payment, a <a href="/tools/repayment-receipt-generator/">repayment receipt</a> may be enough.</td>
+                  <tr role="row">
+                    <td id="ss-t1-r9" role="rowheader" headers="ss-t1-c1" data-label="Question">Sharing the record</td>
+                    <td role="cell" headers="ss-t1-c2 ss-t1-r9" data-label="Spreadsheet">Share the whole sheet or export a copy, which may expose more than needed.</td>
+                    <td role="cell" headers="ss-t1-c3 ss-t1-r9" data-label="You Owe Me">Live Links and PDF statements can share a clearer balance or selected history when needed. For one standalone payment, a <a href="/tools/repayment-receipt-generator/">repayment receipt</a> may be enough.</td>
                   </tr>
-                  <tr>
-                    <td data-label="Question">Mistake risk</td>
-                    <td data-label="Spreadsheet">Formula errors, missing rows, and duplicate entries can be hard to notice.</td>
-                    <td data-label="You Owe Me">The structure is narrower, but better suited to this specific job.</td>
+                  <tr role="row">
+                    <td id="ss-t1-r10" role="rowheader" headers="ss-t1-c1" data-label="Question">Mistake risk</td>
+                    <td role="cell" headers="ss-t1-c2 ss-t1-r10" data-label="Spreadsheet">Formula errors, missing rows, and duplicate entries can be hard to notice.</td>
+                    <td role="cell" headers="ss-t1-c3 ss-t1-r10" data-label="You Owe Me">The structure is narrower, but better suited to this specific job.</td>
                   </tr>
-                  <tr>
-                    <td data-label="Question">Emotional friction</td>
-                    <td data-label="Spreadsheet">Can prove the math, but may still feel cold or awkward to send.</td>
-                    <td data-label="You Owe Me">Designed around clear balances and relationship-safe follow-ups.</td>
+                  <tr role="row">
+                    <td id="ss-t1-r11" role="rowheader" headers="ss-t1-c1" data-label="Question">Emotional friction</td>
+                    <td role="cell" headers="ss-t1-c2 ss-t1-r11" data-label="Spreadsheet">Can prove the math, but may still feel cold or awkward to send.</td>
+                    <td role="cell" headers="ss-t1-c3 ss-t1-r11" data-label="You Owe Me">Designed around clear balances and relationship-safe follow-ups.</td>
                   </tr>
-                  <tr>
-                    <td data-label="Question">When it is not the right fit</td>
-                    <td data-label="Spreadsheet">Not ideal if you will not maintain it consistently.</td>
-                    <td data-label="You Owe Me">Not a replacement for full accounting, tax software, or complex business bookkeeping.</td>
+                  <tr role="row">
+                    <td id="ss-t1-r12" role="rowheader" headers="ss-t1-c1" data-label="Question">When it is not the right fit</td>
+                    <td role="cell" headers="ss-t1-c2 ss-t1-r12" data-label="Spreadsheet">Not ideal if you will not maintain it consistently.</td>
+                    <td role="cell" headers="ss-t1-c3 ss-t1-r12" data-label="You Owe Me">Not a replacement for full accounting, tax software, or complex business bookkeeping.</td>
                   </tr>
                 </tbody>
               </table>
             </div>
           </section>
 
-          <section class="lt-detailSection">
+          <section class="lt-detailSection rc-section">
             <h2>A spreadsheet can be the right choice</h2><p>A spreadsheet remains a good fit when both people need to edit from different devices, or the record depends on custom formulas. An iPhone loan record is useful when one person will keep adding real payments and wants the history, balance and an optional supported future schedule together.</p>
             <div id="loan-history-import"><h3>Bring one loan’s history with you</h3><p>For one personal loan, You Owe Me can review pasted notes, copied tables, CSV, Excel (.xlsx), Word (.docx), or a photo of typed or handwritten records. Check the person, currency, dates, repayments and additional advances before saving. This creates a new loan record; it does not automatically synchronize the spreadsheet or merge into an existing loan. <a href="/tools/personal-loan-payment-tracker/#loan-import-guide">Read the import steps and limits</a>.</p><p>Up to 100 financial records can be reviewed. The standard free app allows 3 people, 30 entries and 2 active loans across existing and imported use; every root, payment and advance consumes an entry. Bonus and paid capacities vary, and plans have a separate allowance. A full preview does not grant extra free capacity. Keep or export your full review if it does not fit.</p></div>
             <p>A spreadsheet is not a bad solution. In many cases, it is the right solution. It gives you control, custom columns, formulas, filters, and exports. If you enjoy maintaining a table and the situation is not emotionally sensitive, a spreadsheet can work very well.</p>
@@ -458,32 +463,32 @@
             <p class="compare-section-close">For formal accounting, taxes, payroll, invoices, or regulated records, use proper accounting software or professional advice. You Owe Me is for everyday money between people, not formal accounting.</p>
           </section>
 
-          <section class="lt-detailSection">
+          <section class="lt-detailSection rc-section">
             <h2>Where spreadsheets start to break down</h2>
             <p>Spreadsheets usually become frustrating when the problem stops being one clean table and becomes an ongoing relationship record.</p>
             <p>Temporary support is another case where a spreadsheet can start simple but become hard to maintain. If a family member or partner covers rent, groceries, or bills and repayment happens in monthly steps, the important part is not only the total - it is the support history, partial repayments, remaining balance, reminders, and updates. For that support-focused workflow, see the <a href="/solutions/temporary-financial-support-tracker/">Temporary Financial Support Tracker</a>.</p>
             <div class="compare-feature-grid">
-              <article class="compare-card">
+              <article class="compare-card rc-card">
                 <h3>Someone sends only part of the money</h3>
                 <p>Now the question is not "what was the original amount?" It is "what is still open after the partial repayment?"</p>
               </article>
-              <article class="compare-card">
+              <article class="compare-card rc-card">
                 <h3>New expenses happen after repayment</h3>
                 <p>A person repays one item, then another shared cost appears. The old balance and new balance start blending together.</p>
               </article>
-              <article class="compare-card">
+              <article class="compare-card rc-card">
                 <h3>You need to follow up without sounding rude</h3>
                 <p>A spreadsheet can show the amount, but it does not help you decide how to phrase the reminder.</p>
               </article>
-              <article class="compare-card">
+              <article class="compare-card rc-card">
                 <h3>The other person asks for context</h3>
                 <p>You need to explain the history, not just the total. That means dates, reasons, repayments, and the current balance.</p>
               </article>
-              <article class="compare-card">
+              <article class="compare-card rc-card">
                 <h3>Recurring costs keep coming back</h3>
                 <p>Subscriptions, rent extras, parent bills, and household costs are easy to forget if the record depends on manual entry every time.</p>
               </article>
-              <article class="compare-card">
+              <article class="compare-card rc-card">
                 <h3>The record lives in too many places</h3>
                 <p>Rows in a spreadsheet, screenshots in chat, bank alerts, notes, and memory all become separate sources of truth.</p>
               </article>
@@ -493,35 +498,35 @@
               <p class="lt-eyebrow">Worked maintenance example</p>
               <h3>Expected $30 payments are not the same as actual repayments</h3>
               <p>A chat records a $120 obligation and an expected repayment rhythm of $30 per month. Bank or payment history later shows one actual $30 repayment, one skipped month, and then an actual $50 repayment. A stale spreadsheet still contains projected $30 rows, or a copied formula treats one of those projections as paid.</p>
-              <div class="compare-table-wrap">
-                <table class="compare-table compare-table--example">
-                  <thead>
-                    <tr>
-                      <th scope="col">Event</th>
-                      <th scope="col">What actually happened</th>
-                      <th scope="col">Trustworthy balance</th>
+              <div class="compare-table-wrap rc-table-wrap">
+                <table id="ss-table-actual" role="table" class="rc-table rc-table--stack ss-table ss-table-actual compare-table compare-table--example">
+                  <thead role="rowgroup">
+                    <tr role="row">
+                      <th id="ss-t2-c1" role="columnheader" scope="col">Event</th>
+                      <th id="ss-t2-c2" role="columnheader" scope="col">What actually happened</th>
+                      <th id="ss-t2-c3" role="columnheader" scope="col">Trustworthy balance</th>
                     </tr>
                   </thead>
-                  <tbody>
-                    <tr>
-                      <td data-label="Event">Opening obligation</td>
-                      <td data-label="What actually happened">$120 became owed.</td>
-                      <td data-label="Trustworthy balance">$120 remains</td>
+                  <tbody role="rowgroup">
+                    <tr role="row">
+                      <td id="ss-t2-r1" role="rowheader" headers="ss-t2-c1" data-label="Event">Opening obligation</td>
+                      <td role="cell" headers="ss-t2-c2 ss-t2-r1" data-label="What actually happened">$120 became owed.</td>
+                      <td role="cell" headers="ss-t2-c3 ss-t2-r1" data-label="Trustworthy balance">$120 remains</td>
                     </tr>
-                    <tr>
-                      <td data-label="Event">First month</td>
-                      <td data-label="What actually happened">An actual $30 repayment arrived.</td>
-                      <td data-label="Trustworthy balance">$90 remains</td>
+                    <tr role="row">
+                      <td id="ss-t2-r2" role="rowheader" headers="ss-t2-c1" data-label="Event">First month</td>
+                      <td role="cell" headers="ss-t2-c2 ss-t2-r2" data-label="What actually happened">An actual $30 repayment arrived.</td>
+                      <td role="cell" headers="ss-t2-c3 ss-t2-r2" data-label="Trustworthy balance">$90 remains</td>
                     </tr>
-                    <tr>
-                      <td data-label="Event">Second month</td>
-                      <td data-label="What actually happened">The expected $30 payment was skipped.</td>
-                      <td data-label="Trustworthy balance">$90 remains</td>
+                    <tr role="row">
+                      <td id="ss-t2-r3" role="rowheader" headers="ss-t2-c1" data-label="Event">Second month</td>
+                      <td role="cell" headers="ss-t2-c2 ss-t2-r3" data-label="What actually happened">The expected $30 payment was skipped.</td>
+                      <td role="cell" headers="ss-t2-c3 ss-t2-r3" data-label="Trustworthy balance">$90 remains</td>
                     </tr>
-                    <tr>
-                      <td data-label="Event">Third month</td>
-                      <td data-label="What actually happened">An actual $50 repayment arrived.</td>
-                      <td data-label="Trustworthy balance">$40 remains</td>
+                    <tr role="row">
+                      <td id="ss-t2-r4" role="rowheader" headers="ss-t2-c1" data-label="Event">Third month</td>
+                      <td role="cell" headers="ss-t2-c2 ss-t2-r4" data-label="What actually happened">An actual $50 repayment arrived.</td>
+                      <td role="cell" headers="ss-t2-c3 ss-t2-r4" data-label="Trustworthy balance">$40 remains</td>
                     </tr>
                   </tbody>
                 </table>
@@ -531,53 +536,53 @@
             </div>
           </section>
 
-          <section class="lt-detailSection">
+          <section class="lt-detailSection rc-section">
             <h2>What a good spreadsheet needs if you use one</h2>
             <p>If you use a spreadsheet, do not only track the original amount. Track every event that changes the balance.</p>
-            <div class="compare-table-wrap">
-              <table class="compare-table compare-table--example">
-                <thead>
-                  <tr>
-                    <th scope="col">Date</th>
-                    <th scope="col">Person</th>
-                    <th scope="col">What happened</th>
-                    <th scope="col">Who paid</th>
-                    <th scope="col">New amount</th>
-                    <th scope="col">Repayment</th>
-                    <th scope="col">Balance after</th>
-                    <th scope="col">Notes</th>
+            <div class="compare-table-wrap rc-table-wrap">
+              <table id="ss-table-ledger" role="table" class="rc-table rc-table--stack ss-table ss-table-ledger compare-table compare-table--example">
+                <thead role="rowgroup">
+                  <tr role="row">
+                    <th id="ss-t3-c1" role="columnheader" scope="col">Date</th>
+                    <th id="ss-t3-c2" role="columnheader" scope="col">Person</th>
+                    <th id="ss-t3-c3" role="columnheader" scope="col">What happened</th>
+                    <th id="ss-t3-c4" role="columnheader" scope="col">Who paid</th>
+                    <th id="ss-t3-c5" role="columnheader" scope="col">New amount</th>
+                    <th id="ss-t3-c6" role="columnheader" scope="col">Repayment</th>
+                    <th id="ss-t3-c7" role="columnheader" scope="col">Balance after</th>
+                    <th id="ss-t3-c8" role="columnheader" scope="col">Notes</th>
                   </tr>
                 </thead>
-                <tbody>
-                  <tr>
-                    <td data-label="Date">May 3</td>
-                    <td data-label="Person">Alex</td>
-                    <td data-label="What happened">Dinner</td>
-                    <td data-label="Who paid">You</td>
-                    <td data-label="New amount">$42</td>
-                    <td data-label="Repayment">&mdash;</td>
-                    <td data-label="Balance after">Alex owes you $42</td>
-                    <td data-label="Notes">Shared meal</td>
+                <tbody role="rowgroup">
+                  <tr role="row">
+                    <td id="ss-t3-r1" role="rowheader" headers="ss-t3-c1" data-label="Date">May 3</td>
+                    <td role="cell" headers="ss-t3-c2 ss-t3-r1" data-label="Person">Alex</td>
+                    <td role="cell" headers="ss-t3-c3 ss-t3-r1" data-label="What happened">Dinner</td>
+                    <td role="cell" headers="ss-t3-c4 ss-t3-r1" data-label="Who paid">You</td>
+                    <td role="cell" headers="ss-t3-c5 ss-t3-r1" data-label="New amount">$42</td>
+                    <td role="cell" headers="ss-t3-c6 ss-t3-r1" data-label="Repayment">&mdash;</td>
+                    <td role="cell" headers="ss-t3-c7 ss-t3-r1" data-label="Balance after">Alex owes you $42</td>
+                    <td role="cell" headers="ss-t3-c8 ss-t3-r1" data-label="Notes">Shared meal</td>
                   </tr>
-                  <tr>
-                    <td data-label="Date">May 5</td>
-                    <td data-label="Person">Alex</td>
-                    <td data-label="What happened">Partial repayment</td>
-                    <td data-label="Who paid">Alex</td>
-                    <td data-label="New amount">&mdash;</td>
-                    <td data-label="Repayment">$20</td>
-                    <td data-label="Balance after">Alex owes you $22</td>
-                    <td data-label="Notes">Sent by bank transfer</td>
+                  <tr role="row">
+                    <td id="ss-t3-r2" role="rowheader" headers="ss-t3-c1" data-label="Date">May 5</td>
+                    <td role="cell" headers="ss-t3-c2 ss-t3-r2" data-label="Person">Alex</td>
+                    <td role="cell" headers="ss-t3-c3 ss-t3-r2" data-label="What happened">Partial repayment</td>
+                    <td role="cell" headers="ss-t3-c4 ss-t3-r2" data-label="Who paid">Alex</td>
+                    <td role="cell" headers="ss-t3-c5 ss-t3-r2" data-label="New amount">&mdash;</td>
+                    <td role="cell" headers="ss-t3-c6 ss-t3-r2" data-label="Repayment">$20</td>
+                    <td role="cell" headers="ss-t3-c7 ss-t3-r2" data-label="Balance after">Alex owes you $22</td>
+                    <td role="cell" headers="ss-t3-c8 ss-t3-r2" data-label="Notes">Sent by bank transfer</td>
                   </tr>
-                  <tr>
-                    <td data-label="Date">May 8</td>
-                    <td data-label="Person">Alex</td>
-                    <td data-label="What happened">Groceries</td>
-                    <td data-label="Who paid">You</td>
-                    <td data-label="New amount">$18</td>
-                    <td data-label="Repayment">&mdash;</td>
-                    <td data-label="Balance after">Alex owes you $40</td>
-                    <td data-label="Notes">Added after repayment</td>
+                  <tr role="row">
+                    <td id="ss-t3-r3" role="rowheader" headers="ss-t3-c1" data-label="Date">May 8</td>
+                    <td role="cell" headers="ss-t3-c2 ss-t3-r3" data-label="Person">Alex</td>
+                    <td role="cell" headers="ss-t3-c3 ss-t3-r3" data-label="What happened">Groceries</td>
+                    <td role="cell" headers="ss-t3-c4 ss-t3-r3" data-label="Who paid">You</td>
+                    <td role="cell" headers="ss-t3-c5 ss-t3-r3" data-label="New amount">$18</td>
+                    <td role="cell" headers="ss-t3-c6 ss-t3-r3" data-label="Repayment">&mdash;</td>
+                    <td role="cell" headers="ss-t3-c7 ss-t3-r3" data-label="Balance after">Alex owes you $40</td>
+                    <td role="cell" headers="ss-t3-c8 ss-t3-r3" data-label="Notes">Added after repayment</td>
                   </tr>
                 </tbody>
               </table>
@@ -597,7 +602,7 @@
             </div>
           </section>
 
-          <section class="lt-detailSection">
+          <section class="lt-detailSection rc-section">
             <h2>When You Owe Me is the better fit</h2>
             <p>You Owe Me is designed so entries, actual repayments, history, and the current balance stay connected without maintaining a custom formula system. <a href="/solutions/app-to-track-money-owed/">See the money-owed app workflow</a>, or <a href="/features/">review the full feature list</a> for running balances, Balance Replay, Relationship Timeline, reminders, Money Conversations, Live Links, PDF statements, and CSV export.</p>
             <p>It is not trying to replace every spreadsheet. A well-maintained sheet remains a strong choice for custom analysis and reporting; You Owe Me fits when real-world updates need a narrower record that is easier to keep current.</p>
@@ -612,99 +617,99 @@
               </div>
             </aside>
             <div class="compare-feature-grid">
-              <article class="compare-card compare-card--active">
+              <article class="compare-card rc-card compare-card--active">
                 <h3>One running balance per person</h3>
                 <p>Every IOU, shared expense, direct payment, and repayment updates the same current balance. As you scroll back, the balance updates with the entry you are reviewing.</p>
               </article>
-              <article class="compare-card">
+              <article class="compare-card rc-card">
                 <h3>Relationship Timeline</h3>
                 <p>Partial repayments, full repayments, follow-ups, repayment updates, shared statements, loan events, and new costs stay in one per-person history.</p>
               </article>
-              <article class="compare-card">
+              <article class="compare-card rc-card">
                 <h3>Repayment history</h3>
                 <p>Payments and partial repayments stay tied to the balance they changed. Open <a href="/features/#stats">Stats</a> to review repayments across a week, month, year, or all time, then tap through to the underlying activity.</p>
               </article>
-              <article class="compare-card compare-card--active">
+              <article class="compare-card rc-card compare-card--active">
                 <h3>A schedule that stays aligned with payments</h3>
                 <p>A spreadsheet can model a schedule, but you must keep its formulas and reminders aligned with the loan record. In You Owe Me, partial payments, larger payments, and additional borrowing update the plan from the same balance and history.</p>
               </article>
-              <article class="compare-card">
+              <article class="compare-card rc-card">
                 <h3>Recurring entries and reminders</h3>
                 <p>Useful for subscriptions, rent extras, parent bills, household costs, and other repeated money events.</p>
               </article>
-              <article class="compare-card">
+              <article class="compare-card rc-card">
                 <h3>Money Conversations</h3>
                 <p>When the balance is clear but the wording is hard, You Owe Me can help create a calmer follow-up message from the situation.</p>
               </article>
-              <article class="compare-card">
+              <article class="compare-card rc-card">
                 <h3>Live Links and PDF statements</h3>
                 <p>Share clarity without sending a messy spreadsheet or forcing the other person to install the app.</p>
               </article>
-              <article class="compare-card">
+              <article class="compare-card rc-card">
                 <h3>Built for real relationships</h3>
                 <p>Friends, parents, siblings, partners, roommates, and clients do not always need a formal accounting system. They need a clear record that is easy to keep updated. <a href="/reviews/">Read real App Store reviews from people tracking family reimbursements, IOUs, and clear records.</a></p>
               </article>
             </div>
           </section>
 
-          <section class="lt-detailSection">
+          <section class="lt-detailSection rc-section">
             <h2>Best choice by situation</h2>
-            <div class="compare-table-wrap">
-              <table class="compare-table">
-                <thead>
-                  <tr>
-                    <th scope="col">Situation</th>
-                    <th scope="col">Best starting point</th>
-                    <th scope="col">Why</th>
+            <div class="compare-table-wrap rc-table-wrap">
+              <table id="ss-table-situations" role="table" class="rc-table rc-table--stack ss-table ss-table-situations compare-table">
+                <thead role="rowgroup">
+                  <tr role="row">
+                    <th id="ss-t4-c1" role="columnheader" scope="col">Situation</th>
+                    <th id="ss-t4-c2" role="columnheader" scope="col">Best starting point</th>
+                    <th id="ss-t4-c3" role="columnheader" scope="col">Why</th>
                   </tr>
                 </thead>
-                <tbody>
-                  <tr>
-                    <td data-label="Situation">One dinner, taxi, or small IOU</td>
-                    <td data-label="Best starting point">Note or calculator</td>
-                    <td data-label="Why">The situation is simple and likely finished after one repayment.</td>
+                <tbody role="rowgroup">
+                  <tr role="row">
+                    <td id="ss-t4-r1" role="rowheader" headers="ss-t4-c1" data-label="Situation">One dinner, taxi, or small IOU</td>
+                    <td role="cell" headers="ss-t4-c2 ss-t4-r1" data-label="Best starting point">Note or calculator</td>
+                    <td role="cell" headers="ss-t4-c3 ss-t4-r1" data-label="Why">The situation is simple and likely finished after one repayment.</td>
                   </tr>
-                  <tr>
-                    <td data-label="Situation">One bill split between several people</td>
-                    <td data-label="Best starting point">Split expense calculator</td>
-                    <td data-label="Why">You only need the immediate split, not a long-term record.</td>
+                  <tr role="row">
+                    <td id="ss-t4-r2" role="rowheader" headers="ss-t4-c1" data-label="Situation">One bill split between several people</td>
+                    <td role="cell" headers="ss-t4-c2 ss-t4-r2" data-label="Best starting point">Split expense calculator</td>
+                    <td role="cell" headers="ss-t4-c3 ss-t4-r2" data-label="Why">You only need the immediate split, not a long-term record.</td>
                   </tr>
-                  <tr>
-                    <td data-label="Situation">Several expenses and repayments with one person</td>
-                    <td data-label="Best starting point">Running balance or app</td>
-                    <td data-label="Why">The current balance changes after each expense and repayment.</td>
+                  <tr role="row">
+                    <td id="ss-t4-r3" role="rowheader" headers="ss-t4-c1" data-label="Situation">Several expenses and repayments with one person</td>
+                    <td role="cell" headers="ss-t4-c2 ss-t4-r3" data-label="Best starting point">Running balance or app</td>
+                    <td role="cell" headers="ss-t4-c3 ss-t4-r3" data-label="Why">The current balance changes after each expense and repayment.</td>
                   </tr>
-                  <tr>
-                    <td data-label="Situation">A personal loan with installments that may change</td>
-                    <td data-label="Best starting point">App with a loan-linked repayment plan</td>
-                    <td data-label="Why">A static sheet can project the first schedule; the app can keep the schedule, projected payoff, and next reminder aligned with the real payments.</td>
+                  <tr role="row">
+                    <td id="ss-t4-r4" role="rowheader" headers="ss-t4-c1" data-label="Situation">A personal loan with installments that may change</td>
+                    <td role="cell" headers="ss-t4-c2 ss-t4-r4" data-label="Best starting point">App with a loan-linked repayment plan</td>
+                    <td role="cell" headers="ss-t4-c3 ss-t4-r4" data-label="Why">A static sheet can project the first schedule; the app can keep the schedule, projected payoff, and next reminder aligned with the real payments.</td>
                   </tr>
-                  <tr>
-                    <td data-label="Situation">Family reimbursements or parent expenses</td>
-                    <td data-label="Best starting point"><a href="/tools/family-reimbursement-tracker-template/">Template</a> first for a manual record; <a href="/solutions/elderly-parent-expense-tracker/">Elderly Parent Expense Tracker</a> if parent-related costs are ongoing; <a href="/solutions/family-reimbursement-tracker/">Family Reimbursement Tracker</a> for broader family costs</td>
-                    <td data-label="Why">The record often needs categories, dates, sibling reimbursements, repayments, recurring charges, and a clear history.</td>
+                  <tr role="row">
+                    <td id="ss-t4-r5" role="rowheader" headers="ss-t4-c1" data-label="Situation">Family reimbursements or parent expenses</td>
+                    <td role="cell" headers="ss-t4-c2 ss-t4-r5" data-label="Best starting point"><a href="/tools/family-reimbursement-tracker-template/">Template</a> first for a manual record; <a href="/solutions/elderly-parent-expense-tracker/">Elderly Parent Expense Tracker</a> if parent-related costs are ongoing; <a href="/solutions/family-reimbursement-tracker/">Family Reimbursement Tracker</a> for broader family costs</td>
+                    <td role="cell" headers="ss-t4-c3 ss-t4-r5" data-label="Why">The record often needs categories, dates, sibling reimbursements, repayments, recurring charges, and a clear history.</td>
                   </tr>
-                  <tr>
-                    <td data-label="Situation">Roommate bills</td>
-                    <td data-label="Best starting point">Roommate calculator for one month, app if repeated</td>
-                    <td data-label="Why">Rent, utilities, groceries, repayments, and previous balances can carry forward.</td>
+                  <tr role="row">
+                    <td id="ss-t4-r6" role="rowheader" headers="ss-t4-c1" data-label="Situation">Roommate bills</td>
+                    <td role="cell" headers="ss-t4-c2 ss-t4-r6" data-label="Best starting point">Roommate calculator for one month, app if repeated</td>
+                    <td role="cell" headers="ss-t4-c3 ss-t4-r6" data-label="Why">Rent, utilities, groceries, repayments, and previous balances can carry forward.</td>
                   </tr>
-                  <tr>
-                    <td data-label="Situation">Couple shared spending</td>
-                    <td data-label="Best starting point">App if recurring or emotionally sensitive</td>
-                    <td data-label="Why">The goal is clarity without constant scorekeeping.</td>
+                  <tr role="row">
+                    <td id="ss-t4-r7" role="rowheader" headers="ss-t4-c1" data-label="Situation">Couple shared spending</td>
+                    <td role="cell" headers="ss-t4-c2 ss-t4-r7" data-label="Best starting point">App if recurring or emotionally sensitive</td>
+                    <td role="cell" headers="ss-t4-c3 ss-t4-r7" data-label="Why">The goal is clarity without constant scorekeeping.</td>
                   </tr>
-                  <tr>
-                    <td data-label="Situation">Client or long-term informal balance</td>
-                    <td data-label="Best starting point">App for simple records, accounting software for formal books</td>
-                    <td data-label="Why">Informal balances need clarity, but formal accounting needs a proper accounting system.</td>
+                  <tr role="row">
+                    <td id="ss-t4-r8" role="rowheader" headers="ss-t4-c1" data-label="Situation">Client or long-term informal balance</td>
+                    <td role="cell" headers="ss-t4-c2 ss-t4-r8" data-label="Best starting point">App for simple records, accounting software for formal books</td>
+                    <td role="cell" headers="ss-t4-c3 ss-t4-r8" data-label="Why">Informal balances need clarity, but formal accounting needs a proper accounting system.</td>
                   </tr>
                 </tbody>
               </table>
             </div>
           </section>
 
-          <section class="lt-detailSection">
+          <section class="lt-detailSection rc-section">
             <h2>A practical decision checklist</h2>
             <p>Before choosing a spreadsheet or an app, ask these questions:</p>
             <div class="compare-panel">
@@ -722,7 +727,7 @@
             <p class="compare-section-close">One fixed amount that will close soon can use a note or calculator. A spreadsheet remains a valid choice when you will maintain it consistently. Repeated new costs, partial repayments, reminders, or a changing history can favor an app that keeps those updates connected.</p>
           </section>
 
-          <section class="lt-detailSection">
+          <section class="lt-detailSection rc-section">
             <h2>Recommended path</h2>
             <div class="compare-step-path">
               <article class="compare-step-card">
@@ -743,40 +748,40 @@
             </div>
           </section>
 
-          <section class="lt-detailSection">
+          <section class="lt-detailSection rc-section">
             <h2>Related tools</h2>
             <div class="compare-related-grid">
-              <article class="compare-card">
+              <article class="compare-card rc-card">
                 <h3>Running Balance Calculator</h3>
                 <p>Try expenses and repayments over time before choosing a permanent system.</p>
                 <a href="/tools/running-balance-calculator/" class="lt-cardCta">Open calculator</a>
               </article>
-              <article class="compare-card">
+              <article class="compare-card rc-card">
                 <h3>Payment Plan Calculator</h3>
                 <p>Calculate repayment steps for a known balance before deciding whether you need a spreadsheet or an app.</p>
                 <a href="/tools/payment-plan-calculator/" class="lt-cardCta">Create a repayment plan</a>
               </article>
-              <article class="compare-card">
+              <article class="compare-card rc-card">
                 <h3>Repayment Receipt Generator</h3>
                 <p>Create a simple confirmation after money is paid back, including what was covered and whether anything remains.</p>
                 <a href="/tools/repayment-receipt-generator/" class="lt-cardCta">Create a repayment receipt</a>
               </article>
-              <article class="compare-card">
+              <article class="compare-card rc-card">
                 <h3>Split Expense Calculator</h3>
                 <p>Use this if you only need to divide one bill.</p>
                 <a href="/tools/split-expense-calculator/" class="lt-cardCta">Open calculator</a>
               </article>
-              <article class="compare-card">
+              <article class="compare-card rc-card">
                 <h3>Roommate Bill Split Calculator</h3>
                 <p>Use this for one monthly roommate settle-up across rent, utilities, groceries, repayments, and previous balances.</p>
                 <a href="/tools/roommate-bill-split-calculator/" class="lt-cardCta">Open roommate calculator</a>
               </article>
-              <article class="compare-card">
+              <article class="compare-card rc-card">
                 <h3>Family Reimbursement Tracker Template</h3>
                 <p>Use this if you want a spreadsheet-style family reimbursement record before switching to an app.</p>
                 <a href="/tools/family-reimbursement-tracker-template/" class="lt-cardCta">Download template</a>
               </article>
-              <article class="compare-card">
+              <article class="compare-card rc-card">
                 <h3>Elderly Parent Expense Tracker</h3>
                 <p>Use this when parent bills, subscriptions, pharmacy purchases, sibling reimbursements, and monthly reviews will continue beyond one spreadsheet.</p>
                 <a href="/solutions/elderly-parent-expense-tracker/" class="lt-cardCta">Open parent expense tracker</a>
@@ -784,47 +789,47 @@
             </div>
           </section>
 
-          <section class="lt-detailSection">
+          <section class="lt-detailSection rc-section">
             <h2>Comparing You Owe Me with Splitwise instead?</h2>
             <div class="compare-panel compare-subsection-panel">
               <p>If your choice is not spreadsheet vs app, but a shared expense app vs a running balance app, read the <a href="/compare/shared-expense-app-vs-running-balance-app/">Shared Expense App vs Running Balance App</a> comparison. If you are specifically comparing Splitwise-style tracking with You Owe Me, read the <a href="/compare/splitwise-alternative/">Splitwise alternative comparison</a>.</p>
             </div>
           </section>
 
-          <section class="lt-detailSection">
+          <section class="lt-detailSection rc-section">
             <h2>Related solutions</h2>
             <div class="compare-related-grid">
-              <article class="compare-card">
+              <article class="compare-card rc-card">
                 <h3>App to Track Money Owed</h3>
                 <p>For IOUs, repayments, follow-ups, and balances that need a clearer record.</p>
                 <a href="/solutions/app-to-track-money-owed/" class="lt-cardCta">Open solution</a>
               </article>
-              <article class="compare-card">
+              <article class="compare-card rc-card">
                 <h3>Simple Client Payment Records</h3>
                 <p>For deposits, partial client payments, repeat service charges, and simple work balances when a spreadsheet is possible but a mobile record may be easier to maintain.</p>
                 <a href="/solutions/client-payment-records/" class="lt-cardCta">Open client payment records</a>
               </article>
-              <article class="compare-card">
+              <article class="compare-card rc-card">
                 <h3>Shared Expense Tracker</h3>
                 <p>For repeated shared costs, repayment history, and ongoing balances between people.</p>
                 <a href="/solutions/shared-expense-tracker/" class="lt-cardCta">Open solution</a>
               </article>
-              <article class="compare-card">
+              <article class="compare-card rc-card">
                 <h3>Roommate Expense Tracker</h3>
                 <p>For rent, utilities, groceries, household supplies, and balances that carry forward.</p>
                 <a href="/solutions/roommate-expense-tracker/" class="lt-cardCta">Open solution</a>
               </article>
-              <article class="compare-card">
+              <article class="compare-card rc-card">
                 <h3>Elderly Parent Expense Tracker</h3>
                 <p>For parent bills, subscriptions, groceries, pharmacy purchases, sibling reimbursements, recurring charges, partial repayments, and monthly reviews.</p>
                 <a href="/solutions/elderly-parent-expense-tracker/" class="lt-cardCta">Open parent expense solution</a>
               </article>
-              <article class="compare-card">
+              <article class="compare-card rc-card">
                 <h3>Family Reimbursement Tracker</h3>
                 <p>For broader family expenses, sibling reimbursements, recurring family costs, and repayment history.</p>
                 <a href="/solutions/family-reimbursement-tracker/" class="lt-cardCta">Open solution</a>
               </article>
-              <article class="compare-card">
+              <article class="compare-card rc-card">
                 <h3>Temporary Financial Support Tracker</h3>
                 <p>Use this when support, repayments, and updates need a clear record without turning the relationship into a spreadsheet project.</p>
                 <a href="/solutions/temporary-financial-support-tracker/" class="lt-cardCta">Open temporary support solution</a>
@@ -832,9 +837,9 @@
             </div>
           </section>
 
-          <section class="lt-detailSection">
+          <section class="lt-detailSection rc-section">
             <h2>Frequently asked questions</h2>
-            <div class="compare-faq-list">
+            <div class="compare-faq-list rc-faq">
               <details class="compare-faq-item" open>
                 <summary>How do I track who owes me money without spreadsheets?</summary>
                 <p>Use one running balance per person: record the original amount, every new expense, every repayment, and any reminder or note that changes what is still open. A spreadsheet can work for simple rows; an app helps when balances, partial repayments, recurring costs, and follow-ups keep changing.</p>
@@ -921,13 +926,13 @@
                 data-track-location="compare_spreadsheet_app_final_primary_cta"
               >
                 <span class="sr-only">Download You Owe Me on the App Store</span>
-                <img src="https://tools.applemediaservices.com/api/badges/download-on-the-app-store/black/en-us?size=250x83" alt="Download You Owe Me on the App Store" />
+                <img src="/images/shared/app-store/download-on-the-app-store-black.svg" width="120" height="40" alt="Download You Owe Me on the App Store" />
               </a>
               <a href="/tools/running-balance-calculator/" class="lt-textCta" data-track-location="compare_spreadsheet_app_final_secondary_cta">Try the running balance calculator</a>
             </div>
           </section>
 
-          <p class="lt-pageMeta">Updated <time datetime="2026-10-30">October 30, 2026</time></p>
+          <p class="lt-pageMeta rc-meta">Updated <time datetime="2026-10-30">October 30, 2026</time></p>
         </article>
       </div>
 
@@ -950,14 +955,8 @@
 
     <script src="../../scripts/sales.js?v=kohome20261106"></script>
     <script type="module" src="../../scripts/analytics.js?v=komoney20261106"></script>
-    <script src="../../assets/js/jquery.min.js"></script>
-    <script src="../../assets/js/jquery.scrollex.min.js"></script>
-    <script src="../../assets/js/jquery.scrolly.min.js"></script>
-    <script src="../../assets/js/browser.min.js"></script>
-    <script src="../../assets/js/breakpoints.min.js"></script>
-    <script src="../../assets/js/util.js"></script>
-    <script src="../../assets/js/main.js?v=kohome20261106"></script>
     <script src="/scripts/app-language-support.js?v=kohome20261106"></script>
     <script type="module" src="/scripts/loan-import.mjs"></script>
+    <script src="/scripts/reader.js"></script>
   </body>
 </html>
