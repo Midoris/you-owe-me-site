@@ -179,41 +179,31 @@
     }
     </script>
 
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="stylesheet" href="/assets/css/fontawesome-all.min.css" />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Merriweather:300,700,300italic,700italic%7CSource+Sans+Pro:900&amp;display=swap" />
-    <link rel="stylesheet" href="../../assets/css/main.css" />
-    <noscript><link rel="stylesheet" href="../../assets/css/noscript.css" /></noscript>
-<noscript><style>html.roommate-calc-editorial-document[lang="en"] body.roommate-bill-page .roommate-calculator, html.roommate-calc-editorial-document[lang="en"] body.roommate-bill-page button[data-action] { display: none !important; }</style></noscript>
-    <link rel="stylesheet" href="../../styles/site-nav.css" />
-    <link rel="stylesheet" href="../../styles/tools.css" />
-    <link rel="stylesheet" href="../../styles/roommate-bill-split-calculator.css?v=roommatecalc20261212-1" />
+    <link rel="stylesheet" href="/styles/reader.css" />
     <link rel="stylesheet" href="../../styles/iphone-handoff.css?v=iphone-handoff-phase-d-20260914-1" />
-    <link rel="stylesheet" href="../../styles/best-next-step.css" />
     <link rel="stylesheet" href="/styles/app-language-support.css" />
     <link rel="stylesheet" href="/styles/anniversary-signals.css?v=anniversary-signals-1" />
+    <link rel="stylesheet" href="/styles/reader-roommate-bills.css" />
+    <noscript><style>body.reader-roommate-bills .roommate-calculator,body.reader-roommate-bills button[data-action]{display:none!important}</style></noscript>
   </head>
 
-  <body class="is-preload tools-page roommate-bill-page site-nav-page">
+  <body class="reader-page reader-roommate-bills tools-page roommate-bill-page site-nav-page">
     <div id="wrapper" class="fade-in">
       <header id="header">
         <a href="/" class="logo">You Owe Me</a>
       </header>
 
-      <nav id="nav">
-        <ul class="links">
-          <li><a href="/">You Owe Me</a></li>
+      <nav id="nav"><a href="/" class="identity"><img width="36" height="36" alt="" src="/images/shared/brand/icon_3_0.png">You Owe Me</a><ul class="links" id="navigation">
+
           <li><a href="/solutions/">Solutions</a></li>
           <li><a href="/features/">Features</a></li>
           <li><a href="/reviews/">Reviews</a></li>
           <li class="active"><a href="/tools/">Tools</a></li>
           <li><a href="/compare/">Compare</a></li>
           <li><a href="/blog/">Blog</a></li>
-        </ul>
-      </nav>
+        </ul><div class="navend"><a class="get" href="https://apps.apple.com/us/app/loan-tracker-you-owe-me/id1147058670?ppid=18039f2b-da9e-4d5f-9ba1-b60f117ecf12&amp;pt=117888502&amp;ct=website_cta&amp;mt=8" data-cta-location="navigation">Get the app <svg class="sym" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a><button class="menu" type="button" aria-controls="navigation" aria-label="Open menu" aria-expanded="false"><svg class="sym menu" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24"><path d="M3 8h18M3 16h18"/></svg><svg class="sym close" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button></div></nav><div class="read-progress" aria-hidden="true"></div>
 
-      <div id="main">
+      <div id="main" role="main">
         <article class="post featured">
           <nav class="lt-breadcrumb" aria-label="Breadcrumb">
             <a href="../../">Home</a>
@@ -227,26 +217,21 @@
             <div class="lt-toolsHeroCopy">
               <p class="lt-eyebrow">Free roommate tool</p>
               <header class="major">
-                <h1>Roommate Bill Split Calculator</h1>
+                <h1><span class="rb-heading-accent">Roommate Bill</span> Split Calculator</h1>
               </header>
-              <p class="lt-heroBody">Split rent, utilities and groceries for 2–8 roommates. See who owes whom after repayments and unpaid balances from last month.</p>
-              <p class="lt-heroSupport">Split a bill equally, enter agreed amounts or use days at home for utilities.</p>
+              <p class="lt-heroBody">Split rent, utilities and groceries for <span class="rb-nowrap">2–8</span> roommates. See who owes whom after repayments and unpaid balances from last month.</p>
               <div class="lt-ctaRow">
                 <a href="#calculator" class="lt-primaryCta">Start calculating</a>
                 <a href="#electricity-example" class="lt-textCta">View electricity split example</a>
               </div>
+              <p class="lt-heroSupport">Split a bill equally, enter agreed amounts or use days at home for utilities.</p>
             </div>
-            <figure class="roommate-hero-visual">
-              <img
-                src="/images/tools/roommate-bill-split-calculator/roommate-bill-split-calculator-hero.webp"
-                alt="Illustration of shared roommate bills, household expense cards, and a clear balance summary on a calm apartment table."
-                loading="eager"
-                fetchpriority="high"
-                decoding="async"
-                width="1586"
-                height="992"
-              />
-            </figure>
+            <div class="rb-month-scene motion-paused" data-motion aria-hidden="true">
+              <div class="rb-incoming"><div class="rb-contribution"><span>Alex</span><strong>$410</strong></div><div class="rb-contribution"><span>Sam</span><strong>$550</strong></div></div>
+              <div class="rb-join"><span></span><span></span></div>
+              <div class="rb-month-total"><span>Maya receives</span><strong>$960</strong></div>
+              <div class="rb-counted">Alex’s <span>$200</span> already included</div>
+            </div>
           </section>
 
           <section class="lt-toolsSection roommate-calculator-section" id="calculator" aria-labelledby="calculator-title">
@@ -396,7 +381,7 @@
                         </select>
                       </div>
                     </div>
-                    <p class="roommate-generated-message" data-generated-message></p>
+                    <p class="roommate-generated-message" data-generated-message tabindex="0"></p>
                     <div class="roommate-copy-row">
                       <button type="button" class="roommate-small-button" data-action="copy-generated-message" aria-describedby="roommate-result-warning" aria-label="Copy generated roommate settle-up message">Copy message</button>
                       <span class="roommate-copy-status" data-generated-copy-status aria-live="polite"></span>
@@ -512,6 +497,16 @@
               <h2 id="example-title">Example: three roommates, one monthly settle-up</h2>
               <p>Maya paid rent and cleaning supplies. Alex paid for internet. Sam paid for groceries. Alex also sent Maya a partial repayment before the final settle-up.</p>
             </div>
+            <figure class="roommate-hero-visual">
+              <img
+                src="/images/tools/roommate-bill-split-calculator/roommate-bill-split-calculator-hero.webp"
+                alt="Illustration of shared roommate bills, household expense cards, and a clear balance summary on a calm apartment table."
+                loading="lazy"
+                decoding="async"
+                width="1586"
+                height="992"
+              />
+            </figure>
             <div class="roommate-example-grid">
               <div class="roommate-table-wrap" tabindex="0" role="region" aria-label="Worked roommate bill example" aria-describedby="roommate-table-hint">
 <p id="roommate-table-hint" class="roommate-small-copy">On a small screen, scroll the table to see each column.</p>
@@ -560,6 +555,12 @@
               </div>
               <div class="roommate-example-result-card">
                 <h3>Final result</h3>
+            <div class="rb-month-scene rb-worked-scene motion-paused" data-motion aria-hidden="true">
+              <div class="rb-incoming"><div class="rb-contribution"><span>Alex</span><strong>$410</strong></div><div class="rb-contribution"><span>Sam</span><strong>$550</strong></div></div>
+              <div class="rb-join"><span></span><span></span></div>
+              <div class="rb-month-total"><span>Maya receives</span><strong>$960</strong></div>
+              <div class="rb-counted">Alex’s <span>$200</span> already included</div>
+            </div>
                 <p>Total shared bills: <strong>$2,010</strong></p>
                 <p>Each roommate&apos;s equal share: <strong>$670</strong></p>
                 <p>After Alex&apos;s $200 repayment, the final settle-up is:</p>
@@ -773,13 +774,7 @@
     <script src="/scripts/anniversary-announcement.js?v=kohome20261106"></script>
     <script type="module" src="../../scripts/analytics.js?v=komoney20261106"></script>
     <script type="module" src="../../scripts/iphone-handoff.mjs?v=iphone-handoff-phase-d-20260914-1"></script>
-    <script src="../../assets/js/jquery.min.js"></script>
-    <script src="../../assets/js/jquery.scrollex.min.js"></script>
-    <script src="../../assets/js/jquery.scrolly.min.js"></script>
-    <script src="../../assets/js/browser.min.js"></script>
-    <script src="../../assets/js/breakpoints.min.js"></script>
-    <script src="../../assets/js/util.js"></script>
-    <script src="../../assets/js/main.js?v=kohome20261106"></script>
     <script src="/scripts/app-language-support.js?v=kohome20261106"></script>
+    <script src="/scripts/reader.js"></script>
   </body>
 </html>

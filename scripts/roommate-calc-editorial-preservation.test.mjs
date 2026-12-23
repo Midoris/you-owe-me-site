@@ -1,3 +1,5 @@
+import {normalizeReviewedRoommateBillsReaderSource,roommateBillsReaderReview,roommateBillsReaderFragments,assertActiveRoommateBillsReader,assertRoommateBillsReaderSemantics} from '../tests/helpers/reviewed-roommate-bills-reader.mjs';
+import {createHash} from 'node:crypto';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
@@ -7,7 +9,7 @@ import {contentRegistry} from '../content/content-registry.mjs';
 import {renderBestNextStep} from './best-next-step-component.mjs';
 import {normalizeReviewedRoommateCalcAcquisitionSource,normalizeReviewedRunningBalanceEditorialSource} from '../tests/helpers/reviewed-language-copy.mjs';
 const base='745deaf88aec297d9cb5f5e8903d756d88ef48a1',file='tools/roommate-bill-split-calculator/index.html',route='/tools/roommate-bill-split-calculator/';
-const read=f=>readFileSync(new URL('../'+f,import.meta.url),'utf8'),old=f=>execFileSync('git',['show',base+':'+f],{encoding:'utf8'}),previous=old(file),current=normalizeReviewedRoommateCalcAcquisitionSource(read(file),file),before=parseStaticPage(previous),after=parseStaticPage(current),attrs=n=>Object.fromEntries([...n.attributes]);
+const read=f=>readFileSync(new URL('../'+f,import.meta.url),'utf8'),old=f=>execFileSync('git',['show',base+':'+f],{encoding:'utf8'}),previous=old(file),current=normalizeReviewedRoommateCalcAcquisitionSource(normalizeReviewedRoommateBillsReaderSource(read(file),file),file),before=parseStaticPage(previous),after=parseStaticPage(current),attrs=n=>Object.fromEntries([...n.attributes]);
 const scripts=h=>[...h.matchAll(/<script\b[^>]*\bsrc="[^"]+"[^>]*><\/script>/g)].map(m=>m[0]);
 test('roommate tool keeps search identity and exact head apart from approved date zoom and target CSS cache',()=>{
  for(const selector of ['title','h1'])assert.equal(after.querySelector(selector).textContent,before.querySelector(selector).textContent);
@@ -75,3 +77,44 @@ test('all new English roommate-calculator CSS is appended under the English docu
   for (const rule of rules) for (const selector of selectors(rule[1])) assert.ok(selector.trim().startsWith('html.roommate-calc-editorial-document[lang="en"]'), selector);
 });
 
+
+// Review035 adds an exact inverse only to this historical document check.
+// Every assertion above remains intact. Every ordinary read is still live.
+const readerOriginal=execFileSync('git',['show','9f9ffa29e9e0e199339aa4150a39f10ab9e9047d:'+file],{encoding:'utf8'});
+const readerScripts=()=>Object.fromEntries(Object.keys(roommateBillsReaderReview.scripts).map(f=>[f,read(f)]));
+const readerSha=s=>createHash('sha256').update(s).digest('hex');
+test('035 independently checks accepted original, actual reader HTML, all7 business scripts and active CSS',()=>{
+ assert.equal(readerSha(readerOriginal),roommateBillsReaderReview.before,'independent git9f original');
+ const active=read(file),css=read(roommateBillsReaderReview.cssFile),scripts=readerScripts();
+ assertActiveRoommateBillsReader(active,readerOriginal,css,scripts);
+ assertRoommateBillsReaderSemantics(active,readerOriginal);
+ for(const[f,value]of Object.entries(scripts))assert.equal(value,execFileSync('git',['show','9f9ffa29e9e0e199339aa4150a39f10ab9e9047d:'+f],{encoding:'utf8'}),f+' independent9f bytes');
+});
+test('035 exact inverse is path-bound, SHA-gated, unique, Buffer-safe and preserves historical fixtures',()=>{
+ const active=read(file),normalize=normalizeReviewedRoommateBillsReaderSource;
+ assert.equal(normalize(active,file),readerOriginal);assert.equal(normalize(readerOriginal,file),readerOriginal);
+ assert.equal(normalize(previous,file),previous,'historical fixture unchanged');assert.equal(normalize(active,'other/'+file),active);
+ const buffer=normalize(Buffer.from(active),file);assert.ok(Buffer.isBuffer(buffer));assert.equal(buffer.toString(),readerOriginal);assert.equal(normalize(normalize(active,file),file),readerOriginal);
+ let restored=active;for(const[now,was]of roommateBillsReaderFragments){assert.equal(restored.split(now).length,2);restored=restored.replace(now,()=>was)}assert.equal(restored,readerOriginal,'complete byte-for-byte manual inverse');
+ for(const[now]of roommateBillsReaderFragments){for(const at of[0,Math.floor(now.length/2),now.length]){const changed=active.replace(now,()=>now.slice(0,at)+'UNREVIEWED035'+now.slice(at));assert.equal(normalize(changed,file),changed);assert.notEqual(normalize(changed,file),readerOriginal);}const duplicate=active+now;assert.equal(normalize(duplicate,file),duplicate);assert.notEqual(normalize(duplicate,file),readerOriginal);}
+ const outside=active+'\nUNREVIEWED035\n';assert.equal(normalize(outside,file),outside);
+});
+test('035 active semantic checks reject copy, metadata, hooks, actions, scene, QR and script mutations independently of hashes',()=>{
+ const active=read(file),css=read(roommateBillsReaderReview.cssFile),scripts=readerScripts();
+ assert.doesNotThrow(()=>assertRoommateBillsReaderSemantics(active,readerOriginal),'positive semantic control before mutation cases');
+ const mutations=[
+ ['robots','name="robots" content="index, follow"','name="robots" content="noindex"'],
+ ['canonical','rel="canonical" href="https://you-owe-me.com/tools/roommate-bill-split-calculator/"','rel="canonical" href="https://you-owe-me.com/wrong/"'],
+ ['source action','href="#calculator" class="lt-primaryCta"','href="#wrong" class="lt-primaryCta"'],
+ ['adjustment hook','data-repayment-list','data-repayment-BROKEN'],
+ ['incomplete result accessibility','aria-describedby="roommate-result-warning"','aria-describedby="missing-warning"'],
+ ['long result focus','data-generated-message tabindex="0"','data-generated-message'],
+ ['fictional transfer','<strong>$960</strong>','<strong>$96</strong>'],
+ ['original copy','Hey everyone - I added the shared bills','Hey everyone - I changed the shared bills'],
+ ['QR','src="/images/shared/iphone-handoff/roommate.png"','src="/images/shared/iphone-handoff/wrong.png"'],
+ ['business controller','src="../../scripts/roommate-bill-split-calculator.js?v=roommatecalc20261212-1"','src="../../scripts/roommate-bill-split-calculator.js?v=wrong"']
+ ];
+ for(const[label,from,to]of mutations){assert.ok(active.includes(from),label+' real mutation target');const changed=active.replace(from,to);assert.notEqual(changed,active);assert.throws(()=>assertRoommateBillsReaderSemantics(changed,readerOriginal),undefined,label+' direct semantic rejection');assert.equal(normalizeReviewedRoommateBillsReaderSource(changed,file),changed,label+' no inverse admission');assert.throws(()=>assertActiveRoommateBillsReader(changed,readerOriginal,css,scripts),undefined,label+' exact hash rejection');}
+ assert.throws(()=>assertActiveRoommateBillsReader(active,readerOriginal,css+'\nUNREVIEWED035',scripts),undefined,'CSS mutation remains visible');
+ for(const f of Object.keys(scripts))assert.throws(()=>assertActiveRoommateBillsReader(active,readerOriginal,css,{...scripts,[f]:scripts[f]+'\nUNREVIEWED035'}),undefined,'unmodified business script '+f);
+});
