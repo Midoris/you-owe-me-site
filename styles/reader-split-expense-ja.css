@@ -1,0 +1,77 @@
+/* Japanese calculator: approved home/Group Payback rhythm, actual source
+   participants and amounts. Original locale/calculation/transfer code owns data. */
+body.reader-split-expense-ja{--display:Man,-apple-system,BlinkMacSystemFont,'Hiragino Sans','Yu Gothic',Meiryo,sans-serif;font-family:DM,-apple-system,BlinkMacSystemFont,'Hiragino Sans','Yu Gothic',Meiryo,sans-serif;line-height:1.85;letter-spacing:0;line-break:strict;word-break:normal}
+body.reader-split-expense-ja #main{container:sj-page / inline-size}
+body.reader-split-expense-ja :is(h1,h2,h3,h4,h5,summary,button,input,select,label,legend,.lt-eyebrow,.split-type,.best-next-step__eyebrow){letter-spacing:0;text-transform:none;line-break:strict;word-break:normal;hyphens:manual;-webkit-hyphens:manual}
+body.reader-split-expense-ja .calculator-hero{grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:6%;padding-top:22px;padding-bottom:25px}
+body.reader-split-expense-ja .calculator-hero h1{font-size:39px;line-height:1.5;letter-spacing:0;max-width:100%;container:sj-heading / inline-size;text-wrap:balance}
+body.reader-split-expense-ja h1 .sj-heading-part{display:inline;white-space:nowrap;font:inherit;max-inline-size:100%}
+body.reader-split-expense-ja h1 em{color:var(--green);font-style:normal}
+@container sj-heading (max-width:9em){body.reader-split-expense-ja h1 .sj-heading-part{white-space:normal}}
+body.reader-split-expense-ja .calculator-hero .lt-heroBody{font-size:18px;line-height:1.85;margin-top:18px;max-width:40em}
+body.reader-split-expense-ja .calculator-hero .privacy-note{font-size:13px;line-height:1.85;margin-top:13px;max-width:42em}
+body.reader-split-expense-ja .calculator-hero .lt-ctaRow{margin-top:21px;gap:8px 18px}
+body.reader-split-expense-ja .sj-primary-actions{display:flex;align-items:center;flex-wrap:wrap;gap:12px 15px;max-inline-size:100%}
+body.reader-split-expense-ja .sj-primary-actions>:is(a,button){line-height:1.6;text-align:center;font-size:14px;padding-inline:18px;white-space:normal}
+body.reader-split-expense-ja .calculator-hero .split-tools-backlink{font-size:13px;min-height:36px;line-height:1.8}
+body.reader-split-expense-ja .sj-example-flow{max-width:22em;padding:8px 24px;border-radius:25px;background:#fffffff2;border:1px solid #fff;box-shadow:0 16px 38px #1449340a;gap:0}
+body.reader-split-expense-ja .sj-example-label{font-size:12px;line-height:1.7;color:var(--sub);padding-top:8px}
+body.reader-split-expense-ja .sj-example-flow>span{background:none;border:0;border-radius:0;padding:22px 0;gap:12px;font-size:18px}
+body.reader-split-expense-ja .sj-example-flow>span+span{border-top:1px solid var(--line)}
+body.reader-split-expense-ja .sj-example-flow b{font-size:29px;letter-spacing:0}
+body.reader-split-expense-ja .sj-example-flow i{display:inline-block}
+@keyframes sj-transfer{from{transform:translateX(-4px);opacity:.4}to{transform:none;opacity:1}}
+@media(prefers-reduced-motion:no-preference){body.reader-split-expense-ja.reader-ready .sj-example-flow i{animation:sj-transfer 700ms ease-out both}body.reader-split-expense-ja.reader-ready .sj-example-flow>span+span i{animation-delay:100ms}body.reader-split-expense-ja.reader-ready .calculator-hero.motion-paused .sj-example-flow i{animation-play-state:paused}}
+body.reader-split-expense-ja .calculator-card{padding-top:28px}
+body.reader-split-expense-ja .calculator-card-header h2{font-size:29px;line-height:1.65}
+body.reader-split-expense-ja .calculator-card-header>p{font-size:16px;line-height:1.85}
+body.reader-split-expense-ja .calculator-controls{grid-template-columns:140px minmax(0,1fr);margin-top:17px}
+body.reader-split-expense-ja .se-header-tools{margin-top:16px}
+body.reader-split-expense-ja .se-header-tools .calculator-example{font-size:13px;line-height:1.8}
+body.reader-split-expense-ja .people-disclosure summary{font-size:14px;line-height:1.85}
+body.reader-split-expense-ja #calculator :is(input,select,button,summary){scroll-margin-block:24px}
+html:has(body.reader-split-expense-ja #calculator :is(input,select,button):focus){scroll-padding-block:24px;scroll-behavior:auto}
+body.reader-split-expense-ja :is(.expense-card,.expense-fields,.field,.result-item,.settlement-item){min-width:0}
+body.reader-split-expense-ja :is(.expense-description,.expense-entry-help,.calculator-note){line-height:1.85}
+body.reader-split-expense-ja .settlement-item{line-height:1.9;letter-spacing:0;text-wrap:balance;overflow-wrap:normal}
+body.reader-split-expense-ja .result-item>strong{font:750 20px/1.6 var(--display);letter-spacing:0;max-inline-size:100%;white-space:normal;overflow-wrap:anywhere}
+body.reader-split-expense-ja .results-panel .sj-money-group{display:inline-block;max-inline-size:100%;white-space:normal;overflow-wrap:normal;font:inherit;letter-spacing:inherit;vertical-align:baseline}
+body.reader-split-expense-ja .results-panel .sj-currency-code{display:inline-block;max-inline-size:100%;white-space:nowrap;font:inherit;letter-spacing:inherit;vertical-align:baseline}
+body.reader-split-expense-ja .results-panel h3{font-size:26px;line-height:1.65}
+body.reader-split-expense-ja .results-panel :is(h4,h5){line-height:1.8}
+body.reader-split-expense-ja .se-feedback-space{font-family:inherit;line-height:1.85}
+body.reader-split-expense-ja .se-feedback-space:before{content:'共有機能が使えなかったため、結果をコピーしました。'}
+body.reader-split-expense-ja .se-feedback-space:after{content:'結果を共有・コピーできませんでした。'}
+body.reader-split-expense-ja .se-feedback-space .copy-status{scroll-margin-block:24px}
+body.reader-split-expense-ja .split-result-actions__buttons{align-items:start}
+body.reader-split-expense-ja .split-result-app-card__actions .lt-appStoreBtn{padding:0;border:0;background:none;box-shadow:none;max-width:160px;line-height:0}
+body.reader-split-expense-ja .lt-appStoreBtn img{width:151px;max-width:100%;height:auto;aspect-ratio:108.85157 / 40}
+body.reader-split-expense-ja .split-result-iphone-handoff .iphone-handoff__visible-copy{min-width:0}
+body.reader-split-expense-ja .split-result-iphone-handoff .iphone-handoff__visible-copy h5{font-size:21px;line-height:1.65;letter-spacing:0}
+body.reader-split-expense-ja .split-result-iphone-handoff .iphone-handoff__visible-copy p{line-height:1.85}
+body.reader-split-expense-ja #main :is(.lt-cardCta,.lt-textCta,.lt-primaryCta,.lt-finalCta a){white-space:normal;max-inline-size:100%;line-height:1.8;text-align:center}
+body.reader-split-expense-ja .lt-toolsSection h2{line-height:1.65;font-size:31px;text-wrap:pretty;max-width:100%}
+body.reader-split-expense-ja .lt-toolsSection :is(p,li){line-height:1.95}
+body.reader-split-expense-ja .lt-toolCard h3{line-height:1.7}
+body.reader-split-expense-ja .ja-money-token{white-space:nowrap;font:inherit;letter-spacing:inherit}
+body.reader-split-expense-ja .faq-list summary{display:block;position:relative;list-style:none;padding-inline-end:36px;font-size:20px;line-height:1.85;text-wrap:pretty}
+body.reader-split-expense-ja .faq-list summary::-webkit-details-marker{display:none}
+body.reader-split-expense-ja .faq-list summary:after{content:'';position:absolute;inset-inline-end:3px;inset-block-start:.7em;width:9px;height:9px;border:1.5px solid currentColor;border-top:0;border-left:0;transform:rotate(45deg)}
+body.reader-split-expense-ja .faq-list details[open]>summary:after{transform:rotate(225deg)}
+body.reader-split-expense-ja .best-next-step__card strong{display:block;position:relative;padding-inline-end:1.35em;letter-spacing:0;line-height:1.75;text-wrap:balance}
+body.reader-split-expense-ja .best-next-step__card strong:after{content:'↗' / '';position:absolute;inset-inline-end:0;inset-block-start:0;margin:0}
+body.reader-split-expense-ja .best-next-step__card strong .site-locale-fallback{white-space:nowrap}
+body.reader-split-expense-ja .sj-crumb{display:inline-flex;align-items:baseline;gap:8px;min-width:0;max-width:100%}
+body.reader-split-expense-ja .sj-crumb>[aria-hidden]{flex:none}
+body.reader-split-expense-ja .sj-crumb>a,body.reader-split-expense-ja .sj-crumb>span:not([aria-hidden]){min-width:0;max-width:100%}
+@container sj-page (min-width:70em){body.reader-split-expense-ja .calculator-hero{grid-template-columns:minmax(0,1.05fr) minmax(0,1.15fr) minmax(0,.85fr);gap:4%;align-items:center;padding-top:14px;padding-bottom:18px}body.reader-split-expense-ja .lt-toolsHeroCopy{display:contents}body.reader-split-expense-ja .sj-title{grid-column:1;min-width:0}body.reader-split-expense-ja .sj-intro{grid-column:2;min-width:0}body.reader-split-expense-ja .sj-example-flow{grid-column:3;align-self:center}body.reader-split-expense-ja .calculator-hero .lt-heroBody{margin-top:0}body.reader-split-expense-ja .split-calculator{margin-top:22px}}
+@container split-es-table (max-width:35em){body.reader-split-expense-ja .example-table caption{display:block;inline-size:100%;max-inline-size:none;text-align:start;font-size:14px;line-height:1.85;padding:0 0 20px}body.reader-split-expense-ja .example-table thead tr{display:flex;width:max-content;max-width:none}body.reader-split-expense-ja .example-table thead th{flex:none;width:auto!important;max-width:none;white-space:nowrap}body.reader-split-expense-ja .example-table tbody td{line-height:1.85}}
+@container split-es-form (max-width:24em){body.reader-split-expense-ja .calculator-controls{grid-template-columns:1fr}}
+@container split-es-form (max-width:16em){body.reader-split-expense-ja .results-panel{padding-inline:2px}body.reader-split-expense-ja .settlement-item{padding-inline:8px}}
+@container sj-page (max-width:20em){body.reader-split-expense-ja .calculator-card{padding-inline:14px}}
+@container sj-page (max-width:18em){body.reader-split-expense-ja .calculator-card{padding-inline:6px}}
+@media(max-width:1100px){body.reader-split-expense-ja .calculator-hero h1{font-size:32px}}
+@media(max-width:760px){body.reader-split-expense-ja .calculator-hero{display:block;padding-top:18px;padding-bottom:22px}body.reader-split-expense-ja .calculator-hero h1{font-size:clamp(27px,7.5vw,32px);line-height:1.5;max-width:100%}body.reader-split-expense-ja .calculator-hero .lt-heroBody{font-size:17px;margin-top:17px;line-height:1.85}body.reader-split-expense-ja .calculator-hero .lt-ctaRow{margin-top:18px;gap:6px 16px}body.reader-split-expense-ja .sj-primary-actions{gap:10px 12px}body.reader-split-expense-ja .sj-primary-actions>:is(a,button){font-size:13px;padding-inline:14px}body.reader-split-expense-ja .sj-example-flow{display:none}body.reader-split-expense-ja .calculator-controls{grid-template-columns:1fr}body.reader-split-expense-ja .calculator-card{padding-top:24px}body.reader-split-expense-ja .calculator-card-header h2{font-size:25px}body.reader-split-expense-ja .lt-toolsSection h2{font-size:27px}body.reader-split-expense-ja .faq-list summary{font-size:19px}}
+@media(max-width:350px){body.reader-split-expense-ja .sj-primary-actions{gap:10px}body.reader-split-expense-ja .sj-primary-actions>:is(a,button){padding-inline:11px}}
+@media(prefers-reduced-motion:reduce),print{body.reader-split-expense-ja .sj-example-flow i{animation:none!important}}
+@media(scripting:none){body.reader-split-expense-ja .sj-example-flow i{animation:none!important}}

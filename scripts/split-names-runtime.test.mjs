@@ -1,3 +1,4 @@
+import {normalizeReviewedSplitJaReaderSource} from '../tests/helpers/reviewed-split-ja-reader.mjs';
 import {normalizeReviewedSplitFrReaderSource} from '../tests/helpers/reviewed-split-fr-reader.mjs';
 import {normalizeReviewedSplitArReaderSource, assertReviewedSplitArReader, splitArReview, splitArFragments} from '../tests/helpers/reviewed-split-ar-reader.mjs';
 import {createHash} from 'node:crypto';
@@ -90,6 +91,7 @@ test('all other locale markup and duplicate-name behavior match the exact produc
   ['de',normalizeReviewedSplitDeReaderSource],
   ['ar',normalizeReviewedSplitArReaderSource],
   ['fr',normalizeReviewedSplitFrReaderSource],
+  ['ja',normalizeReviewedSplitJaReaderSource],
  ]);
  for(const lang of Object.keys(paths).filter(lang=>lang!=='en')){
   const source=read(paths[lang]),restore=reviewedSplitReaders.get(lang);
