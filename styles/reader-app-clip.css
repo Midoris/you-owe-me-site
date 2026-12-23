@@ -1,0 +1,53 @@
+/* Standalone App Review utility: reader typography only. Deliberately no menu,
+   commercial navigation, reader.js, tracking or additional behavior. */
+.app-clip-page{background:#fff}
+.app-clip-page main{max-width:1220px;margin:auto;padding:72px 50px 50px}
+.clip-opening{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:9%;align-items:center}
+.clip-copy .eyebrow{font-size:12px;font-weight:735;line-height:1.4;letter-spacing:.09em;text-transform:uppercase;color:var(--green);margin-bottom:26px}
+.clip-copy h1{font-size:clamp(43px,4.5vw,62px);line-height:1.07;letter-spacing:-.058em;max-width:550px}
+.clip-copy>p:not(.eyebrow){font-size:20px;line-height:1.55;color:var(--sub);margin-top:25px;max-width:540px}
+.clip-actions{margin-top:29px}
+.app-clip-page #prepare,.app-clip-page #open{display:inline-flex;align-items:center;justify-content:center;min-height:49px;padding:12px 24px;border-radius:99px;background:var(--hot);color:#fff;text-decoration:none;font-size:16px;line-height:1.4;font-weight:725}
+.app-clip-page #prepare:hover,.app-clip-page #open:hover{background:#1b5945;transform:translateY(-2px)}
+.app-clip-page #prepare:disabled{opacity:.65;cursor:wait;transform:none}
+.app-clip-page #status{font-size:15px;line-height:1.55;color:var(--sub);min-height:1.55em;margin-top:18px;max-width:460px}
+.app-clip-page .clip-actions>p:has(#open[hidden]){display:none}
+.app-clip-page .clip-actions>p:has(#open:not([hidden])){margin-top:17px}
+.clip-actions:has(#open:not([hidden])) #status{color:var(--green)}
+.app-clip-page .clip-actions:has(#open:not([hidden])) #prepare{background:#edf7f1;color:var(--green)}
+.clip-sample{padding:50px 33px 30px;background:radial-gradient(ellipse at 70% 25%,#d8f3e5,transparent 65%),linear-gradient(145deg,#f2fbf6,#e6f6ee);border:1px solid #e2eee7;border-radius:31px}
+.clip-receipt{position:relative;background:#fff;border:1px solid #dce9e0;border-radius:23px;padding:32px 27px 22px;box-shadow:0 18px 40px #173e3210}
+.clip-pizza{position:absolute;right:7px;top:-48px;width:94px;height:94px;object-fit:contain;filter:drop-shadow(0 7px 7px #123f3214);transform:rotate(9deg)}
+.clip-receipt h2{font-size:25px;line-height:1.2;letter-spacing:-.04em;margin:0 0 27px}
+.clip-shares{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;border-top:1px dashed #c9dfd2;padding-top:23px}
+.clip-shares>div{display:flex;flex-direction:column;gap:8px;animation:clip-share .3s ease-out both}
+.clip-shares>div:nth-child(2){animation-delay:70ms}.clip-shares>div:nth-child(3){animation-delay:140ms}
+.clip-shares span{font-size:14px;line-height:1.4;color:var(--sub)}
+.clip-shares strong{font-family:var(--display);font-size:29px;letter-spacing:-.05em;font-weight:760;color:var(--green)}
+@keyframes clip-share{from{translate:0 7px}to{translate:0 0}}
+.clip-sample>p{font-size:16px;line-height:1.6;color:var(--sub);margin-top:25px}
+.clip-instructions{padding-top:68px;max-width:1000px}
+.clip-instructions h2{font-size:34px;line-height:1.2;margin:0 0 27px}
+.clip-steps{list-style:none;padding:0;counter-reset:clip-step}
+.clip-steps li{display:grid;grid-template-columns:45px minmax(0,1fr);gap:23px;border-top:1px solid var(--line);padding:25px 0;font-size:18px;line-height:1.65;color:var(--sub);counter-increment:clip-step}
+.clip-steps li:before{content:counter(clip-step,decimal-leading-zero);font-family:var(--display);font-size:24px;line-height:1.35;font-weight:750;letter-spacing:-.04em;color:var(--green)}
+.clip-note{border-left:3px solid #83c5a1;padding:4px 0 4px 24px;max-width:1000px;margin-top:30px;font-size:16px;line-height:1.65;color:var(--sub)}
+.clip-note p+p{margin-top:17px}
+.app-clip-page noscript{display:block;margin-top:27px;padding-top:22px;border-top:1px solid var(--line);font-size:16px;color:var(--sub)}
+.app-clip-page .clip-actions noscript{margin:0;padding:0;border:0}
+@media(scripting:none){.app-clip-page #prepare,.app-clip-page #status{display:none}}
+@media(max-width:1000px){.app-clip-page main{padding:53px 36px 40px}.clip-opening{gap:6%}.clip-copy h1{font-size:46px}.clip-copy>p:not(.eyebrow){font-size:19px}.clip-sample{padding:43px 24px 26px}.clip-receipt{padding:30px 23px 22px}.clip-receipt h2{font-size:23px}.clip-shares strong{font-size:26px}.clip-pizza{width:82px;height:82px;top:-40px}}
+@media(max-width:700px){
+ .app-clip-page main{padding:30px 5.5vw 35px}
+ .clip-opening{display:flex;flex-direction:column;gap:35px;align-items:stretch}
+ .clip-copy .eyebrow{font-size:11px;margin-bottom:20px}
+ .clip-copy h1{font-size:clamp(38px,10.2vw,47px);line-height:1.09}
+ .clip-copy>p:not(.eyebrow){font-size:18px;line-height:1.55;margin-top:21px}
+ .clip-actions{margin-top:24px}.app-clip-page #prepare,.app-clip-page #open{font-size:15px;min-height:48px;padding-inline:23px}.app-clip-page #status{font-size:14px;margin-top:14px}
+ .clip-sample{padding:34px 21px 23px;border-radius:25px}
+ .clip-receipt{padding:29px 22px 22px;border-radius:19px}.clip-receipt h2{font-size:24px;margin-bottom:22px}.clip-pizza{width:72px;height:72px;top:-36px;right:3px}
+ .clip-shares{gap:8px;padding-top:20px}.clip-shares span{font-size:13px}.clip-shares strong{font-size:28px}.clip-sample>p{font-size:15px;line-height:1.55;margin-top:21px}
+ .clip-instructions{padding-top:43px}.clip-instructions h2{font-size:30px;margin-bottom:22px}.clip-steps li{grid-template-columns:30px minmax(0,1fr);gap:17px;padding-block:22px;font-size:17px;line-height:1.65}.clip-steps li:before{font-size:22px}
+ .clip-note{padding-left:19px;font-size:15px;margin-top:23px}
+}
+@media(prefers-reduced-motion:reduce){.app-clip-page .clip-shares>div{animation:none}.app-clip-page *{scroll-behavior:auto}}
