@@ -3,7 +3,7 @@
   <head>
     <title>How to Track Subscriptions and Bills You Pay for Family</title>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="apple-itunes-app" content="app-id=1147058670, affiliate-data=pt=117888502&amp;ct=website_smart_banner" />
     <meta name="robots" content="index, follow" />
 
@@ -144,51 +144,22 @@
     }
     </script>
 
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="stylesheet" href="/assets/css/fontawesome-all.min.css" />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Merriweather:300,700,300italic,700italic%7CSource+Sans+Pro:900&amp;display=swap" />
-    <link rel="stylesheet" href="/assets/css/main.css" />
-    <noscript><link rel="stylesheet" href="/assets/css/noscript.css" /></noscript>
-    <link rel="stylesheet" href="/styles/blog.css" />
-    <link rel="stylesheet" href="/styles/site-nav.css" />
-    <link rel="stylesheet" href="../../styles/best-next-step.css" />
-    <link rel="stylesheet" href="/styles/family-recurring-bills.css" />
+    <link rel="preload" href="/assets/home/manrope.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/assets/home/dm-sans.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/styles/reader.css" />
+    <link rel="stylesheet" href="/styles/reader-articles.css" />
+    <link rel="stylesheet" href="/styles/reader-family-subscriptions.css" />
     <link rel="stylesheet" href="/styles/app-language-support.css" />
-    <style>
-      /* This compact register fits the existing full-width family content row. */
-      body.family-bills-page .family-table--cards {
-        min-width: 0;
-        table-layout: fixed;
-      }
-      body.family-bills-page .family-table--cards col:nth-child(1) { width: 31%; }
-      body.family-bills-page .family-table--cards col:nth-child(2) { width: 39%; }
-      body.family-bills-page .family-table--cards col:nth-child(3) { width: 30%; }
-      body.family-bills-page .family-table--cards th,
-      body.family-bills-page .family-table--cards td { overflow-wrap: anywhere; }
-      body.family-bills-page .family-table--cards thead th {
-        text-transform: none;
-        letter-spacing: 0;
-      }
-      @media (max-width: 480px) {
-        body.family-bills-page .family-table--cards th,
-        body.family-bills-page .family-table--cards td {
-          padding: 0.6rem 0.35rem;
-          font-size: 14px;
-        }
-      }
-    </style>
   </head>
 
-  <body class="is-preload blog-page blog-article-page family-bills-page site-nav-page">
+  <body class="reader-page article reader-family-subscriptions is-preload blog-page blog-article-page family-bills-page site-nav-page">
     <div id="wrapper" class="fade-in">
       <header id="header">
         <a href="/" class="logo">You Owe Me</a>
       </header>
 
-      <nav id="nav">
-        <ul class="links">
-          <li><a href="/">You Owe Me</a></li>
+      <nav id="nav"><a href="/" class="identity"><img width="36" height="36" alt="" src="/images/shared/brand/icon_3_0.png">You Owe Me</a>
+        <ul class="links" id="navigation">
           <li><a href="/solutions/">Solutions</a></li>
           <li><a href="/features/">Features</a></li>
           <li><a href="/reviews/">Reviews</a></li>
@@ -196,11 +167,11 @@
           <li><a href="/compare/">Compare</a></li>
           <li class="active"><a href="/blog/">Blog</a></li>
         </ul>
-      </nav>
+      <div class="navend"><a class="get" href="https://apps.apple.com/us/app/loan-tracker-you-owe-me/id1147058670?ppid=bc366b6c-90ff-4cde-9ae7-d420c6512e7a&amp;pt=117888502&amp;ct=website_cta&amp;mt=8" data-cta-location="navigation">Get the app <svg class="sym next" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"></path></svg></a><button class="menu" type="button" aria-controls="navigation" aria-label="Open menu" aria-expanded="false"><svg class="sym menu" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24"><path d="M3 8h18M3 16h18"></path></svg><svg class="sym close" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"></path></svg></button></div></nav>
 
-      <div id="main">
+      <div class="read-progress" aria-hidden="true"></div><div id="main" role="main">
         <article class="post featured">
-          <nav class="family-breadcrumb" aria-label="Breadcrumb">
+          <div class="banner family-subscriptions-banner"><section class="bound family-subscriptions-opening" aria-labelledby="family-hero-title"><div class="family-subscriptions-heading">          <nav class="family-breadcrumb" aria-label="Breadcrumb">
             <a href="/">Home</a>
             <span aria-hidden="true">/</span>
             <a href="/blog/">Blog</a>
@@ -208,29 +179,7 @@
             <span aria-current="page">How to Track Subscriptions and Bills You Pay for Family</span>
           </nav>
 
-          <section class="family-hero" aria-labelledby="family-hero-title">
-            <div class="family-hero-copy">
-              <p class="family-eyebrow">Family bills and recurring charges</p>
-              <header class="major">
-                <h1 id="family-hero-title">How to Track Subscriptions and Bills You Pay for Family</h1>
-              </header>
-              <p class="family-hero-answer">
-                The simplest way to track subscriptions and bills you pay for family is to keep one recurring bill record with the family member, bill name, amount, billing cycle, who paid, whether reimbursement is expected, repayments received, and the current balance. Review it monthly so recurring charges do not disappear into memory, bank history, or old messages.
-              </p>
-              <p class="family-hero-support"><a href="#several-cards-title">See the example across two cards</a></p>
-              <p class="family-hero-support">
-                This works whether you pay a parent&rsquo;s phone plan, renew a shared subscription, cover a child&rsquo;s service, handle a sibling-shared bill, or manage several small family charges from your own card.
-              </p>
-              <div class="family-chip-row" aria-label="Common recurring family bill situations">
-                <span>Parent phone plans</span>
-                <span>Family subscriptions</span>
-                <span>Utilities and services</span>
-                <span>Sibling reimbursements</span>
-                <span>Partial repayments</span>
-                <span>Monthly review</span>
-              </div>
-            </div>
-            <figure class="family-hero-media">
+<p class="family-eyebrow">Family bills and recurring charges</p><header class="major"><h1 id="family-hero-title">How to Track <em>Subscriptions and Bills</em> You Pay for Family</h1></header><p class="family-hero-support"><a href="#several-cards-title">See the example across two cards</a></p></div><figure class="family-hero-media">
               <img
                 src="/images/blog/how-to-track-subscriptions-and-bills-you-pay-for-family/family-recurring-bills-tracker-hero.webp"
                 alt="Adult child organizing recurring family bills and subscriptions in one clear record."
@@ -240,9 +189,19 @@
                 width="1536"
                 height="1024"
               />
-            </figure>
-          </section>
-
+            </figure></section></div><div class="bound reading family-subscriptions-reading"><div class="copy">
+<p class="family-hero-answer">
+                The simplest way to track subscriptions and bills you pay for family is to keep one recurring bill record with the family member, bill name, amount, billing cycle, who paid, whether reimbursement is expected, repayments received, and the current balance. Review it monthly so recurring charges do not disappear into memory, bank history, or old messages.
+              </p><p class="family-hero-support">
+                This works whether you pay a parent&rsquo;s phone plan, renew a shared subscription, cover a child&rsquo;s service, handle a sibling-shared bill, or manage several small family charges from your own card.
+              </p><div class="family-chip-row" aria-label="Common recurring family bill situations">
+                <span>Parent phone plans</span>
+                <span>Family subscriptions</span>
+                <span>Utilities and services</span>
+                <span>Sibling reimbursements</span>
+                <span>Partial repayments</span>
+                <span>Monthly review</span>
+              </div>
           <section class="family-direct-answer" aria-labelledby="direct-answer-title">
             <div class="family-answer-card">
               <p class="family-eyebrow">Direct answer</p>
@@ -335,81 +294,81 @@
               </figure>
             </div>
 
-            <div class="family-table-scroll" tabindex="0" aria-label="What to include in a family recurring bill log table">
-              <table class="family-table">
+            <div class="family-table-scroll" tabindex="0" role="region" aria-label="What to include in a family recurring bill log table">
+              <table class="family-table" role="table">
                 <caption>What to include in a family recurring bill log</caption>
-                <thead>
-                  <tr>
-                    <th scope="col">Field</th>
-                    <th scope="col">What to write</th>
-                    <th scope="col">Why it matters</th>
+                <thead role="rowgroup">
+                  <tr role="row">
+                    <th scope="col" role="columnheader" id="family-sub-table-1-col-1">Field</th>
+                    <th scope="col" role="columnheader" id="family-sub-table-1-col-2">What to write</th>
+                    <th scope="col" role="columnheader" id="family-sub-table-1-col-3">Why it matters</th>
                   </tr>
                 </thead>
-                <tbody>
-                  <tr>
-                    <td>Family member</td>
-                    <td>Example: Mom, Dad, Alex, sibling group</td>
-                    <td>Keeps the bill attached to the right person or family situation.</td>
+                <tbody role="rowgroup">
+                  <tr role="row">
+                    <td role="cell" headers="family-sub-table-1-col-1" data-label="Field">Family member</td>
+                    <td role="cell" headers="family-sub-table-1-col-2" data-label="What to write">Example: Mom, Dad, Alex, sibling group</td>
+                    <td role="cell" headers="family-sub-table-1-col-3" data-label="Why it matters">Keeps the bill attached to the right person or family situation.</td>
                   </tr>
-                  <tr>
-                    <td>Bill or subscription name</td>
-                    <td>Example: phone plan, internet, streaming, pharmacy supplies</td>
-                    <td>Makes the charge recognizable later.</td>
+                  <tr role="row">
+                    <td role="cell" headers="family-sub-table-1-col-1" data-label="Field">Bill or subscription name</td>
+                    <td role="cell" headers="family-sub-table-1-col-2" data-label="What to write">Example: phone plan, internet, streaming, pharmacy supplies</td>
+                    <td role="cell" headers="family-sub-table-1-col-3" data-label="Why it matters">Makes the charge recognizable later.</td>
                   </tr>
-                  <tr>
-                    <td>Amount</td>
-                    <td>Example: $38.00</td>
-                    <td>Prevents guessing.</td>
+                  <tr role="row">
+                    <td role="cell" headers="family-sub-table-1-col-1" data-label="Field">Amount</td>
+                    <td role="cell" headers="family-sub-table-1-col-2" data-label="What to write">Example: $38.00</td>
+                    <td role="cell" headers="family-sub-table-1-col-3" data-label="Why it matters">Prevents guessing.</td>
                   </tr>
-                  <tr>
-                    <td>Billing cycle</td>
-                    <td>Example: monthly, yearly, every 2 weeks</td>
-                    <td>Shows when it will happen again.</td>
+                  <tr role="row">
+                    <td role="cell" headers="family-sub-table-1-col-1" data-label="Field">Billing cycle</td>
+                    <td role="cell" headers="family-sub-table-1-col-2" data-label="What to write">Example: monthly, yearly, every 2 weeks</td>
+                    <td role="cell" headers="family-sub-table-1-col-3" data-label="Why it matters">Shows when it will happen again.</td>
                   </tr>
-                  <tr>
-                    <td>Renewal or due date</td>
-                    <td>Example: 5th of each month</td>
-                    <td>Helps with review and reminders.</td>
+                  <tr role="row">
+                    <td role="cell" headers="family-sub-table-1-col-1" data-label="Field">Renewal or due date</td>
+                    <td role="cell" headers="family-sub-table-1-col-2" data-label="What to write">Example: 5th of each month</td>
+                    <td role="cell" headers="family-sub-table-1-col-3" data-label="Why it matters">Helps with review and reminders.</td>
                   </tr>
-                  <tr>
-                    <td>Who paid</td>
-                    <td>Example: you</td>
-                    <td>Shows who covered it first.</td>
+                  <tr role="row">
+                    <td role="cell" headers="family-sub-table-1-col-1" data-label="Field">Who paid</td>
+                    <td role="cell" headers="family-sub-table-1-col-2" data-label="What to write">Example: you</td>
+                    <td role="cell" headers="family-sub-table-1-col-3" data-label="Why it matters">Shows who covered it first.</td>
                   </tr>
-                  <tr>
-                    <td>Payment method</td>
-                    <td>Example: your card, bank transfer, cash</td>
-                    <td>Helps find the charge later if needed.</td>
+                  <tr role="row">
+                    <td role="cell" headers="family-sub-table-1-col-1" data-label="Field">Payment method</td>
+                    <td role="cell" headers="family-sub-table-1-col-2" data-label="What to write">Example: your card, bank transfer, cash</td>
+                    <td role="cell" headers="family-sub-table-1-col-3" data-label="Why it matters">Helps find the charge later if needed.</td>
                   </tr>
-                  <tr>
-                    <td>Reimbursement expected?</td>
-                    <td>Example: yes, no, partial, review later</td>
-                    <td>Separates gifts from repayable expenses.</td>
+                  <tr role="row">
+                    <td role="cell" headers="family-sub-table-1-col-1" data-label="Field">Reimbursement expected?</td>
+                    <td role="cell" headers="family-sub-table-1-col-2" data-label="What to write">Example: yes, no, partial, review later</td>
+                    <td role="cell" headers="family-sub-table-1-col-3" data-label="Why it matters">Separates gifts from repayable expenses.</td>
                   </tr>
-                  <tr>
-                    <td>Who should reimburse</td>
-                    <td>Example: parent, sibling, shared between siblings</td>
-                    <td>Keeps responsibility clear.</td>
+                  <tr role="row">
+                    <td role="cell" headers="family-sub-table-1-col-1" data-label="Field">Who should reimburse</td>
+                    <td role="cell" headers="family-sub-table-1-col-2" data-label="What to write">Example: parent, sibling, shared between siblings</td>
+                    <td role="cell" headers="family-sub-table-1-col-3" data-label="Why it matters">Keeps responsibility clear.</td>
                   </tr>
-                  <tr>
-                    <td>Repayments received</td>
-                    <td>Example: $20 from Dad, $30 from sister</td>
-                    <td>Keeps partial repayments visible.</td>
+                  <tr role="row">
+                    <td role="cell" headers="family-sub-table-1-col-1" data-label="Field">Repayments received</td>
+                    <td role="cell" headers="family-sub-table-1-col-2" data-label="What to write">Example: $20 from Dad, $30 from sister</td>
+                    <td role="cell" headers="family-sub-table-1-col-3" data-label="Why it matters">Keeps partial repayments visible.</td>
                   </tr>
-                  <tr>
-                    <td>Current balance</td>
-                    <td>Example: $18 still open</td>
-                    <td>Shows what remains after repayments.</td>
+                  <tr role="row">
+                    <td role="cell" headers="family-sub-table-1-col-1" data-label="Field">Current balance</td>
+                    <td role="cell" headers="family-sub-table-1-col-2" data-label="What to write">Example: $18 still open</td>
+                    <td role="cell" headers="family-sub-table-1-col-3" data-label="Why it matters">Shows what remains after repayments.</td>
                   </tr>
-                  <tr>
-                    <td>Notes or receipt reference</td>
-                    <td>Example: &ldquo;phone plan May&rdquo; or &ldquo;pharmacy supplies&rdquo;</td>
-                    <td>Gives context without over-documenting sensitive details.</td>
+                  <tr role="row">
+                    <td role="cell" headers="family-sub-table-1-col-1" data-label="Field">Notes or receipt reference</td>
+                    <td role="cell" headers="family-sub-table-1-col-2" data-label="What to write">Example: &ldquo;phone plan May&rdquo; or &ldquo;pharmacy supplies&rdquo;</td>
+                    <td role="cell" headers="family-sub-table-1-col-3" data-label="Why it matters">Gives context without over-documenting sensitive details.</td>
                   </tr>
-                  <tr>
-                    <td>Next review date</td>
-                    <td>Example: end of month</td>
-                    <td>Prevents recurring bills from being forgotten.</td>
+                  <tr role="row">
+                    <td role="cell" headers="family-sub-table-1-col-1" data-label="Field">Next review date</td>
+                    <td role="cell" headers="family-sub-table-1-col-2" data-label="What to write">Example: end of month</td>
+                    <td role="cell" headers="family-sub-table-1-col-3" data-label="Why it matters">Prevents recurring bills from being forgotten.</td>
                   </tr>
                 </tbody>
               </table>
@@ -421,17 +380,18 @@
 
           <section class="family-wide-section" aria-labelledby="several-cards-title">
             <h2 id="several-cards-title">Track family subscriptions across several cards</h2>
+<div class="family-renewals" data-motion aria-hidden="true"><div class="family-renewal-track"></div><div class="family-renewal-node"><span class="family-renewal-date">1st</span><i class="family-renewal-dot"></i><div class="family-renewal-event">Phone plan</div><strong>$38</strong><span class="family-renewal-card">Your everyday card</span></div><div class="family-renewal-node"><span class="family-renewal-date">8th</span><i class="family-renewal-dot"></i><div class="family-renewal-event">Streaming</div><strong>$12</strong><span class="family-renewal-card">Your subscriptions card</span></div><div class="family-renewal-node"><span class="family-renewal-date">15th</span><i class="family-renewal-dot"></i><div class="family-renewal-event">Household service</div><strong>$90</strong><span class="family-renewal-card">Your everyday card</span></div></div>
             <p>Keep one row per service with who uses it, the account owner, the actual amount and billing cycle, the next renewal or review date, the person and card charged, and the agreed reimbursement. Simple card nicknames such as &ldquo;Your everyday card&rdquo; and &ldquo;Your subscriptions card&rdquo; are enough; no full card numbers are needed.</p>
             <p>Separate where a charge lands from who agreed to pay it back. Moving a subscription to another card does not create a second expense or automatically make it another person&rsquo;s debt.</p>
             <div class="family-table-scroll" tabindex="0" role="region" aria-label="Fictional family subscription register across two cards">
-              <table class="family-table family-table--cards">
+              <table class="family-table family-table--cards" role="table">
                 <caption>Fictional subscription register (USD)</caption>
                 <colgroup><col /><col /><col /></colgroup>
-                <thead><tr><th scope="col">Service, cost and cycle</th><th scope="col">Card label</th><th scope="col">Agreed repayment</th></tr></thead>
-                <tbody>
-                  <tr><td>Phone plan<br />$38 monthly<br />Renews 1st</td><td>Your everyday card</td><td>Mom repays $38.</td></tr>
-                  <tr><td>Streaming<br />$12 monthly<br />Renews 8th</td><td>Your subscriptions card</td><td>Mom repays $12.</td></tr>
-                  <tr><td>Household service<br />$90 monthly<br />Renews 15th</td><td>Your everyday card</td><td>Sister repays $45; you cover $45.</td></tr>
+                <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader" id="family-sub-table-2-col-1">Service, cost and cycle</th><th scope="col" role="columnheader" id="family-sub-table-2-col-2">Card label</th><th scope="col" role="columnheader" id="family-sub-table-2-col-3">Agreed repayment</th></tr></thead>
+                <tbody role="rowgroup">
+                  <tr role="row"><td role="cell" headers="family-sub-table-2-col-1" data-label="Service, cost and cycle">Phone plan<br />$38 monthly<br />Renews 1st</td><td role="cell" headers="family-sub-table-2-col-2" data-label="Card label">Your everyday card</td><td role="cell" headers="family-sub-table-2-col-3" data-label="Agreed repayment">Mom repays $38.</td></tr>
+                  <tr role="row"><td role="cell" headers="family-sub-table-2-col-1" data-label="Service, cost and cycle">Streaming<br />$12 monthly<br />Renews 8th</td><td role="cell" headers="family-sub-table-2-col-2" data-label="Card label">Your subscriptions card</td><td role="cell" headers="family-sub-table-2-col-3" data-label="Agreed repayment">Mom repays $12.</td></tr>
+                  <tr role="row"><td role="cell" headers="family-sub-table-2-col-1" data-label="Service, cost and cycle">Household service<br />$90 monthly<br />Renews 15th</td><td role="cell" headers="family-sub-table-2-col-2" data-label="Card label">Your everyday card</td><td role="cell" headers="family-sub-table-2-col-3" data-label="Agreed repayment">Sister repays $45; you cover $45.</td></tr>
                 </tbody>
               </table>
             </div>
@@ -449,91 +409,91 @@
           <section class="family-wide-section" aria-labelledby="example-log-title">
             <h2 id="example-log-title">Example: one month of family subscriptions and bills</h2>
             <p>In this fictional USD example, Mom and Dad agreed to repay their listed bills in full. You and your sister split the $90 household service equally: her share is $45, and you cover your own $45. Each running balance belongs to the named person; this is not one shared family total.</p>
-            <div class="family-table-scroll" tabindex="0" aria-label="Example family bill log table">
-              <table class="family-table family-table--example">
+            <div class="family-table-scroll" tabindex="0" role="region" aria-label="Example family bill log table">
+              <table class="family-table family-table--example" role="table">
                 <caption>Fictional family bill log: a separate balance for each person (USD)</caption>
-                <thead>
-                  <tr>
-                    <th scope="col">Date</th>
-                    <th scope="col">Family member</th>
-                    <th scope="col">Bill or event</th>
-                    <th scope="col">Type</th>
-                    <th scope="col">Full bill paid by you</th>
-                    <th scope="col">Repaid</th>
-                    <th scope="col">Balance owed by this person</th>
-                    <th scope="col">Note</th>
+                <thead role="rowgroup">
+                  <tr role="row">
+                    <th scope="col" role="columnheader" id="family-sub-table-3-col-1">Date</th>
+                    <th scope="col" role="columnheader" id="family-sub-table-3-col-2">Family member</th>
+                    <th scope="col" role="columnheader" id="family-sub-table-3-col-3">Bill or event</th>
+                    <th scope="col" role="columnheader" id="family-sub-table-3-col-4">Type</th>
+                    <th scope="col" role="columnheader" id="family-sub-table-3-col-5">Full bill paid by you</th>
+                    <th scope="col" role="columnheader" id="family-sub-table-3-col-6">Repaid</th>
+                    <th scope="col" role="columnheader" id="family-sub-table-3-col-7">Balance owed by this person</th>
+                    <th scope="col" role="columnheader" id="family-sub-table-3-col-8">Note</th>
                   </tr>
                 </thead>
-                <tbody>
-                  <tr>
-                    <td>June 1</td>
-                    <td>Mom</td>
-                    <td>Phone plan</td>
-                    <td>Recurring bill</td>
-                    <td>$38</td>
-                    <td>-</td>
-                    <td>$38</td>
-                    <td>Renews monthly</td>
+                <tbody role="rowgroup">
+                  <tr role="row">
+                    <td role="cell" headers="family-sub-table-3-col-1" data-label="Date">June 1</td>
+                    <td role="cell" headers="family-sub-table-3-col-2" data-label="Family member">Mom</td>
+                    <td role="cell" headers="family-sub-table-3-col-3" data-label="Bill or event">Phone plan</td>
+                    <td role="cell" headers="family-sub-table-3-col-4" data-label="Type">Recurring bill</td>
+                    <td role="cell" headers="family-sub-table-3-col-5" data-label="Full bill paid by you">$38</td>
+                    <td role="cell" headers="family-sub-table-3-col-6" data-label="Repaid">-</td>
+                    <td role="cell" headers="family-sub-table-3-col-7" data-label="Balance owed by this person">$38</td>
+                    <td role="cell" headers="family-sub-table-3-col-8" data-label="Note">Renews monthly</td>
                   </tr>
-                  <tr>
-                    <td>June 3</td>
-                    <td>Dad</td>
-                    <td>Internet</td>
-                    <td>Recurring bill</td>
-                    <td>$48</td>
-                    <td>-</td>
-                    <td>$48</td>
-                    <td>Separate parent balance</td>
+                  <tr role="row">
+                    <td role="cell" headers="family-sub-table-3-col-1" data-label="Date">June 3</td>
+                    <td role="cell" headers="family-sub-table-3-col-2" data-label="Family member">Dad</td>
+                    <td role="cell" headers="family-sub-table-3-col-3" data-label="Bill or event">Internet</td>
+                    <td role="cell" headers="family-sub-table-3-col-4" data-label="Type">Recurring bill</td>
+                    <td role="cell" headers="family-sub-table-3-col-5" data-label="Full bill paid by you">$48</td>
+                    <td role="cell" headers="family-sub-table-3-col-6" data-label="Repaid">-</td>
+                    <td role="cell" headers="family-sub-table-3-col-7" data-label="Balance owed by this person">$48</td>
+                    <td role="cell" headers="family-sub-table-3-col-8" data-label="Note">Separate parent balance</td>
                   </tr>
-                  <tr>
-                    <td>June 8</td>
-                    <td>Mom</td>
-                    <td>Streaming subscription</td>
-                    <td>Subscription</td>
-                    <td>$12</td>
-                    <td>-</td>
-                    <td>$50</td>
-                    <td>Same Mom balance</td>
+                  <tr role="row">
+                    <td role="cell" headers="family-sub-table-3-col-1" data-label="Date">June 8</td>
+                    <td role="cell" headers="family-sub-table-3-col-2" data-label="Family member">Mom</td>
+                    <td role="cell" headers="family-sub-table-3-col-3" data-label="Bill or event">Streaming subscription</td>
+                    <td role="cell" headers="family-sub-table-3-col-4" data-label="Type">Subscription</td>
+                    <td role="cell" headers="family-sub-table-3-col-5" data-label="Full bill paid by you">$12</td>
+                    <td role="cell" headers="family-sub-table-3-col-6" data-label="Repaid">-</td>
+                    <td role="cell" headers="family-sub-table-3-col-7" data-label="Balance owed by this person">$50</td>
+                    <td role="cell" headers="family-sub-table-3-col-8" data-label="Note">Same Mom balance</td>
                   </tr>
-                  <tr>
-                    <td>June 12</td>
-                    <td>Mom</td>
-                    <td>Partial repayment</td>
-                    <td>Repayment</td>
-                    <td>-</td>
-                    <td>$25</td>
-                    <td>$25</td>
-                    <td>Bank transfer</td>
+                  <tr role="row">
+                    <td role="cell" headers="family-sub-table-3-col-1" data-label="Date">June 12</td>
+                    <td role="cell" headers="family-sub-table-3-col-2" data-label="Family member">Mom</td>
+                    <td role="cell" headers="family-sub-table-3-col-3" data-label="Bill or event">Partial repayment</td>
+                    <td role="cell" headers="family-sub-table-3-col-4" data-label="Type">Repayment</td>
+                    <td role="cell" headers="family-sub-table-3-col-5" data-label="Full bill paid by you">-</td>
+                    <td role="cell" headers="family-sub-table-3-col-6" data-label="Repaid">$25</td>
+                    <td role="cell" headers="family-sub-table-3-col-7" data-label="Balance owed by this person">$25</td>
+                    <td role="cell" headers="family-sub-table-3-col-8" data-label="Note">Bank transfer</td>
                   </tr>
-                  <tr>
-                    <td>June 15</td>
-                    <td>Sister</td>
-                    <td>Parent household service</td>
-                    <td>Shared cost</td>
-                    <td>$90</td>
-                    <td>-</td>
-                    <td>$45</td>
-                    <td>Sister&rsquo;s $45 share; your own $45 excluded</td>
+                  <tr role="row">
+                    <td role="cell" headers="family-sub-table-3-col-1" data-label="Date">June 15</td>
+                    <td role="cell" headers="family-sub-table-3-col-2" data-label="Family member">Sister</td>
+                    <td role="cell" headers="family-sub-table-3-col-3" data-label="Bill or event">Parent household service</td>
+                    <td role="cell" headers="family-sub-table-3-col-4" data-label="Type">Shared cost</td>
+                    <td role="cell" headers="family-sub-table-3-col-5" data-label="Full bill paid by you">$90</td>
+                    <td role="cell" headers="family-sub-table-3-col-6" data-label="Repaid">-</td>
+                    <td role="cell" headers="family-sub-table-3-col-7" data-label="Balance owed by this person">$45</td>
+                    <td role="cell" headers="family-sub-table-3-col-8" data-label="Note">Sister&rsquo;s $45 share; your own $45 excluded</td>
                   </tr>
-                  <tr>
-                    <td>June 20</td>
-                    <td>Sister</td>
-                    <td>Reimbursement for household service</td>
-                    <td>Repayment</td>
-                    <td>-</td>
-                    <td>$45</td>
-                    <td>$0</td>
-                    <td>Sister&rsquo;s full share received; her balance is settled</td>
+                  <tr role="row">
+                    <td role="cell" headers="family-sub-table-3-col-1" data-label="Date">June 20</td>
+                    <td role="cell" headers="family-sub-table-3-col-2" data-label="Family member">Sister</td>
+                    <td role="cell" headers="family-sub-table-3-col-3" data-label="Bill or event">Reimbursement for household service</td>
+                    <td role="cell" headers="family-sub-table-3-col-4" data-label="Type">Repayment</td>
+                    <td role="cell" headers="family-sub-table-3-col-5" data-label="Full bill paid by you">-</td>
+                    <td role="cell" headers="family-sub-table-3-col-6" data-label="Repaid">$45</td>
+                    <td role="cell" headers="family-sub-table-3-col-7" data-label="Balance owed by this person">$0</td>
+                    <td role="cell" headers="family-sub-table-3-col-8" data-label="Note">Sister&rsquo;s full share received; her balance is settled</td>
                   </tr>
-                  <tr>
-                    <td>July 1</td>
-                    <td>Mom</td>
-                    <td>Phone plan renews</td>
-                    <td>Recurring bill</td>
-                    <td>$38</td>
-                    <td>-</td>
-                    <td>$63</td>
-                    <td>$25 open + new $38</td>
+                  <tr role="row">
+                    <td role="cell" headers="family-sub-table-3-col-1" data-label="Date">July 1</td>
+                    <td role="cell" headers="family-sub-table-3-col-2" data-label="Family member">Mom</td>
+                    <td role="cell" headers="family-sub-table-3-col-3" data-label="Bill or event">Phone plan renews</td>
+                    <td role="cell" headers="family-sub-table-3-col-4" data-label="Type">Recurring bill</td>
+                    <td role="cell" headers="family-sub-table-3-col-5" data-label="Full bill paid by you">$38</td>
+                    <td role="cell" headers="family-sub-table-3-col-6" data-label="Repaid">-</td>
+                    <td role="cell" headers="family-sub-table-3-col-7" data-label="Balance owed by this person">$63</td>
+                    <td role="cell" headers="family-sub-table-3-col-8" data-label="Note">$25 open + new $38</td>
                   </tr>
                 </tbody>
               </table>
@@ -871,7 +831,7 @@
               data-track-location="family_recurring_bills_article_final_app_cta"
             >
               <span class="sr-only">Download You Owe Me on the App Store</span>
-              <img src="https://tools.applemediaservices.com/api/badges/download-on-the-app-store/black/en-us?size=250x83" alt="Download You Owe Me on the App Store" width="250" height="83" />
+              <img src="/images/shared/app-store/download-on-the-app-store-black.svg" alt="Download You Owe Me on the App Store" width="250" height="83" />
             </a>
           </section>
 
@@ -879,7 +839,7 @@
           <ul class="family-footer-links">
             <li><a href="/blog/" class="button">Back to blog</a></li>
           </ul>
-        </article>
+</div></div>        </article>
       </div>
 
       <div id="copyright">
@@ -901,13 +861,7 @@
 
     <script src="/scripts/sales.js?v=kohome20261106"></script>
     <script type="module" src="/scripts/analytics.js?v=komoney20261106"></script>
-    <script src="/assets/js/jquery.min.js"></script>
-    <script src="/assets/js/jquery.scrollex.min.js"></script>
-    <script src="/assets/js/jquery.scrolly.min.js"></script>
-    <script src="/assets/js/browser.min.js"></script>
-    <script src="/assets/js/breakpoints.min.js"></script>
-    <script src="/assets/js/util.js"></script>
-    <script src="/assets/js/main.js?v=kohome20261106"></script>
     <script src="/scripts/app-language-support.js?v=kohome20261106"></script>
+    <script src="/scripts/reader.js"></script>
   </body>
 </html>
