@@ -1,0 +1,107 @@
+/* Approved reader exception: white/mint, Manrope/DM Sans and forest controls. The graph illustrates the original fictional history, not an application interface. All source media, files and import links remain original. */
+.reader-import-guide .ig-hero{padding-block:32px 68px}
+.reader-import-guide .lit-breadcrumb{display:flex;flex-wrap:wrap;gap:9px;font-size:13px;line-height:1.5;color:var(--sub);margin-bottom:43px}
+.reader-import-guide .lit-hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:7%;align-items:center}
+.reader-import-guide .lit-eyebrow{color:var(--green);font-size:12px;font-weight:720;letter-spacing:.035em;margin-bottom:22px}
+.reader-import-guide .lit-hero h1{font-size:clamp(42px,4.25vw,62px);font-weight:755;line-height:1.06;letter-spacing:-.05em;max-width:20ch;text-wrap:balance}
+.reader-import-guide .lit-hero h1 em{font-style:normal;color:var(--green)}
+.reader-import-guide .lit-hero p{color:var(--sub);font-size:17px;line-height:1.6;margin-top:20px;max-width:55ch}
+.reader-import-guide .lit-hero .lit-lead{font-size:20px;margin-top:27px;line-height:1.58}
+.reader-import-guide .lit-hero .lit-small{font-size:14px}
+.reader-import-guide .lit-actions{display:flex;flex-wrap:wrap;gap:14px 18px;align-items:center;margin-block:25px}
+.reader-import-guide .lit-button{display:inline-flex;align-items:center;justify-content:center;min-height:47px;padding:11px 23px;border-radius:30px;font-size:15px;line-height:1.4;font-weight:700;text-align:center;text-decoration:none}
+.reader-import-guide .lit-button--primary{background:var(--hot);color:white}
+.reader-import-guide .lit-button--primary:hover{color:white;background:#1b5945}
+.reader-import-guide .lit-button--secondary{background:#e7f7ee;color:var(--hot);border:1px solid var(--line)}
+.reader-import-guide .ig-quick-files{display:flex;flex-wrap:wrap;gap:13px}
+.reader-import-guide .ig-quick-files a{font-size:14px;display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:65px;padding:6px 13px;border:1px solid #b8d8c7;background:#ffffffa8;border-radius:9px}
+.reader-import-guide .lit-history{padding:31px 29px;border:1px solid #dce9e2;border-radius:28px;background:#fff;box-shadow:0 20px 45px #164c3410}
+.reader-import-guide .lit-history h2{font-size:23px;line-height:1.3;font-weight:740;letter-spacing:-.035em;max-width:23ch;text-wrap:balance}
+.reader-import-guide .lit-history dl{display:flex;flex-wrap:wrap;gap:18px;margin:28px 0 0}
+.reader-import-guide .lit-history dl>div{flex:1 1 104px;min-width:max-content;border-top:1px solid var(--line);padding-top:12px}
+.reader-import-guide .lit-history dt{font-size:13px;color:var(--sub)}
+.reader-import-guide .lit-history dd{font:740 30px/1.3 Man,system-ui,sans-serif;margin:8px 0 0;letter-spacing:-.04em;white-space:nowrap;color:var(--green)}
+.reader-import-guide .lit-history dl>div:last-child dd{color:var(--hot)}
+.reader-import-guide .lit-history p{font-size:13px;line-height:1.6}
+.reader-import-guide .lit-history .lit-flow{padding-top:17px;border-top:1px solid var(--line);font-size:14px;font-weight:650;color:var(--hot)}
+.reader-import-guide .ig-graph{container-type:inline-size;font-size:14px;margin-top:26px;padding-top:10px;border-top:1px solid var(--line)}
+.reader-import-guide .ig-graph-axis{min-width:0}.reader-import-guide .ig-plot{grid-column:1/-1;min-width:0;height:180px;position:relative}
+.reader-import-guide .ig-plot svg{position:absolute;inset:0;display:block;width:100%;height:100%;fill:none;overflow:visible}
+.reader-import-guide .ig-grid{stroke:#deebe3;stroke-width:1;vector-effect:non-scaling-stroke}
+.reader-import-guide .ig-guide{stroke:#c3dfcf;stroke-width:2;vector-effect:non-scaling-stroke}
+.reader-import-guide .ig-trace{stroke:#287258;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.reader-import-guide .ig-dot{position:absolute;width:10px;height:10px;border:2px solid #287258;border-radius:50%;background:white;transform:translate(-50%,-50%)}
+.reader-import-guide .ig-dot--1{left:12.5%;top:13.846%}.reader-import-guide .ig-dot--2{left:37.5%;top:22.615%}.reader-import-guide .ig-dot--3{left:62.5%;top:40.154%}.reader-import-guide .ig-dot--4{left:87.5%;top:34.308%}
+.reader-import-guide .ig-zero{position:absolute;left:0;top:84%;transform:translateY(-50%);font-size:11px;color:var(--sub);background:white;padding-inline-end:5px}
+.reader-import-guide .ig-graph-key{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:8px}
+.reader-import-guide .ig-graph-key>div{min-width:0;text-align:center}
+.reader-import-guide .ig-graph-key span{font-size:12px;display:block;color:var(--sub)}
+.reader-import-guide .ig-graph-key b{font:700 17px/1.4 Man,system-ui,sans-serif;display:block;margin-top:5px;white-space:nowrap;color:var(--green)}
+.reader-import-guide .ig-new-lending em{font-size:11px;font-style:normal;display:block;white-space:nowrap;margin-top:6px;color:var(--hot);background:#e2f7eb;border-radius:8px;padding:4px 5px}
+.reader-import-guide .ig-reading{display:block;max-width:1170px;padding-block:38px 90px}
+.reader-import-guide .copy{font-size:19px;line-height:1.7}
+.reader-import-guide .copy .lit-section{margin-block:70px;scroll-margin-block:32px}
+.reader-import-guide .copy .lit-section>p{max-width:76ch;margin-block:21px}
+.reader-import-guide .copy h2{font-size:clamp(28px,3vw,37px);line-height:1.18;font-weight:750;letter-spacing:-.04em;max-width:32ch;margin-bottom:25px;text-wrap:pretty}
+.reader-import-guide .copy h3{font-size:24px;line-height:1.3;font-weight:725;letter-spacing:-.03em}
+.reader-import-guide .copy h4{font-size:20px;line-height:1.35;font-weight:725}
+.reader-import-guide .copy .lit-small{font-size:14px;color:var(--sub);line-height:1.6}
+.reader-import-guide .lit-contents{padding-block:26px;border-block:1px solid var(--line)}
+.reader-import-guide .copy .lit-contents h2{font-size:19px;margin-bottom:18px}
+.reader-import-guide .copy .lit-contents ul{display:flex;flex-wrap:wrap;gap:8px 30px;list-style:none;margin:0;padding:0}
+.reader-import-guide .copy .lit-contents li{margin:0;font-size:15px}
+.reader-import-guide .lit-contents a{min-height:44px;display:inline-flex;align-items:center}
+.reader-import-guide .lit-grid{display:grid;gap:30px;margin-block:32px}
+.reader-import-guide .lit-grid--four{grid-template-columns:1fr 1fr}
+.reader-import-guide .lit-grid--three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.reader-import-guide .lit-card{border-top:1px solid var(--line);padding-top:25px}
+.reader-import-guide .lit-card p{font-size:17px;line-height:1.65;margin-top:15px}
+.reader-import-guide .lit-note{padding:24px 28px;background:#f0faf5;border-inline-start:3px solid #a0c9b5;border-radius:0 23px 23px 0}
+.reader-import-guide .lit-scroll-cue{display:none}
+.reader-import-guide .lit-table-scroll{container-type:inline-size;max-width:100%;width:100%;overflow:auto;border:1px solid var(--line);border-radius:23px;margin-block:30px}
+.reader-import-guide .lit-table-scroll:focus-visible{outline-offset:8px}
+body.reader-import-guide.article .copy .ig-table{width:100%;min-width:680px;table-layout:auto;margin:0;font-size:16px}
+.reader-import-guide .ig-col-date{width:21%}.reader-import-guide .ig-col-event{width:43%}.reader-import-guide .ig-col-amount,.reader-import-guide .ig-col-balance{width:18%}
+body.reader-import-guide.article .copy .ig-table caption{font-size:18px;text-align:left;padding:20px 19px;font-weight:700;background:white;line-height:1.5}
+body.reader-import-guide.article .copy .ig-table :is(th,td){font-size:16px;line-height:1.55;padding:19px 15px;border-bottom:1px solid var(--line);vertical-align:top;overflow-wrap:break-word}
+body.reader-import-guide.article .copy .ig-table thead th{font-size:14px;white-space:nowrap}
+body.reader-import-guide.article .copy .ig-table tbody th{background:#f2faf6;font-weight:550}
+body.reader-import-guide.article .copy .ig-table tbody td:last-child{font-weight:720;color:var(--green)}
+body.reader-import-guide.article .copy .ig-table tbody tr:last-child :is(th,td){border-bottom:0}
+.reader-import-guide .ig-money{white-space:nowrap;display:inline-block}
+.reader-import-guide .lit-notes{padding:31px;border:1px solid var(--line);border-radius:25px;background:#f6fbf8;margin-block:35px}
+.reader-import-guide .lit-notes pre{font:450 16px/1.8 ui-monospace,SFMono-Regular,Consolas,monospace;color:#35453f;white-space:pre-wrap;overflow-wrap:anywhere;margin-top:22px;user-select:text}
+.reader-import-guide .copy .lit-screenshot{padding:20px;border:1px solid var(--line);border-radius:26px;background:#f5fbf8;margin-block:36px}
+.reader-import-guide .lit-screenshot img{width:100%;border-radius:14px}
+.reader-import-guide .copy .lit-screenshot figcaption{font-size:14px;line-height:1.6;margin-top:20px}
+.reader-import-guide .lit-image-link{font-size:14px;display:inline-flex;align-items:center;min-height:44px;margin-top:10px}
+.reader-import-guide .lit-steps{margin-top:35px}
+.reader-import-guide .lit-step{padding-block:35px;border-top:1px solid var(--line)}
+.reader-import-guide .lit-step>h3{font-size:27px;margin-bottom:24px}
+.reader-import-guide .lit-step p{max-width:76ch;margin-block:20px}
+.reader-import-guide .lit-review-layout{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:35px;align-items:start}
+.reader-import-guide .copy .lit-screenshot--review{margin:0;width:100%;max-width:360px}
+.reader-import-guide .lit-callout{padding:28px;background:#f0faf5;border-radius:24px;margin-block:30px}
+.reader-import-guide .lit-app-section{padding:39px;border:1px solid var(--line);border-radius:28px;background:#f0faf5}
+.reader-import-guide .lit-app{border-top:1px solid var(--line);padding-top:30px;margin-top:33px}
+.reader-import-guide .lit-app>p{margin-block:18px}
+.reader-import-guide .lt-appStoreBtn{display:inline-flex;width:158px;max-width:100%;line-height:0;border-radius:8px;margin-block:15px}
+.reader-import-guide .lt-appStoreBtn img{width:100%;height:auto}
+.reader-import-guide .iphone-handoff[data-iphone-handoff-mode="visible"]{max-width:680px;border:1px solid var(--line);border-radius:24px;box-shadow:none;background:white;padding:22px;margin-block:25px}
+.reader-import-guide .iphone-handoff[data-iphone-handoff-mode="visible"] .iphone-handoff__qr{width:200px;height:200px;border-radius:0}
+.reader-import-guide .iphone-handoff[data-iphone-handoff-mode="visible"] .iphone-handoff__instruction{font-size:16px;line-height:1.5}
+.reader-import-guide .iphone-handoff__fallback{font-size:14px}
+.reader-import-guide .lit-boundaries{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px;margin-top:30px}
+.reader-import-guide .lit-boundaries section{border-top:2px solid #a7cbb9;padding-top:25px}
+.reader-import-guide .lit-boundaries p{font-size:17px;line-height:1.65;margin-top:15px}
+.reader-import-guide .lit-faq summary{overflow-wrap:anywhere;font:670 19px/1.4 Man,system-ui,sans-serif}
+.reader-import-guide .lit-faq p{margin-top:18px}
+.reader-import-guide .copy .lit-meta{border-top:1px solid var(--line);padding-top:26px;margin-top:50px;font-size:14px;color:var(--sub)}
+@keyframes ig-trace{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes ig-advance{from{background:#fff}to{background:#e2f7eb}}
+@media(prefers-reduced-motion:no-preference){.reader-import-guide.reader-ready .ig-trace{stroke-dasharray:1;animation:ig-trace 1100ms ease-out both}.reader-import-guide.reader-ready .ig-new-lending em{animation:ig-advance 350ms 1100ms ease-out both}.reader-import-guide.reader-ready .ig-graph.motion-paused :is(.ig-trace,.ig-new-lending em){animation-play-state:paused}}
+@media(max-width:1100px){.reader-import-guide .lit-hero{gap:5%;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.reader-import-guide .lit-hero h1{font-size:44px}.reader-import-guide .lit-history{padding:28px 24px}.reader-import-guide .lit-history dd{font-size:27px}.reader-import-guide .lit-review-layout{grid-template-columns:minmax(0,1fr) 300px;gap:26px}.reader-import-guide .lit-grid--three,.reader-import-guide .lit-boundaries{grid-template-columns:1fr}}
+@media(max-width:760px){.reader-import-guide .ig-hero{padding-block:25px 42px}.reader-import-guide .lit-breadcrumb{font-size:12px;gap:7px;margin-bottom:29px}.reader-import-guide .lit-hero{grid-template-columns:1fr;gap:35px}.reader-import-guide .lit-hero h1{font-size:clamp(34px,9.4vw,41px);max-width:22ch;line-height:1.08}.reader-import-guide .lit-eyebrow{font-size:11px;margin-bottom:18px}.reader-import-guide .lit-hero .lit-lead{font-size:18px;line-height:1.6;margin-top:23px}.reader-import-guide .lit-hero p{font-size:16px}.reader-import-guide .lit-actions{gap:12px;margin-block:22px}.reader-import-guide .lit-button{font-size:14px;padding:11px 19px}.reader-import-guide .lit-history{padding:26px 22px;border-radius:25px}.reader-import-guide .lit-history h2{font-size:23px}.reader-import-guide .lit-history dl{gap:16px 22px}.reader-import-guide .lit-history dl>div{flex-basis:90px}.reader-import-guide .lit-history dl>div:last-child{flex-basis:100%}.reader-import-guide .lit-history dd{font-size:29px}.reader-import-guide .lit-history dl>div:last-child dd{font-size:38px}.reader-import-guide .ig-graph-axis{min-width:0}.reader-import-guide .ig-plot{grid-column:1/-1;height:155px}.reader-import-guide .ig-graph-key b{font-size:15px}.reader-import-guide .ig-graph-key span{font-size:11px}.reader-import-guide .ig-new-lending em{font-size:11px;padding-inline:2px;white-space:normal;text-wrap:balance}.reader-import-guide .ig-reading{padding-block:33px 65px}.reader-import-guide .copy{font-size:18px;line-height:1.67}.reader-import-guide .copy .lit-section{margin-block:50px}.reader-import-guide .copy h2{font-size:28px}.reader-import-guide .copy h3{font-size:23px}.reader-import-guide .lit-grid--four,.reader-import-guide .lit-review-layout{grid-template-columns:1fr}.reader-import-guide .copy .lit-screenshot--review{max-width:390px}.reader-import-guide .lit-notes{padding:25px 22px}.reader-import-guide .lit-notes pre{font-size:15px;line-height:1.8}.reader-import-guide .lit-app-section{padding:28px 24px}.reader-import-guide .lit-scroll-cue{display:block;font-size:14px;color:var(--sub);margin-top:25px}.reader-import-guide .lit-table-scroll{--ig-date:90px;border-radius:20px}body.reader-import-guide.article .copy .ig-table{width:calc(200cqi - var(--ig-date));min-width:0;table-layout:auto}.reader-import-guide .ig-col-date{width:var(--ig-date)}.reader-import-guide .ig-col-event{width:calc(100cqi - var(--ig-date))}.reader-import-guide .ig-col-amount,.reader-import-guide .ig-col-balance{width:calc((100cqi - var(--ig-date))/2)}body.reader-import-guide.article .copy .ig-table caption{display:table-caption;padding:0;font-size:16px}.reader-import-guide .ig-caption-text{display:block;position:sticky;inset-inline-start:0;width:100cqi;max-width:100cqi;padding:18px 15px}body.reader-import-guide.article .copy .ig-table :is(th,td){padding:16px 8px;font-size:14px;line-height:1.55}body.reader-import-guide.article .copy .ig-table thead th{font-size:13px}body.reader-import-guide.article .copy .ig-table tr>:first-child{position:sticky;inset-inline-start:0;z-index:1;background:#f2faf6;overflow-wrap:anywhere}body.reader-import-guide.article .copy .ig-table thead th:first-child{z-index:2}.reader-import-guide .copy .lit-screenshot{padding:12px;border-radius:22px}.reader-import-guide .lit-step>h3{font-size:25px}.reader-import-guide .lit-callout{padding:25px 23px}}
+
+/* Keep the entire line visible as text grows; the dated key becomes two readable pairs per row. */
+@container(max-width:16em){.reader-import-guide .ig-graph-key{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 8px}.reader-import-guide .ig-graph-key>div{display:grid;align-content:start;justify-items:center;row-gap:5px}.reader-import-guide .ig-graph-key b{margin-top:0}.reader-import-guide .ig-new-lending em{flex-basis:100%}}
