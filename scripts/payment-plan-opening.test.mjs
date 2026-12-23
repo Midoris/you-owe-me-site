@@ -1,3 +1,4 @@
+import {normalizeReviewedPaymentPlanReaderSource} from '../tests/helpers/reviewed-payment-plan-reader.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
@@ -6,7 +7,7 @@ import {parseStaticPage} from '../tests/helpers/static-dom.mjs';
 import {assertExactReviewedInverses} from '../tests/helpers/exact-reviewed-inverses.mjs';
 import {normalizeReviewedCoupleCalculatorOpeningSource,normalizeReviewedPaymentPlanOpeningSource,normalizeReviewedSeoSource} from '../tests/helpers/reviewed-language-copy.mjs';
 const base='23e265f7dc699b6f5c1eb132d9776bc452535db8',file='tools/payment-plan-calculator/index.html',cssFile='styles/payment-plan-calculator.css',jsFile='scripts/payment-plan-calculator.js';
-const read=f=>readFileSync(new URL('../'+f,import.meta.url),'utf8'),old=f=>execFileSync('git',['show',base+':'+f],{encoding:'utf8',maxBuffer:10*1024*1024}),html=read(file),prior=old(file),doc=parseStaticPage(html),before=parseStaticPage(prior),attrs=n=>{assert.ok(n);return Object.fromEntries(n.attributes);},text=n=>{assert.ok(n);return n.textContent.trim().replace(/\s+/g,' ');};
+const read=f=>normalizeReviewedPaymentPlanReaderSource(readFileSync(new URL('../'+f,import.meta.url),'utf8'),f),old=f=>execFileSync('git',['show',base+':'+f],{encoding:'utf8',maxBuffer:10*1024*1024}),html=read(file),prior=old(file),doc=parseStaticPage(html),before=parseStaticPage(prior),attrs=n=>{assert.ok(n);return Object.fromEntries(n.attributes);},text=n=>{assert.ok(n);return n.textContent.trim().replace(/\s+/g,' ');};
 const serialize=n=>({tag:n.tagName,attrs:attrs(n),text:n._text,children:n.children.map(serialize)});
 
 test('payment-plan opening exact inverses preserve all original bytes and historical mutation guarantees',()=>assertExactReviewedInverses({files:[file,cssFile,jsFile,'content/content-registry.mjs','sitemap.xml'],admissions:JSON.parse(read('tests/fixtures/payment-plan-opening-reviewed-admissions.json')),readSource:read,readBase:old,prepareCurrent:normalizeReviewedCoupleCalculatorOpeningSource,normalize:normalizeReviewedPaymentPlanOpeningSource,normalizeAll:normalizeReviewedSeoSource}));
@@ -39,4 +40,39 @@ test('proposal disclosure order, local copy feedback and an explicit example sur
 test('separate app continuation keeps Store/QR destinations, free web tracker and honest manual setup',()=>{
  const store=d=>d.querySelectorAll('a[href]').filter(n=>n.getAttribute('href').startsWith('https://apps.apple.com'));assert.deepEqual(store(doc).map(attrs),store(before).map(attrs));const cta=doc.querySelector('.pp-result-cta');assert.equal(cta.closest('#payment-plan-results'),null);assert.equal(cta.closest('form'),null);assert.match(text(cta),/Expecting \$200 but received \$150/);assert.match(text(cta),/One active repayment plan.*standard free version/);assert.match(text(cta),/Enter the plan in the app yourself\. Payments happen separately\./);assert.ok(cta.querySelector('a[href="/tools/personal-loan-payment-tracker/"]'));assert.ok(cta.querySelector('a[href="/solutions/personal-loan-repayment-tracker/"]'));for(const selector of ['[data-iphone-handoff]','[data-iphone-handoff-qr]'])assert.deepEqual(doc.querySelectorAll(selector).map(attrs),before.querySelectorAll(selector).map(attrs));
  const css=read(cssFile);assert.ok(css.startsWith(old(cssFile)));const added=css.slice(old(cssFile).length).replace(/\/\*[\s\S]*?\*\//g,'');assert.doesNotMatch(added,/^\s*[+-]/m);for(const m of added.matchAll(/([^{}]+)\{/g)){const selector=m[1].trim();if(!selector.startsWith('@'))assert.ok(selector.startsWith('html.payment-plan-editorial-document[lang="en"] body.payment-plan-page'),selector);}assert.match(css,/\[data-output="record"\] \{ white-space: pre-line; \}/);assert.match(html,/payment-plan-calculator\.css\?v=opening20261212-1/);assert.match(html,/payment-plan-calculator\.js\?v=opening20261212-1/);assert.equal(doc.querySelector('meta[name="viewport"]').getAttribute('content'),'width=device-width, initial-scale=1');
+});
+
+// Verify real037 source independently, before its narrow historical inverse.
+import {assertActivePaymentPlanReader,paymentPlanReaderReview,paymentPlanReaderFragments} from '../tests/helpers/reviewed-payment-plan-reader.mjs';
+const reader037Raw=readFileSync(new URL('../'+file,import.meta.url),'utf8');
+const reader037Base=execFileSync('git',['show','9f9ffa29:'+file],{encoding:'utf8'});
+const reader037Css=readFileSync(new URL('../'+paymentPlanReaderReview.cssFile,import.meta.url),'utf8');
+const reader037Controller=readFileSync(new URL('../'+jsFile,import.meta.url),'utf8');
+const reader037Presentation=readFileSync(new URL('../'+paymentPlanReaderReview.presentationFile,import.meta.url),'utf8');
+test('037 active reader retains all original words, fields, six source tables, SEO, links, local copy feedback, noJS, importer and true plan example',()=>{
+ assertActivePaymentPlanReader(reader037Raw,reader037Base,reader037Css,reader037Controller,reader037Presentation);
+});
+test('037 reader inverse accepts only eight unique fragments and added table attributes for the exact path/hash with String/Buffer guarantees',()=>{
+ assert.equal(paymentPlanReaderFragments.length,8);
+ assert.equal(normalizeReviewedPaymentPlanReaderSource(reader037Raw,file),reader037Base);
+ assert.deepEqual(normalizeReviewedPaymentPlanReaderSource(Buffer.from(reader037Raw),file),Buffer.from(reader037Base));
+ assert.equal(normalizeReviewedPaymentPlanReaderSource(reader037Base,file),reader037Base);
+ assert.equal(normalizeReviewedPaymentPlanReaderSource(normalizeReviewedPaymentPlanReaderSource(reader037Raw,file),file),reader037Base);
+ assert.equal(normalizeReviewedPaymentPlanReaderSource(reader037Raw,'unreviewed/'+file),reader037Raw);
+ assert.equal(normalizeReviewedPaymentPlanReaderSource(reader037Css,paymentPlanReaderReview.cssFile),reader037Css);
+ const binary=Buffer.from([255,254,0]);assert.equal(normalizeReviewedPaymentPlanReaderSource(binary,'unreviewed.xlsx'),binary);
+ for(const[now,before]of paymentPlanReaderFragments){assert.equal(reader037Raw.split(now).length,2);assert.equal(reader037Base.split(before).length,2);assert.doesNotMatch(now,/<td/);assert.doesNotMatch(before,/<td/)}
+});
+test('037 actual reader rejects mutated cells, URLs, input/copy/ARIA, SEO, QR, shell duplication, numeric presentation, motion and source bytes',()=>{
+ let rejected=0;
+ const active=(raw=reader037Raw,css=reader037Css,controller=reader037Controller,presentation=reader037Presentation)=>assertActivePaymentPlanReader(raw,reader037Base,css,controller,presentation);
+ const reject=raw=>{assert.notEqual(raw,reader037Raw);assert.equal(normalizeReviewedPaymentPlanReaderSource(raw,file),raw);assert.notEqual(normalizeReviewedPaymentPlanReaderSource(raw,file),reader037Base);assert.throws(()=>active(raw));rejected++};
+ for(const[now]of paymentPlanReaderFragments){for(const pos of[0,Math.floor(now.length/2),now.length])reject(reader037Raw.replace(now,()=>now.slice(0,pos)+'UNREVIEWED'+now.slice(pos)));reject(reader037Raw+now)}
+ for(const m of reader037Raw.matchAll(/<(?:td|th)\b[^>]*>[^<]*<\/(?:td|th)>/g)){const i=m.index+m[0].indexOf('>')+1;reject(reader037Raw.slice(0,i)+'UNREVIEWED'+reader037Raw.slice(i))}
+ for(const token of ['id="pp-total"','id="pp-reader-table-1"','headers="pp-reader-t1-c2"','data-label="Date"','scope="col"','role="table"','aria-describedby="pp-total-help pp-total-error"','data-copy-output="summary"','data-copy-feedback role="status"','aria-live="polite"','data-action="load-example"','data-action="clear-fields"','<b>$120</b>','class="pp-phone-flow" data-motion aria-hidden="true"','data-iphone-handoff-replaces="payment-plan-result-primary-download"','/images/shared/iphone-handoff/repayment-plan.png','payment_plan_results_badge','data-step-analytics-id="','<meta name="robots" content="index, follow"','"dateModified": "2026-12-12"','payment-plan-calculator.js?v=opening20261212-1','src="/scripts/reader-payment-plan.js"','data-cta-location="payment_plan_results_iphone_handoff"','data-iphone-handoff-mode="visible"','?ppid=d845bed2-b88d-47a2-854a-9aa0c35eb049','scripts/analytics.js?v=editorial20261201-14']){assert.ok(reader037Raw.includes(token),token);reject(reader037Raw.replace(token,token+'UNREVIEWED'))}
+ for(const token of ['grid-template-columns:200fr 200fr 120fr','height:6px','prefers-reduced-motion:reduce','animation-play-state:paused','.pp-editorial-copy-feedback:empty{visibility:hidden}','min-height:4.8em','scroll-margin-block:16px','scroll-behavior:auto','font-size:clamp(1rem','white-space:nowrap;overflow-wrap:normal']){assert.ok(reader037Css.includes(token),token);assert.throws(()=>active(reader037Raw,reader037Css.replace(token,token+'UNREVIEWED')));rejected++}
+ for(const token of ['if (element.querySelector(".pp-money-pack")) return','match[1].length > 9','element.replaceChildren(pack)','box.top < 16 || box.bottom > innerHeight - 16','behavior:"instant"']){assert.ok(reader037Presentation.includes(token),token);assert.throws(()=>active(reader037Raw,reader037Css,reader037Controller,reader037Presentation.replace(token,token+'UNREVIEWED')));rejected++}
+ for(const addition of ['\nelement.dataset.oldAmount = source;','\ninput.value = "0";','\nnew ResizeObserver(() => {}).observe(document.body);','\nfetch("https://unreviewed.invalid/");']){assert.throws(()=>active(reader037Raw,reader037Css,reader037Controller,reader037Presentation+addition));rejected++}
+ assert.throws(()=>active(reader037Raw,reader037Css,reader037Controller+'\n// UNREVIEWED'));rejected++;
+ assert.ok(rejected>110,'real source cells plus shell, CSS, controller and presentation mutations');
 });

@@ -1,10 +1,11 @@
+import {normalizeReviewedPaymentPlanReaderSource} from '../tests/helpers/reviewed-payment-plan-reader.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {execFileSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
 import {normalizeReviewedRepeatBorrowingOpeningSource,normalizeReviewedGroupPaybackEditorialSource,normalizeReviewedRepeatBorrowEditorialSource,normalizeReviewedSeoSource,normalizeReviewedKoreanMoneyOwedIntegration,normalizeReviewedAssetHash} from '../tests/helpers/reviewed-language-copy.mjs';
-const read=file=>readFileSync(new URL('../'+file,import.meta.url),'utf8');
+const read=file=>{const source=readFileSync(new URL('../'+file,import.meta.url),'utf8');return file==='tools/payment-plan-calculator/index.html'?normalizeReviewedPaymentPlanReaderSource(source,file):source;};
 const base='99a26f00af2eb4f8d50c2180c10565b5a36311a7';
 const old=file=>execFileSync('git',['show',base+':'+file],{encoding:'utf8'});
 const admissions=JSON.parse(read('tests/fixtures/repeat-borrowing-editorial-reviewed-admissions.json'));

@@ -1,0 +1,347 @@
+/* 037. A proposed schedule on the approved reader canvas; original calculator
+   arithmetic, validation, copy and private input handling remain unchanged. */
+.reader-payment-plan .post.featured{padding:0}
+.reader-payment-plan .lt-breadcrumb{margin:22px var(--side) 19px;font-size:13px;line-height:1.6}
+.reader-payment-plan .pp-hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);align-items:center;gap:8%;padding:38px var(--side) 53px;background:radial-gradient(ellipse at 83% 60%,#ccefded4,transparent 56%),linear-gradient(#fff,#effaf4);border-radius:0 0 48px 48px}
+.reader-payment-plan .major{margin:0}
+.reader-payment-plan h1{font-size:clamp(43px,4.25vw,61px);line-height:1.1;letter-spacing:-.058em;max-width:15ch}
+.reader-payment-plan h1 span{display:block;color:var(--green)}
+.reader-payment-plan .lt-heroBody{font-size:20px;line-height:1.65;max-width:49ch;margin:23px 0 0;color:var(--sub)}
+.reader-payment-plan .pp-start-actions{display:flex;gap:12px 23px;flex-wrap:wrap;align-items:center;margin-top:26px}
+.reader-payment-plan :is(.pp-primary-link,.pp-primary-button,.pp-secondary-button,.pp-copy-button){display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 23px;border-radius:99px;font-size:14px;font-weight:720;line-height:1.45;text-align:center;text-decoration:none;max-width:100%;white-space:normal}
+.reader-payment-plan :is(.pp-primary-link,.pp-primary-button){background:var(--hot);color:#fff;border:1px solid var(--hot)}
+.reader-payment-plan :is(.pp-primary-link,.pp-primary-button):hover{background:#1b5945;color:#fff;border-color:#1b5945;transform:translateY(-2px)}
+.reader-payment-plan :is(.pp-secondary-button,.pp-copy-button){background:#fff;color:var(--hot);border:1px solid #a1c2af}
+.reader-payment-plan :is(.pp-secondary-button,.pp-copy-button):hover{background:#edf8f1;border-color:var(--green);transform:translateY(-1px)}
+.reader-payment-plan .pp-start-actions .lt-textCta{font-size:14px;min-height:44px}
+.reader-payment-plan .pp-privacy-note{font-size:14px;line-height:1.75;color:var(--sub);margin:23px 0 0;max-width:56ch}
+.reader-payment-plan .pp-hero-example{min-width:0;margin:0}
+.reader-payment-plan .pp-plan-scene{background:#ffffffeb;padding:27px 32px;border-radius:27px;box-shadow:0 20px 43px #184b3410;border:1px solid #e0ece4;transform:rotate(1deg)}
+.reader-payment-plan .pp-scene-before{display:flex;gap:26px;border-bottom:1px solid var(--line);padding-bottom:21px}
+.reader-payment-plan .pp-scene-before>span{display:grid;gap:9px;font-size:12px;line-height:1.5;color:var(--sub);flex:1}
+.reader-payment-plan .pp-scene-before b{font:730 26px/1.15 Man,system-ui,sans-serif;letter-spacing:-.04em;color:var(--sub)}
+.reader-payment-plan .pp-scene-left{margin-top:24px}
+.reader-payment-plan .pp-scene-left>span{display:block;font-size:12px;line-height:1.5;color:var(--green);font-weight:700}
+.reader-payment-plan .pp-scene-left strong{font:760 65px/1.2 Man,system-ui,sans-serif;letter-spacing:-.06em;color:var(--green);font-variant-numeric:tabular-nums;white-space:nowrap}
+.reader-payment-plan .pp-scene-left strong span{font-size:.48em;margin-left:2px;color:#527864}
+.reader-payment-plan .pp-scene-schedule{margin-top:22px;position:relative}
+.reader-payment-plan .pp-scene-schedule:before{content:"";position:absolute;top:19px;bottom:19px;left:6px;width:1px;background:#b1d5c0}
+.reader-payment-plan .pp-scene-schedule>div{display:flex;gap:15px;align-items:center;padding:13px 0;font-size:14px;line-height:1.55;color:var(--sub)}
+.reader-payment-plan .pp-scene-schedule i{position:relative;flex:none;width:13px;height:13px;border-radius:50%;background:#c4e5d2;border:3px solid #f3faf6;outline:1px solid #a3ceb5}
+.reader-payment-plan .pp-scene-schedule b{font:735 24px/1.3 Man,system-ui,sans-serif;letter-spacing:-.04em;color:var(--ink);margin-left:auto;font-variant-numeric:tabular-nums}
+.reader-payment-plan #pp-example-help{font-size:14px;line-height:1.65;color:var(--sub);margin:22px 12px 0;max-width:44ch}
+.reader-payment-plan .pp-tool-section{padding:41px var(--side) 59px;background:linear-gradient(#f1faf5,#fff 87%)}
+.reader-payment-plan .pp-tool-shell{width:100%;max-width:100%}
+.reader-payment-plan .pp-form{padding:34px 37px;border:1px solid #dce9e0;background:#fff;border-radius:29px;box-shadow:0 14px 36px #184b3408;margin:0}
+.reader-payment-plan .pp-fieldset{padding:0;border:0;margin:0 0 31px;min-width:0}
+.reader-payment-plan .pp-fieldset legend{font:750 23px/1.35 Man,system-ui,sans-serif;letter-spacing:-.035em;padding:0;margin-bottom:22px;color:var(--ink)}
+.reader-payment-plan .pp-field-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:25px 24px;align-items:start}
+.reader-payment-plan .pp-field-grid--amounts{grid-template-columns:minmax(0,1.1fr) minmax(80px,.5fr) repeat(2,minmax(0,1fr))}
+.reader-payment-plan .pp-field-grid--three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.reader-payment-plan .pp-field{min-width:0}
+.reader-payment-plan .pp-field--wide{grid-column:1/-1}
+.reader-payment-plan .pp-field label{display:flex;align-items:end;font-size:15px;line-height:1.45;font-weight:680;color:var(--ink);margin:0 0 10px;min-height:2.9em}
+.reader-payment-plan .pp-field :is(input,select){font:480 17px/1.4 DM,system-ui,sans-serif;letter-spacing:-.015em;width:100%;max-width:100%;min-width:0;min-height:53px;height:53px;border:1px solid #abc5b6;border-radius:12px;background:#fff;padding:13px 15px;box-shadow:none;appearance:auto}
+.reader-payment-plan .pp-field input::placeholder{color:#71837b;opacity:1}
+.reader-payment-plan .pp-field :is(input,select):hover{border-color:var(--green)}
+.reader-payment-plan .pp-field :is(input,select):focus-visible{outline:3px solid var(--green);outline-offset:3px;border-color:var(--green)}
+.reader-payment-plan .pp-field [aria-invalid=true]{border-color:#873826}
+.reader-payment-plan .pp-field :is(input,select)[aria-invalid=true]:focus-visible{outline-color:var(--green);border-color:#873826}
+.reader-payment-plan .pp-field-hint{font-size:14px;line-height:1.65;color:var(--sub);margin:10px 0 0}
+.reader-payment-plan #pp-currency-help{margin-top:20px}
+.reader-payment-plan :is(.pp-validation,.pp-form-status){font-size:14px;line-height:1.6;color:#873826;margin:9px 0 0}
+.reader-payment-plan :is(.pp-validation,.pp-form-status):empty{display:none}
+.reader-payment-plan .pp-mode-fieldset{padding-top:29px;border-top:1px solid var(--line)}
+.reader-payment-plan .pp-mode-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.reader-payment-plan .pp-mode-card{display:flex;align-items:flex-start;gap:13px;padding:23px;border:1px solid #c8ddcf;border-radius:19px;background:#fff;min-height:105px}
+.reader-payment-plan .pp-mode-card:has(input:checked){border-color:#79ad90;background:#edf8f1}
+.reader-payment-plan .pp-mode-card input{accent-color:var(--green);width:19px;height:19px;min-width:19px;margin:3px 0 0}
+.reader-payment-plan .pp-mode-card strong{display:block;font-size:16px;line-height:1.45;font-weight:720}
+.reader-payment-plan .pp-mode-card small{display:block;margin-top:9px;font-size:14px;line-height:1.6;color:var(--sub)}
+.reader-payment-plan .pp-actions{display:flex;gap:12px 22px;align-items:center;flex-wrap:wrap;margin-top:25px}
+.reader-payment-plan .pp-actions .pp-primary-button{min-width:190px}
+.reader-payment-plan .pp-editorial-details{margin:22px 0;border-block:1px solid var(--line);padding:20px 0}
+.reader-payment-plan .pp-editorial-details>summary{font:730 21px/1.4 Man,system-ui,sans-serif;letter-spacing:-.03em;min-height:44px}
+.reader-payment-plan .pp-editorial-details[open]>summary{margin-bottom:24px}
+.reader-payment-plan .pp-editorial-personalization{margin:14px 0 0}
+.reader-payment-plan .pp-editorial-personalization .pp-fieldset{margin:0}
+.reader-payment-plan .pp-editorial-personalization legend{font-size:18px;margin-bottom:12px}
+.reader-payment-plan .pp-results{padding-top:45px;margin-top:20px;border-top:1px solid var(--line);scroll-margin-top:100px}
+.reader-payment-plan .pp-results:focus{outline:3px solid #28725870;outline-offset:8px;border-radius:18px}
+.reader-payment-plan .pp-results-heading{display:flex;gap:23px;align-items:flex-start;justify-content:space-between;margin-bottom:31px}
+.reader-payment-plan .pp-results-heading h2{font-size:36px;line-height:1.2;letter-spacing:-.045em;margin:0}
+.reader-payment-plan [data-result-intro]{font-size:15px;line-height:1.65;color:var(--sub);margin:15px 0 0}
+.reader-payment-plan .pp-status-pill{background:#e5f5eb;color:var(--green);padding:9px 15px;border:1px solid #bfdacb;border-radius:99px;font-size:13px;font-weight:650;line-height:1.5;flex:none;max-width:42%}
+.reader-payment-plan .pp-status-pill:empty{display:none}
+.reader-payment-plan .pp-result-overview{display:grid;grid-template-columns:minmax(0,.38fr) minmax(0,.62fr);align-items:start;gap:5%}
+.reader-payment-plan .pp-summary-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px 21px;background:#edf8f1;border-radius:25px;padding:29px}
+.reader-payment-plan .pp-summary-card{padding-top:19px;border-top:1px solid #c4ddcd}
+.reader-payment-plan .pp-summary-card:first-child{grid-column:1/-1;border:0;padding:0}
+.reader-payment-plan .pp-summary-card:nth-child(3){grid-column:1/-1;grid-row:3}
+.reader-payment-plan .pp-summary-card p{font-size:13px;line-height:1.5;color:var(--sub)}
+.reader-payment-plan .pp-summary-card strong{display:block;font:740 26px/1.35 Man,system-ui,sans-serif;letter-spacing:-.04em;font-variant-numeric:tabular-nums;overflow-wrap:anywhere;margin-top:10px}
+.reader-payment-plan .pp-summary-card:first-child strong{font-size:clamp(35px,3.9vw,56px);line-height:1.15;color:var(--green);letter-spacing:-.065em}
+.reader-payment-plan .pp-summary-card:nth-child(3) strong{font-size:24px}
+.reader-payment-plan .pp-editorial-schedule{margin:0;padding-top:5px;border-top:0}
+.reader-payment-plan .pp-editorial-schedule>summary{font-size:24px;line-height:1.35}
+.reader-payment-plan .pp-editorial-table-hint{font-size:13px;line-height:1.6;color:var(--green);font-weight:650;margin:0;padding:19px 20px 0}
+.reader-payment-plan :is(.pp-table-wrap,.pp-static-table-wrap){width:100%;max-width:100%;overflow-x:auto;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;border:1px solid #d7e6dd;border-radius:21px;scrollbar-width:thin;scrollbar-color:#8fbaa1 #edf7f0;margin:22px 0;container-type:inline-size}
+.reader-payment-plan :is(.pp-schedule-table,.pp-static-table){width:100%;min-width:600px;table-layout:fixed;border-collapse:separate;border-spacing:0;font-size:16px;line-height:1.6;color:var(--sub);font-variant-numeric:tabular-nums}
+.reader-payment-plan :is(.pp-schedule-table,.pp-static-table) :is(th,td){padding:19px 16px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;overflow-wrap:break-word}
+.reader-payment-plan :is(.pp-schedule-table,.pp-static-table) thead th{background:#edf8f1;font-size:12px;line-height:1.5;font-weight:750;color:var(--green)}
+.reader-payment-plan :is(.pp-schedule-table,.pp-static-table) tr:last-child td{border-bottom:0}
+.reader-payment-plan :is(.pp-schedule-table,.pp-static-table) tbody tr:nth-child(even)>*{background:#f7fbf8}
+.reader-payment-plan .pp-schedule-table th:first-child{width:16%}
+.reader-payment-plan .pp-schedule-table th:nth-child(2){width:30%}
+.reader-payment-plan .pp-schedule-table :is(th,td):nth-child(n+3){text-align:right}
+.reader-payment-plan .pp-schedule-table td:nth-child(3){font-weight:730;color:var(--green)}
+.reader-payment-plan .pp-result-note{font-size:16px;line-height:1.75;color:var(--sub);margin:23px 0 0;border-left:2px solid #a3cbb3;padding-left:20px}
+.reader-payment-plan .pp-copy-panel{margin-top:35px;padding-top:30px;border-top:1px solid var(--line)}
+.reader-payment-plan .pp-copy-heading{display:flex;justify-content:space-between;align-items:center;gap:25px}
+.reader-payment-plan .pp-copy-heading h3{font-size:28px;line-height:1.3;margin:0}
+.reader-payment-plan .pp-copy-status{font-size:14px;line-height:1.6;color:var(--hot)}
+.reader-payment-plan .pp-copy-status:empty{display:none}
+.reader-payment-plan .pp-output-grid{display:grid;grid-template-columns:1fr;gap:19px;margin-top:23px}
+.reader-payment-plan .pp-output-card{padding:25px 28px;border-radius:23px;background:#f3faf5;border:1px solid #d6e7dc;min-width:0;margin:0}
+.reader-payment-plan .pp-output-card>summary{font-size:22px}
+.reader-payment-plan .pp-output-card--message{background:#eaf7ef}
+.reader-payment-plan .pp-output-text,.reader-payment-plan .pp-output-pre{font-size:18px;line-height:1.75;color:var(--hot);margin:0 0 23px;white-space:pre-wrap;overflow-wrap:anywhere;user-select:text}
+.reader-payment-plan .pp-output-pre{font-family:DM,system-ui,sans-serif;min-height:44px}
+.reader-payment-plan [data-output=record]{white-space:pre-line}
+.reader-payment-plan .pp-editorial-copy-feedback{font-size:14px;line-height:1.65;min-height:3.3em;color:var(--hot);margin:14px 0 0}
+.reader-payment-plan .pp-editorial-copy-feedback:empty{visibility:hidden}
+.reader-payment-plan .pp-result-fineprint{font-size:14px;line-height:1.75;color:var(--sub);margin-top:22px}
+.reader-payment-plan .pp-result-cta{margin:40px 0 0;padding:32px;background:#eef8f2;border:1px solid #d6e7dc;border-radius:27px;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:25px 6%;align-items:center}
+.reader-payment-plan .pp-result-cta h3{font-size:28px;line-height:1.25;margin:0 0 20px}
+.reader-payment-plan .pp-result-cta p{font-size:17px;line-height:1.7;color:var(--sub)}
+.reader-payment-plan .pp-result-cta .pp-muted{font-size:14px;margin-top:15px}
+.reader-payment-plan .pp-app-actions{display:flex;align-items:center;flex-wrap:wrap;gap:20px;margin:23px 0 0}
+.reader-payment-plan .lt-appStoreBtn{display:inline-flex;width:148px;border-radius:8px;margin:0;line-height:0}
+.reader-payment-plan .lt-appStoreBtn img{width:100%;height:auto}
+.reader-payment-plan .lt-maintenanceProof{margin:22px 0 0;font-size:13px!important;line-height:1.7;display:flex;flex-wrap:wrap;gap:5px 10px}
+.reader-payment-plan .lt-maintenanceProof__since{font-weight:750;color:var(--green)}
+.reader-payment-plan .pp-continuation-links{grid-column:1/-1;border-top:1px solid #cbdfd2;padding-top:24px}
+.reader-payment-plan .pp-continuation-links p{font-size:15px;line-height:1.7}
+.reader-payment-plan .iphone-handoff[data-iphone-handoff-mode=visible]{margin:0;padding:24px;border:1px solid #c5dfcf;border-radius:21px;background:#ffffffb3;box-shadow:none;max-width:100%}
+.reader-payment-plan .iphone-handoff[data-iphone-handoff-mode=visible] .iphone-handoff__visible-layout{display:flex;gap:20px;align-items:center}
+.reader-payment-plan .iphone-handoff[data-iphone-handoff-mode=visible] .iphone-handoff__visible-copy{flex:1}
+.reader-payment-plan .iphone-handoff[data-iphone-handoff-mode=visible] .iphone-handoff__qr{width:120px;height:120px;flex:none}
+.reader-payment-plan .iphone-handoff[data-iphone-handoff-mode=visible] .iphone-handoff__instruction{font-size:14px;line-height:1.65;color:var(--sub)}
+.reader-payment-plan .iphone-handoff__fallback{display:inline-flex;min-height:44px;align-items:center;font-size:13px;line-height:1.6;margin-top:7px}
+.reader-payment-plan [data-iphone-handoff][hidden],.reader-payment-plan [data-iphone-handoff] [hidden],.reader-payment-plan [data-iphone-handoff-replaceable][hidden]{display:none!important}
+.reader-payment-plan [data-iphone-handoff]:not([hidden]):focus-within{display:block!important}
+.reader-payment-plan .post.featured>.pp-editorial-details{margin:0 var(--side);padding:29px 0;border-bottom:1px solid var(--line);border-top:0}
+.reader-payment-plan .post.featured>.pp-editorial-details>summary{font-size:25px}
+.reader-payment-plan .pp-content-section,.reader-payment-plan .pp-app-bridge-section,.reader-payment-plan .pp-faq-section{margin:0 var(--side);padding:52px 0;border-bottom:1px solid var(--line)}
+.reader-payment-plan .pp-editorial-details>.pp-content-section{padding:9px 0 16px;margin:0;border:0}
+.reader-payment-plan .pp-content-section h2,.reader-payment-plan .pp-app-bridge-section h2,.reader-payment-plan .pp-faq-section h2{font-size:clamp(33px,3.1vw,44px);line-height:1.18;letter-spacing:-.05em;max-width:30ch;margin:0 0 25px}
+.reader-payment-plan .pp-content-section p,.reader-payment-plan .pp-app-bridge-section p{font-size:18px;line-height:1.75;color:var(--sub);max-width:91ch}
+.reader-payment-plan .lt-valueList{padding-left:1.2em;margin:23px 0;color:var(--sub);max-width:86ch}
+.reader-payment-plan .lt-valueList li{font-size:18px;line-height:1.75}
+.reader-payment-plan .lt-valueList li+li{margin-top:12px}
+.reader-payment-plan .lt-valueList li::marker{color:var(--green)}
+.reader-payment-plan .pp-template-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;margin-top:30px}
+.reader-payment-plan .pp-template-card{display:flex;flex-direction:column;align-items:start;padding:25px 0 0;border-top:1px solid var(--line);min-width:0}
+.reader-payment-plan .pp-template-card h3{font-size:26px;line-height:1.3;margin:0 0 18px}
+.reader-payment-plan .pp-template-card [data-template-text]{background:#eff8f2;border-radius:22px 22px 22px 5px;padding:23px;font-size:18px;line-height:1.75;color:var(--hot);margin-bottom:24px;user-select:text}
+.reader-payment-plan .pp-template-card .pp-copy-button{margin-top:auto}
+.reader-payment-plan .pp-example-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:35px;margin-top:29px}
+.reader-payment-plan .pp-static-card{border-top:1px solid var(--line);padding-top:27px;min-width:0}
+.reader-payment-plan .pp-static-card h3{font-size:26px;line-height:1.3;margin:0 0 20px}
+.reader-payment-plan .pp-static-card p{font-size:17px;line-height:1.75}
+.reader-payment-plan #payment-plan-examples .pp-static-table{min-width:0;width:100%}
+.reader-payment-plan #payment-plan-examples .pp-static-table :is(th,td){padding:18px 12px;overflow-wrap:normal}
+.reader-payment-plan #payment-plan-examples .pp-static-table :is(th,td):first-child{width:40%}
+.reader-payment-plan #payment-plan-examples .pp-static-table :is(th,td):nth-child(n+2){text-align:right}
+.reader-payment-plan .pp-example-money{white-space:nowrap}
+.reader-payment-plan .pp-hero-visual{width:min(100%,720px);margin:28px 0 36px}
+.reader-payment-plan .pp-hero-visual img{width:100%;height:auto;border-radius:24px}
+.reader-payment-plan .pp-insight-box{border-left:2px solid #a6cdb5;padding-left:22px;margin-top:26px}
+.reader-payment-plan .pp-card-grid,.reader-payment-plan .pp-feature-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 6%;margin-top:31px}
+.reader-payment-plan .pp-info-card{padding-top:26px;border-top:1px solid var(--line);min-width:0}
+.reader-payment-plan .pp-info-card h3{font-size:26px;line-height:1.3;margin:0 0 18px}
+.reader-payment-plan .pp-info-card p{font-size:17px;line-height:1.75}
+.reader-payment-plan .pp-app-intro-section{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.7fr);gap:9%;align-items:start}
+.reader-payment-plan .pp-app-visual{width:min(100%,300px);justify-self:center;position:relative;padding:27px 30px;background:radial-gradient(ellipse,#d5f3e2,transparent 73%);margin:0}
+.reader-payment-plan .pp-app-visual img{border-radius:27px;box-shadow:0 14px 30px #144b2e13;width:100%;height:auto}
+.reader-payment-plan .pp-app-visual figcaption{font-size:12px;line-height:1.75;color:var(--sub);margin-top:21px}
+.reader-payment-plan .lt-paragraphGap{margin-top:23px}
+.reader-payment-plan .pp-app-bridge-cta{display:grid;grid-template-columns:1fr auto;gap:6%;align-items:center;padding:30px;background:#eff9f3;border:1px solid #d6e9dd;border-radius:26px;margin-top:31px}
+.reader-payment-plan .pp-app-bridge-cta h3{font-size:28px;line-height:1.3;margin:0 0 18px}
+.reader-payment-plan .pp-app-bridge-cta p{font-size:17px;line-height:1.75}
+.reader-payment-plan .pp-app-bridge-cta .pp-app-actions{margin:0}
+.reader-payment-plan .pp-desktop-store-label{display:none}
+.reader-payment-plan .pp-editorial-links{display:grid;grid-template-columns:1fr 1fr;gap:6%;margin-top:31px}
+.reader-payment-plan .pp-editorial-link-group h3{font-size:26px;line-height:1.35;margin:0 0 21px}
+.reader-payment-plan .pp-editorial-link-group ul{list-style:none;padding:0}
+.reader-payment-plan .pp-editorial-link-group li+li{margin-top:9px}
+.reader-payment-plan .pp-editorial-link-group .pp-copy-button{display:inline-flex;justify-content:flex-start;text-align:left;padding:10px 0;min-height:44px;border:0;border-radius:0;font-size:16px;line-height:1.65;color:var(--green);font-weight:650;background:transparent;text-decoration:underline;text-underline-offset:.16em}
+.reader-payment-plan .pp-faq-list{max-width:950px;margin-top:30px}
+.reader-payment-plan .pp-faq-list details{padding:24px 0;border-top:1px solid var(--line)}
+.reader-payment-plan .pp-faq-list summary{font:730 23px/1.4 Man,system-ui,sans-serif;letter-spacing:-.03em;min-height:44px}
+.reader-payment-plan .pp-faq-list p{font-size:18px;line-height:1.75;color:var(--sub);margin:17px 0 3px;max-width:84ch}
+.reader-payment-plan .lt-sectionEyebrow{font-size:12px;line-height:1.6;letter-spacing:.08em;text-transform:uppercase;font-weight:720;color:var(--green);margin:0 0 16px}
+.reader-payment-plan .lt-pageMeta{margin:27px var(--side) 0;padding-bottom:41px;font-size:13px;line-height:1.65;color:var(--sub)}
+.reader-payment-plan .best-next-step{margin:0 var(--side);padding:36px 0 54px;border-bottom:1px solid var(--line)}
+.reader-payment-plan .best-next-step h2{font-size:clamp(32px,3vw,43px);max-width:29ch}
+.reader-payment-plan #main .loan-import-entry{margin:34px var(--side);font-family:DM,system-ui,sans-serif}
+.reader-payment-plan #main .loan-import-offer{background:#f0f9f3;border:1px solid #d5e8dc;border-radius:27px;box-shadow:none;padding:34px}
+.reader-payment-plan #main .loan-import-offer h2{font:750 33px/1.2 Man,system-ui,sans-serif;letter-spacing:-.045em;color:var(--ink);margin-bottom:22px}
+.reader-payment-plan #main .loan-import-offer p{font-family:DM,system-ui,sans-serif;line-height:1.75;color:var(--sub)}
+.reader-payment-plan #main .loan-import-offer__button{background:var(--hot);color:#fff!important;border-radius:99px;min-height:48px;font:700 14px/1.45 DM,system-ui,sans-serif;padding:13px 23px}
+.reader-payment-plan #main .loan-import-offer__button:hover{background:#1b5945}
+.reader-payment-plan #main .loan-import-offer__guide{color:var(--green);font-family:DM,system-ui,sans-serif;min-height:44px}
+.reader-payment-plan #main .loan-import-offer__button:focus-visible,.reader-payment-plan #main .loan-import-offer__guide:focus-visible{outline:3px solid var(--green);outline-offset:4px}
+.reader-payment-plan .lt-anniversaryNotice{margin:34px var(--side)}
+.reader-payment-plan :is([id],summary){scroll-margin-top:6rem}
+.reader-payment-plan .pp-noscript{padding:30px;background:#fff;border:1px solid #d6e7dc;border-radius:26px}
+.reader-payment-plan .pp-noscript h3{font-size:29px;line-height:1.3;margin:0 0 22px}
+.reader-payment-plan .pp-noscript p{font-size:18px;line-height:1.75;color:var(--sub)}
+.reader-payment-plan .pp-noscript-summary{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:25px;margin:28px 0}
+.reader-payment-plan .pp-noscript-summary>div{border-top:1px solid var(--line);padding-top:20px}
+.reader-payment-plan .pp-noscript-summary dt{font-size:13px;line-height:1.6;color:var(--sub)}
+.reader-payment-plan .pp-noscript-summary dd{font:740 26px/1.4 Man,system-ui,sans-serif;letter-spacing:-.04em;margin:10px 0 0}
+.reader-payment-plan .pp-noscript-copy h4{font-size:23px;line-height:1.35;margin:28px 0 20px}
+.reader-payment-plan .pp-noscript-copy pre{font:470 17px/1.75 DM,system-ui,sans-serif;white-space:pre-wrap;overflow-wrap:anywhere;margin:0;color:var(--sub)}
+@media(min-width:761px) and (max-width:1100px){.reader-payment-plan .pp-hero{gap:5%;grid-template-columns:1fr .85fr}.reader-payment-plan h1{font-size:44px}.reader-payment-plan .lt-heroBody{font-size:18px}.reader-payment-plan .pp-plan-scene{padding:25px}.reader-payment-plan .pp-scene-before{gap:18px}.reader-payment-plan .pp-scene-before b{font-size:23px}.reader-payment-plan .pp-scene-left strong{font-size:56px}.reader-payment-plan .pp-form{padding:29px}.reader-payment-plan .pp-field-grid--amounts{grid-template-columns:minmax(0,1fr) 100px minmax(0,1fr)}.reader-payment-plan .pp-field-grid--amounts>.pp-field:last-child{grid-column:1/-1}.reader-payment-plan .pp-result-overview{grid-template-columns:1fr;gap:28px}.reader-payment-plan .pp-summary-grid{grid-template-columns:repeat(4,minmax(0,1fr));padding:27px;gap:22px}.reader-payment-plan .pp-summary-card:first-child{grid-column:1/-1}.reader-payment-plan .pp-summary-card:nth-child(3){grid-row:auto;grid-column:span 2}.reader-payment-plan .pp-summary-card strong{font-size:23px}.reader-payment-plan .pp-result-cta{grid-template-columns:1fr;gap:24px}.reader-payment-plan .pp-result-cta .iphone-handoff{max-width:650px}.reader-payment-plan .pp-app-intro-section{grid-template-columns:1fr .7fr;gap:6%}}
+@media(max-width:760px){
+.reader-payment-plan .lt-breadcrumb{font-size:12px;gap:8px;margin-block:17px}
+.reader-payment-plan .pp-hero{grid-template-columns:1fr;padding:23px var(--side) 27px;gap:16px;border-radius:0 0 31px 31px}
+.reader-payment-plan h1{font-size:clamp(35px,10.1vw,49px);line-height:1.1;max-width:16ch}
+.reader-payment-plan .lt-heroBody{font-size:17px;line-height:1.65;margin-top:20px}
+.reader-payment-plan .pp-start-actions{gap:10px 20px;margin-top:18px}
+.reader-payment-plan .pp-start-actions .pp-primary-link{flex-basis:100%;font-size:14px;min-height:49px}
+.reader-payment-plan .pp-start-actions .pp-secondary-button{font-size:14px;min-height:45px;padding:10px 17px}
+.reader-payment-plan .pp-start-actions .lt-textCta{font-size:14px;min-height:44px}
+.reader-payment-plan .pp-privacy-note{font-size:13px;line-height:1.7;margin-top:17px}
+.reader-payment-plan .pp-plan-scene{display:none}
+.reader-payment-plan #pp-example-help{font-size:14px;line-height:1.65;margin:0;max-width:none}
+.reader-payment-plan .pp-tool-section{padding:27px var(--side) 43px}
+.reader-payment-plan .pp-form{padding:26px 23px;border-radius:25px}
+.reader-payment-plan .pp-fieldset{margin-bottom:28px}
+.reader-payment-plan .pp-fieldset legend{font-size:23px;line-height:1.35;margin-bottom:18px}
+.reader-payment-plan .pp-field-grid{gap:21px 16px}
+.reader-payment-plan .pp-field-grid--amounts{grid-template-columns:minmax(0,1fr) 86px}
+.reader-payment-plan .pp-field-grid--amounts>.pp-field:nth-child(n+3){grid-column:1/-1}
+.reader-payment-plan .pp-field-grid--three{grid-template-columns:1fr;gap:21px}
+.reader-payment-plan .pp-field label{font-size:15px;line-height:1.45;min-height:22px;margin-bottom:9px}
+.reader-payment-plan .pp-field :is(input,select){font-size:17px;min-height:53px;padding:13px 14px}
+.reader-payment-plan .pp-field-hint{font-size:13px;line-height:1.7;margin-top:10px}
+.reader-payment-plan #pp-currency-help{margin-top:18px}
+.reader-payment-plan .pp-mode-fieldset{padding-top:25px}
+.reader-payment-plan .pp-mode-grid{grid-template-columns:1fr;gap:14px}
+.reader-payment-plan .pp-mode-card{padding:22px 20px;min-height:96px;gap:12px}
+.reader-payment-plan .pp-mode-card strong{font-size:16px}
+.reader-payment-plan .pp-mode-card small{font-size:13px;margin-top:8px}
+.reader-payment-plan .pp-actions{gap:11px;margin-top:22px}
+.reader-payment-plan .pp-actions .pp-primary-button{width:100%;min-height:50px}
+.reader-payment-plan .pp-actions .pp-secondary-button{width:100%;min-height:47px}
+.reader-payment-plan .pp-editorial-details{padding-block:18px}
+.reader-payment-plan .pp-editorial-details>summary{font-size:20px}
+.reader-payment-plan .pp-editorial-personalization .pp-field-grid{grid-template-columns:1fr}
+.reader-payment-plan .pp-results{margin-top:14px;padding-top:31px}
+.reader-payment-plan .pp-results-heading{display:block;margin-bottom:25px}
+.reader-payment-plan .pp-results-heading h2{font-size:33px;line-height:1.2}
+.reader-payment-plan .pp-status-pill{display:inline-block;font-size:12px;max-width:100%;margin-top:17px;padding:8px 14px}
+.reader-payment-plan [data-result-intro]{font-size:14px}
+.reader-payment-plan .pp-result-overview{grid-template-columns:1fr;gap:25px}
+.reader-payment-plan .pp-summary-grid{padding:26px 24px;border-radius:23px;gap:22px 20px}
+.reader-payment-plan .pp-summary-card strong{font-size:24px}
+.reader-payment-plan .pp-summary-card:first-child strong{font-size:48px}
+.reader-payment-plan .pp-summary-card:nth-child(3) strong{font-size:23px}
+.reader-payment-plan .pp-summary-card p{font-size:12px}
+.reader-payment-plan .pp-editorial-schedule>summary{font-size:24px}
+.reader-payment-plan :is(.pp-table-wrap,.pp-static-table-wrap){border-radius:19px;margin-block:20px;scroll-snap-type:x proximity;scroll-padding-left:88px}
+.reader-payment-plan .pp-schedule-table{width:calc(300cqw - 176px);min-width:0}
+.reader-payment-plan .pp-schedule-table th:first-child{width:88px}
+.reader-payment-plan .pp-schedule-table th:not(:first-child){width:calc(100cqw - 88px)}
+.reader-payment-plan .pp-schedule-table :is(th,td){font-size:15px;line-height:1.65;padding:18px 15px}
+.reader-payment-plan .pp-schedule-table :is(th,td):first-child{position:sticky;left:0;z-index:1;background:#fff;padding-inline:12px;box-shadow:1px 0 #d7e6dd}
+.reader-payment-plan .pp-schedule-table thead th:first-child{z-index:2;background:#edf8f1}
+.reader-payment-plan .pp-schedule-table tbody tr:nth-child(even)>td:first-child{background:#f7fbf8}
+.reader-payment-plan .pp-schedule-table :is(th,td):not(:first-child){scroll-snap-align:start}
+.reader-payment-plan .pp-schedule-table thead th{font-size:12px}
+.reader-payment-plan .pp-editorial-table-hint{font-size:12px;line-height:1.7;padding:17px 16px 0;width:100cqw;position:sticky;left:0}
+.reader-payment-plan .pp-result-note{font-size:15px;line-height:1.75;padding-left:17px;margin-top:20px}
+.reader-payment-plan .pp-copy-panel{margin-top:28px;padding-top:26px}
+.reader-payment-plan .pp-copy-heading h3{font-size:27px}
+.reader-payment-plan .pp-output-grid{gap:17px;margin-top:22px}
+.reader-payment-plan .pp-output-card{padding:25px 22px;border-radius:23px}
+.reader-payment-plan .pp-output-card>summary{font-size:21px;line-height:1.4}
+.reader-payment-plan .pp-output-text,.reader-payment-plan .pp-output-pre{font-size:17px;line-height:1.75;margin-bottom:22px}
+.reader-payment-plan .pp-copy-button{width:100%;font-size:14px;min-height:48px}
+.reader-payment-plan .pp-editorial-copy-feedback{font-size:14px;line-height:1.6;min-height:4.8em}
+.reader-payment-plan .pp-result-fineprint{font-size:13px}
+.reader-payment-plan .pp-result-cta{grid-template-columns:1fr;padding:28px 24px;border-radius:25px;margin-top:30px;gap:23px}
+.reader-payment-plan .pp-result-cta h3{font-size:27px;line-height:1.3}
+.reader-payment-plan .pp-result-cta p{font-size:16px}
+.reader-payment-plan .pp-result-cta .pp-muted{font-size:13px}
+.reader-payment-plan .pp-continuation-links{padding-top:21px}
+.reader-payment-plan .pp-continuation-links p{font-size:14px;line-height:1.75}
+.reader-payment-plan .post.featured>.pp-editorial-details{padding-block:25px}
+.reader-payment-plan .post.featured>.pp-editorial-details>summary{font-size:23px}
+.reader-payment-plan .pp-content-section,.reader-payment-plan .pp-app-bridge-section,.reader-payment-plan .pp-faq-section{padding-block:43px}
+.reader-payment-plan .pp-content-section h2,.reader-payment-plan .pp-app-bridge-section h2,.reader-payment-plan .pp-faq-section h2{font-size:33px;line-height:1.18;margin-bottom:23px}
+.reader-payment-plan .pp-content-section p,.reader-payment-plan .pp-app-bridge-section p{font-size:17px;line-height:1.75}
+.reader-payment-plan .lt-valueList{margin:22px 0}
+.reader-payment-plan .lt-valueList li{font-size:17px;line-height:1.75}
+.reader-payment-plan .pp-template-grid,.reader-payment-plan .pp-example-grid,.reader-payment-plan .pp-card-grid,.reader-payment-plan .pp-feature-grid{grid-template-columns:1fr;gap:28px}
+.reader-payment-plan .pp-template-card{padding-top:24px}
+.reader-payment-plan .pp-template-card h3,.reader-payment-plan .pp-static-card h3,.reader-payment-plan .pp-info-card h3{font-size:26px}
+.reader-payment-plan .pp-template-card [data-template-text]{font-size:17px;line-height:1.75;padding:23px;margin-bottom:22px}
+.reader-payment-plan .pp-template-card .pp-copy-button{width:auto;padding-inline:23px}
+.reader-payment-plan .pp-hero-visual{margin:25px 0 30px}
+.reader-payment-plan .pp-hero-visual img{border-radius:21px}
+.reader-payment-plan #payment-plan-examples .pp-static-table{font-size:14px}
+.reader-payment-plan #payment-plan-examples .pp-static-table :is(th,td){padding:17px 8px;font-size:14px;line-height:1.6}
+.reader-payment-plan #payment-plan-examples .pp-static-table thead th{font-size:12px}
+.reader-payment-plan .pp-app-intro-section{grid-template-columns:1fr;gap:30px}
+.reader-payment-plan .pp-app-visual{max-width:285px;padding-inline:29px;justify-self:center}
+.reader-payment-plan .pp-app-bridge-cta{grid-template-columns:1fr;padding:27px 24px;gap:24px;border-radius:25px}
+.reader-payment-plan .pp-app-bridge-cta h3{font-size:27px}
+.reader-payment-plan .pp-app-bridge-cta p{font-size:16px}
+.reader-payment-plan .pp-editorial-links{grid-template-columns:1fr;gap:29px;margin-top:27px}
+.reader-payment-plan .pp-editorial-link-group h3{font-size:25px}
+.reader-payment-plan .pp-editorial-link-group .pp-copy-button{font-size:16px;width:auto}
+.reader-payment-plan .pp-faq-list{margin-top:25px}
+.reader-payment-plan .pp-faq-list details{padding:22px 0}
+.reader-payment-plan .pp-faq-list summary{font-size:21px}
+.reader-payment-plan .pp-faq-list p{font-size:17px}
+.reader-payment-plan .lt-pageMeta{font-size:12px;padding-bottom:34px}
+.reader-payment-plan .best-next-step{padding-block:31px 43px}
+.reader-payment-plan .best-next-step h2{font-size:32px}
+.reader-payment-plan #main .loan-import-entry{margin-block:28px}
+.reader-payment-plan #main .loan-import-offer{padding:27px 24px;border-radius:25px}
+.reader-payment-plan #main .loan-import-offer h2{font-size:30px}
+.reader-payment-plan #main .loan-import-offer__button{font-size:14px}
+.reader-payment-plan .pp-noscript{padding:27px 23px;border-radius:25px}
+.reader-payment-plan .pp-noscript h3{font-size:27px}
+.reader-payment-plan .pp-noscript p{font-size:17px}
+.reader-payment-plan .pp-noscript-summary{gap:23px 18px}
+.reader-payment-plan .pp-noscript-summary dt{font-size:12px}
+.reader-payment-plan .pp-noscript-summary dd{font-size:23px}
+.reader-payment-plan .pp-noscript-copy h4{font-size:23px}
+.reader-payment-plan .pp-noscript-copy pre{font-size:16px}
+}
+@media(max-width:370px){.reader-payment-plan h1{font-size:34px}.reader-payment-plan .lt-heroBody{font-size:16px}.reader-payment-plan .pp-form{padding-inline:21px}.reader-payment-plan .pp-field-grid--amounts{grid-template-columns:minmax(0,1fr) 75px;gap:22px 13px}.reader-payment-plan .pp-field :is(input,select){padding-inline:11px;font-size:16px}.reader-payment-plan .pp-start-actions .pp-primary-link{font-size:13px;padding-inline:16px}.reader-payment-plan .pp-start-actions .pp-secondary-button,.reader-payment-plan .pp-start-actions .lt-textCta{font-size:13px}.reader-payment-plan .pp-content-section h2,.reader-payment-plan .pp-app-bridge-section h2,.reader-payment-plan .pp-faq-section h2{font-size:30px}.reader-payment-plan .pp-summary-grid{padding-inline:22px}.reader-payment-plan .pp-summary-card strong{font-size:22px}.reader-payment-plan .pp-summary-card:first-child strong{font-size:42px}.reader-payment-plan .pp-output-card{padding-inline:20px}.reader-payment-plan .pp-primary-button,.reader-payment-plan .pp-secondary-button{font-size:13px}.reader-payment-plan .pp-output-card>summary{font-size:20px}.reader-payment-plan .pp-app-bridge-cta{padding-inline:22px}.reader-payment-plan .pp-result-cta{padding-inline:22px}.reader-payment-plan .pp-noscript{padding-inline:21px}}
+@media(prefers-reduced-motion:no-preference){.reader-payment-plan .pp-scene-schedule i{animation:pp-mark .6s ease-out both}.reader-payment-plan .pp-scene-schedule>div:nth-child(2) i{animation-delay:.18s}.reader-payment-plan .pp-scene-schedule>div:nth-child(3) i{animation-delay:.36s}.reader-payment-plan .pp-plan-scene.motion-paused .pp-scene-schedule i{animation-play-state:paused}@keyframes pp-mark{from{background:#dcefe3;transform:scale(.8)}to{background:#287258;transform:scale(1)}}}
+@media(prefers-reduced-motion:reduce),(scripting:none){.reader-payment-plan .pp-scene-schedule i{animation:none;background:#287258}}
+@media print{.reader-payment-plan :is(#nav,#copyright,.pp-form,.pp-hero,.loan-import-entry,.best-next-step,.pp-copy-button,.pp-result-cta,.pp-app-intro-section,.pp-app-bridge-section,.lt-anniversaryNotice){display:none!important}.reader-payment-plan .pp-results{margin:0;padding:0;border:0}.reader-payment-plan .pp-result-overview{display:block}.reader-payment-plan .pp-summary-grid{background:#fff;padding:0;border-radius:0;display:grid;grid-template-columns:repeat(3,1fr)}.reader-payment-plan .pp-summary-card:first-child{grid-column:auto}.reader-payment-plan .pp-summary-card:nth-child(3){grid-row:auto;grid-column:auto}.reader-payment-plan .pp-summary-card:first-child strong{font-size:30px}.reader-payment-plan .pp-table-wrap{overflow:visible;border:0}.reader-payment-plan .pp-schedule-table{width:100%;min-width:0}.reader-payment-plan .pp-copy-panel{break-inside:avoid}}
+
+.reader-payment-plan .pp-phone-flow{display:none}
+@media(max-width:760px){.reader-payment-plan .pp-phone-flow{display:grid;grid-template-columns:200fr 200fr 120fr;gap:4px;height:6px;margin-top:14px}.reader-payment-plan .pp-phone-flow i{position:relative;background:#c6e5d2;border-radius:9px}.reader-payment-plan .pp-phone-flow i:after{content:"";position:absolute;inset:0;background:#287258;border-radius:inherit;transform:scaleX(1);transform-origin:left}}
+@media(prefers-reduced-motion:no-preference){.reader-payment-plan .pp-phone-flow i:after{animation:pp-segment .6s ease-out both}.reader-payment-plan .pp-phone-flow i:nth-child(2):after{animation-delay:.18s}.reader-payment-plan .pp-phone-flow i:nth-child(3):after{animation-delay:.36s}.reader-payment-plan .pp-phone-flow.motion-paused i:after{animation-play-state:paused}@keyframes pp-segment{from{transform:scaleX(0)}to{transform:scaleX(1)}}}
+@media(prefers-reduced-motion:reduce),(scripting:none){.reader-payment-plan .pp-phone-flow i:after{animation:none;transform:scaleX(1)}}
+@media(scripting:none){.reader-payment-plan .pp-editorial-copy-feedback{display:none}}
+
+/* Large supported amounts keep the complete number on its own line. */
+.reader-payment-plan .pp-summary-card:has(>.pp-long-money){grid-column:1/-1}
+.reader-payment-plan .pp-money-pack{display:block;width:100%;container-type:inline-size;letter-spacing:-.025em;overflow-x:auto;scrollbar-width:thin;scrollbar-color:#8fbaa1 #edf7f0}
+.reader-payment-plan .pp-money-symbol{display:block;font:650 .95rem/1.5 DM,system-ui,sans-serif;letter-spacing:0;margin-bottom:5px}
+.reader-payment-plan .pp-money-number{display:block;white-space:nowrap;overflow-wrap:normal;font-size:clamp(1rem,calc(175cqw / var(--pp-money-chars)),2.625rem);font-variant-numeric:tabular-nums;line-height:1.35}
+.reader-payment-plan .pp-money-tail{display:block;font:550 1rem/1.6 DM,system-ui,sans-serif;letter-spacing:0;margin-top:5px;white-space:pre-wrap}
+.reader-payment-plan .pp-schedule-table .pp-money-symbol{font-size:.875rem;margin-bottom:4px}
+.reader-payment-plan .pp-schedule-table .pp-money-number{font-size:clamp(.875rem,calc(175cqw / var(--pp-money-chars)),1.25rem)}
+
+.reader-payment-plan .pp-editorial-copy-feedback{scroll-margin-block:16px}
+html.payment-plan-editorial-document:has(.pp-copy-button:focus){scroll-behavior:auto}

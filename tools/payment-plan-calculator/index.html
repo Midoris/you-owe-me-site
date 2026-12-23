@@ -164,17 +164,10 @@
     }
     </script>
 
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="stylesheet" href="/assets/css/fontawesome-all.min.css" />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Merriweather:300,700,300italic,700italic%7CSource+Sans+Pro:900&amp;display=swap" />
-    <link rel="stylesheet" href="../../assets/css/main.css" />
-    <noscript><link rel="stylesheet" href="../../assets/css/noscript.css" /></noscript>
-    <link rel="stylesheet" href="../../styles/site-nav.css" />
-    <link rel="stylesheet" href="../../styles/tools.css" />
-    <link rel="stylesheet" href="../../styles/payment-plan-calculator.css?v=opening20261212-1" />
+    <link rel="stylesheet" href="/styles/reader.css" />
+    <link rel="stylesheet" href="/styles/reader-loan-import.css" />
+    <link rel="stylesheet" href="/styles/reader-payment-plan.css" />
     <link rel="stylesheet" href="../../styles/iphone-handoff.css?v=iphone-handoff-phase-d-20260914-1" />
-    <link rel="stylesheet" href="../../styles/best-next-step.css" />
     <link rel="stylesheet" href="/styles/app-language-support.css" />
     <link rel="stylesheet" href="/styles/anniversary-signals.css?v=anniversary-signals-1" />
       <link rel="stylesheet" href="/styles/loan-import-entry.css?v=20260925-mobile-layout-1" />
@@ -182,25 +175,22 @@
     <link rel="stylesheet" href="/styles/app-screens.css?v=20261215-1" />
   </head>
 
-  <body class="is-preload tools-page payment-plan-page site-nav-page">
+  <body class="reader-page reader-payment-plan is-preload tools-page payment-plan-page site-nav-page">
     <div id="wrapper" class="fade-in">
       <header id="header">
         <a href="/" class="logo">You Owe Me</a>
       </header>
 
-      <nav id="nav">
-        <ul class="links">
-          <li><a href="/">You Owe Me</a></li>
+      <nav id="nav"><a href="/" class="identity"><img width="36" height="36" alt="" src="/images/shared/brand/icon_3_0.png">You Owe Me</a><ul class="links" id="navigation">
           <li><a href="/solutions/">Solutions</a></li>
           <li><a href="/features/">Features</a></li>
           <li><a href="/reviews/">Reviews</a></li>
           <li class="active"><a href="/tools/">Tools</a></li>
           <li><a href="/compare/">Compare</a></li>
           <li><a href="/blog/">Blog</a></li>
-        </ul>
-      </nav>
+        </ul><div class="navend"><a class="get" href="https://apps.apple.com/us/app/loan-tracker-you-owe-me/id1147058670?ppid=d845bed2-b88d-47a2-854a-9aa0c35eb049&amp;pt=117888502&amp;ct=website_cta&amp;mt=8" data-cta-location="navigation">Get the app <svg class="sym" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a><button class="menu" type="button" aria-controls="navigation" aria-label="Open menu" aria-expanded="false"><svg class="sym menu" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24"><path d="M3 8h18M3 16h18"/></svg><svg class="sym close" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button></div></nav><div class="read-progress" aria-hidden="true"></div>
 
-      <div id="main">
+      <div id="main" role="main">
         <article class="post featured">
           <nav class="lt-breadcrumb" aria-label="Breadcrumb">
             <a href="../../">Home</a>
@@ -212,16 +202,24 @@
 
           <section class="lt-toolsHero pp-hero">
             <div class="lt-toolsHeroCopy">
-              <header class="major"><h1>No-Interest Payment Plan Calculator</h1></header>
+              <header class="major"><h1>No-Interest <span>Payment Plan</span> Calculator</h1></header>
               <p class="lt-heroBody">Choose how much to pay each week, every two weeks or each month to see your payoff date. Or choose a date to find the payment amount.</p>
-              <p class="pp-privacy-note">Planning a repayment with a friend or family member? Copy your plan before leaving. This page doesn’t save it.</p>
-            </div>
-            <aside class="pp-hero-example" aria-label="Optional repayment example">
-              <p id="pp-example-help" class="pp-field-hint">$720 owed − $200 paid = $520 left. Pay $200, $200, then $120.</p>
-              <div class="pp-start-actions">
+              <div class="pp-start-actions"><a href="#payment-plan-calculator" class="pp-primary-link">Create a simple repayment plan</a>
                 <button id="pp-example-title" type="button" class="pp-secondary-button" data-action="load-example" aria-describedby="pp-example-help">Load $520 example</button>
                 <a href="#payment-plan-examples" class="lt-textCta">See examples</a>
               </div>
+              <p class="pp-privacy-note">Planning a repayment with a friend or family member? Copy your plan before leaving. This page doesn’t save it.</p>
+            </div>
+            <aside class="pp-hero-example" aria-label="Optional repayment example">
+              <div class="pp-plan-scene" data-motion aria-hidden="true">
+                <div class="pp-scene-before"><span>Original amount <b>$720</b></span><span>Already repaid <b>−$200</b></span></div>
+                <div class="pp-scene-left"><span>Remaining balance</span><strong>$520<span>.00</span></strong></div>
+                <div class="pp-scene-schedule"><div><i></i><span>Payment 1</span><b>$200</b></div><div><i></i><span>Payment 2</span><b>$200</b></div><div><i></i><span>Final payment</span><b>$120</b></div></div>
+              </div>
+
+              <p id="pp-example-help" class="pp-field-hint">$720 owed − $200 paid = $520 left. Pay $200, $200, then $120.</p>
+              <div class="pp-phone-flow" data-motion aria-hidden="true"><i></i><i></i><i></i></div>
+
             </aside>
           </section>
 
@@ -391,33 +389,33 @@
                     </div>
                   </dl>
                   <div class="pp-static-table-wrap" tabindex="0" role="region" aria-label="Worked repayment example 1"><p class="pp-editorial-table-hint">Scroll horizontally to read all columns.</p>
-                    <table class="pp-static-table">
-                      <thead>
-                        <tr>
-                          <th scope="col">Payment</th>
-                          <th scope="col">Date</th>
-                          <th scope="col">Planned payment</th>
-                          <th scope="col">Balance after</th>
+                    <table id="pp-reader-table-1" role="table" class="pp-static-table">
+                      <thead role="rowgroup">
+                        <tr role="row">
+                          <th id="pp-reader-t1-c1" scope="col" role="columnheader">Payment</th>
+                          <th id="pp-reader-t1-c2" scope="col" role="columnheader">Date</th>
+                          <th id="pp-reader-t1-c3" scope="col" role="columnheader">Planned payment</th>
+                          <th id="pp-reader-t1-c4" scope="col" role="columnheader">Balance after</th>
                         </tr>
                       </thead>
-                      <tbody>
-                        <tr>
-                          <td>1</td>
-                          <td>July 1, 2026</td>
-                          <td>$200.00</td>
-                          <td>$320.00</td>
+                      <tbody role="rowgroup">
+                        <tr role="row">
+                          <td role="cell" headers="pp-reader-t1-c1" data-label="Payment">1</td>
+                          <td role="cell" headers="pp-reader-t1-c2" data-label="Date">July 1, 2026</td>
+                          <td role="cell" headers="pp-reader-t1-c3" data-label="Planned payment">$200.00</td>
+                          <td role="cell" headers="pp-reader-t1-c4" data-label="Balance after">$320.00</td>
                         </tr>
-                        <tr>
-                          <td>2</td>
-                          <td>August 1, 2026</td>
-                          <td>$200.00</td>
-                          <td>$120.00</td>
+                        <tr role="row">
+                          <td role="cell" headers="pp-reader-t1-c1" data-label="Payment">2</td>
+                          <td role="cell" headers="pp-reader-t1-c2" data-label="Date">August 1, 2026</td>
+                          <td role="cell" headers="pp-reader-t1-c3" data-label="Planned payment">$200.00</td>
+                          <td role="cell" headers="pp-reader-t1-c4" data-label="Balance after">$120.00</td>
                         </tr>
-                        <tr>
-                          <td>3</td>
-                          <td>September 1, 2026</td>
-                          <td>$120.00</td>
-                          <td>$0.00</td>
+                        <tr role="row">
+                          <td role="cell" headers="pp-reader-t1-c1" data-label="Payment">3</td>
+                          <td role="cell" headers="pp-reader-t1-c2" data-label="Date">September 1, 2026</td>
+                          <td role="cell" headers="pp-reader-t1-c3" data-label="Planned payment">$120.00</td>
+                          <td role="cell" headers="pp-reader-t1-c4" data-label="Balance after">$0.00</td>
                         </tr>
                       </tbody>
                     </table>
@@ -446,15 +444,15 @@ Final smaller payment: $120.00</pre>
                   <article class="pp-summary-card"><p>Payoff date</p><strong data-summary="finalDate"></strong></article>
                   <article class="pp-summary-card"><p>Regular payments</p><strong data-summary="count"></strong></article>
                   <article class="pp-summary-card" data-final-small-card hidden><p>Last payment</p><strong data-summary="finalSmall"></strong></article>
-                </div><details class="pp-editorial-details pp-editorial-schedule"><summary>Proposed payment schedule</summary>
+                </div><details class="pp-editorial-details pp-editorial-schedule" open><summary>Proposed payment schedule</summary>
 <div class="pp-table-wrap" tabindex="0" role="region" aria-label="Proposed repayment schedule"><p class="pp-editorial-table-hint">On a narrow screen, scroll to read all columns.</p>
-                  <table class="pp-schedule-table">
-                    <thead>
-                      <tr>
-                        <th scope="col">Payment</th>
-                        <th scope="col">Date</th>
-                        <th scope="col">Planned payment</th>
-                        <th scope="col">Balance after</th>
+                  <table id="pp-reader-table-2" role="table" class="pp-schedule-table">
+                    <thead role="rowgroup">
+                      <tr role="row">
+                        <th id="pp-reader-t2-c1" scope="col" role="columnheader">Payment</th>
+                        <th id="pp-reader-t2-c2" scope="col" role="columnheader">Date</th>
+                        <th id="pp-reader-t2-c3" scope="col" role="columnheader">Planned payment</th>
+                        <th id="pp-reader-t2-c4" scope="col" role="columnheader">Balance after</th>
                       </tr>
                     </thead>
                     <tbody data-schedule-body></tbody>
@@ -633,20 +631,20 @@ Final smaller payment: $120.00</pre>
                 <h3>Example: $720 family help repaid at $200 per month</h3>
                 <p>Maya's parent covered $600 rent and $120 groceries. Maya already repaid $200. That leaves $520. If Maya pays $200 per month, the plan needs three payments: $200, $200, and a final $120 payment.</p>
                 <div class="pp-static-table-wrap" tabindex="0" role="region" aria-label="Worked repayment example 2">
-                  <table class="pp-static-table">
-                    <thead>
-                      <tr>
-                        <th scope="col">Step</th>
-                        <th scope="col">Amount</th>
-                        <th scope="col">Left</th>
+                  <table id="pp-reader-table-3" role="table" class="pp-static-table">
+                    <thead role="rowgroup">
+                      <tr role="row">
+                        <th id="pp-reader-t3-c1" scope="col" role="columnheader">Step</th>
+                        <th id="pp-reader-t3-c2" scope="col" role="columnheader">Amount</th>
+                        <th id="pp-reader-t3-c3" scope="col" role="columnheader">Left</th>
                       </tr>
                     </thead>
-                    <tbody>
-                      <tr><td>Starting support</td><td><span class="pp-example-money">$720</span></td><td><span class="pp-example-money">$720</span></td></tr>
-                      <tr><td>Already repaid</td><td><span class="pp-example-money">-$200</span></td><td><span class="pp-example-money">$520</span></td></tr>
-                      <tr><td>Payment 1</td><td><span class="pp-example-money">-$200</span></td><td><span class="pp-example-money">$320</span></td></tr>
-                      <tr><td>Payment 2</td><td><span class="pp-example-money">-$200</span></td><td><span class="pp-example-money">$120</span></td></tr>
-                      <tr><td>Final payment</td><td><span class="pp-example-money">-$120</span></td><td><span class="pp-example-money">$0</span></td></tr>
+                    <tbody role="rowgroup">
+                      <tr role="row"><td role="cell" headers="pp-reader-t3-c1" data-label="Step">Starting support</td><td role="cell" headers="pp-reader-t3-c2" data-label="Amount"><span class="pp-example-money">$720</span></td><td role="cell" headers="pp-reader-t3-c3" data-label="Left"><span class="pp-example-money">$720</span></td></tr>
+                      <tr role="row"><td role="cell" headers="pp-reader-t3-c1" data-label="Step">Already repaid</td><td role="cell" headers="pp-reader-t3-c2" data-label="Amount"><span class="pp-example-money">-$200</span></td><td role="cell" headers="pp-reader-t3-c3" data-label="Left"><span class="pp-example-money">$520</span></td></tr>
+                      <tr role="row"><td role="cell" headers="pp-reader-t3-c1" data-label="Step">Payment 1</td><td role="cell" headers="pp-reader-t3-c2" data-label="Amount"><span class="pp-example-money">-$200</span></td><td role="cell" headers="pp-reader-t3-c3" data-label="Left"><span class="pp-example-money">$320</span></td></tr>
+                      <tr role="row"><td role="cell" headers="pp-reader-t3-c1" data-label="Step">Payment 2</td><td role="cell" headers="pp-reader-t3-c2" data-label="Amount"><span class="pp-example-money">-$200</span></td><td role="cell" headers="pp-reader-t3-c3" data-label="Left"><span class="pp-example-money">$120</span></td></tr>
+                      <tr role="row"><td role="cell" headers="pp-reader-t3-c1" data-label="Step">Final payment</td><td role="cell" headers="pp-reader-t3-c2" data-label="Amount"><span class="pp-example-money">-$120</span></td><td role="cell" headers="pp-reader-t3-c3" data-label="Left"><span class="pp-example-money">$0</span></td></tr>
                     </tbody>
                   </table>
                 </div>
@@ -655,18 +653,18 @@ Final smaller payment: $120.00</pre>
                 <h3>Example: $95 bill with a partial payment now</h3>
                 <p>Sam paid a $95 utility bill for Alex. Alex can send $40 today and $55 later. After the $40 payment, $55 remains open.</p>
                 <div class="pp-static-table-wrap" tabindex="0" role="region" aria-label="Worked repayment example 3">
-                  <table class="pp-static-table">
-                    <thead>
-                      <tr>
-                        <th scope="col">Step</th>
-                        <th scope="col">Amount</th>
-                        <th scope="col">Left</th>
+                  <table id="pp-reader-table-4" role="table" class="pp-static-table">
+                    <thead role="rowgroup">
+                      <tr role="row">
+                        <th id="pp-reader-t4-c1" scope="col" role="columnheader">Step</th>
+                        <th id="pp-reader-t4-c2" scope="col" role="columnheader">Amount</th>
+                        <th id="pp-reader-t4-c3" scope="col" role="columnheader">Left</th>
                       </tr>
                     </thead>
-                    <tbody>
-                      <tr><td>Utility bill covered</td><td><span class="pp-example-money">$95</span></td><td><span class="pp-example-money">$95</span></td></tr>
-                      <tr><td>Payment now</td><td><span class="pp-example-money">-$40</span></td><td><span class="pp-example-money">$55</span></td></tr>
-                      <tr><td>Final payment later</td><td><span class="pp-example-money">-$55</span></td><td><span class="pp-example-money">$0</span></td></tr>
+                    <tbody role="rowgroup">
+                      <tr role="row"><td role="cell" headers="pp-reader-t4-c1" data-label="Step">Utility bill covered</td><td role="cell" headers="pp-reader-t4-c2" data-label="Amount"><span class="pp-example-money">$95</span></td><td role="cell" headers="pp-reader-t4-c3" data-label="Left"><span class="pp-example-money">$95</span></td></tr>
+                      <tr role="row"><td role="cell" headers="pp-reader-t4-c1" data-label="Step">Payment now</td><td role="cell" headers="pp-reader-t4-c2" data-label="Amount"><span class="pp-example-money">-$40</span></td><td role="cell" headers="pp-reader-t4-c3" data-label="Left"><span class="pp-example-money">$55</span></td></tr>
+                      <tr role="row"><td role="cell" headers="pp-reader-t4-c1" data-label="Step">Final payment later</td><td role="cell" headers="pp-reader-t4-c2" data-label="Amount"><span class="pp-example-money">-$55</span></td><td role="cell" headers="pp-reader-t4-c3" data-label="Left"><span class="pp-example-money">$0</span></td></tr>
                     </tbody>
                   </table>
                 </div>
@@ -675,18 +673,18 @@ Final smaller payment: $120.00</pre>
                 <h3>Example: $1,200 with $200 now and $100 per week</h3>
                 <p>If $1,200 is owed, $200 can be paid now, and $100 can be paid each week, the remaining $1,000 takes 10 weekly payments.</p>
                 <div class="pp-static-table-wrap" tabindex="0" role="region" aria-label="Worked repayment example 4">
-                  <table class="pp-static-table">
-                    <thead>
-                      <tr>
-                        <th scope="col">Step</th>
-                        <th scope="col">Amount</th>
-                        <th scope="col">Left</th>
+                  <table id="pp-reader-table-5" role="table" class="pp-static-table">
+                    <thead role="rowgroup">
+                      <tr role="row">
+                        <th id="pp-reader-t5-c1" scope="col" role="columnheader">Step</th>
+                        <th id="pp-reader-t5-c2" scope="col" role="columnheader">Amount</th>
+                        <th id="pp-reader-t5-c3" scope="col" role="columnheader">Left</th>
                       </tr>
                     </thead>
-                    <tbody>
-                      <tr><td>Original amount</td><td><span class="pp-example-money">$1,200</span></td><td><span class="pp-example-money">$1,200</span></td></tr>
-                      <tr><td>Payment now</td><td><span class="pp-example-money">-$200</span></td><td><span class="pp-example-money">$1,000</span></td></tr>
-                      <tr><td>10 weekly payments</td><td><span class="pp-example-money">-$100</span> each</td><td><span class="pp-example-money">$0</span></td></tr>
+                    <tbody role="rowgroup">
+                      <tr role="row"><td role="cell" headers="pp-reader-t5-c1" data-label="Step">Original amount</td><td role="cell" headers="pp-reader-t5-c2" data-label="Amount"><span class="pp-example-money">$1,200</span></td><td role="cell" headers="pp-reader-t5-c3" data-label="Left"><span class="pp-example-money">$1,200</span></td></tr>
+                      <tr role="row"><td role="cell" headers="pp-reader-t5-c1" data-label="Step">Payment now</td><td role="cell" headers="pp-reader-t5-c2" data-label="Amount"><span class="pp-example-money">-$200</span></td><td role="cell" headers="pp-reader-t5-c3" data-label="Left"><span class="pp-example-money">$1,000</span></td></tr>
+                      <tr role="row"><td role="cell" headers="pp-reader-t5-c1" data-label="Step">10 weekly payments</td><td role="cell" headers="pp-reader-t5-c2" data-label="Amount"><span class="pp-example-money">-$100</span> each</td><td role="cell" headers="pp-reader-t5-c3" data-label="Left"><span class="pp-example-money">$0</span></td></tr>
                     </tbody>
                   </table>
                 </div>
@@ -799,33 +797,33 @@ Final smaller payment: $120.00</pre>
             <p>Different money situations need different tools. Use the payment plan calculator when you already know what is owed and want to split repayment into steps.</p>
             <p class="lt-paragraphGap">If you are not sure what the current balance is yet, use the <a href="/tools/running-balance-calculator/" data-track-event="payment_plan_related_link_click" data-track-location="payment_plan_comparison_running_balance">Running Balance Calculator</a> first. After each payment is actually received, the <a href="/tools/repayment-receipt-generator/" data-track-event="payment_plan_related_link_click" data-track-location="payment_plan_comparison_receipt">Repayment Receipt Generator</a> can create a short confirmation message.</p>
             <div class="pp-static-table-wrap" tabindex="0" role="region" aria-label="Repayment tools comparison"><p class="pp-editorial-table-hint">Scroll horizontally to compare all columns.</p>
-              <table class="pp-comparison-table">
-                <thead>
-                  <tr>
-                    <th scope="col">Situation</th>
-                    <th scope="col">Best fit</th>
+              <table id="pp-reader-table-6" role="table" class="pp-comparison-table">
+                <thead role="rowgroup">
+                  <tr role="row">
+                    <th id="pp-reader-t6-c1" scope="col" role="columnheader">Situation</th>
+                    <th id="pp-reader-t6-c2" scope="col" role="columnheader">Best fit</th>
                   </tr>
                 </thead>
-                <tbody>
-                  <tr>
-                    <td>You know the amount owed and want to split repayment into steps</td>
-                    <td>Payment Plan Calculator</td>
+                <tbody role="rowgroup">
+                  <tr role="row">
+                    <td role="cell" headers="pp-reader-t6-c1" data-label="Situation">You know the amount owed and want to split repayment into steps</td>
+                    <td role="cell" headers="pp-reader-t6-c2" data-label="Best fit">Payment Plan Calculator</td>
                   </tr>
-                  <tr>
-                    <td>Money moved back and forth over time and you need the current balance</td>
-                    <td><a href="/tools/running-balance-calculator/" data-track-event="payment_plan_related_link_click" data-track-location="payment_plan_comparison_table_running_balance">Running Balance Calculator</a></td>
+                  <tr role="row">
+                    <td role="cell" headers="pp-reader-t6-c1" data-label="Situation">Money moved back and forth over time and you need the current balance</td>
+                    <td role="cell" headers="pp-reader-t6-c2" data-label="Best fit"><a href="/tools/running-balance-calculator/" data-track-event="payment_plan_related_link_click" data-track-location="payment_plan_comparison_table_running_balance">Running Balance Calculator</a></td>
                   </tr>
-                  <tr>
-                    <td>Someone already paid and you want to confirm what was received</td>
-                    <td><a href="/tools/repayment-receipt-generator/" data-track-event="payment_plan_related_link_click" data-track-location="payment_plan_comparison_table_receipt">Repayment Receipt Generator</a></td>
+                  <tr role="row">
+                    <td role="cell" headers="pp-reader-t6-c1" data-label="Situation">Someone already paid and you want to confirm what was received</td>
+                    <td role="cell" headers="pp-reader-t6-c2" data-label="Best fit"><a href="/tools/repayment-receipt-generator/" data-track-event="payment_plan_related_link_click" data-track-location="payment_plan_comparison_table_receipt">Repayment Receipt Generator</a></td>
                   </tr>
-                  <tr>
-                    <td>You need wording to ask someone to pay</td>
-                    <td><a href="/tools/polite-payback-reminder-generator/" data-track-event="payment_plan_related_link_click" data-track-location="payment_plan_comparison_table_reminder">Polite Payback Reminder Generator</a></td>
+                  <tr role="row">
+                    <td role="cell" headers="pp-reader-t6-c1" data-label="Situation">You need wording to ask someone to pay</td>
+                    <td role="cell" headers="pp-reader-t6-c2" data-label="Best fit"><a href="/tools/polite-payback-reminder-generator/" data-track-event="payment_plan_related_link_click" data-track-location="payment_plan_comparison_table_reminder">Polite Payback Reminder Generator</a></td>
                   </tr>
-                  <tr>
-                    <td>You are tracking support and repayments over time</td>
-                    <td><a href="/solutions/app-to-track-money-owed/" data-track-event="payment_plan_related_link_click" data-track-location="payment_plan_comparison_table_money_owed">You Owe Me app</a></td>
+                  <tr role="row">
+                    <td role="cell" headers="pp-reader-t6-c1" data-label="Situation">You are tracking support and repayments over time</td>
+                    <td role="cell" headers="pp-reader-t6-c2" data-label="Best fit"><a href="/solutions/app-to-track-money-owed/" data-track-event="payment_plan_related_link_click" data-track-location="payment_plan_comparison_table_money_owed">You Owe Me app</a></td>
                   </tr>
                 </tbody>
               </table>
@@ -985,14 +983,9 @@ Final smaller payment: $120.00</pre>
     <script src="/scripts/anniversary-announcement.js?v=kohome20261106"></script>
     <script type="module" src="../../scripts/analytics.js?v=editorial20261201-14"></script>
     <script type="module" src="../../scripts/iphone-handoff.mjs?v=iphone-handoff-phase-d-20260914-1"></script>
-    <script src="../../assets/js/jquery.min.js"></script>
-    <script src="../../assets/js/jquery.scrollex.min.js"></script>
-    <script src="../../assets/js/jquery.scrolly.min.js"></script>
-    <script src="../../assets/js/browser.min.js"></script>
-    <script src="../../assets/js/breakpoints.min.js"></script>
-    <script src="../../assets/js/util.js"></script>
-    <script src="../../assets/js/main.js?v=kohome20261106"></script>
     <script src="/scripts/app-language-support.js?v=kohome20261106"></script>
       <script type="module" src="/scripts/loan-import-entry.mjs?v=20261018-review1"></script>
+    <script src="/scripts/reader.js"></script>
+    <script src="/scripts/reader-payment-plan.js"></script>
   </body>
 </html>
