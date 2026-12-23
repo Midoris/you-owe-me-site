@@ -812,7 +812,7 @@
     invalidateActionFeedback();
     setText("plpt-update-warning", "Updating the starting details recalculates the entire browser snapshot. Earlier browser versions are not preserved.");
     els.createTracker.removeAttribute("aria-describedby");
-    if (trackerState) els.createTracker.textContent = "Update payment tracker";
+    if (trackerState && els.createTracker.textContent !== "Update payment tracker") els.createTracker.textContent = "Update payment tracker";
     setHidden(els.updateWarning, !startingDetailsChanged());
   }
 
@@ -851,9 +851,11 @@
     var borrowing = els.activityType.value === "borrowing";
     setText("plpt-activity-help", borrowing ? "Use this when more money was added to the same loan after tracking began." : "Record the full amount that was actually paid.");
     els.activityNote.placeholder = borrowing ? "For example, Repair cost added" : "For example, Bank transfer";
-    els.addActivity.textContent = editingActivityId ? "Save changes" : (borrowing ? "Add borrowing" : "Add payment");
+    var nextActivityLabel = editingActivityId ? "Save changes" : (borrowing ? "Add borrowing" : "Add payment");
+    if (els.addActivity.textContent !== nextActivityLabel) els.addActivity.textContent = nextActivityLabel;
     els.cancelEdit.hidden = !hasActivityDraft();
-    els.cancelEdit.textContent = editingActivityId ? "Cancel" : "Clear entry";
+    var nextCancelLabel = editingActivityId ? "Cancel" : "Clear entry";
+    if (els.cancelEdit.textContent !== nextCancelLabel) els.cancelEdit.textContent = nextCancelLabel;
   }
 
   function submitActivity() {

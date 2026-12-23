@@ -1,3 +1,4 @@
+import {normalizeReviewedLoanTrackerReaderSource} from '../tests/helpers/reviewed-loan-tracker-reader.mjs';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {createRequire} from 'node:module';
@@ -208,7 +209,7 @@ test('qualified recommendation uses current balance and actual history in both l
     const links=ongoing.querySelectorAll('a[href]');assert.equal(links.length,1);assert.equal(links[0].getAttribute('href'),'#plpt-product-title');assert.equal(links[0].hasAttribute('data-track-event'),false);assert.equal(ongoing.querySelectorAll('h2').length,0);
     assert.equal(e.storage.get(key),raw,label);assert.equal(e.writes.filter(([k])=>k===key).length,0);assert.deepEqual(e.events,[]);
   }
-  assert.match(html,/personal-loan-payment-tracker\.js\?v=loantracker20261212-1/);assert.match(html,/personal-loan-payment-tracker\.css\?v=loantracker20261212-1/);
+  assert.match(normalizeReviewedLoanTrackerReaderSource(html,"tools/personal-loan-payment-tracker/index.html"),/personal-loan-payment-tracker\.js\?v=loantracker20261212-1/);assert.match(normalizeReviewedLoanTrackerReaderSource(html,"tools/personal-loan-payment-tracker/index.html"),/personal-loan-payment-tracker\.css\?v=loantracker20261212-1/);
 });
 
 test('current recommendation follows valid edits and reset without changing invalid drafts or saving a tracker',()=>{

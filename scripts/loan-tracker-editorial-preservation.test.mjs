@@ -1,3 +1,4 @@
+import {normalizeReviewedLoanTrackerReaderSource,assertActiveLoanTrackerReader,assertLoanTrackerLabelGuards,loanTrackerReaderReview,loanTrackerReaderFragments} from '../tests/helpers/reviewed-loan-tracker-reader.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
@@ -8,7 +9,7 @@ import {contentRegistry} from '../content/content-registry.mjs';
 import {renderBestNextStep} from './best-next-step-component.mjs';
 import {normalizeReviewedLoanTrackerAcquisitionSource,normalizeReviewedConfrontEditorialSource} from '../tests/helpers/reviewed-language-copy.mjs';
 const base='23768b56a2391ab61be92c40777f2a20fb7ec10b',file='tools/personal-loan-payment-tracker/index.html',route='/tools/personal-loan-payment-tracker/';
-const read=f=>readFileSync(new URL('../'+f,import.meta.url),'utf8'),old=f=>execFileSync('git',['show',base+':'+f],{encoding:'utf8'}),previous=old(file),current=normalizeReviewedLoanTrackerAcquisitionSource(read(file),file),before=parseStaticPage(previous),after=parseStaticPage(current),attrs=n=>Object.fromEntries([...n.attributes]);
+const read=f=>normalizeReviewedLoanTrackerReaderSource(readFileSync(new URL('../'+f,import.meta.url),'utf8'),f),old=f=>execFileSync('git',['show',base+':'+f],{encoding:'utf8'}),previous=old(file),current=normalizeReviewedLoanTrackerAcquisitionSource(read(file),file),before=parseStaticPage(previous),after=parseStaticPage(current),attrs=n=>Object.fromEntries([...n.attributes]);
 const scripts=h=>[...h.matchAll(/<script\b[^>]*\bsrc="[^"]+"[^>]*><\/script>/g)].map(m=>m[0]);
 const text=n=>n.textContent.replace(/\s+/g,' ').trim();
 const oldFaq='Record it as additional borrowing. The remaining balance increases and the future projection extends, while payments already recorded stay in the history.',newFaq='Record it as additional borrowing. The remaining balance increases. If you have a regular plan, the future projection extends; payments already recorded stay in the history.';
@@ -88,4 +89,19 @@ test('printed identity keeps the exact original fields before the snapshot and p
  while(rest){assert.match(rest,/^@media print\s*\{/);let depth=0,quote='',escape=false,closed=-1;
  for(let i=rest.indexOf('{');i<rest.length;i++){const c=rest[i];if(quote){if(escape)escape=false;else if(c.charCodeAt(0)===92)escape=true;else if(c===quote)quote='';continue;}if(c==='"'||c==="'"){quote=c;continue;}if(c==='{')depth++;if(c==='}'&&--depth===0){closed=i;break;}}
  assert.ok(closed>0);rest=rest.slice(closed+1).trim();blocks++;}assert.ok(blocks>0);
+});
+
+// Active reader checks do not use historical source normalization.
+test('038 exact reader preserves active HTML data, URLs, controls, native tables, importer and three label guards',()=>{
+ const r=loanTrackerReaderReview,raw=f=>readFileSync(new URL('../'+f,import.meta.url),'utf8'),baseline=execFileSync('git',['show','9f9ffa29:'+r.file],{encoding:'utf8'});
+ assertActiveLoanTrackerReader(raw(r.file),baseline,raw(r.cssFile),raw(r.controllerFile));
+ assert.equal(normalizeReviewedLoanTrackerReaderSource(raw(r.file),r.file),baseline);
+ assert.equal(normalizeReviewedLoanTrackerReaderSource(raw(r.controllerFile),r.controllerFile),execFileSync('git',['show','9f9ffa29:'+r.controllerFile],{encoding:'utf8'}));
+});
+test('038 partial unknown duplicate fragments CSS changes and each guard mutation remain detectable',()=>{
+ const r=loanTrackerReaderReview,raw=f=>readFileSync(new URL('../'+f,import.meta.url),'utf8'),actual=raw(r.file),baseline=execFileSync('git',['show','9f9ffa29:'+r.file],{encoding:'utf8'}),css=raw(r.cssFile),controller=raw(r.controllerFile);
+ for(const[now]of loanTrackerReaderFragments)for(const bad of[actual.replace(now,now.replace(/\w/,'Z')),actual.replace(now,now.slice(1)),actual.replace(now,now+now)]){assert.equal(normalizeReviewedLoanTrackerReaderSource(bad,r.file),bad);assert.throws(()=>assertActiveLoanTrackerReader(bad,baseline,css,controller))}
+ assert.throws(()=>assertActiveLoanTrackerReader(actual,baseline,css+' ',controller));
+ for(const field of['addActivity','cancelEdit']){const bad=controller.replace(new RegExp('if \\(els\\.'+field+'\\.textContent !== [^)]+\\)'), 'if (true)');assert.notEqual(bad,controller);assert.equal(normalizeReviewedLoanTrackerReaderSource(bad,r.controllerFile),bad);assert.throws(()=>assertLoanTrackerLabelGuards(bad));assert.throws(()=>assertActiveLoanTrackerReader(actual,baseline,css,bad))}
+ const badStarting=controller.replace('if (trackerState && els.createTracker.textContent !== "Update payment tracker")','if (trackerState)');assert.notEqual(badStarting,controller);assert.equal(normalizeReviewedLoanTrackerReaderSource(badStarting,r.controllerFile),badStarting);assert.throws(()=>assertLoanTrackerLabelGuards(badStarting));assert.throws(()=>assertActiveLoanTrackerReader(actual,baseline,css,badStarting));
 });
