@@ -134,27 +134,25 @@
   ]
 }
     </script>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="stylesheet" href="/assets/css/fontawesome-all.min.css" />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Merriweather:300,700,300italic,700italic%7CSource+Sans+Pro:900&amp;display=swap" />
-    <link rel="stylesheet" href="/assets/css/main.css" />
-    <noscript><link rel="stylesheet" href="/assets/css/noscript.css" /></noscript>
-    <link rel="stylesheet" href="/styles/site-nav.css?v=ar20261020" />
-    <link rel="stylesheet" href="/styles/site-locale.css?v=review20261020" />
+    <link rel="preload" href="/assets/home/manrope.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/assets/home/dm-sans.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/styles/reader.css" />
+    <link rel="stylesheet" href="/styles/reader-articles.css" />
+    <link rel="stylesheet" href="/styles/reader-locales.css" />
+    <link rel="stylesheet" href="/styles/reader-locale-start.css" />
     <link rel="stylesheet" href="/styles/app-language-support.css" />
     <link rel="stylesheet" href="/styles/iphone-handoff.css?v=iphone-handoff-phase-d-20260914-1" />
-    <link rel="stylesheet" href="/styles/borrow-es.css?v=polish20261027" />
+    <link rel="stylesheet" href="/styles/reader-borrow-message-es.css" />
   </head>
-  <body class="is-preload borrow-es-page site-nav-page">
+  <body class="reader-page article locale-page reader-borrow-message-es borrow-es-page site-nav-page">
     <div id="wrapper" class="fade-in">
       <header id="header"><a href="/es/" class="logo">You Owe Me</a></header>
-<nav id="nav">
-        <ul class="links">
-          <li><a href="/es/">You Owe Me</a></li><li><a href="/solutions/">Soluciones (en inglés)</a></li><li><a href="/features/">Funciones (en inglés)</a></li><li><a href="/reviews/">Opiniones (en inglés)</a></li><li><a href="/tools/">Herramientas (en inglés)</a></li><li><a href="/compare/">Comparar (en inglés)</a></li><li class="active"><a href="/blog/">Blog (en inglés)</a></li>
+<nav id="nav"><div class="identity"><a href="/es/"><img src="/images/shared/brand/icon_3_0.png" alt="" width="36" height="36">You Owe Me</a></div>
+        <ul class="links" id="navigation">
+          <li><a href="/solutions/">Soluciones (en inglés)</a></li><li><a href="/features/">Funciones (en inglés)</a></li><li><a href="/reviews/">Opiniones (en inglés)</a></li><li><a href="/tools/">Herramientas (en inglés)</a></li><li><a href="/compare/">Comparar (en inglés)</a></li><li class="active"><a href="/blog/">Blog (en inglés)</a></li>
         </ul>
-      </nav>
-      <main id="main">
+<div class="navend"><button class="menu" type="button" aria-expanded="false" aria-controls="navigation" aria-label="Abrir menú" aria-labelledby="toggle-label"><span class="sr-only" id="toggle-label"><span class="menu">Abrir menú</span><span class="close">Cerrar</span></span><svg class="sym menu" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg><svg class="sym close" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M5 19 19 5"/></svg></button></div></nav>
+      <main id="main" data-reader-borrow-message><div class="read-progress" aria-hidden="true"></div>
         <article class="post featured">
           <!-- spanish-section:start -->
           <details class="site-spanish-disclosure"><summary>Más guías en español</summary><nav class="site-spanish-section" aria-label="Páginas en español"><a href="/es/">You Owe Me: controla préstamos, gastos y pagos</a>
@@ -166,24 +164,26 @@
               <a href="/es/herramientas/calculadora-de-gastos-compartidos/">Calculadora de gastos compartidos</a>
               <a href="/es/herramientas/plantilla-gastos-piso-compartido/">Plantilla de gastos del piso compartido</a></nav></details>
           <!-- spanish-section:end -->
-          <nav class="borrow-es-breadcrumb" aria-label="Ruta de navegación"><a href="/es/">Inicio</a><span aria-hidden="true">/</span><span aria-current="page">Pedir dinero prestado a un amigo</span></nav>
+          <div class="banner"><div class="bound bmes-banner">
+          <nav class="borrow-es-breadcrumb" aria-label="Ruta de navegación"><span class="bmes-crumb-home"><a href="/es/">Inicio</a><span aria-hidden="true">/</span></span><span aria-current="page">Pedir dinero prestado a un amigo</span></nav>
           <section class="borrow-es-hero" aria-labelledby="page-title">
             <div class="borrow-es-hero-copy">
               <p class="borrow-es-eyebrow">Mensajes para pedir un préstamo entre amigos</p>
-              <h1 id="page-title">Cómo pedir dinero prestado a un amigo</h1>
+              <h1 id="page-title">Cómo pedir <em>dinero <span class="bmes-prestado">pres<wbr>tado</span></em> a un amigo</h1>
               <p class="borrow-es-lead">Elige un mensaje para explicar cuánto necesitas, para qué y cómo podrías devolverlo, dejando a tu amigo espacio para decir que no.</p>
-              <p>Copia el ejemplo que encaje y cambia los datos entre corchetes. Propón solo lo que puedas cumplir.</p>
               <div class="borrow-es-actions"><a class="borrow-es-primary" href="#mensajes">Ver los 8 mensajes</a><a class="borrow-es-secondary" href="#acuerdo">Qué anotar si acepta</a></div>
-              <p class="borrow-es-app-jump">Cuando recibas el préstamo, <a href="#app">registra el importe y las devoluciones en You Owe Me</a>.</p>
             </div>
             <aside class="borrow-es-visual" aria-labelledby="message-preview-title">
               <h2 id="message-preview-title">Un mensaje claro y sin presión</h2>
-              <blockquote>Hola, [nombre]. ¿Podrías prestarme [importe y moneda] para [motivo]? Puedo devolvértelo el [fecha]. Si no te viene bien, lo entiendo.</blockquote>
+              <blockquote>Hola, [nombre]. ¿Podrías prestarme [importe y moneda] para [motivo]? Puedo devolvértelo el <span class="bmes-date" data-motion>[fecha]</span>. Si no te viene bien, lo entiendo.</blockquote>
               <ul class="borrow-es-annotations"><li>Importe concreto</li><li>Fecha realista</li><li>Libertad para decir que no</li></ul>
               <p class="borrow-es-note">Ejemplo para adaptar antes de enviarlo.</p>
             </aside>
           </section>
-          <p class="borrow-es-byline">Por Ievgenii Iablonskyi · Publicado el <time datetime="2026-10-27">27 de octubre de 2026</time></p>
+          </div></div>
+          <div class="reading bmes-reading"><div class="copy">
+              <p>Copia el ejemplo que encaje y cambia los datos entre corchetes. Propón solo lo que puedas cumplir.</p>
+              <p class="borrow-es-app-jump">Cuando recibas el préstamo, <a href="#app">registra el importe y las devoluciones en You Owe Me</a>.</p>
           <section class="borrow-es-section" id="mensajes" aria-labelledby="mensajes-title">
             <h2 id="mensajes-title">Ejemplos para pedir dinero prestado por WhatsApp</h2>
             <p>Elige el que se parezca a tu situación. Un mensaje breve puede ser suficiente: no necesitas contar detalles privados que no quieras compartir ni justificarte más de lo necesario.</p>
@@ -192,57 +192,49 @@
                 <h3>Una petición breve</h3>
                 <p class="borrow-es-guidance">Cuando sabes cuánto necesitas y tienes una fecha de devolución realista.</p>
                 <blockquote class="template-card__message">Hola, [nombre]. ¿Podrías prestarme [importe y moneda] para [motivo]? Puedo devolvértelo el [fecha]. Si no te viene bien, lo entiendo.</blockquote>
-                <button class="copy-button" type="button" data-copy-template="short-ask" aria-label="Copiar mensaje: Una petición breve">Copiar mensaje</button>
-                <p class="borrow-es-copy-status" role="status" aria-live="polite" data-copy-status></p>
+                <div class="bmes-copy-actions"><div class="bmes-button-space" data-copy-label="Copiar mensaje"><button class="copy-button" type="button" data-copy-template="short-ask" aria-label="Copiar mensaje: Una petición breve">Copiar mensaje</button></div><div class="bmes-feedback-space"><p class="borrow-es-copy-status" role="status" aria-live="polite" data-copy-status></p></div></div>
               </article>
               <article class="borrow-es-card template-card" id="mensaje-dos-pagos" tabindex="-1" data-template-id="clear-ask-with-repayment-plan">
                 <h3>Devolverlo en dos pagos</h3>
                 <p class="borrow-es-guidance">Comprueba que los dos pagos suman el importe que estás pidiendo.</p>
                 <blockquote class="template-card__message">Hola, [nombre]. Quería preguntarte si podrías prestarme [importe total y moneda] para [motivo]. Puedo devolverte [primer importe] el [primera fecha] y [segundo importe] el [segunda fecha]. ¿Te vendría bien? Si prefieres no hacerlo, lo entiendo.</blockquote>
-                <button class="copy-button" type="button" data-copy-template="clear-ask-with-repayment-plan" aria-label="Copiar mensaje: Devolverlo en dos pagos">Copiar mensaje</button>
-                <p class="borrow-es-copy-status" role="status" aria-live="polite" data-copy-status></p>
+                <div class="bmes-copy-actions"><div class="bmes-button-space" data-copy-label="Copiar mensaje"><button class="copy-button" type="button" data-copy-template="clear-ask-with-repayment-plan" aria-label="Copiar mensaje: Devolverlo en dos pagos">Copiar mensaje</button></div><div class="bmes-feedback-space"><p class="borrow-es-copy-status" role="status" aria-live="polite" data-copy-status></p></div></div>
               </article>
               <article class="borrow-es-card template-card" id="mensaje-sin-fecha" tabindex="-1" data-template-id="cannot-promise-exact-date">
                 <h3>Cuando todavía no sabes cuándo podrás devolverlo</h3>
                 <p class="borrow-es-guidance">Una fecha para volver a hablar no equivale a una fecha de pago. Distingue las dos cosas.</p>
                 <blockquote class="template-card__message">Hola, [nombre]. Necesito [importe y moneda] para [motivo], pero ahora mismo no puedo asegurar una fecha de devolución. Puedo contarte cómo va mi situación el [fecha para hablar]. Entiendo que, con esta incertidumbre, prefieras no prestármelo.</blockquote>
-                <button class="copy-button" type="button" data-copy-template="cannot-promise-exact-date" aria-label="Copiar mensaje: Cuando todavía no sabes cuándo podrás devolverlo">Copiar mensaje</button>
-                <p class="borrow-es-copy-status" role="status" aria-live="polite" data-copy-status></p>
+                <div class="bmes-copy-actions"><div class="bmes-button-space" data-copy-label="Copiar mensaje"><button class="copy-button" type="button" data-copy-template="cannot-promise-exact-date" aria-label="Copiar mensaje: Cuando todavía no sabes cuándo podrás devolverlo">Copiar mensaje</button></div><div class="bmes-feedback-space"><p class="borrow-es-copy-status" role="status" aria-live="polite" data-copy-status></p></div></div>
               </article>
               <article class="borrow-es-card template-card" id="mensaje-gasto" tabindex="-1" data-template-id="cover-something-temporarily">
                 <h3>Pedir que cubra un gasto por ti</h3>
                 <p class="borrow-es-guidance">Aclara que estás pidiendo un adelanto que piensas devolver.</p>
                 <blockquote class="template-card__message">¿Podrías pagar [gasto] por mí esta vez? Son [importe y moneda] y puedo devolvértelos el [fecha]. Prefiero preguntártelo antes de contar con ello. Si no puedes, lo entiendo.</blockquote>
-                <button class="copy-button" type="button" data-copy-template="cover-something-temporarily" aria-label="Copiar mensaje: Pedir que cubra un gasto por ti">Copiar mensaje</button>
-                <p class="borrow-es-copy-status" role="status" aria-live="polite" data-copy-status></p>
+                <div class="bmes-copy-actions"><div class="bmes-button-space" data-copy-label="Copiar mensaje"><button class="copy-button" type="button" data-copy-template="cover-something-temporarily" aria-label="Copiar mensaje: Pedir que cubra un gasto por ti">Copiar mensaje</button></div><div class="bmes-feedback-space"><p class="borrow-es-copy-status" role="status" aria-live="polite" data-copy-status></p></div></div>
               </article>
               <article class="borrow-es-card template-card" id="mensaje-verguenza" tabindex="-1" data-template-id="slightly-more-personal">
                 <h3>Si te da vergüenza pedirlo</h3>
                 <p class="borrow-es-guidance">Puedes reconocer la incomodidad sin convertirla en una obligación para la otra persona.</p>
                 <blockquote class="template-card__message">Me da un poco de vergüenza preguntártelo, pero ¿podrías prestarme [importe y moneda] para [motivo]? Puedo devolvértelo el [fecha]. No quiero que te sientas obligado; si no te viene bien, lo entiendo.</blockquote>
-                <button class="copy-button" type="button" data-copy-template="slightly-more-personal" aria-label="Copiar mensaje: Si te da vergüenza pedirlo">Copiar mensaje</button>
-                <p class="borrow-es-copy-status" role="status" aria-live="polite" data-copy-status></p>
+                <div class="bmes-copy-actions"><div class="bmes-button-space" data-copy-label="Copiar mensaje"><button class="copy-button" type="button" data-copy-template="slightly-more-personal" aria-label="Copiar mensaje: Si te da vergüenza pedirlo">Copiar mensaje</button></div><div class="bmes-feedback-space"><p class="borrow-es-copy-status" role="status" aria-live="polite" data-copy-status></p></div></div>
               </article>
               <article class="borrow-es-card template-card" id="mensaje-respuesta-no" tabindex="-1" data-template-id="respectful-reply-if-no">
                 <h3>Responder si te dice que no</h3>
                 <p class="borrow-es-guidance">Acepta la respuesta sin insistir ni pedir explicaciones.</p>
                 <blockquote class="template-card__message">Gracias por responderme. Lo entiendo; no te preocupes.</blockquote>
-                <button class="copy-button" type="button" data-copy-template="respectful-reply-if-no" aria-label="Copiar mensaje: Responder si te dice que no">Copiar mensaje</button>
-                <p class="borrow-es-copy-status" role="status" aria-live="polite" data-copy-status></p>
+                <div class="bmes-copy-actions"><div class="bmes-button-space" data-copy-label="Copiar mensaje"><button class="copy-button" type="button" data-copy-template="respectful-reply-if-no" aria-label="Copiar mensaje: Responder si te dice que no">Copiar mensaje</button></div><div class="bmes-feedback-space"><p class="borrow-es-copy-status" role="status" aria-live="polite" data-copy-status></p></div></div>
               </article>
               <article class="borrow-es-card template-card" id="mensaje-confirmar" tabindex="-1" data-template-id="reply-after-yes">
                 <h3>Confirmar lo acordado si acepta</h3>
                 <p class="borrow-es-guidance">Antes de recibir el dinero, comprueba que ambos entendéis lo mismo.</p>
                 <blockquote class="template-card__message">Gracias por ayudarme. Confirmo lo que hemos acordado: me prestarás [importe y moneda] para [motivo] y te lo devolveré [fecha o detalle de los pagos]. Cuando reciba el dinero, te aviso. Si cambia mi situación, te escribiré antes de la fecha acordada.</blockquote>
-                <button class="copy-button" type="button" data-copy-template="reply-after-yes" aria-label="Copiar mensaje: Confirmar lo acordado si acepta">Copiar mensaje</button>
-                <p class="borrow-es-copy-status" role="status" aria-live="polite" data-copy-status></p>
+                <div class="bmes-copy-actions"><div class="bmes-button-space" data-copy-label="Copiar mensaje"><button class="copy-button" type="button" data-copy-template="reply-after-yes" aria-label="Copiar mensaje: Confirmar lo acordado si acepta">Copiar mensaje</button></div><div class="bmes-feedback-space"><p class="borrow-es-copy-status" role="status" aria-live="polite" data-copy-status></p></div></div>
               </article>
               <article class="borrow-es-card template-card" id="mensaje-cambiar-fecha" tabindex="-1" data-template-id="need-more-time-update">
                 <h3>Avisar si no vas a llegar a la fecha</h3>
                 <p class="borrow-es-guidance">Escríbele en cuanto lo sepas. Propón solo un cambio que puedas sostener y espera su respuesta.</p>
                 <blockquote class="template-card__message">Hola, [nombre]. Te escribo antes del [fecha acordada] porque no voy a poder cumplir el pago como habíamos previsto. Puedo pagar [importe] el [fecha] y me gustaría hablar contigo sobre lo que quedaría pendiente. Siento el cambio. ¿Podemos revisarlo?</blockquote>
-                <button class="copy-button" type="button" data-copy-template="need-more-time-update" aria-label="Copiar mensaje: Avisar si no vas a llegar a la fecha">Copiar mensaje</button>
-                <p class="borrow-es-copy-status" role="status" aria-live="polite" data-copy-status></p>
+                <div class="bmes-copy-actions"><div class="bmes-button-space" data-copy-label="Copiar mensaje"><button class="copy-button" type="button" data-copy-template="need-more-time-update" aria-label="Copiar mensaje: Avisar si no vas a llegar a la fecha">Copiar mensaje</button></div><div class="bmes-feedback-space"><p class="borrow-es-copy-status" role="status" aria-live="polite" data-copy-status></p></div></div>
               </article>
             </div>
           </section>
@@ -260,6 +252,7 @@
           <section class="borrow-es-section" id="acuerdo" aria-labelledby="acuerdo-title">
             <h2 id="acuerdo-title">Si acepta, separa el acuerdo del dinero recibido</h2>
             <p>Un sí por mensaje es un acuerdo para el siguiente paso. Anota el dinero como recibido cuando realmente lo recibas. Después, registra cada devolución por separado; una fecha prevista no es un pago realizado.</p>
+            <div class="bmes-two-sides" aria-hidden="true"><div><span>Persona que presta</span><b>[nombre]</b></div><i></i><div><span>Persona que recibe</span><b>[nombre]</b></div></div>
             <article class="borrow-es-card borrow-es-record">
               <h3>Un registro sencillo para los dos</h3>
               <pre class="template-card__message" id="friend-borrow-example-record">Persona que presta: [nombre]
@@ -271,20 +264,19 @@ Devolución acordada: [fecha o importes y fechas]
 Pagos realizados: [fecha e importe de cada pago]
 Importe pendiente: [cantidad que falta por devolver]
 Próxima conversación, si hace falta: [fecha]</pre>
-              <button class="copy-button" type="button" data-copy-text-target="friend-borrow-example-record" aria-label="Copiar el registro del préstamo">Copiar registro</button>
-              <p class="borrow-es-copy-status" role="status" aria-live="polite" data-copy-status></p>
+              <div class="bmes-copy-actions"><div class="bmes-button-space" data-copy-label="Copiar registro"><button class="copy-button" type="button" data-copy-text-target="friend-borrow-example-record" aria-label="Copiar el registro del préstamo">Copiar registro</button></div><div class="bmes-feedback-space"><p class="borrow-es-copy-status" role="status" aria-live="polite" data-copy-status></p></div></div>
             </article>
             <p>Si cambiáis una fecha o un importe, confirmadlo entre los dos. Mantén el acuerdo original y la actualización en el historial para recordar qué cambió.</p>
             <p>Para mantener ese historial, consulta <a href="/es/blog/como-llevar-el-control-de-quien-te-debe-dinero/">cómo llevar el control de quién te debe dinero</a>. Sirve también para que quien recibe el préstamo tenga claro lo que aún debe.</p>
           </section>
           <section class="borrow-es-section" id="ejemplo" aria-labelledby="ejemplo-title">
-            <h2 id="ejemplo-title">Ejemplo: 120 EUR recibidos, 40 EUR devueltos</h2>
-            <p>Lucía pide 120 EUR a Marcos. Acuerdan tres pagos de 40 EUR. Cuando Lucía recibe los 120 EUR, empieza el registro. Después de su primer pago real de 40 EUR, quedan 80 EUR por devolver.</p>
-            <div class="borrow-es-table-wrap" role="region" aria-labelledby="ejemplo-title" tabindex="0"><table><thead><tr><th scope="col">Momento</th><th scope="col">Qué se registra</th><th scope="col">Pendiente</th></tr></thead><tbody>
-              <tr><td>Marcos acepta la petición</td><td>Acuerdo de prestar 120 EUR; el dinero aún no se ha recibido.</td><td>Todavía no hay un importe recibido que devolver.</td></tr>
-              <tr><td>Lucía recibe el dinero</td><td>120 EUR recibidos.</td><td>120 EUR</td></tr>
-              <tr><td>Lucía devuelve el primer pago</td><td>40 EUR pagados a Marcos.</td><td>80 EUR</td></tr>
-              <tr><td>Llega la siguiente fecha prevista</td><td>Se revisa el plan; no se registra un pago hasta que ocurra.</td><td>80 EUR si todavía no ha habido otro pago.</td></tr>
+            <h2 id="ejemplo-title">Ejemplo: <span class="bmes-amount">120 EUR</span> recibidos, <span class="bmes-amount">40 EUR</span> devueltos</h2>
+            <p>Lucía pide <span class="bmes-amount">120 EUR</span> a Marcos. Acuerdan tres pagos de <span class="bmes-amount">40 EUR</span>. Cuando Lucía recibe los <span class="bmes-amount">120 EUR</span>, empieza el registro. Después de su primer pago real de <span class="bmes-amount">40 EUR</span>, quedan <span class="bmes-amount">80 EUR</span> por devolver.</p>
+            <div class="borrow-es-table-wrap" role="region" aria-labelledby="ejemplo-title" tabindex="0"><table class="bmes-example-table" role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader" id="bmes-col-0">Momento</th><th scope="col" role="columnheader" id="bmes-col-1">Qué se registra</th><th scope="col" role="columnheader" id="bmes-col-2">Pendiente</th></tr></thead><tbody role="rowgroup">
+              <tr role="row"><td role="cell" headers="bmes-col-0" data-label="Momento">Marcos acepta la petición</td><td role="cell" headers="bmes-col-1" data-label="Qué se registra">Acuerdo de prestar <span class="bmes-amount">120 EUR</span>; el dinero aún no se ha recibido.</td><td role="cell" headers="bmes-col-2" data-label="Pendiente">Todavía no hay un importe recibido que devolver.</td></tr>
+              <tr role="row"><td role="cell" headers="bmes-col-0" data-label="Momento">Lucía recibe el dinero</td><td role="cell" headers="bmes-col-1" data-label="Qué se registra"><span class="bmes-amount">120 EUR</span> recibidos.</td><td role="cell" headers="bmes-col-2" data-label="Pendiente"><span class="bmes-amount">120 EUR</span></td></tr>
+              <tr role="row"><td role="cell" headers="bmes-col-0" data-label="Momento">Lucía devuelve el primer pago</td><td role="cell" headers="bmes-col-1" data-label="Qué se registra"><span class="bmes-amount">40 EUR</span> pagados a Marcos.</td><td role="cell" headers="bmes-col-2" data-label="Pendiente"><span class="bmes-amount">80 EUR</span></td></tr>
+              <tr role="row"><td role="cell" headers="bmes-col-0" data-label="Momento">Llega la siguiente fecha prevista</td><td role="cell" headers="bmes-col-1" data-label="Qué se registra">Se revisa el plan; no se registra un pago hasta que ocurra.</td><td role="cell" headers="bmes-col-2" data-label="Pendiente"><span class="bmes-amount">80 EUR</span> si todavía no ha habido otro pago.</td></tr>
             </tbody></table></div>
             <p>Las fechas del plan ayudan a organizarse. Solo los pagos realizados reducen el importe pendiente.</p>
           </section>
@@ -328,6 +320,8 @@ Próxima conversación, si hace falta: [fecha]</pre>
             </div>
           </section>
           <!-- localized-next-step:end -->
+          <p class="borrow-es-byline">Por Ievgenii Iablonskyi · Publicado el <time datetime="2026-10-27">27 de octubre de 2026</time></p>
+          </div></div>
         </article>
       </main>
 <div id="copyright">
@@ -350,15 +344,10 @@ Próxima conversación, si hace falta: [fecha]</pre>
       </div>
     </div>
     <script src="/scripts/sales.js?v=kohome20261106"></script>
+    <script src="/scripts/reader.js"></script>
+    <script src="/scripts/reader-borrow-message-es.js"></script>
     <script src="/scripts/borrow-es.js?v=20261027-1"></script>
     <script type="module" src="/scripts/analytics.js?v=komoney20261106"></script>
-    <script src="/assets/js/jquery.min.js"></script>
-    <script src="/assets/js/jquery.scrollex.min.js"></script>
-    <script src="/assets/js/jquery.scrolly.min.js"></script>
-    <script src="/assets/js/browser.min.js"></script>
-    <script src="/assets/js/breakpoints.min.js"></script>
-    <script src="/assets/js/util.js"></script>
-    <script src="/assets/js/main.js?v=kohome20261106"></script>
     <script src="/scripts/app-language-support.js?v=kohome20261106"></script>
     <script type="module" src="/scripts/iphone-handoff.mjs?v=iphone-handoff-phase-d-20260914-1"></script>
   </body>

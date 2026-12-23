@@ -1,3 +1,4 @@
+import {normalizeReviewedBorrowEsReaderSource} from '../tests/helpers/reviewed-borrow-es-reader.mjs';
 import {normalizeReviewedFriendRequestReaderSource} from '../tests/helpers/reviewed-friend-request-reader.mjs';
 import { normalizeReviewedFamilyHelpAcquisitionSource, normalizeReviewedFrenchBorrowAcquisitionSource, normalizeReviewedSeoSource } from '../tests/helpers/reviewed-language-copy.mjs';
 import { normalizeReviewedFrenchRoommateCopy } from "../tests/helpers/reviewed-language-copy.mjs";
@@ -107,7 +108,7 @@ test('prior borrowing guides and French repayment retain accepted authored bytes
   .replace(/\s*<!-- locale-switch:start -->[\s\S]*?<!-- locale-switch:end -->/g,'')
   .replace(/((?:src|href)="[^"?]*scripts\/analytics\.js)(?:\?[^" ]*)?/g,'$1?v=approved-cache');
  for(const file of ['de/blog/freunde-um-geld-bitten/index.html','ar/blog/how-to-ask-to-borrow-money-from-a-friend-without-making-it-awkward/index.html','es/blog/como-pedir-dinero-prestado-a-un-amigo/index.html','blog/how-to-ask-to-borrow-money-from-a-friend-without-making-it-awkward/index.html','fr/blog/comment-reclamer-son-argent-poliment/index.html'])
-  assert.equal(normalize(normalizeReviewedFriendRequestReaderSource(read(file),file)),normalize(execFileSync('git',['show',`7196090:${file}`],{encoding:'utf8'})),file);
+  assert.equal(normalize(normalizeReviewedFriendRequestReaderSource(normalizeReviewedBorrowEsReaderSource(read(file),file),file)),normalize(execFileSync('git',['show',`7196090:${file}`],{encoding:'utf8'})),file);
 });
 
 const acquisitionBase='effee8dd5452250fb94c044f715e9ef0c1c3319a';

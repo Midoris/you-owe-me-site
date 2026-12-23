@@ -1,6 +1,8 @@
+import {normalizeReviewedBorrowEsReaderSource, assertReviewedBorrowEsReader, borrowEsReview, borrowEsFragments} from '../tests/helpers/reviewed-borrow-es-reader.mjs';
 import {normalizeReviewedFriendRequestReaderSource} from '../tests/helpers/reviewed-friend-request-reader.mjs';
 import { normalizeReviewedArabicRoommateCopy, normalizeReviewedGermanRoommateCopy, normalizeReviewedSpanishRoommateCopy, normalizeReviewedArabicBorrowCopy } from "../tests/helpers/reviewed-language-copy.mjs";
 import assert from 'node:assert/strict';
+import vm from 'node:vm';
 import test from 'node:test';
 import fs from 'node:fs';
 import { execFileSync } from 'node:child_process';
@@ -105,5 +107,93 @@ test('previous borrowing guides and Arabic repayment guide preserve accepted aut
   .replace(/\s*<!-- locale-switch:start -->[\s\S]*?<!-- locale-switch:end -->/g,'')
   .replace(/((?:src|href)="[^"?]*scripts\/analytics\.js)(?:\?[^" ]*)?/g,'$1?v=approved-cache');
  for(const file of ['de/blog/freunde-um-geld-bitten/index.html','es/blog/como-pedir-dinero-prestado-a-un-amigo/index.html','blog/how-to-ask-to-borrow-money-from-a-friend-without-making-it-awkward/index.html','ar/blog/how-to-remind-someone-they-owe-you-money-politely/index.html'])
-  assert.equal(normalize(normalizeReviewedFriendRequestReaderSource(read(file),file)),normalize(execFileSync('git',['show',`dc93b99:${file}`],{encoding:'utf8'})),file);
+  assert.equal(normalize(normalizeReviewedFriendRequestReaderSource(normalizeReviewedBorrowEsReaderSource(read(file),file),file)),normalize(execFileSync('git',['show',`dc93b99:${file}`],{encoding:'utf8'})),file);
+});
+
+// 077: independent assertions run on the active Spanish document, before its
+// narrow inverse is admitted to either historical borrowing-guide test.
+const esBorrowBaseline=execFileSync('git',['show','9f9ffa29:'+borrowEsReview.file],{encoding:'utf8'});
+const esBorrowActive=()=>read(borrowEsReview.file);
+test('077 Spanish reader preserves the original data and exact inverse with active UI checks',()=>{
+ const active=esBorrowActive();
+ assertReviewedBorrowEsReader(active,esBorrowBaseline,read);
+ assert.equal(createHash('sha256').update(esBorrowBaseline).digest('hex'),borrowEsReview.before);
+ assert.equal(createHash('sha256').update(active).digest('hex'),borrowEsReview.after);
+ assert.equal(createHash('sha256').update(read(borrowEsReview.cssFile)).digest('hex'),borrowEsReview.css);
+ assert.equal(normalizeReviewedBorrowEsReaderSource(active,borrowEsReview.file),esBorrowBaseline);
+ assert.equal(normalizeReviewedBorrowEsReaderSource(active,'unrelated/index.html'),active);
+ for(const[current,prior]of borrowEsFragments){assert.equal(active.split(current).length,2);assert.equal(esBorrowBaseline.split(prior).length,2)}
+});
+test('077 mutations of every original copy, CTA, table value, feedback, metadata and local presentation remain visible',()=>{
+ const active=esBorrowActive(),mutants=[];
+ assertReviewedBorrowEsReader(active,esBorrowBaseline,read);
+ const each=(re,change)=>{for(const m of active.matchAll(re))mutants.push(active.slice(0,m.index)+change(m)+active.slice(m.index+m[0].length))};
+ each(/<(?:blockquote|pre) class="template-card__message"[^>]*>[\s\S]*?<\/(?:blockquote|pre)>/g,m=>m[0].replace('>','>changed '));
+ each(/<a\b[^>]*>/g,m=>m[0].replace(/href="([^"]*)"/,'href="$1?changed=1"'));
+ each(/<t[hd]\b[^>]*>[\s\S]*?<\/t[hd]>/g,m=>m[0].replace('>','>changed '));
+ each(/(?:data-track-location|data-cta-location|data-iphone-handoff-replaces|data-copy-template|data-copy-text-target|aria-live|headers|data-label|datetime)="[^"]*"/g,m=>m[0].replace('="','="changed-'));
+ each(/<meta\b[^>]*>/g,m=>m[0].replace(/(content|charset)="/,'$1="changed '));
+ each(/<script\b[^>]*src="[^"]+"[^>]*><\/script>/g,m=>m[0].replace('src="','src="/changed'));
+ each(/<p\b[^>]*>[\s\S]*?<\/p>/g,m=>m[0].replace('>','>changed '));
+ for(let i=0;i<mutants.length;i++){
+  const mutant=mutants[i];assert.notEqual(mutant,active,'mutation '+i);
+  assert.throws(()=>assertReviewedBorrowEsReader(mutant,esBorrowBaseline,read),undefined,'active DOM mutation '+i);
+  assert.equal(normalizeReviewedBorrowEsReaderSource(mutant,borrowEsReview.file),mutant,'inverse must not hide mutation '+i);
+ }
+ for(const[file,token]of[[borrowEsReview.cssFile,'animation-play-state:paused'],[borrowEsReview.cssFile,'white-space:pre-wrap'],['scripts/reader-borrow-message-es.js','700'],['scripts/borrow-es.js','2200']]){
+  const changed=read(file).replace(token,'changed');assert.notEqual(changed,read(file));
+  assert.throws(()=>assertReviewedBorrowEsReader(active,esBorrowBaseline,f=>f===file?changed:read(f)),undefined,file+' mutation');
+ }
+});
+function esBorrowRuntime(html,options={}){
+ const env=pageRuntime(html,options),remove=node=>{node.remove=()=>node.parentNode?.removeChild(node);return node};
+ env.document.querySelectorAll('*').forEach(remove);const create=env.document.createElement;env.document.createElement=tag=>remove(create(tag));
+ env.window.getSelection=()=>options.selectionFails?null:({removeAllRanges(){},addRange(){},toString:()=>env.selections.at(-1)?.textContent.trim()||''});
+ env.run(read('scripts/borrow-es.js'));return env;
+}
+test('077 original and active Spanish pages execute all nine unchanged copy actions and fallback states',async()=>{
+ const baseline=esBorrowRuntime(esBorrowBaseline),records=baseline.document.querySelectorAll('.borrow-es-card').filter(c=>c.querySelector('button')).map(c=>({
+  payload:c.querySelector('.template-card__message').textContent.trim(),
+  selector:c.querySelector('button').hasAttribute('data-copy-text-target')?'[data-copy-text-target]':'[data-copy-template="'+c.querySelector('button').getAttribute('data-copy-template')+'"]',
+  template:c.querySelector('button').getAttribute('data-copy-template')
+ }));assert.equal(records.length,9);
+ for(const html of[esBorrowBaseline,esBorrowActive()])for(const scenario of['success','legacy','manual','terminal']){
+  const env=esBorrowRuntime(html,{clipboardFails:scenario!=='success',fallbackFails:['manual','terminal'].includes(scenario),selectionFails:scenario==='terminal'});
+  for(const record of records){
+   const button=env.query(record.selector),status=button.closest('.borrow-es-card').querySelector('[data-copy-status]'),events=env.events.length;
+   await env.click(record.selector);assert.equal(button.hasAttribute('aria-busy'),false);
+   if(['success','legacy'].includes(scenario)){
+    assert.equal(env.copied.at(-1),record.payload);assert.equal(env.events.length,events+1);
+    assert.deepEqual(env.events.at(-1),{type:'youoweme:tool-template-copy',detail:{page:'es_blog_como_pedir_dinero_prestado_a_un_amigo',template_id:record.template?'es_friend_borrow_'+record.template.replaceAll('-','_'):'es_friend_borrow_record',tone:record.template?'respectful':'clear',category:record.template?'friend_borrow':'record'}});
+    assert.equal(button.textContent,'Copiado');assert.equal(status.textContent,record.template?'Mensaje copiado. Revisa los datos antes de enviarlo.':'Registro copiado.');
+   }else{
+    assert.equal(env.events.length,events);assert.equal(status.textContent,scenario==='manual'?'Texto seleccionado. Usa la opción de copiar de tu dispositivo.':'No se pudo copiar. Selecciona el mensaje y cópialo manualmente.');
+    if(scenario==='manual')assert.equal(env.window.getSelection().toString(),record.payload);
+   }
+   env.timers.at(-1)();assert.equal(button.textContent,record.template?'Copiar mensaje':'Copiar registro');
+  }
+  assert.equal(env.document.querySelectorAll('textarea').length,0);
+ }
+});
+test('077/078 opt-in UI owns only fresh local feedback and yields to every user navigation',()=>{
+ function fixture({visible=false,foreignFocus=false,now=0}={}){
+  const handlers=new Map(),frames=[],scrolls=[],classes=new Set();let observer,clock=now;
+  const root={contains:n=>n===button,classList:{add:n=>classes.add(n),remove:n=>classes.delete(n),contains:n=>classes.has(n)}};
+  const feedback={textContent:'',isConnected:true,contains:n=>n===feedback,getBoundingClientRect:()=>({width:200,height:40,top:visible?100:820,bottom:visible?140:860}),scrollIntoView:args=>scrolls.push(args)};
+  const card={querySelector:()=>feedback};let focusCalls=0;
+  const button={closest:()=>card,isConnected:true,focus:args=>{assert.deepEqual(JSON.parse(JSON.stringify(args)),{preventScroll:true});focusCalls++;document.activeElement=button}};
+  const document={body:{},activeElement:foreignFocus?{}:card,querySelector:()=>root,addEventListener:(name,fn)=>handlers.set(name,[...(handlers.get(name)||[]),fn])};
+  vm.runInNewContext(read('scripts/reader-borrow-message-es.js'),{document,innerHeight:844,performance:{now:()=>clock},requestAnimationFrame:fn=>frames.push(fn),MutationObserver:class{constructor(fn){observer=fn}observe(){}}});
+  const emit=(name,event={})=>(handlers.get(name)||[]).forEach(fn=>fn(event));
+  const flush=()=>{while(frames.length)frames.shift()()};
+  return {document,root,button,feedback,scrolls,classes,focusCalls:()=>focusCalls,tick:value=>clock=value,click:()=>emit('click',{target:{closest:()=>button}}),respond:()=>{feedback.textContent='Registro copiado.';observer([{target:feedback}]);flush()},emit,flush};
+ }
+ const active=fixture();active.click();assert.equal(active.focusCalls(),1);active.respond();assert.equal(active.scrolls.length,1);assert.equal(active.scrolls[0].behavior,'instant');active.tick(701);active.emit('scroll');assert.equal(active.scrolls.length,1);assert.equal(active.classes.size,0);
+ const visible=fixture({visible:true});visible.click();visible.respond();assert.equal(visible.scrolls.length,0);
+ const mouse=fixture({foreignFocus:true});mouse.click();assert.equal(mouse.focusCalls(),0);
+ const late=fixture();late.click();late.tick(701);late.respond();assert.equal(late.scrolls.length,0);
+ for(const [type,event]of[['pointerdown',{}],['wheel',{}],['touchmove',{}],['keydown',{key:'Tab'}],['keydown',{key:'Escape'}],['keydown',{key:'PageDown'}],['focusin',{target:{matches:()=>false}}]]){
+  const env=fixture();env.click();env.emit(type,event);env.respond();assert.equal(env.scrolls.length,0,'cancel '+type);
+ }
+ const duplicate=fixture();duplicate.click();duplicate.click();duplicate.respond();duplicate.emit('scroll');duplicate.flush();duplicate.emit('scroll');duplicate.flush();assert.ok(duplicate.scrolls.length<=2,'no repeated scroll lock');
 });
