@@ -75,37 +75,33 @@
   ]
 }
     </script>
-
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="stylesheet" href="/assets/css/fontawesome-all.min.css" />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Merriweather:300,700,300italic,700italic%7CSource+Sans+Pro:900&amp;display=swap" />
-    <link rel="stylesheet" href="/assets/css/main.css" />
-    <noscript><link rel="stylesheet" href="/assets/css/noscript.css" /></noscript>
-    <link rel="stylesheet" href="/styles/site-nav.css?v=ar20261020" />
-    <link rel="stylesheet" href="/styles/site-locale.css?v=review20261020" />
-    <link rel="stylesheet" href="/styles/solutions.css" />
-    <link rel="stylesheet" href="/styles/solution-detail.css" />
-    <link rel="stylesheet" href="/styles/best-next-step.css" />
-    <link rel="stylesheet" href="/styles/personal-loan-repayment-tracker.css?v=record-once-20261019-1" />
+    <link rel="preload" href="/assets/home/manrope.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/assets/home/dm-sans.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/scripts/reader-locale-guides.js" as="script" />
+    <link rel="stylesheet" href="/styles/reader.css" />
+    <link rel="stylesheet" href="/styles/reader-solutions.css" />
+    <link rel="stylesheet" href="/styles/reader-locales.css" />
+    <link rel="stylesheet" href="/styles/reader-locale-start.css" />
     <link rel="stylesheet" href="/styles/app-language-support.css" />
     <link rel="stylesheet" href="/styles/iphone-handoff.css?v=iphone-handoff-phase-d-20260914-1" />
-      <link rel="stylesheet" href="/styles/loan-import-entry.css?v=20260925-mobile-layout-1" />
+    <link rel="stylesheet" href="/styles/loan-import-entry.css?v=20260925-mobile-layout-1" />
+    <link rel="stylesheet" href="/styles/reader-loan-es.css" />
   </head>
 
-  <body class="is-preload personal-loan-repayment-tracker-page solutions-page solution-detail-page site-nav-page">
+  <body class="reader-page reader-solution locale-page reader-loan-es is-preload personal-loan-repayment-tracker-page solutions-page solution-detail-page site-nav-page">
     <div id="wrapper" class="fade-in">
       <header id="header">
         <a href="/es/" class="logo">You Owe Me</a>
       </header>
 
-      <nav id="nav">
-        <ul class="links">
-          <li><a href="/es/">You Owe Me</a></li><li class="active"><a href="/solutions/">Soluciones (en inglés)</a></li><li><a href="/features/">Funciones (en inglés)</a></li><li><a href="/reviews/">Opiniones (en inglés)</a></li><li><a href="/tools/">Herramientas (en inglés)</a></li><li><a href="/compare/">Comparar (en inglés)</a></li><li><a href="/blog/">Blog (en inglés)</a></li>
+      <div class="read-progress" aria-hidden="true"></div>
+      <nav id="nav"><div class="identity"><a href="/es/"><img src="/images/shared/brand/icon_3_0.png" alt="" width="36" height="36">You Owe Me</a></div>
+        <ul class="links" id="navigation">
+          <li class="active"><a href="/solutions/">Soluciones (en inglés)</a></li><li><a href="/features/">Funciones (en inglés)</a></li><li><a href="/reviews/">Opiniones (en inglés)</a></li><li><a href="/tools/">Herramientas (en inglés)</a></li><li><a href="/compare/">Comparar (en inglés)</a></li><li><a href="/blog/">Blog (en inglés)</a></li>
         </ul>
-      </nav>
+      <div class="navend"><button class="menu" type="button" aria-expanded="false" aria-controls="navigation" aria-label="Abrir menú" aria-labelledby="toggle-label"><span class="sr-only" id="toggle-label"><span class="menu">Abrir menú</span><span class="close">Cerrar</span></span><svg class="sym menu" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg><svg class="sym close" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M5 19 19 5"/></svg></button></div></nav>
 
-      <main id="main">
+      <main id="main" role="main">
         <article class="post featured">
           <!-- spanish-section:start -->
           <nav class="site-spanish-section" aria-label="Páginas en español"><a href="/es/">You Owe Me: controla préstamos, gastos y pagos</a>
@@ -117,6 +113,7 @@
               <a href="/es/herramientas/calculadora-de-gastos-compartidos/">Calculadora de gastos compartidos</a>
               <a href="/es/herramientas/plantilla-gastos-piso-compartido/">Plantilla de gastos del piso compartido</a></nav>
           <!-- spanish-section:end -->
+          <script src="/scripts/reader-locale-guides.js"></script>
           <nav class="lt-breadcrumb" aria-label="Ruta de navegación">
             <a href="/es/">You Owe Me</a>
             <span aria-hidden="true">/</span>
@@ -125,25 +122,24 @@
             <span aria-current="page">Seguimiento de préstamos personales</span>
           </nav>
 
-          <section class="plrt-hero" aria-labelledby="page-title">
-            <div class="plrt-hero__content">
-              <p class="plrt-eyebrow">Seguimiento de préstamos personales entre personas que conoces</p>
-              <header class="major">
-                <h1 id="page-title">Registra un préstamo personal y mantén al día el plan de pagos</h1>
+          <section class="plrt-hero lo-hero" aria-labelledby="page-title">
+            <div class="plrt-hero__content"><header class="major">
+                <h1 id="page-title">Registra un <em>préstamo personal</em> y mantén al día el plan de pagos</h1>
               </header>
-              <p class="plrt-hero__answer">Crea un préstamo con nombre, elige una forma realista de devolverlo y registra lo que ocurre de verdad. You Owe Me mantiene actualizados el saldo pendiente, el siguiente pago, el recordatorio si está activado y la fecha estimada de liquidación tras pagos parciales, adicionales, anticipados o tardíos, tanto si prestaste el dinero como si lo pediste prestado.</p>
-              <p class="plrt-qualifier">Para préstamos personales entre amigos, familiares, parejas o compañeros de vivienda. No gestiona préstamos bancarios ni cobra pagos automáticamente.</p>
-              <p class="plrt-qualifier">¿Estás pagando a un banco, cooperativa de crédito, financiera de vehículos u otro prestamista formal? Usa el <a href="/solutions/debt-repayment-tracker/">registro de pagos de deudas (en inglés)</a> para llevar un registro manual que concilies con los estados de cuenta oficiales del prestamista.</p>
-              <div data-app-language-support-anchor hidden></div>
-              <div class="plrt-actions">
+<p class="plrt-hero__answer">Crea un préstamo con nombre, elige una forma realista de devolverlo y registra lo que ocurre de verdad.</p>
+<div class="plrt-actions">
                 <a class="lt-appStoreBtn site-locale-store-link" href="https://apps.apple.com/app/id1147058670?pt=117888502&amp;ct=website_cta&amp;mt=8" aria-label="Descargar You Owe Me en el App Store">
                   Descargar en el App Store
                 </a>
                 <a class="plrt-button plrt-button--secondary" href="#loan-example">Descubre cómo se mantiene actualizado el plan</a>
               </div>
-              <p class="plrt-support-line">Un plan de pagos activo disponible gratis. App para iPhone.</p>
-            </div>
-            <div class="site-locale-example"><p class="site-locale-example__label">Ejemplo ilustrativo</p><strong>Cada préstamo, por separado</strong><ul><li>Compra de portátil</li><li>Saldo e historial propios</li><li>Plan de pagos opcional</li></ul><p class="site-locale-example__note">No es una captura de la app.</p></div>
+<div data-app-language-support-anchor hidden></div>
+<p class="plrt-support-line">Un plan de pagos activo disponible gratis. App para iPhone.</p></div>
+            <div class="site-locale-example lo-hero-record"><p class="site-locale-example__label">Ejemplo ilustrativo</p><strong>Cada préstamo, por separado</strong><ul><li>Compra de portátil</li><li>Saldo e historial propios</li><li>Plan de pagos opcional</li></ul><div class="lo-hero-total"><span>Pendiente del préstamo</span><b><span class="lo-money">1050 USD</span></b></div><div class="lo-installment motion-paused" data-motion><span>Pendiente de la cuota</span><b><span class="lo-money">50 USD</span></b><p><span class="lo-money">150 USD</span> recibidos · Cuota mensual de <span class="lo-money">200 USD</span></p><div class="lo-progress" aria-hidden="true"><span class="lo-progress-paid"></span><span class="lo-progress-open"></span></div></div><p class="site-locale-example__note">No es una captura de la app.</p></div>
+            <div class="lo-hero-details"><p class="plrt-eyebrow">Seguimiento de préstamos personales entre personas que conoces</p>
+<p class="lo-hero-explanation">You Owe Me mantiene actualizados el saldo pendiente, el siguiente pago, el recordatorio si está activado y la fecha estimada de liquidación tras pagos parciales, adicionales, anticipados o tardíos, tanto si prestaste el dinero como si lo pediste prestado.</p>
+<div class="lo-hero-qualifiers">              <p class="plrt-qualifier">Para préstamos personales entre amigos, familiares, parejas o compañeros de vivienda. No gestiona préstamos bancarios ni cobra pagos automáticamente.</p>
+              <p class="plrt-qualifier">¿Estás pagando a un banco, cooperativa de crédito, financiera de vehículos u otro prestamista formal? Usa el <a href="/solutions/debt-repayment-tracker/">registro de pagos de deudas (en inglés)</a> para llevar un registro manual que concilies con los estados de cuenta oficiales del prestamista.</p></div></div>
           </section>
 
           <section class="plrt-section" aria-labelledby="loan-fit-heading">
@@ -189,7 +185,7 @@
                 </div>
               </div>
             </section>
-            
+
           </div>
           <!-- loan-import-offer:end -->
 
@@ -203,13 +199,13 @@
               <div class="plrt-record-once__connected" role="group" aria-label="Un pago registrado y las actualizaciones conectadas">
                 <div class="plrt-record-once__event">
                   <span>Has registrado un pago</span>
-                  <strong>150 USD recibidos</strong>
+                  <strong><span class="lo-money">150 USD</span> recibidos</strong>
                 </div>
-                <p class="plrt-record-once__loan">Préstamo para portátil · Cuota mensual de 200 USD</p>
+                <p class="plrt-record-once__loan">Préstamo para portátil · Cuota mensual de <span class="lo-money">200 USD</span></p>
                 <dl class="plrt-record-once__results">
-                  <div><dt>Pendiente del préstamo<span>De 1200 USD</span></dt><dd>1050 USD</dd></div>
-                  <div><dt>Pendiente de la cuota</dt><dd>50 USD</dd></div>
-                  <div><dt>Recordatorio del plan activado</dt><dd>50 USD<span>Vence el 1 de noviembre</span></dd></div>
+                  <div><dt>Pendiente del préstamo<span>De <span class="lo-money">1200 USD</span></span></dt><dd><span class="lo-money">1050 USD</span></dd></div>
+                  <div><dt>Pendiente de la cuota</dt><dd><span class="lo-money">50 USD</span></dd></div>
+                  <div><dt>Recordatorio del plan activado</dt><dd><span class="lo-money">50 USD</span><span>Vence el 1 de noviembre</span></dd></div>
                 </dl>
               </div>
               <div class="plrt-record-once__handoff">
@@ -229,8 +225,8 @@
             <div class="plrt-record-once__continuation">
               <h3>Cuando hay más movimientos</h3>
               <ul role="list">
-                <li><strong>Jordan paga después otros 300 USD.</strong> Se completan los 50 USD pendientes, 200 USD cubren la siguiente cuota y 50 USD se aplican a las cuotas posteriores. Quedan 750 USD del préstamo completo.</li>
-                <li><strong>Se piden prestados otros 100 USD.</strong> El saldo pasa a 850 USD. Los pagos anteriores se conservan en el historial; el calendario futuro, el recordatorio activado y la fecha estimada de liquidación se recalculan.</li>
+                <li><strong>Jordan paga después otros <span class="lo-money">300 USD</span>.</strong> Se completan los <span class="lo-money">50 USD</span> pendientes, <span class="lo-money">200 USD</span> cubren la siguiente cuota y <span class="lo-money">50 USD</span> se aplican a las cuotas posteriores. Quedan <span class="lo-money">750 USD</span> del préstamo completo.</li>
+                <li><strong>Se piden prestados otros <span class="lo-money">100 USD</span>.</strong> El saldo pasa a <span class="lo-money">850 USD</span>. Los pagos anteriores se conservan en el historial; el calendario futuro, el recordatorio activado y la fecha estimada de liquidación se recalculan.</li>
               </ul>
             </div>
             <p class="plrt-record-once__tools">Prueba con tus propios importes: <a href="/tools/personal-loan-payment-tracker/">registra pagos reales en el navegador (en inglés)</a> o <a href="/tools/payment-plan-calculator/">crea un plan puntual (en inglés)</a>.</p>
@@ -244,14 +240,15 @@
               <section class="plrt-mini-record" aria-labelledby="two-loans-heading">
                 <h3 id="two-loans-heading">Después del primer pago: dos préstamos, un total</h3>
                 <dl>
-                  <div><dt>Compra de portátil —</dt><dd>1050 USD pendientes</dd></div>
-                  <div><dt>Depósito para la mudanza —</dt><dd>400 USD pendientes</dd></div>
-                  <div class="plrt-mini-record__total"><dt>Saldo total con Jordan —</dt><dd>1450 USD</dd></div>
+                  <div><dt>Compra de portátil —</dt><dd><span class="lo-money">1050 USD</span> pendientes</dd></div>
+                  <div><dt>Depósito para la mudanza —</dt><dd><span class="lo-money">400 USD</span> pendientes</dd></div>
+                  <div class="plrt-mini-record__total"><dt>Saldo total con Jordan —</dt><dd><span class="lo-money">1450 USD</span></dd></div>
                 </dl>
               </section>
               <p>Cada préstamo puede conservar su propia moneda, fecha de inicio, nota, identidad visual, actualizaciones, información de intereses y estado de liquidación. Cada cambio sigue contribuyendo al saldo total de la persona, para mantener la precisión del detalle sin perder la visión completa.</p>
               <p class="plrt-support-copy">¿Necesitas un solo saldo para deudas, gastos compartidos y devoluciones combinados? Descubre cómo You Owe Me <a href="/es/soluciones/app-para-registrar-dinero-adeudado/">registra el dinero adeudado entre dos personas</a>.</p>
             </div>
+            <figure class="lo-real-screen"><img src="/images/home/es/loans.webp" alt="Préstamos en You Owe Me" width="780" height="1695" loading="lazy" decoding="async" /><figcaption>You Owe Me · Español</figcaption></figure>
             <div class="plrt-relationship-map" role="group" aria-label="Tras el primer pago de 150 USD: los 1050 USD del préstamo para portátil y los 400 USD del depósito para la mudanza suman un saldo total de 1450 USD con Jordan.">
               <div class="plrt-relationship-map__person">
                 <span class="plrt-relationship-map__person-mark" aria-hidden="true"></span>
@@ -261,17 +258,17 @@
               <div class="plrt-relationship-map__loans">
                 <article class="plrt-relationship-map__loan">
                   <p class="plrt-relationship-map__loan-name">Compra de portátil</p>
-                  <p class="plrt-relationship-map__amount">1050 USD pendientes</p>
+                  <p class="plrt-relationship-map__amount"><span class="lo-money">1050 USD</span> pendientes</p>
                 </article>
                 <article class="plrt-relationship-map__loan">
                   <p class="plrt-relationship-map__loan-name">Depósito para la mudanza</p>
-                  <p class="plrt-relationship-map__amount">400 USD pendientes</p>
+                  <p class="plrt-relationship-map__amount"><span class="lo-money">400 USD</span> pendientes</p>
                 </article>
               </div>
               <span class="plrt-relationship-map__connector plrt-relationship-map__connector--summary" aria-hidden="true"></span>
               <div class="plrt-relationship-map__summary">
                 <p class="plrt-relationship-map__summary-label">Saldo total con Jordan</p>
-                <p class="plrt-relationship-map__summary-amount">1450 USD</p>
+                <p class="plrt-relationship-map__summary-amount"><span class="lo-money">1450 USD</span></p>
               </div>
             </div>
           </section>
@@ -322,7 +319,7 @@
             <div class="plrt-reminder-section__copy">
               <h2 id="reminder-heading">Un recordatorio que se ajusta al próximo pago pendiente</h2>
               <p>Con los recordatorios del plan activados, You Owe Me sigue la siguiente cuota pendiente, su importe restante y su fecha de vencimiento original después de un pago parcial, completo o adicional.</p>
-              <p>En el <a href="#loan-example">ejemplo anterior</a>, el recordatorio activado del plan sigue los 50 USD pendientes y su vencimiento original del 1 de noviembre.</p>
+              <p>En el <a href="#loan-example">ejemplo anterior</a>, el recordatorio activado del plan sigue los <span class="lo-money">50 USD</span> pendientes y su vencimiento original del 1 de noviembre.</p>
               <p>El recordatorio también tiene en cuenta a quién le toca actuar. Si pediste el dinero prestado, te recuerda que hagas el pago. Si lo prestaste, te recuerda que esperas recibirlo.</p>
               <p>Puedes registrar un pago desde el recordatorio. Ese movimiento real actualiza el préstamo, el calendario y el siguiente recordatorio.</p>
             </div>
@@ -331,16 +328,16 @@
           <section class="plrt-section" aria-labelledby="in-progress-heading">
             <h2 id="in-progress-heading">¿El préstamo ya está en marcha? Empieza por lo que sabes hoy</h2>
             <p>No necesitas inventar cada transacción anterior ni reconstruir el acuerdo de memoria. Empieza por el importe que sabes que sigue pendiente ahora.</p>
-            <div class="plrt-table-wrap">
-              <table class="plrt-table plrt-table--compact">
-                <caption>Preguntas para empezar a registrar un préstamo en marcha a partir de lo que sabes hoy</caption>
-                <thead><tr><th scope="col">Pregunta</th><th scope="col">Qué registrar</th></tr></thead>
-                <tbody>
-                  <tr><th scope="row" data-label="Pregunta">¿Cuánto queda pendiente con certeza?</th><td data-label="Qué registrar">El saldo pendiente actual</td></tr>
-                  <tr><th scope="row" data-label="Pregunta">¿Cuándo empezó el préstamo?</th><td data-label="Qué registrar">La fecha real en que comenzó</td></tr>
-                  <tr><th scope="row" data-label="Pregunta">¿Cuánto se había pagado antes de empezar a usar la app?</th><td data-label="Qué registrar">El importe pagado antes de iniciar el registro, como contexto</td></tr>
-                  <tr><th scope="row" data-label="Pregunta">¿Qué pagos anteriores no están claros?</th><td data-label="Qué registrar">Una nota separada con lo que queda por aclarar</td></tr>
-                  <tr><th scope="row" data-label="Pregunta">¿Qué se ha acordado para los próximos pagos?</th><td data-label="Qué registrar">Un importe, una fecha, una frecuencia o la próxima conversación</td></tr>
+            <div class="plrt-table-wrap lo-table" role="region" tabindex="0" aria-labelledby="loan-es-table-1">
+              <table class="plrt-table plrt-table--compact" role="table">
+                <caption id="loan-es-table-1">Preguntas para empezar a registrar un préstamo en marcha a partir de lo que sabes hoy</caption>
+                <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Pregunta</th><th role="columnheader" scope="col">Qué registrar</th></tr></thead>
+                <tbody role="rowgroup">
+                  <tr role="row"><th role="rowheader" scope="row" data-label="Pregunta">¿Cuánto queda pendiente con certeza?</th><td role="cell" data-label="Qué registrar">El saldo pendiente actual</td></tr>
+                  <tr role="row"><th role="rowheader" scope="row" data-label="Pregunta">¿Cuándo empezó el préstamo?</th><td role="cell" data-label="Qué registrar">La fecha real en que comenzó</td></tr>
+                  <tr role="row"><th role="rowheader" scope="row" data-label="Pregunta">¿Cuánto se había pagado antes de empezar a usar la app?</th><td role="cell" data-label="Qué registrar">El importe pagado antes de iniciar el registro, como contexto</td></tr>
+                  <tr role="row"><th role="rowheader" scope="row" data-label="Pregunta">¿Qué pagos anteriores no están claros?</th><td role="cell" data-label="Qué registrar">Una nota separada con lo que queda por aclarar</td></tr>
+                  <tr role="row"><th role="rowheader" scope="row" data-label="Pregunta">¿Qué se ha acordado para los próximos pagos?</th><td role="cell" data-label="Qué registrar">Un importe, una fecha, una frecuencia o la próxima conversación</td></tr>
                 </tbody>
               </table>
             </div>
@@ -391,16 +388,16 @@
           <section class="plrt-section" aria-labelledby="method-heading">
             <h2 id="method-heading">Elige el método más sencillo que siga siendo preciso</h2>
             <p>No necesitas una app para cada préstamo informal. Elige el método más sencillo que siga siendo claro después del próximo pago real.</p>
-            <div class="plrt-table-wrap">
-              <table class="plrt-table plrt-table--compact">
-                <caption>Cómo elegir el método más sencillo que siga siendo preciso</caption>
-                <thead><tr><th scope="col">Situación</th><th scope="col">Opción más adecuada</th></tr></thead>
-                <tbody>
-                  <tr><th scope="row" data-label="Situación">Un importe pequeño, un pago previsible y sin necesidad de recordatorios</th><td data-label="Opción más adecuada">Puede bastar un mensaje o una nota</td></tr>
-                  <tr><th scope="row" data-label="Situación">El importe está claro y solo necesitas el calendario inicial de cuotas</th><td data-label="Opción más adecuada"><a href="/tools/payment-plan-calculator/">Calculadora de planes de pagos (en inglés)</a></td></tr>
-                  <tr><th scope="row" data-label="Situación">Ya ha habido varios pagos conocidos y solo necesitas saber cuánto queda</th><td data-label="Opción más adecuada"><a href="/tools/partial-repayment-calculator/">Calculadora de pagos parciales (en inglés)</a></td></tr>
-                  <tr><th scope="row" data-label="Situación">Ha habido gastos, devoluciones y ajustes en ambas direcciones dentro de la relación</th><td data-label="Opción más adecuada"><a href="/tools/running-balance-calculator/">Calculadora de saldo acumulado (en inglés)</a></td></tr>
-                  <tr><th scope="row" data-label="Situación">Un préstamo con nombre seguirá teniendo pagos, recordatorios, correcciones, cambios de plan e historial</th><td data-label="Opción más adecuada">Un registro de préstamo y un plan de pagos en You Owe Me</td></tr>
+            <div class="plrt-table-wrap lo-table" role="region" tabindex="0" aria-labelledby="loan-es-table-2">
+              <table class="plrt-table plrt-table--compact" role="table">
+                <caption id="loan-es-table-2">Cómo elegir el método más sencillo que siga siendo preciso</caption>
+                <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Situación</th><th role="columnheader" scope="col">Opción más adecuada</th></tr></thead>
+                <tbody role="rowgroup">
+                  <tr role="row"><th role="rowheader" scope="row" data-label="Situación">Un importe pequeño, un pago previsible y sin necesidad de recordatorios</th><td role="cell" data-label="Opción más adecuada">Puede bastar un mensaje o una nota</td></tr>
+                  <tr role="row"><th role="rowheader" scope="row" data-label="Situación">El importe está claro y solo necesitas el calendario inicial de cuotas</th><td role="cell" data-label="Opción más adecuada"><a href="/tools/payment-plan-calculator/">Calculadora de planes de pagos (en inglés)</a></td></tr>
+                  <tr role="row"><th role="rowheader" scope="row" data-label="Situación">Ya ha habido varios pagos conocidos y solo necesitas saber cuánto queda</th><td role="cell" data-label="Opción más adecuada"><a href="/tools/partial-repayment-calculator/">Calculadora de pagos parciales (en inglés)</a></td></tr>
+                  <tr role="row"><th role="rowheader" scope="row" data-label="Situación">Ha habido gastos, devoluciones y ajustes en ambas direcciones dentro de la relación</th><td role="cell" data-label="Opción más adecuada"><a href="/tools/running-balance-calculator/">Calculadora de saldo acumulado (en inglés)</a></td></tr>
+                  <tr role="row"><th role="rowheader" scope="row" data-label="Situación">Un préstamo con nombre seguirá teniendo pagos, recordatorios, correcciones, cambios de plan e historial</th><td role="cell" data-label="Opción más adecuada">Un registro de préstamo y un plan de pagos en You Owe Me</td></tr>
                 </tbody>
               </table>
             </div>
@@ -488,13 +485,7 @@
     <script src="/scripts/sales.js?v=kohome20261106"></script>
     <script type="module" src="/scripts/analytics.js?v=komoney20261106"></script>
     <script type="module" src="/scripts/iphone-handoff.mjs?v=iphone-handoff-phase-d-20260914-1"></script>
-    <script src="/assets/js/jquery.min.js"></script>
-    <script src="/assets/js/jquery.scrollex.min.js"></script>
-    <script src="/assets/js/jquery.scrolly.min.js"></script>
-    <script src="/assets/js/browser.min.js"></script>
-    <script src="/assets/js/breakpoints.min.js"></script>
-    <script src="/assets/js/util.js"></script>
-    <script src="/assets/js/main.js?v=kohome20261106"></script>
     <script src="/scripts/app-language-support.js?v=kohome20261106"></script>
+    <script src="/scripts/reader.js"></script><span hidden></span>
 </body>
 </html>
