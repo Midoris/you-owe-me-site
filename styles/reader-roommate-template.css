@@ -1,0 +1,234 @@
+/* The approved reader shell, with an actual preview of the original workbook.
+   The inert interactive-story backup remains untouched and is never exposed. */
+.reader-roommate-template .post.featured{padding:0}
+.reader-roommate-template .lt-breadcrumb{margin:22px var(--side) 18px;font-size:13px;line-height:1.6}
+.reader-roommate-template .roommate-template-hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);align-items:center;gap:5%;padding:40px var(--side) 57px;background:radial-gradient(ellipse at 85% 57%,#ccefdcbd,transparent 52%),linear-gradient(#fff,#effaf4);border-radius:0 0 48px 48px}
+.reader-roommate-template .lt-eyebrow,.reader-roommate-template .lt-sectionEyebrow,.reader-roommate-template .roommate-template-kicker{font-size:12px;line-height:1.6;letter-spacing:.085em;text-transform:uppercase;font-weight:720;color:var(--green);margin:0 0 17px}
+.reader-roommate-template .major{margin:0}
+.reader-roommate-template h1{font-size:clamp(42px,4.1vw,59px);line-height:1.1;letter-spacing:-.055em;max-width:15ch}
+.reader-roommate-template h1 span{display:block;color:var(--green)}
+.reader-roommate-template .lt-heroBody{font-size:20px;line-height:1.6;margin:23px 0 0;max-width:49ch;color:var(--sub)}
+.reader-roommate-template .lt-ctaRow{display:flex;gap:12px;align-items:stretch;flex-wrap:wrap;margin:25px 0 0}
+.reader-roommate-template :is(.lt-primaryCta,.roommate-template-secondaryCta,.roommate-template-copy-button){display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:13px 22px;border-radius:99px;font-size:14px;font-weight:700;line-height:1.4;text-decoration:none;text-align:center}
+.reader-roommate-template :is(.lt-primaryCta,.roommate-template-copy-button){background:var(--hot);color:#fff;border:1px solid var(--hot)}
+.reader-roommate-template :is(.lt-primaryCta,.roommate-template-copy-button):hover{background:#1b5945;border-color:#1b5945;color:#fff;transform:translateY(-2px)}
+.reader-roommate-template .roommate-template-secondaryCta{background:#fff9;color:var(--hot);border:1px solid #8db9a1}
+.reader-roommate-template .roommate-template-secondaryCta:hover{background:#e4f5eb;border-color:var(--green);transform:translateY(-2px)}
+.reader-roommate-template .lt-heroSupport{font-size:16px;line-height:1.65;color:var(--sub);margin:21px 0 0;max-width:49ch}
+.reader-roommate-template .roommate-template-tertiary{display:inline-flex;align-items:center;min-height:44px;font-size:14px;line-height:1.6;margin:8px 0 0}
+.reader-roommate-template .roommate-template-trust{font-size:13px;line-height:1.65;max-width:56ch;color:var(--sub);margin:10px 0 0}
+.reader-roommate-template .roommate-template-hero-visual{min-width:0;position:relative;margin:0}
+.reader-roommate-template .roommate-template-preview-link{display:block;text-decoration:none;position:relative;border-radius:24px;padding:13px 0 0}
+.reader-roommate-template .roommate-template-preview-link img{width:100%;height:auto;filter:drop-shadow(0 18px 18px #18533416);border-radius:18px;transition:transform .3s}
+.reader-roommate-template .roommate-template-preview-link:hover img{transform:translateY(-3px)}
+.reader-roommate-template .roommate-template-preview-caption{display:block;color:var(--green);font-size:14px;line-height:1.5;font-weight:680;margin:17px 18px 0;text-align:center;text-decoration:underline;text-underline-offset:.17em}
+.reader-roommate-template .rr-moving-note{margin:34px var(--side) 0;font-size:16px;line-height:1.7;color:var(--sub);padding-bottom:32px;border-bottom:1px solid var(--line)}
+.reader-roommate-template .roommate-template-section{margin:0 var(--side);padding:66px 0;border-bottom:1px solid var(--line)}
+.reader-roommate-template .roommate-template-section h2{font-size:clamp(33px,3.1vw,44px);line-height:1.18;letter-spacing:-.05em;max-width:28ch;margin:0 0 25px}
+.reader-roommate-template .roommate-template-section>p{max-width:91ch;font-size:18px;line-height:1.75;color:var(--sub)}
+.reader-roommate-template .roommate-template-section>.lt-sectionEyebrow{font-size:12px;line-height:1.6;color:var(--green);margin-bottom:14px}
+.reader-roommate-template .roommate-template-section h3{font-size:26px;line-height:1.28;letter-spacing:-.035em;margin:0 0 15px}
+.reader-roommate-template .roommate-template-common-features{margin-top:15px}
+.reader-roommate-template .roommate-template-download-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:25px;margin:31px 0 24px}
+.reader-roommate-template .roommate-template-download-card{display:flex;flex-direction:column;align-items:start;min-width:0;padding:32px;border:1px solid #d8e8df;border-radius:27px;background:#f8fcf9}
+.reader-roommate-template .roommate-template-download-card--primary{background:#eef9f2}
+.reader-roommate-template .roommate-template-download-card>p{font-size:17px;line-height:1.75;color:var(--sub)}
+.reader-roommate-template .roommate-template-check-list{list-style:none;padding:0;margin:20px 0 24px;color:var(--sub);font-size:16px;line-height:1.7}
+.reader-roommate-template .roommate-template-check-list li{position:relative;padding-left:27px;margin:0}
+.reader-roommate-template .roommate-template-check-list li+li{margin-top:13px}
+.reader-roommate-template .roommate-template-check-list li:before{content:"";position:absolute;left:1px;top:.47em;width:12px;height:7px;border-bottom:2px solid #287258;border-left:2px solid #287258;transform:rotate(-45deg)}
+.reader-roommate-template .roommate-template-download-card .roommate-template-file-meta{font-size:13px;line-height:1.65;margin-top:auto;margin-bottom:17px}
+.reader-roommate-template .roommate-template-download-card>a{max-width:100%}
+.reader-roommate-template .roommate-template-csv{padding:27px 0;margin:27px 0;border-block:1px solid var(--line);display:grid;grid-template-columns:minmax(0,.55fr) minmax(0,1.05fr) minmax(0,.7fr);align-items:center;gap:27px}
+.reader-roommate-template .roommate-template-csv h3{font-size:23px;margin:0}
+.reader-roommate-template .roommate-template-csv p{font-size:16px;line-height:1.7;color:var(--sub);margin:0}
+.reader-roommate-template .roommate-template-privacy{font-size:16px!important}
+.reader-roommate-template .roommate-template-boundary,.reader-roommate-template .roommate-template-tip{border-left:2px solid #a4cdb5;padding:4px 0 4px 21px;font-size:16px!important;line-height:1.75;margin:25px 0;color:var(--sub)}
+.reader-roommate-template .roommate-template-mobile-swipe{font-size:13px!important;font-weight:700;color:var(--green)!important;margin:26px 0 12px}
+.reader-roommate-template .roommate-template-table-scroll{width:100%;max-width:100%;overflow-x:auto;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;border:1px solid #d7e6dd;border-radius:23px;margin:18px 0 27px;scrollbar-color:#8cb9a0 #edf7f0;scrollbar-width:thin}
+.reader-roommate-template .roommate-template-table-scroll table{border-collapse:separate;border-spacing:0;table-layout:fixed;width:100%;min-width:760px;font-size:16px;line-height:1.6;color:var(--sub);font-variant-numeric:tabular-nums}
+.reader-roommate-template .roommate-template-table-scroll caption{text-align:left;padding:21px 22px;font:730 20px/1.4 Man,system-ui,sans-serif;letter-spacing:-.035em;color:var(--ink);background:#fff}
+.reader-roommate-template .roommate-template-table-scroll :is(th,td){padding:21px 20px;vertical-align:top;text-align:left;border-bottom:1px solid var(--line);overflow-wrap:break-word}
+.reader-roommate-template .roommate-template-table-scroll thead th{font-size:13px;line-height:1.5;font-weight:750;background:#edf8f1;color:var(--green)}
+.reader-roommate-template .roommate-template-table-scroll tbody th{font:730 17px/1.5 Man,system-ui,sans-serif;letter-spacing:-.025em;color:var(--ink);background:#fff}
+.reader-roommate-template .roommate-template-table-scroll tbody tr:nth-child(even)>*{background:#f7fbf8}
+.reader-roommate-template .roommate-template-table-scroll tr:last-child>*{border-bottom:0}
+.reader-roommate-template #rr-table-2 td:nth-child(2){color:var(--green);font-weight:750}
+.reader-roommate-template #rr-table-3{min-width:520px}
+.reader-roommate-template #rr-table-3 thead th:first-child{width:28%}
+.reader-roommate-template #rr-table-4 thead th:first-child{width:23%}
+.reader-roommate-template #rr-table-4 thead th:nth-child(2){width:44%}
+.reader-roommate-template .roommate-template-result{margin:32px 0 28px;padding:29px 32px;background:#eff9f3;border-radius:24px;border:1px solid #d7eade;max-width:960px}
+.reader-roommate-template .roommate-template-result .roommate-template-kicker{font-size:12px;margin-bottom:13px}
+.reader-roommate-template .roommate-template-result-main{font:740 28px/1.38 Man,system-ui,sans-serif;letter-spacing:-.04em;color:var(--hot)}
+.reader-roommate-template .roommate-template-result p:last-child{font-size:17px;line-height:1.7;color:var(--sub);margin-top:17px}
+.reader-roommate-template .rr-next-period{margin-top:44px;max-width:91ch;padding-left:28px;border-left:2px solid #c2e5d0}
+.reader-roommate-template .rr-next-period h3{font-size:29px;margin-bottom:21px}
+.reader-roommate-template .rr-next-period p{font-size:18px;line-height:1.75;color:var(--sub)}
+.reader-roommate-template .rr-opening-note{position:relative;background:linear-gradient(90deg,#e1f5e8 0%,#e1f5e8 49.9%,#f4faf6 50%,#f4faf6 100%);background-size:200% 100%;background-position:0 0;padding:24px;border-radius:18px;margin:25px 0!important;color:var(--hot)!important}
+.reader-roommate-template .rr-opening-note code{font:650 .94em/1.5 DM,system-ui,sans-serif;white-space:nowrap;background:#fff;padding:2px 7px;border-radius:6px;color:var(--hot)}
+.reader-roommate-template .roommate-template-product{position:relative;background:radial-gradient(ellipse at 90% 60%,#d4efdfc9,transparent 70%),#f1faf4;border-radius:31px;padding:40px;margin-top:26px;border:1px solid #d8ebdf}
+.reader-roommate-template .roommate-template-product>p{max-width:86ch;font-size:17px;line-height:1.75}
+.reader-roommate-template .roommate-template-product-actions{display:flex;align-items:center;flex-wrap:wrap;gap:13px 29px;margin-top:25px}
+.reader-roommate-template .lt-appStoreBtn{width:148px;display:inline-flex;flex:none;margin:0;border-radius:8px}
+.reader-roommate-template .lt-appStoreBtn img{width:100%;height:auto}
+.reader-roommate-template .lt-textCta{display:inline-flex;align-items:center;min-height:44px;font-size:15px;line-height:1.6}
+.reader-roommate-template .roommate-template-app-note{font-size:14px!important;margin-top:17px}
+.reader-roommate-template .roommate-template-iphone-handoff{margin:28px 0 0;padding:23px;border:1px solid #cce3d4;border-radius:21px;background:#ffffffb3;max-width:580px}
+.reader-roommate-template .iphone-handoff__visible-layout{display:flex;align-items:center;gap:25px}
+.reader-roommate-template .iphone-handoff__visible-copy{flex:1;min-width:0}
+.reader-roommate-template .iphone-handoff h3{font-size:24px;line-height:1.3;margin:0 0 13px}
+.reader-roommate-template .iphone-handoff__instruction{font-size:15px;line-height:1.65;margin:0;color:var(--sub)}
+.reader-roommate-template .iphone-handoff__fallback{display:inline-flex;align-items:center;min-height:44px;margin-top:8px;font-size:13px;line-height:1.6}
+.reader-roommate-template .iphone-handoff__qr{width:120px;height:120px;flex:none}
+.reader-roommate-template [data-iphone-handoff][hidden],.reader-roommate-template [data-iphone-handoff] [hidden],.reader-roommate-template [data-iphone-handoff-replaceable][hidden]{display:none!important}
+.reader-roommate-template [data-iphone-handoff]:not([hidden]):focus-within{display:block!important}
+.reader-roommate-template .roommate-template-help-details{border-block:1px solid var(--line);padding:21px 0;margin:28px 0 0}
+.reader-roommate-template summary{min-height:44px;font:730 22px/1.4 Man,system-ui,sans-serif;letter-spacing:-.03em}
+.reader-roommate-template .roommate-template-step-list{list-style:none;counter-reset:setup;padding:0;max-width:1000px;margin:31px 0}
+.reader-roommate-template .roommate-template-step-list li{position:relative;padding:27px 0 27px 58px;border-top:1px solid var(--line);counter-increment:setup}
+.reader-roommate-template .roommate-template-step-list li:before{content:counter(setup,decimal-leading-zero);position:absolute;left:0;top:31px;font-size:13px;line-height:1.5;font-weight:750;color:var(--green)}
+.reader-roommate-template .roommate-template-step-list h3{font-size:26px;margin:0 0 14px}
+.reader-roommate-template .roommate-template-step-list p{font-size:18px;line-height:1.75;color:var(--sub)}
+.reader-roommate-template .roommate-template-review-grid{display:grid;grid-template-columns:1fr 1fr;gap:6%;margin:32px 0}
+.reader-roommate-template .roommate-template-review-card{border-top:1px solid var(--line);padding-top:28px}
+.reader-roommate-template .roommate-template-review-card h3{font-size:27px}
+.reader-roommate-template .roommate-template-review-card .roommate-template-check-list{font-size:17px;margin-bottom:0}
+.reader-roommate-template .roommate-template-message-card{background:#eff8f2;border-radius:27px;padding:29px;min-width:0}
+.reader-roommate-template .roommate-template-message-card .roommate-template-kicker{font-size:12px}
+.reader-roommate-template #roommate-summary-message{font-size:22px;line-height:1.55;letter-spacing:-.03em;color:var(--hot);margin:17px 0 24px}
+.reader-roommate-template .roommate-template-message-card>p:not(.roommate-template-kicker){font-size:15px;line-height:1.7;color:var(--sub)}
+.reader-roommate-template .roommate-template-copy-row{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-top:21px}
+.reader-roommate-template .roommate-template-copy-status{font-size:14px;line-height:1.6;color:var(--hot);flex-basis:100%}
+.reader-roommate-template .roommate-template-faq-list{max-width:950px;margin-top:30px}
+.reader-roommate-template .roommate-template-faq-list details{padding:24px 0;border-top:1px solid var(--line)}
+.reader-roommate-template .roommate-template-faq-list summary{font-size:23px;line-height:1.4}
+.reader-roommate-template .roommate-template-faq-list p{font-size:18px;line-height:1.75;color:var(--sub);margin:17px 0 3px;max-width:84ch}
+.reader-roommate-template .roommate-template-final{margin:37px var(--side) 0;padding:38px;background:#eef9f2;border:1px solid #d7e9de;border-radius:30px}
+.reader-roommate-template .roommate-template-final h2{font-size:clamp(31px,3vw,42px);line-height:1.2;letter-spacing:-.05em;margin:0 0 22px;max-width:28ch}
+.reader-roommate-template .roommate-template-final p{font-size:18px;line-height:1.75;color:var(--sub);max-width:90ch}
+.reader-roommate-template .best-next-step{margin:0 var(--side);padding:45px 0 58px;border-bottom:1px solid var(--line)}
+.reader-roommate-template .best-next-step h2{max-width:29ch;font-size:clamp(32px,3vw,43px)}
+.reader-roommate-template .rr-meta{font-size:13px;line-height:1.65;color:var(--sub);margin:27px var(--side) 0;padding-bottom:39px}
+.reader-roommate-template #copyright .site-language-switch{flex-basis:100%;margin:0 0 20px;font-size:14px;line-height:2.2}
+.reader-roommate-template #copyright .site-language-switch a{padding-block:8px;text-decoration:underline;text-underline-offset:.17em;color:var(--green)}
+.reader-roommate-template :is([id],summary){scroll-margin-top:6rem}
+@media(min-width:761px){.reader-roommate-template .roommate-template-table-scroll thead th:first-child,.reader-roommate-template .roommate-template-table-scroll tbody th{position:sticky;left:0;z-index:1;box-shadow:1px 0 #d7e6dd}.reader-roommate-template .roommate-template-table-scroll thead th:first-child{z-index:2}}
+@media(min-width:761px) and (max-width:1100px){.reader-roommate-template .roommate-template-hero{grid-template-columns:1fr .9fr;gap:4%;padding-top:32px}.reader-roommate-template h1{font-size:42px}.reader-roommate-template .lt-heroBody{font-size:18px}.reader-roommate-template .roommate-template-hero-actions{gap:10px}.reader-roommate-template .roommate-template-hero-actions>a{flex:1 1 100%}.reader-roommate-template .roommate-template-preview-caption{font-size:13px;margin-inline:7px}.reader-roommate-template .roommate-template-download-card{padding:26px}.reader-roommate-template .roommate-template-csv{grid-template-columns:1fr 1.6fr;gap:20px}.reader-roommate-template .roommate-template-csv>a{grid-column:2;justify-self:start}.reader-roommate-template .roommate-template-review-grid{gap:4%}.reader-roommate-template .roommate-template-message-card{padding:25px}.reader-roommate-template #roommate-summary-message{font-size:20px}}
+@media(max-width:760px){
+.reader-roommate-template .lt-breadcrumb{font-size:12px;gap:8px;margin-block:17px}
+.reader-roommate-template .roommate-template-hero{grid-template-columns:1fr;padding:23px var(--side) 37px;gap:29px;border-radius:0 0 31px 31px}
+.reader-roommate-template .lt-eyebrow{font-size:11px;margin-bottom:15px}
+.reader-roommate-template h1{font-size:clamp(36px,10.25vw,50px);line-height:1.1;max-width:17ch}
+.reader-roommate-template .lt-heroBody{font-size:17px;line-height:1.65;margin-top:20px;max-width:none}
+.reader-roommate-template .lt-ctaRow{gap:10px;margin-top:22px}
+.reader-roommate-template .roommate-template-hero-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.reader-roommate-template .roommate-template-hero-actions>a{padding:12px 14px;font-size:14px;line-height:1.5;border-radius:22px;min-height:67px}
+.reader-roommate-template .lt-heroSupport{font-size:15px;margin-top:20px}
+.reader-roommate-template .roommate-template-tertiary{font-size:14px;margin-top:9px}
+.reader-roommate-template .roommate-template-trust{font-size:12px;line-height:1.7;margin-top:11px}
+.reader-roommate-template .roommate-template-preview-link{padding:0;width:min(100%,500px);margin:auto}
+.reader-roommate-template .roommate-template-preview-caption{font-size:13px;margin:13px 13px 0}
+.reader-roommate-template .rr-moving-note{font-size:15px;line-height:1.7;margin-top:27px;padding-bottom:27px}
+.reader-roommate-template .roommate-template-section{padding:47px 0}
+.reader-roommate-template .roommate-template-section h2{font-size:33px;line-height:1.18;margin-bottom:22px;max-width:24ch}
+.reader-roommate-template .roommate-template-section>p{font-size:17px;line-height:1.75}
+.reader-roommate-template .roommate-template-section>.lt-sectionEyebrow{font-size:12px;margin-bottom:13px}
+.reader-roommate-template .roommate-template-download-grid{grid-template-columns:1fr;gap:21px;margin:28px 0 23px}
+.reader-roommate-template .roommate-template-download-card{padding:27px 25px;border-radius:25px}
+.reader-roommate-template .roommate-template-download-card h3{font-size:27px}
+.reader-roommate-template .roommate-template-download-card>p{font-size:16px}
+.reader-roommate-template .roommate-template-download-card>a{width:100%}
+.reader-roommate-template .roommate-template-csv{grid-template-columns:1fr;gap:16px;margin-block:25px;padding-block:26px}
+.reader-roommate-template .roommate-template-csv h3{font-size:25px}
+.reader-roommate-template .roommate-template-csv>a{justify-self:start;max-width:100%}
+.reader-roommate-template .roommate-template-boundary,.reader-roommate-template .roommate-template-tip{padding-left:17px;font-size:15px!important}
+.reader-roommate-template .roommate-template-table-scroll{border-radius:20px}
+.reader-roommate-template .roommate-template-table-scroll table{font-size:15px;min-width:680px}
+.reader-roommate-template .roommate-template-table-scroll :is(th,td){padding:19px 16px}
+.reader-roommate-template .roommate-template-table-scroll caption{font-size:18px;padding:19px 17px}
+.reader-roommate-template .roommate-template-table-scroll tbody th{font-size:16px}
+.reader-roommate-template .roommate-template-table-scroll thead th{font-size:12px}
+.reader-roommate-template #rr-table-1 thead th:first-child{width:18%}
+.reader-roommate-template #rr-table-1 thead th:nth-child(2){width:15%}
+.reader-roommate-template #rr-table-2 thead th:first-child{width:18%}
+.reader-roommate-template #rr-table-2 thead th:nth-child(2){width:24%}
+.reader-roommate-template #rr-table-2 thead th:nth-child(4){width:17%}
+.reader-roommate-template #rr-table-3{min-width:510px}
+.reader-roommate-template #rr-table-4{min-width:760px}
+.reader-roommate-template .roommate-template-result{padding:25px;border-radius:22px;margin:27px 0}
+.reader-roommate-template .roommate-template-result-main{font-size:27px}
+.reader-roommate-template .roommate-template-result p:last-child{font-size:16px}
+.reader-roommate-template .rr-next-period{padding-left:19px;margin-top:33px}
+.reader-roommate-template .rr-next-period h3{font-size:28px}
+.reader-roommate-template .rr-next-period p{font-size:17px;line-height:1.75}
+.reader-roommate-template .rr-opening-note{padding:22px 20px;border-radius:18px}
+.reader-roommate-template .roommate-template-product{padding:29px 25px;margin-top:15px;border-radius:26px}
+.reader-roommate-template .roommate-template-product h2{font-size:31px}
+.reader-roommate-template .roommate-template-product>p{font-size:16px}
+.reader-roommate-template .roommate-template-product-actions{gap:10px 23px;margin-top:22px}
+.reader-roommate-template .lt-textCta{font-size:14px}
+.reader-roommate-template .roommate-template-iphone-handoff{padding:20px}
+.reader-roommate-template .iphone-handoff__visible-layout{gap:17px}
+.reader-roommate-template .iphone-handoff h3{font-size:22px}
+.reader-roommate-template .iphone-handoff__qr{width:104px;height:104px}
+.reader-roommate-template .roommate-template-help-details{padding-block:18px}
+.reader-roommate-template summary{font-size:20px}
+.reader-roommate-template .roommate-template-step-list{margin:26px 0}
+.reader-roommate-template .roommate-template-step-list li{padding:24px 0 24px 43px}
+.reader-roommate-template .roommate-template-step-list li:before{top:28px}
+.reader-roommate-template .roommate-template-step-list h3{font-size:25px}
+.reader-roommate-template .roommate-template-step-list p{font-size:17px}
+.reader-roommate-template .roommate-template-review-grid{grid-template-columns:1fr;gap:29px;margin:27px 0}
+.reader-roommate-template .roommate-template-review-card{padding-top:25px}
+.reader-roommate-template .roommate-template-message-card{padding:27px 25px}
+.reader-roommate-template #roommate-summary-message{font-size:22px;line-height:1.6}
+.reader-roommate-template .roommate-template-copy-button{width:100%;font-size:14px}
+.reader-roommate-template .roommate-template-method-comparison table,.reader-roommate-template .roommate-template-method-comparison tbody,.reader-roommate-template .roommate-template-method-comparison tr{display:block;min-width:0;width:100%}
+.reader-roommate-template .roommate-template-method-comparison caption{display:block;width:100%;font-size:19px;padding:23px 21px}
+.reader-roommate-template .roommate-template-method-comparison thead{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}
+.reader-roommate-template .roommate-template-method-comparison tbody tr{padding:6px 22px 18px;border-top:1px solid #d7e6dd;background:#fff}
+.reader-roommate-template .roommate-template-method-comparison tbody tr:nth-child(even){background:#f7fbf8}
+.reader-roommate-template .roommate-template-method-comparison tbody :is(th,td){display:block;width:100%;padding:17px 0 0;border:0;background:transparent!important;font-size:16px;line-height:1.7}
+.reader-roommate-template .roommate-template-method-comparison tbody th{font:740 22px/1.4 Man,system-ui,sans-serif;letter-spacing:-.035em;color:var(--ink)}
+.reader-roommate-template .roommate-template-method-comparison tbody :is(th,td):before{content:attr(data-label);display:block;color:var(--green);font:750 12px/1.6 DM,system-ui,sans-serif;letter-spacing:0;margin-bottom:7px}
+.reader-roommate-template .roommate-template-faq-list{margin-top:25px}
+.reader-roommate-template .roommate-template-faq-list details{padding:22px 0}
+.reader-roommate-template .roommate-template-faq-list summary{font-size:21px}
+.reader-roommate-template .roommate-template-faq-list p{font-size:17px}
+.reader-roommate-template .roommate-template-final{padding:29px 25px;border-radius:25px;margin-top:27px}
+.reader-roommate-template .roommate-template-final h2{font-size:31px}
+.reader-roommate-template .roommate-template-final p{font-size:17px}
+.reader-roommate-template .roommate-template-final .lt-ctaRow{display:grid;grid-template-columns:1fr;gap:12px}
+.reader-roommate-template .roommate-template-final .lt-ctaRow>a{width:100%;font-size:14px}
+.reader-roommate-template .best-next-step{padding-block:34px 43px}
+.reader-roommate-template .best-next-step h2{font-size:32px}
+.reader-roommate-template .rr-meta{font-size:12px;padding-bottom:33px}
+}
+@media(max-width:370px){.reader-roommate-template h1{font-size:34px}.reader-roommate-template .lt-heroBody{font-size:16px}.reader-roommate-template .roommate-template-hero-actions>a{font-size:13px;padding-inline:10px}.reader-roommate-template .roommate-template-section h2{font-size:30px}.reader-roommate-template .roommate-template-product{padding-inline:22px}.reader-roommate-template .roommate-template-download-card{padding-inline:22px}.reader-roommate-template .roommate-template-result{padding-inline:22px}.reader-roommate-template .roommate-template-result-main{font-size:25px}.reader-roommate-template .roommate-template-message-card{padding-inline:22px}.reader-roommate-template .roommate-template-copy-button{font-size:13px}.reader-roommate-template .roommate-template-final{padding-inline:22px}}
+@media(prefers-reduced-motion:no-preference){.reader-roommate-template .rr-opening-note{animation:rr-opening-wash .9s ease-out both}.reader-roommate-template .rr-opening-note.motion-paused{animation-play-state:paused}@keyframes rr-opening-wash{from{background-position:100% 0}to{background-position:0 0}}}
+@media(prefers-reduced-motion:reduce),(scripting:none){.reader-roommate-template .rr-opening-note{animation:none}}
+/* Keep the row identity in view while a phone swipes through one complete
+   adjacent data column. Snap offsets account for the pinned 96px column. */
+.reader-roommate-template .roommate-template-table-scroll{container-type:inline-size}
+.reader-roommate-template .roommate-template-table-scroll :is(thead th:first-child,tbody th){position:sticky;left:0;z-index:1;box-shadow:1px 0 #d7e6dd}
+.reader-roommate-template .roommate-template-table-scroll thead th:first-child{z-index:2}
+.reader-roommate-template .roommate-template-help-details>.roommate-template-mobile-swipe{display:none}
+.reader-roommate-template #rr-table-3{min-width:0}
+@media(max-width:760px){
+.reader-roommate-template .roommate-template-table-scroll:not(.roommate-template-method-comparison){scroll-snap-type:x proximity;scroll-padding-left:96px}
+.reader-roommate-template :is(#rr-table-1,#rr-table-2){width:calc(400cqw - 288px);min-width:0}
+.reader-roommate-template #rr-table-4{width:calc(200cqw - 96px);min-width:0}
+.reader-roommate-template :is(#rr-table-1,#rr-table-2,#rr-table-4) thead th:first-child{width:96px}
+.reader-roommate-template :is(#rr-table-1,#rr-table-2) thead th:not(:first-child){width:calc(100cqw - 96px)}
+.reader-roommate-template #rr-table-4 thead th:not(:first-child){width:calc(100cqw - 96px)}
+.reader-roommate-template :is(#rr-table-1,#rr-table-2,#rr-table-4) :is(th,td):not(:first-child){scroll-snap-align:start}
+.reader-roommate-template :is(#rr-table-1,#rr-table-2,#rr-table-4) :is(thead th:first-child,tbody th){font-size:15px;line-height:1.55;letter-spacing:-.02em;padding-inline:12px;overflow-wrap:normal}
+.reader-roommate-template .roommate-template-table-scroll caption{position:sticky;left:0;width:100cqw}
+.reader-roommate-template #rr-table-3{width:100%;min-width:0}
+.reader-roommate-template #rr-table-3 thead th:first-child{width:112px}
+.reader-roommate-template #rr-table-3 :is(th,td){padding:18px 13px;font-size:15px;line-height:1.65}
+.reader-roommate-template #rr-table-3 thead th{font-size:12px}
+.reader-roommate-template #rr-table-3 tbody th{letter-spacing:-.03em;overflow-wrap:normal}
+.reader-roommate-template .roommate-template-method-comparison :is(thead th:first-child,tbody th){position:static;box-shadow:none}
+}

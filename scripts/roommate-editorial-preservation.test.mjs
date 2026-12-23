@@ -1,3 +1,4 @@
+import {normalizeReviewedRoommateTemplateReaderSource} from '../tests/helpers/reviewed-roommate-template-reader.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
@@ -11,7 +12,7 @@ const base = 'cb3fa6404b90d1445d5d32fc406457a2c75a52ac';
 const file = 'tools/roommate-expense-tracker-template/index.html';
 const previous = execFileSync('git', ['show', base + ':' + file], {encoding: 'utf8'});
 const rawCurrent = readFileSync(new URL('../' + file, import.meta.url), 'utf8');
-const current = normalizeReviewedRoommateAcquisitionSource(rawCurrent, file);
+const current = normalizeReviewedRoommateAcquisitionSource(normalizeReviewedRoommateTemplateReaderSource(rawCurrent, file), file);
 const stripTemplates = html => html.replace(/<template\b[^>]*>[\s\S]*?<\/template>/g, '');
 const before = parseStaticPage(previous), after = parseStaticPage(current);
 const activeBefore = parseStaticPage(stripTemplates(previous)), activeAfter = parseStaticPage(stripTemplates(current));

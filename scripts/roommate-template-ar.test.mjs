@@ -1,3 +1,4 @@
+import {normalizeReviewedRoommateTemplateReaderSource} from '../tests/helpers/reviewed-roommate-template-reader.mjs';
 import {normalizeReviewedAssetHash} from '../tests/helpers/reviewed-language-copy.mjs';
 import assert from 'node:assert/strict';
 import test from 'node:test';
@@ -10,7 +11,7 @@ import { localizedSourceRoute, sharedAssetVersions } from '../content/site-local
 import { renderLocaleHtml } from './sync-site-locales.mjs';
 import { bindIphoneHandoffAnalytics } from './iphone-handoff-analytics-bridge.mjs';
 const route='/ar/tools/roommate-expense-tracker-template/';
-const read=path=>fs.readFileSync(new URL('../'+path,import.meta.url),'utf8');
+const read=path=>normalizeReviewedRoommateTemplateReaderSource(fs.readFileSync(new URL('../'+path,import.meta.url),'utf8'),path);
 const page=read(route.slice(1)+'index.html');
 const controller=read('scripts/roommate-expense-tracker-template-ar.js');
 const expected=JSON.parse(read('tests/fixtures/arabic-roommate-template-copy.json'));

@@ -1,3 +1,4 @@
+import {normalizeReviewedRoommateTemplateReaderSource} from '../tests/helpers/reviewed-roommate-template-reader.mjs';
 import {normalizeReviewedFrenchBorrowSmsSource} from '../tests/helpers/reviewed-language-copy.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -8,7 +9,7 @@ import {parseStaticPage} from '../tests/helpers/static-dom.mjs';
 import {normalizeReviewedPoliteNoRepliesSource,normalizeReviewedRoommateExampleSource,normalizeReviewedSeoSource} from '../tests/helpers/reviewed-language-copy.mjs';
 import {renderLocaleHtml} from './sync-site-locales.mjs';
 import {contentRegistry} from '../content/content-registry.mjs';
-const read=file=>readFileSync(new URL('../'+file,import.meta.url),'utf8');
+const read=file=>normalizeReviewedRoommateTemplateReaderSource(readFileSync(new URL('../'+file,import.meta.url),'utf8'),file);
 const base='015b781ecc3b90a82268f2253eeb64ca75a7dfbf';
 const old=file=>execFileSync('git',['show',base+':'+file],{encoding:'utf8'});
 const file='tools/roommate-expense-tracker-template/index.html',raw=read(file),doc=parseStaticPage(raw),parent=parseStaticPage(old(file)),attrs=n=>Object.fromEntries([...n.attributes]);
@@ -49,4 +50,35 @@ test('workbook, CSV, builder, validations, copy runtime and all measurement hook
 test('three official local badges, scoped CSS and owning date/cache retain ordinary mobile and no-JS availability',()=>{
  const badges=doc.querySelectorAll('img').filter(n=>n.getAttribute('src')==='/images/shared/app-store/download-on-the-app-store-black.svg');assert.equal(badges.length,3);for(const image of badges){assert.equal(image.getAttribute('width'),'120');assert.equal(image.getAttribute('height'),'40');}assert.equal(createHash('sha256').update(readFileSync(new URL('../images/shared/app-store/download-on-the-app-store-black.svg',import.meta.url))).digest('hex'),'a26fc5b38380272c92e9019a2eb8b45542a66814b3e2b203772db8904b9fb99f');assert.doesNotMatch(raw,/tools\.applemediaservices\.com\/api\/badges/);
  const f='styles/roommate-expense-tracker-template.css',css=read(f),before=old(f);assert.ok(css.startsWith(before));const added=css.slice(before.length).replace(/\/\*[\s\S]*?\*\//g,'');for(const rule of added.matchAll(/([^{}]+)\{([^{}]*)\}/g))for(const selector of rule[1].split(/,\s*\n/))assert.ok(selector.trim().startsWith('html.roommate-editorial-document[lang="en"] body.roommate-template-page'),selector);assert.match(added,/min-height: 44px/);assert.match(added,/outline: 3px solid #355428/);assert.match(added,/scroll-margin-top: 5rem/);assert.match(added,/section\[aria-labelledby="example-title"\][^{]+table\s*\{\s*table-layout: fixed;/);assert.match(added,/position: sticky;\s*left: 0/);assert.match(added,/width: 96px/);assert.match(added,/width: calc\(200% - 96px\);\s*min-width: 0/);assert.match(added,/width: calc\(400% - 288px\)/);assert.match(added,/@container \(min-width: 544px\)/);assert.match(added,/scroll-snap-type: x proximity;\s*scroll-padding-left: 96px/);assert.match(added,/thead th:not\(:first-child\)\s*\{\s*scroll-snap-align: start/);assert.doesNotMatch(added,/:nth-child\((?:2|n\+3)\)\s*\{[^}]*width:/);assert.match(added,/text-transform: none;\s*letter-spacing: normal;\s*overflow-wrap: normal/);assert.match(added,/tbody tr:nth-child\(odd\) > \*\s*\{\s*background: #fff/);assert.match(added,/tbody tr:nth-child\(even\) > \*\s*\{\s*background: #f8fafc/);assert.match(added,/\.lt-appStoreBtn\s*\{\s*width: min\(250px, 100%\);\s*height: auto/);assert.match(raw,/roommate-expense-tracker-template\.css\?v=roommate20261212-1/);assert.equal(renderLocaleHtml(raw,'/tools/roommate-expense-tracker-template/','en'),raw);assert.match(raw,/<time datetime="2026-12-12">Updated December 12, 2026<\/time>/);assert.equal(contentRegistry.find(n=>n.url==='/tools/roommate-expense-tracker-template/').updated,'2026-12-12');assert.match(read('sitemap.xml'),/<loc>https:\/\/you-owe-me.com\/tools\/roommate-expense-tracker-template\/<\/loc>\s*<lastmod>2026-12-12<\/lastmod>/);
+});
+
+// Real active034 markup is checked independently of the historical inverse.
+import {assertActiveRoommateTemplateReader,roommateTemplateReaderReview,roommateTemplateReaderFragments} from '../tests/helpers/reviewed-roommate-template-reader.mjs';
+const reader034Raw=readFileSync(new URL('../'+file,import.meta.url),'utf8');
+const reader034Base=execFileSync('git',['show','9f9ffa29:'+file],{encoding:'utf8'});
+const reader034Css=readFileSync(new URL('../'+roommateTemplateReaderReview.cssFile,import.meta.url),'utf8');
+const reader034Controller=readFileSync(new URL('../'+roommateTemplateReaderReview.controllerFile,import.meta.url),'utf8');
+test('034 active reader retains all original text, SEO, five complete tables, URLs, download parameters, QR, noJS and inert backup',()=>{
+ assertActiveRoommateTemplateReader(reader034Raw,reader034Base,reader034Css,reader034Controller);
+});
+test('034 reader inverse is exact9f, narrowly path-bound, unique, idempotent and Buffer-safe without cloning table text',()=>{
+ assert.equal(roommateTemplateReaderFragments.length,9);
+ assert.equal(normalizeReviewedRoommateTemplateReaderSource(reader034Raw,file),reader034Base);
+ assert.deepEqual(normalizeReviewedRoommateTemplateReaderSource(Buffer.from(reader034Raw),file),Buffer.from(reader034Base));
+ assert.equal(normalizeReviewedRoommateTemplateReaderSource(reader034Base,file),reader034Base);
+ assert.equal(normalizeReviewedRoommateTemplateReaderSource(normalizeReviewedRoommateTemplateReaderSource(reader034Raw,file),file),reader034Base);
+ assert.equal(normalizeReviewedRoommateTemplateReaderSource(reader034Raw,'unreviewed/'+file),reader034Raw);
+ assert.equal(normalizeReviewedRoommateTemplateReaderSource(reader034Css,roommateTemplateReaderReview.cssFile),reader034Css);
+ const binary=Buffer.from([255,0,127]);assert.equal(normalizeReviewedRoommateTemplateReaderSource(binary,'unreviewed.bin'),binary);
+ for(const[now,before]of roommateTemplateReaderFragments){assert.equal(reader034Raw.split(now).length,2);assert.equal(reader034Base.split(before).length,2)}
+});
+test('034 actual reader rejects every table cell mutation, shell duplication, bad header/ARIA/URL/tracking/QR/SEO and CSS/controller drift',()=>{
+ let rejected=0;
+ const reject=source=>{assert.notEqual(source,reader034Raw);assert.equal(normalizeReviewedRoommateTemplateReaderSource(source,file),source);assert.notEqual(normalizeReviewedRoommateTemplateReaderSource(source,file),reader034Base);assert.throws(()=>assertActiveRoommateTemplateReader(source,reader034Base,reader034Css,reader034Controller));rejected++};
+ for(const[now]of roommateTemplateReaderFragments){for(const pos of[0,Math.floor(now.length/2),now.length])reject(reader034Raw.replace(now,()=>now.slice(0,pos)+'UNREVIEWED'+now.slice(pos)));reject(reader034Raw+now)}
+ for(const match of reader034Raw.matchAll(/<(?:td|th)\b[^>]*>[^<]*<\/(?:td|th)>/g)){const index=match.index+match[0].indexOf('>')+1;reject(reader034Raw.slice(0,index)+'UNREVIEWED'+reader034Raw.slice(index))}
+ for(const token of ['id="rr-table-1"','headers="rr-t1-c2 rr-t1-r1"','data-label="Paid by / From"','scope="col"','role="table"','tabindex="0"','data-copy-target="roommate-summary-message"','aria-live="polite"','id="roommate-interactive-story-backup"','download="roommate-expense-tracker-template.xlsx"','?v=editorial20261130-5','/1KZc83lodHIoj59chDqy2cgADRiScW4FrPBRwatUrekQ/copy','roommate_expense_spreadsheet_hero_excel_download','data-step-analytics-id="','/images/shared/iphone-handoff/roommate.png','data-iphone-handoff-replaces="roommate-template-product-download"','<meta name="description"','"dateModified": "2026-12-12"','hreflang="ar"','roommate-expense-tracker-template.js?v=roommate20261207-1']){assert.ok(reader034Raw.includes(token),token);reject(reader034Raw.replace(token,token+'UNREVIEWED'))}
+ for(const token of ['scroll-snap-type:x proximity','scroll-padding-left:96px','position:sticky;left:0','width:calc(400cqw - 288px)','#rr-table-3{width:100%;min-width:0}','prefers-reduced-motion:reduce','[hidden]','focus-within']){assert.ok(reader034Css.includes(token),token);assert.throws(()=>assertActiveRoommateTemplateReader(reader034Raw,reader034Base,reader034Css.replace(token,token+'UNREVIEWED'),reader034Controller));rejected++}
+ assert.throws(()=>assertActiveRoommateTemplateReader(reader034Raw,reader034Base,reader034Css,reader034Controller+'\n//UNREVIEWED'));rejected++;
+ assert.ok(rejected>150,'all actual table cells plus shell/style/controller mutations');
 });

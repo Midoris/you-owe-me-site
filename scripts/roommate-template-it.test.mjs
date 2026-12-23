@@ -1,3 +1,4 @@
+import {normalizeReviewedRoommateTemplateReaderSource} from '../tests/helpers/reviewed-roommate-template-reader.mjs';
 import { normalizeReviewedRoommateAcquisitionSource } from "../tests/helpers/reviewed-language-copy.mjs";
 import assert from 'node:assert/strict';
 import test from 'node:test';
@@ -14,7 +15,7 @@ import { normalizeReviewedAssetHash,  normalizeReviewedItalianRoommateIntegratio
 const route='/it/strumenti/modello-spese-coinquilini/';
 const sourceRoute='/tools/roommate-expense-tracker-template/';
 const base='967b5a6e9d3dd25ac9c9d6f08f5935bd1e493935';
-const read=file=>fs.readFileSync(new URL('../'+file,import.meta.url),'utf8');
+const read=file=>normalizeReviewedRoommateTemplateReaderSource(fs.readFileSync(new URL('../'+file,import.meta.url),'utf8'),file);
 const page=read(route.slice(1)+'index.html');
 const controller=read('scripts/roommate-expense-tracker-template-it.js');
 const approved=JSON.parse(read('tests/fixtures/italian-roommate-copy.json'));

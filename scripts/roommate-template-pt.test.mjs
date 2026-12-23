@@ -1,3 +1,4 @@
+import {normalizeReviewedRoommateTemplateReaderSource} from '../tests/helpers/reviewed-roommate-template-reader.mjs';
 import { normalizeReviewedRoommateAcquisitionSource } from "../tests/helpers/reviewed-language-copy.mjs";
 import { normalizeReviewedAssetHash, normalizeReviewedItalianHomeSource} from '../tests/helpers/reviewed-language-copy.mjs';
 import assert from 'node:assert/strict';
@@ -15,7 +16,7 @@ import { normalizeReviewedPortugueseRoommateIntegration, normalizeReviewedPortug
 const route='/pt/ferramentas/planilha-despesas-casa-compartilhada/';
 const sourceRoute='/tools/roommate-expense-tracker-template/';
 const base='6bc192936e10f0eca34448af04f10b297ea8352c';
-const read=file=>fs.readFileSync(new URL('../'+file,import.meta.url),'utf8');
+const read=file=>normalizeReviewedRoommateTemplateReaderSource(fs.readFileSync(new URL('../'+file,import.meta.url),'utf8'),file);
 const page=read(route.slice(1)+'index.html');
 const controller=read('scripts/roommate-expense-tracker-template-pt.js');
 const approved=JSON.parse(read('tests/fixtures/portuguese-roommate-copy.json'));

@@ -160,39 +160,28 @@
     }
     </script>
 
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="stylesheet" href="/assets/css/fontawesome-all.min.css" />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Merriweather:300,700,300italic,700italic%7CSource+Sans+Pro:900&amp;display=swap" />
-    <link rel="stylesheet" href="../../assets/css/main.css" />
-    <noscript><link rel="stylesheet" href="../../assets/css/noscript.css" /></noscript>
-    <link rel="stylesheet" href="../../styles/site-nav.css?v=ar20261020" />
-    <link rel="stylesheet" href="../../styles/tools.css" />
-    <link rel="stylesheet" href="../../styles/roommate-expense-tracker-template.css?v=roommate20261212-1" />
+    <link rel="stylesheet" href="/styles/reader.css" />
+    <link rel="stylesheet" href="/styles/reader-roommate-template.css" />
     <link rel="stylesheet" href="../../styles/iphone-handoff.css?v=iphone-handoff-phase-d-20260914-1" />
     <link rel="stylesheet" href="/styles/app-language-support.css" />
-    <link rel="stylesheet" href="../../styles/best-next-step.css" />
   </head>
 
-  <body class="is-preload tools-page roommate-template-page site-nav-page">
+  <body class="reader-page reader-roommate-template is-preload tools-page roommate-template-page site-nav-page">
     <div id="wrapper" class="fade-in">
       <header id="header">
         <a href="/" class="logo">You Owe Me</a>
       </header>
 
-      <nav id="nav">
-        <ul class="links">
-          <li><a href="/">You Owe Me</a></li>
+      <nav id="nav"><a href="/" class="identity"><img width="36" height="36" alt="" src="/images/shared/brand/icon_3_0.png">You Owe Me</a><ul class="links" id="navigation">
           <li><a href="/solutions/">Solutions</a></li>
           <li><a href="/features/">Features</a></li>
           <li><a href="/reviews/">Reviews</a></li>
           <li class="active"><a href="/tools/">Tools</a></li>
           <li><a href="/compare/">Compare</a></li>
           <li><a href="/blog/">Blog</a></li>
-        </ul>
-      </nav>
+        </ul><div class="navend"><a class="get" href="https://apps.apple.com/us/app/loan-tracker-you-owe-me/id1147058670?ppid=18039f2b-da9e-4d5f-9ba1-b60f117ecf12&amp;pt=117888502&amp;ct=website_cta&amp;mt=8" data-cta-location="navigation">Get the app <svg class="sym" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a><button class="menu" type="button" aria-controls="navigation" aria-label="Open menu" aria-expanded="false"><svg class="sym menu" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24"><path d="M3 8h18M3 16h18"/></svg><svg class="sym close" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button></div></nav><div class="read-progress" aria-hidden="true"></div>
 
-      <div id="main">
+      <div id="main" role="main">
         <article class="post featured">
           <nav class="lt-breadcrumb" aria-label="Breadcrumb">
             <a href="/">Home</a>
@@ -206,14 +195,14 @@
             <div class="lt-toolsHeroCopy">
               <p class="lt-eyebrow">Free Excel and Google Sheets template</p>
               <header class="major">
-                <h1>Roommate Expense Tracker Template</h1>
+                <h1>Roommate <span>Expense Tracker</span> Template</h1>
               </header>
               <p class="lt-heroBody">Split rent, utilities and groceries in one spreadsheet. Track who paid, record repayments and see who still owes whom.</p>
-              <p class="lt-heroSupport">For 2–6 roommates. Split each bill equally or enter agreed amounts.</p>
               <div class="lt-ctaRow roommate-template-hero-actions">
                 <a href="/downloads/roommate-expense-tracker-template.xlsx?v=editorial20261130-5" class="lt-primaryCta" download="roommate-expense-tracker-template.xlsx" data-track-event="site_link_click" data-track-location="roommate_expense_spreadsheet_hero_excel_download">Download the Excel template</a>
                 <a href="https://docs.google.com/spreadsheets/d/1KZc83lodHIoj59chDqy2cgADRiScW4FrPBRwatUrekQ/copy" class="roommate-template-secondaryCta" target="_blank" rel="noopener noreferrer" aria-label="Use in Google Sheets, opens in a new tab" data-track-event="site_link_click" data-track-location="roommate_expense_spreadsheet_hero_google_sheets">Use in Google Sheets</a>
               </div>
+              <p class="lt-heroSupport">For 2–6 roommates. Split each bill equally or enter agreed amounts.</p>
               <a href="/tools/roommate-bill-split-calculator/" class="roommate-template-tertiary">Only settling one month? Use the roommate bill calculator</a>
               <p class="roommate-template-trust">No You Owe Me account needed. Google Sheets requires a Google account to make and save a copy.</p>
             </div>
@@ -233,7 +222,7 @@
             </figure>
           </section>
 
-          <p>Moving in? Use the <a href="/tools/roommate-move-in-checklist/">roommate move-in checklist</a> before recording shared purchases and bills here.</p>
+          <p class="rr-moving-note">Moving in? Use the <a href="/tools/roommate-move-in-checklist/">roommate move-in checklist</a> before recording shared purchases and bills here.</p>
 
           <section class="roommate-template-section" aria-labelledby="download-title">
             <p class="lt-sectionEyebrow">Choose your format</p>
@@ -279,27 +268,27 @@
             <p>Maya, Alex, and Sam split three shared costs equally. Maya paid the rent, Alex paid the internet bill, and Sam paid for groceries. Alex then sent Maya $200 before the final settle-up.</p>
             <p class="roommate-template-mobile-swipe">On a phone, swipe sideways to see all columns.</p>
             <div class="roommate-template-table-scroll" tabindex="0" role="region" aria-label="Example roommate expenses and repayment">
-              <table>
+              <table id="rr-table-1" role="table">
                 <caption>Bills and repayment</caption>
-                <thead><tr><th scope="col">Entry</th><th scope="col">Amount</th><th scope="col">Paid by / From</th><th scope="col">Included roommates</th><th scope="col">Agreed share</th></tr></thead>
-                <tbody>
-                  <tr><th scope="row">Rent</th><td>$1,800</td><td>Maya</td><td>Maya, Alex, Sam</td><td>$600 each</td></tr>
-                  <tr><th scope="row">Internet</th><td>$60</td><td>Alex</td><td>Maya, Alex, Sam</td><td>$20 each</td></tr>
-                  <tr><th scope="row">Groceries</th><td>$120</td><td>Sam</td><td>Maya, Alex, Sam</td><td>$40 each</td></tr>
-                  <tr><th scope="row">Repayment to Maya</th><td>$200</td><td>Alex</td><td>Not an expense</td><td>Recorded separately</td></tr>
+                <thead role="rowgroup"><tr role="row"><th id="rr-t1-c1" scope="col" role="columnheader">Entry</th><th id="rr-t1-c2" scope="col" role="columnheader">Amount</th><th id="rr-t1-c3" scope="col" role="columnheader">Paid by / From</th><th id="rr-t1-c4" scope="col" role="columnheader">Included roommates</th><th id="rr-t1-c5" scope="col" role="columnheader">Agreed share</th></tr></thead>
+                <tbody role="rowgroup">
+                  <tr role="row"><th role="rowheader" headers="rr-t1-c1" id="rr-t1-r1" data-label="Entry" scope="row">Rent</th><td role="cell" headers="rr-t1-c2 rr-t1-r1" data-label="Amount">$1,800</td><td role="cell" headers="rr-t1-c3 rr-t1-r1" data-label="Paid by / From">Maya</td><td role="cell" headers="rr-t1-c4 rr-t1-r1" data-label="Included roommates">Maya, Alex, Sam</td><td role="cell" headers="rr-t1-c5 rr-t1-r1" data-label="Agreed share">$600 each</td></tr>
+                  <tr role="row"><th role="rowheader" headers="rr-t1-c1" id="rr-t1-r2" data-label="Entry" scope="row">Internet</th><td role="cell" headers="rr-t1-c2 rr-t1-r2" data-label="Amount">$60</td><td role="cell" headers="rr-t1-c3 rr-t1-r2" data-label="Paid by / From">Alex</td><td role="cell" headers="rr-t1-c4 rr-t1-r2" data-label="Included roommates">Maya, Alex, Sam</td><td role="cell" headers="rr-t1-c5 rr-t1-r2" data-label="Agreed share">$20 each</td></tr>
+                  <tr role="row"><th role="rowheader" headers="rr-t1-c1" id="rr-t1-r3" data-label="Entry" scope="row">Groceries</th><td role="cell" headers="rr-t1-c2 rr-t1-r3" data-label="Amount">$120</td><td role="cell" headers="rr-t1-c3 rr-t1-r3" data-label="Paid by / From">Sam</td><td role="cell" headers="rr-t1-c4 rr-t1-r3" data-label="Included roommates">Maya, Alex, Sam</td><td role="cell" headers="rr-t1-c5 rr-t1-r3" data-label="Agreed share">$40 each</td></tr>
+                  <tr role="row"><th role="rowheader" headers="rr-t1-c1" id="rr-t1-r4" data-label="Entry" scope="row">Repayment to Maya</th><td role="cell" headers="rr-t1-c2 rr-t1-r4" data-label="Amount">$200</td><td role="cell" headers="rr-t1-c3 rr-t1-r4" data-label="Paid by / From">Alex</td><td role="cell" headers="rr-t1-c4 rr-t1-r4" data-label="Included roommates">Not an expense</td><td role="cell" headers="rr-t1-c5 rr-t1-r4" data-label="Agreed share">Recorded separately</td></tr>
                 </tbody>
               </table>
             </div>
             <p>The shared expenses total $1,980, so each roommate’s assigned share is $660.</p>
             <p class="roommate-template-mobile-swipe">On a phone, swipe sideways to see all columns.</p>
             <div class="roommate-template-table-scroll" tabindex="0" role="region" aria-label="Example roommate summary after the repayment">
-              <table>
+              <table id="rr-table-2" role="table">
                 <caption>After Alex paid Maya $200</caption>
-                <thead><tr><th scope="col">Roommate</th><th scope="col">Current position</th><th scope="col">Paid toward expenses</th><th scope="col">Assigned share</th><th scope="col">Repayments</th></tr></thead>
-                <tbody>
-                  <tr><th scope="row">Maya</th><td>Should receive $940</td><td>$1,800</td><td>$660</td><td>Received $200</td></tr>
-                  <tr><th scope="row">Alex</th><td>Owes $400</td><td>$60</td><td>$660</td><td>Sent $200</td></tr>
-                  <tr><th scope="row">Sam</th><td>Owes $540</td><td>$120</td><td>$660</td><td>None</td></tr>
+                <thead role="rowgroup"><tr role="row"><th id="rr-t2-c1" scope="col" role="columnheader">Roommate</th><th id="rr-t2-c2" scope="col" role="columnheader">Current position</th><th id="rr-t2-c3" scope="col" role="columnheader">Paid toward expenses</th><th id="rr-t2-c4" scope="col" role="columnheader">Assigned share</th><th id="rr-t2-c5" scope="col" role="columnheader">Repayments</th></tr></thead>
+                <tbody role="rowgroup">
+                  <tr role="row"><th role="rowheader" headers="rr-t2-c1" id="rr-t2-r1" data-label="Roommate" scope="row">Maya</th><td role="cell" headers="rr-t2-c2 rr-t2-r1" data-label="Current position">Should receive $940</td><td role="cell" headers="rr-t2-c3 rr-t2-r1" data-label="Paid toward expenses">$1,800</td><td role="cell" headers="rr-t2-c4 rr-t2-r1" data-label="Assigned share">$660</td><td role="cell" headers="rr-t2-c5 rr-t2-r1" data-label="Repayments">Received $200</td></tr>
+                  <tr role="row"><th role="rowheader" headers="rr-t2-c1" id="rr-t2-r2" data-label="Roommate" scope="row">Alex</th><td role="cell" headers="rr-t2-c2 rr-t2-r2" data-label="Current position">Owes $400</td><td role="cell" headers="rr-t2-c3 rr-t2-r2" data-label="Paid toward expenses">$60</td><td role="cell" headers="rr-t2-c4 rr-t2-r2" data-label="Assigned share">$660</td><td role="cell" headers="rr-t2-c5 rr-t2-r2" data-label="Repayments">Sent $200</td></tr>
+                  <tr role="row"><th role="rowheader" headers="rr-t2-c1" id="rr-t2-r3" data-label="Roommate" scope="row">Sam</th><td role="cell" headers="rr-t2-c2 rr-t2-r3" data-label="Current position">Owes $540</td><td role="cell" headers="rr-t2-c3 rr-t2-r3" data-label="Paid toward expenses">$120</td><td role="cell" headers="rr-t2-c4 rr-t2-r3" data-label="Assigned share">$660</td><td role="cell" headers="rr-t2-c5 rr-t2-r3" data-label="Repayments">None</td></tr>
                 </tbody>
               </table>
             </div>
@@ -309,11 +298,11 @@
               <p>Alex’s $660 share minus the $60 internet bill he paid and the $200 he sent Maya leaves $400 to pay.</p>
             </aside>
             <p>The $200 repayment reduces Alex’s open amount and Maya’s amount to receive. The rent entry stays unchanged.</p>
-            <h3>Starting the next month</h3>
+            <div class="rr-next-period"><h3>Starting the next month</h3>
             <p>If both suggested transfers are made and recorded, everyone starts the next period at zero.</p>
             <p>If those transfers have not happened, carry the checked closing positions forward once: Maya should receive $940, Alex owes $400, and Sam owes $540. Don’t enter the old amounts again as new expenses.</p>
-            <p>In a fresh copy for the next period, enter these Opening position values on Setup: Maya <code>940</code>, Alex <code>-400</code>, Sam <code>-540</code>. The opening positions add up to zero.</p>
-            <p>If Alex then pays a new $90 bill shared equally, Maya should receive $910, Alex owes $340, and Sam owes $570.</p>
+            <p class="rr-opening-note" data-motion>In a fresh copy for the next period, enter these Opening position values on Setup: Maya <code>940</code>, Alex <code>-400</code>, Sam <code>-540</code>. The opening positions add up to zero.</p>
+            <p>If Alex then pays a new $90 bill shared equally, Maya should receive $910, Alex owes $340, and Sam owes $570.</p></div>
           </section>
 
           <section class="roommate-template-section roommate-template-product" aria-labelledby="product-title">
@@ -483,19 +472,19 @@
               <summary>Workbook sheet guide</summary>
             <p class="roommate-template-mobile-swipe">On a phone, swipe sideways to see all columns.</p>
             <div class="roommate-template-table-scroll" tabindex="0" role="region" aria-label="Workbook sheet descriptions">
-              <table>
+              <table id="rr-table-3" role="table">
                 <caption>Roommate expense tracker workbook sheets</caption>
-                <thead>
-                  <tr><th scope="col">Sheet</th><th scope="col">What it is for</th></tr>
+                <thead role="rowgroup">
+                  <tr role="row"><th id="rr-t3-c1" scope="col" role="columnheader">Sheet</th><th id="rr-t3-c2" scope="col" role="columnheader">What it is for</th></tr>
                 </thead>
-                <tbody>
-                  <tr><th scope="row">Start Here</th><td>Setup order, privacy and what to check.</td></tr>
-                  <tr><th scope="row">Setup</th><td>Names, period, currency and verified opening positions.</td></tr>
-                  <tr><th scope="row">Expenses</th><td>Each cost, payer, included roommates and agreed shares.</td></tr>
-                  <tr><th scope="row">Repayments</th><td>Actual transfers between roommates.</td></tr>
-                  <tr><th scope="row">Summary</th><td>Paid, assigned, sent, received and current position.</td></tr>
-                  <tr><th scope="row">Example</th><td>Completed Maya, Alex and Sam example.</td></tr>
-                  <tr><th scope="row">Settings</th><td>Categories, split methods and validation lists.</td></tr>
+                <tbody role="rowgroup">
+                  <tr role="row"><th role="rowheader" headers="rr-t3-c1" id="rr-t3-r1" data-label="Sheet" scope="row">Start Here</th><td role="cell" headers="rr-t3-c2 rr-t3-r1" data-label="What it is for">Setup order, privacy and what to check.</td></tr>
+                  <tr role="row"><th role="rowheader" headers="rr-t3-c1" id="rr-t3-r2" data-label="Sheet" scope="row">Setup</th><td role="cell" headers="rr-t3-c2 rr-t3-r2" data-label="What it is for">Names, period, currency and verified opening positions.</td></tr>
+                  <tr role="row"><th role="rowheader" headers="rr-t3-c1" id="rr-t3-r3" data-label="Sheet" scope="row">Expenses</th><td role="cell" headers="rr-t3-c2 rr-t3-r3" data-label="What it is for">Each cost, payer, included roommates and agreed shares.</td></tr>
+                  <tr role="row"><th role="rowheader" headers="rr-t3-c1" id="rr-t3-r4" data-label="Sheet" scope="row">Repayments</th><td role="cell" headers="rr-t3-c2 rr-t3-r4" data-label="What it is for">Actual transfers between roommates.</td></tr>
+                  <tr role="row"><th role="rowheader" headers="rr-t3-c1" id="rr-t3-r5" data-label="Sheet" scope="row">Summary</th><td role="cell" headers="rr-t3-c2 rr-t3-r5" data-label="What it is for">Paid, assigned, sent, received and current position.</td></tr>
+                  <tr role="row"><th role="rowheader" headers="rr-t3-c1" id="rr-t3-r6" data-label="Sheet" scope="row">Example</th><td role="cell" headers="rr-t3-c2 rr-t3-r6" data-label="What it is for">Completed Maya, Alex and Sam example.</td></tr>
+                  <tr role="row"><th role="rowheader" headers="rr-t3-c1" id="rr-t3-r7" data-label="Sheet" scope="row">Settings</th><td role="cell" headers="rr-t3-c2 rr-t3-r7" data-label="What it is for">Categories, split methods and validation lists.</td></tr>
                 </tbody>
               </table>
             </div>
@@ -524,18 +513,18 @@
             <p>Record each expense once, each actual repayment separately, and any verified opening positions once.</p>
             <p class="roommate-template-mobile-swipe">On a phone, swipe sideways to see all columns.</p>
             <div class="roommate-template-table-scroll" tabindex="0" role="region" aria-label="Common roommate expense situations">
-              <table>
+              <table id="rr-table-4" role="table">
                 <caption>How to record common roommate expense situations</caption>
-                <thead><tr><th scope="col">Situation</th><th scope="col">Record it this way</th><th scope="col">Avoid</th></tr></thead>
-                <tbody>
-                  <tr><th scope="row">One roommate did not share the cost</th><td>Exclude that roommate from the expense. Split it only among the people who used or accepted it.</td><td>Dividing every household purchase among everyone by default.</td></tr>
-                  <tr><th scope="row">Rent is not split equally</th><td>Use custom shares that match the arrangement the roommates already agreed to.</td><td>Using the spreadsheet to decide what fair rent should be.</td></tr>
-                  <tr><th scope="row">A roommate paid part of what they owe</th><td>Add the transfer once on the Repayments sheet with the date, sender, recipient, and amount.</td><td>Reducing or deleting the original expense.</td></tr>
-                  <tr><th scope="row">A bill was refunded or credited</th><td>This template does not support negative expense entries or refunds. Agree and document the correction separately, then verify the closing balances before carrying them forward.</td><td>Silently editing a closed period after people relied on it.</td></tr>
-                  <tr><th scope="row">A prior balance continues</th><td>Enter the last verified closing positions once as the next period’s opening positions.</td><td>Adding both an opening position and a new expense for the same balance.</td></tr>
-                  <tr><th scope="row">Two people remember a cost differently</th><td>Leave the disputed item outside the accepted balance until the date, amount, payer, or shares are clarified.</td><td>Treating the spreadsheet as proof that one person’s memory is correct.</td></tr>
-                  <tr><th scope="row">One person buys something personal</th><td>Leave it out of the roommate record unless another roommate agreed to share it.</td><td>Turning the workbook into a personal budget.</td></tr>
-                  <tr><th scope="row">A roommate moves in or out</th><td>Close and review the current period, settle or agree the remaining position, then start a new period with the active roommate list.</td><td>Changing names inside a period that already contains shared costs.</td></tr>
+                <thead role="rowgroup"><tr role="row"><th id="rr-t4-c1" scope="col" role="columnheader">Situation</th><th id="rr-t4-c2" scope="col" role="columnheader">Record it this way</th><th id="rr-t4-c3" scope="col" role="columnheader">Avoid</th></tr></thead>
+                <tbody role="rowgroup">
+                  <tr role="row"><th role="rowheader" headers="rr-t4-c1" id="rr-t4-r1" data-label="Situation" scope="row">One roommate did not share the cost</th><td role="cell" headers="rr-t4-c2 rr-t4-r1" data-label="Record it this way">Exclude that roommate from the expense. Split it only among the people who used or accepted it.</td><td role="cell" headers="rr-t4-c3 rr-t4-r1" data-label="Avoid">Dividing every household purchase among everyone by default.</td></tr>
+                  <tr role="row"><th role="rowheader" headers="rr-t4-c1" id="rr-t4-r2" data-label="Situation" scope="row">Rent is not split equally</th><td role="cell" headers="rr-t4-c2 rr-t4-r2" data-label="Record it this way">Use custom shares that match the arrangement the roommates already agreed to.</td><td role="cell" headers="rr-t4-c3 rr-t4-r2" data-label="Avoid">Using the spreadsheet to decide what fair rent should be.</td></tr>
+                  <tr role="row"><th role="rowheader" headers="rr-t4-c1" id="rr-t4-r3" data-label="Situation" scope="row">A roommate paid part of what they owe</th><td role="cell" headers="rr-t4-c2 rr-t4-r3" data-label="Record it this way">Add the transfer once on the Repayments sheet with the date, sender, recipient, and amount.</td><td role="cell" headers="rr-t4-c3 rr-t4-r3" data-label="Avoid">Reducing or deleting the original expense.</td></tr>
+                  <tr role="row"><th role="rowheader" headers="rr-t4-c1" id="rr-t4-r4" data-label="Situation" scope="row">A bill was refunded or credited</th><td role="cell" headers="rr-t4-c2 rr-t4-r4" data-label="Record it this way">This template does not support negative expense entries or refunds. Agree and document the correction separately, then verify the closing balances before carrying them forward.</td><td role="cell" headers="rr-t4-c3 rr-t4-r4" data-label="Avoid">Silently editing a closed period after people relied on it.</td></tr>
+                  <tr role="row"><th role="rowheader" headers="rr-t4-c1" id="rr-t4-r5" data-label="Situation" scope="row">A prior balance continues</th><td role="cell" headers="rr-t4-c2 rr-t4-r5" data-label="Record it this way">Enter the last verified closing positions once as the next period’s opening positions.</td><td role="cell" headers="rr-t4-c3 rr-t4-r5" data-label="Avoid">Adding both an opening position and a new expense for the same balance.</td></tr>
+                  <tr role="row"><th role="rowheader" headers="rr-t4-c1" id="rr-t4-r6" data-label="Situation" scope="row">Two people remember a cost differently</th><td role="cell" headers="rr-t4-c2 rr-t4-r6" data-label="Record it this way">Leave the disputed item outside the accepted balance until the date, amount, payer, or shares are clarified.</td><td role="cell" headers="rr-t4-c3 rr-t4-r6" data-label="Avoid">Treating the spreadsheet as proof that one person’s memory is correct.</td></tr>
+                  <tr role="row"><th role="rowheader" headers="rr-t4-c1" id="rr-t4-r7" data-label="Situation" scope="row">One person buys something personal</th><td role="cell" headers="rr-t4-c2 rr-t4-r7" data-label="Record it this way">Leave it out of the roommate record unless another roommate agreed to share it.</td><td role="cell" headers="rr-t4-c3 rr-t4-r7" data-label="Avoid">Turning the workbook into a personal budget.</td></tr>
+                  <tr role="row"><th role="rowheader" headers="rr-t4-c1" id="rr-t4-r8" data-label="Situation" scope="row">A roommate moves in or out</th><td role="cell" headers="rr-t4-c2 rr-t4-r8" data-label="Record it this way">Close and review the current period, settle or agree the remaining position, then start a new period with the active roommate list.</td><td role="cell" headers="rr-t4-c3 rr-t4-r8" data-label="Avoid">Changing names inside a period that already contains shared costs.</td></tr>
                 </tbody>
               </table>
             </div>
@@ -579,14 +568,14 @@
             <h2 id="comparison-title">Choose how you want to keep the record</h2>
             <p>Choose a household file, a one-period calculation, or an ongoing record with each person.</p>
             <div class="roommate-template-table-scroll roommate-template-method-comparison" tabindex="0" role="region" aria-label="Roommate expense tracking method comparison">
-              <table class="roommate-template-method-table">
+              <table id="rr-table-5" role="table" class="roommate-template-method-table">
                 <caption>Choosing a roommate expense tracking method</caption>
-                <thead><tr><th scope="col">Method</th><th scope="col">Best when</th><th scope="col">It stops being enough when</th><th scope="col">Next action</th></tr></thead>
-                <tbody>
-                  <tr><th scope="row" data-label="Method">Message or note</th><td data-label="Best when">One cost with a clear, agreed split.</td><td data-label="It stops being enough when">Several costs or repayments need a record.</td><td data-label="Next action">Keep the note.</td></tr>
-                  <tr><th scope="row" data-label="Method">Roommate bill calculator</th><td data-label="Best when">One period’s settle-up.</td><td data-label="It stops being enough when">You need a reusable household file.</td><td data-label="Next action"><a href="/tools/roommate-bill-split-calculator/">Use the roommate bill calculator.</a></td></tr>
-                  <tr><th scope="row" data-label="Method">Roommate expense spreadsheet</th><td data-label="Best when">A household file you review together.</td><td data-label="It stops being enough when">You prefer recurring entries or personal reminders.</td><td data-label="Next action"><a href="/downloads/roommate-expense-tracker-template.xlsx?v=editorial20261130-5" download="roommate-expense-tracker-template.xlsx" data-track-event="site_link_click" data-track-location="roommate_expense_spreadsheet_method_excel_download">Download the workbook.</a></td></tr>
-                  <tr><th scope="row" data-label="Method">You Owe Me</th><td data-label="Best when">An ongoing balance and repayment history with each person.</td><td data-label="It stops being enough when">You need a shared household spreadsheet, payment processing or a decision on disputed costs.</td><td data-label="Next action"><a href="/solutions/roommate-expense-tracker/">See ongoing roommate tracking.</a></td></tr>
+                <thead role="rowgroup"><tr role="row"><th id="rr-t5-c1" scope="col" role="columnheader">Method</th><th id="rr-t5-c2" scope="col" role="columnheader">Best when</th><th id="rr-t5-c3" scope="col" role="columnheader">It stops being enough when</th><th id="rr-t5-c4" scope="col" role="columnheader">Next action</th></tr></thead>
+                <tbody role="rowgroup">
+                  <tr role="row"><th role="rowheader" headers="rr-t5-c1" id="rr-t5-r1" scope="row" data-label="Method">Message or note</th><td role="cell" headers="rr-t5-c2 rr-t5-r1" data-label="Best when">One cost with a clear, agreed split.</td><td role="cell" headers="rr-t5-c3 rr-t5-r1" data-label="It stops being enough when">Several costs or repayments need a record.</td><td role="cell" headers="rr-t5-c4 rr-t5-r1" data-label="Next action">Keep the note.</td></tr>
+                  <tr role="row"><th role="rowheader" headers="rr-t5-c1" id="rr-t5-r2" scope="row" data-label="Method">Roommate bill calculator</th><td role="cell" headers="rr-t5-c2 rr-t5-r2" data-label="Best when">One period’s settle-up.</td><td role="cell" headers="rr-t5-c3 rr-t5-r2" data-label="It stops being enough when">You need a reusable household file.</td><td role="cell" headers="rr-t5-c4 rr-t5-r2" data-label="Next action"><a href="/tools/roommate-bill-split-calculator/">Use the roommate bill calculator.</a></td></tr>
+                  <tr role="row"><th role="rowheader" headers="rr-t5-c1" id="rr-t5-r3" scope="row" data-label="Method">Roommate expense spreadsheet</th><td role="cell" headers="rr-t5-c2 rr-t5-r3" data-label="Best when">A household file you review together.</td><td role="cell" headers="rr-t5-c3 rr-t5-r3" data-label="It stops being enough when">You prefer recurring entries or personal reminders.</td><td role="cell" headers="rr-t5-c4 rr-t5-r3" data-label="Next action"><a href="/downloads/roommate-expense-tracker-template.xlsx?v=editorial20261130-5" download="roommate-expense-tracker-template.xlsx" data-track-event="site_link_click" data-track-location="roommate_expense_spreadsheet_method_excel_download">Download the workbook.</a></td></tr>
+                  <tr role="row"><th role="rowheader" headers="rr-t5-c1" id="rr-t5-r4" scope="row" data-label="Method">You Owe Me</th><td role="cell" headers="rr-t5-c2 rr-t5-r4" data-label="Best when">An ongoing balance and repayment history with each person.</td><td role="cell" headers="rr-t5-c3 rr-t5-r4" data-label="It stops being enough when">You need a shared household spreadsheet, payment processing or a decision on disputed costs.</td><td role="cell" headers="rr-t5-c4 rr-t5-r4" data-label="Next action"><a href="/solutions/roommate-expense-tracker/">See ongoing roommate tracking.</a></td></tr>
                 </tbody>
               </table>
             </div>
@@ -654,7 +643,7 @@
             </div>
           </section>
 
-          <p class="lt-pageMeta"><time datetime="2026-12-12">Updated December 12, 2026</time></p>
+          <p class="lt-pageMeta rr-meta"><time datetime="2026-12-12">Updated December 12, 2026</time></p>
         </article>
       </div>
 
@@ -681,14 +670,8 @@
     <script src="../../scripts/sales.js?v=kohome20261106"></script>
     <script type="module" src="../../scripts/analytics.js?v=komoney20261106"></script>
     <script type="module" src="../../scripts/iphone-handoff.mjs?v=iphone-handoff-phase-d-20260914-1"></script>
-    <script src="../../assets/js/jquery.min.js"></script>
-    <script src="../../assets/js/jquery.scrollex.min.js"></script>
-    <script src="../../assets/js/jquery.scrolly.min.js"></script>
-    <script src="../../assets/js/browser.min.js"></script>
-    <script src="../../assets/js/breakpoints.min.js"></script>
-    <script src="../../assets/js/util.js"></script>
-    <script src="../../assets/js/main.js?v=kohome20261106"></script>
     <script src="../../scripts/roommate-expense-tracker-template.js?v=roommate20261207-1"></script>
     <script src="/scripts/app-language-support.js?v=kohome20261106"></script>
+    <script src="/scripts/reader.js"></script>
   </body>
 </html>
