@@ -1,3 +1,4 @@
+import {normalizeReviewedOfferingHelpReaderSource,offeringHelpReaderReview} from '../tests/helpers/reviewed-offering-help-reader.mjs';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import test from 'node:test';
@@ -104,6 +105,7 @@ test('only the latest different-button result emits success when native promises
 });
 
 test('unchanged helper-side consumer keeps every template/record and legacy scoped status fallback',async()=>{
+  const helperHtml=normalizeReviewedOfferingHelpReaderSource(await read(offeringHelpReaderReview.file),offeringHelpReaderReview.file); // This historical shared-status fixture alone sees 9f.
   const env=fixture({},helperHtml),buttons=env.document.querySelectorAll('[data-copy-template], [data-copy-text-target]');
   assert.ok(buttons.length>1);assert.equal(env.document.querySelectorAll('[data-copy-feedback]').length,0);
   const kinds=new Set();
@@ -117,6 +119,7 @@ test('unchanged helper-side consumer keeps every template/record and legacy scop
 });
 
 test('record labels and legacy helper shared-status timers stay independently owned',async()=>{
+  const helperHtml=normalizeReviewedOfferingHelpReaderSource(await read(offeringHelpReaderReview.file),offeringHelpReaderReview.file); // This historical shared-status fixture alone sees 9f.
   const options={},env=fixture(options),record=env.query('[data-copy-text-target]');
   const id=record.getAttribute('data-copy-text-target'),label=record.textContent;
   await env.click(`[data-copy-text-target="${id}"]`);options.clipboardFails=true;options.fallbackFails=true;
@@ -148,4 +151,21 @@ test('current gift version copies its explicit non-repayable request with unchan
   else{assert.equal(env.copied.at(-1),gift.payload);assert.equal(env.events.length,1);assertEvent(env.events[0],'template',gift.template_id);assert.equal(feedback(env,button).textContent,'Copied '+gift.heading+'.');}
   assert.equal(continuation.parentNode,parent);assert.equal(env.document.querySelectorAll('.family-help-continuation').length,1);assert.match(continuation.textContent,/enter only the \$120 loan.*pay back \$40.*owe \$80/);assert.equal(env.document.querySelectorAll('input,select,textarea,form').length,0);runTimers(env);assert.equal(button.textContent,label);assert.equal(feedback(env,button).textContent,'');
  }
+});
+
+for(const fallbackFails of [false,true])test(`054 actual eleven local-feedback controls preserve payloads, authored labels, event fields and cleanup; fallback failure=${fallbackFails}`,async()=>{
+ const env=fixture({clipboardFails:true,fallbackFails},helperHtml),buttons=env.document.querySelectorAll('[data-copy-template],[data-copy-text-target]');assert.equal(buttons.length,11);assert.equal(env.document.querySelectorAll('[data-copy-feedback]').length,11);
+ for(const button of buttons){const type=button.hasAttribute('data-copy-template')?'template':'record',id=button.getAttribute(type==='template'?'data-copy-template':'data-copy-text-target'),source=type==='template'?env.query(`[data-template-id="${id}"] .template-card__message`):env.query('#'+id),label=button.textContent,before=env.events.length;button.focus();await env.click(type==='template'?selector(id):`[data-copy-text-target="${id}"]`);await flush();assert.equal(env.document.activeElement,button);assert.equal(env.document.querySelectorAll('textarea').length,0);if(fallbackFails){assert.equal(env.events.length,before);assert.equal(button.textContent,'Selected');assert.equal(feedback(env,button).textContent,'Text selected. Use your keyboard to copy it.');assert.equal(env.selections.at(-1).textContent.trim(),source.textContent.trim())}else{assert.equal(env.copied.at(-1),source.textContent.trim());assert.equal(button.textContent,'Copied');assertEvent(env.events.at(-1),type,id);assert.match(feedback(env,button).textContent,/^Copied /)}runTimers(env);assert.equal(button.textContent,label);assert.equal(feedback(env,button).textContent,'')}
+});
+test('054 actual page without its eleven optional local statuses still exercises native original scoped and document-wide fallback scenarios',async()=>{
+ const current=fixture({},helperHtml);for(const n of current.document.querySelectorAll('[data-copy-feedback]'))n.parentNode.removeChild(n);assert.equal(current.document.querySelectorAll('[data-copy-feedback]').length,0);const buttons=current.document.querySelectorAll('[data-copy-template],[data-copy-text-target]');assert.equal(buttons.length,11);for(const b of buttons){const type=b.hasAttribute('data-copy-template')?'template':'record',id=b.getAttribute(type==='template'?'data-copy-template':'data-copy-text-target'),source=type==='template'?current.query(`[data-template-id="${id}"] .template-card__message`):current.query('#'+id),label=b.textContent;await current.click(type==='template'?selector(id):`[data-copy-text-target="${id}"]`);await flush();assert.equal(current.copied.at(-1),source.textContent.trim());assertEvent(current.events.at(-1),type,id);assert.match(feedback(current,b).textContent,/^Copied /);runTimers(current);assert.equal(b.textContent,label)}
+ const options={},helper=fixture(options,helperHtml);for(const n of helper.document.querySelectorAll('[data-copy-feedback]'))n.parentNode.removeChild(n);for(const n of helper.document.querySelectorAll('[data-copy-status]').slice(1))n.parentNode.removeChild(n);const templates=helper.document.querySelectorAll('[data-copy-template]'),first=templates[0],second=templates[1];assert.equal(feedback(helper,first),feedback(helper,second));await helper.click(selector(first.getAttribute('data-copy-template')));options.clipboardFails=true;options.fallbackFails=true;await helper.click(selector(second.getAttribute('data-copy-template')));await flush();const latest=feedback(helper,second).textContent;for(const t of helper.timers.splice(0,2))t();assert.equal(feedback(helper,second).textContent,latest);runTimers(helper);assert.equal(helper.events.length,1);
+});
+
+test('054 current deferred success/failure, same and mixed buttons keep legacy events and authored labels while each local live node owns its timer',async()=>{
+ const historical=normalizeReviewedOfferingHelpReaderSource(helperHtml,offeringHelpReaderReview.file),selectors=[selector('clarify-before-saying-yes'),selector('offer-help-gift'),'[data-copy-text-target="supporter-record-template"]'];
+ for(const pair of [[0,1],[2,2],[2,0],[0,2]])for(const outcomes of [[true,true],[true,false],[false,true],[false,false]])for(const order of [[0,1],[1,0]])for(const fallback of [false,true]){
+  const snapshots=[];for(const page of [helperHtml,historical]){const e=fixture({},page),pending=[];e.document.execCommand=()=>fallback;e.window.navigator.clipboard.writeText=text=>new Promise((resolve,reject)=>pending.push({finish(i){if(outcomes[i]){e.copied.push(text);resolve()}else reject(Error('Synthetic refusal'))}}));await e.click(selectors[pair[0]]);await e.click(selectors[pair[1]]);for(const i of order){pending[i].finish(i);await flush()}const buttons=e.document.querySelectorAll('[data-copy-template],[data-copy-text-target]');assert.equal(e.document.querySelectorAll('textarea').length,0);for(const b of buttons){assert.equal(b.getAttribute('type'),'button');assert.equal(b.hasAttribute('disabled'),false);if(page===helperHtml){assert.equal(b.hasAttribute('aria-busy'),false);const status=feedback(e,b);assert(status.hasAttribute('data-copy-feedback'));if(b.textContent==='Copied')assert.match(status.textContent,/^Copied /);if(b.textContent==='Selected')assert.equal(status.textContent,'Text selected. Use your keyboard to copy it.')}}snapshots.push({copied:e.copied,events:e.events,labels:buttons.map(n=>n.textContent)});runTimers(e);for(const b of buttons){assert.equal(b.textContent,b.hasAttribute('data-copy-text-target')?'Copy record':'Copy text');assert.equal(feedback(e,b).textContent,'')}}assert.deepEqual(snapshots[0],snapshots[1],JSON.stringify({pair,outcomes,order,fallback}))
+ }
+ for(const page of [helperHtml,historical]){const e=fixture({},page);e.window.navigator.clipboard.writeText=()=>{throw Error('Historical synchronous clipboard error')};await assert.rejects(e.click(selectors[0]),/Historical synchronous clipboard error/)}
 });

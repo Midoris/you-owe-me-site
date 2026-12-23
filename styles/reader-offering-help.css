@@ -1,0 +1,132 @@
+/* Approved home/reader exception: white, mint, Manrope/DM Sans and forest
+   actions. The original shared stylesheet remains byte-exact for its sibling. */
+body.reader-page.article.offering-help-page{overflow-x:visible}
+.offering-help-page .support-banner{padding:27px 0 39px}
+.offering-help-page .support-banner .lt-breadcrumb{font-size:13px;margin-bottom:38px}
+.offering-help-page .temporary-help-hero{display:grid;grid-template-columns:1.1fr 1fr;gap:6%;align-items:center;margin-bottom:38px;padding:0;border:0;border-radius:0;background:none;box-shadow:none}
+body.reader-page.article.offering-help-page article.post.featured{padding:0}
+.offering-help-page .temporary-help-hero .lt-eyebrow{color:var(--green);font-size:13px;letter-spacing:.07em;font-weight:750;text-transform:uppercase;margin-bottom:20px}
+body.reader-page.article.offering-help-page #main article.post.featured header.major>h1{font-size:clamp(44px,4.3vw,62px);line-height:1.075;letter-spacing:-.055em}
+.offering-help-page .temporary-help-hero h1>span{display:block}
+.offering-help-page .temporary-help-hero .lt-ctaRow{display:flex;flex-wrap:wrap;align-items:center;gap:13px 22px;margin-top:30px}
+.offering-help-page .lt-primaryCta{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:11px 21px;border:1px solid var(--hot);border-radius:99px;background:var(--hot);color:#fff;font-size:15px;font-weight:730;text-decoration:none;line-height:1.5;text-align:center}
+.offering-help-page .lt-primaryCta:hover{background:#1b5945;color:#fff}
+.offering-help-page .temporary-help-hero .lt-textCta{min-height:44px;font-size:15px}
+.offering-help-page .temporary-help-hero-visual{width:100%;margin:0;line-height:0}
+.offering-help-page .temporary-help-hero-visual img{border-radius:30px;border:1px solid #d8e8df;box-shadow:0 20px 45px #173e3210}
+.offering-help-page .support-banner .temporary-help-note{border:0;border-left:2px solid #8bc3a8;border-radius:0;background:none;box-shadow:none;padding:0 0 0 20px;margin:0;max-width:1050px}
+.offering-help-page .support-banner .temporary-help-note h2{font-family:Man,system-ui,sans-serif;font-size:16px!important;font-weight:750;letter-spacing:-.025em;margin:0 0 7px!important;color:var(--ink)}
+.offering-help-page .support-banner .temporary-help-note p{font-size:14px!important;line-height:1.6!important;color:var(--sub)!important}
+.offering-help-page .support-introduction .lt-heroBody{font-size:23px;font-weight:530;line-height:1.5;color:var(--ink);margin:0 0 25px}
+.offering-help-page .support-introduction .lt-heroSupport{font-size:19px;line-height:1.65;color:#35453f;margin-top:18px}
+body.reader-page.article.offering-help-page article.post.featured .copy .lt-toolsSection>p{margin-block:0 1em}
+.offering-help-page .copy .temporary-help-card{background:#f6fbf8;border:1px solid var(--line);border-radius:24px;padding:27px;box-shadow:none;margin-block:25px}
+.offering-help-page .copy .temporary-help-card .temporary-help-card{background:#fff}
+.offering-help-page .copy .temporary-help-card h3{font-size:25px;line-height:1.25;letter-spacing:-.035em;margin-top:0!important}
+.offering-help-page .copy .temporary-help-card p{font-size:18px;line-height:1.6}
+.offering-help-page .copy .temporary-help-card p+p{margin-top:1em}
+.offering-help-page .copy .temporary-help-direct{background:#f1faf5}
+.offering-help-page .copy .temporary-help-formula{display:block;list-style:decimal;padding-left:1.25em!important;margin:22px 0!important}
+.offering-help-page .copy .temporary-help-formula li{padding:10px 0 10px 4px;background:none;border:0;border-radius:0;font-weight:520;line-height:1.6}
+.offering-help-page .copy ul.temporary-help-formula{list-style:disc}
+.offering-help-page .copy .temporary-help-feature-list{padding-left:1.2em;display:block;list-style:disc}
+.offering-help-page .copy .temporary-help-feature-list li{background:none;border:0;border-radius:0;padding:6px 0;font-weight:510}
+.offering-help-page .copy .temporary-help-warning{border-left:3px solid #76b497;background:#f1faf5}
+.offering-help-page .copy .temporary-help-check-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 30px;margin:26px 0}
+.offering-help-page .copy .temporary-help-check-grid .temporary-help-card{border:0;border-top:1px solid var(--line);border-radius:0;background:none;padding:22px 0;box-shadow:none;margin:0}
+.offering-help-page .copy .temporary-help-check-grid h3{font-size:22px;margin-bottom:8px!important}
+.offering-help-page .copy .temporary-help-record-grid{display:block}
+.offering-help-page .copy .temporary-help-record-text{font:500 16px/1.7 DM,system-ui,sans-serif;white-space:pre-wrap;overflow-wrap:anywhere;padding:22px;margin:22px 0;background:#fff;border:1px solid var(--line);border-radius:17px;color:var(--ink)}
+.offering-help-page .copy .repayment-template-grid{display:block}
+.offering-help-page .copy .template-card{padding:30px 0 20px;margin:32px 0;background:none;border:0;border-top:1px solid var(--line);border-radius:0;box-shadow:none}
+body.reader-page.article.offering-help-page article.post.featured .copy .template-card h3{font:750 27px/1.25 Man,system-ui,sans-serif;letter-spacing:-.035em;margin:12px 0 18px}
+.offering-help-page .copy .template-card__meta{display:flex;flex-wrap:wrap;gap:8px 22px;color:var(--green);font-size:13px;font-weight:700}
+.offering-help-page .copy .template-card__message{margin:18px 0;padding:25px 27px;border:0;border-radius:24px 24px 24px 5px;background:#e6f8ef;color:var(--hot);font-size:21px;line-height:1.58;font-weight:510;overflow-wrap:anywhere}
+body.reader-page.article.offering-help-page article.post.featured .copy .template-card__best{color:var(--sub);font-size:15px;line-height:1.6;margin:16px 0}
+.offering-help-page .support-copy-action{margin-top:18px}
+.offering-help-page .support-copy-feedback{font-size:14px;line-height:1.5;color:var(--green);font-weight:650;min-height:42px;margin:10px 0 0!important;scroll-margin-block:18px;overflow-wrap:anywhere}
+.offering-help-page .temporary-help-copy-status:empty{display:none}
+.offering-help-page .copy .copy-button{width:auto;background:var(--hot);border-color:var(--hot);color:#fff;min-height:46px;border-radius:99px;padding:11px 22px;font:700 15px/1.5 DM,system-ui,sans-serif;letter-spacing:-.015em}
+.offering-help-page .copy .copy-button:hover{background:#1b5945;color:#fff}
+.offering-help-page .copy .temporary-help-table-wrap{overflow:visible;box-shadow:none;border:1px solid var(--line);border-radius:22px;margin:30px 0}
+.offering-help-page .copy .temporary-help-table{margin:0;font-size:15px;line-height:1.55;min-width:0}
+.offering-help-page .copy .temporary-help-table th{font-weight:700;background:#f1faf5}
+.offering-help-page .copy .temporary-help-table :is(th,td){padding:16px 13px;vertical-align:top;border-bottom:1px solid var(--line)}
+.offering-help-page .copy .temporary-help-table thead th:first-child{border-top-left-radius:22px}
+.offering-help-page .copy .temporary-help-table thead th:last-child{border-top-right-radius:22px}
+.offering-help-page .copy .temporary-help-table tr:last-child :is(th,td){border-bottom:0}
+.offering-help-page .support-rent-split{margin:30px 0 25px}
+.offering-help-page .support-rent-labels{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(5.5em,100%),1fr));gap:18px;margin-bottom:14px}
+.offering-help-page .support-rent-split :is(.support-gift-label,.support-repay-label){display:flex;flex-direction:column;gap:6px;align-items:flex-start;padding:0 8px 0 0}
+.offering-help-page .support-rent-split span{font-size:13px;color:var(--sub);font-weight:600;line-height:1.4}
+.offering-help-page .support-rent-split b{font:755 30px/1.2 Man,system-ui,sans-serif;color:var(--green);white-space:nowrap}
+.offering-help-page .support-rent-line{display:grid;grid-template-columns:1fr 2fr;border-radius:99px;overflow:hidden;height:14px;background:#d9ede1}
+.offering-help-page .support-rent-line i{position:relative;display:block;height:100%;overflow:hidden;background:#d1eadb}
+.offering-help-page .support-rent-line i+ i{background:#b3d6c3}
+.offering-help-page .support-rent-line i:after{content:"";position:absolute;inset:0;transform-origin:left;background:#9ad5b5;animation:support-gift-fill .85s ease-out both}
+.offering-help-page .support-rent-line i+i:after{background:#287258;animation-delay:.12s}
+.offering-help-page .motion-paused .support-rent-line i:after{animation-play-state:paused}
+@keyframes support-gift-fill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.offering-help-page .copy .temporary-help-two-column,.offering-help-page .copy .temporary-help-action-grid{display:block}
+.offering-help-page .copy .temporary-help-avoid-grid{display:block;counter-reset:support-rephrase}
+.offering-help-page .copy .temporary-help-avoid-grid .temporary-help-card{background:none;border:0;border-top:1px solid var(--line);border-radius:0;padding:27px 0;margin:0}
+.offering-help-page .copy .temporary-help-avoid-grid h3{font-size:24px}
+.offering-help-page .copy .temporary-help-avoid-grid .lt-betterLine{border-left:2px solid #8bc3a8;padding-left:16px}
+.offering-help-page .copy .temporary-help-related-grid{display:block;margin-top:25px}
+.offering-help-page .copy .temporary-help-related-grid .lt-toolCard{padding:25px 0;border:0;border-top:1px solid var(--line);border-radius:0;box-shadow:none;background:none}
+.offering-help-page .copy .temporary-help-related-grid h3{font-size:25px;margin-top:0}
+.offering-help-page .copy .temporary-help-related-grid p{font-size:17px;line-height:1.6}
+.offering-help-page .copy .temporary-help-related-grid a{display:inline-flex;align-items:center;min-height:44px}
+body.reader-page.article.offering-help-page .copy .lt-finalCta{display:block;background:#edf9f2;padding:29px;border-radius:28px;border:1px solid var(--line);box-shadow:none;margin:48px 0}
+body.reader-page.article.offering-help-page .copy .lt-finalCta h2{font-size:34px;line-height:1.15;margin-top:0;max-width:none}
+.offering-help-page .copy .temporary-help-app-cta{margin-top:30px;padding-top:26px}
+.offering-help-page .copy .temporary-help-app-cta h3{font-size:25px;line-height:1.25}
+.offering-help-page .copy .temporary-help-app-actions{margin-top:20px;gap:20px}
+.offering-help-page .copy .lt-appStoreBtn img{width:154px}
+.offering-help-page .copy .temporary-help-app-links{display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+.offering-help-page .copy .temporary-help-app-links a{display:inline-flex;align-items:center;min-height:44px;font-size:15px}
+.offering-help-page .copy .temporary-help-boundary-note h2{font-size:24px!important;letter-spacing:-.035em}
+.offering-help-page .copy .temporary-help-boundary-note p{font-size:16px!important;color:var(--sub)!important}
+.offering-help-page .outline{max-height:calc(100svh - 80px);overflow:auto;padding:4px 5px 8px}
+.offering-help-page .support-manual-copy{font-size:14px;line-height:1.55;color:var(--sub);margin-top:14px}
+.offering-help-page .copy .lt-actions a.button{white-space:normal;text-align:center}
+@media(max-width:1100px) and (min-width:761px){body.reader-page.article.offering-help-page #main article.post.featured header.major>h1{font-size:clamp(37px,4.44vw,46px)}.offering-help-page .temporary-help-hero{gap:5%;grid-template-columns:1.05fr 1fr}.offering-help-page .temporary-help-hero .lt-ctaRow{margin-top:24px;gap:10px}}
+@media(max-width:760px){
+ .offering-help-page .support-banner{padding:15px 0 31px}
+ .offering-help-page .support-banner .lt-breadcrumb{font-size:12px;margin-bottom:25px}
+ .offering-help-page .temporary-help-hero{display:block;margin-bottom:27px}
+ body.reader-page.article.offering-help-page #main article.post.featured header.major>h1{font-size:clamp(30px,9.3vw,48px);line-height:1.08}
+ .offering-help-page .temporary-help-hero h1 em{display:block}
+ .offering-help-page .temporary-help-hero .lt-eyebrow{font-size:12px;margin-bottom:13px}
+ .offering-help-page .temporary-help-hero .lt-ctaRow{margin-top:24px;display:flex;gap:12px}
+ .offering-help-page .temporary-help-hero .lt-textCta{font-size:14px}
+ .offering-help-page .temporary-help-hero-visual{margin-top:29px;width:100%}
+ .offering-help-page .temporary-help-hero-visual img{border-radius:25px}
+ .offering-help-page .support-banner .temporary-help-note{padding-left:16px}
+ .offering-help-page .support-banner .temporary-help-note p{font-size:13px!important}
+ .offering-help-page .support-introduction .lt-heroBody{font-size:21px}
+ .offering-help-page .copy .temporary-help-card{padding:23px}
+ .offering-help-page .copy .temporary-help-check-grid{grid-template-columns:1fr 1fr;column-gap:22px}
+ .offering-help-page .copy .temporary-help-check-grid .temporary-help-card{padding:20px 0}
+ .offering-help-page .copy .temporary-help-check-grid h3{font-size:21px}
+ .offering-help-page .copy .temporary-help-check-grid p{font-size:16px}
+ .offering-help-page .copy .template-card__message{font-size:19px;padding:23px}
+ body.reader-page.article.offering-help-page article.post.featured .copy .template-card h3{font-size:25px}
+ body.reader-page.article.offering-help-page .copy table.temporary-help-table{display:block;width:100%;min-width:0}
+ .offering-help-page .copy .temporary-help-table thead{display:table-header-group;position:absolute;width:1px;height:1px;padding:0;clip-path:inset(50%);overflow:hidden;white-space:nowrap}
+ .offering-help-page .copy .temporary-help-table tbody{display:block;padding:0}
+ .offering-help-page .copy .temporary-help-table tr{display:block;margin:0;padding:23px;border:0;border-bottom:1px solid var(--line);border-radius:0;background:none;box-shadow:none}
+ .offering-help-page .copy .temporary-help-table tr:last-child{border:0}
+ .offering-help-page .copy .temporary-help-table :is(th,td){display:block;width:100%;padding:0;border:0!important;background:none;border-radius:0!important}
+ .offering-help-page .copy .temporary-help-table tbody th{font:750 21px/1.3 Man,system-ui,sans-serif;margin-bottom:20px}
+ .offering-help-page .copy .temporary-help-table td+td{margin-top:19px}
+ .offering-help-page .copy .temporary-help-table td:before{content:attr(data-label);display:block;font-size:12px;font-weight:750;letter-spacing:.04em;margin:0 0 6px;color:var(--green);text-transform:none}
+ body.reader-page.article.offering-help-page .copy .lt-finalCta{padding:23px}
+ .offering-help-page .copy .temporary-help-record-text{font-size:15px;padding:20px}
+ .offering-help-page .support-rent-split b{font-size:28px}
+ .offering-help-page .support-rent-split span{font-size:12px}
+ .offering-help-page .outline{max-height:none;overflow:visible}
+}
+@media(prefers-reduced-motion:reduce){.offering-help-page .support-rent-line i:after{animation:none}.offering-help-page *{scroll-behavior:auto!important}}
+@media(scripting:none){.offering-help-page .copy-button,.offering-help-page .support-copy-feedback{display:none!important}.offering-help-page .support-rent-line i:after{animation:none}}
+@media print{@page{margin:15mm}.offering-help-page .reading{display:block}.offering-help-page .reading>aside,.offering-help-page .copy-button,.offering-help-page .support-copy-feedback,.offering-help-page .lt-ctaRow,.offering-help-page .temporary-help-app-cta{display:none!important}.offering-help-page .support-banner{background:none}.offering-help-page .temporary-help-hero-visual{max-width:350px}.offering-help-page .temporary-help-card,.offering-help-page .template-card{break-inside:avoid}}
