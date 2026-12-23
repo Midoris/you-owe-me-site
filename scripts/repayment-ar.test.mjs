@@ -1,3 +1,4 @@
+import {normalizeReviewedRepaymentDeReaderSource,assertRepaymentDeReaderPins,assertRepaymentDeReaderSemantics,repaymentDeReview,repaymentDeFragments} from '../tests/helpers/reviewed-repayment-de-reader.mjs';
 import {normalizeReviewedPoliteTextsReaderSource} from '../tests/helpers/reviewed-polite-texts-reader.mjs';
 import {normalizeReviewedRepaymentEsReaderSource,assertRepaymentEsReaderPins,assertRepaymentEsReaderSemantics,assertRepaymentEsHiddenRules,repaymentEsReaderReview,repaymentEsReaderFragments} from '../tests/helpers/reviewed-repayment-es-reader.mjs';
 import { normalizeReviewedFrenchRoommateCopy } from "../tests/helpers/reviewed-language-copy.mjs";
@@ -106,7 +107,7 @@ test('prior repayment guides retain all authored bytes outside generated counter
   .replace(/\s*<!-- locale-switch:start -->[\s\S]*?<!-- locale-switch:end -->/g,'')
   .replace(/((?:src|href)="[^"?]*scripts\/analytics\.js)(?:\?[^" ]*)?/g,'$1?v=approved-cache');
  for(const file of ['de/blog/geld-freundlich-zurueckfordern/index.html','fr/blog/comment-reclamer-son-argent-poliment/index.html','es/blog/como-pedir-que-te-devuelvan-dinero/index.html','blog/how-to-remind-someone-they-owe-you-money-politely/index.html'])
-  assert.equal(normalize(normalizeReviewedPoliteTextsReaderSource(file==='es/blog/como-pedir-que-te-devuelvan-dinero/index.html'?normalizeReviewedRepaymentEsReaderSource(read(file),file):read(file),file)),normalize(execFileSync('git',['show',`b8f7ed5:${file}`],{encoding:'utf8'})),file);
+  assert.equal(normalize(normalizeReviewedPoliteTextsReaderSource(file==='es/blog/como-pedir-que-te-devuelvan-dinero/index.html'?normalizeReviewedRepaymentEsReaderSource(read(file),file):normalizeReviewedRepaymentDeReaderSource(read(file),file),file)),normalize(execFileSync('git',['show',`b8f7ed5:${file}`],{encoding:'utf8'})),file);
 });
 
 //078 historical inversion is restricted to its one entry above; these tests use actual raw.
@@ -135,3 +136,116 @@ test('078 QR preserves the exact replaced badge space only in the eligible visib
  for(const css of['a[hidden]{display:block}','div:has(> [hidden]) > a[hidden]{display:flex}','[hidden]:is(a){display:grid}'])assert.throws(()=>assertRepaymentEsHiddenRules(esReaderCss+css));
  for(const css of['a:not([hidden]){display:block}','div:has(> a[hidden]){display:flex}','a[hidden]{display:none}'])assert.doesNotThrow(()=>assertRepaymentEsHiddenRules(esReaderCss+css));
 });
+
+//086: the inverse above is historical only. These checks always use the actual
+//current German document and its original controller, never normalized HTML.
+const deReaderFile=repaymentDeReview.file;
+const deReaderRaw=read(deReaderFile);
+const deReaderOriginal=execFileSync('git',['show','9f9ffa29:'+deReaderFile],{encoding:'utf8',maxBuffer:10*1024*1024});
+const deReaderRead=file=>fs.readFileSync(new URL('../'+file,import.meta.url));
+const deReaderAssert=raw=>assertRepaymentDeReaderSemantics(raw,deReaderOriginal,deReaderRead);
+
+test('086 exact reviewed inverse is route-bound, byte-bound, idempotent and rejects every changed fragment',()=>{
+ assertRepaymentDeReaderPins(deReaderRaw,deReaderOriginal,deReaderRead);
+ assert.equal(normalizeReviewedRepaymentDeReaderSource(deReaderRaw,deReaderFile),deReaderOriginal);
+ assert.equal(normalizeReviewedRepaymentDeReaderSource(deReaderOriginal,deReaderFile),deReaderOriginal);
+ assert.equal(normalizeReviewedRepaymentDeReaderSource(normalizeReviewedRepaymentDeReaderSource(deReaderRaw,deReaderFile),deReaderFile),deReaderOriginal);
+ assert.equal(normalizeReviewedRepaymentDeReaderSource(Buffer.from(deReaderRaw),deReaderFile).toString(),deReaderOriginal);
+ assert.equal(normalizeReviewedRepaymentDeReaderSource(deReaderRaw,'other/'+deReaderFile),deReaderRaw);
+ for(const[current]of repaymentDeFragments){
+  for(const offset of[0,Math.floor(current.length/2),current.length]){
+   const changed=deReaderRaw.replace(current,()=>current.slice(0,offset)+'UNREVIEWED'+current.slice(offset));
+   assert.equal(normalizeReviewedRepaymentDeReaderSource(changed,deReaderFile),changed);
+   assert.throws(()=>assertRepaymentDeReaderPins(changed,deReaderOriginal,deReaderRead),'changed reviewed fragment');
+  }
+  assert.equal(normalizeReviewedRepaymentDeReaderSource(deReaderRaw+current,deReaderFile),deReaderRaw+current);
+ }
+});
+
+test('086 independent active DOM preserves all original text, eleven raw messages, actions, SEO, disclosures and table associations',()=>{
+ assert.doesNotThrow(()=>deReaderAssert(deReaderRaw));
+ assert.equal(renderLocaleHtml(deReaderRaw,sourceRoute,'de'),deReaderRaw);
+ const original=pageRuntime(deReaderOriginal).document;
+ for(const node of original.querySelectorAll('meta')){
+  const markup=[...deReaderRaw.matchAll(/<meta\b[^>]*>/g)].find(m=>m[0].includes(node.getAttribute('content')))?.[0];
+  if(markup){const changed=deReaderRaw.replace(markup,markup.replace('content="','content="UNREVIEWED'));assert.throws(()=>deReaderAssert(changed),'each original meta value')}
+ }
+ //Every URL, including both App Store actions, has its own negative probe.
+ for(const match of deReaderRaw.matchAll(/<a\b[^>]*href="([^"]+)"[^>]*>/g)){
+  const index=match.index+match[0].indexOf('href="')+6;
+  const changed=deReaderRaw.slice(0,index)+match[1]+'-UNREVIEWED'+deReaderRaw.slice(index+match[1].length);
+  assert.throws(()=>deReaderAssert(changed),'each original URL '+match[1]);
+ }
+ for(const[from,to]of[
+  ['Geliehenes Geld <em>freundlich zurückfordern</em>','Geliehenes Geld <em>sofort zurückfordern</em>'],
+  ['Wann könntest du sie mir zurückzahlen?','Wann wirst du sie zurückzahlen?'],
+  ['2026-10-31','2026-10-30'],['Lena leiht Alex','Lena schenkt Alex'],
+  ['headers="rmd-col-0"','headers="rmd-col-3"'],['data-label="Vorgang"','data-label="Betrag"'],
+  ['scope="col"','scope="row"'],['aria-live="polite"','aria-live="off"'],
+  ['data-track-location="de_repayment_iphone_handoff"','data-track-location="changed"'],
+  ['data-cta-location="de_repayment_iphone_handoff"','data-cta-location="changed"'],
+  ['data-iphone-handoff-replaces="de-repayment-app-download"','data-iphone-handoff-replaces="changed"'],
+  ['data-tone="friendly"','data-tone="angry"'],['data-category="repayment"','data-category="borrowing"'],
+  ['data-copy-template="de_repayment_first_reminder"','data-copy-template="changed"'],
+  ['data-template-id="de_repayment_record"','data-template-id="changed"'],
+  ['<span class="rmd-money">120 €</span>','<span class="rmd-money">121 €</span>'],
+  ['>80 €<','>81 €<'],['>50 €<','>51 €<'],['>40 €<','>41 €<'],['>30 €<','>31 €<'],
+  ['aria-hidden="true" data-motion','aria-hidden="false" data-motion'],
+  ['/images/home/de/timeline.webp','/images/home/de/loans.webp'],['width="780" height="1695"','width="780" height="1600"'],
+  ['/styles/reader-locale-start.css','/styles/changed.css'],
+  ['/scripts/repayment-de.js?v=20261031-1','/scripts/repayment-de.js?v=changed'],
+  ['/scripts/reader-borrow-message-es.js','/scripts/changed.js'],['>Menü öffnen<','>Open menu<']
+ ]){
+  assert.ok(deReaderRaw.includes(from),'mutation exists: '+from);
+  assert.throws(()=>deReaderAssert(deReaderRaw.replace(from,to)),'independent active mutation '+from);
+ }
+ const real=deReaderRead;
+ for(const file of[repaymentDeReview.cssFile,...Object.keys(repaymentDeReview.assets)]){
+  const mutated=path=>path===file?Buffer.concat([real(path),Buffer.from('MUTATION')]):real(path);
+  assert.throws(()=>assertRepaymentDeReaderPins(deReaderRaw,deReaderOriginal,mutated),'exact current asset '+file);
+ }
+});
+
+function deReaderRuntime(options={}){
+ const env=pageRuntime(deReaderRaw,options),remove=node=>{node.remove=()=>node.parentNode?.removeChild(node);return node};
+ env.document.querySelectorAll('*').forEach(remove);
+ const create=env.document.createElement;env.document.createElement=tag=>remove(create(tag));
+ env.window.getSelection=()=>({removeAllRanges(){},addRange(){},toString:()=>env.selections.at(-1)?.textContent.trim()||''});
+ env.run(deReaderRead('scripts/repayment-de.js').toString());
+ return env;
+}
+for(const scenario of['api','fallback','manual','terminal','pending','clipboardGetter','writeGetter','repeat']){
+ test('086 actual German controller keeps eleven exact payloads, DE events and2200ms labels through '+scenario,async()=>{
+  const fixture=JSON.parse(read('tests/fixtures/german-repayment-copy.json'));
+  const entries=fixture.messages.concat({payload:fixture.record,template:'de_repayment_record',tone:'neutral'});
+  const env=deReaderRuntime({clipboardFails:['fallback','manual','terminal'].includes(scenario),fallbackFails:['manual','terminal'].includes(scenario)});
+  if(scenario==='terminal')env.document.createRange=()=>{throw Error('Selection denied')};
+  if(scenario==='clipboardGetter')Object.defineProperty(env.context.navigator,'clipboard',{get(){throw Error('Clipboard getter denied')}});
+  if(scenario==='writeGetter')Object.defineProperty(env.context.navigator.clipboard,'writeText',{get(){throw Error('writeText getter denied')}});
+  for(const entry of entries){
+   const selector='[data-copy-template="'+entry.template+'"]',button=env.query(selector),status=button.closest('.repayment-de-card').querySelector('[data-copy-status]');
+   assert.equal(button.hidden,false);button.focus();const eventCount=env.events.length,copyCount=env.copied.length;
+   let release;if(scenario==='pending')env.context.navigator.clipboard.writeText=text=>new Promise(resolve=>{release=()=>{env.copied.push(text);resolve()}});
+   await env.click(selector);
+   if(scenario==='pending'){
+    assert.equal(button.getAttribute('aria-busy'),'true');assert.equal(button.textContent,'Wird kopiert…');
+    await env.click(selector);assert.equal(env.events.length,eventCount);assert.equal(env.copied.length,copyCount);
+    release();for(let n=0;n<12;n++)await Promise.resolve();
+   }
+   if(scenario==='repeat')await env.click(selector);
+   assert.equal(button.hasAttribute('aria-busy'),false);assert.equal(env.document.activeElement,button);
+   if(!['manual','terminal'].includes(scenario)){
+    const times=scenario==='repeat'?2:1;assert.equal(env.copied.at(-1),entry.payload);assert.equal(env.copied.length,copyCount+times);
+    assert.equal(status.textContent,'Text kopiert.');assert.equal(button.textContent,'Kopiert');assert.equal(env.events.length,eventCount+times);
+    assert.deepEqual(env.events.at(-1),{type:'youoweme:tool-template-copy',detail:{page:'de_repayment_messages',template_id:entry.template,tone:entry.tone,category:'repayment'}});
+   }else{
+    assert.equal(env.events.length,eventCount);assert.equal(env.copied.length,copyCount);
+    assert.equal(status.textContent,scenario==='manual'?fixture.ui['Manual selection status']:fixture.ui['Terminal failure status']);
+    if(scenario==='manual')assert.equal(env.window.getSelection().toString(),entry.payload);
+   }
+   env.timers.at(-1)();assert.equal(button.textContent,entry.template==='de_repayment_record'?'Vorlage kopieren':'Nachricht kopieren');
+  }
+  assert.equal(env.document.querySelectorAll('textarea').length,0);
+  assert.match(deReaderRead('scripts/repayment-de.js').toString(),/2200/);
+ });
+}

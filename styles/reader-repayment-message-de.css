@@ -1,0 +1,160 @@
+/* German reminder: all payloads and events belong to the unchanged DE controller.
+   The existing 077/078 presentation module uses explicit technical class aliases. */
+body.reader-repayment-message-de #main{background:#fff;container:rmd-main / inline-size}
+.reader-repayment-message-de .post.featured{padding:0;margin:0;border:0}
+.reader-repayment-message-de .repayment-de-breadcrumb{display:flex;align-items:baseline;flex-wrap:wrap;gap:8px 10px;margin:22px var(--side) 0;font-size:13px;line-height:1.7;color:var(--sub)}
+.reader-repayment-message-de .repayment-de-breadcrumb a{text-decoration:none}
+.reader-repayment-message-de .repayment-de-hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);align-items:center;gap:7%;padding:45px var(--side) 54px;background:radial-gradient(ellipse at 85% 60%,#d9f3e6,transparent 56%),linear-gradient(#fff,#f1fbf6);border-radius:0 0 44px 44px;container:rmd-opening / inline-size}
+.reader-repayment-message-de .repayment-de-eyebrow{font:750 12px/1.5 var(--display);letter-spacing:.07em;color:var(--green);margin:0 0 20px}
+.reader-repayment-message-de h1{font:760 clamp(40px,4.2vw,62px)/1.1 var(--display);letter-spacing:-.052em;text-wrap:balance;hyphens:manual;-webkit-hyphens:manual;margin:0;overflow-wrap:normal}
+.reader-repayment-message-de h1 em{color:var(--green)}
+.reader-repayment-message-de .repayment-de-hero-copy>p:not(.repayment-de-eyebrow){font-size:19px;line-height:1.65;color:var(--sub);margin-top:22px}
+.reader-repayment-message-de .repayment-de-hero-copy>p:nth-of-type(3){font-size:15px;line-height:1.7}
+.reader-repayment-message-de .repayment-de-actions{display:flex;align-items:center;flex-wrap:wrap;gap:12px 24px;margin-top:25px}
+.reader-repayment-message-de .repayment-de-primary{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:13px 22px;border:1px solid var(--hot);border-radius:40px;background:var(--hot);color:#fff;font-size:15px;font-weight:700;line-height:1.5;text-decoration:none;text-wrap:balance}
+.reader-repayment-message-de .repayment-de-primary:is(:hover,:focus-visible){background:#1b5945;color:#fff}
+.reader-repayment-message-de .repayment-de-primary:visited{color:#fff}
+.reader-repayment-message-de .repayment-de-secondary{display:inline-flex;align-items:center;min-height:44px;font-size:15px;line-height:1.5}
+.reader-repayment-message-de .repayment-de-hero-copy>.repayment-de-app-jump{font-size:14px!important;line-height:1.65;margin-top:19px}
+.reader-repayment-message-de .repayment-de-visual{position:relative;padding:30px;border:1px solid #ffffffe6;border-radius:28px 28px 8px 28px;background:#fffffff0;box-shadow:0 20px 42px #16452e0e;min-width:0}
+.reader-repayment-message-de .repayment-de-visual h2{font:750 14px/1.5 var(--display);color:var(--green);margin:0 0 22px}
+.reader-repayment-message-de .repayment-de-visual blockquote{font:550 clamp(22px,1.9vw,27px)/1.55 DM,system-ui,sans-serif;letter-spacing:-.025em;color:var(--hot);margin:0;padding:0;border:0;overflow-wrap:anywhere}
+.reader-repayment-message-de .repayment-de-note{font-size:14px;line-height:1.6;color:var(--sub);padding-top:20px;margin-top:24px;border-top:1px solid var(--line)}
+.reader-repayment-message-de .rmd-date-question{background:#e1f4e9;box-decoration-break:clone;-webkit-box-decoration-break:clone;border-radius:3px}
+.reader-repayment-message-de .rmd-reading{display:block;width:auto;max-width:none;margin:0;padding:48px var(--side) 65px}
+.reader-repayment-message-de .copy{width:100%;max-width:none}
+.reader-repayment-message-de .repayment-de-contents{padding-bottom:25px;border-bottom:1px solid var(--line);margin-bottom:42px;max-width:1100px}
+.reader-repayment-message-de .repayment-de-contents>strong{display:block;font:750 17px/1.5 var(--display);margin-bottom:12px}
+.reader-repayment-message-de .repayment-de-contents ul{display:flex;flex-wrap:wrap;gap:0 24px;list-style:none;padding:0;margin:0}
+.reader-repayment-message-de .repayment-de-contents li{margin:0}
+.reader-repayment-message-de .repayment-de-contents a{display:inline-flex;align-items:center;min-height:44px;font-size:15px;line-height:1.5}
+.reader-repayment-message-de .repayment-de-section{margin:0 0 65px;max-width:900px;scroll-margin-block:25px;container:rmd-section / inline-size}
+.reader-repayment-message-de .repayment-de-section>h2{font:750 clamp(30px,2.8vw,40px)/1.22 var(--display);letter-spacing:-.04em;text-wrap:balance;margin:0 0 25px;hyphens:manual;-webkit-hyphens:manual}
+.reader-repayment-message-de .repayment-de-section>p{font-size:18px;line-height:1.8;color:var(--sub);margin:20px 0}
+.reader-repayment-message-de #nachrichten{max-width:none}
+.reader-repayment-message-de .rmd-message-layout{display:grid;grid-template-columns:minmax(0,760px) minmax(210px,280px);gap:25px 7%;align-items:start}
+.reader-repayment-message-de .repayment-de-situations{grid-column:2;grid-row:1/3;align-self:start;min-width:0;padding:0;border:0;margin:0;top:25px}
+.reader-repayment-message-de .repayment-de-situations>summary{font:750 18px/1.45 var(--display);min-height:44px;padding:6px 0 18px}
+.reader-repayment-message-de .repayment-de-situations ul{list-style:none;padding:0;margin:0}
+.reader-repayment-message-de .repayment-de-situations li{margin:0}
+.reader-repayment-message-de .repayment-de-situations a{min-height:44px;font-size:15px;line-height:1.5}
+.reader-repayment-message-de .rmd-message-intro{grid-column:1;grid-row:1;min-width:0}
+.reader-repayment-message-de .rmd-message-intro p{font-size:17px;line-height:1.7;color:var(--sub);margin:0}
+.reader-repayment-message-de .repayment-de-message-grid{grid-column:1;grid-row:2;display:grid;gap:28px;min-width:0}
+.reader-repayment-message-de .repayment-de-card{min-width:0}
+body.reader-page.article.reader-repayment-message-de .copy .template-card{margin:0;padding:26px;border:1px solid var(--line);border-radius:27px;background:#fff;container:rmd-card / inline-size;scroll-margin-block:24px}
+.reader-repayment-message-de .repayment-de-card h3{font:745 25px/1.35 var(--display);letter-spacing:-.035em;color:var(--ink);margin:0 0 17px;text-wrap:balance;hyphens:manual;-webkit-hyphens:manual}
+.reader-repayment-message-de .repayment-de-number{display:block;font:750 13px/1.5 var(--display);letter-spacing:.05em;color:var(--green);margin-bottom:10px}
+.reader-repayment-message-de .repayment-de-card p{font-size:16px;line-height:1.75;color:var(--sub);margin:20px 0}
+.reader-repayment-message-de .repayment-de-guidance{padding-top:18px;border-top:1px solid var(--line)}
+body.reader-page.article.reader-repayment-message-de .copy .template-card blockquote{font-size:20px;line-height:1.7;background:#eaf7f0;padding:23px;border-radius:22px 22px 22px 6px;overflow-wrap:anywhere;margin:22px 0 0}
+.reader-repayment-message-de .rmd-copy-action{display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:"button" "feedback";gap:10px 20px;margin-block:18px}
+body.reader-page.article.reader-repayment-message-de .copy .copy-button{grid-area:button;justify-self:start;min-inline-size:min(100%,12em);max-inline-size:100%;min-height:3.3em;padding:10px 20px;background:var(--hot);color:#fff;border:1px solid var(--hot);border-radius:35px;font-size:15px;line-height:1.4;text-wrap:balance}
+body.reader-page.article.reader-repayment-message-de .copy .copy-button:is(:hover,:focus-visible){background:#1b5945;color:#fff}
+.reader-repayment-message-de .copy-button[aria-busy=true]{cursor:progress}
+body.reader-page.article.reader-repayment-message-de .copy p.repayment-de-copy-status{grid-area:feedback;margin:0;font:470 14px/1.6 DM,system-ui,sans-serif;color:var(--hot);scroll-margin-block:18px;overflow-wrap:anywhere;hyphens:auto;-webkit-hyphens:auto}
+.reader-repayment-message-de .rmd-feedback-measure{display:grid;grid-area:feedback;visibility:hidden;pointer-events:none;font:470 14px/1.6 DM,system-ui,sans-serif;overflow-wrap:anywhere;hyphens:auto;-webkit-hyphens:auto}
+.reader-repayment-message-de .rmd-feedback-measure>span{grid-area:1/1;font:inherit;overflow-wrap:inherit;hyphens:inherit;-webkit-hyphens:inherit}
+.reader-repayment-message-de .rmd-feedback-measure>span:before{content:attr(data-reserve);font:inherit;overflow-wrap:inherit;hyphens:inherit;-webkit-hyphens:inherit}
+.reader-repayment-message-de .rmd-copy-action:has(>button[hidden]){display:none}
+.reader-repayment-message-de .repayment-de-copy-hint{font-size:14px!important;line-height:1.6!important}
+html:has(.reader-repayment-message-de .bmes-feedback-visible){scroll-behavior:auto}
+.reader-repayment-message-de :is(.repayment-de-check-grid,.repayment-de-feature-grid){display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 30px;margin-top:28px}
+.reader-repayment-message-de :is(.repayment-de-check-grid,.repayment-de-feature-grid)>.repayment-de-card{padding:25px 0;border-top:1px solid var(--line);container:rmd-card / inline-size}
+.reader-repayment-message-de :is(.repayment-de-check-grid,.repayment-de-feature-grid) h3{font-size:22px;text-wrap:balance}
+.reader-repayment-message-de .rmd-money{white-space:nowrap;font:inherit;letter-spacing:inherit;hyphens:manual;-webkit-hyphens:manual;overflow-wrap:normal}
+.reader-repayment-message-de .rmd-balance-trail{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:30px 0;padding:26px 0;border-block:1px solid var(--line)}
+.reader-repayment-message-de .rmd-balance-trail>div{min-width:0;padding:15px 16px;border-inline-start:2px solid #c8e4d4;border-radius:0 13px 13px 0;background:#f4faf7;animation:rmd-confirm 650ms ease-out both}
+.reader-repayment-message-de .rmd-balance-trail>div:nth-child(2){animation-delay:120ms}
+.reader-repayment-message-de .rmd-balance-trail>div:nth-child(3){animation-delay:240ms}
+.reader-repayment-message-de .rmd-balance-trail span:not(.rmd-money){display:block;font:700 14px/1.5 var(--display);color:var(--sub)}
+.reader-repayment-message-de .rmd-balance-trail strong{display:block;font:750 clamp(27px,3vw,40px)/1.4 var(--display);color:var(--green);letter-spacing:-.04em;margin-block:8px}
+.reader-repayment-message-de .rmd-balance-trail small{display:block;font-size:13px;line-height:1.5;color:var(--sub)}
+.reader-repayment-message-de .rmd-balance-trail.motion-paused>div{animation-play-state:paused}
+.reader-repayment-message-de .repayment-de-table-hint{display:none}
+.reader-repayment-message-de .repayment-de-table-wrap{container:rmd-table / inline-size;position:relative;margin:28px 0}
+body.reader-page.article.reader-repayment-message-de .copy .repayment-de-table-wrap table{width:100%;min-width:0;margin:0;font-size:16px;line-height:1.7;table-layout:fixed}
+.reader-repayment-message-de .repayment-de-table-wrap :is(td,th){overflow-wrap:anywhere;hyphens:auto;-webkit-hyphens:auto}
+.reader-repayment-message-de .repayment-de-callout{padding:25px 28px;border-inline-start:3px solid #aed8bf;background:#f1f9f5;border-radius:0 23px 23px 0;margin:30px 0}
+body.reader-page.article.reader-repayment-message-de .copy .repayment-de-callout blockquote{margin:0;padding:0;border:0;background:none;font-size:20px;line-height:1.75}
+.reader-repayment-message-de .rmd-app-intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(180px,260px);gap:38px;align-items:start;margin-top:30px}
+.reader-repayment-message-de .rmd-app-intro h2{font:750 clamp(30px,2.8vw,40px)/1.25 var(--display);letter-spacing:-.04em;text-wrap:balance;margin:0 0 23px}
+.reader-repayment-message-de .rmd-app-intro p{font-size:18px;line-height:1.8;color:var(--sub);margin:20px 0}
+.reader-repayment-message-de .rmd-app-intro .repayment-de-feature-grid{grid-template-columns:1fr}
+.reader-repayment-message-de .rmd-real-screen{margin:0;padding:0}
+.reader-repayment-message-de .rmd-real-screen img{width:100%;height:auto;border-radius:26px;border:1px solid #e3ebe6;display:block;box-shadow:0 15px 30px #123d320a}
+.reader-repayment-message-de .rmd-real-screen figcaption{font-size:13px;line-height:1.6;color:var(--sub);margin-top:15px}
+.reader-repayment-message-de .repayment-de-handoff{padding:30px;background:#eff8f3;border-radius:26px;margin-top:30px}
+.reader-repayment-message-de .repayment-de-store:not([hidden]){display:inline-block;width:154px;max-width:100%;margin-top:17px;line-height:0}
+.reader-repayment-message-de .repayment-de-store img{width:100%;height:auto}
+.reader-repayment-message-de .iphone-handoff{background:#fff;border:1px solid var(--line);border-radius:23px;padding:23px;box-shadow:none;margin-top:25px}
+.reader-repayment-message-de .iphone-handoff__visible-layout{display:flex;gap:25px;align-items:center}
+.reader-repayment-message-de .iphone-handoff__visible-copy{flex:1;min-width:0}
+.reader-repayment-message-de .iphone-handoff[data-iphone-handoff-mode="visible"] .iphone-handoff__qr{width:200px;height:200px;flex:none}
+.reader-repayment-message-de .repayment-de-record{background:#f1f9f5;border:1px solid var(--line);padding:28px;border-radius:26px;margin:28px 0;container:rmd-card / inline-size}
+.reader-repayment-message-de .repayment-de-record pre{white-space:pre-wrap;overflow-wrap:anywhere;font:500 17px/1.8 DM,system-ui,sans-serif;color:var(--hot);margin:0}
+.reader-repayment-message-de .repayment-de-faq details{padding:23px 0;border-bottom:1px solid var(--line)}
+.reader-repayment-message-de .repayment-de-faq summary{font:740 22px/1.4 var(--display);letter-spacing:-.025em;min-height:44px;text-wrap:balance;hyphens:manual;-webkit-hyphens:manual}
+.reader-repayment-message-de .repayment-de-faq p{font-size:17px;line-height:1.8;color:var(--sub);margin-top:22px}
+.reader-repayment-message-de .repayment-de-related{text-decoration:none}
+.reader-repayment-message-de .repayment-de-related h3{color:var(--green)}
+.reader-repayment-message-de .repayment-de-byline{font-size:14px;line-height:1.7;color:var(--sub);border-top:1px solid var(--line);padding-top:26px;margin-top:40px}
+@keyframes rmd-confirm{from{background:#d7f0e2;border-color:#7ebc98}to{background:#f4faf7;border-color:#c8e4d4}}
+@keyframes rmd-question{from{background-color:transparent}to{background-color:#e1f4e9}}
+@media(prefers-reduced-motion:no-preference){.reader-ready.reader-repayment-message-de .rmd-date-question{animation:rmd-question 600ms ease-out both}.reader-ready.reader-repayment-message-de .rmd-date-question.motion-paused{animation-play-state:paused}}
+@container rmd-opening (max-width:58em){.reader-repayment-message-de :is(.repayment-de-hero-copy,.repayment-de-visual){grid-column:1/-1}.reader-repayment-message-de .repayment-de-visual{max-width:680px}}
+@container rmd-opening (max-width:16em){.reader-repayment-message-de h1{hyphens:auto;-webkit-hyphens:auto;overflow-wrap:anywhere}}
+@container rmd-card (min-width:38em){.reader-repayment-message-de .rmd-copy-action{grid-template-columns:max-content minmax(0,1fr);grid-template-areas:"button feedback";align-items:start}}
+@container rmd-card (max-width:14em){.reader-repayment-message-de .repayment-de-card h3{hyphens:auto;-webkit-hyphens:auto;overflow-wrap:anywhere}}
+@container rmd-main (max-width:17em){body.reader-repayment-message-de #main :is(h2,h3,summary){hyphens:auto;-webkit-hyphens:auto;overflow-wrap:anywhere}}
+@container rmd-section (max-width:12em){.reader-repayment-message-de .rmd-balance-trail{grid-template-columns:1fr}.reader-repayment-message-de .rmd-balance-trail>div{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px}.reader-repayment-message-de .rmd-balance-trail strong{grid-column:2;grid-row:1/3}.reader-repayment-message-de .rmd-balance-trail small{grid-column:1}}
+@container rmd-table (max-width:38em){
+body.reader-page.article.reader-repayment-message-de .copy .repayment-de-table-wrap table{display:block;width:100%;min-width:0}
+.reader-repayment-message-de .repayment-de-table-wrap caption{display:block;padding:0 0 20px}
+.reader-repayment-message-de .repayment-de-table-wrap thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.reader-repayment-message-de .repayment-de-table-wrap thead tr{display:flex;width:max-content;max-width:none}
+.reader-repayment-message-de .repayment-de-table-wrap thead th{flex:none;width:auto;max-width:none;padding:0;white-space:nowrap;border:0}
+.reader-repayment-message-de .repayment-de-table-wrap tbody{display:grid;gap:18px}
+.reader-repayment-message-de .repayment-de-table-wrap tbody tr{display:block;padding:8px 22px;border:1px solid var(--line);border-radius:24px;background:#f5fbf7}
+.reader-repayment-message-de .repayment-de-table-wrap tbody td{display:block;width:100%;max-width:100%;padding:17px 0;border:0;border-bottom:1px solid var(--line)}
+.reader-repayment-message-de .repayment-de-table-wrap tbody td:last-child{border:0;color:var(--green);font-weight:750}
+.reader-repayment-message-de .repayment-de-table-wrap tbody td:before{content:attr(data-label) / "";display:block;font:700 .88em/1.5 var(--display);color:var(--sub);margin-bottom:8px}
+}
+@media(max-width:1100px){.reader-repayment-message-de .rmd-message-layout{grid-template-columns:minmax(0,1fr) minmax(190px,240px);gap:25px 5%}.reader-repayment-message-de :is(.repayment-de-check-grid,.repayment-de-feature-grid){grid-template-columns:1fr 1fr}}
+@media(max-width:960px){.reader-repayment-message-de .rmd-message-layout{display:block}.reader-repayment-message-de .repayment-de-situations{border-block:1px solid var(--line);padding:10px 0;margin-bottom:22px}.reader-repayment-message-de .rmd-message-intro{margin-bottom:25px}.reader-repayment-message-de .repayment-de-situations ul{display:grid;grid-template-columns:1fr 1fr;gap:0 23px}.reader-repayment-message-de .repayment-de-situations a{padding:12px 0;border-bottom:1px solid var(--line);border-left:0}.reader-repayment-message-de .rmd-app-intro{grid-template-columns:minmax(0,1fr) 230px}}
+@media(max-width:760px){
+.reader-repayment-message-de .repayment-de-hero{display:block;padding-top:30px;padding-bottom:32px;border-radius:0 0 32px 32px}
+.reader-repayment-message-de h1{font-size:clamp(35px,9.5vw,43px)}
+.reader-repayment-message-de .repayment-de-hero-copy>p:not(.repayment-de-eyebrow){font-size:17px;line-height:1.65}
+.reader-repayment-message-de .repayment-de-hero-copy>p:nth-of-type(3){font-size:14px}
+.reader-repayment-message-de .repayment-de-visual{margin-top:30px;padding:26px}
+.reader-repayment-message-de .repayment-de-visual blockquote{font-size:23px}
+.reader-repayment-message-de .rmd-reading{padding-top:30px}
+.reader-repayment-message-de .repayment-de-section{margin-bottom:52px}
+.reader-repayment-message-de .repayment-de-section>h2{font-size:30px}
+body.reader-page.article.reader-repayment-message-de .copy .template-card{padding:23px 22px}
+.reader-repayment-message-de .repayment-de-card h3{font-size:24px}
+body.reader-page.article.reader-repayment-message-de .copy .template-card blockquote{font-size:19px;padding:22px}
+.reader-repayment-message-de :is(.repayment-de-check-grid,.repayment-de-feature-grid){grid-template-columns:1fr}
+.reader-repayment-message-de .repayment-de-situations ul{grid-template-columns:1fr}
+.reader-repayment-message-de .rmd-app-intro{grid-template-columns:1fr}
+.reader-repayment-message-de .rmd-real-screen{width:min(100%,270px);margin-top:15px}
+.reader-repayment-message-de .repayment-de-handoff{padding:24px}
+.reader-repayment-message-de .iphone-handoff__visible-layout{flex-direction:column;align-items:start}
+.reader-repayment-message-de .repayment-de-record{padding:23px}
+}
+@media(prefers-reduced-motion:reduce),print{.reader-repayment-message-de .rmd-balance-trail>div,.reader-repayment-message-de .rmd-date-question{animation:none}}
+@media(scripting:none){.reader-repayment-message-de .rmd-balance-trail>div,.reader-repayment-message-de .rmd-date-question{animation:none}}
+/* Keep a real German syllable on either side of a discretionary break. */
+.reader-repayment-message-de :is(h1,h2,h3,summary,button){hyphenate-limit-chars:6 2 3;-webkit-hyphenate-limit-before:2;-webkit-hyphenate-limit-after:3}
+/* The paired badge may retain focus until QR decoding completes. Reserve its
+   exact official ratio inside the QR panel when the controller hides it. */
+.reader-repayment-message-de .repayment-de-handoff:has(>.iphone-handoff:not([hidden])){--rmd-badge-space:calc(154px * 40 / 119.66407 + 17px);display:flex;flex-direction:column}
+.reader-repayment-message-de .repayment-de-handoff:has(>.iphone-handoff:not([hidden]))>.repayment-de-store:not([hidden]){display:block;inline-size:154px;max-inline-size:100%;margin-block:17px 0;flex:none}
+.reader-repayment-message-de .repayment-de-handoff:has(>.iphone-handoff:not([hidden]))>.iphone-handoff .iphone-handoff__visible-layout{min-block-size:200px}
+.reader-repayment-message-de .repayment-de-handoff:has(>.repayment-de-store[hidden])>.iphone-handoff:not([hidden]){padding-block:calc(23px + var(--rmd-badge-space) / 2)}
+/* Two original label lines need their real padding at enlarged text. */
+@container rmd-card (max-width:9em){body.reader-page.article.reader-repayment-message-de .copy .copy-button{min-height:calc(2.8em + 22px)}}
+/* Reserve the longest original reply without stretching the live node itself;
+   visibility corrections should follow the actual reply, not empty space. */
+body.reader-page.article.reader-repayment-message-de .copy p.repayment-de-copy-status,.reader-repayment-message-de .rmd-feedback-measure{align-self:start}
