@@ -15,98 +15,13 @@
   <meta name="application-name" content="Loan Tracker" />
   
   <title>Redeem your code · Loan Tracker: You Owe Me</title>
-  <style>
-    body {
-      font-family: -apple-system, system-ui, sans-serif;
-      margin: 24px;
-      line-height: 1.4;
-      color: #111;
-    }
-    .box { max-width: 560px; margin: 0 auto; }
-
-    /* Title row with icon */
-    .titleRow {
-      display: flex;
-      align-items: baseline; /* keeps icon aligned with title text baseline */
-      gap: 10px;
-      margin-bottom: 6px;
-    }
-    .appIcon {
-      width: 28px;          /* tune if you want slightly bigger/smaller */
-      height: 28px;
-      border-radius: 6px;   /* nice iOS-ish rounding */
-      flex: 0 0 auto;
-      transform: translateY(2px); /* tiny tweak so it visually sits with baseline */
-    }
-
-    h1 { margin: 0; }
-    .subtitle { color: #444; margin-bottom: 20px; }
-
-    .step {
-      margin-top: 18px;
-      padding: 14px 16px;
-      border-radius: 12px;
-      border: 1px solid #e5e5e5;
-      background: #fafafa;
-    }
-
-    .step b {
-      display: block;
-      margin-bottom: 6px;
-    }
-
-    .row {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin-top: 10px;
-    }
-
-    a.btn, button {
-      padding: 12px 16px;
-      border-radius: 10px;
-      font-weight: 700;
-      border: none;
-      cursor: pointer;
-      text-decoration: none;
-      text-align: center;
-    }
-
-    .primary {
-      background: #111;
-      color: #fff;
-    }
-
-    .secondary {
-      background: #eee;
-      color: #111;
-    }
-
-    .code {
-      font-size: 20px;
-      font-weight: 700;
-      padding: 12px 14px;
-      border: 1px solid #ddd;
-      border-radius: 10px;
-      background: #fff;
-      word-break: break-all;
-      margin-top: 6px;
-    }
-
-    .hint {
-      margin-top: 8px;
-      color: #444;
-    }
-
-    .small {
-      margin-top: 14px;
-      font-size: 13px;
-      color: #666;
-    }
-  </style>
+  <link rel="preload" href="/assets/home/manrope.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/assets/home/dm-sans.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/styles/reader.css" />
+  <link rel="stylesheet" href="/styles/reader-redeem.css" />
 </head>
-<body>
-  <div class="box">
+<body class="reader-page redeem-page">
+  <div class="box"><div class="redeem-decoration" aria-hidden="true"><div class="redeem-arc"></div><img src="/assets/home/objects/ticket.webp" width="96" height="96" alt="" /></div>
 
     <div class="titleRow">
       <img class="appIcon" src="/images/shared/brand/icon_3_0.png" alt="App icon" />
@@ -117,6 +32,8 @@
       Track personal debts, shared expenses, and repayments — without awkwardness.
     </div>
 
+    <noscript class="redeem-nojs">Enable JavaScript to read the code in this link and use the redeem actions.</noscript>
+    <div class="redeem-steps">
     <!-- STEP 1 -->
     <div class="step">
       <b>Step 1 — Install the app</b>
@@ -150,18 +67,19 @@
       </div>
     </div>
 
+    </div>
     <!-- STEP 3 -->
-    <div class="step">
+    <div class="step redeem-manual">
       <b>Optional — Redeem manually</b>
       <div class="hint">
         If opening the app didn’t show the Redeem screen:
       </div>
 
-      <div class="code" id="code">—</div>
+      <div class="redeem-code-strip"><div class="code" id="code">—</div>
 
       <div class="row">
         <button id="copyBtn" class="secondary">Copy code</button>
-      </div>
+      </div></div>
 
       <div class="small">
         Open the app → Settings → Redeem code → paste the code above.

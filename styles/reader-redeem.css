@@ -1,0 +1,52 @@
+/* Activation helper. Query parsing, encoding, clipboard and deep-link behavior
+   remain in the original inline script, including its original line endings. */
+.redeem-page{background:#fff}
+.redeem-page .box{position:relative;isolation:isolate;max-width:980px;margin:59px auto 55px;padding-inline:35px}
+.titleRow{position:relative;display:flex;align-items:center;gap:14px;padding-right:95px;z-index:1}
+.redeem-page .appIcon{width:43px;height:43px;border-radius:23%;flex:none}
+.redeem-page h1{font-size:27px;line-height:1.24;letter-spacing:-.045em;font-weight:770;margin:0}
+.subtitle{position:relative;z-index:1;max-width:660px;padding-right:40px;font-size:18px;line-height:1.55;color:var(--sub);margin-top:19px;margin-bottom:35px}
+.redeem-decoration{position:absolute;right:39px;top:-21px;width:150px;height:150px;pointer-events:none;z-index:-1}
+.redeem-arc{position:absolute;inset:-15px 8px -5px;border:17px solid #e7f7ee;border-left-color:#f5fbf7;border-bottom-color:transparent;border-radius:50%;transform:rotate(-28deg)}
+.redeem-decoration img{position:absolute;width:75px;height:75px;right:14px;top:30px;object-fit:contain;transform:rotate(14deg);filter:drop-shadow(0 7px 8px #103e3210);animation:redeem-arrive .44s ease-out both}
+@keyframes redeem-arrive{from{translate:0 6px}to{translate:0 0}}
+.redeem-steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;position:relative}
+.redeem-steps:before{content:"";position:absolute;top:38px;left:calc(50% - 7px);width:12px;height:1px;background:#80b299;z-index:1}
+.redeem-steps:after{content:"";position:absolute;top:35px;left:calc(50% + 1px);width:6px;height:6px;border-top:1px solid #80b299;border-right:1px solid #80b299;transform:rotate(45deg);z-index:1}
+.redeem-page .step{border:1px solid #dae8df;border-radius:24px;background:#fbfdfb;padding:28px 27px 26px;min-width:0}
+.redeem-steps .step:nth-child(2){background:#f0faf4}
+.redeem-page .step>b{display:block;font-family:var(--display);font-size:21px;line-height:1.3;letter-spacing:-.035em;font-weight:755;color:var(--ink);margin-bottom:15px}
+.redeem-page .hint{font-size:16px;line-height:1.6;color:var(--sub)}
+.redeem-page .row{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:21px}
+.redeem-page a.btn,.redeem-page #copyBtn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 22px;border-radius:99px;font-size:15px;line-height:1.4;font-weight:720;text-align:center;text-decoration:none;max-width:100%}
+.redeem-page .primary{background:var(--hot);color:#fff}
+.redeem-page .primary:hover{background:#1b5945;transform:translateY(-2px)}
+.redeem-page #openBtn{border:1px solid #78a78d;background:#fff;color:var(--green)}
+.redeem-page #openBtn:hover{background:#e0f2e7}
+.redeem-page:has(#copyBtn:disabled) #openBtn,.redeem-page:has(#copyBtn:disabled) #copyBtn{opacity:1!important;background:#e8eee9;color:#4d5d53;border-color:#b9c9be;box-shadow:none;transform:none;transition:none;cursor:default}
+.redeem-page:has(#copyBtn:disabled) #openBtn{text-wrap:balance}
+.redeem-page .row+.hint{margin-top:19px;font-size:15px}
+.redeem-page .redeem-manual{margin-top:24px;background:#fff;border:0;border-top:1px solid var(--line);border-radius:0;padding:29px 0 0}
+.redeem-manual>.hint{font-size:16px}
+.redeem-code-strip{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;margin-top:20px;border:1px solid #bdd9c9;border-radius:15px;background:#eff8f2;overflow:hidden}
+.redeem-page .code{font:640 20px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.025em;padding:17px 23px;overflow-wrap:anywhere;word-break:break-word;color:var(--hot);min-height:68px;align-content:center}
+.redeem-code-strip>.row{margin:0;padding:12px 17px;min-height:68px;border-left:1px dashed #9dc5ad}
+.redeem-page #copyBtn{background:var(--hot);color:#fff;min-height:44px;padding:10px 19px;font-size:14px;white-space:nowrap}
+.redeem-page #copyBtn:hover:not(:disabled){background:#1b5945}
+.redeem-page #copyBtn:disabled{transform:none}
+.redeem-page .small{margin-top:18px;font-size:15px;line-height:1.6;color:var(--sub)}
+.redeem-nojs{display:block;font-size:16px;line-height:1.6;padding:18px 20px;border-left:3px solid #91c4a7;background:#f2faf5;margin-bottom:25px;color:var(--sub)}
+@media(scripting:none){.redeem-page #openBtn,.redeem-page #copyBtn{display:none}.redeem-code-strip>.row{display:none}.redeem-code-strip{grid-template-columns:1fr}}
+@media(max-width:700px){
+ .redeem-page .box{margin:28px auto 35px;padding-inline:5.5vw}
+ .titleRow{gap:11px;padding-right:58px}.redeem-page .appIcon{width:35px;height:35px}.redeem-page h1{font-size:22px;line-height:1.22;max-width:250px}
+ .subtitle{font-size:16px;line-height:1.55;padding:0;max-width:500px;margin-top:17px;margin-bottom:25px}
+ .redeem-decoration{right:5.5vw;top:-9px;width:75px;height:90px}.redeem-arc{inset:0 7px 0 -15px;border-width:11px}.redeem-decoration img{width:48px;height:48px;right:1px;top:21px}
+ .redeem-steps{grid-template-columns:1fr;gap:15px}.redeem-steps:before,.redeem-steps:after{display:none}
+ .redeem-page .step{padding:23px 22px;border-radius:21px}.redeem-page .step>b{font-size:20px;margin-bottom:12px}.redeem-page .hint{font-size:15px;line-height:1.55}.redeem-page .row{margin-top:17px}.redeem-page a.btn{font-size:14px;padding:11px 20px;min-height:46px}.redeem-page .row+.hint{font-size:14px;line-height:1.55;margin-top:16px}
+ .redeem-page .redeem-manual{padding:25px 0 0;margin-top:25px;border-radius:0}.redeem-manual>.hint{font-size:15px}.redeem-code-strip{margin-top:18px;border-radius:14px}
+ .redeem-page .code{font-size:17px;line-height:1.55;padding:16px 17px;letter-spacing:.015em;min-height:66px}.redeem-code-strip>.row{padding:12px 12px;min-height:66px}.redeem-page #copyBtn{font-size:13px;padding:10px 15px;min-height:42px}.redeem-page .small{font-size:14px;margin-top:16px}
+ .redeem-nojs{font-size:15px;padding:16px 18px;margin-bottom:23px}
+}
+@media(max-width:370px){.titleRow{padding-right:48px}.redeem-page h1{font-size:20px}.redeem-page .appIcon{width:32px;height:32px}.redeem-page .step{padding:21px 19px}.redeem-page .code{font-size:16px;padding-inline:14px}.redeem-code-strip>.row{padding-inline:10px}.redeem-page #copyBtn{padding-inline:12px}}
+@media(prefers-reduced-motion:reduce){.redeem-page .redeem-decoration img{animation:none}.redeem-page *{scroll-behavior:auto}}
