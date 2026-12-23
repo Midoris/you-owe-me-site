@@ -1,6 +1,10 @@
 (function () {
   "use strict";
 
+  var copyRequest = 0;
+  var activeCopyPanel = null;
+  var latestForButton = new WeakMap();
+
   function textFor(button) {
     var target = document.getElementById(button.getAttribute("data-copy-target"));
     return target ? target.textContent.trim() : "";
@@ -29,15 +33,21 @@
     }
   }
 
-  function copy(text, button) {
-    if (navigator.clipboard && window.isSecureContext) {
-      return navigator.clipboard.writeText(text).catch(function () {
-        if (fallbackCopy(button)) return undefined;
-        return Promise.reject();
-      });
+  function copy(text, button, isCurrent) {
+    try {
+      var clipboard = navigator.clipboard;
+      if (clipboard && window.isSecureContext) {
+        return Promise.resolve(clipboard.writeText(text)).catch(function () {
+          if (!isCurrent()) return Promise.reject();
+          if (fallbackCopy(button)) return undefined;
+          return Promise.reject();
+        });
+      }
+    } catch (error) {
+      // Synchronous Clipboard denial uses the same original local fallback.
     }
 
-    return fallbackCopy(button) ? Promise.resolve() : Promise.reject();
+    return isCurrent() && fallbackCopy(button) ? Promise.resolve() : Promise.reject();
   }
 
   function setCopyState(button, message, copied) {
@@ -53,12 +63,24 @@
         var text = textFor(button);
         if (!text || button.disabled) return;
 
-        copy(text, button).then(function () {
+        var request = ++copyRequest;
+        var panel = button.closest('[role="tabpanel"]');
+        activeCopyPanel = panel;
+        latestForButton.set(button, request);
+        setCopyState(button, "", false);
+        function isCurrent() {
+          return request === copyRequest && (!panel || !panel.hidden);
+        }
+
+        copy(text, button, isCurrent).then(function () {
+          if (!isCurrent()) return;
           setCopyState(button, "Copied", true);
           window.setTimeout(function () {
+            if (latestForButton.get(button) !== request) return;
             setCopyState(button, "", false);
           }, 1800);
         }).catch(function () {
+          if (!isCurrent()) return;
           selectTarget(button);
           setCopyState(button, "Couldn’t copy. Select the message and copy it manually.", false);
         });
@@ -78,6 +100,10 @@
     if (tabs.length !== panels.length || panels.some(function (panel) { return !panel; })) return;
 
     function selectTab(index, moveFocus) {
+      if (activeCopyPanel && panels[index] !== activeCopyPanel) {
+        copyRequest += 1;
+        activeCopyPanel = null;
+      }
       tabs.forEach(function (tab, tabIndex) {
         var selected = tabIndex === index;
         tab.setAttribute("aria-selected", selected ? "true" : "false");

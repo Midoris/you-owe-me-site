@@ -1,0 +1,165 @@
+/* Approved reader palette and typography; original proposal terms and copy controller remain intact. */
+body.reader-page.reader-plan-conversation article.post.featured{padding:0!important;margin:0!important;width:100%!important}
+.reader-plan-conversation .pc-opening{display:grid;grid-template-columns:1.05fr 1fr;gap:7%;align-items:center;padding-block:48px 65px}
+.reader-plan-conversation .pc-opening h1{font-size:clamp(42px,4.15vw,60px)}
+.reader-plan-conversation .pc-opening h1 em{display:inline}
+.reader-plan-conversation .rp-eyebrow{font-size:14px;font-weight:740;color:var(--green);margin-bottom:17px}
+.reader-plan-conversation .pc-title>.rp-copy-actions{margin-top:25px}
+.reader-plan-conversation .pc-opening .lt-ctaRow{display:flex;flex-wrap:wrap;gap:12px 22px;align-items:center;margin-top:5px}
+.reader-plan-conversation .pc-opening .lt-primaryCta{color:#287258;font-size:16px;font-weight:700;min-height:44px;display:inline-flex;align-items:center}
+.reader-plan-conversation :is(.pc-opening,.copy) .copy-button,.reader-plan-conversation .copy .lt-primaryCta{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:12px 21px;background:#103e32;color:white;border:1px solid #103e32;border-radius:99px;line-height:1.4;font:710 15px/1.4 DM,sans-serif;text-decoration:none;white-space:normal}
+.reader-plan-conversation :is(.pc-opening,.copy) .copy-button:hover,.reader-plan-conversation .copy .lt-primaryCta:hover{background:#1b5945;color:white}
+.reader-plan-conversation .rp-copy-actions{display:grid;grid-template-columns:1fr;justify-items:start;gap:8px;margin-top:20px}
+.reader-plan-conversation .rp-copy-status{display:block;min-height:3.2em;font-size:14px;line-height:1.6;color:#103e32;overflow-wrap:anywhere;max-width:100%;scroll-margin-block:16px}
+.reader-plan-conversation .pc-opening .rp-hero-message{position:relative;margin:30px 0 0;padding:32px;background:#fff;border:1px solid #ffffffef;border-radius:28px 28px 28px 7px;box-shadow:0 20px 45px #123e3210}
+.reader-plan-conversation .rp-card-label{font-size:14px;font-weight:730;line-height:1.5;color:#287258}
+.reader-plan-conversation .pc-opening .rp-card-label{padding-right:25px;margin-bottom:18px}
+.reader-plan-conversation .pc-opening blockquote{padding:0;margin:0;border:0;font:570 24px/1.48 DM,sans-serif;letter-spacing:-.03em;color:#103e32;animation:pc-question-in .65s ease-out both}
+.reader-plan-conversation .pc-symbol{position:absolute;right:-8px;top:-68px;width:92px;height:92px;object-fit:contain;transform:rotate(8deg);filter:drop-shadow(0 8px 10px #123e3212)}
+.reader-plan-conversation .rp-hero-message.motion-paused blockquote{animation-play-state:paused}
+@keyframes pc-question-in{from{transform:translateY(7px)}to{transform:translateY(0)}}
+body.reader-page.reader-plan-conversation .pc-reading{display:block;max-width:1100px;margin-inline:auto;width:calc(100% - 2 * var(--side));padding-block:55px 90px}
+.reader-plan-conversation .copy{width:100%}
+.reader-plan-conversation .copy>p,.reader-plan-conversation .copy>.lt-toolsSection>p{max-width:800px}
+.reader-plan-conversation .copy>.lt-heroBody{font-size:23px;line-height:1.55;color:var(--ink)}
+.reader-plan-conversation .copy :is(.rp-scope-line,.rp-trust-line){font-size:15px;color:var(--sub);line-height:1.6}
+.reader-plan-conversation .copy .lt-toolsSection{margin-block:70px;scroll-margin-block:24px}
+.reader-plan-conversation .copy aside{order:0}
+.reader-plan-conversation :is(h2,h3,[id]){scroll-margin-block:24px}
+.reader-plan-conversation .rp-on-page-nav{padding:25px 0;border-block:1px solid var(--line);margin-block:35px 55px;font-size:15px}
+.reader-plan-conversation .rp-on-page-nav>p{font:750 18px/1.4 Man,sans-serif;margin:0 0 14px;color:var(--ink)}
+.reader-plan-conversation .rp-on-page-nav>div{display:flex;flex-wrap:wrap;gap:10px 25px}
+.reader-plan-conversation .copy .rp-table-wrap{margin-block:30px;border:1px solid var(--line);border-radius:24px;overflow-x:auto;max-width:100%}
+body.reader-page.reader-plan-conversation .copy :is(.rp-decision-table,.rp-comparison-table){width:100%;min-width:0;margin:0;border-collapse:collapse;table-layout:fixed;font-size:17px;line-height:1.55}
+.reader-plan-conversation .copy :is(.rp-decision-table,.rp-comparison-table) :is(th,td){padding:20px;border-bottom:1px solid var(--line);vertical-align:top;overflow-wrap:anywhere}
+.reader-plan-conversation .copy :is(.rp-decision-table,.rp-comparison-table) thead{background:#e8f7ef;color:#103e32}
+.reader-plan-conversation .copy :is(.rp-decision-table,.rp-comparison-table) tbody tr:last-child td{border-bottom:0}
+.reader-plan-conversation .copy :is(.rp-callout,.rp-checklist-card,.rp-formula-card){padding:26px 30px;background:#f0faf5;border:1px solid var(--line);border-radius:24px;margin-block:30px}
+.reader-plan-conversation .copy :is(.rp-callout,.rp-checklist-card,.rp-formula-card) h3{margin-top:0}
+.reader-plan-conversation .copy .rp-numbered-checklist{padding-left:23px;margin-bottom:0}
+.reader-plan-conversation .rp-numbered-checklist strong,.reader-plan-conversation .rp-numbered-checklist span{display:block}
+.reader-plan-conversation .rp-numbered-checklist span{font-size:17px;margin-top:6px}
+.reader-plan-conversation .copy :is(.rp-copy-card,.rp-approach-card,.rp-script-card){border-top:1px solid var(--line);padding-block:25px;margin-block:25px}
+.reader-plan-conversation .copy :is(.rp-copy-card,.rp-approach-card,.rp-script-card) h3{margin-top:10px}
+.reader-plan-conversation .copy blockquote{padding:24px;margin:22px 0 16px;background:#e8f7ef;border-radius:23px 23px 23px 5px;font-size:19px;color:#103e32;font-weight:540;font-style:normal;line-height:1.6;overflow-wrap:anywhere;user-select:text}
+.reader-plan-conversation .copy .rp-use-label{font-size:12px;font-weight:750;color:#287258;margin:17px 0 8px;text-transform:uppercase;letter-spacing:.07em}
+.reader-plan-conversation .copy :is(.rp-approach-card,.rp-script-card)>p:not(.rp-card-label):not(.rp-use-label){font-size:17px}
+.reader-plan-conversation .rp-contextual-cta{padding-top:25px;border-top:1px solid var(--line);margin-top:30px;max-width:800px}
+.reader-plan-conversation .rp-contextual-cta>p{font-size:16px;line-height:1.6;color:var(--sub);margin-top:14px}
+.reader-plan-conversation .pc-step-intro{display:grid;grid-template-columns:1fr .85fr;gap:30px;align-items:center;margin-block:25px 35px}
+.reader-plan-conversation .rp-hero-visual img{width:100%;border-radius:25px}
+.reader-plan-conversation .copy .rp-step-grid{list-style:none;counter-reset:conversation;padding:0;margin-block:30px}
+.reader-plan-conversation .copy .rp-step-grid>li{position:relative;margin:0;padding:30px 0 30px 57px;border-top:1px solid var(--line)}
+.reader-plan-conversation .rp-step-number{position:absolute;left:0;top:32px;width:34px;height:34px;display:grid;place-items:center;border-radius:50%;background:#e1f4e9;color:#287258;font-size:16px;font-weight:760}
+.reader-plan-conversation .copy .rp-step-grid h3{margin-top:0}
+.reader-plan-conversation .copy .rp-step-grid blockquote{font-size:18px}
+.reader-plan-conversation .copy .rp-avoid{padding-left:17px;border-left:2px solid #b8cdbf;font-size:16px;color:var(--sub)}
+.reader-plan-conversation .rp-avoid strong{display:block;font-size:12px;color:var(--sub);margin-bottom:8px;text-transform:uppercase;letter-spacing:.06em}
+.reader-plan-conversation .copy .rp-formula-card h3{font-size:26px;line-height:1.4;margin-top:12px}
+.reader-plan-conversation .rp-state-workflow{margin-block:32px;padding:30px;border:1px solid #cbe3d5;border-radius:28px;background:radial-gradient(ellipse at top left,#e0f6e9,transparent 55%),#f4fbf7}
+.reader-plan-conversation .rp-state-workflow__header h3{margin-top:0}
+.reader-plan-conversation .rp-state-workflow__header p{font-size:16px;color:var(--sub);margin-block:14px 25px}
+.reader-plan-conversation .rp-state-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:28px}
+.reader-plan-conversation .rp-state-tabs button{min-height:48px;border:1px solid #bad6c7;border-radius:99px;background:#fff;font-size:15px;line-height:1.4;padding:10px 12px;color:#103e32}
+.reader-plan-conversation .rp-state-tabs button[aria-selected=true]{color:white;background:#103e32;border-color:#103e32}
+.reader-plan-conversation .rp-state-tabs button:hover{border-color:#287258;background:#e0f4e8;color:#103e32}
+.reader-plan-conversation .rp-state-tabs button[aria-selected=true]:hover{background:#1b5945;color:white}
+.reader-plan-conversation .rp-state-panel{padding:26px;border:1px solid var(--line);border-radius:24px;background:#fff;margin-top:20px;scroll-margin-block:20px}
+body.reader-page.reader-plan-conversation .rp-state-panel[hidden]{display:none!important}
+.reader-plan-conversation .rp-state-panel h4{font-size:25px;line-height:1.35;margin:12px 0 18px}
+.reader-plan-conversation .rp-state-panel>p:not(.rp-card-label){font-size:17px}
+.reader-plan-conversation .rp-state-panel dl{display:grid;grid-template-columns:1fr 1fr;gap:20px 26px;margin-block:26px}
+.reader-plan-conversation .rp-state-panel dl>div{border-top:1px solid var(--line);padding-top:14px}
+.reader-plan-conversation .rp-state-panel dt{font-size:13px;font-weight:720;color:#287258;line-height:1.5}
+.reader-plan-conversation .rp-state-panel dd{font-size:18px;line-height:1.5;margin:7px 0 0;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.reader-plan-conversation .copy .rp-plan-summary pre{white-space:pre-wrap;overflow-wrap:anywhere;word-break:normal;background:#f0faf5;border:1px solid var(--line);padding:24px;border-radius:24px;font:480 17px/1.7 DM,sans-serif;margin-block:25px;user-select:text}
+.reader-plan-conversation .rp-why-grid>div{display:grid;grid-template-columns:1fr 1fr;gap:30px;margin-block:30px}
+.reader-plan-conversation .rp-why-grid article{padding-top:18px;border-top:1px solid var(--line)}
+.reader-plan-conversation .rp-why-grid h4{font-size:21px;line-height:1.4;margin-bottom:14px}
+.reader-plan-conversation .rp-why-grid p{font-size:17px}
+.reader-plan-conversation .copy .rp-agreement-checklist{list-style:none;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:0 30px;margin-block:28px}
+.reader-plan-conversation .copy .rp-agreement-checklist li{padding:17px 0 17px 29px;border-top:1px solid var(--line);position:relative;margin:0;font-size:17px}
+.reader-plan-conversation .rp-agreement-checklist li:before{content:"";position:absolute;width:8px;height:13px;border-right:2px solid #287258;border-bottom:2px solid #287258;transform:rotate(40deg);left:5px;top:20px}
+.reader-plan-conversation .rp-scenario-grid{display:grid;grid-template-columns:1fr 1fr;gap:30px;margin-block:30px}
+.reader-plan-conversation .rp-scenario-grid article{border-top:1px solid var(--line);padding-top:20px}
+.reader-plan-conversation .rp-scenario-grid article h3{margin-top:0}
+.reader-plan-conversation .rp-scenario-grid p{font-size:17px}
+.reader-plan-conversation .rp-product-module{display:grid;grid-template-columns:1.3fr .65fr;gap:45px;align-items:center;margin-block:45px;padding:30px;background:#f0faf5;border:1px solid var(--line);border-radius:30px}
+.reader-plan-conversation .rp-product-module h3{margin-top:12px}.reader-plan-conversation .rp-product-module p{font-size:17px}
+.reader-plan-conversation .copy .rp-feature-chips{display:flex;gap:8px;flex-wrap:wrap;list-style:none;padding:0;margin-block:23px}
+.reader-plan-conversation .copy .rp-feature-chips li{border:1px solid #bad7c6;border-radius:99px;padding:7px 11px;font-size:12px;line-height:1.4;margin:0;color:#287258}
+.reader-plan-conversation .rp-product-module figure{max-width:265px;width:100%;justify-self:center}
+.reader-plan-conversation .rp-product-module figure img{width:100%;border-radius:30px;box-shadow:0 15px 35px #123e3214}
+.reader-plan-conversation .copy .lt-ctaRow{display:flex;flex-wrap:wrap;align-items:center;gap:16px;margin-block:22px}
+.reader-plan-conversation .copy .lt-appStoreBtn{flex:none;align-self:center}
+.reader-plan-conversation .copy .lt-appStoreBtn img{width:154px}
+.reader-plan-conversation .faq-list{margin-top:30px}
+.reader-plan-conversation .faq-list details{padding:23px 0;border-top:1px solid var(--line)}
+.reader-plan-conversation .faq-list summary{min-height:44px}
+.reader-plan-conversation .copy .faq-list summary h3{font:700 20px/1.4 DM,sans-serif;letter-spacing:-.025em;margin:0}
+.reader-plan-conversation .faq-list details>p{margin-top:18px;font-size:17px}
+@media(max-width:1000px){.reader-plan-conversation .pc-opening{gap:5%;grid-template-columns:1fr 1fr}.reader-plan-conversation .pc-opening h1{font-size:44px}.reader-plan-conversation .pc-opening blockquote{font-size:21px}.reader-plan-conversation .pc-opening .rp-hero-message{padding:25px}.reader-plan-conversation .pc-symbol{width:76px;height:76px;top:-52px;right:0}.reader-plan-conversation .rp-product-module{grid-template-columns:1fr .6fr;gap:25px;padding:25px}}
+@media(max-width:700px){
+.reader-plan-conversation .pc-opening{display:flex;flex-direction:column;align-items:stretch;gap:35px;padding-block:26px 40px}
+.reader-plan-conversation .pc-opening h1{font-size:clamp(37px,10vw,44px)}
+.reader-plan-conversation .pc-opening .rp-eyebrow{font-size:12px;margin-bottom:14px}
+.reader-plan-conversation .pc-title>.rp-copy-actions{margin-top:21px}
+.reader-plan-conversation .pc-opening .rp-hero-message{margin:20px 0 0;padding:25px}
+.reader-plan-conversation .pc-opening blockquote{font-size:20px;line-height:1.5}
+.reader-plan-conversation .pc-symbol{width:70px;height:70px;top:-48px;right:0}
+.reader-plan-conversation .pc-opening .lt-ctaRow{align-items:start;gap:10px 18px}
+body.reader-page.reader-plan-conversation .pc-reading{padding-block:40px 65px}
+.reader-plan-conversation .copy>.lt-heroBody{font-size:21px}
+.reader-plan-conversation .copy .lt-toolsSection{margin-block:50px}
+.reader-plan-conversation .rp-on-page-nav>div{gap:14px}.reader-plan-conversation .rp-on-page-nav>div a{display:block;min-height:38px;width:100%}
+.reader-plan-conversation .pc-step-intro,.reader-plan-conversation .rp-why-grid>div,.reader-plan-conversation .copy .rp-agreement-checklist,.reader-plan-conversation .rp-scenario-grid,.reader-plan-conversation .rp-product-module{grid-template-columns:1fr}
+.reader-plan-conversation .copy .rp-step-grid>li{padding:25px 0 25px 44px}
+.reader-plan-conversation .rp-step-number{width:29px;height:29px;font-size:14px;top:27px}
+.reader-plan-conversation .copy .rp-step-grid blockquote{padding:19px;font-size:17px;margin-left:-44px}
+.reader-plan-conversation .copy :is(.rp-callout,.rp-checklist-card,.rp-formula-card){padding:23px}
+.reader-plan-conversation .rp-state-workflow{padding:23px 16px;margin-inline:-6px;border-radius:25px}
+.reader-plan-conversation .rp-state-tabs{grid-template-columns:1fr 1fr;gap:10px;margin-bottom:22px}
+.reader-plan-conversation .rp-state-tabs button{font-size:14px}
+.reader-plan-conversation .rp-state-panel{padding:22px 17px}.reader-plan-conversation .rp-state-panel h4{font-size:23px}
+.reader-plan-conversation .rp-state-panel dl{grid-template-columns:1fr}.reader-plan-conversation .rp-state-panel dd{font-size:17px}
+.reader-plan-conversation .copy .rp-state-panel blockquote{padding:20px;font-size:18px}
+.reader-plan-conversation .copy .rp-plan-summary pre{font-size:16px;padding:20px}
+.reader-plan-conversation .rp-product-module{padding:25px 23px}.reader-plan-conversation .rp-product-module figure{max-width:240px}
+body.reader-page.reader-plan-conversation .copy :is(.rp-decision-table,.rp-comparison-table){display:block;min-width:0;width:100%;table-layout:auto}
+body.reader-page.reader-plan-conversation .copy :is(.rp-decision-table,.rp-comparison-table) thead{position:absolute;display:block;width:1px;max-width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+body.reader-page.reader-plan-conversation .copy :is(.rp-decision-table,.rp-comparison-table) thead tr{display:table-row;width:max-content;max-width:none}
+body.reader-page.reader-plan-conversation .copy :is(.rp-decision-table,.rp-comparison-table) thead th{display:table-cell;width:auto;max-width:none;padding:0;white-space:nowrap}
+body.reader-page.reader-plan-conversation .copy :is(.rp-decision-table,.rp-comparison-table) tbody{display:grid;gap:16px;width:100%}
+body.reader-page.reader-plan-conversation .copy :is(.rp-decision-table,.rp-comparison-table) tbody tr{display:block;width:100%;padding:20px;border:1px solid var(--line);background:#f5fbf8;border-radius:20px}
+body.reader-page.reader-plan-conversation .copy :is(.rp-decision-table,.rp-comparison-table) tbody td{display:block;width:100%;padding:12px 0;border:0;background:none;font-size:16px}
+body.reader-page.reader-plan-conversation .copy :is(.rp-decision-table,.rp-comparison-table) tbody td:first-child{padding-top:0}
+body.reader-page.reader-plan-conversation .copy :is(.rp-decision-table,.rp-comparison-table) tbody td:last-child{padding-bottom:0}
+body.reader-page.reader-plan-conversation .copy :is(.rp-decision-table,.rp-comparison-table) tbody td:before{content:attr(data-label) / "";display:block;font-size:12px;font-weight:730;line-height:1.5;color:#287258;margin-bottom:7px}
+.reader-plan-conversation .copy .rp-table-wrap{border:0;overflow:visible;border-radius:0}
+}
+@media(prefers-reduced-motion:reduce){.reader-plan-conversation .pc-opening blockquote{animation:none}}
+body.reader-plan-conversation:not(.reader-ready) .pc-opening blockquote{animation:none}
+@media print{.reader-plan-conversation .pc-opening{display:block}.reader-plan-conversation .pc-opening blockquote{animation:none}.reader-plan-conversation .rp-state-panel{display:block!important;break-inside:avoid}.reader-plan-conversation .rp-state-panel[hidden]{display:block!important}}
+/* DOM order is title/action, original message, then the original onward links. */
+.reader-plan-conversation .pc-opening{grid-template-areas:"title message" "links message";row-gap:0}
+.reader-plan-conversation .pc-title{grid-area:title}
+.reader-plan-conversation .pc-opening>.rp-hero-message{grid-area:message}
+.reader-plan-conversation .pc-opening>.lt-ctaRow{grid-area:links}
+/* Exact original labels reserve both live feedback and a stable button height. */
+.reader-plan-conversation .rp-copy-actions{grid-template-areas:"button" "feedback";font:710 15px/1.4 DM,sans-serif;letter-spacing:normal}
+.reader-plan-conversation .rp-copy-actions>.copy-button{grid-area:button;align-self:stretch;max-width:100%;margin:0}
+.reader-plan-conversation .rp-copy-actions>.rp-copy-status{grid-area:feedback;min-height:0;font:500 .933333em/1.6 DM,sans-serif;letter-spacing:inherit}
+.reader-plan-conversation .rp-copy-actions:before{content:attr(data-copy-measure) / "";grid-area:button;visibility:hidden;font:inherit;letter-spacing:inherit;padding:12px 21px;border:1px solid transparent;min-height:46px;max-width:100%;text-align:center;overflow-wrap:anywhere}
+.reader-plan-conversation .rp-copy-actions:after{content:"Couldn’t copy. Select the message and copy it manually." / "";grid-area:feedback;visibility:hidden;font:500 .933333em/1.6 DM,sans-serif;letter-spacing:inherit;max-width:100%;overflow-wrap:anywhere}
+@media(max-width:700px){.reader-plan-conversation .pc-opening{gap:18px}.reader-plan-conversation .pc-opening>.rp-hero-message{margin-top:0}.reader-plan-conversation .pc-opening>.lt-ctaRow{margin:0}.reader-plan-conversation .pc-opening .pc-symbol{width:45px;height:45px;top:14px;right:14px}.reader-plan-conversation .pc-opening .rp-card-label{padding-right:47px}}
+
+body.reader-page.reader-plan-conversation .rp-copy-actions>.copy-button{font:inherit}
+.reader-plan-conversation .rp-copy-actions:before{box-sizing:border-box}
+html:has(body.reader-plan-conversation.pc-copy-response){scroll-behavior:auto}
+.reader-plan-conversation .pc-opening h1{hyphens:auto;-webkit-hyphens:auto;hyphenate-limit-chars:6 3 3;word-break:normal}
+@media print{body.reader-page.reader-plan-conversation .rp-state-panel[hidden]{display:block!important}}
+/* The controller assigns these markers before an action becomes usable. */
+.reader-plan-conversation .rp-copy-actions:not(:has([data-copy-label])),
+.reader-plan-conversation .rp-state-tabs:not(:has(button[tabindex])){visibility:hidden}
+
+@media(scripting:none){.reader-plan-conversation .rp-copy-actions,.reader-plan-conversation .rp-state-tabs{display:none}}
