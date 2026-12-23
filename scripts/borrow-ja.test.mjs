@@ -1,3 +1,4 @@
+import { normalizeReviewedBorrowJaReaderSource as restoreBorrowReader } from '../tests/helpers/reviewed-borrow-ja-reader.mjs';
 import {assertReviewedLoanContinuationBytes} from '../tests/helpers/reviewed-loan-continuation.mjs';
 import {normalizeReviewedJapaneseBorrowOpeningSource} from '../tests/helpers/reviewed-language-copy.mjs';
 import {normalizeReviewedPortugueseSplitSource} from '../tests/helpers/reviewed-language-copy.mjs';
@@ -40,7 +41,7 @@ test('Japanese borrowing retains proven Japanese copy logic with only scoped UI 
 });
 
 test('Japanese borrowing has its full eight-section hierarchy, nine-line record, six matching FAQs and exact borrower-side arithmetic',()=>{
- const historicalPage=normalizeReviewedJapaneseBorrowOpeningSource(page,route.slice(1)+'index.html'),doc=pageRuntime(historicalPage).document,text=doc.querySelector('#main').textContent;
+ const historicalPage=normalizeReviewedJapaneseBorrowOpeningSource(restoreBorrowReader(page,route.slice(1)+'index.html'),route.slice(1)+'index.html'),doc=pageRuntime(historicalPage).document,text=doc.querySelector('#main').textContent;
  for(const message of copy.messages)for(const key of ['heading','guidance','text'])assert.ok(text.includes(message[key]),message[key]);
  for(const key of ['before','agreement','example','app']){const flatten=v=>typeof v==='string'?[v]:Array.isArray(v)?v.flatMap(flatten):Object.values(v).flatMap(flatten);for(const v of flatten(copy[key]))assert.ok(text.includes(v),key+': '+v);}
  const sections=doc.querySelectorAll('section').filter(n=>n.parentNode?.tagName==='article'&&n.parentNode.parentNode?.id==='main');assert.equal(sections.length,8);assert.deepEqual(sections.slice(1).map(n=>n.id),['messages','before','agreement','example','app','faq','resources']);assert.equal(doc.querySelector('.borrow-ja-visual blockquote').textContent,copy.messages[0].text);assert.equal(doc.querySelectorAll('.borrow-ja-related').length,3);assert.equal(doc.querySelectorAll('table th').length,3);assert.equal(doc.querySelector('pre').textContent,copy.record.text);assert.equal(12000-4000,8000);assert.equal(4000*3,12000);assert.deepEqual(doc.querySelectorAll('tbody tr').map(n=>n.children.map(c=>c.textContent)),copy.example.rows);
