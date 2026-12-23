@@ -1,0 +1,146 @@
+/* Tool 026: the existing controller owns every amount and --share value.
+   The form and comparison keep their IDs, hidden states, focus and calculation model. */
+.reader-payoff-calculator{background:#fff}
+.reader-payoff-calculator #wrapper{width:100%;max-width:none;margin:0;opacity:1}
+.reader-payoff-calculator #main>article{padding:0;margin:0;width:100%;max-width:none}
+.reader-payoff-calculator #main [hidden]{display:none!important}
+.reader-payoff-calculator .lt-breadcrumb{display:flex;flex-wrap:wrap;gap:9px;margin:25px var(--side);font-size:13px;line-height:1.6;color:var(--sub)}
+.reader-payoff-calculator .lt-breadcrumb a{font-weight:600;text-decoration:none}
+.reader-payoff-calculator .pc-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8%;align-items:start;padding:47px var(--side) 65px;border-radius:0 0 48px 48px;background:radial-gradient(ellipse at 18% 65%,#d2f2e2b0,transparent 55%),linear-gradient(#fff,#effaf4)}
+.reader-payoff-calculator .pc-intro{align-self:start;position:sticky;top:133px;padding-top:23px}
+.reader-payoff-calculator h1{font-size:clamp(46px,4.7vw,68px);line-height:1.08;letter-spacing:-.06em;margin:0;max-width:10ch}
+.reader-payoff-calculator h1 span{color:var(--green)}
+.reader-payoff-calculator .pc-intro p{font-size:21px;line-height:1.65;color:var(--sub);max-width:38ch;margin:28px 0 0}
+.reader-payoff-calculator #calculator{padding:29px 30px 26px;min-width:0;background:#fff;border:1px solid #183d331c;border-radius:28px;box-shadow:0 20px 48px #184d3511}
+.reader-payoff-calculator #mode{font-size:12px;line-height:1.55;letter-spacing:.015em;font-weight:700;color:var(--green);margin:0 0 23px}
+.reader-payoff-calculator #loans{display:grid;gap:22px;min-width:0}
+.reader-payoff-calculator #loans fieldset{border:0;min-width:0;margin:0;padding:0;display:grid;grid-template-columns:1.35fr .85fr 1fr;gap:11px;align-items:start}
+.reader-payoff-calculator #loans legend{display:block;font:730 18px/1.3 Man,sans-serif;letter-spacing:-.025em;margin:0 0 13px;padding:0;color:var(--ink)}
+.reader-payoff-calculator #calculator label{display:block;font-size:14px;line-height:1.5;font-weight:650;color:var(--sub);min-width:0;margin:0}
+.reader-payoff-calculator #calculator input{display:block;width:100%;height:51px;min-width:0;margin:8px 0 0;padding:10px 12px;border:1px solid #aec7ba;border-radius:11px;background:#fff;color:var(--ink);font:550 18px/1.4 DM,sans-serif;letter-spacing:-.01em;font-variant-numeric:tabular-nums;box-shadow:none}
+.reader-payoff-calculator #calculator input:hover{border-color:#6f9e86}
+.reader-payoff-calculator #calculator input:focus{outline:3px solid #287258;outline-offset:3px;border-color:#287258}
+.reader-payoff-calculator #calculator input[aria-invalid=true]{border:2px solid #873826;background:#fffaf7}
+.reader-payoff-calculator #calculator .controls{display:flex;align-items:center;flex-wrap:wrap;gap:10px 22px;margin:10px 0 19px;min-width:0}
+.reader-payoff-calculator #calculator button{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:6px 0;background:transparent;border:0;border-radius:8px;box-shadow:none;color:var(--green);font:650 14px/1.4 DM,sans-serif;text-decoration:underline;text-underline-offset:4px;cursor:pointer;white-space:normal}
+.reader-payoff-calculator #calculator button:hover{color:#103e32}
+.reader-payoff-calculator #calculator button:focus-visible{outline:3px solid #287258;outline-offset:4px}
+.reader-payoff-calculator #calculator>label[for=budget]{font-size:15px;font-weight:700;line-height:1.55;color:var(--ink);max-width:36ch}
+.reader-payoff-calculator #calculator #budget{font-size:27px;font-weight:650;height:58px;border-color:#8fbaa3;margin-top:10px}
+.reader-payoff-calculator #calculator .controls:has(#calculate){display:grid;grid-template-columns:1fr 1fr;gap:5px 20px;margin:22px 0 17px}
+.reader-payoff-calculator #calculator #calculate{grid-column:1/-1;min-height:53px;padding:12px 23px;border-radius:99px;background:var(--hot);color:#fff;font-size:16px;font-weight:700;text-decoration:none}
+.reader-payoff-calculator #calculator #calculate:hover{background:#1b5945}
+.reader-payoff-calculator #calculator>p:not(#mode):not(#error){font-size:13px;line-height:1.65;color:var(--sub);margin:15px 0 0;max-width:65ch}
+.reader-payoff-calculator #error{grid-column:1/-1;margin:13px 0 8px;padding:14px 16px;border-left:3px solid #a24630;border-radius:0 10px 10px 0;color:#873826;background:#fff1e8;font-size:15px;line-height:1.55;font-weight:600}
+.reader-payoff-calculator .pc-nojs{font-size:17px;line-height:1.65;color:var(--sub);align-self:center}
+.reader-payoff-calculator .panel{margin:0 var(--side);padding:63px 0;border-bottom:1px solid var(--line);min-width:0}
+.reader-payoff-calculator .panel>h2,.reader-payoff-calculator #results>h2,.reader-payoff-calculator .pc-app h2{font-size:clamp(32px,3.2vw,45px);line-height:1.16;letter-spacing:-.05em;margin:0 0 24px;max-width:27ch}
+.reader-payoff-calculator .panel>p,.reader-payoff-calculator .pc-app p{font-size:18px;line-height:1.7;color:var(--sub);max-width:82ch;margin:22px 0 0}
+.reader-payoff-calculator #comparison{scroll-margin-top:106px;outline:none}
+.reader-payoff-calculator #comparison>.label{font-size:12px;font-weight:700;letter-spacing:.04em;line-height:1.6;color:var(--green);margin:0 0 18px}
+.reader-payoff-calculator #inputs{font-size:16px;line-height:1.7;color:var(--sub);margin:0;max-width:86ch}
+.reader-payoff-calculator #results{margin-top:36px;min-width:0}
+.reader-payoff-calculator #results>h2{max-width:26ch}
+.reader-payoff-calculator .summary{font-size:18px;line-height:1.65;font-weight:600;color:var(--green);padding:23px 26px;border-left:3px solid #91c5a9;border-radius:0 21px 21px 0;background:#edf9f2;margin:28px 0}
+.reader-payoff-calculator #results>.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
+.reader-payoff-calculator .strategy{--strategy:#287258;min-width:0;padding:32px 34px;background:#f4fbf7;border:1px solid #183d3317;border-radius:27px}
+.reader-payoff-calculator .strategy+.strategy{--strategy:#3c6e87;background:#f4f8fb}
+.reader-payoff-calculator .strategy h3{font-size:32px;line-height:1.2;letter-spacing:-.045em;margin:0 0 11px;color:var(--strategy)}
+.reader-payoff-calculator .strategy h3:before{content:'';display:inline-block;vertical-align:middle;width:7px;height:7px;background:var(--strategy);border-radius:50%;margin-right:10px;margin-bottom:3px}
+.reader-payoff-calculator .strategy p{font-size:16px;line-height:1.65;color:var(--sub);margin:0}
+.reader-payoff-calculator .payments{display:grid;gap:21px;margin:27px 0;min-width:0}
+.reader-payoff-calculator .payments>div{position:relative;display:flex;justify-content:space-between;gap:14px;align-items:baseline;padding-bottom:15px;min-width:0;font-size:16px;line-height:1.5;color:var(--sub);font-variant-numeric:tabular-nums}
+.reader-payoff-calculator .payments>div strong{font-weight:750;color:var(--strategy);white-space:nowrap}
+.reader-payoff-calculator .payments>div:before,.reader-payoff-calculator .payments>div:after{content:'';position:absolute;left:0;bottom:0;height:5px;border-radius:99px}
+.reader-payoff-calculator .payments>div:before{width:100%;background:#d9eae1}
+.reader-payoff-calculator .strategy+.strategy .payments>div:before{background:#dce8f0}
+.reader-payoff-calculator .payments>div:after{width:var(--share);background:var(--strategy);transform-origin:left}
+.reader-payoff-calculator .strategy .first{font-size:17px;line-height:1.5;color:var(--ink);font-weight:600;margin-top:5px}
+.reader-payoff-calculator .strategy .interest{display:block;font:750 33px/1.25 Man,sans-serif;letter-spacing:-.045em;color:var(--strategy);margin-top:21px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.reader-payoff-calculator .strategy .finish{font-size:17px;line-height:1.5;color:var(--ink);font-weight:600;margin-top:16px}
+.reader-payoff-calculator .strategy .last{font-size:15px;line-height:1.55;margin-top:8px}
+.reader-payoff-calculator .pc-app{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:8%;align-items:center;margin-top:60px;padding:39px 42px;border:1px solid #d7e9df;border-radius:30px;background:#eaf8ef}
+.reader-payoff-calculator .pc-app h2{font-size:39px;margin-bottom:24px}
+.reader-payoff-calculator .pc-app p{font-size:17px;line-height:1.7;margin-top:20px;max-width:64ch}
+.reader-payoff-calculator .payoff-handoff{min-width:0}
+.reader-payoff-calculator .payoff-qr{margin:0;padding:24px;border:1px solid #183d331a;border-radius:23px;background:#fff;box-shadow:none;min-width:0}
+.reader-payoff-calculator .payoff-qr[data-iphone-handoff-mode=visible] .iphone-handoff__visible-layout{display:flex;flex-direction:column;gap:20px;align-items:center}
+.reader-payoff-calculator .payoff-qr[data-iphone-handoff-mode=visible] .iphone-handoff__qr{width:128px;height:128px;object-fit:contain;border-radius:0;box-shadow:none}
+.reader-payoff-calculator .payoff-qr[data-iphone-handoff-mode=visible] .iphone-handoff__instruction{font-size:15px;line-height:1.6;color:var(--sub)}
+.reader-payoff-calculator .payoff-qr .iphone-handoff__fallback{font-size:13px;line-height:1.5;display:inline-flex;align-items:center;min-height:44px;margin-top:8px}
+.reader-payoff-calculator .payoff-download .lt-appStoreBtn{display:inline-flex;width:150px;margin:0;line-height:0}
+.reader-payoff-calculator .payoff-download .lt-appStoreBtn img{display:block;width:100%;height:auto}
+.reader-payoff-calculator [data-iphone-handoff][hidden],.reader-payoff-calculator [data-iphone-handoff] [hidden],.reader-payoff-calculator [data-iphone-handoff-replaceable][hidden]{display:none!important}
+.reader-payoff-calculator [data-iphone-handoff]:not([hidden]):focus-within{display:block!important}
+.reader-payoff-calculator .panel details{padding:22px 0;margin-top:28px;border-block:1px solid var(--line)}
+.reader-payoff-calculator .panel summary{font:700 21px/1.4 Man,sans-serif;letter-spacing:-.03em;min-height:44px}
+.reader-payoff-calculator .panel details[open] summary{margin-bottom:20px;color:var(--green)}
+.reader-payoff-calculator .panel details p{font-size:17px;line-height:1.75;color:var(--sub);max-width:87ch;margin:19px 0 0}
+.reader-payoff-calculator .pc-meta{margin:0 var(--side);padding:30px 0 45px;font-size:13px;color:var(--sub)}
+@media(min-width:761px) and (max-width:1100px){.reader-payoff-calculator .pc-hero{grid-template-columns:minmax(0,.87fr) minmax(0,1.13fr);gap:5%;padding-top:34px}.reader-payoff-calculator h1{font-size:49px}.reader-payoff-calculator .pc-intro p{font-size:19px}.reader-payoff-calculator #calculator{padding:25px 23px}.reader-payoff-calculator #loans fieldset{gap:8px}.reader-payoff-calculator #calculator label{font-size:13px}.reader-payoff-calculator #calculator input{padding-inline:9px;font-size:17px}.reader-payoff-calculator .strategy{padding:28px}.reader-payoff-calculator .strategy .interest{font-size:29px}.reader-payoff-calculator .pc-app{padding:32px;gap:6%}.reader-payoff-calculator .pc-app h2{font-size:33px}}
+@media(max-width:760px){
+.reader-payoff-calculator .lt-breadcrumb{font-size:12px;margin-block:18px;gap:8px}
+.reader-payoff-calculator .pc-hero{grid-template-columns:minmax(0,1fr);gap:25px;padding:23px var(--side) 35px;border-radius:0 0 30px 30px}
+.reader-payoff-calculator .pc-intro{position:static;padding-top:0}
+.reader-payoff-calculator h1{font-size:clamp(35px,10vw,48px);line-height:1.08;max-width:12ch}
+.reader-payoff-calculator .pc-intro p{font-size:18px;line-height:1.6;max-width:42ch;margin-top:20px}
+.reader-payoff-calculator #calculator{padding:23px 20px 22px;border-radius:24px;box-shadow:0 13px 31px #184d350e}
+.reader-payoff-calculator #mode{font-size:12px;margin-bottom:21px}
+.reader-payoff-calculator #loans{gap:21px}
+.reader-payoff-calculator #loans fieldset{grid-template-columns:1.18fr .85fr 1fr;gap:9px}
+.reader-payoff-calculator #loans legend{font-size:17px;margin-bottom:12px}
+.reader-payoff-calculator #calculator label{font-size:13px;line-height:1.5}
+.reader-payoff-calculator #calculator input{font-size:17px;height:49px;padding-inline:9px;margin-top:7px;border-radius:10px}
+.reader-payoff-calculator #calculator .controls{gap:8px 20px;margin:9px 0 17px}
+.reader-payoff-calculator #calculator button{font-size:14px}
+.reader-payoff-calculator #calculator>label[for=budget]{font-size:14px;line-height:1.5;max-width:none}
+.reader-payoff-calculator #calculator #budget{font-size:26px;height:55px;margin-top:10px}
+.reader-payoff-calculator #calculator .controls:has(#calculate){margin-top:19px;margin-bottom:12px;gap:4px 16px}
+.reader-payoff-calculator #calculator #calculate{font-size:15px;min-height:51px}
+.reader-payoff-calculator #calculator>p:not(#mode):not(#error){font-size:12px;line-height:1.65;margin-top:13px}
+.reader-payoff-calculator #error{font-size:14px;padding:13px 14px;line-height:1.55}
+.reader-payoff-calculator .panel{padding-block:45px}
+.reader-payoff-calculator .panel>h2,.reader-payoff-calculator #results>h2{font-size:32px;line-height:1.18;margin-bottom:22px}
+.reader-payoff-calculator #comparison>.label{font-size:12px;margin-bottom:17px}
+.reader-payoff-calculator #inputs{font-size:15px;line-height:1.65}
+.reader-payoff-calculator #results{margin-top:29px}
+.reader-payoff-calculator .summary{font-size:17px;padding:20px 22px;margin-block:24px;border-radius:0 19px 19px 0}
+.reader-payoff-calculator #results>.pair{grid-template-columns:minmax(0,1fr);gap:21px}
+.reader-payoff-calculator .strategy{padding:27px 26px;border-radius:24px}
+.reader-payoff-calculator .strategy h3{font-size:29px}
+.reader-payoff-calculator .strategy p{font-size:15px}
+.reader-payoff-calculator .payments{gap:22px;margin-block:25px}
+.reader-payoff-calculator .payments>div{font-size:16px;padding-bottom:15px}
+.reader-payoff-calculator .strategy .interest{font-size:30px;margin-top:22px}
+.reader-payoff-calculator .strategy .first,.reader-payoff-calculator .strategy .finish{font-size:16px}
+.reader-payoff-calculator .strategy .last{font-size:14px}
+.reader-payoff-calculator .pc-app{grid-template-columns:minmax(0,1fr);gap:28px;margin-top:41px;padding:30px 27px;border-radius:25px}
+.reader-payoff-calculator .pc-app h2{font-size:32px;margin-bottom:22px}
+.reader-payoff-calculator .pc-app p{font-size:16px;line-height:1.7}
+.reader-payoff-calculator .panel>p{font-size:17px}
+.reader-payoff-calculator .panel summary{font-size:19px}
+.reader-payoff-calculator .panel details p{font-size:16px;line-height:1.7}
+.reader-payoff-calculator .pc-meta{font-size:12px;padding-block:27px 36px}
+}
+@media(max-width:370px){.reader-payoff-calculator h1{font-size:34px}.reader-payoff-calculator .pc-intro p{font-size:17px}.reader-payoff-calculator #calculator{padding-inline:17px}.reader-payoff-calculator #loans fieldset{gap:7px}.reader-payoff-calculator #calculator label{font-size:12px}.reader-payoff-calculator #calculator input{font-size:16px;padding-inline:7px}.reader-payoff-calculator #calculator>label[for=budget]{font-size:13px}.reader-payoff-calculator .strategy{padding-inline:23px}.reader-payoff-calculator .strategy .interest{font-size:28px}}
+@media(prefers-reduced-motion:no-preference){.reader-payoff-calculator .payments>div:after{animation:pc-payoff-fill .8s cubic-bezier(.2,.7,.25,1) both}@keyframes pc-payoff-fill{from{transform:scaleX(0)}to{transform:scaleX(1)}}}
+@media(prefers-reduced-motion:reduce){.reader-payoff-calculator .payments>div:after{animation:none;transform:none}}
+
+/* Input guidance belongs beside the tool on wide screens, after the form on phone. */
+.reader-payoff-calculator .pc-intro .pc-help{font-size:16px;line-height:1.7;margin-top:34px;max-width:39ch;padding:18px 21px;border-left:2px solid #91c5a9;border-radius:0 17px 17px 0;background:#ffffff8c;color:var(--sub)}
+.reader-payoff-calculator:not(.reader-ready) .payments>div:after{animation:none;transform:none}
+@media(max-width:760px){
+.reader-payoff-calculator .pc-hero{gap:18px}
+.reader-payoff-calculator .pc-intro{display:contents}
+.reader-payoff-calculator .pc-intro h1{grid-row:1}
+.reader-payoff-calculator .pc-intro .pc-lead{grid-row:2;margin:0}
+.reader-payoff-calculator #calculator{grid-row:3;padding-top:20px}
+.reader-payoff-calculator .pc-intro .pc-help{grid-row:4;margin:4px 0 0;max-width:none;font-size:14px;line-height:1.65;padding:16px 19px}
+.reader-payoff-calculator #mode{margin-bottom:17px}
+.reader-payoff-calculator #loans{gap:17px}
+.reader-payoff-calculator #loans legend{margin-bottom:10px}
+.reader-payoff-calculator #calculator .controls{margin-top:6px;margin-bottom:12px}
+.reader-payoff-calculator #calculator .controls:has(#calculate){margin-top:17px;margin-bottom:11px}
+}
+
+.reader-payoff-calculator #calculator #budget[aria-invalid=true]{border-color:#873826}
