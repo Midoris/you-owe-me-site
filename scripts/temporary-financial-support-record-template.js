@@ -689,22 +689,22 @@
       textarea.style.position = "fixed";
       textarea.style.top = "-9999px";
       document.body.appendChild(textarea);
-      textarea.select();
 
       try {
-        document.execCommand("copy");
-        document.body.removeChild(textarea);
+        textarea.select();
+        if (!document.execCommand("copy")) throw new Error("Copy did not succeed.");
         resolve();
       } catch (error) {
-        document.body.removeChild(textarea);
         reject(error);
+      } finally {
+        if (textarea.parentNode) textarea.parentNode.removeChild(textarea);
       }
     });
   }
 
   function showCopyStatus(message) {
     if (!els.copyStatus) return;
-    els.copyStatus.textContent = message || "Copied";
+    els.copyStatus.textContent = message === undefined ? "Copied" : message;
     window.clearTimeout(els.copyStatusTimer);
     els.copyStatusTimer = window.setTimeout(function () {
       els.copyStatus.textContent = "";
