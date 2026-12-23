@@ -89,3 +89,7 @@
 .reader-owed-fr .lt-detailSection:has(>.lt-cardGrid--audience){container-type:inline-size}
 .reader-owed-fr .of-heading-label{font:inherit;font-size:min(1em,17.5cqi)!important}
 .reader-owed-fr .of-heading-label>.of-question{font-size:inherit!important}
+/* A presentation-only measure retains the paired download's exact space.
+   The native hidden link has no box, accessibility node or keyboard stop.
+   The remaining action starts at the left edge, including wrapped layouts. */
+.reader-owed-fr .lt-ctaRow:has(>#money-owed-hero-primary-download[hidden])::after{content:'Télécharger sur l’App Store';visibility:hidden;pointer-events:none;display:inline-flex;align-items:center;justify-content:center;flex:none;box-sizing:border-box;max-width:100%;min-height:48px;padding:14px 22px;font:650 calc(8em / 9)/1.5 DM,-apple-system,sans-serif;letter-spacing:inherit;white-space:normal;text-wrap:balance;text-align:center}
