@@ -1,0 +1,133 @@
+/* The original generator and output controller remain unchanged. The paper scene repeats its fictional concert-ticket example. */
+.receipt-generator-page #wrapper{width:100%;max-width:none;margin:0;opacity:1}
+.receipt-generator-page #main>article{padding:0;margin:0;width:100%;max-width:none}
+.receipt-generator-page .lt-breadcrumb{display:flex;flex-wrap:wrap;gap:10px;margin:25px var(--side);font-size:13px;color:var(--sub)}
+.receipt-generator-page .lt-breadcrumb a{text-decoration:none}
+.receipt-generator-page .receipt-hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:9%;align-items:center;padding:40px var(--side) 65px;border-radius:0 0 48px 48px;background:radial-gradient(ellipse at 86% 63%,#cfefdf,transparent 48%),linear-gradient(#fff,#f0faf5)}
+.receipt-generator-page .major{margin:0}
+.receipt-generator-page h1{font-size:clamp(44px,4.4vw,63px);line-height:1.08;max-width:17ch}
+.receipt-generator-page .lt-eyebrow,.receipt-generator-page .lt-sectionEyebrow{font-size:12px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--green);margin:0 0 19px}
+.receipt-generator-page .lt-heroBody{font-size:20px;line-height:1.65;margin-top:24px;max-width:53ch;color:var(--sub)}
+.receipt-generator-page .receipt-privacy-note{font-size:13px;color:var(--green);margin-top:20px}
+.receipt-generator-page .lt-ctaRow{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;margin-top:25px}
+.receipt-generator-page .lt-primaryCta{display:inline-flex;align-items:center;justify-content:center;min-height:49px;border-radius:99px;padding:12px 24px;background:var(--hot);color:#fff;font-size:15px;font-weight:700;text-decoration:none}
+.receipt-generator-page .lt-primaryCta:hover{background:#1b5945;transform:translateY(-2px)}
+.receipt-generator-page .lt-textCta{min-height:44px;font-size:14px;line-height:1.5}
+.receipt-generator-page .receipt-field-hint,.receipt-generator-page .receipt-disclaimer{font-size:14px;line-height:1.65;color:var(--sub)}
+.receipt-generator-page .receipt-hero-hint{margin-top:16px;max-width:51ch}
+.receipt-paper-scene{position:relative;padding:40px 15px 15px 0;isolation:isolate}
+.receipt-ticket-object{position:absolute;right:-6px;top:0;width:108px;height:108px;object-fit:contain;rotate:12deg;z-index:2;filter:drop-shadow(0 14px 14px #17462f1a)}
+.receipt-paper{padding:32px 30px 29px;border:1px solid #25564220;border-radius:22px 22px 8px 8px;background:#fff;box-shadow:0 20px 45px #104a3413;rotate:-2deg;position:relative}
+.receipt-paper:after{content:"";position:absolute;left:0;right:0;bottom:-8px;height:9px;background:linear-gradient(135deg,#fff 5px,transparent 0) 0 0/12px 12px,linear-gradient(225deg,#fff 5px,transparent 0) 0 0/12px 12px}
+.receipt-paper-label{display:block;font-size:11px;letter-spacing:.09em;text-transform:uppercase;color:var(--green);font-weight:700;margin-bottom:25px}
+.receipt-paper-person{display:flex;justify-content:space-between;gap:20px;font-size:15px;padding-bottom:22px;color:var(--sub)}
+.receipt-paper-person span:first-child{font-weight:750;color:var(--ink)}
+.receipt-paper-line{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:15px 0;border-top:1px solid var(--line);font-size:14px;color:var(--sub)}
+.receipt-paper-line strong{font-size:23px;letter-spacing:-.04em;font-family:var(--display);white-space:nowrap}
+.receipt-paper-total{display:flex;align-items:center;justify-content:space-between;gap:20px;border-top:1px dashed #28725866;margin-top:15px;padding-top:22px;font-size:13px;color:var(--sub)}
+.receipt-paper-total strong{color:var(--green);font:760 36px/1.15 var(--display);letter-spacing:-.05em}
+.receipt-received-mark strong{position:relative;padding-left:29px}
+.receipt-received-mark i{display:block;position:absolute;left:0;top:9px;width:18px;height:18px;border:1px solid #28725850;border-radius:50%;background:#e3f6eb}
+.receipt-received-mark i:after{content:"";position:absolute;width:7px;height:4px;left:4px;top:4px;border-left:2px solid var(--green);border-bottom:2px solid var(--green);transform:rotate(-45deg);transform-origin:left center}
+.receipt-generator-page .lt-toolsSection{margin:62px var(--side)}
+.receipt-generator-page h2{margin:0 0 24px}
+.receipt-generator-page h3{margin:0 0 14px}
+.receipt-generator-page .receipt-tool-shell{padding:40px;border:1px solid var(--line);border-radius:28px;background:#f5fbf7}
+.receipt-tool-heading{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,.75fr);gap:8%;align-items:start;margin-bottom:32px}
+.receipt-tool-heading p:not(.lt-sectionEyebrow){color:var(--sub);font-size:17px}
+.receipt-tool-heading .receipt-disclaimer{font-size:13px!important;margin-top:13px}
+.receipt-example-card{padding:25px;border-radius:20px;background:#e3f3e9;border:1px solid #28725820}
+.receipt-example-card .receipt-example-label{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--green);margin-bottom:12px}
+.receipt-example-card h3{font-size:24px}
+.receipt-example-card p:not(.receipt-example-label){font-size:14px;line-height:1.6}
+.receipt-example-card button{margin-top:18px}
+.receipt-generator-page .receipt-form{padding:30px;background:#fff;border:1px solid var(--line);border-radius:22px}
+.receipt-fieldset{border:0;padding:0;margin:0}
+.receipt-fieldset legend{font-family:var(--display);font-weight:750;font-size:23px;letter-spacing:-.035em;margin-bottom:22px}
+.receipt-field-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:23px 26px}
+.receipt-field--wide,.receipt-field--full{grid-column:1/-1}
+.receipt-field label{display:block;font-size:14px;font-weight:750;line-height:1.55;margin-bottom:9px}
+.receipt-field label span{font-size:12px;font-weight:500;color:var(--sub)}
+.receipt-field :is(input,select,textarea){display:block;box-sizing:border-box;width:100%;max-width:100%;min-height:49px;border:1px solid #345d4945;border-radius:11px;background:#fcfefc;padding:11px 13px;color:var(--ink);font:470 17px/1.5 DM,system-ui,sans-serif;box-shadow:none}
+.receipt-field textarea{resize:vertical;min-height:110px}
+.receipt-field [aria-invalid=true]{border-color:#a23232;background:#fffafa}
+.receipt-field .receipt-field-hint{font-size:13px;margin-top:9px}
+.receipt-validation{font-size:14px;color:#9a2626;margin-top:8px}
+.receipt-validation:empty{margin:0}
+.receipt-options{border-top:1px solid var(--line);margin-top:26px;padding-top:20px}
+.receipt-options summary{min-height:44px;padding:9px 0;font-weight:700;font-size:16px}
+.receipt-options[open] summary{margin-bottom:20px}
+.receipt-form>.receipt-field-hint{margin-top:27px}
+.receipt-actions{display:flex;flex-wrap:wrap;gap:10px 15px;margin-top:22px}
+.receipt-generator-page :is(.receipt-primary-button,.receipt-secondary-button,.receipt-copy-button){min-height:46px;padding:11px 20px;border-radius:99px;font-size:14px;line-height:1.5;white-space:normal}
+.receipt-generator-page .receipt-primary-button{background:var(--hot);color:#fff}
+.receipt-generator-page :is(.receipt-secondary-button,.receipt-copy-button){background:#edf7f1;border:1px solid #28725833;color:var(--hot)}
+.receipt-generator-page :is(.receipt-secondary-button,.receipt-copy-button):hover{background:#def0e5}
+.receipt-results{margin-top:40px;scroll-margin-top:28px}
+.receipt-results-heading{display:flex;align-items:start;justify-content:space-between;gap:25px;margin-bottom:27px}
+.receipt-results-heading h2{font-size:34px;margin-bottom:15px}
+.receipt-results-heading p{font-size:15px;color:var(--sub);max-width:65ch}
+.receipt-status-wrap{display:grid;justify-items:end;gap:12px;max-width:250px;flex-shrink:0}
+.receipt-status-pill{border:1px solid #28725833;background:#e3f5e9;border-radius:99px;padding:8px 15px;color:var(--hot);font-size:13px;font-weight:750;white-space:nowrap}
+.receipt-copy-status{font-size:13px;line-height:1.6;color:var(--green)}
+.receipt-result-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;align-items:start}
+.receipt-output-card{border:1px solid #28725830;border-radius:19px;padding:23px;background:#fff;box-shadow:0 12px 25px #15482c05}
+.receipt-output-card h3{font-size:23px}
+.receipt-output-card :is(.receipt-output-text,.receipt-output-pre){font:470 16px/1.7 DM,system-ui,sans-serif;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--ink);padding-top:17px;margin:0 0 23px;border-top:1px dashed #28725840;user-select:text}
+.receipt-output-card.is-hidden{display:none}
+.receipt-record-next{border-top:1px solid var(--line);margin-top:35px;padding-top:28px}
+.receipt-record-next h3{font-size:25px}.receipt-record-next p{font-size:16px;color:var(--sub);max-width:77ch}
+.receipt-record-next a{display:inline-flex;min-height:44px;align-items:center;font-size:15px;margin-top:7px}
+.receipt-generator-page .receipt-content-section>p{max-width:81ch;color:var(--sub)}
+.receipt-generator-page .lt-paragraphGap{margin-top:20px}
+.receipt-example-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px;margin-top:32px}
+.receipt-static-example{padding:29px;border:1px solid var(--line);border-radius:23px;background:#fbfdfb}
+.receipt-static-example h3{font-size:27px}
+.receipt-static-example>p{font-size:16px;color:var(--sub)}
+.receipt-example-copy{padding:23px 0 0;margin-top:24px;border-top:1px dashed #28725855}
+.receipt-example-copy h4{font-size:14px;letter-spacing:0;color:var(--green);margin-bottom:10px}
+.receipt-example-copy h4:not(:first-child){margin-top:25px}
+.receipt-example-copy p{font-size:16px;line-height:1.75}
+.receipt-hero-visual{float:right;width:42%;margin:0 0 26px 6%;padding:18px;background:#f1f8f3;border-radius:24px}
+.receipt-hero-visual img{border-radius:15px}
+.receipt-generator-page .lt-valueList{padding-left:24px;margin:25px 0;color:var(--sub)}
+.receipt-generator-page .lt-valueList li{padding-left:7px;margin-bottom:11px}
+.receipt-table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:22px;margin-top:28px;scrollbar-color:#83b69c #edf6f0}
+.receipt-comparison-table{width:100%;min-width:0;border-collapse:collapse;text-align:left;table-layout:fixed}
+.receipt-comparison-table :is(th,td){padding:21px 23px;vertical-align:top;border-bottom:1px solid var(--line);font-size:15px;line-height:1.7;overflow-wrap:break-word}
+.receipt-comparison-table th{background:#e7f5ec;font-weight:750;color:var(--hot)}
+.receipt-comparison-table tr:last-child td{border-bottom:0;background:#f1f9f4}
+.receipt-app-panel{padding:40px;border:1px solid var(--line);border-radius:28px;background:linear-gradient(130deg,#eff9f2,#fff);display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:9%;align-items:center}
+.receipt-app-panel h2{font-size:38px}
+.receipt-app-panel p{color:var(--sub)}
+.receipt-app-panel .receipt-field-hint{font-size:13px}
+.receipt-app-panel .lt-appStoreBtn{display:inline-block;width:150px}.receipt-app-panel .lt-appStoreBtn img{width:100%;height:auto}
+.receipt-app-panel .iphone-handoff{margin:0;border:1px solid var(--line);border-radius:22px;background:#fff;padding:24px}
+.receipt-app-panel .iphone-handoff__visible-layout{display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+.receipt-app-panel .iphone-handoff__visible-copy{flex:1;min-width:135px}
+.receipt-app-panel .iphone-handoff__instruction{font-size:15px;line-height:1.5}.receipt-app-panel .iphone-handoff__fallback{display:inline-flex;align-items:center;min-height:44px;font-size:13px}
+.receipt-app-panel .iphone-handoff__qr{width:116px;height:116px;flex-shrink:0}
+.receipt-generator-page .receipt-note-section{padding:32px;border-left:3px solid #6ab291;background:#f4faf6;border-radius:0 20px 20px 0}
+.receipt-note-section h2{font-size:29px}.receipt-note-section p{font-size:16px;color:var(--sub)}
+.receipt-related{border-top:1px solid var(--line);padding-top:27px}.receipt-related>summary{font-family:var(--display);font-weight:750;font-size:29px;padding:9px 0}
+.receipt-related .lt-relatedGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px;margin-top:35px}
+.receipt-related h3{font-size:23px}.receipt-related p{font-size:15px;color:var(--sub)}.receipt-related .lt-cardCta{display:inline-flex;min-height:44px;align-items:center;font-size:14px;margin-top:10px}
+.receipt-faq-section .faq-list{margin-top:28px}.receipt-faq-section details{border-top:1px solid var(--line);padding:18px 0}
+.receipt-faq-section summary{font-weight:700;padding:10px 3px;font-size:19px;line-height:1.5}
+.receipt-faq-section details p{max-width:80ch;color:var(--sub);margin-top:15px;font-size:17px}
+.receipt-generator-page .lt-pageMeta{margin:30px var(--side) 55px}
+.receipt-noscript{padding:25px;border:1px solid var(--line);border-radius:18px;background:#fff}
+@media(prefers-reduced-motion:no-preference){.receipt-received-mark i:after{animation:receipt-check .48s ease-out both}.receipt-received-mark.motion-paused i:after{animation-play-state:paused}@keyframes receipt-check{from{clip-path:inset(0 100% 0 0);transform:rotate(-45deg) scale(.8)}to{clip-path:inset(0);transform:rotate(-45deg) scale(1)}}}
+@media(scripting:none){.receipt-received-mark i:after{animation:none}}
+@media(min-width:761px) and (max-width:1100px){.receipt-generator-page .receipt-hero{gap:5%}.receipt-generator-page h1{font-size:46px}.receipt-generator-page .lt-heroBody{font-size:18px}.receipt-paper{padding:26px 22px}.receipt-paper-line strong{font-size:21px}.receipt-ticket-object{width:85px;height:85px}.receipt-tool-heading{grid-template-columns:1.2fr .8fr;gap:5%}.receipt-generator-page .receipt-tool-shell{padding:28px}.receipt-result-grid{grid-template-columns:1fr}.receipt-output-card{display:grid;grid-template-columns:1fr 2fr;gap:0 27px}.receipt-output-card :is(.receipt-output-text,.receipt-output-pre){grid-column:2;grid-row:1/3}.receipt-output-card button{align-self:start;justify-self:start}.receipt-app-panel{grid-template-columns:1fr;gap:28px}.receipt-related .lt-relatedGrid{grid-template-columns:1fr 1fr}}
+@media(max-width:760px){.receipt-generator-page .lt-breadcrumb{margin-top:18px;margin-bottom:0;font-size:11px;gap:7px}.receipt-generator-page .receipt-hero{grid-template-columns:1fr;gap:20px;padding-top:27px;padding-bottom:34px}.receipt-generator-page h1{font-size:39px;max-width:17ch}.receipt-generator-page .lt-eyebrow{font-size:11px;margin-bottom:14px}.receipt-generator-page .lt-heroBody{font-size:17px;line-height:1.6;margin-top:18px}.receipt-generator-page .receipt-privacy-note{font-size:12px;margin-top:17px}.receipt-generator-page .lt-ctaRow{margin-top:20px;gap:4px 19px}.receipt-generator-page .lt-primaryCta{font-size:14px;min-height:46px;padding:11px 20px}.receipt-generator-page .lt-textCta{font-size:13px}.receipt-generator-page .receipt-hero-hint{font-size:13px;margin-top:12px}.receipt-paper-scene{padding:18px 18px 7px 0;max-width:400px;width:100%}.receipt-ticket-object{width:71px;height:71px;right:0;top:0}.receipt-paper{padding:20px 22px;rotate:-1deg}.receipt-paper-label{font-size:10px;margin-bottom:14px}.receipt-paper-person{font-size:12px;padding-bottom:10px}.receipt-paper-line{font-size:12px;padding:10px 0}.receipt-paper-line strong{font-size:20px}.receipt-paper-total{margin-top:8px;padding-top:13px;font-size:12px}.receipt-paper-total strong{font-size:29px}.receipt-received-mark i{top:6px}.receipt-generator-page .lt-toolsSection{margin-block:39px}.receipt-generator-page .receipt-tool-shell{padding:24px 17px;border-radius:23px}.receipt-tool-heading{grid-template-columns:1fr;gap:24px;margin-bottom:25px}.receipt-tool-heading h2{font-size:31px;margin-bottom:18px}.receipt-tool-heading p:not(.lt-sectionEyebrow){font-size:16px}.receipt-example-card{padding:21px}.receipt-example-card h3{font-size:23px}.receipt-example-card button{margin-top:12px}.receipt-generator-page .receipt-form{padding:24px 16px;border-radius:18px}.receipt-field-grid{grid-template-columns:1fr;gap:22px}.receipt-fieldset legend{font-size:24px}.receipt-field label{font-size:14px}.receipt-actions{display:grid;grid-template-columns:1fr;gap:10px}.receipt-form>.receipt-field-hint{font-size:13px}.receipt-options summary{font-size:15px}.receipt-results-heading{display:block}.receipt-results-heading h2{font-size:29px}.receipt-status-wrap{justify-items:start;margin-top:20px;max-width:none}.receipt-result-grid{grid-template-columns:1fr;gap:21px}.receipt-output-card{padding:23px 20px}.receipt-output-card h3{font-size:25px}.receipt-output-card :is(.receipt-output-text,.receipt-output-pre){font-size:16px}.receipt-output-card button{width:100%}.receipt-record-next h3{font-size:25px}.receipt-generator-page h2{font-size:31px}.receipt-generator-page .receipt-content-section>p{font-size:17px}.receipt-example-grid{grid-template-columns:1fr;gap:24px;margin-top:25px}.receipt-static-example{padding:25px 23px}.receipt-static-example h3{font-size:26px}.receipt-hero-visual{float:none;width:100%;margin:24px 0;max-width:400px}.receipt-generator-page .lt-valueList{font-size:17px}.receipt-app-panel{grid-template-columns:1fr;gap:25px;padding:28px 23px}.receipt-app-panel h2{font-size:31px}.receipt-app-panel p{font-size:17px}.receipt-app-panel .iphone-handoff{padding:20px}.receipt-generator-page .receipt-note-section{padding:25px 23px}.receipt-note-section h2{font-size:27px}.receipt-related>summary{font-size:27px}.receipt-related .lt-relatedGrid{grid-template-columns:1fr;gap:26px}.receipt-related h3{font-size:25px}.receipt-faq-section summary{font-size:18px}.receipt-faq-section details p{font-size:16px}.receipt-generator-page .lt-pageMeta{margin-bottom:38px}}
+@media(max-width:370px){.receipt-generator-page h1{font-size:34px}.receipt-generator-page .receipt-tool-shell{padding-inline:13px}.receipt-generator-page .receipt-form{padding-inline:13px}.receipt-paper{padding-inline:18px}.receipt-paper-total strong{font-size:27px}.receipt-generator-page .lt-ctaRow{column-gap:14px}}
+@media print{html{scroll-behavior:auto}.receipt-generator-page{font-size:11pt;background:#fff;color:#000}.receipt-generator-page :is(#nav,.lt-breadcrumb,.receipt-hero,.receipt-tool-heading,.receipt-form,.receipt-record-next,.best-next-step,.receipt-content-section,.receipt-app-section,.receipt-note-section,.receipt-related,.receipt-faq-section,.lt-pageMeta,#copyright,.receipt-copy-button,.receipt-copy-status){display:none!important}.receipt-generator-page .lt-toolsSection{margin:0}.receipt-generator-page .receipt-tool-shell{border:0;background:#fff;padding:0}.receipt-results{margin:0}.receipt-results-heading h2{font-size:22pt}.receipt-results-heading p{font-size:10pt;color:#000}.receipt-result-grid{display:block}.receipt-output-card{break-inside:avoid;box-shadow:none;margin-top:15pt;border:1px solid #aaa;padding:15pt}.receipt-output-card h3{font-size:15pt}.receipt-output-card :is(.receipt-output-text,.receipt-output-pre){font-size:11pt;color:#000}.receipt-output-card.is-hidden{display:none!important}.receipt-status-pill{color:#000;background:#fff}.receipt-paper-scene{display:none}}
+
+/* Keep the one original live region next to the button actually activated. Space is reserved before copying. */
+.receipt-copy-feedback{min-height:84px;padding-top:12px}.receipt-copy-feedback .receipt-copy-status{display:block;line-height:1.6;overflow-wrap:anywhere;scroll-margin-block:16px}
+@media print{.receipt-copy-feedback{display:none!important}}
+
+@media(max-width:760px){.receipt-comparison-table :is(th,td){padding:17px 11px;font-size:15px;overflow-wrap:normal;word-break:normal}.receipt-comparison-table th:first-child{width:49%}.receipt-comparison-table th:last-child{width:51%}}
+/* Native focus scrolling must settle beside the copy action, including rapid keyboard use. */
+html.receipt-editorial-document:has(.receipt-copy-button:focus){scroll-behavior:auto}
