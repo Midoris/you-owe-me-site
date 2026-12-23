@@ -12,6 +12,26 @@
   var resultTitle = root.querySelector("#result-title");
   var resultContent = root.querySelector("[data-result-content]");
   var copyStatus = root.querySelector("[data-copy-status]");
+  var copyStatusHome = copyStatus.parentNode;
+  var copyRequest = 0;
+  var copyDock = null;
+  var copyDockTimer = 0;
+  function undockCopy() {
+    if (copyDockTimer) window.clearTimeout(copyDockTimer);
+    copyDockTimer = 0;
+    if (copyDock) copyDock.classList.remove("stm-feedback-above");
+    copyDock = null;
+  }
+  function resetCopyFeedback() {
+    copyRequest += 1;
+    undockCopy();
+    copyStatus.textContent = "";
+    if (copyStatus.parentNode !== copyStatusHome) copyStatusHome.appendChild(copyStatus);
+  }
+  ["pointerdown", "touchstart", "wheel", "keydown", "scroll"].forEach(function (type) {
+    document.addEventListener(type, undockCopy, { capture: true, passive: true });
+  });
+  window.addEventListener("resize", undockCopy, { passive: true });
   var liveStatus = document.querySelector("[data-planner-status]");
   var productBridge = document.querySelector("[data-product-bridge]");
   var exampleDialog = document.querySelector("[data-example-dialog]");
@@ -307,7 +327,7 @@
       '<section class="stm-result-block"><h3>Past money</h3><ul>' + pastItems + "</ul></section>",
       states,
       '<section class="stm-result-block"><h3>Message to send</h3><p class="stm-message-output" data-message-output>' + esc(message) + "</p></section>",
-      '<div class="stm-result-actions"><button type="button" class="lt-primaryCta" data-copy-plan>Copy transition plan</button><button type="button" class="stm-secondary-button" data-copy-message>Copy message</button><button type="button" class="stm-link-button" data-edit-plan>Edit plan</button></div>'
+      '<div class="stm-result-actions"><div class="stm-copyrow stm-result-copyrow"><div class="stm-copy-buttons"><button type="button" class="lt-primaryCta" data-copy-plan>Copy transition plan</button><button type="button" class="stm-secondary-button" data-copy-message>Copy message</button></div><div class="stm-feedback-slot" data-copy-slot></div></div><button type="button" class="stm-link-button" data-edit-plan>Edit plan</button></div>'
     ].join("");
   }
 
@@ -324,6 +344,7 @@
   }
 
   function resetResult() {
+    resetCopyFeedback();
     resultTitle.textContent = initialResult.title;
     resultContent.innerHTML = "";
     var intro = root.querySelector(".stm-results-heading > div > p");
@@ -332,6 +353,7 @@
   }
 
   function displayResult(person, items) {
+    resetCopyFeedback();
     var message = buildMessage(person, items);
     resultTitle.textContent = "Your support transition plan";
     var intro = root.querySelector(".stm-results-heading > div > p");
@@ -342,23 +364,44 @@
     setProductBridgeVisible(shouldShowProductBridge(items));
     copyStatus.textContent = "";
     resultTitle.focus({ preventScroll: true });
-    if (!isReducedMotion()) resultTitle.scrollIntoView({ behavior: "smooth", block: "start" });
+    resultTitle.scrollIntoView({ behavior: isReducedMotion() ? "instant" : "smooth", block: "start" });
     liveStatus.textContent = "Your support transition plan is ready.";
   }
 
-  function copyText(text, success) {
-    if (!navigator.clipboard || !window.isSecureContext) {
-      copyStatus.textContent = "Copying did not work. Select the text and copy it manually.";
-      liveStatus.textContent = copyStatus.textContent;
+  function copyText(text, success, button) {
+    var request = ++copyRequest;
+    undockCopy();
+    copyStatus.textContent = "";
+    var row = button && button.closest(".stm-copyrow");
+    var slot = row && row.querySelector("[data-copy-slot]");
+    if (slot) {
+      slot.appendChild(copyStatus);
+      if (typeof slot.getBoundingClientRect === "function" && slot.getBoundingClientRect().bottom > window.innerHeight - 16) {
+        slot.classList.add("stm-feedback-above");
+        copyDock = slot;
+      }
+    }
+    function report(message) {
+      if (request !== copyRequest || !button || !document.body.contains(button)) return;
+      copyStatus.textContent = message;
+      if (copyDock) {
+        var dock = copyDock;
+        if (copyDockTimer) window.clearTimeout(copyDockTimer);
+        copyDockTimer = window.setTimeout(function () {
+          if (request === copyRequest && copyDock === dock) undockCopy();
+        }, 4500);
+      }
+    }
+    var failure = "Copying did not work. Select the text and copy it manually.";
+    if (!navigator.clipboard || !window.isSecureContext || typeof navigator.clipboard.writeText !== "function") {
+      report(failure);
       return;
     }
-    navigator.clipboard.writeText(text).then(function () {
-      copyStatus.textContent = success;
-      liveStatus.textContent = success;
-    }).catch(function () {
-      copyStatus.textContent = "Copying did not work. Select the text and copy it manually.";
-      liveStatus.textContent = copyStatus.textContent;
-    });
+    try {
+      Promise.resolve(navigator.clipboard.writeText(text)).then(function () { report(success); }, function () { report(failure); });
+    } catch (error) {
+      report(failure);
+    }
   }
 
   function edited() {
@@ -440,7 +483,7 @@
 
   root.querySelector("[data-clear-planner]").addEventListener("click", function () {
     if (!edited()) { clearPlanner(); return; }
-    if (clearDialog && typeof clearDialog.showModal === "function") clearDialog.showModal();
+    if (clearDialog && typeof clearDialog.showModal === "function") { clearDialog.returnValue = ""; clearDialog.showModal(); }
     else if (window.confirm("Clear this transition plan?\n\nThis will remove the support items and result currently shown in this browser.")) clearPlanner();
   });
 
@@ -450,7 +493,7 @@
     var name = button.getAttribute("data-example");
     if (!edited()) { applyPreset(name); return; }
     pendingExample = name;
-    if (exampleDialog && typeof exampleDialog.showModal === "function") exampleDialog.showModal();
+    if (exampleDialog && typeof exampleDialog.showModal === "function") { exampleDialog.returnValue = ""; exampleDialog.showModal(); }
     else if (window.confirm("Loading this example will replace the details currently in the planner.")) applyPreset(name);
   });
 
@@ -460,19 +503,19 @@
   root.querySelector("[data-results]").addEventListener("click", function (event) {
     var button = event.target.closest("button");
     if (!button) return;
-    if (button.matches("[data-copy-plan]")) copyText(root.dataset.planText || "", "Transition plan copied.");
-    if (button.matches("[data-copy-message]")) copyText(root.dataset.messageText || "", "Message copied.");
+    if (button.matches("[data-copy-plan]")) copyText(root.dataset.planText || "", "Transition plan copied.", button);
+    if (button.matches("[data-copy-message]")) copyText(root.dataset.messageText || "", "Message copied.", button);
     if (button.matches("[data-edit-plan]")) {
       setProductBridgeVisible(false);
-      personInput.focus();
-      if (!isReducedMotion()) form.scrollIntoView({ behavior: "smooth", block: "start" });
+      personInput.focus({ preventScroll: true });
+      form.scrollIntoView({ behavior: isReducedMotion() ? "instant" : "smooth", block: "start" });
     }
   });
 
   document.querySelectorAll("[data-copy-script]").forEach(function (button) {
     button.addEventListener("click", function () {
       var text = button.closest(".stm-script-card").querySelector("[data-script-text]").textContent.trim();
-      copyText(text, "Message copied.");
+      copyText(text, "Message copied.", button);
     });
   });
 
