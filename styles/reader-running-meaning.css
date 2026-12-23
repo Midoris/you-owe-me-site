@@ -112,3 +112,5 @@ body.reader-page.reader-running-meaning .copy .rb-answer-table--comparison tbody
 .reader-running-meaning .copy :is(.rb-tableWrap,.loan-import-offer__button,.rb-opening-links a):focus-visible{outline:3px solid #287258;outline-offset:5px}
 
 .reader-running-meaning #main .copy [data-loan-import-open][hidden]{display:none!important}
+
+.reader-running-meaning .rb-signed{white-space:nowrap}
