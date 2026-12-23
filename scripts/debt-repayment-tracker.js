@@ -58,14 +58,17 @@
     window.clearTimeout(resetTimer);
     button.textContent = successLabel;
     status.textContent = successLabel;
+    status.setAttribute("data-copy-success", "");
     resetTimer = window.setTimeout(function () {
       button.textContent = defaultLabel;
       status.textContent = "";
+      status.removeAttribute("data-copy-success");
     }, 3000);
   }
 
   function showFailure() {
     window.clearTimeout(resetTimer);
+    status.removeAttribute("data-copy-success");
     button.textContent = defaultLabel;
     status.textContent = "Copy failed. Select the template and copy it manually.";
   }
