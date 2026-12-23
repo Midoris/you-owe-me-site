@@ -1,0 +1,63 @@
+/* German record guide reuses the frozen076 reader composition. The ticket is
+   the original Alex example, not an app screen; all copy stays in HTML. */
+.reader-owed-record-de #main{container-type:inline-size;container-name:owed-record-de}
+.reader-owed-record-de .or-hero{align-items:center;gap:7%}
+.reader-owed-record-de h1{max-width:22ch;hyphens:manual;overflow-wrap:normal}
+.reader-owed-record-de .lt-heroBody{max-width:49ch}
+.reader-owed-record-de .lt-breadcrumb{align-items:baseline;line-height:1.8}
+.reader-owed-record-de .lt-breadcrumb a{max-width:100%;white-space:normal}
+.reader-owed-record-de .or-record-scene{padding:35px 32px 26px;border-radius:25px;background:linear-gradient(125deg,#fff,#fcfffd);box-shadow:0 20px 45px #123e3210}
+.reader-owed-record-de .or-record-scene>strong{max-width:19ch;text-wrap:balance;font-size:29px}
+.reader-owed-record-de .or-record-scene li{gap:8px 18px;line-height:1.55}
+.reader-owed-record-de .or-record-scene li.or-balance{position:relative;border-top:2px dashed #a7cbb7;padding-block:22px;margin-top:7px;border-radius:0 0 14px 14px;background:linear-gradient(#b5e1c8,#b5e1c8) 0 100%/100% 8px no-repeat #edf8f1}
+.reader-owed-record-de .or-record-scene li.or-balance:before,.reader-owed-record-de .or-record-scene li.or-balance:after{content:"";position:absolute;inset-block-start:-11px;width:20px;height:20px;border-radius:50%;background:#e6f8ef;box-shadow:inset 0 0 0 1px #d5e9dd75;pointer-events:none}
+.reader-owed-record-de .or-record-scene li.or-balance:before{inset-inline-start:-29px}
+.reader-owed-record-de .or-record-scene li.or-balance:after{inset-inline-end:-29px}
+.reader-owed-record-de .or-de-money{white-space:nowrap;font:inherit;color:inherit;letter-spacing:inherit;hyphens:manual;overflow-wrap:normal}
+.reader-owed-record-de .or-reading{max-width:1120px}
+.reader-owed-record-de .or-reading>.copy{max-width:900px}
+.reader-owed-record-de .copy :is(p,li,h2,h3,a,strong){hyphens:auto;overflow-wrap:anywhere}
+.reader-owed-record-de .copy .or-de-money{hyphens:manual;overflow-wrap:normal}
+.reader-owed-record-de .copy .rb-tableWrap{outline-offset:7px;margin-block:32px}
+.reader-owed-record-de .or-table tbody :is(th,td):before{content:attr(data-label) / ""}
+.reader-owed-record-de .copy .faq-list summary{hyphens:manual;text-wrap:pretty;overflow-wrap:anywhere}
+.reader-owed-record-de .or-feedback-slot:before{content:"Kopieren nicht möglich. Markiere den Text und kopiere ihn manuell."}
+.reader-owed-record-de .or-copy-action{font-size:14px}
+.reader-owed-record-de .or-button-reserve{font-size:15px}
+.reader-owed-record-de .or-feedback-slot{font:inherit}
+.reader-owed-record-de .copy :is(.lt-primaryCta,.lt-textCta,.site-locale-store-link,.loan-import-offer__button,.loan-import-offer__guide,.lt-cardCta){max-width:100%;white-space:normal;text-wrap:balance;line-height:1.5}
+.reader-owed-record-de .copy .loan-import-offer__button{display:block;text-align:center}
+.reader-owed-record-de .copy .loan-import-offer__actions{min-width:0}
+.reader-owed-record-de .copy .lt-actions a.button{justify-content:center}
+@media(max-width:1000px){.reader-owed-record-de .or-hero{grid-template-columns:1fr;gap:35px}.reader-owed-record-de .or-record-scene{max-width:620px}.reader-owed-record-de h1{font-size:44px;max-width:23ch}}
+@media(max-width:760px){
+ .reader-owed-record-de .or-banner{padding-top:18px}
+ .reader-owed-record-de .lt-breadcrumb{margin-bottom:22px}
+ .reader-owed-record-de .lt-breadcrumb>span[aria-hidden]:has(+[aria-current]){display:none}
+ .reader-owed-record-de h1{font-size:clamp(33px,8.8vw,45px);max-width:22ch}
+ .reader-owed-record-de .lt-heroBody{font-size:18px;line-height:1.55;margin-block:20px}
+ .reader-owed-record-de .or-record-scene{padding:27px 25px 22px;margin-top:25px}
+ .reader-owed-record-de .or-record-scene>strong{font-size:27px}
+ .reader-owed-record-de .or-record-scene li.or-balance:before{inset-inline-start:-24px}
+ .reader-owed-record-de .or-record-scene li.or-balance:after{inset-inline-end:-24px}
+ .reader-owed-record-de .copy .rb-tableWrap{outline-offset:5px}
+ .reader-owed-record-de .or-record-scene li.or-balance{padding-block:20px}
+}
+@container owed-record-de (max-width:58em){.reader-owed-record-de .or-hero{grid-template-columns:1fr;gap:35px}.reader-owed-record-de .or-record-scene{max-width:650px}}
+@container(max-width:20em){.reader-owed-record-de .or-table tbody :is(th,td){display:block}.reader-owed-record-de .or-table tbody :is(th,td):before{display:block;margin-bottom:8px}}
+@media(scripting:none){.reader-owed-record-de .or-copy-action{display:none}}
+/* Amounts form one calm right column; labels wrap inside the left column. */
+.reader-owed-record-de .or-record-scene{container-type:inline-size}
+.reader-owed-record-de .or-record-scene li{display:grid;grid-template-columns:minmax(0,1fr) max-content;column-gap:18px;align-items:center}
+.reader-owed-record-de .or-record-scene li>span{grid-column:1;grid-row:1;min-width:0}
+.reader-owed-record-de .or-record-scene li>b{grid-column:2;grid-row:1;justify-self:end;text-align:right}
+body.reader-owed-record-de.article .copy .template-card__message{hyphens:manual;word-break:normal;overflow-wrap:anywhere}
+@container(max-width:14em){.reader-owed-record-de .or-record-scene li{display:grid;grid-template-columns:minmax(0,1fr)}.reader-owed-record-de .or-record-scene li>span{grid-area:1/1}.reader-owed-record-de .or-record-scene li>b{grid-area:2/1;justify-self:end;text-align:right;margin-top:9px}}
+/* Long source nouns stay inside the labelled table record at text zoom. */
+.reader-owed-record-de .or-table tbody :is(th,td){hyphens:auto;overflow-wrap:anywhere;word-break:normal}
+/* Prefer intact ordinary headings; German syllable hyphenation is available
+   when enlarged text makes a whole long word wider than the content column. */
+.reader-owed-record-de .copy :is(h2,h3){hyphens:manual;text-wrap:balance}
+@container owed-record-de (max-width:16em){.reader-owed-record-de .copy :is(h2,h3,summary){hyphens:auto}}
+.reader-owed-record-de :is(.rb-relatedCard,.rb-definitionCard){container-type:inline-size}
+@container(max-width:14em){.reader-owed-record-de .copy :is(h2,h3,summary),.reader-owed-record-de .copy .faq-list summary{hyphens:auto}}

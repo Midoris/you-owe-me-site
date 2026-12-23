@@ -211,38 +211,32 @@
 }
     </script>
 
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="stylesheet" href="/assets/css/fontawesome-all.min.css" />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Merriweather:300,700,300italic,700italic%7CSource+Sans+Pro:900&amp;display=swap" />
-    <link rel="stylesheet" href="/assets/css/main.css" />
-    <noscript><link rel="stylesheet" href="/assets/css/noscript.css" /></noscript>
-    <link rel="stylesheet" href="/styles/blog.css" />
-    <link rel="stylesheet" href="/styles/site-nav.css?v=ar20261020" />
-    <link rel="stylesheet" href="/styles/site-locale.css?v=review20261020" />
-    <link rel="stylesheet" href="/styles/tools.css" />
-    <link rel="stylesheet" href="/styles/running-balance-answer.css" />
-    <link rel="stylesheet" href="/styles/repayment-reminder-text-examples.css" />
-    <link rel="stylesheet" href="/styles/best-next-step.css" />
-    <link rel="stylesheet" href="/styles/money-owed-record-answer.css?v=20260920" />
+    <link rel="preload" href="/assets/home/manrope.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/assets/home/dm-sans.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/scripts/reader-locale-guides.js" as="script" />
+    <link rel="stylesheet" href="/styles/reader.css" />
+    <link rel="stylesheet" href="/styles/reader-articles.css" />
+    <link rel="stylesheet" href="/styles/reader-locales.css" />
+    <link rel="stylesheet" href="/styles/reader-locale-start.css" />
+    <link rel="stylesheet" href="/styles/reader-owed-record-es.css" />
+    <link rel="stylesheet" href="/styles/reader-owed-record-de.css" />
     <link rel="stylesheet" href="/styles/app-language-support.css" />
       <link rel="stylesheet" href="/styles/loan-import-entry.css?v=20260925-mobile-layout-1" />
   </head>
 
-  <body class="is-preload blog-page running-balance-answer-page money-owed-record-page site-nav-page">
+  <body class="reader-page article locale-page reader-owed-record-es reader-owed-record-de blog-page running-balance-answer-page money-owed-record-page site-nav-page">
     <div id="wrapper" class="fade-in">
       <header id="header">
         <a href="/de/" class="logo">You Owe Me</a>
       </header>
 
-      <nav id="nav">
-        <ul class="links">
-          <li><a href="/de/">You Owe Me</a></li><li><a href="/solutions/">Lösungen (auf Englisch)</a></li><li><a href="/features/">Funktionen (auf Englisch)</a></li><li><a href="/reviews/">Bewertungen (auf Englisch)</a></li><li><a href="/tools/">Rechner und Vorlagen (auf Englisch)</a></li><li><a href="/compare/">Vergleichen (auf Englisch)</a></li><li class="active"><a href="/blog/">Blog (auf Englisch)</a></li>
-        </ul>
-      </nav>
+      <div class="read-progress" aria-hidden="true"></div>
+      <nav id="nav"><div class="identity"><a href="/de/"><img src="/images/shared/brand/icon_3_0.png" alt="" width="36" height="36">You Owe Me</a></div><ul class="links" id="navigation">
+          <li><a href="/solutions/">Lösungen (auf Englisch)</a></li><li><a href="/features/">Funktionen (auf Englisch)</a></li><li><a href="/reviews/">Bewertungen (auf Englisch)</a></li><li><a href="/tools/">Rechner und Vorlagen (auf Englisch)</a></li><li><a href="/compare/">Vergleichen (auf Englisch)</a></li><li class="active"><a href="/blog/">Blog (auf Englisch)</a></li>
+        </ul><div class="navend"><button class="menu" type="button" aria-expanded="false" aria-controls="navigation" aria-label="Menü öffnen" aria-labelledby="toggle-label"><span class="sr-only" id="toggle-label"><span class="menu">Menü öffnen</span><span class="close">Schließen</span></span><svg class="sym menu" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg><svg class="sym close" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M5 19 19 5"/></svg></button></div></nav>
 
       <div id="main">
-        <article class="post featured">
+        <article class="post featured" data-reader-locale-status data-reader-article-feedback>
           <!-- german-section:start -->
           <nav class="site-locale-section" aria-label="Seiten auf Deutsch"><a href="/de/">You Owe Me: Geldforderungen, Darlehen und Ausgaben im Blick</a>
               <a href="/de/loesungen/app-fuer-geldforderungen/">App für Geldforderungen</a>
@@ -253,6 +247,8 @@
               <a href="/de/blog/freunde-um-geld-bitten/">Freunde um Geld bitten</a>
               <a href="/de/tools/wg-kasse-vorlage/">WG-Kasse-Vorlage</a></nav>
           <!-- german-section:end -->
+          <script src="/scripts/reader-locale-guides.js"></script>
+          <div class="banner or-banner"><div class="bound">
           <nav class="lt-breadcrumb" aria-label="Brotkrumennavigation">
             <a href="/de/">Startseite</a>
             <span aria-hidden="true">/</span>
@@ -261,15 +257,25 @@
             <span aria-current="page">Wer schuldet dir Geld? So behältst du den Überblick</span>
           </nav>
 
-          <section class="lt-toolsHero rb-answer-hero mow-hero">
+          <section class="lt-toolsHero rb-answer-hero mow-hero or-hero">
             <div class="lt-toolsHeroCopy">
               <p class="lt-eyebrow">Offene Beträge</p>
               <header class="major">
-                <h1>Wer schuldet dir Geld? So behältst du den Überblick</h1>
+                <h1>Wer schuldet dir Geld? <em>So behältst du den Überblick</em></h1>
               </header>
-              <p class="lt-heroBody">
-                Halte Person, Betrag, Anlass, Datum, Zahlungsstand, bisherige Rückzahlungen und den aktuell offenen Betrag fest. Bei einem kleinen Betrag reicht vielleicht eine Notiz. Wenn Rückzahlungen, Teilzahlungen, wiederkehrende Ausgaben oder Erinnerungen dazukommen, hilft ein laufender Saldo, den aktuellen Betrag klar zu halten.
-              </p>
+              <p class="lt-heroBody">Halte Person, Betrag, Anlass, Datum, Zahlungsstand, bisherige Rückzahlungen und den aktuell offenen Betrag fest.</p>
+
+
+              <div class="lt-ctaRow">
+                <a href="#simple-record" class="lt-primaryCta" data-track-location="money_owed_record_hero_record">Einfache Vorlage kopieren</a>
+                <a href="/compare/best-way-to-track-ious-between-people/" class="lt-textCta" data-track-location="money_owed_record_hero_compare">Methoden vergleichen (auf Englisch)</a>
+              </div>
+            </div>
+            <div class="site-locale-example or-record-scene" lang="de"><img class="or-ticket" src="/assets/home/objects/ticket.webp" alt="" width="112" height="112"><p class="or-example-date">10. Juni · Abendessen und Tickets</p><p class="site-locale-example__label">Illustratives Beispiel</p><strong>Was jetzt noch offen ist</strong><ul><li><span>Alex · Ursprünglicher Betrag:</span> <b><span class="or-de-money">80 USD</span></b></li><li><b><span class="or-de-money">30 USD</span></b> <span>zurückgezahlt</span></li><li class="or-balance motion-paused" data-motion><b><span class="or-de-money">50 USD</span></b> <span>noch offen</span></li></ul><p class="site-locale-example__note">Kein Screenshot der App.</p></div>
+          </section>
+          </div></div>
+          <div class="bound reading or-reading"><div class="copy">
+            <div class="or-intro"><p>Bei einem kleinen Betrag reicht vielleicht eine Notiz. Wenn Rückzahlungen, Teilzahlungen, wiederkehrende Ausgaben oder Erinnerungen dazukommen, hilft ein laufender Saldo, den aktuellen Betrag klar zu halten.</p>
               <p class="lt-heroSupport">
                 Dieser Leitfaden hilft dir, wenn du nicht weißt, was du festhalten solltest, wie du Teilrückzahlungen berücksichtigst oder welche einfache Methode ausreicht.
               </p>
@@ -280,13 +286,7 @@
                 <span>Offener Betrag</span>
                 <span>Nächster Schritt ohne Druck</span>
               </div>
-              <div class="lt-ctaRow">
-                <a href="#simple-record" class="lt-primaryCta" data-track-location="money_owed_record_hero_record">Einfache Vorlage kopieren</a>
-                <a href="/compare/best-way-to-track-ious-between-people/" class="lt-textCta" data-track-location="money_owed_record_hero_compare">Methoden vergleichen (auf Englisch)</a>
-              </div>
             </div>
-            <div class="site-locale-example" lang="de"><p class="site-locale-example__label">Illustratives Beispiel</p><strong>Was jetzt noch offen ist</strong><ul><li>Alex · Ursprünglicher Betrag: 80 USD</li><li>30 USD zurückgezahlt</li><li>50 USD noch offen</li></ul><p class="site-locale-example__note">Kein Screenshot der App.</p></div>
-          </section>
 
           <section class="lt-toolsSection rb-answer-card rb-answer-card--short" aria-labelledby="direct-answer-title">
             <p class="lt-sectionEyebrow">Die kurze Antwort</p>
@@ -299,12 +299,11 @@
 
           <section class="lt-toolsSection rb-answer-section" id="simple-record" aria-labelledby="simple-record-title">
             <h2 id="simple-record-title">Das gehört in eine einfache Übersicht</h2>
-            <p>Eine nützliche Übersicht beantwortet diese Fragen: Wer schuldet wem Geld? Wofür war es? Wann war das? Wie hoch war der ursprüngliche Betrag? Wurde schon etwas zurückgezahlt? Was ist jetzt noch offen? Was ist der nächste Schritt, den ihr ohne Druck angehen könnt?</p>
-            <p>Die wichtigste Zahl ist oft der Betrag, der jetzt noch offen ist.</p>
             <div data-copy-page="money_owed_record">
               <article class="mow-message-card template-card" data-template-id="money-owed-blank-record" data-tone="clear" data-category="record">
                 <h3>Diese Vorlage für offene Beträge kopieren</h3>
                 <p>Füge die Vorlage in Notizen oder ein Dokument ein. Führe je Person und Währung eine eigene Übersicht. Ergänze jede tatsächliche Rückzahlung in einer neuen Zeile.</p>
+                <div class="or-copy-action"><span class="or-button-reserve" data-reader-button-label="Vorlage kopieren"><button type="button" class="copy-button" data-copy-template="money-owed-blank-record" aria-label="Leere Vorlage für offene Beträge kopieren">Vorlage kopieren</button></span><div class="or-feedback-slot" data-reader-status-slot data-reader-status-success="Kopiert: Diese Vorlage für offene Beträge kopieren."><p class="repayment-copy-status mow-copy-status" aria-live="polite" data-copy-status></p></div></div>
                 <p class="template-card__message" data-template="Wer schuldet wem: [Name A] schuldet [Name B]&#10;Währung: [Währung]&#10;Ursprünglicher Betrag: [Betrag]&#10;Anlass und Datum: [Anlass], [Datum]&#10;Rückzahlungen: [Datum] – [tatsächlich gezahlter Betrag]&#10;Insgesamt zurückgezahlt: [Betrag]&#10;Noch offen: [ursprünglicher Betrag abzüglich aller Rückzahlungen]&#10;Zahlungsstand: [offen / teilweise bezahlt / bezahlt / zu prüfen]&#10;Nächste Zahlung oder Rückfrage: [Datum oder noch nicht vereinbart]">Wer schuldet wem: [Name A] schuldet [Name B]
 Währung: [Währung]
 Ursprünglicher Betrag: [Betrag]
@@ -314,10 +313,11 @@ Insgesamt zurückgezahlt: [Betrag]
 Noch offen: [ursprünglicher Betrag abzüglich aller Rückzahlungen]
 Zahlungsstand: [offen / teilweise bezahlt / bezahlt / zu prüfen]
 Nächste Zahlung oder Rückfrage: [Datum oder noch nicht vereinbart]</p>
-                <button type="button" class="copy-button" data-copy-template="money-owed-blank-record" aria-label="Leere Vorlage für offene Beträge kopieren">Vorlage kopieren</button>
+
               </article>
             </div>
-            <p class="repayment-copy-status mow-copy-status" aria-live="polite" data-copy-status></p>
+            <p>Eine nützliche Übersicht beantwortet diese Fragen: Wer schuldet wem Geld? Wofür war es? Wann war das? Wie hoch war der ursprüngliche Betrag? Wurde schon etwas zurückgezahlt? Was ist jetzt noch offen? Was ist der nächste Schritt, den ihr ohne Druck angehen könnt?</p>
+            <p>Die wichtigste Zahl ist oft der Betrag, der jetzt noch offen ist.</p>
             <p>Für ein einzelnes Darlehen mit Zeitplan nutze die <a href="/blog/how-to-track-a-personal-loan-between-friends-or-family/#personal-loan-record">Vorlage für ein privates Darlehen mit Rückzahlungsplan (auf Englisch)</a>. Wenn du nur den offenen Betrag berechnen möchtest, nutze den <a href="/tools/partial-repayment-calculator/">Rechner für Teilrückzahlungen (auf Englisch)</a>.</p>
             <div class="mow-checklist-card" aria-labelledby="minimum-record-checklist-title">
               <h3 id="minimum-record-checklist-title">Checkliste für die wichtigsten Angaben</h3>
@@ -359,65 +359,63 @@ Nächste Zahlung oder Rückfrage: [Datum oder noch nicht vereinbart]</p>
           <section class="lt-toolsSection rb-answer-section" aria-labelledby="example-ledger-title">
             <h2 id="example-ledger-title">Beispiel einer Übersicht über offene Beträge</h2>
             <p>Dieses einfache Beispiel zeigt, wie klare Aufzeichnungen spätere Missverständnisse vermeiden können.</p>
-            <div class="rb-tableWrap" role="region" aria-label="Beispielübersicht über offene Beträge" tabindex="0">
-              <table class="rb-answer-table mow-ledger-table">
+            <div class="rb-tableWrap or-table" role="region" aria-label="Beispielübersicht über offene Beträge" tabindex="0"><table role="table" class="rb-answer-table mow-ledger-table">
                 <caption>Beispielübersicht über offene Beträge und Rückzahlungen · Alle Beträge in USD</caption>
-                <thead>
-                  <tr>
-                    <th scope="col">Datum</th>
-                    <th scope="col">Person</th>
-                    <th scope="col">Anlass</th>
-                    <th scope="col">Ursprünglicher Betrag</th>
-                    <th scope="col">Zurückgezahlt</th>
-                    <th scope="col">Noch offen</th>
-                    <th scope="col">Zahlungsstand</th>
-                    <th scope="col">Nächster Schritt</th>
+                <thead role="rowgroup">
+                  <tr role="row">
+                    <th role="columnheader" id="or-de-1-c1" scope="col">Datum</th>
+                    <th role="columnheader" id="or-de-1-c2" scope="col">Person</th>
+                    <th role="columnheader" id="or-de-1-c3" scope="col">Anlass</th>
+                    <th role="columnheader" id="or-de-1-c4" scope="col">Ursprünglicher Betrag</th>
+                    <th role="columnheader" id="or-de-1-c5" scope="col">Zurückgezahlt</th>
+                    <th role="columnheader" id="or-de-1-c6" scope="col">Noch offen</th>
+                    <th role="columnheader" id="or-de-1-c7" scope="col">Zahlungsstand</th>
+                    <th role="columnheader" id="or-de-1-c8" scope="col">Nächster Schritt</th>
                   </tr>
                 </thead>
-                <tbody>
-                  <tr>
-                    <th scope="row">10. Juni</th>
-                    <td>Alex</td>
-                    <td>Abendessen und Tickets</td>
-                    <td>80 USD</td>
-                    <td>30 USD</td>
-                    <td>50 USD</td>
-                    <td><span class="mow-status mow-status--partial">Teilweise bezahlt</span></td>
-                    <td>Am Freitag nachfragen</td>
+                <tbody role="rowgroup">
+                  <tr role="row">
+                    <th role="rowheader" id="or-de-1-r1" headers="or-de-1-c1" data-label="Datum" scope="row">10. Juni</th>
+                    <td role="cell" headers="or-de-1-c2 or-de-1-r1" data-label="Person">Alex</td>
+                    <td role="cell" headers="or-de-1-c3 or-de-1-r1" data-label="Anlass">Abendessen und Tickets</td>
+                    <td role="cell" headers="or-de-1-c4 or-de-1-r1" data-label="Ursprünglicher Betrag"><span class="or-de-money">80 USD</span></td>
+                    <td role="cell" headers="or-de-1-c5 or-de-1-r1" data-label="Zurückgezahlt"><span class="or-de-money">30 USD</span></td>
+                    <td role="cell" headers="or-de-1-c6 or-de-1-r1" data-label="Noch offen"><span class="or-de-money">50 USD</span></td>
+                    <td role="cell" headers="or-de-1-c7 or-de-1-r1" data-label="Zahlungsstand"><span class="mow-status mow-status--partial">Teilweise bezahlt</span></td>
+                    <td role="cell" headers="or-de-1-c8 or-de-1-r1" data-label="Nächster Schritt">Am Freitag nachfragen</td>
                   </tr>
-                  <tr>
-                    <th scope="row">12. Juni</th>
-                    <td>Maya</td>
-                    <td>Taxi-Anteil</td>
-                    <td>18 USD</td>
-                    <td>18 USD</td>
-                    <td>0 USD</td>
-                    <td><span class="mow-status mow-status--paid">Bezahlt</span></td>
-                    <td>Nichts zu tun</td>
+                  <tr role="row">
+                    <th role="rowheader" id="or-de-1-r2" headers="or-de-1-c1" data-label="Datum" scope="row">12. Juni</th>
+                    <td role="cell" headers="or-de-1-c2 or-de-1-r2" data-label="Person">Maya</td>
+                    <td role="cell" headers="or-de-1-c3 or-de-1-r2" data-label="Anlass">Taxi-Anteil</td>
+                    <td role="cell" headers="or-de-1-c4 or-de-1-r2" data-label="Ursprünglicher Betrag"><span class="or-de-money">18 USD</span></td>
+                    <td role="cell" headers="or-de-1-c5 or-de-1-r2" data-label="Zurückgezahlt"><span class="or-de-money">18 USD</span></td>
+                    <td role="cell" headers="or-de-1-c6 or-de-1-r2" data-label="Noch offen"><span class="or-de-money">0 USD</span></td>
+                    <td role="cell" headers="or-de-1-c7 or-de-1-r2" data-label="Zahlungsstand"><span class="mow-status mow-status--paid">Bezahlt</span></td>
+                    <td role="cell" headers="or-de-1-c8 or-de-1-r2" data-label="Nächster Schritt">Nichts zu tun</td>
                   </tr>
-                  <tr>
-                    <th scope="row">15. Juni</th>
-                    <td>Chris</td>
-                    <td>Lebensmittel</td>
-                    <td>42 USD</td>
-                    <td>0 USD</td>
-                    <td>42 USD</td>
-                    <td><span class="mow-status mow-status--open">Offen</span></td>
-                    <td>Nächste Woche erinnern</td>
+                  <tr role="row">
+                    <th role="rowheader" id="or-de-1-r3" headers="or-de-1-c1" data-label="Datum" scope="row">15. Juni</th>
+                    <td role="cell" headers="or-de-1-c2 or-de-1-r3" data-label="Person">Chris</td>
+                    <td role="cell" headers="or-de-1-c3 or-de-1-r3" data-label="Anlass">Lebensmittel</td>
+                    <td role="cell" headers="or-de-1-c4 or-de-1-r3" data-label="Ursprünglicher Betrag"><span class="or-de-money">42 USD</span></td>
+                    <td role="cell" headers="or-de-1-c5 or-de-1-r3" data-label="Zurückgezahlt"><span class="or-de-money">0 USD</span></td>
+                    <td role="cell" headers="or-de-1-c6 or-de-1-r3" data-label="Noch offen"><span class="or-de-money">42 USD</span></td>
+                    <td role="cell" headers="or-de-1-c7 or-de-1-r3" data-label="Zahlungsstand"><span class="mow-status mow-status--open">Offen</span></td>
+                    <td role="cell" headers="or-de-1-c8 or-de-1-r3" data-label="Nächster Schritt">Nächste Woche erinnern</td>
                   </tr>
-                  <tr>
-                    <th scope="row">18. Juni</th>
-                    <td>Gruppengeschenk</td>
-                    <td>Gemeinsames Geburtstagsgeschenk</td>
-                    <td>120 USD</td>
-                    <td>75 USD</td>
-                    <td>45 USD</td>
-                    <td><span class="mow-status mow-status--partial">Teilweise bezahlt</span></td>
-                    <td>Offene Anteile der anderen prüfen</td>
+                  <tr role="row">
+                    <th role="rowheader" id="or-de-1-r4" headers="or-de-1-c1" data-label="Datum" scope="row">18. Juni</th>
+                    <td role="cell" headers="or-de-1-c2 or-de-1-r4" data-label="Person">Gruppengeschenk</td>
+                    <td role="cell" headers="or-de-1-c3 or-de-1-r4" data-label="Anlass">Gemeinsames Geburtstagsgeschenk</td>
+                    <td role="cell" headers="or-de-1-c4 or-de-1-r4" data-label="Ursprünglicher Betrag"><span class="or-de-money">120 USD</span></td>
+                    <td role="cell" headers="or-de-1-c5 or-de-1-r4" data-label="Zurückgezahlt"><span class="or-de-money">75 USD</span></td>
+                    <td role="cell" headers="or-de-1-c6 or-de-1-r4" data-label="Noch offen"><span class="or-de-money">45 USD</span></td>
+                    <td role="cell" headers="or-de-1-c7 or-de-1-r4" data-label="Zahlungsstand"><span class="mow-status mow-status--partial">Teilweise bezahlt</span></td>
+                    <td role="cell" headers="or-de-1-c8 or-de-1-r4" data-label="Nächster Schritt">Offene Anteile der anderen prüfen</td>
                   </tr>
                 </tbody>
-              </table>
-            </div>
+              </table></div>
             <p>Diese Übersicht trennt den ursprünglichen Betrag vom aktuellen Saldo. Das ist wichtig, wenn jemand nur einen Teil zurückzahlt, später zahlt oder anschließend eine andere Ausgabe übernimmt.</p>
             <p>Wenn du nur eine einzelne Teilzahlung prüfen möchtest, nutze den <a href="/tools/partial-repayment-calculator/">Rechner für Teilrückzahlungen (auf Englisch)</a>. Wenn mehrere Einträge den Gesamtbetrag verändert haben, nutze den <a href="/tools/running-balance-calculator/">Rechner für den laufenden Saldo (auf Englisch)</a>.</p>
           </section>
@@ -456,45 +454,43 @@ Nächste Zahlung oder Rückfrage: [Datum oder noch nicht vereinbart]</p>
           <section class="lt-toolsSection rb-answer-section" aria-labelledby="method-choice-title">
             <h2 id="method-choice-title">Wähle die einfachste Methode, die dir hilft</h2>
             <p>Beginne mit einer einfachen Methode, die den aktuellen Betrag klar hält. Wie viel du festhalten musst, hängt von der Situation ab.</p>
-            <div class="rb-tableWrap" role="region" aria-label="Tabelle zur Wahl einer Methode für offene Beträge" tabindex="0">
-              <table class="rb-answer-table mow-method-table">
+            <div class="rb-tableWrap or-table" role="region" aria-label="Tabelle zur Wahl einer Methode für offene Beträge" tabindex="0"><table role="table" class="rb-answer-table mow-method-table">
                 <caption>So wählst du zwischen Notiz, Rechner, laufendem Saldo, Gruppenübersicht und App</caption>
-                <thead>
-                  <tr>
-                    <th scope="col">Situation</th>
-                    <th scope="col">Das reicht meistens</th>
-                    <th scope="col">Warum?</th>
+                <thead role="rowgroup">
+                  <tr role="row">
+                    <th role="columnheader" id="or-de-2-c1" scope="col">Situation</th>
+                    <th role="columnheader" id="or-de-2-c2" scope="col">Das reicht meistens</th>
+                    <th role="columnheader" id="or-de-2-c3" scope="col">Warum?</th>
                   </tr>
                 </thead>
-                <tbody>
-                  <tr>
-                    <th scope="row">Ein kleiner Betrag, der voraussichtlich bald zurückgezahlt wird</th>
-                    <td>Notiz oder Nachricht</td>
-                    <td>Es gibt nur einen Betrag und noch keinen Rückzahlungsverlauf.</td>
+                <tbody role="rowgroup">
+                  <tr role="row">
+                    <th role="rowheader" id="or-de-2-r1" headers="or-de-2-c1" data-label="Situation" scope="row">Ein kleiner Betrag, der voraussichtlich bald zurückgezahlt wird</th>
+                    <td role="cell" headers="or-de-2-c2 or-de-2-r1" data-label="Das reicht meistens">Notiz oder Nachricht</td>
+                    <td role="cell" headers="or-de-2-c3 or-de-2-r1" data-label="Warum?">Es gibt nur einen Betrag und noch keinen Rückzahlungsverlauf.</td>
                   </tr>
-                  <tr>
-                    <th scope="row">Ein Betrag mit einer Teilrückzahlung</th>
-                    <td><a href="/tools/partial-repayment-calculator/">Rechner für Teilrückzahlungen (auf Englisch)</a></td>
-                    <td>Du möchtest die Zahlung abziehen und zeigen, was noch offen ist.</td>
+                  <tr role="row">
+                    <th role="rowheader" id="or-de-2-r2" headers="or-de-2-c1" data-label="Situation" scope="row">Ein Betrag mit einer Teilrückzahlung</th>
+                    <td role="cell" headers="or-de-2-c2 or-de-2-r2" data-label="Das reicht meistens"><a href="/tools/partial-repayment-calculator/">Rechner für Teilrückzahlungen (auf Englisch)</a></td>
+                    <td role="cell" headers="or-de-2-c3 or-de-2-r2" data-label="Warum?">Du möchtest die Zahlung abziehen und zeigen, was noch offen ist.</td>
                   </tr>
-                  <tr>
-                    <th scope="row">Mehrere Ausgaben und Rückzahlungen mit einer Person</th>
-                    <td><a href="/tools/running-balance-calculator/">Rechner für den laufenden Saldo (auf Englisch)</a> oder eine App für laufende Salden</td>
-                    <td>Der aktuelle Betrag ändert sich mit jeder neuen Ausgabe oder Rückzahlung.</td>
+                  <tr role="row">
+                    <th role="rowheader" id="or-de-2-r3" headers="or-de-2-c1" data-label="Situation" scope="row">Mehrere Ausgaben und Rückzahlungen mit einer Person</th>
+                    <td role="cell" headers="or-de-2-c2 or-de-2-r3" data-label="Das reicht meistens"><a href="/tools/running-balance-calculator/">Rechner für den laufenden Saldo (auf Englisch)</a> oder eine App für laufende Salden</td>
+                    <td role="cell" headers="or-de-2-c3 or-de-2-r3" data-label="Warum?">Der aktuelle Betrag ändert sich mit jeder neuen Ausgabe oder Rückzahlung.</td>
                   </tr>
-                  <tr>
-                    <th scope="row">Du hast für eine Gruppe ausgelegt</th>
-                    <td><a href="/tools/group-payback-calculator/">Rechner für Gruppenrückzahlungen (auf Englisch)</a></td>
-                    <td>Du möchtest sehen, wer bezahlt hat, wer teilweise bezahlt hat und wer noch Geld schuldet.</td>
+                  <tr role="row">
+                    <th role="rowheader" id="or-de-2-r4" headers="or-de-2-c1" data-label="Situation" scope="row">Du hast für eine Gruppe ausgelegt</th>
+                    <td role="cell" headers="or-de-2-c2 or-de-2-r4" data-label="Das reicht meistens"><a href="/tools/group-payback-calculator/">Rechner für Gruppenrückzahlungen (auf Englisch)</a></td>
+                    <td role="cell" headers="or-de-2-c3 or-de-2-r4" data-label="Warum?">Du möchtest sehen, wer bezahlt hat, wer teilweise bezahlt hat und wer noch Geld schuldet.</td>
                   </tr>
-                  <tr>
-                    <th scope="row">Es passiert regelmäßig oder betrifft mehrere Personen</th>
-                    <td>You Owe Me</td>
-                    <td>Du brauchst Verlauf, Erinnerungen, Belege, Teilrückzahlungen und einen übersichtlichen Ort für deine Aufzeichnungen.</td>
+                  <tr role="row">
+                    <th role="rowheader" id="or-de-2-r5" headers="or-de-2-c1" data-label="Situation" scope="row">Es passiert regelmäßig oder betrifft mehrere Personen</th>
+                    <td role="cell" headers="or-de-2-c2 or-de-2-r5" data-label="Das reicht meistens">You Owe Me</td>
+                    <td role="cell" headers="or-de-2-c3 or-de-2-r5" data-label="Warum?">Du brauchst Verlauf, Erinnerungen, Belege, Teilrückzahlungen und einen übersichtlichen Ort für deine Aufzeichnungen.</td>
                   </tr>
                 </tbody>
-              </table>
-            </div>
+              </table></div>
             <p>Einen ausführlichen Vergleich von Notizen, Tabellen, Bezahl-Apps, Apps zum Aufteilen von Ausgaben und Werkzeugen für laufende Salden findest du im Leitfaden <a href="/compare/best-way-to-track-ious-between-people/">Offene Beträge zwischen Menschen festhalten (auf Englisch)</a>.</p>
             <p>Du führst ein bestimmtes Darlehen mit eigenem Zahlungsverlauf oder Rückzahlungsplan? Nutze den <a href="/blog/how-to-track-a-personal-loan-between-friends-or-family/">Leitfaden für ein privates Darlehen unter Freunden oder in der Familie (auf Englisch)</a>, um die Ausgangsdaten, die tatsächlichen Zahlungen und den aktuellen Saldo festzuhalten.</p>
           </section>
@@ -503,9 +499,9 @@ Nächste Zahlung oder Rückfrage: [Datum oder noch nicht vereinbart]</p>
             <h2 id="note-enough-title">Wann eine Notiz reicht</h2>
             <p>Eine Notiz reicht, wenn es um einen Betrag und eine Person geht, keine Teilrückzahlungen vorkommen und der Zusammenhang voraussichtlich klar bleibt.</p>
             <div class="mow-note-examples" aria-label="Beispiele für einfache Notizen">
-              <p>„Sam schuldet mir 20 USD für das Mittagessen.“</p>
+              <p>„Sam schuldet mir <span class="or-de-money">20 USD</span> für das Mittagessen.“</p>
               <p>„Maya hat mir das Geld für das Taxi zurückgezahlt.“</p>
-              <p>„Chris schuldet mir 15 USD für die Kinokarte.“</p>
+              <p>„Chris schuldet mir <span class="or-de-money">15 USD</span> für die Kinokarte.“</p>
             </div>
             <p>Schwieriger wird es, wenn sich der Betrag ändert, nur ein Teil zurückgezahlt wird oder dieselbe Person dir mehrfach Geld schuldet und zurückzahlt.</p>
           </section>
@@ -600,12 +596,12 @@ Nächste Zahlung oder Rückfrage: [Datum oder noch nicht vereinbart]</p>
               <article class="mow-message-card template-card" data-template-id="record-confirmation-full" data-tone="clear" data-category="confirmation">
                 <h3>Ursprünglichen und offenen Betrag abgleichen</h3>
                 <blockquote class="template-card__message" data-template="Ich gleiche gerade meine Aufzeichnungen ab: Für [Anlass] habe ich ursprünglich [Betrag] notiert, davon sind [zurückgezahlter Betrag] zurückgezahlt und noch [offener Betrag] offen. Passt das zu deinen Aufzeichnungen?">„Ich gleiche gerade meine Aufzeichnungen ab: Für [Anlass] habe ich ursprünglich [Betrag] notiert, davon sind [zurückgezahlter Betrag] zurückgezahlt und noch [offener Betrag] offen. Passt das zu deinen Aufzeichnungen?“</blockquote>
-                <button type="button" class="copy-button" data-copy-template="record-confirmation-full" aria-label="Nachricht zum Abgleichen der Angaben kopieren">Text kopieren</button>
+                <div class="or-copy-action"><span class="or-button-reserve" data-reader-button-label="Text kopieren"><button type="button" class="copy-button" data-copy-template="record-confirmation-full" aria-label="Nachricht zum Abgleichen der Angaben kopieren">Text kopieren</button></span><div class="or-feedback-slot" data-reader-status-slot data-reader-status-success="Kopiert: Ursprünglichen und offenen Betrag abgleichen."></div></div>
               </article>
               <article class="mow-message-card template-card" data-template-id="record-confirmation-short" data-tone="clear" data-category="confirmation">
                 <h3>Den aktuell offenen Betrag abgleichen</h3>
                 <blockquote class="template-card__message" data-template="Ich aktualisiere gerade meine Übersicht, damit ich nichts durcheinanderbringe. Für [Anlass] sind bei mir noch [offener Betrag] offen. Sag mir bitte Bescheid, falls ich etwas übersehen habe.">„Ich aktualisiere gerade meine Übersicht, damit ich nichts durcheinanderbringe. Für [Anlass] sind bei mir noch [offener Betrag] offen. Sag mir bitte Bescheid, falls ich etwas übersehen habe.“</blockquote>
-                <button type="button" class="copy-button" data-copy-template="record-confirmation-short" aria-label="Kurze Nachricht zum Abgleichen der Angaben kopieren">Text kopieren</button>
+                <div class="or-copy-action"><span class="or-button-reserve" data-reader-button-label="Text kopieren"><button type="button" class="copy-button" data-copy-template="record-confirmation-short" aria-label="Kurze Nachricht zum Abgleichen der Angaben kopieren">Text kopieren</button></span><div class="or-feedback-slot" data-reader-status-slot data-reader-status-success="Kopiert: Den aktuell offenen Betrag abgleichen."></div></div>
               </article>
             </div>
             <p>So eine Nachricht lässt der anderen Person Raum, Angaben zu korrigieren. Ihr beginnt mit einem sachlichen Abgleich, bevor das Gespräch unangenehm wird.</p>
@@ -699,6 +695,7 @@ Nächste Zahlung oder Rückfrage: [Datum oder noch nicht vereinbart]</p>
             <li><a href="/blog/" class="button">Zurück zum Blog (auf Englisch)</a></li>
             <li><a href="/tools/partial-repayment-calculator/" class="button">Rechner für Teilrückzahlungen (auf Englisch)</a></li>
           </ul>
+          </div></div>
         </article>
       </div>
 
@@ -725,13 +722,9 @@ Nächste Zahlung oder Rückfrage: [Datum oder noch nicht vereinbart]</p>
     <script src="/scripts/sales.js?v=kohome20261106"></script>
     <script src="/scripts/recordkeeping-guide-es.js?v=itrecord20261106"></script>
     <script type="module" src="/scripts/analytics.js?v=komoney20261106"></script>
-    <script src="/assets/js/jquery.min.js"></script>
-    <script src="/assets/js/jquery.scrollex.min.js"></script>
-    <script src="/assets/js/jquery.scrolly.min.js"></script>
-    <script src="/assets/js/browser.min.js"></script>
-    <script src="/assets/js/breakpoints.min.js"></script>
-    <script src="/assets/js/util.js"></script>
-    <script src="/assets/js/main.js?v=kohome20261106"></script>
     <script src="/scripts/app-language-support.js?v=kohome20261106"></script>
+    <script src="/scripts/reader.js"></script>
+    <script src="/scripts/reader-locale-status.js"></script>
+    <script src="/scripts/reader-article-feedback.js"></script>
   </body>
 </html>
