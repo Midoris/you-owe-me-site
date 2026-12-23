@@ -3,7 +3,7 @@
   <head>
     <title>Contact YouOweMe Support</title>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="apple-itunes-app" content="app-id=1147058670, affiliate-data=pt=117888502&amp;ct=website_smart_banner" />
     <meta name="robots" content="noindex, follow" />
 
@@ -41,43 +41,38 @@
     }
     </script>
 
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="stylesheet" href="/assets/css/fontawesome-all.min.css" />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Merriweather:300,700,300italic,700italic%7CSource+Sans+Pro:900&amp;display=swap" />
-    <link rel="stylesheet" href="../assets/css/main.css" />
-    <noscript><link rel="stylesheet" href="../assets/css/noscript.css" /></noscript>
-    <link rel="stylesheet" href="../styles/site-nav.css" />
-    <link rel="stylesheet" href="../styles/legal.css" />
-    <link rel="stylesheet" href="../styles/contact.css" />
+    <link rel="stylesheet" href="/styles/reader.css" />
+    <link rel="stylesheet" href="/styles/reader-contact.css" />
   </head>
 
-  <body class="is-preload legal-page contact-page site-nav-page">
+  <body class="reader-page contact-page site-nav-page">
     <div id="wrapper" class="fade-in">
       <header id="header">
         <a href="/" class="logo">You Owe Me</a>
       </header>
 
       <nav id="nav">
-        <ul class="links">
-          <li><a href="/">You Owe Me</a></li>
+        <a class="identity" href="/"><img src="/images/shared/brand/icon_3_0.png" alt="" width="36" height="36">You Owe Me</a>
+        <ul class="links" id="navigation">
           <li><a href="/solutions/">Solutions</a></li>
           <li><a href="/features/">Features</a></li>
           <li><a href="/reviews/">Reviews</a></li>
           <li><a href="/tools/">Tools</a></li>
           <li><a href="/compare/">Compare</a></li>
           <li><a href="/blog/">Blog</a></li>
-          <li class="active"><a href="/contact/">Contact</a></li>
+          <li class="active"><a href="/contact/" aria-current="page">Contact</a></li>
         </ul>
+        <div class="navend"><button class="menu" type="button" aria-controls="navigation" aria-label="Open menu" aria-expanded="false"><svg class="sym menu" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24"><path d="M3 8h18M3 16h18"></path></svg><svg class="sym close" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"></path></svg></button></div>
       </nav>
 
       <div id="main">
-        <article class="post featured">
+        <article class="post featured contact-layout">
           <section class="lt-legalHero">
-            <p class="lt-eyebrow">Support</p>
-            <header class="major">
-              <h1>Contact</h1>
-            </header>
+            <div class="contact-heading"><div><p class="lt-eyebrow">Support</p><header class="major"><h1>Contact</h1></header></div>
+              <figure class="contact-scene" data-motion aria-hidden="true">
+                <div class="contact-orbit"></div><div class="contact-envelope"><div class="contact-letter"><i></i><i></i><i></i></div><div class="contact-envelope-back"></div><div class="contact-envelope-front"></div><svg viewBox="0 0 180 125" class="contact-envelope-fold"><path d="m1 124 65-53m113 53-65-53M1 7l82 66a12 12 0 0 0 14 0l82-66"></path></svg></div>
+              </figure>
+            </div>
             <p class="lt-heroBody">
               Send a message about YouOweMe, account deletion, privacy requests, bugs, or anything that needs a closer look.
             </p>
@@ -145,12 +140,6 @@
 
     <script src="../scripts/support-email.js"></script>
     <script type="module" src="../scripts/analytics.js?v=komoney20261106"></script>
-    <script src="../assets/js/jquery.min.js"></script>
-    <script src="../assets/js/jquery.scrollex.min.js"></script>
-    <script src="../assets/js/jquery.scrolly.min.js"></script>
-    <script src="../assets/js/browser.min.js"></script>
-    <script src="../assets/js/breakpoints.min.js"></script>
-    <script src="../assets/js/util.js"></script>
-    <script src="../assets/js/main.js?v=kohome20261106"></script>
+    <script src="/scripts/reader.js"></script>
   </body>
 </html>
