@@ -151,18 +151,12 @@
   ]
 }
     </script>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="stylesheet" href="/assets/css/fontawesome-all.min.css" />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Merriweather:300,700,300italic,700italic%7CSource+Sans+Pro:900&amp;display=swap" />
-    <link rel="stylesheet" href="../assets/css/main.css" />
-    <noscript><link rel="stylesheet" href="../assets/css/noscript.css" /></noscript>
-    <link rel="stylesheet" href="../styles/site-nav.css" />
-    <link rel="stylesheet" href="../styles/live-link.css?v=20261018-1" />
+    <link rel="stylesheet" href="/styles/reader.css" />
+    <link rel="stylesheet" href="/styles/reader-live-link.css" />
     <link rel="stylesheet" href="/styles/app-language-support.css" />
   </head>
 
-  <body class="is-preload live-link-page site-nav-page">
+  <body class="reader-page live-link-page site-nav-page">
     <a class="ll-skip" href="#main">Skip to content</a>
     <div id="wrapper" class="fade-in">
       <header id="header">
@@ -170,8 +164,8 @@
       </header>
 
       <nav id="nav" aria-label="Primary navigation">
-        <ul class="links">
-          <li><a href="/">You Owe Me</a></li>
+        <a class="identity" href="/"><img src="/images/shared/brand/icon_3_0.png" alt="" width="36" height="36">You Owe Me</a>
+        <ul class="links" id="navigation">
           <li><a href="/solutions/">Solutions</a></li>
           <li><a href="/features/">Features</a></li>
           <li><a href="/reviews/">Reviews</a></li>
@@ -179,6 +173,7 @@
           <li><a href="/compare/">Compare</a></li>
           <li><a href="/blog/">Blog</a></li>
         </ul>
+        <div class="navend"><a class="get" href="https://apps.apple.com/us/app/loan-tracker-you-owe-me/id1147058670?pt=117888502&amp;ct=website_cta&amp;mt=8" data-cta-location="navigation">Get the app <svg class="sym next" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"></path></svg></a><button class="menu" type="button" aria-controls="navigation" aria-label="Open menu" aria-expanded="false"><svg class="sym menu" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24"><path d="M3 8h18M3 16h18"></path></svg><svg class="sym close" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"></path></svg></button></div>
       </nav>
 
       <main id="main">
@@ -187,12 +182,13 @@
           <section class="ll-hero" aria-labelledby="live-link-title">
             <div class="ll-hero-copy">
               <p class="ll-eyebrow">Live Link · Payment reports</p>
-              <h1 id="live-link-title">A clearer balance.<br>A simpler “I’ve paid.”</h1>
+              <h1 id="live-link-title">A clearer balance. <em>A simpler “I’ve paid.”</em></h1>
               <p class="ll-lead">Share the balance in a browser. Let the other person report a payment. You review it in You Owe Me and decide what enters the record.</p>
               <div class="ll-actions"><a class="ll-primaryCta" href="https://apps.apple.com/us/app/loan-tracker-you-owe-me/id1147058670?pt=117888502&amp;ct=website_cta&amp;mt=8" data-track-location="live_link_hero_primary_cta">Get You Owe Me for iPhone</a><a class="ll-textCta" href="#payment-reports">See how it works <span aria-hidden="true">↓</span></a></div>
               <p class="ll-small">No app or account needed to view or report. Works in the recipient’s browser, including Android.</p>
             </div>
-            <figure class="ll-example" aria-labelledby="ll-example-caption">
+            <figure class="ll-example" aria-labelledby="ll-example-caption" data-motion>
+              <img class="ll-groceries" src="/assets/home/objects/shopping_bags.webp" alt="" width="256" height="256" aria-hidden="true">
               <div class="ll-example-heading"><span class="ll-example-mark" aria-hidden="true">↗</span><span>One payment. A clear next step.</span></div>
               <div class="ll-receipt"><p class="ll-eyebrow">Alex reported a payment</p><p class="ll-amount">$25<span>.00</span></p><p class="ll-receipt-note">For the groceries you covered</p><span class="ll-status">Waiting for your review</span></div>
               <div class="ll-example-owner"><span aria-hidden="true">↳</span><p><strong>You keep the final say.</strong><br>Record it, match an existing payment, or decline.</p></div>
@@ -278,13 +274,7 @@
 
     <script src="../scripts/sales.js?v=kohome20261106"></script>
     <script type="module" src="../scripts/analytics.js?v=komoney20261106"></script>
-    <script src="../assets/js/jquery.min.js"></script>
-    <script src="../assets/js/jquery.scrollex.min.js"></script>
-    <script src="../assets/js/jquery.scrolly.min.js"></script>
-    <script src="../assets/js/browser.min.js"></script>
-    <script src="../assets/js/breakpoints.min.js"></script>
-    <script src="../assets/js/util.js"></script>
-    <script src="../assets/js/main.js?v=kohome20261106"></script>
     <script src="/scripts/app-language-support.js?v=kohome20261106"></script>
+    <script src="/scripts/reader.js"></script>
 </body>
 </html>
