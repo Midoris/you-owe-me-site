@@ -1,0 +1,182 @@
+/* Italian solution. The reviewed white/mint reader shell stays unchanged.
+   Luca's learning example is separate from the authentic app screens. */
+body.reader-owed-it #main{background:#fff}
+body.reader-owed-it h1{hyphens:manual;overflow-wrap:normal}
+body.reader-owed-it :is(h2,h3,summary){hyphens:manual;overflow-wrap:normal;text-wrap:balance}
+body.reader-owed-it #navigation{grid-template-columns:repeat(6,minmax(0,1fr));font-size:14px;gap:0 18px}
+body.reader-owed-it .identity{display:flex;align-items:center;gap:9px}
+body.reader-owed-it .lt-breadcrumb{margin:20px var(--side) 25px;gap:7px 10px;font-size:13px;line-height:1.6}
+body.reader-owed-it .lt-breadcrumb>a{min-height:32px;display:inline-flex;align-items:center;flex-wrap:wrap;column-gap:.25em}
+body.reader-owed-it .lt-breadcrumb>[aria-current]{flex:0 1 auto}
+body.reader-owed-it .lt-detailHero{overflow:visible;padding:26px var(--side) 64px;background:radial-gradient(ellipse at 83% 68%,#d7f5e5,transparent 57%),linear-gradient(#fff,#f1fcf6);border-radius:0 0 48px 48px}
+body.reader-owed-it .lt-detailHeroGrid{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:9%;align-items:center}
+body.reader-owed-it .lt-detailHeroContent{min-width:0;container:oi-hero/inline-size}
+body.reader-owed-it .lt-detailHero h1{font-size:clamp(42px,4.1vw,60px);line-height:1.1;letter-spacing:-.055em;max-width:12.5em;margin:0;text-wrap:balance}
+body.reader-owed-it h1 em{display:block;font-style:normal;color:var(--green)}
+body.reader-owed-it .lt-detailHeroContent>.lt-eyebrow{font-size:12px;line-height:1.6;letter-spacing:.065em;margin:0 0 18px;color:var(--green)}
+body.reader-owed-it .lt-detailHeroContent>p:not(.lt-eyebrow){font-size:19px;line-height:1.65;margin-top:25px;max-width:37em}
+body.reader-owed-it .oi-language-slot{margin-top:15px}
+body.reader-owed-it .oi-language-slot .app-language-support{margin:0}
+body.reader-owed-it .lt-ctaRow{gap:15px 24px;margin-top:22px;align-items:center}
+body.reader-owed-it .lt-appStoreBtn{width:151px;margin:0;min-height:0;line-height:0;flex:none;padding:0;border:0}
+body.reader-owed-it .lt-appStoreBtn img{display:block;width:151px;height:auto;aspect-ratio:119.66407/40}
+body.reader-owed-it .lt-textCta{display:inline-flex;align-items:center;font-size:16px;line-height:1.45;white-space:normal;min-height:44px}
+body.reader-owed-it .lt-textCta[href^="#"]:after{content:'↓';flex:none}
+body.reader-owed-it .lt-ctaRow:has(>#money-owed-hero-primary-download[hidden])::after{content:"";visibility:hidden;pointer-events:none;display:block;flex:none;width:151px;max-width:100%;aspect-ratio:119.66407/40;order:1}
+body.reader-owed-it .money-owed-download-reassurance{display:grid;gap:6px;margin-top:20px;color:var(--sub);font-size:13px;line-height:1.65;max-width:39em}
+body.reader-owed-it .lt-detailHeroVisual{width:min(100%,295px);max-width:none;margin:0 auto;position:relative;min-width:0}
+body.reader-owed-it .lt-detailHeroVisual:before{content:"";position:absolute;inset:8% 0;border:1px solid #fff;border-radius:50%;pointer-events:none}
+body.reader-owed-it .lt-detailHeroVisual img{display:block;width:100%;height:auto;border-radius:28px;box-shadow:0 22px 46px #1647331c;position:relative}
+body.reader-owed-it .lt-detailHeroVisual figcaption{font-size:13px;line-height:1.6;max-width:24em;margin:18px auto 0;text-align:center}
+body.reader-owed-it .money-owed-first-minute{margin:0 var(--side);padding:70px 0 52px}
+body.reader-owed-it .money-owed-first-minute__eyebrow{font-size:12px;letter-spacing:.075em;text-transform:uppercase;color:var(--green);font-weight:750;margin:0 0 17px}
+body.reader-owed-it .money-owed-first-minute h2{margin:0;max-width:20em;font-size:clamp(32px,3.3vw,46px)}
+body.reader-owed-it .oi-first-layout{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:9%;align-items:center;margin-top:32px}
+body.reader-owed-it .money-owed-first-minute__steps{list-style:none;padding:0;margin:0;counter-reset:none}
+body.reader-owed-it .money-owed-first-minute__steps li{display:grid;grid-template-columns:36px minmax(0,1fr);gap:20px;padding:25px 0;border-top:1px solid var(--line);margin:0}
+body.reader-owed-it .money-owed-first-minute__number{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#e8f7ee;color:var(--green);font-size:14px;font-weight:750}
+body.reader-owed-it .money-owed-first-minute__copy{display:grid;gap:8px;line-height:1.65;color:var(--sub);font-size:17px}
+body.reader-owed-it .money-owed-first-minute__copy>strong{font:750 23px/1.35 var(--display);letter-spacing:-.035em;color:var(--ink)}
+body.reader-owed-it .it-money{white-space:nowrap;font:inherit;color:inherit}
+body.reader-owed-it .oi-receipt{position:relative;isolation:isolate;padding:33px 30px 25px;background:#fff;border:1px solid var(--line);border-radius:24px;box-shadow:0 20px 54px #173d3210;min-width:0}
+body.reader-owed-it .oi-receipt:before{content:"";position:absolute;inset:-20px 0;background:radial-gradient(ellipse,#dff5e8,transparent 73%);z-index:-1;border-radius:45%}
+body.reader-owed-it .oi-receipt-person:before{content:attr(data-label);font:750 28px/1.3 var(--display);letter-spacing:-.035em}
+body.reader-owed-it .oi-receipt-line{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:baseline;justify-content:space-between;padding:21px 0;border-bottom:1px solid var(--line);font-size:14px;color:var(--sub)}
+body.reader-owed-it .oi-receipt-line:before{content:attr(data-label)}
+body.reader-owed-it .oi-receipt-line:after{content:attr(data-value);white-space:nowrap;font:730 25px/1.3 var(--display);color:var(--ink)}
+body.reader-owed-it .oi-receipt-result{position:relative;isolation:isolate;display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:9px 24px;padding:24px 0 2px}
+body.reader-owed-it .oi-receipt-result:before{content:attr(data-label);font-size:15px;color:var(--green)}
+body.reader-owed-it .oi-receipt-result:after{content:attr(data-value);font:760 38px/1.25 var(--display);white-space:nowrap;letter-spacing:-.05em;color:var(--hot)}
+body.reader-owed-it .money-owed-first-minute__note{max-width:54em;font-size:16px;color:var(--sub);margin:25px 0 14px}
+body.reader-owed-it .money-owed-first-minute__trust{font-size:13px;color:var(--green);margin:0}
+body.reader-owed-it .lt-detailSection{padding-block:60px}
+body.reader-owed-it .lt-detailSection>h2{max-width:23em;font-size:clamp(31px,3.15vw,44px)}
+body.reader-owed-it .lt-detailSection>p{max-width:74ch;color:#354a40;font-size:18px;line-height:1.8}
+body.reader-owed-it .solution-workflow-grid{gap:25px;margin-top:32px}
+body.reader-owed-it .solution-workflow-card{padding:27px 0;border:0;border-top:1px solid var(--line);border-radius:0;background:transparent;min-width:0}
+body.reader-owed-it .solution-workflow-card h3{font-size:25px;line-height:1.3;margin:0 0 17px;max-width:22em}
+body.reader-owed-it .solution-workflow-card p{font-size:17px;line-height:1.8;color:var(--sub)}
+body.reader-owed-it .money-owed-extra-features .solution-workflow-card:has(.oi-timeline){grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.7fr);grid-template-rows:1fr auto auto 1fr;column-gap:8%;align-items:start}
+body.reader-owed-it .money-owed-extra-features .solution-workflow-card:has(.oi-timeline)>h3{grid-column:1;grid-row:2;align-self:start}
+body.reader-owed-it .money-owed-extra-features .solution-workflow-card:has(.oi-timeline)>p{grid-column:1;grid-row:3;margin:0}
+body.reader-owed-it .oi-timeline{grid-column:2;grid-row:1/5;align-self:center;display:grid;justify-items:center;margin:0;padding:32px;background:radial-gradient(ellipse,#dff6e9,#f1faf5);border-radius:30px;min-width:0}
+body.reader-owed-it .oi-timeline img{width:min(100%,245px);height:auto;border-radius:27px;box-shadow:0 15px 34px #173e331a}
+body.reader-owed-it .oi-timeline figcaption{font-size:13px;line-height:1.6;text-align:center}
+body.reader-owed-it :is(.lt-maintenanceProof,.lt-trustNote,.lt-anniversaryNotice){margin:24px var(--side);max-width:none}
+body.reader-owed-it .lt-maintenanceProof{font-size:13px;color:var(--green)}
+body.reader-owed-it .lt-trustNote{font-size:15px;line-height:1.75;color:var(--sub);padding-bottom:30px}
+body.reader-owed-it .lt-detailCard,body.reader-owed-it .lt-compareCard{min-width:0;background:#f4faf6}
+body.reader-owed-it .lt-cardGrid--audience{grid-template-columns:repeat(2,minmax(0,1fr))}
+body.reader-owed-it .lt-detailCard :is(h3,p),body.reader-owed-it .lt-compareCard :is(h3,p){max-width:100%}
+body.reader-owed-it :is(.lt-cardCta,.lt-routeCard){min-height:44px;line-height:1.6;white-space:normal}
+body.reader-owed-it .lt-linkList,body.reader-owed-it .lt-related-links{padding-left:1.2em;line-height:1.7}
+body.reader-owed-it .lt-detailSection picture{display:block;max-width:750px;margin:38px auto 0}
+body.reader-owed-it .lt-detailSection picture img{width:100%;height:auto;border-radius:24px}
+body.reader-owed-it .lt-relatedCard{min-width:0}
+body.reader-owed-it .lt-relatedCard h3{font-size:25px;line-height:1.3;margin:0 0 15px}
+body.reader-owed-it .lt-relatedCard p{font-size:17px;line-height:1.75;color:var(--sub)}
+body.reader-owed-it :is(.money-owed-disclosure,.solution-faq-item)>summary{position:relative;display:block;padding-inline-end:32px;min-height:44px;font:730 clamp(20px,1.8vw,25px)/1.4 var(--display);letter-spacing:-.035em;text-wrap:pretty}
+body.reader-owed-it :is(.money-owed-disclosure,.solution-faq-item)>summary:after{position:absolute;inset-inline-end:4px;top:.55em;margin:0}
+body.reader-owed-it :is(.money-owed-disclosure,.solution-faq-item)>p{font-size:17px;line-height:1.8;color:var(--sub);max-width:74ch}
+body.reader-owed-it .lt-finalCta .lt-ctaRow{gap:20px 28px}
+body.reader-owed-it .lt-pageMeta{margin:0 var(--side);padding-block:25px;font-size:13px;color:var(--sub)}
+body.reader-owed-it .lt-pageMeta time{white-space:normal}
+body.reader-owed-it .best-next-step__card strong{position:relative;padding-inline-end:25px;overflow-wrap:normal}
+body.reader-owed-it .best-next-step__card strong:after{position:absolute;inset-inline-end:0;top:0;margin:0}
+/* Keep the real source QR and text geometry when its PNG is delayed or fails. */
+body.reader-owed-it .money-owed-hero-iphone-handoff{max-width:none;margin-top:25px!important;padding:22px!important;background:#ffffffc9!important;box-sizing:border-box}
+body.reader-owed-it .iphone-handoff__visible-copy{min-width:0;font-size:14px;line-height:1.5}
+body.reader-owed-it .iphone-handoff__visible-copy h2{font-size:21px;line-height:1.3;letter-spacing:-.035em;margin:0 0 10px}
+body.reader-owed-it .iphone-handoff__visible-copy .iphone-handoff__benefit{font-size:14px;line-height:1.6;margin:0 0 10px}
+body.reader-owed-it .iphone-handoff__instruction{margin:0 0 10px}
+body.reader-owed-it .iphone-handoff__fallback{display:inline-block;min-height:44px;padding-block:10px;line-height:1.6;color:var(--green)}
+body.reader-owed-it .iphone-handoff__visible-layout:has(.iphone-handoff__qr[hidden])::after{content:"";width:106px;height:106px;display:block;flex:none;visibility:hidden;pointer-events:none}
+body.reader-owed-it .iphone-handoff__visible-copy:has(.iphone-handoff__instruction[hidden])::after{content:"Inquadra il codice con la fotocamera dell’iPhone per aprire l’App Store.";display:block;visibility:hidden;pointer-events:none;font-size:inherit;line-height:inherit;font-weight:680;margin:0 0 10px}
+@media(min-width:961px) and (max-width:1200px){body.reader-owed-it #navigation{grid-template-columns:repeat(4,minmax(0,1fr))}body.reader-owed-it .lt-detailHeroGrid{gap:5%;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr)}}
+@media(max-width:960px){
+ body.reader-owed-it .lt-detailHeroGrid{grid-template-columns:minmax(0,1fr) minmax(0,.7fr);gap:7%}
+ body.reader-owed-it .lt-detailHero h1{font-size:clamp(35px,4.7vw,43px)}
+ body.reader-owed-it .lt-detailHeroContent>p:not(.lt-eyebrow){font-size:17px;line-height:1.7}
+ body.reader-owed-it .lt-detailHeroVisual{width:min(100%,245px)}
+ body.reader-owed-it .oi-first-layout{gap:6%;grid-template-columns:minmax(0,1fr) minmax(0,.85fr)}
+ body.reader-owed-it .oi-receipt{padding:26px 23px}
+}
+@media(max-width:760px){
+ body.reader-owed-it .lt-breadcrumb{font-size:12px;margin-block:14px 18px;gap:5px 8px}
+ body.reader-owed-it .lt-detailHero{padding-top:18px;padding-bottom:36px;border-radius:0 0 32px 32px}
+ body.reader-owed-it .lt-detailHeroGrid{display:flex;gap:32px;flex-direction:column}
+ body.reader-owed-it .lt-detailHero h1{font-size:clamp(31px,8.8vw,39px);line-height:1.12;max-width:11em}
+ body.reader-owed-it .lt-detailHeroContent>.lt-eyebrow{font-size:11px;line-height:1.6;margin-bottom:15px}
+ body.reader-owed-it .lt-detailHeroContent>p:not(.lt-eyebrow){font-size:17px;line-height:1.65;margin-top:20px}
+ body.reader-owed-it .lt-ctaRow{margin-top:20px;gap:12px 20px}
+ body.reader-owed-it .lt-textCta{font-size:15px}
+ body.reader-owed-it .money-owed-download-reassurance{font-size:12px;line-height:1.65;margin-top:17px}
+ body.reader-owed-it .lt-detailHeroVisual{width:230px;margin-top:4px}
+ body.reader-owed-it .money-owed-first-minute{padding-block:43px}
+ body.reader-owed-it .money-owed-first-minute h2{font-size:31px;line-height:1.2}
+ body.reader-owed-it .oi-first-layout{display:flex;flex-direction:column;gap:25px;margin-top:25px}
+ body.reader-owed-it .money-owed-first-minute__steps li{gap:15px;padding-block:22px}
+ body.reader-owed-it .money-owed-first-minute__copy>strong{font-size:22px}
+ body.reader-owed-it .money-owed-first-minute__copy{font-size:16px}
+ body.reader-owed-it .oi-receipt{width:100%;max-width:410px;padding:27px 24px}
+ body.reader-owed-it .oi-receipt-line{font-size:14px}
+ body.reader-owed-it .money-owed-first-minute__note{font-size:15px;margin-top:29px}
+ body.reader-owed-it .lt-detailSection{padding-block:43px}
+ body.reader-owed-it .lt-detailSection>h2{font-size:31px;line-height:1.2}
+ body.reader-owed-it .lt-detailSection>p{font-size:17px;line-height:1.8}
+ body.reader-owed-it :is(.solution-workflow-grid,.lt-cardGrid,.lt-compareGrid,.lt-relatedGrid){grid-template-columns:minmax(0,1fr)}
+ body.reader-owed-it .solution-workflow-grid{gap:6px}
+ body.reader-owed-it .solution-workflow-card{padding-block:24px}
+ body.reader-owed-it .solution-workflow-card h3{font-size:24px}
+ body.reader-owed-it .money-owed-extra-features .solution-workflow-card:has(.oi-timeline){display:block}
+ body.reader-owed-it .oi-timeline{margin-top:26px;padding:30px}
+ body.reader-owed-it .oi-timeline img{max-width:235px}
+ body.reader-owed-it .lt-detailCard,body.reader-owed-it .lt-compareCard,body.reader-owed-it .lt-relatedCard{padding:25px}
+ body.reader-owed-it .lt-finalCta{padding:28px 24px;border-radius:26px}
+ body.reader-owed-it .lt-finalCta h2{font-size:30px;line-height:1.2}
+ body.reader-owed-it :is(.money-owed-disclosure,.solution-faq-item)>summary{font-size:22px;line-height:1.4}
+}
+@container oi-hero (width < 16em){body.reader-owed-it .lt-detailHero h1{hyphens:auto;overflow-wrap:anywhere}}
+
+/* Six original destinations remain beside the original /it/ brand link. */
+@media(min-width:1201px){body.reader-owed-it #navigation{display:flex;justify-content:space-between;gap:17px;align-items:center}body.reader-owed-it #navigation li{flex:0 1 auto}body.reader-owed-it #navigation a{font-size:13px;line-height:1.5;max-width:10em}}
+@media(max-width:350px){body.reader-owed-it .lt-breadcrumb{margin-block:8px 8px}body.reader-owed-it .lt-detailHero{padding-top:9px}body.reader-owed-it .lt-detailHeroContent>.lt-eyebrow{margin-bottom:12px}body.reader-owed-it .lt-detailHeroContent>p:not(.lt-eyebrow){margin-top:16px}body.reader-owed-it .lt-ctaRow{margin-top:17px}}
+/* Bound the clipped labels themselves: WebKit otherwise includes their inline
+   text box in the page scroll range despite the 1px clipped parent. */
+body.reader-owed-it #toggle-label>span{position:absolute;inset:0;width:1px;height:1px;overflow:hidden}
+/* Keep source QR text in one stable stack, including its failed-image reserve. */
+body.reader-owed-it .iphone-handoff__visible-copy{display:flex;flex-direction:column;align-items:flex-start}
+body.reader-owed-it .iphone-handoff__instruction{margin:0 0 10px!important;font-size:inherit!important;line-height:inherit!important}
+body.reader-owed-it .iphone-handoff__fallback{margin:0!important}
+@media(max-width:760px){body.reader-owed-it h1 em{display:inline}}
+@media(max-width:350px){
+ body.reader-owed-it article>.site-locale-disclosure{margin-bottom:10px}
+ body.reader-owed-it .lt-detailHero{padding-top:0}
+ body.reader-owed-it .lt-breadcrumb{margin-block:4px 6px}
+ body.reader-owed-it .lt-detailHeroContent>p:not(.lt-eyebrow){font-size:16px;line-height:1.6}
+}
+@media(max-width:350px){
+ body.reader-owed-it .lt-ctaRow{gap:12px}
+ body.reader-owed-it .lt-ctaRow>.lt-textCta{flex:1 1 6.5em;display:block;line-height:1.4;padding-block:2px}
+ body.reader-owed-it .lt-ctaRow>.lt-textCta:after{display:inline;margin-inline-start:8px}
+}
+/* One received quarter of the original120€; the90€ text stays static. */
+body.reader-owed-it .oi-receipt-track{height:8px;position:relative;overflow:hidden;border-radius:999px;background:#dcefe3;margin-top:24px}
+body.reader-owed-it .oi-receipt-track:before{content:"";display:block;width:25%;height:100%;border-radius:inherit;background:#287258;transform-origin:left;animation:oi-payment-reveal .72s cubic-bezier(.2,.65,.25,1) both}
+body.reader-owed-it .oi-receipt-track.motion-paused:before{animation-play-state:paused}
+@keyframes oi-payment-reveal{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@media(prefers-reduced-motion:reduce),print{body.reader-owed-it .oi-receipt-track:before{animation:none;transform:none}}
+@media(scripting:none){body.reader-owed-it .oi-receipt-track:before{animation:none;transform:none}}
+/* Keep the source first-step clauses whole at ordinary phone sizes. */
+body.reader-owed-it .money-owed-first-minute{container:oi-first/inline-size}
+body.reader-owed-it .money-owed-first-minute h2{hyphens:manual;overflow-wrap:normal}
+body.reader-owed-it .oi-first-clause{display:block}
+body.reader-owed-it .lt-detailHero .lt-textCta[href^="#"]{display:block}
+body.reader-owed-it .lt-detailHero .lt-textCta[href^="#"]:after{content:none}
+body.reader-owed-it .oi-start-ending{display:inline-block;white-space:nowrap}
+body.reader-owed-it .oi-start-ending:after{content:'↓';display:inline-block;margin-inline-start:.4em}
+@media(max-width:760px){body.reader-owed-it .money-owed-first-minute h2{font-size:clamp(26px,7.25vw,31px);line-height:1.25}}
+@container oi-first (width < 12em){body.reader-owed-it .money-owed-first-minute h2{hyphens:auto;overflow-wrap:anywhere}}
+/* Automatic hyphens are reserved for genuinely tight, enlarged columns. */
+body.reader-owed-it :is(.lt-detailSection,.lt-detailCard,.solution-workflow-card,.lt-relatedCard,.solution-faq-item,.money-owed-disclosure,.lt-finalCta){container-type:inline-size}
+@container (width < 12em){body.reader-owed-it :is(h2,h3,summary){hyphens:auto;overflow-wrap:anywhere;hyphenate-limit-chars:7 3 3}}
