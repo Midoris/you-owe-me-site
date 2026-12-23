@@ -120,3 +120,19 @@ body.reader-loans-pt .lt-pageMeta{margin:0;padding:12px var(--side) 45px;font-si
 @container lp-main (max-width:24em){body.reader-loans-pt .plrt-hero .plrt-actions{flex-direction:column;align-items:start}}
 @media(max-width:350px){body.reader-loans-pt h1{font-size:31px}body.reader-loans-pt .plrt-eyebrow{font-size:11px}body.reader-loans-pt .plrt-hero .plrt-button{padding-inline:16px}}
 @container lp-main (max-width:14em){body.reader-loans-pt :is(h1,h2,h3,summary){hyphens:auto;overflow-wrap:normal;text-wrap:wrap;-webkit-hyphenate-limit-before:3;-webkit-hyphenate-limit-after:3}}
+
+/* Keep the payment beside its introduction and local iPhone actions when
+   both columns have room; preserve the source order with enlarged text. */
+@media(min-width:1150px){
+ @container lp-main (min-width:50em){
+  body.reader-loans-pt .plrt-record-once__grid{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:min-content 1fr;gap:30px 6%}
+  body.reader-loans-pt .plrt-record-once__copy{grid-column:1;grid-row:1}
+  body.reader-loans-pt .plrt-record-once__connected{grid-column:2;grid-row:1 / span 2}
+  body.reader-loans-pt .plrt-record-once__handoff{grid-column:1;grid-row:2;flex-wrap:wrap;gap:24px;align-self:start;margin-top:0}
+  body.reader-loans-pt .plrt-record-once__handoff .iphone-handoff{flex:0 1 100%}
+ }
+}
+/* The native tablet places the payment on row two, in one complete track. */
+@media(max-width:960px){
+ body.reader-loans-pt .plrt-record-once__grid{grid-template-columns:minmax(0,1fr)}
+}
