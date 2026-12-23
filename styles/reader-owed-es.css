@@ -129,3 +129,5 @@
  .money-owed-solution-page.locale-page .lt-breadcrumb>[aria-hidden="true"]{display:none}
  .money-owed-solution-page.locale-page .lt-breadcrumb>:not([aria-hidden="true"]){flex-basis:100%;max-inline-size:100%}
 }
+/* Keep the first steps in place when the paired QR replaces the 151px badge. Match its SVG viewBox. */
+.money-owed-solution-page:lang(es) .lt-ctaRow:has(>#money-owed-hero-primary-download[hidden])::after{content:"";visibility:hidden;pointer-events:none;display:block;flex:none;box-sizing:border-box;width:151px;aspect-ratio:119.66407 / 40;max-width:100%}
