@@ -1,3 +1,4 @@
+import {normalizeReviewedSplitArReaderSource, assertReviewedSplitArReader, splitArReview, splitArFragments} from '../tests/helpers/reviewed-split-ar-reader.mjs';
 import {createHash} from 'node:crypto';
 import {normalizeReviewedSplitDeReaderSource, assertReviewedSplitDeReader, splitDeReview, splitDeFragments} from '../tests/helpers/reviewed-split-de-reader.mjs';
 import {normalizeReviewedSplitEsReaderSource, assertReviewedSplitEsReader, splitEsReview, splitEsFragments} from '../tests/helpers/reviewed-split-es-reader.mjs';
@@ -84,7 +85,7 @@ test('late clipboard/share results keep true success events but cannot restore f
 
 test('all other locale markup and duplicate-name behavior match the exact production parent',()=>{
  for(const lang of Object.keys(paths).filter(lang=>lang!=='en')){
-  const markup=lang==='es'?normalizeReviewedSplitEsReaderSource(read(paths[lang]),paths[lang]):lang==='de'?normalizeReviewedSplitDeReaderSource(read(paths[lang]),paths[lang]):read(paths[lang]);
+  const markup=lang==='es'?normalizeReviewedSplitEsReaderSource(read(paths[lang]),paths[lang]):lang==='de'?normalizeReviewedSplitDeReaderSource(read(paths[lang]),paths[lang]):lang==='ar'?normalizeReviewedSplitArReaderSource(read(paths[lang]),paths[lang]):read(paths[lang]);
   assert.equal(normalizeReviewedPortugueseSplitOpeningSource(markup,paths[lang]),previous(paths[lang]),lang+': markup');
   const e=runtime(lang,{legacyPortuguese:lang==='pt-BR'}),p=runtime(lang,{parent:true});
   for(const env of [e,p]){name(env,0,'Alex');name(env,1,'Alex');enter(env,'90');}
@@ -267,4 +268,68 @@ test('085 local copy presentation owns only completed current replies including 
  const old=fixture();old.feedback.textContent=old.strings['Copied summary and calculator link.'];old.click(old.copyButton);old.flush();assert.equal(old.calls.length,0,'old message is not a new result');
  const blocked=fixture();blocked.click(blocked.copyButton,false);blocked.respond(blocked.strings['Copied summary and calculator link.']);blocked.flush();assert.equal(blocked.calls.length,0,'no started source action');
  const changed=fixture();changed.click(changed.copyButton);changed.respond(changed.strings['Copied summary and calculator link.']);changed.feedback.textContent=changed.strings['Shared result.'];changed.flush();assert.equal(changed.calls.length,0,'changed reply before frame');
+});
+
+// 092 inverse is confined to the historical markup assertion. These checks
+// inspect the actual Arabic document and execute its unchanged controller.
+const splitArBytes=file=>readFileSync(new URL('../'+file,import.meta.url));
+const splitArBaseline=execFileSync('git',['show','9f9ffa29:'+splitArReview.file],{encoding:'utf8'});
+test('092 Arabic reader preserves original content, isolated numbers, assets and reversible fragments',()=>{
+ const current=read(splitArReview.file);
+ assertReviewedSplitArReader(current,splitArBaseline,splitArBytes);
+ assert.equal(normalizeReviewedSplitArReaderSource(current,splitArReview.file),splitArBaseline);
+ assert.equal(normalizeReviewedSplitArReaderSource(Buffer.from(current),splitArReview.file).toString(),splitArBaseline);
+ assert.equal(normalizeReviewedSplitArReaderSource(current,'unrelated/'+splitArReview.file),current);
+ for(const [value,pin] of [[current,splitArReview.after],[splitArBaseline,splitArReview.before],[read(splitArReview.cssFile),splitArReview.css]])assert.equal(createHash('sha256').update(value).digest('hex'),pin);
+ for(const [now,before] of splitArFragments){assert.equal(current.split(now).length,2);assert.equal(splitArBaseline.split(before).length,2)}
+});
+test('092 active DOM independently rejects each metadata, link, number, action and dependency mutation',()=>{
+ const current=read(splitArReview.file),mutants=[];
+ assertReviewedSplitArReader(current,splitArBaseline,splitArBytes);
+ const each=(re,change)=>{for(const m of current.matchAll(re))mutants.push(current.slice(0,m.index)+change(m)+current.slice(m.index+m[0].length))};
+ each(/<a\b[^>]*>/g,m=>m[0].replace(/href="([^"]*)"/,'href="$1?changed=1"'));
+ each(/<t[hd]\b[^>]*>[\s\S]*?<\/t[hd]>/g,m=>m[0].replace('>','>changed '));
+ each(/<bdi\b[^>]*>[\s\S]*?<\/bdi>/g,m=>m[0].replace('>','>9'));
+ each(/<bdi\b[^>]*>/g,m=>m[0].replace('dir="ltr"','dir="rtl"'));
+ each(/<p\b[^>]*>[\s\S]*?<\/p>/g,m=>m[0].replace('>','>changed '));
+ each(/<meta\b[^>]*>/g,m=>m[0].replace(/(content|charset)="/,'$1="changed '));
+ each(/(?:data-action|data-track-location|data-cta-location|data-source-page|data-source-cluster|data-step-analytics-id|data-iphone-handoff-replaces|headers|data-label|aria-live|aria-describedby|datetime)="[^"]*"/g,m=>m[0].replace('="','="changed-'));
+ each(/<script\b[^>]*src="[^"]+"[^>]*><\/script>/g,m=>m[0].replace('src="','src="/changed'));
+ each(/(?:aria-labelledby|aria-label|aria-controls)="[^"]*"/g,m=>m[0].replace('="','="changed-'));
+ for(const token of ['فتح القائمة','إغلاق','Sam → Alex','Sam → Mia','25 $','10 $']){
+  let start=0;
+  while((start=current.indexOf(token,start))!==-1){mutants.push(current.slice(0,start)+'changed-'+current.slice(start));start+=token.length}
+ }
+ for(let i=0;i<mutants.length;i++){
+  assert.notEqual(mutants[i],current,'mutation '+i);
+  assert.throws(()=>assertReviewedSplitArReader(mutants[i],splitArBaseline,splitArBytes),undefined,'active mutation '+i);
+  assert.equal(normalizeReviewedSplitArReaderSource(mutants[i],splitArReview.file),mutants[i],'must not invert mutation '+i);
+ }
+ for(const [file,token] of [[splitArReview.cssFile,'animation-play-state:paused'],['styles/reader-split-es.css','content:attr(data-label)'],['scripts/reader-split-localized.js','current === prior'],['scripts/split-expense-calculator.js','MAX_PEOPLE = 12'],['scripts/arabic-number-input.js','normalizeAmount']]){
+  const changed=read(file).replace(token,'changed');assert.notEqual(changed,read(file));
+  assert.throws(()=>assertReviewedSplitArReader(current,splitArBaseline,f=>f===file?changed:splitArBytes(f)),undefined,file);
+ }
+});
+test('092 actual Arabic controller retains parsing, exact bidi example, edit, reset and native preparation',async()=>{
+ const current=runtime('ar'),prior=runtime('ar',{parent:true});
+ // Align only ephemeral IDs, so independent runs compare every financial field.
+ Object.assign(current.api.state,plain(prior.api.state));current.api.render();
+ for(const raw of ['12.50','١٢٫٥٠','1,234.50','١٬٢٣٤٫٥٠','0.01','٠٫٠١','1000000','1000000.01','١٬٢٣٤.٥٠','-1','0']){
+  for(const env of [current,prior])enter(env,raw);
+  assert.deepEqual(plain(current.api.calculate()),plain(prior.api.calculate()),raw);
+  assert.equal(current.query('.expense-validation').textContent,prior.query('.expense-validation').textContent,raw+': validation');
+  assert.equal(current.query('[data-settlement]').textContent,prior.query('[data-settlement]').textContent,raw+': settlements');
+ }
+ for(const env of [current,prior])env.action('use-example');
+ Object.assign(current.api.state,plain(prior.api.state));current.api.render();
+ assert.deepEqual(plain(cleanState(current.api.state)),plain(cleanState(prior.api.state)));
+ assert.equal(current.api.buildSummaryText(current.api.calculate()),prior.api.buildSummaryText(prior.api.calculate()));
+ current.action('copy-summary');prior.action('copy-summary');await tick();
+ assert.deepEqual(current.copied,prior.copied);
+ assert.deepEqual(plain(current.api.preparedTransfer()),plain(prior.api.preparedTransfer()));
+ for(const env of [current,prior]){name(env,0,'اسم طويل Alex');env.action('add-person');env.action('add-expense')}
+ assert.deepEqual(plain(cleanState(current.api.state)),plain(cleanState(prior.api.state)));
+ for(const env of [current,prior])env.action('clear-all');
+ assert.deepEqual(plain(cleanState(current.api.state)),plain(cleanState(prior.api.state)));
+ noSideEffects(current);noSideEffects(prior);
 });

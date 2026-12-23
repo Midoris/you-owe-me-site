@@ -1,3 +1,4 @@
+import {normalizeReviewedSplitArReaderSource} from '../tests/helpers/reviewed-split-ar-reader.mjs';
 import {normalizeReviewedOwedRecordArReaderSource} from '../tests/helpers/reviewed-owed-record-ar-reader.mjs';
 import {normalizeReviewedRoommateDeReaderSource,roommateDeReaderReview,roommateDeReaderFragments,assertRoommateDeReaderCurrent,assertRoommateDeReaderSemantics} from '../tests/helpers/reviewed-roommate-de-reader.mjs';
 import {normalizeReviewedRoommateEsReaderSource,roommateEsReaderReview,roommateEsReaderFragments,assertReviewedRoommateReaderCurrent,assertReviewedRoommateReaderSemantics} from '../tests/helpers/reviewed-roommate-es-reader.mjs';
@@ -108,6 +109,7 @@ test('English workbook,CSV,hero,builder,story and Arabic Store assets remain byt
    return sharedAssetVersions[path]?start+reference+'?v=approved-cache'+end:original;
   });
  const readers = new Map([
+  ['ar/tools/split-expense-calculator/index.html', normalizeReviewedSplitArReaderSource],
   ['de/tools/wg-kasse-vorlage/index.html', normalizeReviewedRoommateDeReaderSource],
   ['es/herramientas/plantilla-gastos-piso-compartido/index.html', normalizeReviewedRoommateEsReaderSource],
   ['ar/blog/how-to-keep-track-of-who-owes-you-money/index.html', normalizeReviewedOwedRecordArReaderSource],
