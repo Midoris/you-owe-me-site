@@ -1,3 +1,4 @@
+import {normalizeReviewedSplitPtReaderSource} from '../tests/helpers/reviewed-split-pt-reader.mjs';
 import {normalizeReviewedSplitJaReaderSource} from '../tests/helpers/reviewed-split-ja-reader.mjs';
 import {normalizeReviewedSplitFrReaderSource} from '../tests/helpers/reviewed-split-fr-reader.mjs';
 import {normalizeReviewedSplitArReaderSource, assertReviewedSplitArReader, splitArReview, splitArFragments} from '../tests/helpers/reviewed-split-ar-reader.mjs';
@@ -21,7 +22,7 @@ const paths={en:'tools/split-expense-calculator/index.html',es:'es/herramientas/
 const dependencies=['arabic-number-input','french-number-input','portuguese-number-input','italian-number-input','polish-number-input','split-expense-locale','tool-transfer'].map(name=>read('scripts/'+name+'.js'));
 const plain=x=>JSON.parse(JSON.stringify(x));
 function runtime(lang='en',options={}) {
-  const raw=(options.parent?previous:read)(paths[lang]);const doc=parseStaticPage(options.legacyPortuguese?normalizeReviewedPortugueseSplitOpeningSource(raw,paths[lang]):raw);doc.documentElement={lang};
+  const raw=(options.parent?previous:read)(paths[lang]);const doc=parseStaticPage(options.legacyPortuguese?normalizeReviewedPortugueseSplitOpeningSource(lang==='pt-BR'?normalizeReviewedSplitPtReaderSource(raw,paths[lang]):raw,paths[lang]):raw);doc.documentElement={lang};
   const decorate=node=>{node.focus=()=>{doc.activeElement=node;};node.removeEventListener=(type,callback)=>node.listeners.set(type,(node.listeners.get(type)||[]).filter(item=>item.callback!==callback));Object.defineProperty(node,'dataset',{get:()=>Object.fromEntries([...node.attributes].filter(([key])=>key.startsWith('data-')).map(([key,value])=>[key.slice(5).replace(/-([a-z])/g,(_,c)=>c.toUpperCase()),value]))});};
   [doc,...doc.querySelectorAll('*')].forEach(decorate);const make=doc.createElement;doc.createElement=tag=>{const node=make(tag);decorate(node);return node;};doc.getElementById=id=>doc.querySelector('#'+id);doc.visibilityState='visible';
   const storage=new Map(options.storage||[]),writes=[],requests=[],events=[],copied=[],shared=[],confirmations=[],controls={confirm:true};
@@ -92,6 +93,7 @@ test('all other locale markup and duplicate-name behavior match the exact produc
   ['ar',normalizeReviewedSplitArReaderSource],
   ['fr',normalizeReviewedSplitFrReaderSource],
   ['ja',normalizeReviewedSplitJaReaderSource],
+  ['pt-BR',normalizeReviewedSplitPtReaderSource],
  ]);
  for(const lang of Object.keys(paths).filter(lang=>lang!=='en')){
   const source=read(paths[lang]),restore=reviewedSplitReaders.get(lang);

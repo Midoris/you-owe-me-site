@@ -1,3 +1,5 @@
+import {createHash} from 'node:crypto';
+import {normalizeReviewedSplitPtReaderSource,splitPtReview} from '../tests/helpers/reviewed-split-pt-reader.mjs';
 import {normalizeReviewedHomeSeoMenuSource} from '../tests/helpers/reviewed-language-copy.mjs';
 import test from 'node:test';import assert from 'node:assert/strict';import {readFileSync} from 'node:fs';import {execFileSync} from 'node:child_process';import {siteLocales,sharedAssetVersions} from '../content/site-locales.mjs';import {renderLocaleHtml} from './sync-site-locales.mjs';
 const base='c715c1dd5f36a385c3af3ad7b997ea600aa5c376',route='/solutions/personal-loan-repayment-tracker/',path='content/site-locales.mjs',read=f=>readFileSync(new URL('../'+f,import.meta.url),'utf8'),old=f=>execFileSync('git',['show',base+':'+f],{encoding:'utf8'});
@@ -5,6 +7,30 @@ const addition='      "/solutions/personal-loan-repayment-tracker/": {\n        
 test('loan solution cache governance adds exactly one English route mapping and preserves every other metadata object',async()=>{
  const reviewedSource=normalizeReviewedHomeSeoMenuSource(read(path),path);assert.equal(reviewedSource,old(path).replace(anchor,anchor+addition));const reviewed=await import('data:text/javascript;base64,'+Buffer.from(reviewedSource).toString('base64'));const prior=await import('data:text/javascript;base64,'+Buffer.from(old(path)).toString('base64'));assert.deepEqual(reviewed.sharedAssetVersions,prior.sharedAssetVersions);assert.deepEqual(reviewed.siteLocales.filter(l=>l.code!=='en'),prior.siteLocales.filter(l=>l.code!=='en'));const en=structuredClone(reviewed.siteLocales.find(l=>l.code==='en'));assert.deepEqual(en.assetVersionsByRoute[route],{'/scripts/analytics.js':'editorial20261201-20'});delete en.assetVersionsByRoute[route];assert.deepEqual(en,prior.siteLocales.find(l=>l.code==='en'));
 });
+// 113 only: preserve both renderer versions, with two separately signed
+// input/output pairs. Unknown bytes are never inverted or silently admitted.
+function reviewedPtRendererResult(source,job,locales,legacy){
+ const hash=s=>createHash('sha256').update(s).digest('hex');
+ const file=job.route.slice(1)+'index.html';
+ assert.equal(file,splitPtReview.file);
+ assert.equal(hash(source),splitPtReview.after);
+ const original=execFileSync('git',['show','9f9ffa29:'+file],{encoding:'utf8'});
+ assert.equal(hash(original),splitPtReview.before);
+ const result=renderLocaleHtml(source,job.english,job.language,locales);
+ const query=legacy?splitPtReview.legacy.previousQuery:splitPtReview.legacy.currentQuery;
+ assert.equal(result.split(query).length,2,'one exact PT controller query');
+ assert.equal(hash(result),legacy?splitPtReview.legacy.after:splitPtReview.after);
+ if(!legacy)assert.equal(result,source,'current renderer remains idempotent');
+ const restored=normalizeReviewedSplitPtReaderSource(result,file);
+ assert.equal(hash(restored),legacy?splitPtReview.legacy.before:splitPtReview.before);
+ assert.equal(restored,renderLocaleHtml(original,job.english,job.language,locales),'exact old/new renderer square');
+ assert.equal(renderLocaleHtml(normalizeReviewedSplitPtReaderSource(source,file),job.english,job.language,locales),restored);
+ return restored;
+}
 test('final loan solution roundtrip retains query20 while all69 other reviewed renderer jobs retain exact results',async()=>{
- const prior=await import('data:text/javascript;base64,'+Buffer.from(old(path)).toString('base64'));const current=read(route.slice(1)+'index.html');assert.match(current,/analytics\.js\?v=editorial20261201-20/);assert.equal(renderLocaleHtml(current,route,'en'),current);const jobs=new Map();for(const locale of siteLocales)for(const page of locale.pages.filter(p=>p.complete)){jobs.set('en:'+page.en,{language:'en',route:page.en,english:page.en});jobs.set(locale.code+':'+page[locale.code],{language:locale.code,route:page[locale.code],english:page.en});}let count=0;for(const job of jobs.values()){if(job.language==='en'&&job.route===route)continue;const source=read(job.route.slice(1)+'index.html');assert.equal(normalizeReviewedHomeSeoMenuSource(renderLocaleHtml(source,job.english,job.language,siteLocales),job.route.slice(1)+'index.html'),normalizeReviewedHomeSeoMenuSource(renderLocaleHtml(source,job.english,job.language,prior.siteLocales),job.route.slice(1)+'index.html'),job.route);count++;}assert.equal(jobs.size,70);assert.equal(count,69);
+ const prior=await import('data:text/javascript;base64,'+Buffer.from(old(path)).toString('base64'));const current=read(route.slice(1)+'index.html');assert.match(current,/analytics\.js\?v=editorial20261201-20/);assert.equal(renderLocaleHtml(current,route,'en'),current);const jobs=new Map();for(const locale of siteLocales)for(const page of locale.pages.filter(p=>p.complete)){jobs.set('en:'+page.en,{language:'en',route:page.en,english:page.en});jobs.set(locale.code+':'+page[locale.code],{language:locale.code,route:page[locale.code],english:page.en});}let count=0;for(const job of jobs.values()){if(job.language==='en'&&job.route===route)continue;const source=read(job.route.slice(1)+'index.html');
+ const reviewedPt=job.route.slice(1)+'index.html'===splitPtReview.file;
+ const rendered=reviewedPt?reviewedPtRendererResult(source,job,siteLocales,false):renderLocaleHtml(source,job.english,job.language,siteLocales);
+ const oldRendered=reviewedPt?reviewedPtRendererResult(source,job,prior.siteLocales,true):renderLocaleHtml(source,job.english,job.language,prior.siteLocales);
+ assert.equal(normalizeReviewedHomeSeoMenuSource(rendered,job.route.slice(1)+'index.html'),normalizeReviewedHomeSeoMenuSource(oldRendered,job.route.slice(1)+'index.html'),job.route);count++;}assert.equal(jobs.size,70);assert.equal(count,69);
 });

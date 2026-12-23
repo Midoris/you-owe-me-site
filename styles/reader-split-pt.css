@@ -1,0 +1,232 @@
+/* Portuguese calculator: the unchanged reader calculator primitives supply the
+   controls; the existing PT opening keeps its empty model and original jumps. */
+body.reader-split-pt #main{background:#fff}
+body.reader-split-pt #navigation{grid-template-columns:repeat(7,minmax(0,1fr));gap:0 18px;font-size:14px}
+body.reader-split-pt .identity{display:flex;align-items:center;gap:9px}
+body.reader-split-pt #toggle-label>span{position:absolute;inset:0;width:1px;height:1px;overflow:hidden}
+body.reader-split-pt .pt-split-opening{padding:0 var(--side) 50px;background:radial-gradient(ellipse at 80% 12%,#e1f6e9,transparent 48%),linear-gradient(#fff,#f2faf6);border-radius:0 0 40px 40px;min-width:0}
+body.reader-split-pt .pt-split-opening>.lt-breadcrumb{margin:0;padding-block:21px 12px;gap:5px 9px;font-size:13px;line-height:1.6}
+body.reader-split-pt .lt-breadcrumb a{display:inline;white-space:normal}
+body.reader-split-pt .calculator-hero{display:block;padding:20px 0 25px;background:none;border-radius:0;min-width:0}
+body.reader-split-pt .calculator-hero h1{font-size:clamp(38px,4.25vw,59px);line-height:1.1;max-width:25ch;letter-spacing:-.055em;margin:0;hyphens:manual;overflow-wrap:normal}
+body.reader-split-pt h1 em{display:inline;font-style:normal;color:var(--green)}
+body.reader-split-pt .pt-split-intro{font-size:18px;line-height:1.65;color:var(--sub);margin-top:18px;max-width:60ch}
+body.reader-split-pt .split-calculator{margin:0;scroll-margin-block:24px}
+body.reader-split-pt .calculator-card{padding:30px;border-radius:28px;container:split-pt-form / inline-size;box-shadow:0 16px 35px #173d3208}
+body.reader-split-pt .calculator-card-header h2{font-size:30px;line-height:1.2;margin-bottom:10px}
+body.reader-split-pt .calculator-card-header p{font-size:14px;line-height:1.65;max-width:76ch;margin:0;color:var(--sub)}
+body.reader-split-pt .calculator-actions{gap:12px 16px;margin:20px 0 0;padding:0;border:0}
+body.reader-split-pt .calculator-actions [data-action=use-example]{background:var(--hot);border-color:var(--hot);color:#fff;font-size:15px;min-height:46px}
+body.reader-split-pt .calculator-actions [data-action=use-example]:is(:hover,:active,:focus-visible){background:#1b5945;color:#fff}
+body.reader-split-pt .calculator-controls{grid-template-columns:150px minmax(0,1fr);gap:28px;margin-top:24px}
+body.reader-split-pt .people-controls{align-items:start;flex-wrap:wrap}
+body.reader-split-pt .people-disclosure{flex:1 1 18em;min-width:0}
+body.reader-split-pt .people-disclosure summary{display:block;position:relative;padding-inline-end:27px;min-height:49px;font-size:15px;line-height:1.5;overflow-wrap:anywhere}
+body.reader-split-pt .people-disclosure summary:after{position:absolute;inset-inline-end:3px;top:1em;margin:0}
+body.reader-split-pt .people-list{padding-top:18px}
+body.reader-split-pt .person-row{align-items:end;min-width:0}
+body.reader-split-pt .person-row label{overflow-wrap:anywhere}
+body.reader-split-pt :is(.calculator-input,.calculator-select){font-size:16px;line-height:1.4;min-height:49px;padding:11px 13px;max-width:100%}
+body.reader-split-pt .calculator-select{height:calc(1.4em + 24px)}
+body.reader-split-pt .calculator-input[aria-invalid=true],body.reader-split-pt .calculator-select[aria-invalid=true]{border-color:#97483b;background:#fffaf7}
+body.reader-split-pt :is(.calculator-input,.calculator-select):focus-visible{outline:3px solid #287258;outline-offset:3px}
+body.reader-split-pt :is(.small-action,.secondary-action,.split-result-action,.remove-action){white-space:normal;font-size:14px;line-height:1.5;min-height:44px;max-width:100%}
+body.reader-split-pt .calculator-grid{gap:32px;margin-top:23px;align-items:start;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr)}
+body.reader-split-pt .calculator-editor{min-width:0;scroll-margin-block:24px}
+body.reader-split-pt .calculator-panel{min-width:0}
+body.reader-split-pt .panel-heading{margin-bottom:16px;align-items:baseline;flex-wrap:wrap;gap:8px 15px}
+body.reader-split-pt .panel-heading h3{font-size:26px;line-height:1.25}
+body.reader-split-pt .panel-heading .small-action{font-size:14px}
+body.reader-split-pt .expenses-list{gap:24px}
+body.reader-split-pt .expense-card{min-width:0;padding-top:18px;display:flex;flex-direction:column}
+body.reader-split-pt .expense-card-header{order:0;margin-bottom:17px;align-items:baseline}
+body.reader-split-pt .expense-card-title{font-size:19px;line-height:1.4}
+body.reader-split-pt .expense-fields{order:1;gap:14px;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:end}
+body.reader-split-pt .expense-fields>.field{display:flex;flex-direction:column;height:100%}
+body.reader-split-pt .expense-fields>.field>label{flex:1}
+body.reader-split-pt .expense-validation{order:2}
+body.reader-split-pt .expense-card>.included-people{order:3}
+body.reader-split-pt .expense-card>.field{order:4}
+body.reader-split-pt .expense-card>.split-type{order:5}
+body.reader-split-pt .field label,body.reader-split-pt .included-people legend{font-size:14px;line-height:1.5;margin-bottom:8px;overflow-wrap:anywhere}
+body.reader-split-pt .included-people{margin-top:20px}
+body.reader-split-pt .checkbox-grid{gap:9px}
+body.reader-split-pt .checkbox-pill span{font-size:14px;line-height:1.5;padding:10px 13px;overflow-wrap:anywhere}
+body.reader-split-pt .split-type{flex-wrap:wrap;gap:7px;font-size:13px}
+body.reader-split-pt .expense-entry-help{font-size:13px;line-height:1.65;margin-top:15px;max-width:76ch;color:var(--sub)}
+body.reader-split-pt .pt-split-jumps{margin-top:18px}
+body.reader-split-pt :is(.pt-split-jumps a,.pt-split-edit){display:inline-flex;align-items:center;min-height:44px;padding-block:10px;font-size:15px;line-height:1.5;text-underline-offset:.2em}
+body.reader-split-pt .results-panel{position:static;order:0;padding:25px;min-width:0;scroll-margin-block:24px;container:split-pt-results / inline-size;overflow-anchor:none}
+body.reader-split-pt .results-heading{display:flex;align-items:baseline;flex-wrap:wrap;gap:5px 20px;margin-bottom:21px}
+body.reader-split-pt .results-heading h3{font-size:27px;line-height:1.2;margin:0}
+body.reader-split-pt .pt-split-edit{font-size:14px;margin:0}
+body.reader-split-pt .settlement-list{min-height:0}
+body.reader-split-pt .empty-result{font-size:16px;line-height:1.65}
+body.reader-split-pt .settlement-item{display:block;font-size:18px;line-height:1.65;padding:18px;text-wrap:pretty;overflow-wrap:anywhere}
+body.reader-split-pt .settlement-item :is(.money-token,.pt-money-token){display:inline-block;max-inline-size:100%;white-space:normal!important;overflow-wrap:normal;vertical-align:baseline}
+body.reader-split-pt .settlement-block.motion-paused .settlement-item,body.reader-split-pt:not(.reader-ready) .settlement-item{animation-play-state:paused}
+body.reader-split-pt .result-item{flex-wrap:wrap;gap:7px 15px;font-size:15px;line-height:1.6}
+body.reader-split-pt .result-item>strong{font-size:inherit;min-width:0;max-width:100%;white-space:normal;overflow-wrap:normal}
+body.reader-split-pt .result-item :is(.money-token,.pt-money-token){display:inline-block;max-width:100%;white-space:normal;overflow-wrap:normal}
+body.reader-split-pt .split-result-breakdown summary{display:block;position:relative;padding-inline-end:27px;font-size:16px;line-height:1.5}
+body.reader-split-pt .split-result-breakdown summary:after{position:absolute;inset-inline-end:3px;top:.5em;margin:0}
+body.reader-split-pt .split-result-actions__buttons{align-items:flex-start}
+body.reader-split-pt .copy-status{color:#103e32;font-size:14px;line-height:1.6;min-height:0;margin:0;scroll-margin-block:18px;overflow-wrap:anywhere}
+body.reader-split-pt .split-result-app-card{margin-top:18px}
+body.reader-split-pt .split-result-app-card h4{font-size:25px;line-height:1.3}
+body.reader-split-pt .split-result-app-card p{font-size:14px;line-height:1.7}
+body.reader-split-pt .lt-appStoreBtn{display:inline-block;width:151px;margin:0;padding:0;max-width:100%;line-height:0;min-height:0;border:0}
+body.reader-split-pt .lt-appStoreBtn img{width:100%;height:auto;aspect-ratio:119.66407/40}
+body.reader-split-pt .split-result-app-card__actions{display:flex;flex-direction:column;align-items:flex-start;gap:17px;margin-top:22px}
+body.reader-split-pt .split-result-app-card__price{font-size:13px;color:var(--sub);margin:0}
+body.reader-split-pt .split-result-app-card__learn-more{font-size:14px;line-height:1.65}
+body.reader-split-pt [data-tool-transfer]{margin-top:25px;padding-top:24px;border-top:1px solid var(--line)}
+body.reader-split-pt [data-tool-transfer] h3{font-size:25px;line-height:1.3;margin:0 0 15px}
+body.reader-split-pt [data-tool-transfer] p{font-size:14px;line-height:1.7;margin:15px 0 0;color:var(--sub)}
+body.reader-split-pt .tool-transfer-primary{background:#103e32;border-color:#103e32;color:#fff;margin-top:18px}
+body.reader-split-pt .tool-transfer-primary:is(:hover,:active,:focus-visible){background:#1b5945;color:#fff}
+body.reader-split-pt .split-result-iphone-handoff{max-width:100%;margin-top:20px}
+body.reader-split-pt .iphone-handoff__visible-layout{display:flex;align-items:center;gap:20px}
+body.reader-split-pt .iphone-handoff__visible-copy{min-width:0}
+body.reader-split-pt .iphone-handoff__visible-copy h5{font:750 21px/1.4 var(--display);letter-spacing:-.035em;margin:0 0 14px}
+body.reader-split-pt .iphone-handoff__visible-copy p{font-size:14px;line-height:1.65;margin:12px 0 0}
+body.reader-split-pt .iphone-handoff__fallback{min-height:44px;display:inline-block;padding-block:10px;font-size:14px}
+body.reader-split-pt .iphone-handoff__qr{width:126px;height:126px;flex:none}
+body.reader-split-pt .post.featured{padding:0!important;margin:0!important}
+body.reader-split-pt .pt-split-guides-title{margin:50px var(--side) 16px;font-size:26px;line-height:1.3;letter-spacing:-.035em}
+body.reader-split-pt article>.site-locale-disclosure{margin-bottom:26px}
+body.reader-split-pt .post.featured>p{margin:24px var(--side);max-width:78ch}
+body.reader-split-pt .lt-anniversaryNotice{margin:28px var(--side)}
+body.reader-split-pt .pt-money-token{font:inherit;color:inherit;white-space:nowrap}
+body.reader-split-pt :is(h2,h3,h4,summary){hyphens:manual;text-wrap:balance;overflow-wrap:normal}
+body.reader-split-pt .lt-toolsSection:not(.split-calculator){container:split-pt-text / inline-size}
+body.reader-split-pt #two-payer-example>.lt-heroBody{font-size:19px;line-height:1.7;max-width:72ch;margin-top:24px;color:var(--sub)}
+body.reader-split-pt .sp-two-people{position:relative;max-width:680px;margin:35px 0;padding-top:0;isolation:isolate}
+body.reader-split-pt .sp-equal-mark{position:absolute;inset:0;pointer-events:none;display:block;text-align:center;font:750 17px/1.5 var(--display);color:var(--green)}
+body.reader-split-pt .sp-equal-mark:before{content:attr(data-value);position:absolute;top:0;left:50%;transform:translateX(-50%);white-space:nowrap}
+body.reader-split-pt .sp-equal-mark:after{content:"";position:absolute;top:calc(1.5em + 7px);bottom:0;left:50%;height:auto;border-left:1px dashed #608a74;z-index:1}
+body.reader-split-pt .sp-person-line{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;margin:0;font-size:15px;line-height:1.5;color:var(--sub);padding-bottom:16px}
+body.reader-split-pt .sp-person-line:before{content:attr(data-person)}
+body.reader-split-pt .sp-person-line:after{content:attr(data-value);font:750 25px/1.25 var(--display);color:var(--hot);white-space:nowrap}
+body.reader-split-pt .sp-person-line i{position:absolute;bottom:0;left:0;width:100%;height:6px;border-radius:99px;background:linear-gradient(to right,#458d6b 75%,#e9f3ed 75%)}
+body.reader-split-pt .sp-person-line+.sp-person-line i{background:linear-gradient(to right,#8cbda1 25%,#e9f3ed 25%)}
+body.reader-split-pt .sp-transfer{display:block;text-align:center;font:750 21px/1.5 var(--display);color:var(--green);padding-top:8px;margin-top:26px}
+body.reader-split-pt .sp-transfer:before{content:"↑ " attr(data-value);display:inline-block;padding:6px 18px;background:#e2f4e8;border-radius:99px;animation:sp-transfer-clarify .7s ease-out both}
+body.reader-split-pt .sp-two-people.motion-paused .sp-transfer:before{animation-play-state:paused}
+@keyframes sp-transfer-clarify{from{background:#f2faf5;box-shadow:0 0 0 0 #a9dbc200}to{background:#e2f4e8;box-shadow:0 0 0 5px #d6f0e15c}}
+body.reader-split-pt .example-table-wrap{container:split-pt-table / inline-size}
+body.reader-split-pt .example-table{width:100%;min-width:0}
+body.reader-split-pt .example-table caption{text-align:left;line-height:1.6}
+body.reader-split-pt .best-next-step__card strong{position:relative;padding-inline-end:25px}
+body.reader-split-pt .best-next-step__card strong:after{position:absolute;inset-inline-end:0;top:0;margin:0}
+body.reader-split-pt .faq-list summary{display:block;position:relative;padding-inline-end:30px}
+body.reader-split-pt .faq-list summary:after{position:absolute;inset-inline-end:3px;top:1.2em;margin:0}
+body.reader-split-pt .lt-finalCta .lt-appStoreBtn{width:151px;min-height:0}
+@media(min-width:1201px){body.reader-split-pt #navigation{display:flex;justify-content:space-between;gap:17px}body.reader-split-pt #navigation a{max-width:10em;font-size:13px}}
+@media(min-width:961px) and (max-width:1200px){body.reader-split-pt #navigation{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:960px){body.reader-split-pt .calculator-grid{grid-template-columns:minmax(0,1fr)}body.reader-split-pt .people-disclosure{flex-basis:16em}}
+@media(max-width:760px){
+ body.reader-split-pt .pt-split-opening{padding-bottom:32px;border-radius:0 0 30px 30px}
+ body.reader-split-pt .pt-split-opening>.lt-breadcrumb{padding-block:15px 9px;font-size:12px;gap:4px 7px}
+ body.reader-split-pt .calculator-hero{padding:14px 0 22px}
+ body.reader-split-pt .calculator-hero h1{font-size:clamp(27px,8.35vw,40px);line-height:1.12;max-width:18ch}
+ body.reader-split-pt .pt-split-intro{font-size:16px;line-height:1.6;margin-top:15px}
+ body.reader-split-pt .calculator-card{padding:23px 20px;border-radius:23px}
+ body.reader-split-pt .calculator-card-header h2{font-size:25px;line-height:1.3;margin-bottom:9px}
+ body.reader-split-pt .calculator-card-header p{font-size:13px;line-height:1.65}
+ body.reader-split-pt .calculator-actions{margin-top:16px;gap:9px}
+ body.reader-split-pt .calculator-controls{grid-template-columns:76px minmax(0,1fr);gap:18px;margin-top:19px}
+ body.reader-split-pt .currency-control{display:grid;gap:7px;align-content:start}
+ body.reader-split-pt .currency-control label{font-size:14px;margin:0}
+ body.reader-split-pt #currency-symbol{width:100%;font-size:16px;min-height:49px;padding-inline:10px}
+ body.reader-split-pt .people-controls{display:flex;flex-direction:column;gap:9px;align-items:stretch}
+ body.reader-split-pt .people-disclosure{flex:none;width:100%}
+ body.reader-split-pt .people-disclosure summary{font-size:14px;line-height:1.5;padding-block:7px}
+ body.reader-split-pt .people-controls>.small-action{font-size:13px;padding-inline:11px}
+ body.reader-split-pt .people-list{padding-top:14px;gap:15px}
+ body.reader-split-pt .person-row{grid-template-columns:minmax(0,1fr);gap:0}
+ body.reader-split-pt .calculator-grid{margin-top:20px;gap:25px}
+ body.reader-split-pt .panel-heading h3{font-size:24px}
+ body.reader-split-pt .expense-fields{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:12px}
+ body.reader-split-pt .expense-card-header{margin-bottom:15px}
+ body.reader-split-pt .calculator-input,body.reader-split-pt .calculator-select{font-size:16px;min-height:49px}
+ body.reader-split-pt .expense-entry-help{font-size:13px;line-height:1.65}
+ body.reader-split-pt .results-panel{padding:23px 20px}
+ body.reader-split-pt .settlement-item{font-size:17px;line-height:1.65;padding:16px}
+ body.reader-split-pt .result-item{font-size:14px}
+ body.reader-split-pt .post.featured>p{font-size:16px;line-height:1.75}
+ body.reader-split-pt .pt-split-guides-title{margin-top:35px;font-size:25px}
+ body.reader-split-pt .sp-person-line{font-size:14px}
+ body.reader-split-pt .sp-person-line:after{font-size:23px}
+}
+@container split-pt-form (max-width:38em){body.reader-split-pt .calculator-grid{grid-template-columns:minmax(0,1fr)}}
+@container split-pt-form (max-width:13em){body.reader-split-pt .calculator-controls,body.reader-split-pt .expense-fields{grid-template-columns:minmax(0,1fr)}body.reader-split-pt .currency-control{display:flex;gap:15px;align-items:center}body.reader-split-pt .currency-control label{flex:1}body.reader-split-pt #currency-symbol{width:110px}body.reader-split-pt .people-controls{width:100%}}
+@container split-pt-results (max-width:15em){body.reader-split-pt .iphone-handoff__visible-layout{flex-direction:column;align-items:flex-start}body.reader-split-pt .iphone-handoff__qr{align-self:center}}
+@container split-pt-text (max-width:15em){body.reader-split-pt :is(h2,h3,h4,summary){hyphens:auto;overflow-wrap:anywhere}}
+@container split-pt-table (max-width:36em){
+ body.reader-split-pt .example-table,body.reader-split-pt .example-table :is(caption,tbody,tr,td){display:block;min-width:0;width:100%}
+ body.reader-split-pt .example-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+ body.reader-split-pt .example-table thead tr{width:max-content;max-width:none}
+ body.reader-split-pt .example-table thead th{width:auto;max-width:none;padding:0}
+ body.reader-split-pt .example-table tbody{padding:14px}
+ body.reader-split-pt .example-table tbody tr{padding:15px 17px;margin-bottom:16px;border:1px solid var(--line);border-radius:18px;background:#fff}
+ body.reader-split-pt .example-table tbody tr:last-child{margin-bottom:0}
+ body.reader-split-pt .example-table td{padding:10px 0;border:0;font-size:15px;line-height:1.6;overflow-wrap:anywhere}
+ body.reader-split-pt .example-table td:before{content:attr(data-label) / "";display:block;font-size:12px;font-weight:700;line-height:1.5;color:var(--green);margin-bottom:5px}
+}
+@media(prefers-reduced-motion:reduce),print{body.reader-split-pt .settlement-item,body.reader-split-pt .sp-transfer:before{animation:none;transform:none}}
+@media(scripting:none){body.reader-split-pt .sp-transfer:before{animation:none}body.reader-split-pt .calculator-card{display:none}}
+html:has(body.reader-split-pt #calculator :is(input,select,button,summary,[tabindex]):focus){scroll-behavior:auto}
+body.reader-split-pt .calculator-hero{container:split-pt-hero / inline-size}
+@container split-pt-hero (max-width:12em){body.reader-split-pt .calculator-hero h1{hyphens:auto;overflow-wrap:anywhere}}
+body.reader-split-pt .best-next-step{container:split-pt-text / inline-size}
+body.reader-split-pt .lt-pageMeta{font-size:13px}
+body.reader-split-pt .lt-pageMeta time{white-space:normal}
+@media(max-width:760px){
+ body.reader-split-pt .calculator-card{padding-top:20px}
+ body.reader-split-pt .calculator-card-header h2{margin-bottom:7px}
+ body.reader-split-pt .calculator-actions{margin-top:13px}
+ body.reader-split-pt .calculator-controls{margin-top:15px}
+ body.reader-split-pt .calculator-grid{margin-top:15px}
+ body.reader-split-pt .panel-heading{margin-bottom:12px}
+ body.reader-split-pt .expense-card{padding-top:14px}
+ body.reader-split-pt .expense-card-header{margin-bottom:12px}
+}
+/* The equality marker spans the two real bars as labels grow, rather than
+   relying on a height measured at the default font size. */
+body.reader-split-pt .sp-comparison-tracks{position:relative;display:grid;gap:30px;padding-top:calc(1.5em + 13px)}
+body.reader-split-pt .best-next-step h2{font-size:clamp(27px,7.8vw,39px)}
+@container split-pt-form (max-width:13em){body.reader-split-pt .results-panel{margin-inline:-10px;padding-inline:10px}}
+/* One source live region; invisible measures cover every normal Copy/Share
+   reply without adding duplicate announcements or moving the pressed button. */
+body.reader-split-pt .sp-feedback-space{display:grid;font:470 14px/1.6 DM,sans-serif;margin-top:14px;color:#103e32}
+body.reader-split-pt .sp-feedback-space:before,body.reader-split-pt .sp-feedback-space:after{grid-area:1/1;visibility:hidden;font:inherit;overflow-wrap:anywhere}
+body.reader-split-pt .sp-feedback-space:before{content:"Não foi possível abrir o compartilhamento. O resultado foi copiado."}
+body.reader-split-pt .sp-feedback-space:after{content:"Não foi possível compartilhar nem copiar o resultado."}
+body.reader-split-pt .sp-feedback-space .copy-status{grid-area:1/1;font:inherit;min-height:0;margin:0;scroll-margin-block:18px}
+html:has(body.reader-split-pt .sp-copy-response){scroll-behavior:auto}
+body.reader-split-pt .split-result-app-card__learn-more{align-self:stretch;max-inline-size:100%;min-width:0;white-space:normal;overflow-wrap:normal}
+body.reader-split-pt .split-result-app-card__learn-more .site-locale-fallback{white-space:normal}
+/* The source uses inline-flex: the language note must share the text's flow,
+   rather than becoming a second anonymous flex column under enlargement. */
+body.reader-split-pt .split-result-app-card__learn-more{display:block}
+body.reader-split-pt .split-result-app-card__learn-more .site-locale-fallback{display:inline}
+/* Divide the removed SVG's measured 50.46875px height and 17px action gap
+   equally between the QR surface's original 18px top and bottom padding. */
+body.reader-split-pt .split-result-app-card:has(#split-result-primary-download[hidden]) .iphone-handoff[data-iphone-handoff-mode="visible"]{padding-block:51.734375px}
+/* The paired privacy line also disappears with the badge. Its two invisible
+   half-height measures reserve its actual wrapping, equally above/below QR. */
+body.reader-split-pt .iphone-handoff[data-iphone-handoff-mode="visible"]{font-size:14px;line-height:1.7}
+body.reader-split-pt .split-result-app-card:has(#split-result-primary-download[hidden]) .iphone-handoff[data-iphone-handoff-mode="visible"]:before,
+body.reader-split-pt .split-result-app-card:has(#split-result-primary-download[hidden]) .iphone-handoff[data-iphone-handoff-mode="visible"]:after{content:"A instalação não transfere os dados nem faz pagamentos.";display:block;visibility:hidden;pointer-events:none;margin-inline:-19px;font:inherit;line-height:.85}
+body.reader-split-pt .split-result-app-card:has(#split-result-primary-download[hidden]) .iphone-handoff[data-iphone-handoff-mode="visible"]:before{margin-bottom:8.5px}
+body.reader-split-pt .split-result-app-card:has(#split-result-primary-download[hidden]) .iphone-handoff[data-iphone-handoff-mode="visible"]:after{margin-top:8.5px}
+body.reader-split-pt .iphone-handoff[data-iphone-handoff-mode="visible"] .iphone-handoff__visible-layout{display:grid;grid-template-columns:minmax(0,1fr) 126px;gap:20px;align-items:center}
+body.reader-split-pt .iphone-handoff[data-iphone-handoff-mode="visible"] .iphone-handoff__qr{width:126px;height:126px;justify-self:center;align-self:center}
+body.reader-split-pt .iphone-handoff[data-iphone-handoff-mode="visible"] .iphone-handoff__visible-copy{display:flex;flex-direction:column;align-items:flex-start;min-width:0;font-size:14px;line-height:1.65}
+body.reader-split-pt .iphone-handoff[data-iphone-handoff-mode="visible"] .iphone-handoff__visible-copy>*{margin:0;max-width:100%}
+body.reader-split-pt .iphone-handoff[data-iphone-handoff-mode="visible"] .iphone-handoff__visible-copy>*+*{margin-top:12px}
+body.reader-split-pt .iphone-handoff[data-iphone-handoff-mode="visible"] .iphone-handoff__instruction{font-size:inherit!important;line-height:inherit!important}
+body.reader-split-pt .iphone-handoff__visible-layout:has(.iphone-handoff__qr[hidden]):after{content:"";display:block;visibility:hidden;pointer-events:none;width:112px;height:112px;justify-self:center;align-self:center}
+body.reader-split-pt .iphone-handoff__visible-copy:has(.iphone-handoff__instruction[hidden]):after{content:"Escaneie com a câmera do iPhone.";display:block;visibility:hidden;pointer-events:none;font:inherit;font-weight:680;margin-top:0}
+@container (max-width:29em){body.reader-split-pt .iphone-handoff[data-iphone-handoff-mode="visible"] .iphone-handoff__visible-layout{grid-template-columns:minmax(0,1fr)}}
