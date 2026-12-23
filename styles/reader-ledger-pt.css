@@ -1,0 +1,171 @@
+/* Approved home/reader: white, mint, Manrope/DM Sans and forest actions.
+   Direct authored sections and the Portuguese controller's single live region
+   retain their original contracts. The opening ledger is an aria-hidden example. */
+body.reader-ledger-pt.article #main>article.post.featured{padding:0;width:100%;max-width:none}
+.reader-ledger-pt .lt-breadcrumb{container:ledger-crumb / inline-size;display:flex;flex-wrap:wrap;gap:6px 10px;margin:26px var(--side) 34px;font-size:13px;line-height:1.6}
+.reader-ledger-pt #main>article>.lt-toolsHero{width:100%;max-width:none;margin:0;padding:25px var(--side) 48px;background:radial-gradient(ellipse at 78% 20%,#d6f5e6,transparent 52%),linear-gradient(#fff,#f1fbf6);border-radius:0 0 44px 44px;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:45px 8%;align-items:center}
+.reader-ledger-pt .lt-eyebrow{font-size:13px;font-weight:750;letter-spacing:.04em;color:var(--green);margin-bottom:21px}
+.reader-ledger-pt .major{padding:0;margin:0}
+.reader-ledger-pt h1{font:770 clamp(42px,4vw,58px)/1.1 var(--display);letter-spacing:-.05em;max-width:20ch}
+.reader-ledger-pt h1 em{display:inline;font-style:normal;color:var(--green)}
+.reader-ledger-pt .lt-ctaRow{display:flex;flex-wrap:wrap;align-items:center;gap:15px 24px;margin-top:27px}
+.reader-ledger-pt .lt-primaryCta{display:inline-flex;align-items:center;justify-content:center;min-height:48px;max-width:100%;border-radius:99px;background:var(--hot);color:white;padding:12px 23px;text-decoration:none;font:720 15px/1.45 DM,system-ui,sans-serif;text-align:center;text-wrap:balance}
+.reader-ledger-pt .lt-primaryCta:hover{background:#1b5945;color:white}
+.reader-ledger-pt .lt-textCta{display:inline-block;width:fit-content;max-width:100%;font-size:15px;line-height:1.55;min-height:44px;padding-block:9px}
+.reader-ledger-pt .pt-link-label{display:inline;text-wrap:balance}
+.reader-ledger-pt .lp-record{position:relative;max-width:450px;width:100%;background:#fff;padding:31px;border:1px solid var(--line);border-radius:27px;box-shadow:0 18px 42px #123e3210}
+.reader-ledger-pt .lp-date{font-size:14px;color:var(--sub)}
+.reader-ledger-pt .lp-record>strong{display:block;font:760 28px/1.3 var(--display);letter-spacing:-.035em;margin:12px 0}
+.reader-ledger-pt .lp-record .lp-reason{font-size:15px;line-height:1.5;margin:0;color:var(--sub)}
+.reader-ledger-pt .lp-record dl{margin:25px 0 0}
+.reader-ledger-pt .lp-record dl>div{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 18px;padding:17px 0;border-top:1px solid var(--line)}
+.reader-ledger-pt .lp-record dt{font-size:16px;color:var(--sub)}
+.reader-ledger-pt .lp-record dd{margin:0;font:740 30px/1.2 var(--display);letter-spacing:-.035em;white-space:nowrap;color:var(--hot)}
+.reader-ledger-pt .lp-record dl>.lp-balance{padding:19px 14px;margin-inline:-14px;background:#e8f7ef;border:0;border-radius:16px}
+.reader-ledger-pt .lp-record .lp-result{position:relative;font-size:37px}
+.reader-ledger-pt .lp-result:after{content:"";position:absolute;bottom:-6px;left:0;right:0;height:4px;border-radius:9px;background:#8fc7a8;transform:scaleX(1);transform-origin:left}
+.reader-ledger-pt .lp-status{font-size:13px;font-weight:650;color:var(--green);margin:22px 0 0}
+.reader-ledger-pt .lp-introduction{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:8%;align-items:center;border-top:1px solid var(--line);padding-top:35px}
+.reader-ledger-pt .lt-heroBody{font-size:20px;line-height:1.65;letter-spacing:-.017em;margin:0;max-width:70ch}
+.reader-ledger-pt .lt-heroSupport{font-size:17px;line-height:1.65;color:var(--sub);margin-top:20px}
+.reader-ledger-pt .rb-answer-chipRow{display:flex;flex-wrap:wrap;gap:10px 18px;border-top:1px solid var(--line);padding-top:22px;margin-top:25px;font-size:13px;font-weight:650;color:var(--green)}
+.reader-ledger-pt .lp-introduction figure{margin:0}
+.reader-ledger-pt .lp-introduction img{border-radius:24px;border:1px solid var(--line)}
+.reader-ledger-pt #main>article>:is(section:not(.lt-toolsHero),.loan-import-entry,.lt-pageMeta,.lt-actions){width:calc(100% - var(--side)*2);max-width:900px;margin:66px 0 0 var(--side)}
+.reader-ledger-pt #main>article>section[aria-labelledby="example-ledger-title"]{max-width:1240px}
+.reader-ledger-pt #main>article>section[aria-labelledby="example-ledger-title"]>p{max-width:78ch}
+.reader-ledger-pt #main>article>.lt-toolsSection{scroll-margin-block:28px}
+.reader-ledger-pt .copy h2{font-size:clamp(28px,2.7vw,38px);line-height:1.22;letter-spacing:-.04em;margin:0 0 25px;text-wrap:pretty;max-width:36ch}
+.reader-ledger-pt .copy h3{font-size:24px;line-height:1.3;letter-spacing:-.03em;margin:0 0 18px}
+.reader-ledger-pt .copy p{margin-block:20px 0}
+.reader-ledger-pt .copy p:first-child{margin-top:0}
+.reader-ledger-pt .copy .lt-sectionEyebrow{font-size:13px;letter-spacing:.04em;font-weight:720;margin-bottom:18px}
+.reader-ledger-pt .mow-formula,.reader-ledger-pt .mow-note-examples{background:#edf9f3;padding:24px 26px;border:1px solid var(--line);border-radius:24px;margin-top:27px}
+.reader-ledger-pt .mow-formula p{margin:0}
+.reader-ledger-pt .pt-formula-note,.reader-ledger-pt .pt-ledger-note{font-size:16px;line-height:1.6;color:var(--sub)}
+.reader-ledger-pt .mow-checklist-card{border-block:1px solid var(--line);padding:30px 0;margin-block:35px}
+.reader-ledger-pt .copy .mow-checklist{display:grid;grid-template-columns:1fr 1fr;gap:15px 40px;font-size:17px;line-height:1.55;padding-left:1.2em}
+.reader-ledger-pt .copy .mow-checklist li{margin:0}
+.reader-ledger-pt :is(.mow-card-grid,.mow-related-grid){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px;margin-top:28px}
+.reader-ledger-pt :is(.rb-definitionCard,.rb-relatedCard){padding:27px 0;border-top:1px solid var(--line)}
+.reader-ledger-pt .copy :is(.rb-definitionCard,.rb-relatedCard) h3{font-size:22px}
+.reader-ledger-pt .copy :is(.rb-definitionCard,.rb-relatedCard) p{font-size:17px;line-height:1.65;margin-top:15px}
+.reader-ledger-pt .lt-cardCta{display:inline-block;min-height:44px;padding-block:10px;margin-top:13px;font-size:16px;line-height:1.5}
+.reader-ledger-pt .copy .template-card{container:ledger-copy / inline-size;padding:29px 0;border-top:1px solid var(--line);margin-block:30px}
+.reader-ledger-pt .copy .template-card>p:not(.template-card__message){font-size:16px;line-height:1.6;color:var(--sub)}
+.reader-ledger-pt .copy .template-card__message{font:540 20px/1.65 var(--display);letter-spacing:-.025em;background:#e9f8f0;color:var(--hot);padding:26px;border:0;border-radius:24px 24px 24px 5px;white-space:pre-wrap;overflow-wrap:break-word;user-select:text;-webkit-user-select:text;margin:23px 0}
+.reader-ledger-pt .copy .template-card button{display:inline-flex;align-items:center;justify-content:center;min-height:48px;max-width:100%;padding:12px 23px;background:var(--hot);color:white;border-radius:99px;font:700 15px/1.5 DM,system-ui,sans-serif;line-height:1.5;text-align:center;white-space:normal}
+.reader-ledger-pt .copy .template-card button:hover{background:#1b5945}
+.reader-ledger-pt .copy [data-copy-status]{font:500 15px/1.5 DM,system-ui,sans-serif;color:var(--green);margin:15px 0 0;scroll-margin-block:20px;overflow-wrap:break-word}
+.reader-ledger-pt .copy [data-copy-status]:empty{margin:0}
+.reader-ledger-pt .copy .rb-tableWrap{container:ledger-table / inline-size;position:relative;border:1px solid var(--line);border-radius:24px;max-width:100%;margin-top:28px}
+.reader-ledger-pt .copy .rb-tableWrap table{width:100%;min-width:0;margin:0;border-collapse:collapse;font-size:15px;line-height:1.55}
+.reader-ledger-pt .copy .rb-tableWrap caption{text-align:start;padding:23px;font:720 18px/1.5 var(--display);color:var(--ink)}
+.reader-ledger-pt .copy .rb-tableWrap :is(th,td){padding:18px 12px;text-align:start;overflow-wrap:normal}
+.reader-ledger-pt .pt-money-amount{white-space:nowrap;font:inherit}
+.reader-ledger-pt .mow-status{font-size:13px;line-height:1.5;color:var(--green);font-weight:680}
+.reader-ledger-pt .pt-table-scroll-cue{display:none}
+.reader-ledger-pt .mow-product-section,.reader-ledger-pt .mow-final-cta{background:#edf9f3;border:1px solid var(--line);border-radius:28px;padding:30px}
+.reader-ledger-pt .copy .mow-product-section .mow-card-grid{grid-template-columns:1fr;gap:0}
+.reader-ledger-pt .lt-appStoreBtn{display:inline-flex;max-width:100%;margin-top:0;align-items:center}
+.reader-ledger-pt .lt-appStoreBtn img{width:174px;max-width:100%;height:auto}
+.reader-ledger-pt .faq-list details{padding:23px 0;border-bottom:1px solid var(--line)}
+.reader-ledger-pt .faq-list summary{font:730 21px/1.4 var(--display);letter-spacing:-.025em;padding-inline-end:24px}
+.reader-ledger-pt #main>article>.lt-pageMeta{font-size:14px;border-top:1px solid var(--line);padding-top:25px;margin-top:65px;color:var(--sub)}
+.reader-ledger-pt #main>article>.lt-actions{display:flex;flex-wrap:wrap;gap:14px 22px;list-style:none;padding:0;margin-block:27px 70px}
+.reader-ledger-pt .lt-actions li{margin:0}
+.reader-ledger-pt .lt-actions a.button{white-space:normal;max-width:100%;line-height:1.5;text-align:center;padding:12px 21px}
+.reader-ledger-pt .best-next-step__card strong{position:relative;padding-inline-end:20px;text-wrap:balance}
+.reader-ledger-pt .best-next-step__card strong:after{position:absolute;right:0;top:0;content:"↗"}
+@container ledger-crumb (max-width:14em){.reader-ledger-pt .lt-breadcrumb>[aria-hidden]{display:none}.reader-ledger-pt .lt-breadcrumb>*{flex-basis:100%}}
+@container ledger-table (max-width:65em){
+ .reader-ledger-pt .copy table{display:block}
+ .reader-ledger-pt .copy table caption{display:block;width:100%}
+ .reader-ledger-pt table thead{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}
+ .reader-ledger-pt table thead tr{display:flex;width:max-content;max-width:none}
+ .reader-ledger-pt table thead th{width:auto;max-width:none;white-space:nowrap;flex:none}
+ .reader-ledger-pt table tbody{display:block}
+ .reader-ledger-pt .copy table tbody tr{display:block;padding:20px 23px;border-top:1px solid var(--line)}
+ .reader-ledger-pt .copy table tbody :is(th,td){display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:16px;width:100%;padding:10px 0;border:0;background:none;font-weight:470;overflow-wrap:break-word}
+ .reader-ledger-pt table tbody :is(th,td):before{content:attr(data-label) / "";font-size:.87em;font-weight:650;color:var(--sub);line-height:1.6}
+ .reader-ledger-pt .copy table tbody th{color:var(--hot);font-weight:720}
+}
+@container ledger-table (min-width:38em){
+ .reader-ledger-pt .copy table.mow-method-table{display:table;table-layout:fixed}
+ .reader-ledger-pt .copy .mow-method-table caption{display:table-caption}
+ .reader-ledger-pt .mow-method-table thead{position:static;clip-path:none;width:auto;height:auto;overflow:visible;display:table-header-group}
+ .reader-ledger-pt .mow-method-table thead tr{display:table-row;width:auto;max-width:none}
+ .reader-ledger-pt .copy .mow-method-table thead th{display:table-cell;width:auto;max-width:none;white-space:normal;padding:18px}
+ .reader-ledger-pt .mow-method-table tbody{display:table-row-group}
+ .reader-ledger-pt .copy .mow-method-table tbody tr{display:table-row;padding:0}
+ .reader-ledger-pt .copy .mow-method-table tbody :is(th,td){display:table-cell;padding:18px;border-bottom:1px solid var(--line);overflow-wrap:normal}
+ .reader-ledger-pt .mow-method-table tbody :is(th,td):before{display:none}
+}
+@container ledger-table (max-width:18em){.reader-ledger-pt .copy table tbody :is(th,td){display:block}.reader-ledger-pt table tbody :is(th,td):before{display:block;margin-bottom:6px}}
+@media(max-width:960px){.reader-ledger-pt #main>article>.lt-toolsHero{gap:32px 5%;padding-top:20px}.reader-ledger-pt h1{font-size:42px}.reader-ledger-pt .lp-record{padding:25px}.reader-ledger-pt .lp-introduction{grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr)}.reader-ledger-pt .lt-heroBody{font-size:18px}.reader-ledger-pt .lp-record dd{font-size:25px}.reader-ledger-pt .lp-record .lp-result{font-size:32px}}
+@media(max-width:760px){
+ .reader-ledger-pt .lt-breadcrumb{font-size:12px;margin-block:20px 27px}
+ .reader-ledger-pt #main>article>.lt-toolsHero{grid-template-columns:1fr;gap:30px;padding-top:14px;padding-bottom:35px;border-radius:0 0 32px 32px}
+ .reader-ledger-pt h1{font-size:clamp(34px,9.1vw,45px);line-height:1.1;max-width:22ch}
+ .reader-ledger-pt .lt-eyebrow{font-size:12px;margin-bottom:17px}
+ .reader-ledger-pt .lt-ctaRow{gap:12px 19px;margin-top:23px}
+ .reader-ledger-pt .lt-primaryCta{font-size:15px;padding-inline:20px}
+ .reader-ledger-pt .lp-record{max-width:470px;margin-top:8px;padding:28px 25px}
+ .reader-ledger-pt .lp-record dd{font-size:29px}
+ .reader-ledger-pt .lp-record .lp-result{font-size:36px}
+ .reader-ledger-pt .lp-introduction{display:flex;flex-direction:column;gap:27px;padding-top:30px}
+ .reader-ledger-pt .lp-introduction figure{width:100%}
+ .reader-ledger-pt .lt-heroBody{font-size:18px;line-height:1.65}
+ .reader-ledger-pt #main>article>:is(section:not(.lt-toolsHero),.loan-import-entry,.lt-pageMeta,.lt-actions){margin-top:49px}
+ .reader-ledger-pt .copy h2{font-size:29px;line-height:1.23}
+ .reader-ledger-pt .copy h3{font-size:23px}
+ .reader-ledger-pt .copy .mow-checklist,.reader-ledger-pt .mow-card-grid,.reader-ledger-pt .mow-related-grid{grid-template-columns:1fr}
+ .reader-ledger-pt .copy .template-card__message{font-size:19px;padding:23px 21px}
+ .reader-ledger-pt .faq-list summary{font-size:20px}
+ .reader-ledger-pt .mow-product-section,.reader-ledger-pt .mow-final-cta{padding:26px 22px}
+}
+@media(prefers-reduced-motion:no-preference){.reader-ledger-pt.reader-ready .lp-result:after{animation:ledger-balance-reveal .6s ease-out both}.reader-ledger-pt.reader-ready .lp-result.motion-paused:after{animation-play-state:paused}}
+@keyframes ledger-balance-reveal{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+/* Keep the authored hero copy as one grid item; the shared article module uses contents. */
+body.reader-page.article.reader-ledger-pt .copy .lt-toolsHeroCopy{display:block}
+html:has(.reader-ledger-pt .notes-feedback-visible){scroll-behavior:auto}
+/* These inert measures preserve action/feedback height while the original
+   controller changes labels and moves its one live region. No second mover. */
+.reader-ledger-pt .copy .template-card{display:grid;grid-template-areas:"heading" "description" "message" "action" "response";grid-template-columns:minmax(0,1fr)}
+.reader-ledger-pt .template-card>h3{grid-area:heading}
+.reader-ledger-pt .template-card>p:not(.template-card__message):not([data-copy-status]){grid-area:description}
+.reader-ledger-pt .template-card>.template-card__message{grid-area:message}
+.reader-ledger-pt .template-card>.lp-button-measure,.reader-ledger-pt .template-card>button{grid-area:action;justify-self:start;align-self:stretch;max-width:100%;margin:0}
+.reader-ledger-pt .lp-button-measure{display:block;visibility:hidden;pointer-events:none;border-radius:99px;font:700 15px/1.5 DM,system-ui,sans-serif;padding:12px 23px;min-height:48px;text-align:center;white-space:normal}
+.reader-ledger-pt .lp-button-measure:before{content:attr(data-reader-button-label)}
+.reader-ledger-pt .template-card>.lp-status-measure,.reader-ledger-pt .template-card>[data-copy-status]{grid-area:response;align-self:start;font:500 15px/1.5 DM,system-ui,sans-serif;overflow-wrap:break-word;white-space:normal;margin:15px 0 0}
+.reader-ledger-pt .lp-status-measure{display:grid;visibility:hidden;pointer-events:none}
+.reader-ledger-pt .lp-status-measure:before,.reader-ledger-pt .lp-status-measure:after{grid-area:1/1}
+.reader-ledger-pt .lp-status-measure:before{content:"Não foi possível copiar. Selecione o texto e copie manualmente."}
+.reader-ledger-pt .lp-status-measure:after{content:attr(data-reader-status-success)}
+.reader-ledger-pt #simple-record .template-card{grid-template-areas:"heading" "action" "response" "description" "message"}
+.reader-ledger-pt #simple-record .template-card>button{margin:0}
+.reader-ledger-pt #simple-record .template-card>[data-copy-status]{margin:15px 0 0}
+/* Portuguese retains its authored Início link in addition to the brand. */
+body.reader-ledger-pt #navigation{grid-template-columns:repeat(7,minmax(0,1fr));font-size:14px;gap:0 18px}
+@media(min-width:961px) and (max-width:1200px){body.reader-ledger-pt #navigation{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(min-width:1201px){body.reader-ledger-pt #navigation{display:flex;justify-content:space-between;gap:17px;align-items:center}body.reader-ledger-pt #navigation li{flex:0 1 auto}body.reader-ledger-pt #navigation a{font-size:13px;line-height:1.5;max-width:10em}}
+.reader-ledger-pt #main .site-locale-fallback{white-space:nowrap}
+.reader-ledger-pt #nav .identity>span{display:inline-flex;align-items:center;gap:9px}
+.reader-ledger-pt .faq-list .lp-faq-question{min-width:0;flex:1;overflow-wrap:break-word}
+.reader-ledger-pt .copy :is(h2,h3){hyphens:manual;-webkit-hyphens:manual;overflow-wrap:anywhere;text-wrap:wrap;hyphenate-limit-chars:7 3 3}
+.reader-ledger-pt #main>article>section,.reader-ledger-pt :is(.rb-definitionCard,.rb-relatedCard){container:ledger-titles / inline-size}
+
+.reader-ledger-pt .loan-import-offer__copy{container:ledger-titles / inline-size}
+/* FAQ questions remain whole authored strings for schema and native disclosure.
+   On a tight enlarged measure the chevron gets its own row, preserving
+   the full visitor-selected text size and allowing longer words to wrap. */
+@container ledger-titles (max-width:13em){
+ .reader-ledger-pt .faq-list summary{display:block;padding-inline-end:0}
+ .reader-ledger-pt .faq-list summary:after{display:block;margin:14px 5px 2px auto}
+ .reader-ledger-pt .faq-list .lp-faq-question{display:block;white-space:normal;overflow-wrap:anywhere;hyphens:manual;-webkit-hyphens:manual}
+}
+
+@container ledger-titles (max-width:13em){.reader-ledger-pt .faq-list details:nth-child(6) .lp-faq-question{max-inline-size:calc(100% - 2ch)}}
+
+@container ledger-titles (max-width:13em){.reader-ledger-pt .copy :is(h2,h3){hyphens:auto;-webkit-hyphens:auto;hyphenate-limit-chars:7 3 3}}
