@@ -76,36 +76,34 @@
 }
     </script>
 
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="stylesheet" href="/assets/css/fontawesome-all.min.css" />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Merriweather:300,700,300italic,700italic%7CSource+Sans+Pro:900&amp;display=swap" />
-    <link rel="stylesheet" href="/assets/css/main.css" />
-    <noscript><link rel="stylesheet" href="/assets/css/noscript.css" /></noscript>
-    <link rel="stylesheet" href="/styles/site-nav.css?v=ar20261020" />
-    <link rel="stylesheet" href="/styles/site-locale.css?v=review20261020" />
-    <link rel="stylesheet" href="/styles/solutions.css" />
-    <link rel="stylesheet" href="/styles/solution-detail.css" />
-    <link rel="stylesheet" href="/styles/best-next-step.css" />
-    <link rel="stylesheet" href="/styles/personal-loan-repayment-tracker.css?v=record-once-20261019-1" />
+    <link rel="preload" href="/assets/home/manrope.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/assets/home/dm-sans.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/scripts/reader-locale-guides.js" as="script" />
+    <link rel="stylesheet" href="/styles/reader.css" />
+    <link rel="stylesheet" href="/styles/reader-solutions.css" />
+    <link rel="stylesheet" href="/styles/reader-locales.css" />
+    <link rel="stylesheet" href="/styles/reader-locale-start.css" />
     <link rel="stylesheet" href="/styles/app-language-support.css" />
     <link rel="stylesheet" href="/styles/iphone-handoff.css?v=iphone-handoff-phase-d-20260914-1" />
-      <link rel="stylesheet" href="/styles/loan-import-entry.css?v=20260925-mobile-layout-1" />
+    <link rel="stylesheet" href="/styles/loan-import-entry.css?v=20260925-mobile-layout-1" />
+    <link rel="stylesheet" href="/styles/reader-loan-es.css" />
+    <link rel="stylesheet" href="/styles/reader-loan-de.css" />
   </head>
 
-  <body class="is-preload personal-loan-repayment-tracker-page solutions-page solution-detail-page site-nav-page">
+  <body class="reader-page reader-solution locale-page reader-loan-es reader-loan-de is-preload personal-loan-repayment-tracker-page solutions-page solution-detail-page site-nav-page">
     <div id="wrapper" class="fade-in">
       <header id="header">
         <a href="/de/" class="logo">You Owe Me</a>
       </header>
 
-      <nav id="nav">
-        <ul class="links">
-          <li><a href="/de/">You Owe Me</a></li><li class="active"><a href="/solutions/">Lösungen (auf Englisch)</a></li><li><a href="/features/">Funktionen (auf Englisch)</a></li><li><a href="/reviews/">Bewertungen (auf Englisch)</a></li><li><a href="/tools/">Rechner und Vorlagen (auf Englisch)</a></li><li><a href="/compare/">Vergleichen (auf Englisch)</a></li><li><a href="/blog/">Blog (auf Englisch)</a></li>
+      <div class="read-progress" aria-hidden="true"></div>
+      <nav id="nav"><div class="identity"><a href="/de/"><img src="/images/shared/brand/icon_3_0.png" alt="" width="36" height="36">You Owe Me</a></div>
+        <ul class="links" id="navigation">
+          <li class="active"><a href="/solutions/">Lösungen (auf Englisch)</a></li><li><a href="/features/">Funktionen (auf Englisch)</a></li><li><a href="/reviews/">Bewertungen (auf Englisch)</a></li><li><a href="/tools/">Rechner und Vorlagen (auf Englisch)</a></li><li><a href="/compare/">Vergleichen (auf Englisch)</a></li><li><a href="/blog/">Blog (auf Englisch)</a></li>
         </ul>
-      </nav>
+      <div class="navend"><button class="menu" type="button" aria-expanded="false" aria-controls="navigation" aria-label="Menü öffnen" aria-labelledby="toggle-label"><span class="sr-only" id="toggle-label"><span class="menu">Menü öffnen</span><span class="close">Schließen</span></span><svg class="sym menu" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg><svg class="sym close" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M5 19 19 5"/></svg></button></div></nav>
 
-      <main id="main">
+      <main id="main" role="main">
         <article class="post featured">
           <!-- german-section:start -->
           <nav class="site-locale-section" aria-label="Seiten auf Deutsch"><a href="/de/">You Owe Me: Geldforderungen, Darlehen und Ausgaben im Blick</a>
@@ -117,6 +115,7 @@
               <a href="/de/blog/freunde-um-geld-bitten/">Freunde um Geld bitten</a>
               <a href="/de/tools/wg-kasse-vorlage/">WG-Kasse-Vorlage</a></nav>
           <!-- german-section:end -->
+          <script src="/scripts/reader-locale-guides.js"></script>
           <nav class="lt-breadcrumb" aria-label="Brotkrumennavigation">
             <a href="/de/">You Owe Me</a>
             <span aria-hidden="true">/</span>
@@ -125,24 +124,31 @@
             <span aria-current="page">Private Darlehen und Rückzahlungen verwalten</span>
           </nav>
 
-          <section class="plrt-hero" aria-labelledby="page-title">
+          <section class="plrt-hero lo-hero" aria-labelledby="page-title">
             <div class="plrt-hero__content">
-              <p class="plrt-eyebrow">Private Darlehen mit Menschen, die du kennst</p>
-              <header class="major">
-                <h1 id="page-title">Ein privates Darlehen verwalten und den Rückzahlungsplan aktuell halten</h1>
-              </header>
-              <p class="plrt-hero__answer">Lege ein Darlehen mit eigenem Namen an, wähle einen realistischen Rückzahlungsplan und erfasse, was tatsächlich passiert. You Owe Me hält den offenen Betrag, die nächste Zahlung, die Erinnerung und den voraussichtlichen Abschluss aktuell – auch bei Teilzahlungen, zusätzlichen, vorzeitigen oder verspäteten Zahlungen. Das gilt, ob du Geld verliehen oder dir geliehen hast.</p>
-              <p class="plrt-qualifier">Für private Darlehen unter Freunden, in der Familie, als Paar oder in der WG. Diese Übersicht ist nicht für Bankkredite oder automatischen Zahlungseinzug gedacht.</p>
-              <p>Noch vor der Auszahlung hilft eine klare Absprache. Hier findest du <a href="/de/blog/freunde-um-geld-bitten/">Nachrichten, mit denen du Freunde um Geld bitten kannst</a>, ohne Druck zu machen.</p>
-              <p class="plrt-qualifier">Du zahlst einen Kredit bei einer Bank, einer Kreditgenossenschaft, einem Fahrzeugfinanzierer oder einem anderen gewerblichen Kreditgeber zurück? Nutze die <a href="/solutions/debt-repayment-tracker/">Übersicht zur Schuldentilgung (auf Englisch)</a> für eigene Aufzeichnungen, die du mit den offiziellen Abrechnungen des Kreditgebers abgleichst.</p>
-              <div data-app-language-support-anchor hidden></div>
+              <header class="major"><h1 id="page-title">Ein <em>privates Darlehen</em> verwalten und den Rückzahlungsplan aktuell halten</h1></header>
+              <p class="plrt-hero__answer">Lege ein Darlehen mit eigenem Namen an, wähle einen realistischen Rückzahlungsplan und erfasse, was tatsächlich passiert.</p>
               <div class="plrt-actions">
                 <a class="lt-appStoreBtn site-locale-store-link" href="https://apps.apple.com/app/id1147058670?pt=117888502&amp;ct=website_cta&amp;mt=8" aria-label="You Owe Me im App Store laden">Im App Store laden</a>
                 <a class="plrt-button plrt-button--secondary" href="#loan-example">So bleibt der Plan aktuell</a>
               </div>
+              <div class="ld-language"><div data-app-language-support-anchor hidden></div></div>
               <p class="plrt-support-line">Ein aktiver Rückzahlungsplan ist kostenlos enthalten. App für iPhone.</p>
             </div>
-            <div class="site-locale-example" lang="de"><p class="site-locale-example__label">Illustratives Beispiel</p><strong>Jedes Darlehen für sich</strong><ul><li>Laptopkauf</li><li>Eigener Saldo und Verlauf</li><li>Optionaler Rückzahlungsplan</li></ul><p class="site-locale-example__note">Kein Screenshot der App.</p></div>
+            <div class="site-locale-example lo-hero-record ld-loan-sheet" lang="de">
+              <img class="ld-laptop" src="/assets/home/objects/laptop.webp" alt="" width="216" height="216" aria-hidden="true" />
+              <p class="site-locale-example__label">Illustratives Beispiel</p>
+              <strong>Jedes Darlehen für sich</strong>
+              <ul><li>Laptopkauf</li><li>Eigener Saldo und Verlauf</li><li>Optionaler Rückzahlungsplan</li></ul>
+              <div class="lo-hero-total"><span>Im gesamten Darlehen noch offen</span><b><span class="lo-money">1.050 USD</span></b></div>
+              <div class="lo-installment motion-paused" data-motion><span>Von der aktuellen Rate noch offen</span><b><span class="lo-money">50 USD</span></b><p><span class="lo-money">150 USD</span> erhalten · monatliche Rate von <span class="lo-money">200 USD</span></p><div class="lo-progress" aria-hidden="true"><span class="lo-progress-paid"></span><span class="lo-progress-open"></span></div></div>
+              <p class="ld-context">Fiktives Beispiel · USD · Ohne Zinsen · Stand: 1. November 2026</p>
+              <p class="site-locale-example__note">Kein Screenshot der App.</p>
+            </div>
+            <div class="lo-hero-details"><p class="plrt-eyebrow">Private Darlehen mit Menschen, die du kennst</p>
+              <p class="lo-hero-explanation">You Owe Me hält den offenen Betrag, die nächste Zahlung, die Erinnerung und den voraussichtlichen Abschluss aktuell – auch bei Teilzahlungen, zusätzlichen, vorzeitigen oder verspäteten Zahlungen. Das gilt, ob du Geld verliehen oder dir geliehen hast.</p>
+              <div class="lo-hero-qualifiers"><p class="plrt-qualifier">Für private Darlehen unter Freunden, in der Familie, als Paar oder in der WG. Diese Übersicht ist nicht für Bankkredite oder automatischen Zahlungseinzug gedacht.</p><p>Noch vor der Auszahlung hilft eine klare Absprache. Hier findest du <a href="/de/blog/freunde-um-geld-bitten/">Nachrichten, mit denen du Freunde um Geld bitten kannst</a>, ohne Druck zu machen.</p><p class="plrt-qualifier">Du zahlst einen Kredit bei einer Bank, einer Kreditgenossenschaft, einem Fahrzeugfinanzierer oder einem anderen gewerblichen Kreditgeber zurück? Nutze die <a href="/solutions/debt-repayment-tracker/">Übersicht zur Schuldentilgung (auf Englisch)</a> für eigene Aufzeichnungen, die du mit den offiziellen Abrechnungen des Kreditgebers abgleichst.</p></div>
+            </div>
           </section>
 
           <section class="plrt-section" aria-labelledby="loan-fit-heading">
@@ -203,13 +209,13 @@
               <div class="plrt-record-once__connected" role="group" aria-label="Eine erfasste Zahlung und die damit verbundenen Aktualisierungen">
                 <div class="plrt-record-once__event">
                   <span>Du hast eine Zahlung erfasst</span>
-                  <strong>150 USD erhalten</strong>
+                  <strong><span class="lo-money">150 USD</span> erhalten</strong>
                 </div>
-                <p class="plrt-record-once__loan">Laptop-Darlehen · monatliche Rate von 200 USD</p>
+                <p class="plrt-record-once__loan">Laptop-Darlehen · monatliche Rate von <span class="lo-money">200 USD</span></p>
                 <dl class="plrt-record-once__results">
-                  <div><dt>Im gesamten Darlehen noch offen<span>Ausgehend von 1.200 USD</span></dt><dd>1.050 USD</dd></div>
-                  <div><dt>Von der aktuellen Rate noch offen</dt><dd>50 USD</dd></div>
-                  <div><dt>Aktivierte Planerinnerung</dt><dd>50 USD<span>Fällig am 1. November</span></dd></div>
+                  <div><dt>Im gesamten Darlehen noch offen<span>Ausgehend von <span class="lo-money">1.200 USD</span></span></dt><dd><span class="lo-money">1.050 USD</span></dd></div>
+                  <div class="ld-installment-result motion-paused" data-motion><dt>Von der aktuellen Rate noch offen</dt><dd><span class="lo-money">50 USD</span></dd><div class="ld-payment-progress" aria-hidden="true"><span></span><span></span></div></div>
+                  <div><dt>Aktivierte Planerinnerung</dt><dd><span class="lo-money">50 USD</span><span>Fällig am 1. November</span></dd></div>
                 </dl>
               </div>
               <div class="plrt-record-once__handoff">
@@ -227,8 +233,8 @@
             <div class="plrt-record-once__continuation">
               <h3>Wenn weitere Zahlungen und Änderungen dazukommen</h3>
               <ul role="list">
-                <li><strong>Jordan zahlt später 300 USD.</strong> Die offenen 50 USD werden ausgeglichen, 200 USD decken die nächste Rate und 50 USD werden auf die darauffolgende Rate angerechnet. Im gesamten Darlehen sind noch 750 USD offen.</li>
-                <li><strong>Es werden weitere 100 USD geliehen.</strong> Der Saldo steigt auf 850 USD. Frühere Zahlungen bleiben im Verlauf erhalten. Der künftige Plan, die aktivierte Erinnerung und der voraussichtliche Abschluss werden neu berechnet.</li>
+                <li><strong>Jordan zahlt später <span class="lo-money">300 USD</span>.</strong> Die offenen <span class="lo-money">50 USD</span> werden ausgeglichen, <span class="lo-money">200 USD</span> decken die nächste Rate und <span class="lo-money">50 USD</span> werden auf die darauffolgende Rate angerechnet. Im gesamten Darlehen sind noch <span class="lo-money">750 USD</span> offen.</li>
+                <li><strong>Es werden weitere <span class="lo-money">100 USD</span> geliehen.</strong> Der Saldo steigt auf <span class="lo-money">850 USD</span>. Frühere Zahlungen bleiben im Verlauf erhalten. Der künftige Plan, die aktivierte Erinnerung und der voraussichtliche Abschluss werden neu berechnet.</li>
               </ul>
             </div>
             <p class="plrt-record-once__tools">Probiere es mit eigenen Zahlen: <a href="/tools/personal-loan-payment-tracker/">Tatsächliche Rückzahlungen im Browser erfassen (auf Englisch)</a> oder <a href="/tools/payment-plan-calculator/">einen einmaligen Plan erstellen (auf Englisch)</a>.</p>
@@ -242,14 +248,15 @@
               <section class="plrt-mini-record" aria-labelledby="two-loans-heading">
                 <h3 id="two-loans-heading">Nach der ersten Zahlung: zwei Darlehen, ein Gesamtsaldo</h3>
                 <dl>
-                  <div><dt>Laptopkauf –</dt><dd>1.050 USD offen</dd></div>
-                  <div><dt>Kaution für den Umzug –</dt><dd>400 USD offen</dd></div>
-                  <div class="plrt-mini-record__total"><dt>Gesamtsaldo mit Jordan –</dt><dd>1.450 USD</dd></div>
+                  <div><dt>Laptopkauf –</dt><dd><span class="lo-money">1.050 USD</span> offen</dd></div>
+                  <div><dt>Kaution für den Umzug –</dt><dd><span class="lo-money">400 USD</span> offen</dd></div>
+                  <div class="plrt-mini-record__total"><dt>Gesamtsaldo mit Jordan –</dt><dd><span class="lo-money">1.450 USD</span></dd></div>
                 </dl>
               </section>
               <p>Jedes Darlehen kann eine eigene Währung, ein Startdatum, eine Notiz, eine visuelle Kennzeichnung, Aktualisierungen, Angaben zu Zinsen und einen Erledigt-Status behalten. Jede Änderung fließt weiterhin in den Gesamtsaldo mit dieser Person ein. So bleiben die Einzelheiten genau und der Gesamtüberblick erhalten.</p>
               <p class="plrt-support-copy">Du brauchst stattdessen einen gemeinsamen Saldo für offene Alltagsbeträge, geteilte Kosten und Rückzahlungen? Sieh, wie You Owe Me <a href="/de/loesungen/app-fuer-geldforderungen/">offene Beträge zwischen zwei Personen festhält</a>.</p>
             </div>
+            <figure class="lo-real-screen ld-real-screen"><img src="/images/home/de/loans.webp" width="780" height="1695" loading="lazy" alt="You Owe Me: Darlehen mit Lena auf Deutsch, Mietkaution und Fahrradreparatur getrennt im Blick." /><figcaption>You Owe Me · Deutsch</figcaption></figure>
             <div class="plrt-relationship-map" role="group" aria-label="Nach der ersten Zahlung von 150 USD: 1.050 USD für das Laptop-Darlehen und 400 USD für die Kaution ergeben insgesamt 1.450 USD mit Jordan.">
               <div class="plrt-relationship-map__person">
                 <span class="plrt-relationship-map__person-mark" aria-hidden="true"></span>
@@ -259,17 +266,17 @@
               <div class="plrt-relationship-map__loans">
                 <article class="plrt-relationship-map__loan">
                   <p class="plrt-relationship-map__loan-name">Laptopkauf</p>
-                  <p class="plrt-relationship-map__amount">1.050 USD offen</p>
+                  <p class="plrt-relationship-map__amount"><span class="lo-money">1.050 USD</span> offen</p>
                 </article>
                 <article class="plrt-relationship-map__loan">
                   <p class="plrt-relationship-map__loan-name">Kaution für den Umzug</p>
-                  <p class="plrt-relationship-map__amount">400 USD offen</p>
+                  <p class="plrt-relationship-map__amount"><span class="lo-money">400 USD</span> offen</p>
                 </article>
               </div>
               <span class="plrt-relationship-map__connector plrt-relationship-map__connector--summary" aria-hidden="true"></span>
               <div class="plrt-relationship-map__summary">
                 <p class="plrt-relationship-map__summary-label">Gesamtsaldo mit Jordan</p>
-                <p class="plrt-relationship-map__summary-amount">1.450 USD</p>
+                <p class="plrt-relationship-map__summary-amount"><span class="lo-money">1.450 USD</span></p>
               </div>
             </div>
           </section>
@@ -320,7 +327,7 @@
             <div class="plrt-reminder-section__copy">
               <h2 id="reminder-heading">Eine Erinnerung, die sich nach der nächsten offenen Zahlung richtet</h2>
               <p>Wenn Planerinnerungen aktiviert sind, richtet sich You Owe Me nach einer Teilzahlung, vollständigen Zahlung oder zusätzlichen Zahlung nach der nächsten unbezahlten Rate, ihrem offenen Betrag und ihrem ursprünglichen Fälligkeitsdatum.</p>
-              <p>Nach der ersten Zahlung im <a href="#loan-example">obigen Beispiel</a> richtet sich die aktivierte Planerinnerung nach den offenen 50 USD und der ursprünglichen Fälligkeit am 1. November.</p>
+              <p>Nach der ersten Zahlung im <a href="#loan-example">obigen Beispiel</a> richtet sich die aktivierte Planerinnerung nach den offenen <span class="lo-money">50 USD</span> und der ursprünglichen Fälligkeit am 1. November.</p>
               <p>Die Erinnerung berücksichtigt auch, wer handeln soll. Wenn du dir das Geld geliehen hast, erinnert sie dich an die Zahlung. Wenn du es verliehen hast, erinnert sie dich daran, dass eine Zahlung erwartet wird.</p>
               <p>Du kannst eine Zahlung direkt aus der Erinnerung heraus erfassen. Dieser tatsächliche Eintrag aktualisiert das Darlehen, den Zeitplan und die nächste Erinnerung.</p>
             </div>
@@ -329,16 +336,16 @@
           <section class="plrt-section" aria-labelledby="in-progress-heading">
             <h2 id="in-progress-heading">Das Darlehen läuft schon? Beginne mit dem heutigen Stand</h2>
             <p>Beginne mit dem Betrag, der heute sicher noch geschuldet wird. Frühere Vorgänge musst du dafür weder erfinden noch aus dem Gedächtnis rekonstruieren.</p>
-            <div class="plrt-table-wrap">
-              <table class="plrt-table plrt-table--compact">
+            <div class="plrt-table-wrap lo-table">
+              <table class="plrt-table plrt-table--compact" role="table">
                 <caption>Diese Angaben brauchst du, um ein laufendes Darlehen ab dem heutigen Stand zu erfassen</caption>
-                <thead><tr><th scope="col">Frage</th><th scope="col">Was du festhältst</th></tr></thead>
-                <tbody>
-                  <tr><th scope="row" data-label="Frage">Was ist heute sicher noch offen?</th><td data-label="Was du festhältst">Aktuell offener Betrag</td></tr>
-                  <tr><th scope="row" data-label="Frage">Wann begann das Darlehen?</th><td data-label="Was du festhältst">Tatsächliches ursprüngliches Startdatum</td></tr>
-                  <tr><th scope="row" data-label="Frage">Wie viel wurde vor Beginn der Erfassung in der App zurückgezahlt?</th><td data-label="Was du festhältst">Bisherige Rückzahlungen als Zusatzinformation</td></tr>
-                  <tr><th scope="row" data-label="Frage">Welche früheren Zahlungen sind unklar?</th><td data-label="Was du festhältst">Eine separate Notiz zu ungeklärten Angaben</td></tr>
-                  <tr><th scope="row" data-label="Frage">Was wurde für künftige Rückzahlungen vereinbart?</th><td data-label="Was du festhältst">Betrag, Datum, Rhythmus oder nächste Rückfrage</td></tr>
+                <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader" id="ld-table-1-col-1">Frage</th><th scope="col" role="columnheader" id="ld-table-1-col-2">Was du festhältst</th></tr></thead>
+                <tbody role="rowgroup">
+                  <tr role="row"><th scope="row" role="rowheader" id="ld-table-1-row-1" headers="ld-table-1-col-1" data-label="Frage">Was ist heute sicher noch offen?</th><td role="cell" headers="ld-table-1-col-2 ld-table-1-row-1" data-label="Was du festhältst">Aktuell offener Betrag</td></tr>
+                  <tr role="row"><th scope="row" role="rowheader" id="ld-table-1-row-2" headers="ld-table-1-col-1" data-label="Frage">Wann begann das Darlehen?</th><td role="cell" headers="ld-table-1-col-2 ld-table-1-row-2" data-label="Was du festhältst">Tatsächliches ursprüngliches Startdatum</td></tr>
+                  <tr role="row"><th scope="row" role="rowheader" id="ld-table-1-row-3" headers="ld-table-1-col-1" data-label="Frage">Wie viel wurde vor Beginn der Erfassung in der App zurückgezahlt?</th><td role="cell" headers="ld-table-1-col-2 ld-table-1-row-3" data-label="Was du festhältst">Bisherige Rückzahlungen als Zusatzinformation</td></tr>
+                  <tr role="row"><th scope="row" role="rowheader" id="ld-table-1-row-4" headers="ld-table-1-col-1" data-label="Frage">Welche früheren Zahlungen sind unklar?</th><td role="cell" headers="ld-table-1-col-2 ld-table-1-row-4" data-label="Was du festhältst">Eine separate Notiz zu ungeklärten Angaben</td></tr>
+                  <tr role="row"><th scope="row" role="rowheader" id="ld-table-1-row-5" headers="ld-table-1-col-1" data-label="Frage">Was wurde für künftige Rückzahlungen vereinbart?</th><td role="cell" headers="ld-table-1-col-2 ld-table-1-row-5" data-label="Was du festhältst">Betrag, Datum, Rhythmus oder nächste Rückfrage</td></tr>
                 </tbody>
               </table>
             </div>
@@ -389,16 +396,16 @@
           <section class="plrt-section" aria-labelledby="method-heading">
             <h2 id="method-heading">Die einfachste Methode wählen, die zuverlässig bleibt</h2>
             <p>Wähle die einfachste Methode, mit der du auch nach der nächsten tatsächlichen Zahlung noch den Überblick behältst. Für manche privaten Darlehen genügt eine Notiz.</p>
-            <div class="plrt-table-wrap">
-              <table class="plrt-table plrt-table--compact">
+            <div class="plrt-table-wrap lo-table">
+              <table class="plrt-table plrt-table--compact" role="table">
                 <caption>Die einfachste Methode wählen, die zuverlässig bleibt</caption>
-                <thead><tr><th scope="col">Situation</th><th scope="col">Passende Lösung</th></tr></thead>
-                <tbody>
-                  <tr><th scope="row" data-label="Situation">Ein kleiner Betrag, eine absehbare Zahlung und keine Erinnerung nötig</th><td data-label="Passende Lösung">Eine Nachricht oder Notiz kann reichen</td></tr>
-                  <tr><th scope="row" data-label="Situation">Der Betrag steht fest und du brauchst nur den anfänglichen Ratenplan</th><td data-label="Passende Lösung"><a href="/tools/payment-plan-calculator/">Rechner für Rückzahlungspläne (auf Englisch)</a></td></tr>
-                  <tr><th scope="row" data-label="Situation">Mehrere Rückzahlungen sind bekannt und du brauchst nur den aktuellen Rest</th><td data-label="Passende Lösung"><a href="/tools/partial-repayment-calculator/">Rechner für Teilrückzahlungen (auf Englisch)</a></td></tr>
-                  <tr><th scope="row" data-label="Situation">Ausgaben, Rückzahlungen und Korrekturen liefen zwischen euch in beide Richtungen</th><td data-label="Passende Lösung"><a href="/tools/running-balance-calculator/">Rechner für den laufenden Saldo (auf Englisch)</a></td></tr>
-                  <tr><th scope="row" data-label="Situation">Ein benanntes Darlehen wird mit Zahlungen, Erinnerungen, Korrekturen, Planänderungen und Verlauf weitergeführt</th><td data-label="Passende Lösung">Darlehensübersicht und Rückzahlungsplan in You Owe Me</td></tr>
+                <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader" id="ld-table-2-col-1">Situation</th><th scope="col" role="columnheader" id="ld-table-2-col-2">Passende Lösung</th></tr></thead>
+                <tbody role="rowgroup">
+                  <tr role="row"><th scope="row" role="rowheader" id="ld-table-2-row-1" headers="ld-table-2-col-1" data-label="Situation">Ein kleiner Betrag, eine absehbare Zahlung und keine Erinnerung nötig</th><td role="cell" headers="ld-table-2-col-2 ld-table-2-row-1" data-label="Passende Lösung">Eine Nachricht oder Notiz kann reichen</td></tr>
+                  <tr role="row"><th scope="row" role="rowheader" id="ld-table-2-row-2" headers="ld-table-2-col-1" data-label="Situation">Der Betrag steht fest und du brauchst nur den anfänglichen Ratenplan</th><td role="cell" headers="ld-table-2-col-2 ld-table-2-row-2" data-label="Passende Lösung"><a href="/tools/payment-plan-calculator/">Rechner für Rückzahlungspläne (auf Englisch)</a></td></tr>
+                  <tr role="row"><th scope="row" role="rowheader" id="ld-table-2-row-3" headers="ld-table-2-col-1" data-label="Situation">Mehrere Rückzahlungen sind bekannt und du brauchst nur den aktuellen Rest</th><td role="cell" headers="ld-table-2-col-2 ld-table-2-row-3" data-label="Passende Lösung"><a href="/tools/partial-repayment-calculator/">Rechner für Teilrückzahlungen (auf Englisch)</a></td></tr>
+                  <tr role="row"><th scope="row" role="rowheader" id="ld-table-2-row-4" headers="ld-table-2-col-1" data-label="Situation">Ausgaben, Rückzahlungen und Korrekturen liefen zwischen euch in beide Richtungen</th><td role="cell" headers="ld-table-2-col-2 ld-table-2-row-4" data-label="Passende Lösung"><a href="/tools/running-balance-calculator/">Rechner für den laufenden Saldo (auf Englisch)</a></td></tr>
+                  <tr role="row"><th scope="row" role="rowheader" id="ld-table-2-row-5" headers="ld-table-2-col-1" data-label="Situation">Ein benanntes Darlehen wird mit Zahlungen, Erinnerungen, Korrekturen, Planänderungen und Verlauf weitergeführt</th><td role="cell" headers="ld-table-2-col-2 ld-table-2-row-5" data-label="Passende Lösung">Darlehensübersicht und Rückzahlungsplan in You Owe Me</td></tr>
                 </tbody>
               </table>
             </div>
@@ -482,13 +489,7 @@
     <script src="/scripts/sales.js?v=kohome20261106"></script>
     <script type="module" src="/scripts/analytics.js?v=komoney20261106"></script>
     <script type="module" src="/scripts/iphone-handoff.mjs?v=iphone-handoff-phase-d-20260914-1"></script>
-    <script src="/assets/js/jquery.min.js"></script>
-    <script src="/assets/js/jquery.scrollex.min.js"></script>
-    <script src="/assets/js/jquery.scrolly.min.js"></script>
-    <script src="/assets/js/browser.min.js"></script>
-    <script src="/assets/js/breakpoints.min.js"></script>
-    <script src="/assets/js/util.js"></script>
-    <script src="/assets/js/main.js?v=kohome20261106"></script>
     <script src="/scripts/app-language-support.js?v=kohome20261106"></script>
+    <script src="/scripts/reader.js"></script><span hidden></span>
 </body>
 </html>

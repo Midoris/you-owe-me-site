@@ -1,0 +1,156 @@
+/* Approved reader exception: the home and Family Reimbursement white/mint
+   canvas, Manrope/DM Sans and forest actions. Reuse the frozen PLRT layout;
+   keep the fictional Jordan/USD ledger separate from the real German screen. */
+.reader-loan-de .plrt-hero{padding-top:50px;gap:35px 7%}
+.reader-loan-de h1{font-size:clamp(39px,3.8vw,55px);max-width:23ch;hyphens:manual;overflow-wrap:normal}
+.reader-loan-de h1 em{display:inline}
+.reader-loan-de .ld-loan-sheet{position:relative;padding-top:36px;margin-top:27px}
+.reader-loan-de .ld-laptop{position:absolute;right:10px;top:-65px;width:105px;height:auto;transform:rotate(5deg);pointer-events:none}
+.reader-loan-de .ld-loan-sheet>strong{max-width:14ch;padding-right:24px;font-size:27px}
+.reader-loan-de .lo-hero-record ul{margin-top:17px}
+.reader-loan-de .lo-hero-total{padding-block:22px}
+.reader-loan-de .lo-hero-total>b{font-size:48px}
+.reader-loan-de .lo-installment{padding:21px}
+.reader-loan-de .lo-installment>b{font-size:37px}
+.reader-loan-de .lo-installment>p{max-width:100%;font-size:14px}
+.reader-loan-de .ld-context{font-size:11px;line-height:1.65;color:var(--sub);margin-top:18px}
+.reader-loan-de .site-locale-example__note{margin-top:8px}
+.reader-loan-de .lo-hero-details .plrt-eyebrow{margin-top:0;padding-top:30px}
+.reader-loan-de .lo-hero-qualifiers{max-width:88ch}
+.reader-loan-de .ld-language{margin-top:15px}
+@media(scripting:enabled){.reader-loan-de .ld-language{min-height:59px}.reader-loan-de .ld-language .app-language-support{margin:0}}
+.reader-loan-de .lt-breadcrumb{align-items:center;gap:8px;line-height:1.6}
+.reader-loan-de .plrt-section :is(h2,h3){text-wrap:balance;hyphens:manual;overflow-wrap:normal}
+.reader-loan-de .plrt-bullet-list{padding-inline-start:24px;margin-block:25px;max-width:77ch}
+.reader-loan-de .plrt-bullet-list li+li{margin-top:17px}
+.reader-loan-de .plrt-bullet-list li::marker{color:var(--green)}
+.reader-loan-de .plrt-routing ul,.reader-loan-de .plrt-boundary-grid ul{padding-inline-start:22px}
+.reader-loan-de .plrt-routing li+li,.reader-loan-de .plrt-boundary-grid li+li{margin-top:15px}
+.reader-loan-de .plrt-record-once{background:linear-gradient(115deg,#fff,#f4fcf8);border-radius:32px;padding-inline:30px;margin-inline:calc(var(--side) - 30px)}
+.reader-loan-de .plrt-record-once__results>div{padding-block:22px}
+.reader-loan-de .plrt-record-once__results dd{font-size:31px;flex-shrink:0}
+.reader-loan-de .plrt-record-once__results .ld-installment-result{padding:21px;margin:6px -8px;border:0;border-radius:20px;background:#e3f7ed;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px 20px}
+.reader-loan-de .ld-installment-result dt{max-width:none}
+.reader-loan-de .ld-installment-result dd{color:var(--green)}
+.reader-loan-de .ld-payment-progress{grid-column:1/-1;display:grid;grid-template-columns:3fr 1fr;gap:4px;height:6px;border-radius:6px;overflow:hidden}
+.reader-loan-de .ld-payment-progress>span{background:#88baa2;border-radius:6px}
+.reader-loan-de .ld-payment-progress>span:first-child{position:relative;background:#c6e4d6;overflow:hidden}
+.reader-loan-de .ld-payment-progress>span:first-child:before{content:"";position:absolute;inset:0;background:#287258;transform-origin:left;transform:scaleX(1);border-radius:inherit}
+.reader-loan-de .plrt-record-once__context{padding-top:22px;border-top:1px solid var(--line)}
+.reader-loan-de .plrt-record-once__continuation ul{padding-left:23px}
+.reader-loan-de .plrt-record-once__continuation li::marker{color:var(--green)}
+.reader-loan-de .plrt-record-once__handoff{padding-top:7px;align-items:center;gap:25px 35px}
+.reader-loan-de .iphone-handoff.plrt-record-once__qr[data-iphone-handoff-mode="visible"]{display:grid;grid-template-columns:108px minmax(0,1fr);gap:20px;flex:0 1 460px;width:min(100%,460px);max-width:100%;align-items:center;border:1px solid var(--line);border-radius:23px;background:#fff;padding:18px 21px;margin:0;box-shadow:none}
+.reader-loan-de .iphone-handoff.plrt-record-once__qr .iphone-handoff__qr{width:108px;height:108px;flex-shrink:0}
+.reader-loan-de .plrt-record-once__download{max-width:100%}
+.reader-loan-de .ld-real-screen{width:290px}
+.reader-loan-de .plrt-mini-record h3{max-width:29ch}
+.reader-loan-de .plrt-relationship-map{grid-template-columns:minmax(0,.55fr) minmax(0,1.3fr) minmax(0,.9fr)}
+.reader-loan-de .plrt-relationship-map__loans{position:relative}
+.reader-loan-de .plrt-relationship-map__loans:before{content:"";position:absolute;left:-18px;top:25%;bottom:25%;width:12px;border:1px solid #75ac91;border-right:0;border-radius:9px 0 0 9px}
+.reader-loan-de .plrt-relationship-map__summary-amount{font-size:33px}
+.reader-loan-de .plrt-plan-section__grid>.site-locale-example{padding:28px 32px}
+.reader-loan-de .site-locale-example ul{padding-inline-start:22px;line-height:1.65}
+.reader-loan-de .site-locale-example ul li+li{margin-top:15px}
+.reader-loan-de .lo-hero-record ul{padding:0}
+.reader-loan-de .lo-hero-record ul li+li{margin-top:0}
+.reader-loan-de .plrt-media-section[aria-labelledby="timeline-heading"]>.site-locale-example{background:transparent;border:1px solid var(--line);border-radius:26px;padding:30px}
+.reader-loan-de .plrt-media-section[aria-labelledby="timeline-heading"]>.site-locale-example ul{list-style:none;position:relative;padding:0 0 0 27px;margin-top:26px}
+.reader-loan-de .plrt-media-section[aria-labelledby="timeline-heading"]>.site-locale-example li{position:relative;padding:0 0 15px;line-height:1.55}
+.reader-loan-de .plrt-media-section[aria-labelledby="timeline-heading"]>.site-locale-example li:before{content:"";position:absolute;left:-25px;top:8px;width:8px;height:8px;border-radius:50%;background:var(--green);z-index:1}
+.reader-loan-de .plrt-media-section[aria-labelledby="timeline-heading"]>.site-locale-example li:not(:last-child):after{content:"";position:absolute;left:-22px;top:16px;bottom:-23px;border-left:1px solid #a5d1ba}
+.reader-loan-de .plrt-table{font-size:17px}
+.reader-loan-de .plrt-table :is(th,td){padding:21px 25px;vertical-align:top;hyphens:manual;overflow-wrap:normal;line-height:1.65;border-top:1px solid var(--line)}
+.reader-loan-de .plrt-table thead th{font-size:14px;font-weight:750;background:#eff9f4;color:var(--hot)}
+.reader-loan-de .plrt-table tbody th{width:48%;font-weight:650}
+.reader-loan-de .plrt-table tbody td{color:var(--sub)}
+.reader-loan-de .plrt-table caption{font-size:18px;padding:24px 25px;text-wrap:balance}
+.reader-loan-de [aria-labelledby="method-heading"] .plrt-table thead th{background:#fff}
+.reader-loan-de [aria-labelledby="method-heading"] .plrt-table tbody td{background:#f1faf5}
+.reader-loan-de .lt-pageMeta{padding:8px var(--side) 42px;margin:0}
+.reader-loan-de .plrt-final .plrt-actions{align-items:center}
+.reader-loan-de .plrt-final .plrt-button{max-width:55ch;white-space:normal;text-align:center}
+@keyframes ld-paid{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@media(prefers-reduced-motion:no-preference){
+ .reader-loan-de.reader-ready .ld-installment-result .ld-payment-progress>span:first-child:before{animation:ld-paid 1050ms ease-out both}
+ .reader-loan-de.reader-ready .ld-installment-result.motion-paused .ld-payment-progress>span:first-child:before{animation-play-state:paused}
+}
+@media(prefers-reduced-motion:reduce){.reader-loan-de .ld-payment-progress>span:first-child:before{animation:none!important;transform:scaleX(1)}}
+@container(max-width:34em){
+ .reader-loan-de .plrt-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ .reader-loan-de .plrt-table thead tr{display:flex;width:max-content;max-width:none}
+ .reader-loan-de .plrt-table thead th{flex:none;width:auto!important;max-width:none;white-space:nowrap}
+ .reader-loan-de .plrt-table tbody tr{padding:18px 23px}
+ .reader-loan-de .plrt-table tbody :is(th,td){display:block;width:100%;padding:10px 0;border:0;background:none;line-height:1.65;overflow-wrap:anywhere;hyphens:auto}
+ .reader-loan-de .plrt-table tbody :is(th,td):before{content:attr(data-label) / "";display:block;font-size:.82em;margin-bottom:9px;line-height:1.55;color:var(--green)}
+ .reader-loan-de [aria-labelledby="method-heading"] .plrt-table tbody td{background:transparent}
+}
+@container loan-es-page (max-width:44em){
+ .reader-loan-de .plrt-hero{grid-template-columns:1fr;gap:25px}
+ .reader-loan-de .plrt-hero>.lo-hero-record{grid-column:1;grid-row:2;justify-self:start;width:min(100%,560px);margin-top:48px}
+ .reader-loan-de .lo-hero-details{grid-column:1;grid-row:3}
+ .reader-loan-de .plrt-relationship-map{grid-template-columns:1fr}
+ .reader-loan-de .plrt-relationship-map__person{text-align:start}
+ .reader-loan-de .plrt-relationship-map__summary{border-left:0;border-top:1px solid #9ecdb7;padding:23px 0 0}
+ .reader-loan-de .plrt-relationship-map__loans:before{display:none}
+}
+@container(max-width:18em){
+ .reader-loan-de .plrt-record-once__results>div{display:block}
+ .reader-loan-de .plrt-record-once__results dt{max-width:none}
+ .reader-loan-de .plrt-record-once__results dd{margin-top:13px}
+ .reader-loan-de .ld-payment-progress{margin-top:18px}
+ .reader-loan-de .plrt-relationship-map__summary-amount{font-size:min(33px,21cqi)}
+ .reader-loan-de :is(h1,h2,h3){overflow-wrap:anywhere;hyphens:auto}
+}
+@media(max-width:960px){.reader-loan-de .plrt-hero{padding-top:32px;gap:32px 5%}.reader-loan-de h1{font-size:43px}.reader-loan-de .lo-hero-total>b{font-size:43px}.reader-loan-de .ld-loan-sheet{padding-inline:24px}.reader-loan-de .ld-laptop{width:90px;top:-57px}.reader-loan-de .plrt-record-once{padding-inline:21px;margin-inline:calc(var(--side) - 21px)}}
+@media(max-width:760px){
+ .reader-loan-de h1{font-size:clamp(33px,9vw,43px);line-height:1.12;max-width:23ch}
+ .reader-loan-de .plrt-hero{padding-top:22px;padding-bottom:35px;gap:26px}
+ .reader-loan-de .plrt-hero .plrt-actions{gap:13px 20px;margin-top:24px}
+ .reader-loan-de .plrt-hero .site-locale-store-link{font-size:14px;padding-inline:20px}
+ .reader-loan-de .plrt-hero .plrt-button{font-size:14px;text-align:start}
+ .reader-loan-de .plrt-hero__answer{margin-top:22px}
+ .reader-loan-de .plrt-hero .plrt-support-line{font-size:13px;margin-top:10px}
+ .reader-loan-de .ld-loan-sheet{padding:30px 24px 24px}
+ .reader-loan-de .ld-loan-sheet>strong{font-size:28px;max-width:16ch}
+ .reader-loan-de .lo-hero-total>b{font-size:44px}
+ .reader-loan-de .lo-hero-details .plrt-eyebrow{padding-top:23px}
+ .reader-loan-de .plrt-record-once{border-radius:0;padding-inline:0;margin-inline:var(--side);background:none}
+ .reader-loan-de .plrt-record-once__results dd{font-size:29px}
+ .reader-loan-de .plrt-section h2{font-size:29px}
+ .reader-loan-de .plrt-section h3{font-size:23px}
+ .reader-loan-de .lt-breadcrumb>[aria-current]{display:none}
+ .reader-loan-de .lt-breadcrumb>span[aria-hidden]:has(+[aria-current]){display:none}
+ .reader-loan-de .plrt-relationship-map__summary-amount{font-size:33px}
+ .reader-loan-de .plrt-table caption{padding:21px 23px;font-size:17px;text-wrap:pretty}
+ .reader-loan-de .plrt-final{padding:28px 23px}
+ .reader-loan-de .plrt-final .plrt-actions{align-items:flex-start;flex-direction:column}
+ .reader-loan-de .plrt-final .plrt-button{text-align:start}
+}
+
+/* The handoff is an inline-size container: give the flex item a real width,
+   rather than deriving its size from contained children (which collapses it). */
+.reader-loan-de .plrt-record-once__qr [data-iphone-handoff-instruction]{font-size:15px;line-height:1.65;margin:0;overflow-wrap:normal}
+.reader-loan-de .plrt-record-once__qr .iphone-handoff__fallback{grid-column:1/-1;max-width:100%;white-space:normal}
+@container(max-width:19em){.reader-loan-de .plrt-record-once__qr[data-iphone-handoff-mode="visible"]{grid-template-columns:1fr;justify-items:start}}
+/* German compounds retain whole words when possible and acquire dictionary
+   breaks only when the effective text width cannot hold them. */
+@container loan-es-page (max-width:24em){
+ .reader-loan-de .plrt-section :is(h2,h3),.reader-loan-de .plrt-final h2{hyphens:auto;overflow-wrap:anywhere}
+}
+.reader-loan-de.locale-page #main .loan-import-entry .loan-import-offer :is(a,p,span){max-width:100%;white-space:normal;overflow-wrap:anywhere;hyphens:auto}
+.reader-loan-de .iphone-handoff.plrt-record-once__qr:has(>[data-iphone-handoff-qr][hidden]):has(>[data-iphone-handoff-instruction][hidden]){display:none}
+/* The installment amount must not consume the label's reading width when
+   German text is enlarged inside a narrow connected-record column. */
+@container(max-width:18em){
+ .reader-loan-de .plrt-record-once__results .ld-installment-result{display:block}
+ .reader-loan-de .plrt-record-once__results .ld-installment-result dt{max-width:100%}
+ .reader-loan-de .plrt-record-once__results .ld-installment-result dd{margin-top:13px}
+}
+@container(max-width:18em){.reader-loan-de .ld-loan-sheet>strong{padding-right:0}}
+/* Keep each amount/currency pair intact at 200% in the smallest cards.
+   The card width bounds only oversized figures; ordinary text keeps its size. */
+.reader-loan-de .lo-installment .lo-money{font-size:min(1em,24cqi)!important}
+.reader-loan-de .plrt-record-once__results dd>.lo-money{font-size:min(1em,20cqi)!important}
+.reader-loan-de .plrt-relationship-map__loan{container-type:inline-size}
+.reader-loan-de .plrt-relationship-map__loan .lo-money{font-size:min(1em,20cqi)!important}
