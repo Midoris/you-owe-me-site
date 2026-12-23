@@ -70,40 +70,32 @@
       ]
     }
     </script>
-    <link rel="stylesheet" href="/assets/css/fontawesome-all.min.css" />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Merriweather:300,700,300italic,700italic%7CSource+Sans+Pro:900&amp;display=swap" />
-    <link rel="stylesheet" href="../../assets/css/main.css" />
-    <noscript><link rel="stylesheet" href="../../assets/css/noscript.css" /></noscript>
-    <link rel="stylesheet" href="../../styles/site-nav.css" />
-    <link rel="stylesheet" href="../../styles/solutions.css" />
-    <link rel="stylesheet" href="../../styles/solution-detail.css" />
-    <link rel="stylesheet" href="../../styles/iphone-handoff.css" />
-    <link rel="stylesheet" href="../../styles/payoff.css" />
+    <link rel="stylesheet" href="/styles/iphone-handoff.css" />
     <link rel="stylesheet" href="/styles/app-language-support.css" />
-    <link rel="stylesheet" href="/styles/app-screens.css?v=20261215-1" />
+    <link rel="preload" href="/assets/home/manrope.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/assets/home/dm-sans.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/styles/reader.css" />
+    <link rel="stylesheet" href="/styles/reader-payoff-planner.css" />
   </head>
 
-  <body class="is-preload payoff-page solutions-page solution-detail-page site-nav-page">
+  <body class="reader-page payoff-page solutions-page solution-detail-page site-nav-page">
     <div id="wrapper" class="fade-in">
       <header id="header">
         <a href="/" class="logo">You Owe Me</a>
       </header>
 
-      <nav id="nav">
-        <ul class="links">
-          <li><a href="/">You Owe Me</a></li>
+      <nav id="nav"><a href="/" class="identity"><img width="36" height="36" alt="" src="/images/shared/brand/icon_3_0.png">You Owe Me</a><ul class="links" id="navigation">
           <li class="active"><a href="/solutions/">Solutions</a></li>
           <li><a href="/features/">Features</a></li>
           <li><a href="/reviews/">Reviews</a></li>
           <li><a href="/tools/">Tools</a></li>
           <li><a href="/compare/">Compare</a></li>
           <li><a href="/blog/">Blog</a></li>
-        </ul>
-      </nav>
+        </ul><div class="navend"><a class="get" href="https://apps.apple.com/us/app/loan-tracker-you-owe-me/id1147058670?pt=117888502&amp;ct=website_cta&amp;mt=8" data-cta-location="navigation">Get the app <svg class="sym next" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"></path></svg></a><button class="menu" type="button" aria-controls="navigation" aria-label="Open menu" aria-expanded="false"><svg class="sym menu" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24"><path d="M3 8h18M3 16h18"></path></svg><svg class="sym close" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"></path></svg></button></div></nav>
 
-      <main id="main">
+      <div class="read-progress" aria-hidden="true"></div><main id="main">
         <article class="post featured">
-          <nav class="lt-breadcrumb" aria-label="Breadcrumb">
+          <div class="banner payoff-banner"><nav class="lt-breadcrumb" aria-label="Breadcrumb">
             <a href="../../">You Owe Me</a>
             <span aria-hidden="true">/</span>
             <a href="../">Solutions</a>
@@ -113,7 +105,7 @@
 
           <section class="hero pair">
             <div>
-              <h1>Debt Payoff Planner for iPhone</h1>
+              <h1><span class="payoff-title-line">Debt <em>Payoff Planner</em></span> <span class="payoff-platform">for iPhone</span></h1>
               <h2>Which loan should I pay off first?</h2>
               <p>With You Owe Me, compare two ways to use what’s left after minimums. Snowball targets the smallest balance. Avalanche targets the highest rate.</p>
               <div class="hero-links">
@@ -129,7 +121,7 @@
             </figure>
           </section>
 
-          <section class="panel" id="example">
+          </div><section class="panel" id="example">
             <p class="label">Try the example · USD</p>
             <h2>One monthly budget for both loans</h2>
             <p>You owe Mia $300 at 0% and Oak Bank $1,200 at 18% per year. Each requires $50 a month.</p>
@@ -140,7 +132,7 @@
             </div>
             <noscript>Example budget of $175 a month. Enable JavaScript to change it.</noscript>
             <p>$100 covers both minimums. That leaves <strong id="extra">$75</strong> to direct to one loan.</p>
-            <div id="results" aria-live="polite" aria-atomic="true">
+            <div id="results" class="motion-paused" aria-live="polite" aria-atomic="true" data-motion>
               <h2>First month’s payments and estimated payoff</h2>
               <p class="summary">Snowball clears the first loan 3 months sooner. Avalanche costs $8.63 less in interest.</p>
               <div class="pair">
@@ -240,13 +232,7 @@
     <script type="module" src="../../scripts/analytics.js?v=payoff20261221"></script>
     <script type="module" src="/scripts/iphone-handoff.mjs"></script>
     <script type="module" src="/scripts/payoff.mjs"></script>
-    <script src="../../assets/js/jquery.min.js"></script>
-    <script src="../../assets/js/jquery.scrollex.min.js"></script>
-    <script src="../../assets/js/jquery.scrolly.min.js"></script>
-    <script src="../../assets/js/browser.min.js"></script>
-    <script src="../../assets/js/breakpoints.min.js"></script>
-    <script src="../../assets/js/util.js"></script>
-    <script src="../../assets/js/main.js?v=kohome20261106"></script>
     <script src="/scripts/app-language-support.js?v=kohome20261106"></script>
+    <script src="/scripts/reader.js"></script>
   </body>
 </html>
