@@ -163,40 +163,30 @@
     }
     </script>
 
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="stylesheet" href="/assets/css/fontawesome-all.min.css" />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Merriweather:300,700,300italic,700italic%7CSource+Sans+Pro:900&amp;display=swap" />
-    <link rel="stylesheet" href="../../assets/css/main.css" />
-    <noscript><link rel="stylesheet" href="../../assets/css/noscript.css" /></noscript>
-    <link rel="stylesheet" href="../../styles/site-nav.css" />
-    <link rel="stylesheet" href="../../styles/tools.css" />
-    <link rel="stylesheet" href="../../styles/couple-shared-expense-balance-calculator.css?v=opening20261212-1" />
-    <link rel="stylesheet" href="../../styles/best-next-step.css" />
+    <link rel="preload" href="/assets/home/manrope.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/assets/home/dm-sans.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="/styles/app-language-support.css" />
-    <link rel="stylesheet" href="/styles/iphone-handoff.css?v=iphone-handoff-phase-d-20260914-1" />
+    <link rel="stylesheet" href="/styles/reader.css" />
+    <link rel="stylesheet" href="/styles/reader-couple-balance.css" />
     <noscript><style>html.couple-calc-editorial-document[lang="en"] body.couple-balance-page :is(.cb-editorial-workspace, .cb-exampleCta, button[data-action]) { display: none !important; }</style></noscript>
   </head>
 
-  <body class="is-preload tools-page couple-balance-page site-nav-page">
+  <body class="reader-page tools-page couple-balance-page site-nav-page">
     <div id="wrapper" class="fade-in">
       <header id="header">
         <a href="/" class="logo">You Owe Me</a>
       </header>
 
-      <nav id="nav">
-        <ul class="links">
-          <li><a href="/">You Owe Me</a></li>
+      <nav id="nav"><a href="/" class="identity"><img width="36" height="36" alt="" src="/images/shared/brand/icon_3_0.png">You Owe Me</a><ul class="links" id="navigation">
           <li><a href="/solutions/">Solutions</a></li>
           <li><a href="/features/">Features</a></li>
           <li><a href="/reviews/">Reviews</a></li>
           <li class="active"><a href="/tools/">Tools</a></li>
           <li><a href="/compare/">Compare</a></li>
           <li><a href="/blog/">Blog</a></li>
-        </ul>
-      </nav>
+        </ul><div class="navend"><a class="get" href="https://apps.apple.com/us/app/loan-tracker-you-owe-me/id1147058670?pt=117888502&amp;ct=website_cta&amp;mt=8" data-cta-location="navigation">Get the app <svg class="sym next" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"></path></svg></a><button class="menu" type="button" aria-controls="navigation" aria-label="Open menu" aria-expanded="false"><svg class="sym menu" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24"><path d="M3 8h18M3 16h18"></path></svg><svg class="sym close" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"></path></svg></button></div></nav>
 
-      <div id="main">
+      <div class="read-progress" aria-hidden="true"></div><main id="main">
         <article class="post featured">
           <nav class="lt-breadcrumb" aria-label="Breadcrumb">
             <a href="../../">Home</a>
@@ -207,8 +197,8 @@
           </nav>
 
           <section class="lt-toolsHero cb-hero">
-            <div class="lt-toolsHeroCopy"><header class="major"><h1>Shared Expense Calculator for Couples</h1></header><p class="lt-heroBody">Enter what you each paid. See who owes whom after transfers.</p></div>
-            <div class="cb-heroExample"><p>Splitting $212 equally? Mia paid $152 and Alex paid $60. Alex’s share is $106, so after sending Mia $30, Alex has $16 left to pay.</p>
+            <div class="lt-toolsHeroCopy"><header class="major"><h1>Shared Expense Calculator <em>for Couples</em></h1></header><p class="lt-heroBody">Enter what you each paid. See who owes whom after transfers.</p></div>
+            <div class="cb-heroExample motion-paused" data-motion><div class="cb-example-amount" aria-hidden="true"><div class="cb-example-math"><span>$152 + $60 = $212</span><span>$106 each · $30 already sent</span></div><div class="cb-example-left"><span>Alex → Mia</span><strong>$16</strong></div></div><p>Splitting $212 equally? Mia paid $152 and Alex paid $60. Alex’s share is $106, so after sending Mia $30, Alex has $16 left to pay.</p>
               <div class="cb-startActions"><button type="button" class="cb-secondaryButton" data-action="load-example" data-scroll-to-calculator>Load $16 example</button><a href="#worked-example" class="lt-textCta">See the math</a></div>
             </div>
           </section>
@@ -708,7 +698,7 @@
 
           <p class="lt-pageMeta">Updated <time datetime="2026-12-12">December 12, 2026</time></p>
         </article>
-      </div>
+      </main>
 
       <div id="copyright">
         <ul>
@@ -730,14 +720,8 @@
     <script src="../../scripts/sales.js?v=kohome20261106"></script>
     <script src="../../scripts/couple-shared-expense-balance-calculator.js?v=opening20261212-1"></script>
     <script type="module" src="../../scripts/analytics.js?v=editorial20261201-19"></script>
-    <script src="../../assets/js/jquery.min.js"></script>
-    <script src="../../assets/js/jquery.scrollex.min.js"></script>
-    <script src="../../assets/js/jquery.scrolly.min.js"></script>
-    <script src="../../assets/js/browser.min.js"></script>
-    <script src="../../assets/js/breakpoints.min.js"></script>
-    <script src="../../assets/js/util.js"></script>
-    <script src="../../assets/js/main.js?v=kohome20261106"></script>
     <script src="/scripts/app-language-support.js?v=kohome20261106"></script>
     <script type="module" src="/scripts/iphone-handoff.mjs?v=iphone-handoff-phase-d-20260914-1"></script>
+    <script src="/scripts/reader.js"></script>
   </body>
 </html>
