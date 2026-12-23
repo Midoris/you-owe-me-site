@@ -15,9 +15,9 @@
 .reader-reconcile-balance .reconcile-sheet-label{font:750 15px/1.5 Man,system-ui,sans-serif;color:var(--sub);margin-bottom:17px}
 .reader-reconcile-balance .reconcile-accepted-rows>div{display:flex;justify-content:space-between;align-items:center;gap:18px;padding:10px 11px;border-top:1px solid #d5e8dd;font-size:16px;line-height:1.5;border-radius:4px}
 .reader-reconcile-balance .reconcile-accepted-rows b{font:750 20px/1.4 Man,system-ui,sans-serif;color:var(--green);white-space:nowrap;font-variant-numeric:tabular-nums}
-.reader-reconcile-balance .reconcile-subtotal{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-top:18px;padding-top:18px;border-top:1px solid #b9dcca}
-.reader-reconcile-balance .reconcile-subtotal span{font-size:15px;line-height:1.4;font-weight:650;color:var(--sub);max-width:13ch}
-.reader-reconcile-balance .reconcile-subtotal strong{font:750 52px/1.1 Man,system-ui,sans-serif;color:var(--green);letter-spacing:-.06em;font-variant-numeric:tabular-nums}
+.reader-reconcile-balance .reconcile-subtotal{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:15px;margin-top:18px;padding-top:18px;border-top:1px solid #b9dcca}
+.reader-reconcile-balance .reconcile-subtotal span{flex:1 1 6em;font-size:15px;line-height:1.4;font-weight:650;color:var(--sub);max-width:13ch}
+.reader-reconcile-balance .reconcile-subtotal strong{flex:none;white-space:nowrap;margin-inline-start:auto;font:750 52px/1.1 Man,system-ui,sans-serif;color:var(--green);letter-spacing:-.06em;font-variant-numeric:tabular-nums}
 .reader-reconcile-balance .reconcile-scene-caption{font-size:13px;line-height:1.6;color:var(--sub);margin-top:13px}
 .reader-reconcile-balance .reconcile-separate{display:grid;grid-template-columns:1fr auto;gap:7px 15px;padding:17px 0 0;margin-top:19px;border-top:1px dashed #aac8b8;color:var(--sub);font-size:13px}
 .reader-reconcile-balance .reconcile-separate b{font-size:20px;line-height:1.4;color:var(--sub)}
