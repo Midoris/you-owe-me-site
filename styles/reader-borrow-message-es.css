@@ -142,3 +142,11 @@ html:has(.reader-borrow-message-es .bmes-feedback-visible){scroll-behavior:auto}
 
 .reader-borrow-message-es .bmes-crumb-home{display:inline-flex;align-items:center;gap:8px;white-space:nowrap;flex:none}
 .reader-borrow-message-es .borrow-es-breadcrumb [aria-current]{flex:0 1 auto}
+
+/* Spanish paired QR only: flex keeps adjacent margins independent. Move the
+   real154px official badge plus its two10px margins into equal QR padding.
+   The original145px scene also retains its height if the image fails. */
+body.borrow-es-page:lang(es) .borrow-es-handoff:has(>.iphone-handoff:not([hidden])){display:flex;flex-direction:column;--bmes-badge-space:calc(154px * 40 / 119.66407 + 20px)}
+body.borrow-es-page:lang(es) .borrow-es-handoff:has(>.iphone-handoff:not([hidden]))>#borrow-es-download:not([hidden]){display:flex;inline-size:165px;max-inline-size:100%;margin-block:10px;flex:none}
+body.borrow-es-page:lang(es) .borrow-es-handoff:has(>.iphone-handoff:not([hidden])) .iphone-handoff__visible-layout{min-block-size:max(145px,5em)}
+body.borrow-es-page:lang(es) .borrow-es-handoff:has(>#borrow-es-download[hidden])>.iphone-handoff:not([hidden]){padding-block:calc(var(--bmes-badge-space) / 2)}

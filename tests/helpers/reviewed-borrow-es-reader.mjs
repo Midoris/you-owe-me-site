@@ -7,7 +7,7 @@ export const borrowEsReview=Object.freeze({
   "before": "815d54ee43ccad440aa34de69d3de8f32938408fb0b28be39179eb70986f4876",
   "after": "9a2136dcafdb43ac6c4ebc3d4db5d0094828ddd15351e7a6990a500cf2941324",
   "cssFile": "styles/reader-borrow-message-es.css",
-  "css": "6379d10761966f8d6427f88f0e4bd773c7eb73bfb86afa945b53134ef1655aca",
+  "css": "cb500d08e4b4a43850d1024a19ec34a21c932b943b150a38723d149956d2bd04",
   "assets": {
     "scripts/borrow-es.js": "3b8983e00f25e3578bb2d8b16686906f49805da028c9d22b53e201521697998d",
     "scripts/reader-borrow-message-es.js": "f47279afcc711813098df2a020e0ee34493789020d06220c5d5fc2bc6d42dc15",
