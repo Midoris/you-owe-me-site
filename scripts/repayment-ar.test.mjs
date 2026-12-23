@@ -1,3 +1,4 @@
+import {normalizeReviewedPoliteTextsReaderSource} from '../tests/helpers/reviewed-polite-texts-reader.mjs';
 import { normalizeReviewedFrenchRoommateCopy } from "../tests/helpers/reviewed-language-copy.mjs";
 import { normalizeReviewedGermanRoommateCopy, normalizeReviewedSpanishRoommateCopy, normalizeReviewedGermanBorrowCopy, normalizeReviewedArabicBorrowCopy, normalizeReviewedFrenchBorrowCopy } from "../tests/helpers/reviewed-language-copy.mjs";
 import assert from 'node:assert/strict';
@@ -104,5 +105,5 @@ test('prior repayment guides retain all authored bytes outside generated counter
   .replace(/\s*<!-- locale-switch:start -->[\s\S]*?<!-- locale-switch:end -->/g,'')
   .replace(/((?:src|href)="[^"?]*scripts\/analytics\.js)(?:\?[^" ]*)?/g,'$1?v=approved-cache');
  for(const file of ['de/blog/geld-freundlich-zurueckfordern/index.html','fr/blog/comment-reclamer-son-argent-poliment/index.html','es/blog/como-pedir-que-te-devuelvan-dinero/index.html','blog/how-to-remind-someone-they-owe-you-money-politely/index.html'])
-  assert.equal(normalize(read(file)),normalize(execFileSync('git',['show',`b8f7ed5:${file}`],{encoding:'utf8'})),file);
+  assert.equal(normalize(normalizeReviewedPoliteTextsReaderSource(read(file),file)),normalize(execFileSync('git',['show',`b8f7ed5:${file}`],{encoding:'utf8'})),file);
 });

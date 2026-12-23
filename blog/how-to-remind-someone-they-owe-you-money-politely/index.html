@@ -208,85 +208,61 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="stylesheet" href="/assets/css/fontawesome-all.min.css" />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Merriweather:300,700,300italic,700italic%7CSource+Sans+Pro:900&amp;display=swap" />
-    <link rel="stylesheet" href="/assets/css/main.css" />
-    <noscript><link rel="stylesheet" href="/assets/css/noscript.css" /></noscript>
-    <link rel="stylesheet" href="/styles/blog.css" />
-    <link rel="stylesheet" href="/styles/site-nav.css?v=ar20261020" />
-    <link rel="stylesheet" href="/styles/tools.css" />
-    <link rel="stylesheet" href="/styles/repayment-reminder-text-examples.css" />
-    <link rel="stylesheet" href="/styles/polite-money-reminder-answer.css?v=reminder20261212-1" />
     <link rel="stylesheet" href="/styles/iphone-handoff.css?v=iphone-handoff-phase-d-20260914-1" />
-    <link rel="stylesheet" href="../../styles/best-next-step.css" />
     <link rel="stylesheet" href="/styles/app-language-support.css" />
     <link rel="stylesheet" href="/styles/anniversary-signals.css?v=anniversary-signals-1" />
       <link rel="stylesheet" href="/styles/loan-import-entry.css?v=20260925-mobile-layout-1" />
+    <link rel="preload" href="/assets/home/manrope.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/assets/home/dm-sans.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/styles/reader.css" />
+    <link rel="stylesheet" href="/styles/reader-articles.css" />
+    <link rel="stylesheet" href="/styles/reader-polite-texts.css" />
   </head>
 
-  <body class="is-preload blog-page polite-reminder-answer-page site-nav-page">
+  <body class="reader-page article blog-page polite-reminder-answer-page reader-polite-texts site-nav-page">
     <div id="wrapper" class="fade-in">
       <header id="header">
         <a href="../../" class="logo">You Owe Me</a>
       </header>
 
       <nav id="nav">
-        <ul class="links">
-          <li><a href="/">You Owe Me</a></li>
+        <a href="/" class="identity"><img width="36" height="36" alt="" src="/images/shared/brand/icon_3_0.png">You Owe Me</a><ul class="links" id="navigation">
           <li><a href="/solutions/">Solutions</a></li>
           <li><a href="/features/">Features</a></li>
           <li><a href="/reviews/">Reviews</a></li>
           <li><a href="/tools/">Tools</a></li>
           <li><a href="/compare/">Compare</a></li>
-          <li class="active"><a href="/blog/">Blog</a></li>
+          <li class="active"><a href="/blog/" aria-current="page">Blog</a></li>
         </ul>
-      </nav>
+      <div class="navend"><a class="get" href="https://apps.apple.com/us/app/loan-tracker-you-owe-me/id1147058670?ppid=0ad25f49-9026-4d8b-99ea-9581a98702db&amp;pt=117888502&amp;ct=website_cta&amp;mt=8" data-cta-location="navigation">Get the app <svg class="sym next" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"></path></svg></a><button class="menu" type="button" aria-controls="navigation" aria-label="Open menu" aria-expanded="false"><svg class="sym menu" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24"><path d="M3 8h18M3 16h18"></path></svg><svg class="sym close" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"></path></svg></button></div></nav>
 
-      <div id="main">
+      <div class="read-progress" aria-hidden="true"></div><div id="main" role="main" data-reader-article-feedback>
         <article class="post featured" data-copy-page="blog_how_to_remind_someone_they_owe_you_money_politely">
-          <nav class="lt-breadcrumb" aria-label="Breadcrumb">
+
+
+          <section class="banner pr-hero polite-answer-hero"><div class="bound"><nav class="lt-breadcrumb" aria-label="Breadcrumb">
             <a href="../../">Home</a>
             <span aria-hidden="true">/</span>
             <a href="../">Blog</a>
             <span aria-hidden="true">/</span>
             <span aria-current="page">Money Owed Reminder</span>
-          </nav>
-
-          <section class="lt-toolsHero polite-answer-hero">
-            <div class="lt-toolsHeroCopy">
-              <p class="lt-eyebrow">Money owed</p>
+          </nav><div class="pr-hero-grid"><div class="pr-hero-copy"><div class="pr-heading"><p class="lt-eyebrow">Money owed</p>
               <header class="major">
-                <h1>How to Remind Someone Who Owes You Money: Polite Texts</h1>
+                <h1>How to Remind Someone Who Owes You Money: <em>Polite Texts</em></h1>
               </header>
-              <p class="lt-heroBody">To remind someone to pay you, mention the amount and what it was for. Use the agreed date or suggest one.</p>
-              <div class="polite-answer-card polite-answer-example template-card polite-reminder-hero-copy" aria-label="Quick polite repayment reminder example" data-template-id="polite-clear-reminder" data-tone="polite" data-category="clear" data-post-copy-app-eligible>
-                <h2>A reminder you can send</h2>
-                <blockquote class="polite-answer-quote template-card__message" data-template="Hey Alex, quick reminder about the $45 from dinner. Could you send it by Friday, or let me know what timing works?">Hey Alex, quick reminder about the $45 from dinner. Could you send it by Friday, or let me know what timing works?</blockquote>
-                <p class="template-card__best">Change the name, amount and date before sending.</p>
-                <button type="button" class="copy-button" data-copy-template="polite-clear-reminder" aria-label="Copy polite repayment reminder text">Copy text</button>
-                <p class="polite-answer-copy-status" aria-live="polite" data-copy-feedback></p>
-              </div>
-              <div class="lt-ctaRow">
+              <p class="lt-heroBody">To remind someone to pay you, mention the amount and what it was for. Use the agreed date or suggest one.</p></div><div class="pr-hero-actions"><div class="lt-ctaRow">
                 <a href="#polite-reminder-examples" class="lt-primaryCta">Choose a reminder</a>
                 <a href="/tools/polite-payback-reminder-generator/" class="lt-textCta">Write a custom reminder</a>
               </div>
               <p class="lt-heroSupport polite-promised-jump">
                 <a href="#promised-money">Promised a repayment, gift, or help? See the messages.</a>
-              </p>
-            </div>
-            <figure class="polite-answer-hero-visual">
-              <img
-                src="/images/blog/how-to-remind-someone-they-owe-you-money-politely/polite-repayment-reminder-hero.webp"
-                alt="Polite repayment reminder message shown beside a clear money balance card."
-                loading="eager"
-                fetchpriority="high"
-                decoding="async"
-                sizes="(max-width: 736px) 92vw, (max-width: 980px) 23rem, 25rem"
-                width="1024"
-                height="1536"
-              />
-            </figure>
-          </section>
+              </p></div></div><div class="pr-message-scene"><div class="polite-answer-card polite-answer-example template-card polite-reminder-hero-copy" aria-label="Quick polite repayment reminder example" data-template-id="polite-clear-reminder" data-tone="polite" data-category="clear" data-post-copy-app-eligible><img class="pr-pizza" src="/assets/home/objects/pizza.webp" alt="" width="160" height="160" aria-hidden="true" />
+                <h2>A reminder you can send</h2>
+                <div class="pr-quote-motion" data-motion><blockquote class="polite-answer-quote template-card__message" data-template="Hey Alex, quick reminder about the $45 from dinner. Could you send it by Friday, or let me know what timing works?">Hey Alex, quick reminder about the $45 from dinner. Could you send it by Friday, or let me know what timing works?</blockquote></div>
+                <p class="template-card__best">Change the name, amount and date before sending.</p>
+                <button type="button" class="copy-button" data-copy-template="polite-clear-reminder" aria-label="Copy polite repayment reminder text">Copy text</button>
+                <p class="polite-answer-copy-status" aria-live="polite" data-copy-feedback></p>
+              </div></div></div></div></section><div class="bound pr-body"><div class="copy">
 
           <section class="lt-toolsSection" id="polite-reminder-examples" aria-labelledby="polite-reminder-examples-title">
             <h2 id="polite-reminder-examples-title">Short polite reminder texts you can copy</h2>
@@ -471,6 +447,17 @@
 
           <section class="lt-toolsSection">
             <h2>Keep the request clear</h2>
+<figure class="polite-answer-hero-visual">
+              <img
+                src="/images/blog/how-to-remind-someone-they-owe-you-money-politely/polite-repayment-reminder-hero.webp"
+                alt="Polite repayment reminder message shown beside a clear money balance card."
+                loading="lazy"
+                decoding="async"
+                sizes="(max-width: 736px) 92vw, (max-width: 980px) 23rem, 25rem"
+                width="1024"
+                height="1536"
+              />
+            </figure>
             <p>Mention the amount and what it was for, then ask for a payment date or an update. Avoid blame or sarcasm. Direct can still be polite.</p>
             <p>Instead of “Are you ever going to pay me back?”, try: “Hey, could you let me know when you’ll be able to send the $80 from last month?”</p>
             <h3>When should you follow up?</h3>
@@ -639,7 +626,7 @@
             <li><a href="../" class="button">Back to blog</a></li>
             <li><a href="../../tools/polite-payback-reminder-generator/" class="button">Reminder generator</a></li>
           </ul>
-        </article>
+        </div></div></article>
       </div>
 
       <div id="copyright">
@@ -668,14 +655,9 @@
     <script src="/scripts/anniversary-announcement.js?v=kohome20261106"></script>
     <script type="module" src="/scripts/analytics.js?v=komoney20261106"></script>
     <script type="module" src="/scripts/iphone-handoff.mjs?v=iphone-handoff-phase-d-20260914-1"></script>
-    <script src="/assets/js/jquery.min.js"></script>
-    <script src="/assets/js/jquery.scrollex.min.js"></script>
-    <script src="/assets/js/jquery.scrolly.min.js"></script>
-    <script src="/assets/js/browser.min.js"></script>
-    <script src="/assets/js/breakpoints.min.js"></script>
-    <script src="/assets/js/util.js"></script>
-    <script src="/assets/js/main.js?v=kohome20261106"></script>
     <script src="/scripts/app-language-support.js?v=kohome20261106"></script>
       <script type="module" src="/scripts/loan-import-entry.mjs?v=20261018-review1"></script>
+    <script src="/scripts/reader.js"></script>
+    <script src="/scripts/reader-article-feedback.js"></script>
   </body>
 </html>

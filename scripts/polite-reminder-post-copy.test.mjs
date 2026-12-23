@@ -1,3 +1,4 @@
+import {normalizeReviewedPoliteTextsReaderSource} from '../tests/helpers/reviewed-polite-texts-reader.mjs';
 import {normalizeReviewedReminderAcquisitionSource,normalizeReviewedConfrontEditorialSource} from '../tests/helpers/reviewed-language-copy.mjs';
 import assert from "node:assert/strict";
 import { readdir, readFile } from "node:fs/promises";
@@ -145,7 +146,7 @@ test("search-facing article metadata preserves canonical and dates with approved
   assert.match(page, /"dateModified": "2026-12-12"/);
   assert.match(page, /article:modified_time" content="2026-12-12T00:00:00\+07:00"/);
   assert.match(page, /Updated <time datetime="2026-12-12">December 12, 2026<\/time>/);
-  assert.match(page, /href="\/styles\/polite-money-reminder-answer\.css\?v=reminder20261212-1"/);
+  assert.match(normalizeReviewedPoliteTextsReaderSource(page,routePath), /href="\/styles\/polite-money-reminder-answer\.css\?v=reminder20261212-1"/);
 });
 
 

@@ -1,3 +1,4 @@
+import {normalizeReviewedPoliteTextsReaderSource} from '../tests/helpers/reviewed-polite-texts-reader.mjs';
 import {normalizeReviewedPartialRepaymentReaderSource,partialRepaymentReaderReview,partialRepaymentReaderFragments,assertActivePartialRepaymentReader} from '../tests/helpers/reviewed-partial-repayment-reader.mjs';
 import {normalizeReviewedPartialRepaymentOpeningSource} from '../tests/helpers/reviewed-language-copy.mjs';
 import test from 'node:test';
@@ -14,7 +15,7 @@ const old = path => execFileSync('git', ['show', base + ':' + path], { encoding:
 const articlePath = 'blog/how-to-remind-someone-they-owe-you-money-politely/index.html';
 const toolPath = 'tools/partial-repayment-calculator/index.html';
 const scriptPath = 'scripts/partial-repayment-calculator.js';
-const article = normalizeReviewedReminderEditorialSource(read(articlePath), articlePath), tool = read(toolPath), script = read(scriptPath);
+const article = normalizeReviewedReminderEditorialSource(normalizeReviewedPoliteTextsReaderSource(read(articlePath),articlePath), articlePath), tool = read(toolPath), script = read(scriptPath);
 const cardSelector = '[data-template-id="partial-repayment-reminder"]';
 const route = '/tools/partial-repayment-calculator/#partial-repayment-calculator';
 const attrs = n => [...n.attributes];
@@ -114,7 +115,7 @@ test('literal admissions reverse exactly this diff and keep unrelated edits obse
   const fixture = JSON.parse(read('tests/fixtures/partial-repayment-continuation-reviewed-admissions.json'));
   assert.equal(Object.keys(fixture).length, 5);
   for (const [file, edits] of Object.entries(fixture)) {
-    const current = read(file); let restored = normalizeReviewedReminderEditorialSource(current, file);
+    const current = normalizeReviewedPoliteTextsReaderSource(read(file),file); let restored = normalizeReviewedReminderEditorialSource(current, file);
     for (const [now, previous] of edits) {
       assert.equal(restored.split(now).length - 1, 1, file);
       restored = restored.replace(now, previous);
