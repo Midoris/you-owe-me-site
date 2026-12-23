@@ -1,0 +1,155 @@
+/* Arabic money owed. Original LTR bdi, actions, generated blocks and product logic
+   remain authored. Only the explicit example animates; figures are real app UI. */
+body.reader-owed-ar{--copy:var(--display);font-family:var(--display);letter-spacing:normal;line-height:1.8}
+body.reader-owed-ar #main{background:#fff;container:owed-ar-main / inline-size}
+.reader-owed-ar :is(h1,h2,h3,h4,p,a,li,summary,.lt-eyebrow,.best-next-step__eyebrow,.best-next-step__card strong){letter-spacing:normal;word-spacing:normal;font-family:var(--display)}
+.reader-owed-ar :is(h1,h2,h3,h4,summary){line-height:1.5;text-wrap:balance}
+.reader-owed-ar bdi[dir=ltr]{direction:ltr;unicode-bidi:isolate}
+.reader-owed-ar .read-progress{transform-origin:right center}
+.reader-owed-ar .lt-breadcrumb{align-items:baseline;font-size:13px;line-height:1.9;margin-block:23px 15px}
+.reader-owed-ar .lt-breadcrumb a{min-height:44px;display:inline-flex;align-items:center}
+.reader-owed-ar .lt-detailHero{overflow:visible;background:radial-gradient(ellipse at 15% 64%,#d9f3e6,transparent 52%),linear-gradient(#fff,#effbf5);padding-block:35px 57px;container:owed-ar-opening / inline-size}
+.reader-owed-ar .lt-detailHeroGrid{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:7%;align-items:center}
+.reader-owed-ar .lt-detailHeroContent{min-width:0}
+.reader-owed-ar h1{font-size:clamp(35px,3.5vw,51px);line-height:1.42;font-weight:750;max-width:660px;margin:0}
+.reader-owed-ar h1 em{color:var(--green);font-style:normal}
+.reader-owed-ar .lt-eyebrow{font-size:13px;line-height:1.8;margin-bottom:14px}
+.reader-owed-ar .lt-detailHeroContent>p:not(.lt-eyebrow){font-size:19px;line-height:1.85;margin-top:21px;color:var(--sub)}
+.reader-owed-ar .lt-ctaRow{gap:10px 24px;align-items:center;margin-top:24px}
+.reader-owed-ar :is(.lt-ctaRow,.loan-import-offer__actions) a{white-space:normal;overflow-wrap:normal;line-height:1.75}
+.reader-owed-ar .lt-appStoreBtn{display:inline-flex;align-items:center;justify-content:center;gap:.28em;width:auto;max-width:100%;min-height:50px;padding:12px 24px;border:1px solid var(--hot);border-radius:35px;background:var(--hot);color:#fff;font-size:16px;font-weight:700;text-decoration:none}
+.reader-owed-ar .lt-appStoreBtn:is(:visited,:focus){color:#fff}
+.reader-owed-ar .lt-appStoreBtn:is(:hover,:focus-visible){background:#1b5945;border-color:#1b5945;color:#fff}
+.reader-owed-ar :is(a,summary,button):focus-visible{outline:3px solid var(--green);outline-offset:4px}
+.reader-owed-ar .lt-textCta{font-size:16px;line-height:1.8;text-decoration:underline;text-underline-offset:5px;min-height:44px;display:inline-flex;align-items:center}
+.reader-owed-ar .lt-textCta:after{content:none}
+.reader-owed-ar .money-owed-download-reassurance{font-size:14px;line-height:1.8;color:var(--sub);margin-top:16px}
+.reader-owed-ar .site-locale-example{padding:28px;background:#eff8f3;border:1px solid var(--line);border-radius:28px;margin-top:30px}
+.reader-owed-ar .site-locale-example__label{font-size:13px;line-height:1.8;color:var(--green);font-weight:700;margin:0 0 15px}
+.reader-owed-ar .site-locale-example>strong{display:block;font-size:24px;line-height:1.6;color:var(--hot)}
+.reader-owed-ar .site-locale-example ul{padding-inline-start:1.2em;margin-block:22px}
+.reader-owed-ar .site-locale-example li{font-size:17px;line-height:1.8}
+.reader-owed-ar .site-locale-example__note{font-size:13px;line-height:1.8;color:var(--sub);margin:22px 0 0}
+.reader-owed-ar .oa-opening-example{background:#fffffff2;box-shadow:0 22px 44px #193f3210;padding:30px;margin:0;min-width:0}
+.reader-owed-ar .oa-opening-example>strong{font-size:25px}
+.reader-owed-ar .oa-opening-example ul{list-style:none;padding:0;margin:25px 0 0}
+.reader-owed-ar .oa-opening-example li{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:7px 18px;padding-block:15px;border-top:1px solid var(--line);margin:0;font-size:16px;color:var(--sub)}
+.reader-owed-ar .oa-opening-example li strong{font:700 27px/1.4 var(--display);color:var(--ink);white-space:nowrap}
+.reader-owed-ar .oa-opening-example li:last-child{color:var(--hot);align-items:center;background:#edf9f2;border-radius:16px;border:0;margin-top:10px;padding:19px 17px}
+.reader-owed-ar .oa-opening-example li:last-child strong{font-size:39px;color:var(--green)}
+.reader-owed-ar .oa-opening-example bdi{white-space:nowrap;font:inherit}
+.reader-owed-ar .oa-paid-track{height:6px;position:relative;margin-top:24px;border-radius:10px;background:#d9eee2;overflow:clip}
+.reader-owed-ar .oa-paid-track i{position:absolute;inset-block:0;inset-inline-start:0;width:25%;background:#287258;border-radius:10px;transform-origin:right center;animation:owed-ar-paid 700ms ease-out both}
+@keyframes owed-ar-paid{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.reader-owed-ar .money-owed-first-minute{margin:0 var(--side);padding-block:55px 32px;container:owed-ar-steps / inline-size}
+.reader-owed-ar .money-owed-first-minute__eyebrow{font-size:13px;line-height:1.8;color:var(--green);font-weight:700;margin:0 0 12px}
+.reader-owed-ar .money-owed-first-minute h2{max-width:800px;font-size:clamp(28px,2.9vw,41px);line-height:1.5;margin:0}
+.reader-owed-ar .money-owed-first-minute__steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px;margin:30px 0;padding:0;list-style:none}
+.reader-owed-ar .money-owed-first-minute__steps li{margin:0;min-width:0;border-top:2px solid #bedfcd;padding-top:23px;line-height:1.85;font-size:17px}
+.reader-owed-ar .money-owed-first-minute__number{display:block;color:var(--green);font-size:13px;font-weight:750;margin-bottom:10px}
+.reader-owed-ar .money-owed-first-minute__copy>strong{display:block;font-size:23px;line-height:1.6;margin-bottom:14px;color:var(--ink)}
+.reader-owed-ar .money-owed-first-minute__steps bdi{font:inherit;font-weight:700;white-space:nowrap;color:var(--hot)}
+.reader-owed-ar :is(.money-owed-first-minute__note,.money-owed-first-minute__trust){font-size:15px;line-height:1.8;color:var(--sub);max-width:900px;margin-block:16px}
+.reader-owed-ar :is(.lt-maintenanceProof,.lt-trustNote){margin-inline:var(--side);max-width:1000px;font-size:14px;line-height:1.9;color:var(--sub);padding-block:0;margin-block:0 23px}
+.reader-owed-ar .lt-maintenanceProof__since{color:var(--green);font-weight:700}
+.reader-owed-ar .lt-anniversaryNotice{margin:25px var(--side) 45px;font-family:var(--display)}
+.reader-owed-ar .lt-anniversaryNotice :is(p,h2,a){font-family:var(--display);letter-spacing:normal;line-height:1.8}
+.reader-owed-ar .lt-detailSection{padding-block:58px;container:owed-ar-section / inline-size}
+.reader-owed-ar .lt-detailSection>h2,.reader-owed-ar .oa-stats-copy>h2{font-size:clamp(29px,2.7vw,39px);line-height:1.5;max-width:930px;letter-spacing:normal}
+.reader-owed-ar .lt-detailSection>p{font-size:18px;line-height:1.95;max-width:970px}
+.reader-owed-ar :is(ul,ol){padding-left:0;padding-inline-start:1.25em}
+.reader-owed-ar :is(.lt-detailCard,.solution-workflow-card,.solution-category-card,.lt-relatedCard) h3{font-size:23px;line-height:1.65}
+.reader-owed-ar :is(.lt-detailCard,.solution-workflow-card,.solution-category-card,.lt-relatedCard) p{font-size:17px;line-height:1.95}
+.reader-owed-ar .lt-cardGrid .lt-detailCard{background:#fff;border:0;border-top:1px solid var(--line);border-radius:0;padding:27px 0}
+.reader-owed-ar :is(.lt-fitLine,.lt-proofNote,.lt-helperNote,.lt-cardFollowup){font-size:14px!important;line-height:1.9;color:var(--sub)}
+.reader-owed-ar .solution-workflow-grid{gap:30px 45px}
+.reader-owed-ar .solution-workflow-card{border:0;border-inline-start:2px solid #c8e4d4;background:#fff;border-radius:0;padding:15px 25px}
+.reader-owed-ar .lt-stepNumber{font-size:15px}
+.reader-owed-ar .solution-category-card{background:#f4faf6}
+.reader-owed-ar :is(.solution-category-card,.lt-compareCard) li{font-size:17px;line-height:1.9}
+.reader-owed-ar .lt-cardCta{font-size:16px;line-height:1.85;min-height:44px;display:inline-flex;align-items:center;text-underline-offset:5px;flex-wrap:wrap;column-gap:.3em}
+.reader-owed-ar .solution-step-strip{grid-template-columns:repeat(2,minmax(0,1fr));gap:30px}
+.reader-owed-ar .solution-step-item>span{color:var(--green);font-size:14px;font-weight:700}
+.reader-owed-ar .solution-step-item p{font-size:18px;line-height:1.9}
+.reader-owed-ar [aria-labelledby=money-owed-stats-title]{display:grid;grid-template-columns:minmax(0,1fr) minmax(220px,280px);gap:8%;align-items:center;background:radial-gradient(ellipse at 15% 50%,#e3f6eb,transparent 65%)}
+.reader-owed-ar .oa-stats-copy{min-width:0}
+.reader-owed-ar .oa-stats-copy p{font-size:18px;line-height:1.95;color:var(--sub);margin-top:24px}
+.reader-owed-ar .oa-stats-screen{margin:0;max-width:280px;justify-self:center}
+.reader-owed-ar .oa-stats-screen img{width:100%;height:auto;display:block;border:1px solid #e3ebe6;border-radius:25px;box-shadow:0 17px 32px #193f3210}
+.reader-owed-ar .solution-faq-accordion{max-width:1080px}
+.reader-owed-ar .solution-faq-item{padding-block:24px;border-color:var(--line)}
+.reader-owed-ar .solution-faq-item summary{font:700 clamp(20px,1.7vw,25px)/1.8 var(--display);letter-spacing:normal;min-height:44px;padding-inline-end:30px;position:relative}
+.reader-owed-ar .solution-faq-item summary:after{inset-inline-start:auto;inset-inline-end:0}
+.reader-owed-ar .solution-faq-item p{font-size:18px;line-height:1.95;color:var(--sub);margin-block:20px 0;max-width:970px}
+.reader-owed-ar .lt-relatedGrid{gap:25px 40px}
+.reader-owed-ar .lt-relatedCard{padding:25px 0;border:0;border-top:1px solid var(--line);border-radius:0;background:#fff;margin:0}
+.reader-owed-ar .lt-relatedCard h3{font-size:23px}
+.reader-owed-ar .lt-statusChip{font-size:13px;line-height:1.9;margin-block:15px}
+.reader-owed-ar .lt-finalCta{padding:40px;background:#eaf8f0}
+.reader-owed-ar .lt-finalCta h2{font-size:clamp(29px,2.7vw,39px);line-height:1.5}
+.reader-owed-ar .lt-finalCta p{font-size:18px;line-height:1.95}
+.reader-owed-ar .lt-pageMeta{font-size:14px;line-height:1.9}
+/* Keep the paired download and its original QR. All original hidden rules win. */
+body.reader-owed-ar .money-owed-hero-iphone-handoff:not([hidden]){padding:20px!important;border:1px solid var(--line)!important;background:#fff!important;max-width:100%;margin-top:24px!important;border-radius:24px!important}
+body.reader-owed-ar .money-owed-hero-iphone-handoff .iphone-handoff__visible-layout{display:grid!important;grid-template-columns:minmax(0,1fr) 120px;gap:20px!important;align-items:center!important}
+body.reader-owed-ar .money-owed-hero-iphone-handoff h2{font:700 19px/1.6 var(--display);letter-spacing:normal}
+body.reader-owed-ar .money-owed-hero-iphone-handoff :is(p,a){font-family:var(--display);letter-spacing:normal}
+body.reader-owed-ar .money-owed-hero-iphone-handoff .iphone-handoff__instruction{font-size:14px!important;line-height:1.8!important}
+body.reader-owed-ar .money-owed-hero-iphone-handoff .iphone-handoff__fallback{font-size:14px!important;line-height:1.8!important}
+body.reader-owed-ar .money-owed-hero-iphone-handoff .iphone-handoff__qr{width:120px!important;height:120px!important;object-fit:contain}
+@container owed-ar-opening (max-width:50em){.reader-owed-ar .lt-detailHeroGrid{grid-template-columns:1fr;gap:32px}.reader-owed-ar .oa-opening-example{max-width:600px;width:100%;justify-self:center}}
+@container owed-ar-opening (max-width:22em){body.reader-owed-ar .money-owed-hero-iphone-handoff .iphone-handoff__visible-layout{grid-template-columns:minmax(0,1fr)}}
+@container owed-ar-steps (max-width:36em){.reader-owed-ar .money-owed-first-minute__steps{grid-template-columns:1fr;gap:24px}}
+@container owed-ar-section (max-width:35em){.reader-owed-ar :is(.lt-cardGrid,.solution-workflow-grid,.solution-category-grid,.lt-compareGrid,.solution-step-strip,.lt-relatedGrid){grid-template-columns:1fr}}
+@container owed-ar-main (max-width:55em){.reader-owed-ar [aria-labelledby=money-owed-stats-title]{grid-template-columns:minmax(0,1fr);gap:35px}}
+@media(max-width:700px){
+ .reader-owed-ar .lt-breadcrumb{margin-block:16px 10px;gap:5px 8px;font-size:12px}
+ .reader-owed-ar .lt-detailHero{padding-block:26px 36px;border-radius:0 0 33px 33px}
+ .reader-owed-ar h1{font-size:clamp(32px,8.6vw,38px);line-height:1.4}
+ .reader-owed-ar .lt-eyebrow{font-size:12px;margin-bottom:12px}
+ .reader-owed-ar .lt-detailHeroContent>p:not(.lt-eyebrow){font-size:17px;line-height:1.85;margin-top:18px}
+ .reader-owed-ar .lt-ctaRow{margin-top:19px;gap:10px 20px}
+ .reader-owed-ar .lt-appStoreBtn{font-size:15px;padding:11px 21px}
+ .reader-owed-ar .lt-textCta{font-size:15px}
+ .reader-owed-ar .oa-opening-example{padding:25px}
+ .reader-owed-ar .oa-opening-example>strong{font-size:24px}
+ .reader-owed-ar .oa-opening-example li{font-size:15px}
+ .reader-owed-ar .oa-opening-example li strong{font-size:25px}
+ .reader-owed-ar .oa-opening-example li:last-child strong{font-size:35px}
+ .reader-owed-ar .money-owed-first-minute{padding-block:36px 26px}
+ .reader-owed-ar .money-owed-first-minute h2,.reader-owed-ar .lt-detailSection>h2,.reader-owed-ar .oa-stats-copy>h2{font-size:29px}
+ .reader-owed-ar .lt-detailSection{padding-block:40px}
+ .reader-owed-ar :is(.lt-detailSection>p,.oa-stats-copy p,.solution-faq-item p){font-size:17px}
+ .reader-owed-ar .oa-stats-screen{max-width:240px}
+ .reader-owed-ar .lt-finalCta{padding:26px;margin-block:20px 40px;border-radius:28px}
+}
+@media(prefers-reduced-motion:reduce),print{.reader-owed-ar .oa-paid-track i{animation:none}}
+@media(scripting:none){.reader-owed-ar .oa-paid-track i{animation:none}}
+/* Mixed Arabic sentences stay in one inline flow. The independent chevron uses
+   the reserved left edge; Latin names retain their original LTR isolation. */
+.reader-owed-ar .solution-faq-item summary{display:block;direction:rtl;text-align:start;white-space:normal;text-wrap:pretty;list-style:none}
+.reader-owed-ar .solution-faq-item summary bdi[dir=ltr]{white-space:nowrap;font:inherit}
+.reader-owed-ar .solution-faq-item summary::-webkit-details-marker{display:none}
+.reader-owed-ar .solution-faq-item summary:after{position:absolute;display:block;inset-block-start:.68em;inset-inline-end:4px;margin:0;transform:rotate(45deg)}
+.reader-owed-ar .solution-faq-item[open]>summary:after{transform:rotate(225deg)}
+/* Complete inline sentences also apply to translated onward actions. */
+.reader-owed-ar :is(.lt-textCta,.lt-cardCta){display:block;max-inline-size:100%}
+@container owed-ar-section (max-width:14em){.reader-owed-ar .solution-faq-item summary bdi[dir=ltr]{white-space:normal;overflow-wrap:normal}}
+.reader-owed-ar .oa-paid-track.motion-paused i{animation-play-state:paused}
+body.reader-owed-ar:not(.reader-ready) .oa-paid-track i{animation:none}
+.reader-owed-ar .lt-breadcrumb>.oa-current-crumb{display:inline-flex;align-items:baseline;gap:8px;max-inline-size:100%;min-width:0}
+.reader-owed-ar .oa-current-crumb>[aria-current]{min-width:0}
+@media(max-width:350px){
+ .reader-owed-ar .lt-breadcrumb{margin-block:10px 0;row-gap:0}
+ .reader-owed-ar .lt-detailHero{padding-block-start:14px}
+ .reader-owed-ar .lt-eyebrow{margin-bottom:8px}
+ .reader-owed-ar .lt-detailHeroContent>p:not(.lt-eyebrow){margin-top:12px}
+ .reader-owed-ar .lt-ctaRow{margin-top:13px;row-gap:7px}
+}
+/* The stock QR controller hides the paired action after decoding, and keeps it
+   while focused. Preserve its exact line-height, padding and border in the row. */
+.reader-owed-ar .lt-detailHeroContent:has(>.money-owed-hero-iphone-handoff:not([hidden]))>.lt-ctaRow{font-size:16px;min-block-size:calc(1.75em + 26px);align-items:start}
+@container owed-ar-opening (max-width:32em){
+ .reader-owed-ar .lt-detailHeroContent:has(>.money-owed-hero-iphone-handoff:not([hidden]))>.lt-ctaRow{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(calc(1.75em + 26px),auto) auto;row-gap:10px;justify-items:start}
+ .reader-owed-ar .lt-detailHeroContent:has(>.money-owed-hero-iphone-handoff:not([hidden]))>.lt-ctaRow>.lt-textCta{grid-row:2}
+}
