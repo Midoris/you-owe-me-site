@@ -1,3 +1,4 @@
+import {assertReviewedLoanContinuationBytes} from '../tests/helpers/reviewed-loan-continuation.mjs';
 import {normalizeReviewedJapaneseBorrowOpeningSource} from '../tests/helpers/reviewed-language-copy.mjs';
 import {normalizeReviewedPortugueseSplitSource} from '../tests/helpers/reviewed-language-copy.mjs';
 import assert from 'node:assert/strict';
@@ -35,7 +36,7 @@ test('Japanese borrowing copies all nine exact approved payloads and only existi
 
 test('Japanese borrowing retains proven Japanese copy logic with only scoped UI and source-metadata substitutions',()=>{
  const normalized=controller.replace('Japanese borrowing guide','Japanese repayment guide').replaceAll('borrow-ja','repayment-ja').replace('ja_borrow_messages','ja_repayment_messages').replace('約束の記録をコピー','記録テンプレートをコピー').replace('category: button.dataset.category,','category: "repayment",');assert.equal(normalized,execFileSync('git',['show','2b88200:scripts/repayment-ja.js'],{encoding:'utf8'}));
- for(const f of ['scripts/repayment-ja.js','scripts/borrow-fr.js','scripts/borrow-de.js','scripts/borrow-ar.js','scripts/split-expense-calculator.js','scripts/tool-transfer.js',...execFileSync('git',['ls-tree','-r','--name-only','2b88200','private-continuation'],{encoding:'utf8'}).trim().split('\n')])assert.deepEqual(Buffer.from(normalizeReviewedPortugueseSplitSource(fs.readFileSync(new URL('../'+f,import.meta.url)),f)),execFileSync('git',['show','2b88200:'+f]),f);
+ for(const f of ['scripts/repayment-ja.js','scripts/borrow-fr.js','scripts/borrow-de.js','scripts/borrow-ar.js','scripts/split-expense-calculator.js','scripts/tool-transfer.js',...execFileSync('git',['ls-tree','-r','--name-only','2b88200','private-continuation'],{encoding:'utf8'}).trim().split('\n')])assertReviewedLoanContinuationBytes(Buffer.from(normalizeReviewedPortugueseSplitSource(fs.readFileSync(new URL('../'+f,import.meta.url)),f)),execFileSync('git',['show','2b88200:'+f]),f);
 });
 
 test('Japanese borrowing has its full eight-section hierarchy, nine-line record, six matching FAQs and exact borrower-side arithmetic',()=>{

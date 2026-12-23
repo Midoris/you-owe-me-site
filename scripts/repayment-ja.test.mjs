@@ -1,3 +1,4 @@
+import {assertReviewedLoanContinuationBytes} from '../tests/helpers/reviewed-loan-continuation.mjs';
 import {normalizeReviewedJapaneseReminderOpeningSource} from '../tests/helpers/reviewed-language-copy.mjs';
 import {normalizeReviewedPortugueseRepaymentSource} from '../tests/helpers/reviewed-language-copy.mjs';
 import {normalizeReviewedPortugueseSplitSource} from '../tests/helpers/reviewed-language-copy.mjs';
@@ -113,7 +114,7 @@ test('Japanese authored guide preserves every approved static section, exact nin
 });
 
 test('Japanese guide isolates its controller and preserves all earlier language logic and private Hosting bytes',()=>{
- for(const file of ['scripts/repayment-de.js','scripts/repayment-fr.js','scripts/repayment-ar.js','scripts/borrow-de.js','scripts/borrow-fr.js','scripts/split-expense-calculator.js','scripts/tool-transfer.js','styles/repayment-de.css','styles/repayment-fr.css',...execFileSync('git',['ls-tree','-r','--name-only','1a33aa7','private-continuation'],{encoding:'utf8'}).trim().split('\n'),'firebase.exp003.json'])assert.deepEqual(Buffer.from(normalizeReviewedPortugueseSplitSource(fs.readFileSync(new URL('../'+file,import.meta.url)),file)),execFileSync('git',['show','1a33aa7:'+file]),file);
+ for(const file of ['scripts/repayment-de.js','scripts/repayment-fr.js','scripts/repayment-ar.js','scripts/borrow-de.js','scripts/borrow-fr.js','scripts/split-expense-calculator.js','scripts/tool-transfer.js','styles/repayment-de.css','styles/repayment-fr.css',...execFileSync('git',['ls-tree','-r','--name-only','1a33aa7','private-continuation'],{encoding:'utf8'}).trim().split('\n'),'firebase.exp003.json'])assertReviewedLoanContinuationBytes(Buffer.from(normalizeReviewedPortugueseSplitSource(fs.readFileSync(new URL('../'+file,import.meta.url)),file)),execFileSync('git',['show','1a33aa7:'+file]),file);
  const env=pageRuntime(page);assert.equal(env.document.querySelectorAll('[data-copy-template]').length,11);assert.ok(env.document.querySelectorAll('[data-copy-template]').every(n=>n.hidden));assert.ok(env.document.querySelectorAll('[data-copy-hint]').every(n=>n.textContent===approved.copyUI.noJS));
 });
 

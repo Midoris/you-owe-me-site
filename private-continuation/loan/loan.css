@@ -1,8 +1,56 @@
-main {margin:0 auto;box-sizing:border-box;width:100%}
-h2 {font-size:1.2rem;margin-top:1.8rem}
-details {margin:1.2rem 0;border-top:1px solid rgba(15,23,42,.1);padding-top:.8rem}
-summary {cursor:pointer;min-height:44px;font-weight:600}
-button {font:inherit;font-weight:700;min-height:44px;border:1px solid #84937a;border-radius:12px;padding:10px 16px;background:white;color:#18212b;cursor:pointer}
-button:disabled {opacity:.55;cursor:default}
-button:focus-visible,summary:focus-visible {outline:3px solid rgba(53,84,40,.32);outline-offset:4px}
-main>p>a {background:transparent;padding:0;text-underline-offset:4px}
+/* Deliberate page-design-contract exception: this private Firebase utility has
+   a separate private-continuation web root and the deployed CSP permits only
+   same-origin CSS/scripts. Fonts, images, inline style and the public reader
+   shell are unavailable. Use system-ui and CSS shapes; keep all original copy,
+   privacy, fragment-only recovery and download behavior. No fake Open control. */
+body.loan-continuation{margin:0;background:#fff;color:#121e1b;font:18px/1.6 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;overflow-wrap:break-word}
+.loan-continuation *{box-sizing:border-box;min-width:0}
+.loan-continuation main{margin:0 auto;padding:69px 48px 42px;width:100%;max-width:1190px}
+.loan-layout{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:8%;align-items:start}
+.loan-continuation p,.loan-continuation h1,.loan-continuation h2{margin:0}
+.loan-brand{display:flex;align-items:center;gap:14px;color:#287258;font-size:14px;font-weight:735;letter-spacing:.035em;line-height:1.4}
+.loan-banner-cue{position:relative;top:-4px;display:inline-block;width:21px;height:30px;flex:none;animation:loan-point .6s ease-out both}
+.loan-banner-cue:before{content:"";position:absolute;left:10px;top:7px;height:19px;border-left:1.5px solid #287258}
+.loan-banner-cue:after{content:"";position:absolute;top:6px;left:6px;width:8px;height:8px;border-top:1.5px solid #287258;border-left:1.5px solid #287258;transform:rotate(45deg)}
+@keyframes loan-point{from{translate:0 7px}to{translate:0 0}}
+.loan-continuation h1{font-size:clamp(43px,4.7vw,59px);line-height:1.1;letter-spacing:-.04em;word-spacing:.035em;font-weight:760;margin-top:26px;text-wrap:balance}
+.loan-continuation h1 span{color:#287258}
+.loan-open>p:not(.loan-brand){font-size:20px;line-height:1.58;letter-spacing:-.02em;color:#485954;margin-top:25px}
+.loan-open>p+p:not(.loan-brand){font-size:18px;margin-top:21px;line-height:1.65}
+.loan-continuation strong{color:#143f30;font-weight:715}
+.loan-continuation a{display:inline;background:transparent;padding:0;border-radius:0;color:#287258;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;overflow-wrap:anywhere;line-height:1.5;font-weight:630}
+.loan-continuation a:hover{background:transparent;color:#103e32}
+.loan-continuation :is(a,button,summary):focus-visible{outline:3px solid #287258;outline-offset:4px}
+.loan-continuation details{margin-top:27px;border-top:1px solid #d8e4dc;padding-top:3px}
+.loan-continuation summary{display:flex;align-items:center;gap:16px;list-style:none;cursor:pointer;min-height:53px;font-size:17px;line-height:1.4;font-weight:680;letter-spacing:-.025em;color:#163d2e;padding:13px 0}
+.loan-continuation summary::-webkit-details-marker{display:none}
+.loan-continuation summary:after{content:"";width:7px;height:7px;border-bottom:1.5px solid currentColor;border-right:1.5px solid currentColor;transform:rotate(45deg);margin-left:auto;flex:none;transition:transform .2s}
+.loan-continuation details[open]>summary:after{transform:rotate(225deg)}
+.loan-continuation details p{font-size:16px;line-height:1.65;color:#485954;margin-top:13px}
+.loan-continuation details p+p{margin-top:15px}
+.loan-continuation details a{display:inline-block;margin-top:17px;font-size:16px}
+.loan-backup{background:radial-gradient(ellipse at 80% 5%,#d9f2e3,transparent 65%),linear-gradient(145deg,#f1fbf5,#e7f5ed);border:1px solid #e0eee5;border-radius:29px;padding:35px 33px 24px}
+.loan-continuation .loan-backup h2{font-size:34px;line-height:1.2;letter-spacing:-.045em;font-weight:750;margin:0}
+.loan-backup>p:not(#status){font-size:17px;line-height:1.6;color:#485954;margin-top:21px}
+.loan-continuation #recover{font:710 16px/1.4 system-ui,-apple-system,sans-serif;letter-spacing:-.02em;min-height:49px;max-width:100%;border:1px solid #103e32;border-radius:99px;padding:12px 23px;background:#103e32;color:#fff;cursor:pointer;margin-top:25px}
+.loan-continuation #recover:hover:not(:disabled){background:#1b5945;border-color:#1b5945}
+.loan-continuation #recover:disabled{opacity:1;background:#e1eae3;color:#4d5d53;border-color:#bdcec2;cursor:default}
+.loan-continuation #status{font-size:16px;line-height:1.55;color:#30473b;margin-top:21px}
+.loan-continuation #status:not(:empty){padding:17px 19px;border:1px solid #cfdfd4;background:#fff;border-radius:15px}
+.loan-continuation .loan-backup details{margin-top:25px}
+.loan-continuation .loan-backup details p{font-size:15px;margin-bottom:7px}
+.loan-continuation .loan-return{border-top:1px solid #d8e4dc;padding-top:24px;margin-top:39px;font-size:15px;line-height:1.6}
+@media(scripting:none){.loan-continuation #recover,.loan-continuation #status{display:none}}
+@media(max-width:1000px){.loan-continuation main{padding:51px 36px 35px}.loan-layout{gap:5%}.loan-continuation h1{font-size:47px}.loan-open>p:not(.loan-brand){font-size:19px}.loan-backup{padding:30px 26px 22px}.loan-continuation .loan-backup h2{font-size:31px}.loan-continuation summary{font-size:16px}}
+@media(max-width:700px){
+ .loan-continuation main{padding:26px 5.5vw 31px}
+ .loan-layout{display:flex;flex-direction:column;gap:29px;align-items:stretch}
+ .loan-brand{font-size:13px;gap:11px}.loan-banner-cue{height:27px;width:20px}
+ .loan-continuation h1{font-size:clamp(37px,10.5vw,46px);line-height:1.1;margin-top:19px;letter-spacing:-.035em}
+ .loan-open>p:not(.loan-brand){font-size:18px;line-height:1.55;margin-top:21px}.loan-open>p+p:not(.loan-brand){font-size:17px;line-height:1.55;margin-top:17px}
+ .loan-continuation details{margin-top:21px}.loan-continuation summary{font-size:16px;min-height:52px}.loan-continuation details p{font-size:15px;line-height:1.6}.loan-continuation details a{font-size:15px;min-height:36px}
+ .loan-backup{padding:26px 23px 19px;border-radius:24px}.loan-continuation .loan-backup h2{font-size:30px}.loan-backup>p:not(#status){font-size:16px;line-height:1.55;margin-top:17px}
+ .loan-continuation #recover{font-size:15px;min-height:48px;padding:12px 22px;margin-top:21px}.loan-continuation #status{font-size:15px;line-height:1.55;margin-top:18px}.loan-continuation #status:not(:empty){padding:15px 16px;border-radius:13px}.loan-continuation .loan-backup details{margin-top:21px}.loan-continuation .loan-backup details p{font-size:14px}
+ .loan-continuation .loan-return{margin-top:28px;padding-top:22px;font-size:14px}
+}
+@media(prefers-reduced-motion:reduce){.loan-continuation .loan-banner-cue{animation:none}.loan-continuation summary:after{transition:none}}
