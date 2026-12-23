@@ -3,7 +3,7 @@
   <head>
     <title>Une application simple pour suivre qui vous doit de l’argent | You Owe Me</title>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="apple-itunes-app" content="app-id=1147058670, affiliate-data=pt=117888502&amp;ct=website_smart_banner" />
     <meta name="robots" content="index, follow" />
 
@@ -240,36 +240,36 @@
 }
     </script>
 
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="stylesheet" href="/assets/css/fontawesome-all.min.css" />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Merriweather:300,700,300italic,700italic%7CSource+Sans+Pro:900&amp;display=swap" />
-    <link rel="stylesheet" href="/assets/css/main.css" />
-    <noscript><link rel="stylesheet" href="/assets/css/noscript.css" /></noscript>
-    <link rel="stylesheet" href="/styles/site-locale.css?v=review20261020" />
-    <link rel="stylesheet" href="/styles/site-nav.css?v=ar20261020" />
-    <link rel="stylesheet" href="/styles/solutions.css" />
-    <link rel="stylesheet" href="/styles/solution-detail.css?v=conversion-polish-20260905-3" />
+    <link rel="preload" href="/assets/home/manrope.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/assets/home/dm-sans.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/scripts/reader-locale-guides.js" as="script" />
+    <link rel="stylesheet" href="/styles/reader.css" />
+    <link rel="stylesheet" href="/styles/reader-solutions.css" />
+    <link rel="stylesheet" href="/styles/reader-locales.css" />
+    <link rel="stylesheet" href="/styles/reader-locale-start.css" />
+    <link rel="stylesheet" href="/styles/reader-owed-es.css" />
+    <link rel="stylesheet" href="/styles/reader-owed-de.css" />
     <link rel="stylesheet" href="/styles/iphone-handoff.css?v=iphone-handoff-phase-d-20260914-1" />
-    <link rel="stylesheet" href="/styles/best-next-step.css" />
     <link rel="stylesheet" href="/styles/app-language-support.css" />
     <link rel="stylesheet" href="/styles/anniversary-signals.css?v=anniversary-signals-1" />
-      <link rel="stylesheet" href="/styles/loan-import-entry.css?v=20260925-mobile-layout-1" />
+    <link rel="stylesheet" href="/styles/loan-import-entry.css?v=20260925-mobile-layout-1" />
+    <link rel="stylesheet" href="/styles/reader-owed-fr.css" />
   </head>
 
-  <body class="is-preload solutions-page solution-detail-page money-owed-solution-page site-nav-page">
+  <body class="reader-page reader-solution locale-page reader-owed-de reader-owed-fr is-preload solutions-page solution-detail-page money-owed-solution-page site-nav-page">
     <div id="wrapper" class="fade-in">
       <header id="header">
         <a href="/fr/" class="logo">You Owe Me</a>
       </header>
 
-      <nav id="nav">
-        <ul class="links">
-          <li><a href="/fr/">You Owe Me</a></li><li class="active"><a href="/solutions/">Solutions (en anglais)</a></li><li><a href="/features/">Fonctionnalités (en anglais)</a></li><li><a href="/reviews/">Avis (en anglais)</a></li><li><a href="/tools/">Outils (en anglais)</a></li><li><a href="/compare/">Comparatifs (en anglais)</a></li><li><a href="/blog/">Blog (en anglais)</a></li>
+      <div class="read-progress" aria-hidden="true"></div>
+      <nav id="nav"><div class="identity"><a href="/fr/"><img src="/images/shared/brand/icon_3_0.png" alt="" width="36" height="36">You Owe Me</a></div>
+        <ul class="links" id="navigation">
+          <li class="active"><a href="/solutions/">Solutions (en anglais)</a></li><li><a href="/features/">Fonctionnalités (en anglais)</a></li><li><a href="/reviews/">Avis (en anglais)</a></li><li><a href="/tools/">Outils (en anglais)</a></li><li><a href="/compare/">Comparatifs (en anglais)</a></li><li><a href="/blog/">Blog (en anglais)</a></li>
         </ul>
-      </nav>
+      <div class="navend"><button class="menu" type="button" aria-expanded="false" aria-controls="navigation" aria-label="Ouvrir le menu" aria-labelledby="toggle-label"><span class="sr-only" id="toggle-label"><span class="menu">Ouvrir le menu</span><span class="close">Fermer</span></span><svg class="sym menu" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg><svg class="sym close" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M5 19 19 5"/></svg></button></div></nav>
 
-      <div id="main">
+      <main id="main" role="main">
         <article class="post featured">
           <!-- french-section:start -->
           <nav class="site-locale-section" aria-label="Pages en français"><a href="/fr/">You Owe Me : suivez vos prêts, dépenses et remboursements</a>
@@ -281,12 +281,13 @@
               <a href="/fr/blog/comment-demander-de-l-argent-a-un-ami/">Demander de l’argent à un ami</a>
               <a href="/fr/outils/tableau-depenses-colocation/">Dépenses de colocation</a></nav>
           <!-- french-section:end -->
+          <script src="/scripts/reader-locale-guides.js"></script>
           <nav class="lt-breadcrumb" aria-label="Fil d’Ariane">
             <a href="/fr/">You Owe Me</a>
-            <span aria-hidden="true">/</span>
-            <a href="/solutions/">Solutions <span class="site-locale-fallback">(en anglais)</span></a>
-            <span aria-hidden="true">/</span>
-            <span aria-current="page">Application de suivi des sommes dues</span>
+            <span class="of-crumb"><span aria-hidden="true">/</span>
+            <a href="/solutions/">Solutions <span class="site-locale-fallback">(en anglais)</span></a></span>
+            <span class="of-crumb"><span aria-hidden="true">/</span>
+            <span aria-current="page">Application de suivi des sommes dues</span></span>
           </nav>
 
           <section class="lt-detailHero">
@@ -294,10 +295,9 @@
               <div class="lt-detailHeroContent">
                 <p class="lt-eyebrow">Application de suivi des sommes dues</p>
                 <header class="major">
-                  <h1>Une application simple pour suivre qui vous doit de l’argent</h1>
+                  <h1>Une application simple pour suivre <em>qui vous doit <span class="of-phrase">de l’argent</span></em></h1>
                 </header>
                 <p>You Owe Me regroupe les sommes dues et les remboursements. Ajoutez une personne et le montant qu’elle vous doit, puis enregistrez les paiements pour voir ce qu’il reste.</p>
-                <div data-app-language-support-anchor hidden></div>
                 <div class="lt-ctaRow">
                   <a
                     href="https://apps.apple.com/app/id1147058670?pt=117888502&amp;ct=website_cta&amp;mt=8"
@@ -315,10 +315,14 @@
                     Comprendre le fonctionnement
                   </a>
                 </div>
+                <div class="od-language-slot"><div data-app-language-support-anchor hidden></div></div>
                 <div class="money-owed-download-reassurance">
                   <span>Le suivi de base fonctionne hors connexion et sans compte.</span>
                 </div>
-                <section class="iphone-handoff money-owed-hero-iphone-handoff" data-iphone-handoff data-iphone-handoff-mode="visible" data-cta-location="money_owed_hero_iphone_handoff" data-iphone-handoff-replaces="money-owed-hero-primary-download" aria-labelledby="money-owed-iphone-handoff-title" hidden>
+
+              </div>
+              <div class="site-locale-example od-example of-example" lang="fr"><p class="site-locale-example__label">Exemple illustratif</p><strong>Un solde clair avec Alex</strong><ul class="od-ledger"><li><span>Montant initial : </span><strong>120 USD</strong></li><li class="of-paid motion-paused" data-motion><span>Montant remboursé : </span><strong>30 USD</strong><div class="of-progress" aria-hidden="true"><span class="of-progress-paid"></span></div></li><li class="od-open"><span>Solde restant : </span><strong><span class="of-result">90 USD</span></strong></li></ul><p class="site-locale-example__note">Ceci n’est pas une capture de l’application.</p></div>
+              <section class="iphone-handoff money-owed-hero-iphone-handoff" data-iphone-handoff data-iphone-handoff-mode="visible" data-cta-location="money_owed_hero_iphone_handoff" data-iphone-handoff-replaces="money-owed-hero-primary-download" aria-labelledby="money-owed-iphone-handoff-title" hidden>
                   <div class="iphone-handoff__visible-layout">
                     <div class="iphone-handoff__visible-copy">
                       <h2 id="money-owed-iphone-handoff-title">Gardez le suivi sur votre iPhone</h2>
@@ -329,8 +333,6 @@
                     <img class="iphone-handoff__qr" data-iphone-handoff-qr src="/images/fr/iphone-handoff/app-store.png" width="376" height="376" alt="Code QR pour ouvrir You Owe Me sur l’App Store." loading="eager" />
                   </div>
                 </section>
-              </div>
-              <div class="site-locale-example" lang="fr"><p class="site-locale-example__label">Exemple illustratif</p><strong>Un solde clair avec Alex</strong><ul><li>Montant initial : 120 USD</li><li>Montant remboursé : 30 USD</li><li>Solde restant : 90 USD</li></ul><p class="site-locale-example__note">Ceci n’est pas une capture de l’application.</p></div>
             </div>
           </section>
 
@@ -370,7 +372,7 @@
             <section class="loan-import-offer" aria-labelledby="loan-import-offer-title">
               <div class="loan-import-offer__copy">
                 <p class="loan-import-offer__eyebrow">Partez de vos documents existants</p>
-                <h2 id="loan-import-offer-title">Un historique de prêt à importer ?</h2>
+                <h2 id="loan-import-offer-title">Un historique de prêt à <span class="of-question">importer ?</span></h2>
                 <p class="loan-import-offer__intro">Transformez les notes, le tableur ou la photo d’un prêt personnel en un dossier que vous pouvez vérifier. Gardez ses remboursements et son solde restant au même endroit sur iPhone. L’outil d’importation dans le navigateur est en anglais.</p>
                 <p class="loan-import-offer__formats">Texte · CSV · Excel (.xlsx) · Word (.docx) · Photo</p>
                 <p class="loan-import-offer__limits">Un prêt à la fois. Vérifiez et corrigez les détails avant d’enregistrer. L’importation ne synchronise pas votre tableur avec l’application.</p>
@@ -399,7 +401,7 @@
           </section>
 
           <section class="lt-detailSection">
-            <h2>À qui s’adresse cette application ?</h2>
+            <h2><span class="of-heading-label">À qui s’adresse cette <span class="of-question">application ?</span></span></h2>
             <p>Une application de suivi des sommes dues est particulièrement utile quand un solde évolue, se rembourse en plusieurs fois ou risque de devenir un sujet délicat faute de comptes clairs.</p>
             <div class="lt-cardGrid lt-cardGrid--audience">
               <article class="lt-detailCard">
@@ -539,6 +541,7 @@
             </div>
           </section>
 
+          <div class="of-stats">
           <!-- stats-review:start -->
           <section class="lt-detailSection" aria-labelledby="money-owed-stats-title">
             <h2 id="money-owed-stats-title">Voyez combien on vous a remboursé ce mois-ci.</h2>
@@ -546,6 +549,8 @@
             <a href="/features/#stats" class="lt-cardCta" hreflang="en">Voir les statistiques en détail (en anglais)</a>
           </section>
           <!-- stats-review:end -->
+            <figure class="od-real-screen of-real-screen"><img src="/images/home/fr/repaid.webp" width="780" height="1695" loading="lazy" alt="Statistiques de You Owe Me en français : vue Année des remboursements reçus." /><figcaption>Statistiques · Année</figcaption></figure>
+          </div>
 
           <section class="lt-detailSection" id="close-an-unpaid-iou">
             <h2>Clôturez clairement une somme restée impayée</h2>
@@ -673,69 +678,69 @@
             <h2>Questions fréquentes</h2>
             <div class="solution-faq-accordion">
               <details class="solution-faq-item" open>
-                <summary>À quoi sert une application de suivi des sommes dues ?</summary>
+                <summary><span class="of-summary">À quoi sert une application de suivi des sommes <span class="of-question">dues ?</span></span></summary>
                 <p>Une application de suivi des sommes dues garde une trace de qui doit combien à qui, du motif, des remboursements entiers ou partiels, des rappels et du solde actuel. Elle permet de garder des comptes clairs sans devoir tout reconstituer de mémoire.</p>
               </details>
               <details class="solution-faq-item" id="platform-availability">
-                <summary>You Owe Me est-il disponible sur Android ?</summary>
+                <summary><span class="of-summary">You Owe Me est-il disponible sur <span class="of-question">Android ?</span></span></summary>
                 <p>Non. L’application You Owe Me est disponible sur iPhone et iPad. Il n’existe ni application Android ni version complète de l’application dans le navigateur. Sur Android, vous pouvez utiliser les <a href="/tools/">outils gratuits du site dans le navigateur <span class="site-locale-fallback">(en anglais)</span></a> ou ouvrir un <a href="/features/#live-link">Live Link <span class="site-locale-fallback">(en anglais)</span></a> partagé par une personne utilisant un iPhone ou un iPad. Avec une invitation à signaler des paiements, vous pouvez aussi signaler un paiement dans le navigateur sans compte ; la personne qui tient le suivi le vérifie avant tout enregistrement. Pour tenir le suivi au fil du temps, l’application iPhone ou iPad est nécessaire. <a href="/features/#balance-sync">Balance Sync <span class="site-locale-fallback">(en anglais)</span></a> n’est pas disponible pour une personne utilisant Android.</p>
               </details>
               <details class="solution-faq-item">
-                <summary>Quelle application permet de suivre simplement qui me doit de l’argent ?</summary>
+                <summary><span class="of-summary">Quelle application permet de suivre simplement qui me doit de <span class="of-question">l’argent ?</span></span></summary>
                 <p>Une application simple de suivi des sommes dues regroupe la personne, le montant, le motif, les remboursements, les rappels et le solde actuel. You Owe Me convient aux sommes dues entre particuliers, à l’argent prêté ou emprunté, aux remboursements en famille, aux dépenses de colocation, aux soldes entre partenaires et aux petits remboursements de clients.</p>
               </details>
               <details class="solution-faq-item">
-                <summary>Puis-je suivre qui me doit de l’argent sans tableur ?</summary>
+                <summary><span class="of-summary">Puis-je suivre qui me doit de l’argent sans <span class="of-question">tableur ?</span></span></summary>
                 <p>Oui. You Owe Me vous donne un solde évolutif, un historique des remboursements, des rappels et le contexte utile aux relances, sans tenir un tableur à la main. C’est particulièrement utile quand les remboursements arrivent en plusieurs fois ou qu’une même personne vous doit de l’argent à plusieurs reprises.</p>
               </details>
               <details class="solution-faq-item">
-                <summary>Puis-je suivre les remboursements d’un prêt entre amis ?</summary>
+                <summary><span class="of-summary">Puis-je suivre les remboursements d’un prêt entre <span class="of-question">amis ?</span></span></summary>
                 <p>Oui. Un dossier de prêt garde le prêt personnel séparé tout en l’intégrant au solde global et à l’historique de la même personne. Ajoutez un plan de remboursement facultatif si le prêt nécessite un calendrier.</p>
               </details>
               <details class="solution-faq-item">
-                <summary>You Owe Me est-il un service fiable ?</summary>
+                <summary><span class="of-summary">You Owe Me est-il un service <span class="of-question">fiable ?</span></span></summary>
                 <p>Oui. You Owe Me est une application iPhone disponible sur l’App Store pour tenir vos comptes privés, suivre les remboursements et rappels, et garder le contexte utile aux relances. Vous pouvez aussi consulter les <a href="/reviews/">avis <span class="site-locale-fallback">(en anglais)</span></a> et la page <a href="/privacy-and-data/">Confidentialité et données <span class="site-locale-fallback">(en anglais)</span></a>. Ce n’est ni une banque, ni un prêteur, ni un prestataire de paiement, ni un service de recouvrement, ni un outil juridique, ni un logiciel de comptabilité.</p>
               </details>
               <details class="solution-faq-item">
-                <summary>YouOweMe permet-il de suivre les dettes entre particuliers ?</summary>
+                <summary><span class="of-summary">YouOweMe permet-il de suivre les dettes entre <span class="of-question">particuliers ?</span></span></summary>
                 <p>Oui. YouOweMe permet de suivre les prêts entre particuliers, achats partagés, remboursements et soldes personnels au fil du temps.</p>
               </details>
               <details class="solution-faq-item">
-                <summary>Puis-je suivre les remboursements partiels ?</summary>
+                <summary><span class="of-summary">Puis-je suivre les remboursements <span class="of-question">partiels ?</span></span></summary>
                 <p>Oui. Vous pouvez enregistrer les remboursements à mesure qu’ils arrivent pour garder le solde restant visible, sans dépendre de votre mémoire ni de l’historique des messages.</p>
               </details>
               <details class="solution-faq-item">
-                <summary>Puis-je suivre plusieurs prêts avec la même personne ?</summary>
+                <summary><span class="of-summary">Puis-je suivre plusieurs prêts avec la même <span class="of-question">personne ?</span></span></summary>
                 <p>Oui. Chaque dossier de prêt possède son propre nom, son solde restant, son historique et son plan de remboursement facultatif, tout en contribuant au solde global de cette personne.</p>
               </details>
               <details class="solution-faq-item">
-                <summary>Puis-je définir des rappels pour l’argent qu’on me doit ?</summary>
+                <summary><span class="of-summary">Puis-je définir des rappels pour l’argent qu’on me <span class="of-question">doit ?</span></span></summary>
                 <p>Oui. Vous pouvez définir des rappels pour certaines écritures, des échéances de prêt, le solde d’une personne ou un simple point à faire ensemble. Les rappels associés à une personne conservent ce contexte pour que la prochaine action corresponde au solde actuel.</p>
               </details>
               <details class="solution-faq-item">
-                <summary>Puis-je suivre les intérêts sur l’argent dû ?</summary>
+                <summary><span class="of-summary">Puis-je suivre les intérêts sur l’argent <span class="of-question">dû ?</span></span></summary>
                 <p>Oui. Les intérêts se définissent pour chaque écriture. Choisissez des intérêts en pourcentage si le montant doit augmenter au fil du temps, avec un taux, une fréquence et des dates de début ou de fin facultatives. Choisissez des intérêts d’un montant fixe si l’accord prévoit simplement un supplément ajouté une seule fois.</p>
               </details>
               <details class="solution-faq-item">
-                <summary>L’application peut-elle m’aider à demander un remboursement ?</summary>
+                <summary><span class="of-summary">L’application peut-elle m’aider à demander un <span class="of-question">remboursement ?</span></span></summary>
                 <p>Oui. Money Conversations peut préparer des messages de suivi à partir du solde et de l’historique réels, avec un ton adapté à votre relation.</p>
               </details>
               <details class="solution-faq-item">
-                <summary>Puis-je aussi suivre l’argent que je dois à quelqu’un ?</summary>
+                <summary><span class="of-summary">Puis-je aussi suivre l’argent que je dois à <span class="of-question">quelqu’un ?</span></span></summary>
                 <p>Oui. YouOweMe suit aussi bien l’argent qu’on vous doit que celui que vous devez. Quand c’est vous qui remboursez, des messages pour faire le point sur le remboursement vous aident à préserver la confiance.</p>
               </details>
               <details class="solution-faq-item">
-                <summary>Est-ce mieux que des notes ou l’historique des messages ?</summary>
+                <summary><span class="of-summary">Est-ce mieux que des notes ou l’historique des <span class="of-question">messages ?</span></span></summary>
                 <p>Pour des soldes qui évoluent ou reviennent régulièrement, généralement oui. Les notes et les messages s’oublient facilement, sont difficiles à mettre à jour après un remboursement partiel et ne sont pas organisés autour du solde actuel.</p>
               </details>
               <details class="solution-faq-item">
-                <summary>L’autre personne a-t-elle besoin de l’application ?</summary>
+                <summary><span class="of-summary">L’autre personne a-t-elle besoin de <span class="of-question">l’application ?</span></span></summary>
                 <p>Pas toujours. Une seule personne peut tenir le suivi et partager au besoin un message, un relevé, un reçu ou un Live Link toujours à jour. L’autre personne peut ainsi comprendre le solde sans installer l’application.</p>
               </details>
-              <details class="solution-faq-item"><summary>La personne qui me doit de l’argent peut-elle consulter le dernier solde sans l’application ?</summary><p>Oui. Partagez un Live Link pour que l’autre personne consulte le solde et l’historique publiés sans application ni compte. Avec une invitation à signaler des paiements, elle peut aussi vous transmettre un montant, une date et une note facultative pour vérification. L’envoi d’un signalement ne modifie pas automatiquement le solde.</p></details>
-              <details class="solution-faq-item"><summary>La personne qui me doit de l’argent peut-elle aussi modifier le solde ?</summary><p>La modification directe est possible avec Balance Sync, entre exactement deux utilisateurs de You Owe Me. Si une seule personne souhaite utiliser l’application, un Live Link permet à l’autre de consulter le suivi dans son navigateur et, si l’option est activée, de signaler des paiements. Elle signale un paiement ; vous décidez de l’enregistrer, de l’associer à un paiement existant compatible ou de le refuser.</p></details>
+              <details class="solution-faq-item"><summary><span class="of-summary">La personne qui me doit de l’argent peut-elle consulter le dernier solde sans <span class="of-question">l’application ?</span></span></summary><p>Oui. Partagez un Live Link pour que l’autre personne consulte le solde et l’historique publiés sans application ni compte. Avec une invitation à signaler des paiements, elle peut aussi vous transmettre un montant, une date et une note facultative pour vérification. L’envoi d’un signalement ne modifie pas automatiquement le solde.</p></details>
+              <details class="solution-faq-item"><summary><span class="of-summary">La personne qui me doit de l’argent peut-elle aussi modifier le <span class="of-question">solde ?</span></span></summary><p>La modification directe est possible avec Balance Sync, entre exactement deux utilisateurs de You Owe Me. Si une seule personne souhaite utiliser l’application, un Live Link permet à l’autre de consulter le suivi dans son navigateur et, si l’option est activée, de signaler des paiements. Elle signale un paiement ; vous décidez de l’enregistrer, de l’associer à un paiement existant compatible ou de le refuser.</p></details>
               <details class="solution-faq-item">
-                <summary>Puis-je suivre des soldes clients ?</summary>
+                <summary><span class="of-summary">Puis-je suivre des soldes <span class="of-question">clients ?</span></span></summary>
                 <p>Oui. Vous pouvez suivre simplement de petits soldes clients, remboursements, acomptes, paiements partiels et historiques de paiement. L’application ne remplace toutefois pas un système complet de comptabilité, de paie, de fiscalité ou de facturation. Pour une méthode dédiée, consultez le <a href="/solutions/client-payment-records/">suivi simple des paiements clients <span class="site-locale-fallback">(en anglais)</span></a>.</p>
               </details>
             </div>
@@ -887,7 +892,7 @@
                 <a href="/tools/repayment-reminder-text-examples/" class="lt-cardCta">Ouvrir les exemples de rappels <span class="site-locale-fallback">(en anglais)</span></a>
               </article>
               <article class="lt-relatedCard">
-                <h3>Tableur ou application pour suivre les sommes dues ?</h3>
+                <h3>Tableur ou application pour suivre les sommes <span class="of-question">dues ?</span></h3>
                 <p>Déterminez quand un tableur suffit et quand une application convient mieux aux sommes dues, remboursements partiels, rappels et soldes évolutifs.</p>
                 <span class="lt-statusChip">Guide comparatif disponible</span>
                 <a href="/compare/spreadsheet-vs-app-for-tracking-money-owed/" class="lt-cardCta">Lire le comparatif <span class="site-locale-fallback">(en anglais)</span></a>
@@ -930,7 +935,7 @@
           </section>
           <p class="lt-pageMeta">Mis à jour le <time datetime="2026-10-30">30 octobre 2026</time></p>
         </article>
-      </div>
+      </main>
 
       <div id="copyright">
         <ul>
@@ -956,13 +961,8 @@
     <script src="/scripts/anniversary-announcement.js?v=kohome20261106"></script>
     <script type="module" src="/scripts/analytics.js?v=komoney20261106"></script>
     <script type="module" src="/scripts/iphone-handoff.mjs?v=iphone-handoff-phase-d-20260914-1"></script>
-    <script src="/assets/js/jquery.min.js"></script>
-    <script src="/assets/js/jquery.scrollex.min.js"></script>
-    <script src="/assets/js/jquery.scrolly.min.js"></script>
-    <script src="/assets/js/browser.min.js"></script>
-    <script src="/assets/js/breakpoints.min.js"></script>
-    <script src="/assets/js/util.js"></script>
-    <script src="/assets/js/main.js?v=kohome20261106"></script>
     <script src="/scripts/app-language-support.js?v=kohome20261106"></script>
+    <script src="/scripts/reader.js"></script>
+    <span hidden></span>
   </body>
 </html>

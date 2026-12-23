@@ -1,0 +1,91 @@
+/* French reader: approved home/Family Reimbursement white and mint. Reuse the
+   frozen075/082 layout. The fictional Alex/USD ledger stays distinct from the
+   genuine French annual Statistics screenshot; all reviewed blocks untouched. */
+.reader-owed-fr #main{container-name:owed-fr-page;container-type:inline-size}
+.reader-owed-fr .lt-detailHero h1{font-size:clamp(39px,3.9vw,57px);line-height:1.12;max-width:650px;hyphens:manual;text-wrap:balance}
+.reader-owed-fr h1 em{display:block;max-width:100%;font-style:normal}
+.reader-owed-fr .of-phrase{display:inline;white-space:nowrap}
+@container owed-fr-page (max-width:22em){.reader-owed-fr .of-phrase{white-space:normal}}
+.reader-owed-fr .lt-detailHeroContent>p:not(.lt-eyebrow){font-size:19px;line-height:1.75}
+.reader-owed-fr .lt-appStoreBtn{font-size:16px;line-height:1.5;text-wrap:balance;white-space:normal;text-align:center}
+.reader-owed-fr .lt-detailHero .lt-ctaRow{align-items:center;gap:13px 24px}
+.reader-owed-fr .lt-textCta{font-size:15px;line-height:1.6;max-width:100%;white-space:normal}
+.reader-owed-fr .of-example{container-type:inline-size;align-self:center}
+.reader-owed-fr .of-example>strong{font-size:31px;line-height:1.35;max-width:none}
+.reader-owed-fr .od-ledger>li>span{max-width:100%;line-height:1.6}
+.reader-owed-fr .od-ledger>li>strong{font-size:25px;white-space:nowrap}
+.reader-owed-fr .od-ledger>li>strong:after{display:none;animation:none}
+.reader-owed-fr .od-ledger>li.od-open>strong{font-size:44px;color:var(--hot);font-size:min(44px,25cqi)}
+.reader-owed-fr .od-ledger>li.of-paid{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:13px 20px}
+.reader-owed-fr .of-progress{grid-column:1/-1;height:6px;background:#cce4d7;border-radius:8px;overflow:hidden}
+.reader-owed-fr .of-progress-paid{display:block;width:25%;height:100%;background:#287258;border-radius:8px;transform:scaleX(1);transform-origin:left}
+.reader-owed-fr .site-locale-example__note{line-height:1.75}
+.reader-owed-fr .of-stats{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:6%;align-items:center;margin-inline:var(--side);padding-block:68px;border-top:1px solid var(--line)}
+.reader-owed-fr .of-stats>.lt-detailSection{margin:0;padding:0;border:0;min-width:0}
+.reader-owed-fr .of-stats>.lt-detailSection h2{font-size:clamp(31px,3vw,43px);line-height:1.2;max-width:28ch}
+.reader-owed-fr .of-real-screen{width:100%;max-width:380px;justify-self:end;margin:0;padding:26px;background:radial-gradient(ellipse at center,#d8f0e3,#f4faf6)}
+.reader-owed-fr .of-real-screen img{width:min(100%,260px);height:auto}
+.reader-owed-fr .of-real-screen figcaption{width:min(100%,260px);font-size:14px;color:var(--green);line-height:1.6}
+.reader-owed-fr .lt-detailSection :is(h2,h3){hyphens:manual;text-wrap:balance}
+.reader-owed-fr .solution-faq-item summary{hyphens:manual;line-height:1.55;text-wrap:pretty;gap:20px}
+.reader-owed-fr .solution-faq-item summary:after{flex:none;margin-left:auto}
+.reader-owed-fr .solution-faq-item p{line-height:1.85}
+.reader-owed-fr .lt-cardGrid--audience .lt-detailCard p{line-height:1.85}
+.reader-owed-fr .lt-pageMeta{line-height:1.8}
+/* A fixed minimum action row avoids replacing the hidden Store button with a
+   blank column. The original full-row QR panel remains compact and readable. */
+.reader-owed-fr .money-owed-hero-iphone-handoff .iphone-handoff__visible-layout{min-block-size:14em;align-items:center}
+.reader-owed-fr .money-owed-hero-iphone-handoff .iphone-handoff__visible-copy{min-width:0}
+.reader-owed-fr .money-owed-hero-iphone-handoff h2{font-size:24px;line-height:1.4}
+.reader-owed-fr .money-owed-hero-iphone-handoff :is(p,a){line-height:1.7}
+@keyframes of-paid{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@media(prefers-reduced-motion:no-preference){
+ .reader-owed-fr.reader-ready .of-paid .of-progress-paid{animation:of-paid 1050ms ease-out both}
+ .reader-owed-fr.reader-ready .of-paid.motion-paused .of-progress-paid{animation-play-state:paused}
+}
+@media(prefers-reduced-motion:reduce),print{.reader-owed-fr .of-progress-paid{animation:none!important;transform:scaleX(1)}}
+@container(max-width:14em){
+ .reader-owed-fr .od-ledger>li{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+ .reader-owed-fr .od-ledger>li>strong{justify-self:end}
+ .reader-owed-fr .od-ledger>li.of-paid{grid-template-columns:minmax(0,1fr)}
+ .reader-owed-fr .of-progress{margin-top:2px}
+}
+@container owed-fr-page (max-width:48em){
+ .reader-owed-fr .of-stats{grid-template-columns:1fr;gap:32px}
+ .reader-owed-fr .of-real-screen{justify-self:start;max-width:370px}
+}
+@media(max-width:960px){.reader-owed-fr .lt-detailHero h1{font-size:44px}.reader-owed-fr .of-example{max-width:600px}.reader-owed-fr .of-stats{gap:35px}.reader-owed-fr .money-owed-hero-iphone-handoff .iphone-handoff__visible-layout{min-block-size:18em}}
+@media(max-width:700px){
+ .reader-owed-fr .lt-detailHero h1{font-size:36px;line-height:1.14;letter-spacing:-.045em}
+ .reader-owed-fr .lt-detailHeroContent>p:not(.lt-eyebrow){font-size:18px;line-height:1.75}
+ .reader-owed-fr .lt-detailHero .lt-ctaRow{gap:13px 21px;margin-top:24px}
+ .reader-owed-fr .lt-detailHero .lt-appStoreBtn{font-size:15px;padding-inline:19px}
+ .reader-owed-fr .of-example>strong{font-size:29px}
+ .reader-owed-fr .of-stats{padding-block:45px}
+ .reader-owed-fr .of-stats>.lt-detailSection h2{font-size:30px}
+ .reader-owed-fr .of-real-screen{padding:25px;max-width:340px}
+ .reader-owed-fr .lt-detailSection h2{line-height:1.25}
+}
+@media(max-width:350px){.reader-owed-fr .lt-detailHero h1{font-size:33px}.reader-owed-fr .lt-detailHeroContent>p:not(.lt-eyebrow){font-size:17px}}
+/* The display parent grows with text zoom. Only the complete large amount is
+   bounded by its real card width, so it remains legible without clipping. */
+.reader-owed-fr .od-ledger>li.od-open>strong{font-size:44px}
+.reader-owed-fr .of-result{display:inline-block;white-space:nowrap;font-size:min(1em,25cqi)!important;font-family:inherit;color:inherit;letter-spacing:inherit}
+/* French dictionary breaks apply only when effective text width is tight. */
+@container owed-fr-page (max-width:40em){
+ .reader-owed-fr #main h1{hyphens:auto;-webkit-hyphens:auto;overflow-wrap:normal;word-break:normal}
+}
+.reader-owed-fr .od-ledger>li.od-open{align-items:center}
+.reader-owed-fr.locale-page #main .lt-textCta{display:inline-block;max-width:100%;white-space:normal}
+.reader-owed-fr.locale-page #main a>.site-locale-fallback{display:inline;white-space:normal}
+.reader-owed-fr .of-question{display:inline-block;max-inline-size:100%;white-space:normal;hyphens:auto;-webkit-hyphens:auto;overflow-wrap:normal;word-break:normal;vertical-align:baseline;font:inherit}
+.reader-owed-fr .solution-faq-item summary{align-items:center}
+.reader-owed-fr .of-summary{display:block;min-width:0;max-width:100%;font:inherit}
+.reader-owed-fr .lt-breadcrumb .of-crumb{display:inline-flex;align-items:baseline;gap:9px;min-width:0;max-width:100%}
+.reader-owed-fr .lt-breadcrumb .of-crumb>[aria-hidden]{flex:none}
+.reader-owed-fr .lt-breadcrumb .of-crumb>a,.reader-owed-fr .lt-breadcrumb .of-crumb>[aria-current]{min-width:0;max-width:100%}
+/* A single long French question grows uniformly up to its section width.
+   It keeps the unbroken word/question pair without squeezing one word alone. */
+.reader-owed-fr .lt-detailSection:has(>.lt-cardGrid--audience){container-type:inline-size}
+.reader-owed-fr .of-heading-label{font:inherit;font-size:min(1em,17.5cqi)!important}
+.reader-owed-fr .of-heading-label>.of-question{font-size:inherit!important}
