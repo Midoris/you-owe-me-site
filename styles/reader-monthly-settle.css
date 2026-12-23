@@ -1,0 +1,58 @@
+/* This article deliberately follows the approved reader home: white/mint, Manrope/DM Sans and forest accents. The graph is an editorial illustration of the original fictional example; the full accessible table remains in HTML. */
+.reader-monthly-settle .ms-hero{padding-block:50px 75px}
+.reader-monthly-settle .ms-hero-grid{display:grid;grid-template-columns:minmax(0,1.07fr) minmax(0,.93fr);gap:7%;align-items:center}
+.reader-monthly-settle .ms-hero h1{font-size:clamp(42px,4.4vw,64px);font-weight:755;line-height:1.06;letter-spacing:-.052em;max-width:20ch;text-wrap:balance}
+.reader-monthly-settle .ms-hero h1 em{color:var(--green);font-style:normal}
+.reader-monthly-settle .ms-hero .lt-lead{color:var(--sub);font-size:20px;line-height:1.58;margin-top:30px;max-width:49ch}
+.reader-monthly-settle .ms-scene{width:100%;position:relative;padding:34px 28px 29px;border:1px solid #d9e9df;border-radius:27px;background:#fffffff5;box-shadow:0 22px 45px #164c3410}
+.reader-monthly-settle .ms-scene-title{text-wrap:balance;max-width:24ch;font:720 21px/1.35 Man,system-ui,sans-serif;letter-spacing:-.035em;color:var(--hot)}
+.reader-monthly-settle .ms-scene-context{font-size:14px;color:var(--sub);margin-top:12px}
+.reader-monthly-settle .ms-chart{height:280px;margin-top:20px;position:relative}
+.reader-monthly-settle .ms-chart-lines{position:absolute;inset:0;width:100%;height:100%;fill:none;overflow:visible}
+.reader-monthly-settle .ms-grid-line{stroke:#d9e9df;stroke-width:1;vector-effect:non-scaling-stroke}
+.reader-monthly-settle .ms-guide{stroke:#c9dfd3;stroke-width:2;vector-effect:non-scaling-stroke}
+.reader-monthly-settle .ms-draw{stroke:#287258;stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.reader-monthly-settle .ms-point{position:absolute;width:10px;height:10px;border:2px solid var(--green);border-radius:50%;background:white;transform:translate(-50%,-50%)}
+.reader-monthly-settle .ms-point--1{left:8%;top:20%}.reader-monthly-settle .ms-point--2{left:29%;top:60%}.reader-monthly-settle .ms-point--3{left:50%;top:44%}.reader-monthly-settle .ms-point--4{left:71%;top:60%}.reader-monthly-settle .ms-point--5{left:92%;top:84%}
+.reader-monthly-settle .ms-value,.reader-monthly-settle .ms-date{position:absolute;white-space:nowrap;transform:translate(-50%,-115%);font:730 23px/1.3 Man,system-ui,sans-serif;color:var(--green)}
+.reader-monthly-settle .ms-value--1{left:8%;top:20%}.reader-monthly-settle .ms-value--2{left:29%;top:60%;transform:translate(-50%,14px)}.reader-monthly-settle .ms-value--3{left:50%;top:44%}.reader-monthly-settle .ms-value--4{left:71%;top:60%;transform:translate(-100%,14px)}.reader-monthly-settle .ms-value--5{left:92%;top:84%;transform:translate(-50%,-200%);padding:3px 7px;background:white;border-radius:9px}
+.reader-monthly-settle .ms-value--5 b{color:var(--hot);font-weight:800;background:linear-gradient(#c3ecd6,#c3ecd6) 0 100%/100% 55% no-repeat}
+.reader-monthly-settle .ms-date{top:96%;font:500 12px/1.3 DM,system-ui,sans-serif;color:var(--sub);transform:translate(-50%,-20%)}
+.reader-monthly-settle .ms-date--1{left:8%}.reader-monthly-settle .ms-date--2{left:29%}.reader-monthly-settle .ms-date--3{left:50%}.reader-monthly-settle .ms-date--4{left:71%}.reader-monthly-settle .ms-date--5{left:92%}
+.reader-monthly-settle .ms-reading{display:block;max-width:1120px;padding-block:62px 90px}
+.reader-monthly-settle .copy{font-size:19px;line-height:1.7;color:#35453f}
+.reader-monthly-settle .copy>p,.reader-monthly-settle .ms-intro{max-width:76ch}
+.reader-monthly-settle .ms-intro{padding:25px 28px;background:#f2fbf6;border-inline-start:3px solid #a0c9b5;border-radius:0 23px 23px 0;margin-bottom:58px}
+.reader-monthly-settle .copy>h2{font-size:clamp(28px,3vw,37px);line-height:1.18;font-weight:750;letter-spacing:-.04em;max-width:30ch;margin:65px 0 24px;text-wrap:pretty;scroll-margin-block:35px}
+.reader-monthly-settle .copy>p{margin-block:21px}
+.reader-monthly-settle .copy .lt-articleImage{margin:65px 0 40px;max-width:860px}
+.reader-monthly-settle .lt-articleImage img{width:100%;border-radius:27px}
+.reader-monthly-settle .copy>ol{padding:0;list-style:none;counter-reset:ms-review;margin-block:35px}
+.reader-monthly-settle .copy>ol li{position:relative;padding:26px 24px 26px 64px;border-top:1px solid var(--line);counter-increment:ms-review;margin:0}
+.reader-monthly-settle .copy>ol li:before{content:counter(ms-review);position:absolute;inset-inline-start:17px;top:26px;font:700 17px/1.5 Man,system-ui,sans-serif;color:var(--green)}
+.reader-monthly-settle .copy>ol li>strong{display:block;font:740 23px/1.3 Man,system-ui,sans-serif;letter-spacing:-.03em;margin-bottom:15px}
+.reader-monthly-settle .copy blockquote{margin:30px 0;padding:32px 36px;background:#e6f8ef;border-radius:28px 28px 28px 5px;font-size:22px;line-height:1.6;user-select:text}
+.reader-monthly-settle .copy blockquote p{margin:0}
+.reader-monthly-settle .copy .worked-example-table{max-width:100%;width:100%;border:1px solid var(--line);border-radius:24px;padding:10px 15px;overflow:auto;margin:32px 0}
+.reader-monthly-settle .copy .worked-example-table:focus-visible{outline-offset:8px}
+body.reader-monthly-settle.article .copy table.ms-table{width:100%;min-width:0;table-layout:fixed;margin:0;font-size:16px;line-height:1.5}
+.reader-monthly-settle .ms-table col:nth-child(1){width:44%}.reader-monthly-settle .ms-table col:nth-child(2){width:34%}.reader-monthly-settle .ms-table col:nth-child(3){width:22%}
+.reader-monthly-settle .copy .ms-table caption{font-size:18px;line-height:1.5;text-align:left;padding:18px 14px 23px}
+.reader-monthly-settle .copy .ms-table :is(th,td){padding:19px 16px;vertical-align:top;overflow-wrap:anywhere}
+.reader-monthly-settle .copy .ms-table tbody th{background:transparent;font:500 17px/1.55 DM,system-ui,sans-serif;letter-spacing:-.017em}
+.reader-monthly-settle .copy .ms-table tbody td:last-child{white-space:nowrap;font-size:23px;font-weight:720;color:var(--green)}
+.reader-monthly-settle .copy .ms-table tbody tr:last-child :is(th,td){border-bottom:0;background:#f0faf5}
+.reader-monthly-settle .copy .ms-table tbody tr:last-child td:last-child{color:var(--hot)}
+.reader-monthly-settle .copy .lt-cta{border-top:1px solid var(--line);padding-block:28px;margin-block:35px}
+.reader-monthly-settle .lt-appStoreBtn{width:158px;max-width:100%;display:inline-block;line-height:0;border-radius:8px}
+.reader-monthly-settle .lt-appStoreBtn img{width:100%;height:auto}
+.reader-monthly-settle .copy .lt-pageMeta{border-top:1px solid var(--line);padding-top:27px;margin-top:55px;font-size:14px;color:var(--sub)}
+.reader-monthly-settle .copy .lt-actions{display:flex;flex-wrap:wrap;gap:16px;list-style:none;margin-top:25px;padding:0}
+.reader-monthly-settle .copy .lt-actions li{margin:0}
+.reader-monthly-settle .copy .lt-actions a{display:inline-flex;align-items:center;justify-content:center;min-height:46px;background:var(--hot);color:white;padding:11px 22px;border-radius:30px;font-size:15px;text-align:center;text-decoration:none}
+.reader-monthly-settle .copy .lt-actions li+li a{background:#e6f8ef;color:var(--hot)}
+@keyframes ms-trace{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes ms-zero{from{background-size:0 55%}to{background-size:100% 55%}}
+@media(prefers-reduced-motion:no-preference){.reader-monthly-settle.reader-ready .ms-draw{stroke-dasharray:1;animation:ms-trace 1100ms ease-out both}.reader-monthly-settle.reader-ready .ms-value--5 b{animation:ms-zero 350ms 1100ms ease-out both}.reader-monthly-settle.reader-ready .ms-scene.motion-paused :is(.ms-draw,.ms-value--5 b){animation-play-state:paused}}
+@media(max-width:1100px){.reader-monthly-settle .ms-hero-grid{gap:5%;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr)}.reader-monthly-settle .ms-hero h1{font-size:46px}.reader-monthly-settle .ms-scene{padding:28px 23px}.reader-monthly-settle .ms-scene-title{font-size:20px}.reader-monthly-settle .ms-value{font-size:21px}.reader-monthly-settle .ms-chart{height:255px}}
+@media(max-width:760px){.reader-monthly-settle .ms-hero{padding-block:33px 43px}.reader-monthly-settle .ms-hero-grid{grid-template-columns:1fr;gap:35px}.reader-monthly-settle .ms-hero h1{font-size:clamp(33px,9.4vw,40px);max-width:23ch;line-height:1.08}.reader-monthly-settle .ms-hero .lt-lead{font-size:18px;line-height:1.6;margin-top:24px}.reader-monthly-settle .ms-scene{padding:25px 21px 26px;border-radius:24px}.reader-monthly-settle .ms-scene-title{font-size:20px;max-width:25ch}.reader-monthly-settle .ms-scene-context{font-size:13px;margin-top:10px}.reader-monthly-settle .ms-chart{height:245px;margin-top:17px}.reader-monthly-settle .ms-value{font-size:21px}.reader-monthly-settle .ms-date{font-size:12px}.reader-monthly-settle .ms-reading{padding-block:40px 65px}.reader-monthly-settle .copy{font-size:18px;line-height:1.68}.reader-monthly-settle .ms-intro{padding:23px;margin-bottom:45px}.reader-monthly-settle .copy>h2{font-size:28px;line-height:1.18;margin-top:48px}.reader-monthly-settle .copy .lt-articleImage{margin-block:48px 32px}.reader-monthly-settle .copy>ol li{padding:23px 0 25px 39px}.reader-monthly-settle .copy>ol li:before{inset-inline-start:0;top:24px;font-size:16px}.reader-monthly-settle .copy>ol li>strong{font-size:22px}.reader-monthly-settle .copy blockquote{font-size:21px;padding:26px 24px}.reader-monthly-settle .copy .worked-example-table{padding:7px 12px;border-radius:22px;overflow:visible}.reader-monthly-settle .copy .ms-table colgroup{display:none}.reader-monthly-settle .copy .ms-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.reader-monthly-settle .copy .ms-table thead tr{display:flex;width:max-content!important;max-width:none}.reader-monthly-settle .copy .ms-table thead th{flex:none;width:auto!important;max-width:none;white-space:nowrap}.reader-monthly-settle .copy .ms-table,.reader-monthly-settle .copy .ms-table tbody,.reader-monthly-settle .copy .ms-table tr,.reader-monthly-settle .copy .ms-table :is(th,td){display:block;width:100%;min-width:0}.reader-monthly-settle .copy .ms-table caption{display:block;width:100%;padding:17px 11px 22px}.reader-monthly-settle .copy .ms-table tbody tr{border-bottom:1px solid var(--line);padding-block:18px}.reader-monthly-settle .copy .ms-table tbody tr:last-child{border:0}.reader-monthly-settle .copy .ms-table tbody :is(th,td){padding:10px 11px;border:0;line-height:1.55;background:transparent}.reader-monthly-settle .copy .ms-table tbody :is(th,td):before{content:attr(data-label);display:block;font:700 12px/1.5 DM,system-ui,sans-serif;color:var(--green);margin-bottom:6px}.reader-monthly-settle .copy .ms-table tbody th{font-size:18px}.reader-monthly-settle .copy .ms-table tbody td:last-child{font-size:25px;background:#f0faf5;border-radius:14px}.reader-monthly-settle .copy .lt-actions{display:grid;grid-template-columns:1fr}.reader-monthly-settle .copy .lt-actions a{width:100%}}
