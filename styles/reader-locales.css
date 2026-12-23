@@ -1,0 +1,92 @@
+/* Shared localized shell. Keep every source destination, local-language note,
+   native locale disclosure and generated language-switch block in the HTML. */
+body.locale-page #nav{height:auto;min-height:88px;padding:14px var(--side);gap:22px;align-items:center}
+.locale-page #nav .identity{flex:none;font:800 21px/1.15 var(--display);letter-spacing:-.05em;white-space:nowrap}
+.locale-page #nav .identity>a{display:flex;align-items:center;gap:10px;white-space:nowrap;direction:ltr;unicode-bidi:isolate}
+.locale-page #nav .identity img{width:36px;height:36px;border-radius:24%;flex:none}
+body.locale-page #navigation{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));flex:1;justify-content:stretch;flex-wrap:wrap;gap:0 clamp(16px,1.7vw,26px);font-size:15px;line-height:1.45;margin:0;min-width:0}
+.locale-page #navigation li{min-width:0;flex:0 1 auto;margin:0;list-style:none}
+.locale-page #navigation a{min-height:44px;padding:10px 0;white-space:normal;overflow-wrap:normal;text-wrap:pretty}
+.locale-page #nav .navend{display:none}
+.locale-page :is(.site-spanish-disclosure,.site-locale-disclosure,article>details:has(>nav:is(.site-spanish-section,.site-locale-section))){margin:0 var(--side) 25px;padding:13px 0;border-bottom:1px solid var(--line);font:500 16px/1.6 DM,system-ui,sans-serif}
+.locale-page :is(.site-spanish-disclosure,.site-locale-disclosure,article>details:has(>nav:is(.site-spanish-section,.site-locale-section)))>summary{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:44px;list-style:none;font:750 16px/1.5 var(--display);color:var(--green);cursor:pointer}
+.locale-page :is(.site-spanish-disclosure,.site-locale-disclosure,article>details:has(>nav:is(.site-spanish-section,.site-locale-section)))>summary::-webkit-details-marker{display:none}
+.locale-page :is(.site-spanish-disclosure,.site-locale-disclosure,article>details:has(>nav:is(.site-spanish-section,.site-locale-section)))>summary:after{content:"+";font:500 23px/1 DM,system-ui,sans-serif;flex:none;width:auto;height:auto;border:0;transform:none}
+.locale-page :is(.site-spanish-disclosure,.site-locale-disclosure,article>details:has(>nav:is(.site-spanish-section,.site-locale-section)))[open]>summary:after{content:"−";transform:none}
+.locale-page :is(.site-spanish-section,.site-locale-section){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 30px;margin-top:12px;padding-bottom:12px}
+.locale-page :is(.site-spanish-section,.site-locale-section) a{display:block;padding:15px 0;min-height:44px;border-bottom:1px solid var(--line);font-size:16px;line-height:1.6;overflow-wrap:normal;text-wrap:pretty}
+.locale-page :is(.site-spanish-section,.site-locale-section) a[aria-current=page]{font-weight:750;color:var(--hot)}
+body.locale-page #copyright{padding:36px var(--side) 48px;font-size:14px;line-height:1.65}
+body.locale-page #copyright ul{align-items:flex-start;gap:8px 25px}
+body.locale-page #copyright li{margin:0}
+.locale-page #copyright .site-language-switch{display:flex;flex-wrap:wrap;align-items:center;flex-basis:100%;gap:5px 22px;padding-bottom:23px;border-bottom:1px solid var(--line);margin:0 0 12px}
+.locale-page #copyright .site-language-switch>span[aria-hidden=true]{display:none}
+.locale-page #copyright .site-language-switch a{display:inline-flex;align-items:center;min-height:44px;padding:8px 0;font-weight:600;line-height:1.5;white-space:normal;overflow-wrap:normal}
+.locale-page #copyright .site-language-switch a[aria-current=page]{font-weight:760;color:var(--green);text-decoration:underline;text-underline-offset:5px}
+.locale-page #copyright .site-language-switch+li{flex-basis:100%;margin-bottom:12px;unicode-bidi:isolate}
+.locale-page #copyright li:not(.site-language-switch) a{display:inline-block;padding-block:8px;min-height:44px;overflow-wrap:normal}
+.locale-page:lang(ar){--display:-apple-system,"Geeza Pro","Segoe UI",sans-serif}
+.locale-page:lang(ja){--display:-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif}
+.locale-page:lang(ko){--display:-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif}
+.locale-page:is(:lang(ar),:lang(ja),:lang(ko)) :is(#nav,#copyright,.site-locale-disclosure){font-family:var(--display);letter-spacing:normal;line-height:1.7}
+.locale-page:is(:lang(ar),:lang(ja),:lang(ko)) #nav .identity{letter-spacing:normal}
+.locale-page:dir(rtl) .read-progress{transform-origin:right}
+@media(max-width:960px){
+ body.locale-page #nav{min-height:76px;padding-block:10px;gap:15px}
+ .locale-page #nav .navend{display:flex;margin-inline-start:auto}
+ .locale-page #nav button.menu{width:44px;min-width:44px;min-height:44px;flex:none}
+ body.locale-page #navigation{display:none;margin:0;font-size:15px;line-height:1.5}
+ body.locale-page #nav.open #navigation{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));inset-inline:var(--side);inset-block-start:calc(100% - 2px);max-height:calc(100svh - 96px);overflow:auto;gap:4px 22px;padding:19px 24px;justify-content:stretch;align-content:start}
+ .locale-page #nav.open #navigation a{padding:12px 0;min-height:48px}
+ body.locale-page:not(.reader-ready) #nav{flex-wrap:wrap}
+ body.locale-page:not(.reader-ready) #navigation{display:flex;order:3;flex-basis:100%;justify-content:flex-start;gap:0 23px}
+ .locale-page:not(.reader-ready) #nav .navend{display:none}
+}
+@media(max-width:700px){
+ body.locale-page #nav{min-height:70px;padding-block:8px}
+ .locale-page #nav .identity{font-size:18px}
+ .locale-page #nav .identity>a{gap:8px}
+ .locale-page #nav .identity img{width:32px;height:32px}
+ body.locale-page #nav.open #navigation{padding:18px 22px;gap:3px 18px}
+ .locale-page :is(.site-spanish-disclosure,.site-locale-disclosure,article>details:has(>nav:is(.site-spanish-section,.site-locale-section))){margin-bottom:23px;padding-top:8px}
+ .locale-page :is(.site-spanish-section,.site-locale-section){grid-template-columns:1fr}
+ body.locale-page #copyright ul{gap:5px 20px}
+ .locale-page #copyright .site-language-switch{gap:3px 21px}
+}
+@media(max-height:500px){body.locale-page #nav.open #navigation{max-height:calc(100svh - 86px)}}
+
+/* Generated locale nav may be native details or a direct, no-JS nav. */
+.locale-page article>nav:is(.site-spanish-section,.site-locale-section){margin:0 var(--side) 25px;padding:12px 0 20px;border-bottom:1px solid var(--line)}
+@media(min-width:961px) and (max-width:1200px){body.locale-page #nav{gap:34px}body.locale-page #navigation{grid-template-columns:repeat(3,minmax(0,1fr));gap:2px 24px;justify-items:stretch;align-items:start}.locale-page #navigation a{text-align:start}}
+@media(max-width:550px){body.locale-page:lang(ja) #nav.open #navigation{grid-template-columns:1fr}}
+
+.locale-page .app-language-support{margin-block:17px 12px;background:#eaf7f0;border-color:#d5e7dd;color:#224f3f}
+.locale-page .app-language-support__icon{background:#d7eee1;color:#18553d}
+
+/* Localized links-only importer offers: original destinations and language notes stay intact. */
+body.locale-page #main .loan-import-entry{margin:10px var(--side) 65px;font-family:var(--copy,DM),system-ui,sans-serif}
+body.locale-page #main .loan-import-entry .loan-import-offer{border:1px solid var(--line);border-radius:30px;background:#f0faf4;padding:38px;box-shadow:none;color:var(--ink)}
+body.locale-page #main .loan-import-entry .loan-import-offer__copy{max-width:940px}
+body.locale-page #main .loan-import-entry .loan-import-offer__eyebrow{color:var(--green);font-weight:750;letter-spacing:.04em}
+body.locale-page #main .loan-import-entry .loan-import-offer h2{font:750 clamp(27px,2.7vw,39px)/1.2 var(--display);letter-spacing:-.04em;max-width:800px}
+body.locale-page #main .loan-import-entry .loan-import-offer :is(p,a){overflow-wrap:normal}
+body.locale-page #main .loan-import-entry .loan-import-offer__intro{font-size:18px;line-height:1.7;color:var(--sub)}
+body.locale-page #main .loan-import-entry .loan-import-offer__button{background:var(--hot);border-color:var(--hot);color:#fff!important;border-radius:30px;font-family:var(--copy,DM),system-ui,sans-serif;min-height:48px;white-space:normal}
+body.locale-page #main .loan-import-entry .loan-import-offer__button:hover{background:#1b5945;border-color:#1b5945}
+body.locale-page #main .loan-import-entry .loan-import-offer__guide{color:var(--green)}
+body.locale-page #main .loan-import-entry .loan-import-offer__reassurance{color:var(--sub)}
+body.locale-page #main .loan-import-entry p{text-align:start;letter-spacing:normal}
+body.locale-page #main .loan-import-entry .loan-import-offer__formats,body.locale-page #main .loan-import-entry .loan-import-offer__limits{color:var(--sub)}
+body.locale-page:is(:lang(ar),:lang(ja),:lang(ko)) #main .loan-import-entry{font-family:var(--display);letter-spacing:normal}
+body.locale-page:is(:lang(ar),:lang(ja),:lang(ko)) #main .loan-import-entry :is(h2,.loan-import-offer__eyebrow){letter-spacing:normal}
+@media(max-width:700px){
+ body.locale-page #main .loan-import-entry{margin-bottom:45px}
+ body.locale-page #main .loan-import-entry .loan-import-offer{padding:24px}
+ body.locale-page #main .loan-import-entry .loan-import-offer h2{font-size:28px;line-height:1.23}
+ body.locale-page #main .loan-import-entry .loan-import-offer__intro{font-size:17px}
+ body.locale-page #main .loan-import-entry .loan-import-offer__button{width:auto;padding:14px 20px}
+}
+
+body.locale-page #main .loan-import-entry .loan-import-offer__button:focus-visible{outline:3px solid var(--green);outline-offset:4px}
+body.locale-page #main .loan-import-entry,body.locale-page #main .loan-import-entry h2{text-align:start}
+body.locale-page #main .loan-import-entry .loan-import-offer__button{text-decoration:none}

@@ -1,0 +1,124 @@
+/* Spanish solution, preserving source examples and destinations. */
+.money-owed-solution-page.locale-page .lt-detailHero{padding:30px var(--side) 62px;border-radius:0 0 50px 50px;background:radial-gradient(ellipse at 80% 80%,#d2f2e2,transparent 60%),linear-gradient(#fff,#f2fcf6)}
+.money-owed-solution-page.locale-page .lt-breadcrumb{margin:18px var(--side) 32px;font-size:13px}
+.money-owed-solution-page.locale-page .lt-detailHeroGrid{display:grid;grid-template-columns:1.05fr 1fr;gap:8%;align-items:center}
+.money-owed-solution-page.locale-page .lt-detailHero h1{font-size:clamp(40px,4.3vw,62px);line-height:1.1}
+.money-owed-solution-page.locale-page .lt-detailHeroContent>p{font-size:21px;line-height:1.65;color:var(--sub);margin-top:24px}
+.money-owed-solution-page.locale-page .lt-detailHeroContent>.lt-eyebrow{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--green);margin:0 0 20px}
+.money-owed-solution-page.locale-page .lt-ctaRow{display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px;margin-top:28px}
+.money-owed-solution-page.locale-page .lt-appStoreBtn img{width:154px;height:auto}
+.money-owed-solution-page.locale-page .money-owed-download-reassurance{font-size:14px;line-height:1.6;color:var(--sub);margin-top:22px}
+.money-owed-solution-page.locale-page .lt-detailHeroContent>.money-owed-es-android{font-size:15px;line-height:1.6;margin-top:23px}
+.money-owed-solution-page.locale-page .money-owed-es-example{padding:30px;border:1px solid #d7e9dd;background:#fff;border-radius:28px;box-shadow:0 22px 50px #123e320d}
+.money-owed-solution-page.locale-page .site-locale-example__label{font-size:13px;color:var(--green);margin-bottom:22px}
+.money-owed-solution-page.locale-page .money-owed-es-example>strong{font:740 32px/1.3 var(--display);letter-spacing:-.035em;color:var(--hot)}
+.money-owed-solution-page.locale-page .money-owed-es-example dl{margin:22px 0 0}
+.money-owed-solution-page.locale-page .money-owed-es-example dl>div{display:flex;justify-content:space-between;gap:20px;padding:17px 0;border-top:1px solid var(--line);font-size:17px}
+.money-owed-solution-page.locale-page .money-owed-es-example dd{margin:0;white-space:nowrap;color:var(--hot);font-weight:700}
+@media(max-width:960px){.money-owed-solution-page.locale-page .lt-detailHeroGrid{grid-template-columns:1fr;gap:35px}.money-owed-solution-page.locale-page .money-owed-es-side{max-width:650px}}
+@media(max-width:700px){.money-owed-solution-page.locale-page .lt-detailHero{padding-top:25px;padding-bottom:35px;border-radius:0 0 32px 32px}.money-owed-solution-page.locale-page .lt-detailHero h1{font-size:clamp(34px,9.4vw,46px)}.money-owed-solution-page.locale-page .lt-detailHeroContent>p{font-size:19px}.money-owed-solution-page.locale-page .money-owed-es-example{padding:25px}.money-owed-solution-page.locale-page .lt-detailHeroContent>.money-owed-es-android{font-size:15px}}
+/* This page keeps the reviewed shared locale shell frozen. */
+.money-owed-solution-page.locale-page h1>span{color:var(--green)}
+.money-owed-solution-page.locale-page .money-owed-es-side{min-width:0;width:100%}
+.money-owed-solution-page.locale-page .money-owed-es-example{position:relative;isolation:isolate}
+.money-owed-solution-page.locale-page .money-owed-es-example:before{content:"";position:absolute;inset:-22px 18px 18px -18px;border:1px solid #ffffffd9;border-radius:35px;z-index:-1;transform:rotate(-3deg);pointer-events:none}
+.money-owed-solution-page.locale-page .owed-es-result{display:inline-block;position:relative;white-space:nowrap}
+.money-owed-solution-page.locale-page .owed-es-mark{position:absolute;inset:auto -.02em -.08em;height:.12em;pointer-events:none;z-index:-1}
+.money-owed-solution-page.locale-page .owed-es-mark:after{content:"";position:absolute;inset:0;border-radius:4px;background:#9fdbbd;transform-origin:left}
+.money-owed-solution-page.locale-page .money-owed-first-minute{margin:0 var(--side);padding:80px 0 65px;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);column-gap:10%;align-items:start}
+.money-owed-solution-page.locale-page .money-owed-first-minute>:not(.owed-es-timeline){grid-column:1;max-width:680px}
+.money-owed-solution-page.locale-page .money-owed-first-minute__eyebrow{font:750 12px/1.6 var(--display);letter-spacing:.07em;text-transform:uppercase;color:var(--green);margin-bottom:16px}
+.money-owed-solution-page.locale-page .money-owed-first-minute h2{margin:0 0 30px;font-size:clamp(31px,3.1vw,44px);line-height:1.15;text-wrap:balance}
+.money-owed-solution-page.locale-page .money-owed-first-minute__steps{list-style:none;padding:0;margin:0;counter-reset:none}
+.money-owed-solution-page.locale-page .money-owed-first-minute__steps li{display:flex;align-items:start;gap:20px;padding:24px 0;margin:0;border-top:1px solid var(--line)}
+.money-owed-solution-page.locale-page .money-owed-first-minute__number{flex:none;display:grid;place-items:center;background:#e9f7ef;color:var(--green);border-radius:50%;width:38px;height:38px;font:750 16px/1 var(--display)}
+.money-owed-solution-page.locale-page .money-owed-first-minute__copy{min-width:0;font-size:17px;line-height:1.65;color:var(--sub)}
+.money-owed-solution-page.locale-page .money-owed-first-minute__copy strong{display:block;font:740 21px/1.35 var(--display);color:var(--ink);letter-spacing:-.025em;margin-bottom:9px}
+.money-owed-solution-page.locale-page .money-owed-first-minute__note{font-size:16px;color:var(--sub);padding-top:20px}
+.money-owed-solution-page.locale-page .money-owed-first-minute__trust{font-size:14px;color:var(--green);padding-top:17px}
+.money-owed-solution-page.locale-page .owed-es-timeline{grid-column:2;grid-row:1 / span 5;margin:0;padding:28px 24px;background:radial-gradient(ellipse at 50% 60%,#ddf4e7,#f3faf6);border-radius:36px;align-self:center;display:flex;justify-content:center}
+.money-owed-solution-page.locale-page .owed-es-timeline img{display:block;width:min(100%,275px);height:auto;border-radius:28px;box-shadow:0 20px 30px #1d4b3612}
+.money-owed-solution-page.locale-page :is(.lt-maintenanceProof,.lt-trustNote){margin:0 var(--side);max-width:1050px;font-size:15px;line-height:1.7;color:var(--sub)}
+.money-owed-solution-page.locale-page .lt-maintenanceProof{padding-top:20px;border-top:1px solid var(--line);margin-bottom:12px}
+.money-owed-solution-page.locale-page .lt-maintenanceProof__since{font-weight:750;color:var(--green)}
+.money-owed-solution-page.locale-page .lt-trustNote{padding-bottom:45px}
+.money-owed-solution-page.locale-page .lt-anniversaryNotice{margin:15px var(--side) 45px}
+.money-owed-solution-page.locale-page .lt-detailSection{padding-block:65px}
+.money-owed-solution-page.locale-page .lt-detailSection>h2{font-size:clamp(31px,3.05vw,43px);line-height:1.18;max-width:930px;text-wrap:balance;margin-bottom:26px}
+.money-owed-solution-page.locale-page .lt-detailSection>p{max-width:960px;font-size:18px;line-height:1.8}
+.money-owed-solution-page.locale-page .lt-cardGrid--audience{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 50px;margin-top:25px}
+.money-owed-solution-page.locale-page .lt-cardGrid--audience>.lt-detailCard{border:0;border-top:1px solid var(--line);border-radius:0;padding:30px 0;background:none}
+.money-owed-solution-page.locale-page .lt-cardGrid--problems{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:30px}
+.money-owed-solution-page.locale-page .lt-cardGrid--problems>.lt-detailCard{border:0;border-radius:24px;background:#f0f8f3;padding:30px}
+.money-owed-solution-page.locale-page :is(.lt-detailCard,.solution-workflow-card,.lt-relatedCard) h3{font-size:25px;line-height:1.3;text-wrap:pretty}
+.money-owed-solution-page.locale-page .lt-fitLine{padding-top:16px;color:var(--sub);border-top:1px solid var(--line);margin-top:20px;font-size:15px!important}
+.money-owed-solution-page.locale-page .solution-workflow-grid{gap:0 50px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.money-owed-solution-page.locale-page .solution-workflow-card{background:transparent;border:0;border-radius:0;border-top:1px solid var(--line);padding:32px 0}
+.money-owed-solution-page.locale-page .solution-workflow-card p{line-height:1.8}
+.money-owed-solution-page.locale-page .solution-category-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
+.money-owed-solution-page.locale-page .solution-category-card{border:0;background:#f2f9f5;padding:30px;border-radius:26px}
+.money-owed-solution-page.locale-page .solution-category-card h3{font-size:24px;line-height:1.35}
+.money-owed-solution-page.locale-page .solution-category-card ul{padding-inline-start:1.15em;margin-top:20px;line-height:1.8;font-size:17px;color:var(--sub)}
+.money-owed-solution-page.locale-page .solution-step-strip{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 50px}
+.money-owed-solution-page.locale-page .solution-step-item>span{color:var(--green);font-weight:750}
+.money-owed-solution-page.locale-page .solution-step-item>p{margin-top:15px;font-size:18px;color:var(--sub)}
+.money-owed-solution-page.locale-page .lt-cardGrid--proof{grid-template-columns:repeat(3,minmax(0,1fr));gap:30px}
+.money-owed-solution-page.locale-page .lt-cardGrid--proof>.lt-detailCard{background:transparent;border:0;border-top:2px solid #b4deca;border-radius:0;padding:26px 0}
+.money-owed-solution-page.locale-page .solution-faq-accordion{max-width:1050px;margin-top:30px}
+.money-owed-solution-page.locale-page .solution-faq-item{padding-block:24px}
+.money-owed-solution-page.locale-page .solution-faq-item summary{font:740 clamp(20px,1.85vw,26px)/1.35 var(--display);letter-spacing:-.025em}
+.money-owed-solution-page.locale-page .solution-faq-item p{font-size:17px;line-height:1.8;color:var(--sub);max-width:940px}
+.money-owed-solution-page.locale-page .lt-listPanel{max-width:990px}
+.money-owed-solution-page.locale-page .lt-listPanel h2{font-size:clamp(30px,3vw,42px);line-height:1.2;text-wrap:balance}
+.money-owed-solution-page.locale-page .lt-listPanel p{font-size:18px;line-height:1.8;color:var(--sub)}
+.money-owed-solution-page.locale-page .lt-cardCta{min-height:44px;display:inline-flex;align-items:center;line-height:1.5;padding-block:7px;text-underline-offset:4px}
+.money-owed-solution-page.locale-page .lt-relatedGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 45px}
+.money-owed-solution-page.locale-page .lt-relatedCard{display:flex;flex-direction:column;align-items:start;border:0;border-radius:0;background:transparent;border-top:1px solid var(--line);padding:28px 0;margin-top:0}
+.money-owed-solution-page.locale-page .lt-relatedCard p{font-size:17px;line-height:1.7;color:var(--sub)}
+.money-owed-solution-page.locale-page .lt-relatedCard .lt-statusChip{margin-top:18px}
+.money-owed-solution-page.locale-page .lt-finalCta h2{font-size:clamp(31px,3.3vw,46px);max-width:850px;line-height:1.2;text-wrap:balance}
+.money-owed-solution-page.locale-page .lt-finalCta p{font-size:18px;line-height:1.8;max-width:1000px}
+.money-owed-solution-page.locale-page .lt-finalCta .site-locale-store-link{display:inline-flex;width:auto;max-width:100%;min-height:48px;align-items:center;border-radius:32px;padding:14px 23px;background:var(--hot);color:#fff;font-size:16px;text-decoration:none;text-align:center;line-height:1.5}
+.money-owed-solution-page.locale-page .lt-pageMeta{color:var(--sub);font-size:14px;padding-block:22px 35px}
+@media(prefers-reduced-motion:no-preference){
+ .reader-ready.money-owed-solution-page .owed-es-mark:after{animation:owed-es-emphasis 520ms 1 both}
+ .reader-ready.money-owed-solution-page .owed-es-mark.motion-paused:after{animation-play-state:paused}
+}
+@keyframes owed-es-emphasis{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@media(max-width:960px){
+ .money-owed-solution-page.locale-page .money-owed-first-minute{column-gap:6%;grid-template-columns:minmax(0,1fr) minmax(0,.75fr);padding-block:55px}
+ .money-owed-solution-page.locale-page .owed-es-timeline{padding:18px;border-radius:28px}
+ .money-owed-solution-page.locale-page .lt-cardGrid--proof{grid-template-columns:1fr}
+}
+@media(max-width:700px){
+ .money-owed-solution-page.locale-page .lt-detailHero h1{font-size:clamp(34px,9.4vw,46px);line-height:1.1;text-wrap:balance}
+ .money-owed-solution-page.locale-page .lt-detailHeroContent>.lt-eyebrow{margin-bottom:16px}
+ .money-owed-solution-page.locale-page .lt-detailHeroContent>p{margin-top:20px;font-size:18px;line-height:1.6}
+ .money-owed-solution-page.locale-page .lt-ctaRow{margin-top:21px}
+ .money-owed-solution-page.locale-page .money-owed-es-example>strong{font-size:clamp(26px,7.4vw,32px);line-height:1.35;text-wrap:balance}
+ .money-owed-solution-page.locale-page .money-owed-es-example dd{font-size:26px}
+ .money-owed-solution-page.locale-page .money-owed-first-minute{display:flex;flex-direction:column;padding-block:45px}
+ .money-owed-solution-page.locale-page .money-owed-first-minute h2{font-size:31px}
+ .money-owed-solution-page.locale-page .money-owed-first-minute__steps li{gap:15px;padding-block:23px}
+ .money-owed-solution-page.locale-page .owed-es-timeline{width:100%;margin-top:32px;padding:28px;background:radial-gradient(ellipse at 50% 50%,#dff5e8,#f3faf6)}
+ .money-owed-solution-page.locale-page .owed-es-timeline img{max-width:255px}
+ .money-owed-solution-page.locale-page .lt-detailSection{padding-block:42px}
+ .money-owed-solution-page.locale-page .lt-detailSection>h2{font-size:30px;text-wrap:pretty}
+ .money-owed-solution-page.locale-page .lt-detailSection>p{font-size:17px;line-height:1.8}
+ .money-owed-solution-page.locale-page :is(.lt-cardGrid--audience,.lt-cardGrid--problems,.solution-workflow-grid,.solution-category-grid,.solution-step-strip,.lt-relatedGrid){grid-template-columns:1fr}
+ .money-owed-solution-page.locale-page .lt-cardGrid--problems>.lt-detailCard{padding:25px}
+ .money-owed-solution-page.locale-page .solution-category-card{padding:26px}
+ .money-owed-solution-page.locale-page .lt-finalCta{padding:28px 24px;margin-block:20px 45px}
+ .money-owed-solution-page.locale-page .lt-finalCta h2{font-size:30px}
+ .money-owed-solution-page.locale-page .lt-finalCta p{font-size:17px}
+}
+
+.money-owed-solution-page.locale-page .owed-es-money{white-space:nowrap}
+
+.money-owed-solution-page.locale-page .owed-es-timeline{flex-direction:column;align-items:center}
+.money-owed-solution-page.locale-page .owed-es-timeline figcaption{width:min(100%,275px);font-size:14px;line-height:1.6;color:var(--green);margin-top:18px;text-align:start}
+/* Let original labels and intact currency values reflow under text enlargement. */
+.money-owed-solution-page.locale-page .money-owed-es-example dl>div{flex-wrap:wrap;row-gap:9px}
+.money-owed-solution-page.locale-page .money-owed-es-example dd{margin-inline-start:auto;max-width:100%}
+.money-owed-solution-page.locale-page .lt-pageMeta time{white-space:normal}
+.money-owed-solution-page.locale-page .lt-relatedCard>h3{width:100%;max-width:100%;hyphens:auto}

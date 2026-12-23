@@ -248,35 +248,30 @@
 }
     </script>
 
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="stylesheet" href="/assets/css/fontawesome-all.min.css" />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Merriweather:300,700,300italic,700italic%7CSource+Sans+Pro:900&amp;display=swap" />
-    <link rel="stylesheet" href="/assets/css/main.css" />
-    <noscript><link rel="stylesheet" href="/assets/css/noscript.css" /></noscript>
-    <link rel="stylesheet" href="/styles/site-nav.css?v=ar20261020" />
-    <link rel="stylesheet" href="/styles/site-locale.css?v=review20261020" />
-    <link rel="stylesheet" href="/styles/solutions.css" />
-    <link rel="stylesheet" href="/styles/solution-detail.css?v=conversion-polish-20260905-3" />
-    <link rel="stylesheet" href="/styles/money-owed-es.css?v=moneyowedes20261212-1" />
+    <link rel="preload" href="/assets/home/manrope.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/assets/home/dm-sans.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/styles/reader.css" />
+    <link rel="stylesheet" href="/styles/reader-solutions.css" />
+    <link rel="stylesheet" href="/styles/reader-locales.css" />
+    <link rel="stylesheet" href="/styles/reader-owed-es.css" />
     <link rel="stylesheet" href="/styles/iphone-handoff.css?v=iphone-handoff-phase-d-20260914-1" />
-    <link rel="stylesheet" href="/styles/best-next-step.css" />
     <link rel="stylesheet" href="/styles/app-language-support.css" />
     <link rel="stylesheet" href="/styles/anniversary-signals.css?v=anniversary-signals-1" />
-      <link rel="stylesheet" href="/styles/loan-import-entry.css?v=20260925-mobile-layout-1" />
+    <link rel="stylesheet" href="/styles/loan-import-entry.css?v=20260925-mobile-layout-1" />
   </head>
 
-  <body class="is-preload solutions-page solution-detail-page money-owed-solution-page site-nav-page">
+  <body class="reader-page reader-solution locale-page is-preload solutions-page solution-detail-page money-owed-solution-page site-nav-page">
     <div id="wrapper" class="fade-in">
       <header id="header">
         <a href="/es/" class="logo">You Owe Me</a>
       </header>
 
-      <nav id="nav">
-        <ul class="links">
-          <li><a href="/es/">You Owe Me</a></li><li class="active"><a href="/solutions/">Soluciones (en inglés)</a></li><li><a href="/features/">Funciones (en inglés)</a></li><li><a href="/reviews/">Opiniones (en inglés)</a></li><li><a href="/tools/">Herramientas (en inglés)</a></li><li><a href="/compare/">Comparar (en inglés)</a></li><li><a href="/blog/">Blog (en inglés)</a></li>
+      <div class="read-progress" aria-hidden="true"></div>
+      <nav id="nav"><div class="identity"><a href="/es/"><img src="/images/shared/brand/icon_3_0.png" alt="" width="36" height="36">You Owe Me</a></div>
+        <ul class="links" id="navigation">
+          <li class="active"><a href="/solutions/">Soluciones (en inglés)</a></li><li><a href="/features/">Funciones (en inglés)</a></li><li><a href="/reviews/">Opiniones (en inglés)</a></li><li><a href="/tools/">Herramientas (en inglés)</a></li><li><a href="/compare/">Comparar (en inglés)</a></li><li><a href="/blog/">Blog (en inglés)</a></li>
         </ul>
-      </nav>
+      <div class="navend"><button class="menu" type="button" aria-expanded="false" aria-controls="navigation" aria-label="Abrir menú" aria-labelledby="toggle-label"><span class="sr-only" id="toggle-label"><span class="menu">Abrir menú</span><span class="close">Cerrar</span></span><svg class="sym menu" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg><svg class="sym close" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M5 19 19 5"/></svg></button></div></nav>
 
       <div id="main">
         <article class="post featured">
@@ -303,7 +298,7 @@
               <div class="lt-detailHeroContent">
                 <p class="lt-eyebrow">You Owe Me para iPhone y iPad</p>
                 <header class="major">
-                  <h1>App para saber quién te debe dinero</h1>
+                  <h1>App para saber <span>quién te debe dinero</span></h1>
                 </header>
                 <p>Anota cuánto prestaste y a quién. Cada vez que te devuelvan una parte, registra el pago en You Owe Me y verás cuánto queda. La otra persona no necesita la app.</p>
                 <div data-app-language-support-anchor hidden></div>
@@ -334,8 +329,8 @@
               <div class="money-owed-es-side">
                 <div class="site-locale-example money-owed-es-example">
                   <p class="site-locale-example__label">Ejemplo de préstamo</p>
-                  <strong>Alex te debe 90 USD</strong>
-                  <dl><div><dt>Le prestaste</dt><dd>120 USD</dd></div><div><dt>Te devolvió</dt><dd>30 USD</dd></div></dl>
+                  <strong>Alex te debe <span class="owed-es-result"><span class="owed-es-money">90 USD</span><span class="owed-es-mark motion-paused" data-motion aria-hidden="true"></span></span></strong>
+                  <dl><div><dt>Le prestaste</dt><dd><span class="owed-es-money">120 USD</span></dd></div><div><dt>Te devolvió</dt><dd><span class="owed-es-money">30 USD</span></dd></div></dl>
                 </div>
                 <section class="iphone-handoff money-owed-hero-iphone-handoff" data-iphone-handoff data-iphone-handoff-mode="visible" data-cta-location="money_owed_hero_iphone_handoff" data-iphone-handoff-replaces="money-owed-hero-primary-download" aria-labelledby="money-owed-iphone-handoff-title" hidden>
                   <div class="iphone-handoff__visible-layout">
@@ -357,11 +352,12 @@
             <h2 id="money-owed-first-minute-title">Cómo registrar un pago parcial</h2>
             <ol class="money-owed-first-minute__steps">
               <li><span class="money-owed-first-minute__number" aria-hidden="true">1</span><span class="money-owed-first-minute__copy"><strong>Añade a Alex</strong><span>Solo necesitas llevar el registro en tu dispositivo.</span></span></li>
-              <li><span class="money-owed-first-minute__number" aria-hidden="true">2</span><span class="money-owed-first-minute__copy"><strong>Anota el préstamo</strong><span>Guarda los 120 USD con la fecha y el motivo.</span></span></li>
-              <li><span class="money-owed-first-minute__number" aria-hidden="true">3</span><span class="money-owed-first-minute__copy"><strong>Registra la devolución</strong><span>Añade los 30 USD como pago sin cambiar los 120 USD originales. El saldo baja a 90 USD.</span></span></li>
+              <li><span class="money-owed-first-minute__number" aria-hidden="true">2</span><span class="money-owed-first-minute__copy"><strong>Anota el préstamo</strong><span>Guarda los <span class="owed-es-money">120 USD</span> con la fecha y el motivo.</span></span></li>
+              <li><span class="money-owed-first-minute__number" aria-hidden="true">3</span><span class="money-owed-first-minute__copy"><strong>Registra la devolución</strong><span>Añade los <span class="owed-es-money">30 USD</span> como pago sin cambiar los <span class="owed-es-money">120 USD</span> originales. El saldo baja a <span class="owed-es-money">90 USD</span>.</span></span></li>
             </ol>
             <p class="money-owed-first-minute__note">Comparte cuando quieras. Un Live Link se abre en el navegador de la otra persona sin app ni cuenta.</p>
             <p class="money-owed-first-minute__trust">Bloqueo de la app con Face ID / Touch ID</p>
+            <figure class="owed-es-timeline"><img src="/images/home/es/timeline.webp" alt="Timeline en español de Lucía con el préstamo original y un pago recibido." width="780" height="1695" loading="lazy" decoding="async" /><figcaption>Lucía · <span class="owed-es-money">300,00 €</span></figcaption></figure>
           </section>
           <p class="lt-maintenanceProof"><span class="lt-maintenanceProof__since">Desde 2016</span> &middot; <span class="lt-maintenanceProof__text">Con mantenimiento activo.</span></p>
           <p class="lt-trustNote">You Owe Me es una herramienta para llevar registros privados y comunicarse. No presta ni transfiere dinero, no cobra deudas ni sustituye al software de contabilidad.</p>
@@ -678,7 +674,7 @@
               </details>
               <details class="solution-faq-item">
                 <summary>¿Qué app sencilla puedo usar para registrar quién me debe dinero?</summary>
-                <p>Con You Owe Me para iPhone y iPad puedes registrar lo que te debe cada persona, añadir pagos parciales y consultar el historial. Si prestas 120 USD y te devuelven 30 USD, quedan 90 USD pendientes. La otra persona no necesita instalar la app.</p>
+                <p>Con You Owe Me para iPhone y iPad puedes registrar lo que te debe cada persona, añadir pagos parciales y consultar el historial. Si prestas <span class="owed-es-money">120 USD</span> y te devuelven <span class="owed-es-money">30 USD</span>, quedan <span class="owed-es-money">90 USD</span> pendientes. La otra persona no necesita instalar la app.</p>
               </details>
               <details class="solution-faq-item">
                 <summary>¿Puedo registrar quién me debe dinero sin hojas de cálculo?</summary>
@@ -957,13 +953,7 @@
     <script src="/scripts/anniversary-announcement.js?v=kohome20261106"></script>
     <script type="module" src="/scripts/analytics.js?v=komoney20261106"></script>
     <script type="module" src="/scripts/iphone-handoff.mjs?v=iphone-handoff-phase-d-20260914-1"></script>
-    <script src="/assets/js/jquery.min.js"></script>
-    <script src="/assets/js/jquery.scrollex.min.js"></script>
-    <script src="/assets/js/jquery.scrolly.min.js"></script>
-    <script src="/assets/js/browser.min.js"></script>
-    <script src="/assets/js/breakpoints.min.js"></script>
-    <script src="/assets/js/util.js"></script>
-    <script src="/assets/js/main.js?v=kohome20261106"></script>
     <script src="/scripts/app-language-support.js?v=kohome20261106"></script>
+    <script src="/scripts/reader.js"></script>
   </body>
 </html>
