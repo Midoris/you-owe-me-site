@@ -1,4 +1,7 @@
 (function () {
+  var copyStates = new WeakMap();
+  var statusOwners = new WeakMap();
+  var selectionOwner = null;
   function ready(callback) {
     if (document.readyState === "loading") {
       document.addEventListener("DOMContentLoaded", callback, { once: true });
@@ -8,14 +11,24 @@
     callback();
   }
 
-  function copyText(text) {
-    if (navigator.clipboard && window.isSecureContext) {
-      return navigator.clipboard.writeText(text).catch(function () {
-        return legacyCopyText(text);
-      });
+  function copyText(text, canFallback) {
+    function fallback() {
+      if (canFallback && !canFallback()) return Promise.reject(new Error("Copy operation superseded"));
+      return legacyCopyText(text);
     }
 
-    return legacyCopyText(text);
+    try {
+      var clipboard = navigator.clipboard;
+      if (clipboard && window.isSecureContext && typeof clipboard.writeText === "function") {
+        return clipboard.writeText(text).catch(function () {
+          return fallback();
+        });
+      }
+    } catch (error) {
+      return fallback();
+    }
+
+    return fallback();
   }
 
   function legacyCopyText(text) {
@@ -47,12 +60,13 @@
     return scope.querySelector("[data-copy-status]") || document.querySelector("[data-copy-status]");
   }
 
-  function announce(button, message) {
+  function announce(button, message, operation) {
     var status = findStatus(button);
-    if (!status) return;
+    if (!status || statusOwners.get(status) !== operation) return;
 
     status.textContent = message;
     window.setTimeout(function () {
+      if (statusOwners.get(status) !== operation) return;
       status.textContent = "";
     }, 1800);
   }
@@ -119,19 +133,38 @@
   function handleCopy(button, text, label, type, id) {
     if (!text || button.disabled) return;
 
-    var originalText = button.textContent;
+    var previous = copyStates.get(button);
+    var originalText = previous ? previous.originalText : button.textContent;
+    var operation = { originalText: originalText };
+    copyStates.set(button, operation);
+    selectionOwner = operation;
+    var status = findStatus(button);
+    if (status) {
+      statusOwners.set(status, operation);
+      status.textContent = "";
+    }
+    button.textContent = originalText;
+    function isCurrent() {
+      return copyStates.get(button) === operation;
+    }
+    function canSelect() {
+      return isCurrent() && selectionOwner === operation;
+    }
 
-    copyText(text).then(function () {
-      button.textContent = "Copied";
-      announce(button, "Copied " + label + ".");
+    copyText(text, canSelect).then(function () {
       trackCopy(type, id);
+      if (!isCurrent()) return;
+      button.textContent = "Copied";
+      announce(button, "Copied " + label + ".", operation);
 
       window.setTimeout(function () {
+        if (copyStates.get(button) !== operation) return;
         button.textContent = originalText;
       }, 1800);
     }).catch(function () {
-      var selected = selectTemplateText(button, text);
-      announce(button, selected ? "Text selected. Use your keyboard to copy it." : "Copy did not work. Select the text and copy it manually.");
+      if (!isCurrent()) return;
+      var selected = canSelect() ? selectTemplateText(button, text) : false;
+      announce(button, selected ? "Text selected. Use your keyboard to copy it." : "Copy did not work. Select the text and copy it manually.", operation);
     });
   }
 
