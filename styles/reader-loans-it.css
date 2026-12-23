@@ -1,0 +1,165 @@
+/* Italian loan guide in the approved home / Family Reimbursement reader
+   system. Native sections, authored IT media, links and controllers retain
+   their source contracts. The track measures one installment, not total debt. */
+body.reader-loans-it #main{container:li-main / inline-size;background:#fff}
+body.reader-loans-it .post.featured{padding:0;margin:0;border:0}
+body.reader-loans-it #nav .identity{display:flex;align-items:center;gap:9px}
+@media(min-width:961px){body.reader-loans-it #navigation{grid-template-columns:repeat(6,minmax(0,1fr));font-size:14px;gap:0 18px}}
+@media(min-width:961px) and (max-width:1200px){body.reader-loans-it #navigation{grid-template-columns:repeat(4,minmax(0,1fr))}}
+body.reader-loans-it :is(h1,h2,h3,summary){text-wrap:wrap;text-wrap:pretty;hyphens:manual;hyphenate-limit-chars:7 3 3;overflow-wrap:normal;min-width:0}
+body.reader-loans-it .plrt-hero{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:30px 8%;padding:42px var(--side) 54px;align-items:center;background:radial-gradient(ellipse at 77% 35%,#d2f1e2,transparent 44%),linear-gradient(#fff,#f2fbf6);border-radius:0 0 45px 45px}
+body.reader-loans-it .plrt-hero__content{min-width:0;display:block}
+body.reader-loans-it .plrt-hero header.major{margin:0}
+body.reader-loans-it h1{font-size:clamp(39px,3.8vw,55px);line-height:1.13;max-width:22ch;letter-spacing:-.045em}
+body.reader-loans-it h1{hyphens:manual}
+body.reader-loans-it h1 em{display:inline;color:var(--green);font-style:normal}
+body.reader-loans-it .plrt-eyebrow{font-size:12px;line-height:1.6;letter-spacing:.045em}
+body.reader-loans-it .lt-breadcrumb>span[aria-hidden="true"]{display:none}
+body.reader-loans-it .lt-breadcrumb>:is(a:not(:first-child),[aria-current]){position:relative;padding-inline-start:15px;max-width:100%}
+body.reader-loans-it .lt-breadcrumb>:is(a:not(:first-child),[aria-current]):before{content:'/' / '';position:absolute;inset-inline-start:0;inset-block-start:0;color:var(--sub)}
+body.reader-loans-it .plrt-hero__visual{justify-self:center;width:min(100%,245px);margin:0}
+body.reader-loans-it .plrt-hero__visual img{width:100%;height:auto;object-fit:contain;filter:drop-shadow(0 15px 22px #184d3520)}
+body.reader-loans-it .it-screen-caption{font-size:13px;line-height:1.6;color:var(--sub);margin:17px 0 0;text-align:start}
+body.reader-loans-it .plrt-hero__visual .it-screen-caption{margin-inline:0}
+body.reader-loans-it .li-hero-notes{grid-column:1/-1;border-top:1px solid #cddfd4;padding-top:28px;max-width:95ch}
+body.reader-loans-it .li-hero-notes .plrt-hero__answer{font-size:20px;line-height:1.65;max-width:none;letter-spacing:0;margin:0;color:var(--sub)}
+body.reader-loans-it .plrt-qualifier{font-size:16px;line-height:1.7;margin-top:20px;max-width:90ch;color:var(--sub)}
+body.reader-loans-it .li-language{margin-top:16px}
+@media(scripting:enabled){body.reader-loans-it .li-language{min-height:59px}body.reader-loans-it .li-language .app-language-support{margin:0}}
+body.reader-loans-it .plrt-actions{gap:18px 22px;align-items:center}
+body.reader-loans-it .lt-appStoreBtn{width:151px;max-width:100%;flex:none}
+body.reader-loans-it .lt-appStoreBtn img{display:block;width:100%;height:auto}
+body.reader-loans-it .plrt-button{white-space:normal;text-align:center;max-width:100%;line-height:1.45;text-wrap:balance}
+body.reader-loans-it .plrt-support-line{line-height:1.55;font-size:13px}
+body.reader-loans-it .plrt-section{padding-block:62px}
+body.reader-loans-it .plrt-section h2{font-size:clamp(29px,3vw,43px);line-height:1.18}
+body.reader-loans-it .plrt-section h3{font-size:25px;line-height:1.3}
+body.reader-loans-it .plrt-role-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:30px}
+body.reader-loans-it .plrt-card{min-width:0;padding-top:25px}
+body.reader-loans-it .plrt-card p{font-size:18px;line-height:1.65}
+body.reader-loans-it .plrt-card__eyebrow{font-size:12px;color:var(--green)}
+body.reader-loans-it .plrt-card h3{margin-top:0}
+body.reader-loans-it .plrt-routing{padding:30px;border:1px solid var(--line);border-radius:25px;background:#f3faf6;margin-top:32px}
+body.reader-loans-it :is(.plrt-routing,.plrt-card) ul{max-width:72ch;line-height:1.7}
+body.reader-loans-it .plrt-bullet-list{max-width:73ch;line-height:1.75}
+body.reader-loans-it .plrt-bullet-list li+li{margin-top:14px}
+body.reader-loans-it .plrt-concept-line{font-weight:650;color:var(--green);line-height:1.6;margin-top:25px}
+body.reader-loans-it .plrt-record-once{background:linear-gradient(120deg,#fff,#f2faf6);border-radius:30px;padding-inline:28px;margin-inline:calc(var(--side) - 28px)}
+body.reader-loans-it .plrt-record-once__grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:30px 6%}
+body.reader-loans-it .plrt-record-once__connected{min-width:0;padding:28px;background:#fff;border:1px solid var(--line);box-shadow:0 18px 40px #1a50330b}
+body.reader-loans-it .plrt-record-once__event{gap:10px 18px}
+body.reader-loans-it .plrt-record-once__event strong{font-size:23px}
+body.reader-loans-it .plrt-record-once__event .it-loan-token{font:inherit;color:inherit;display:inline;white-space:nowrap}
+body.reader-loans-it .plrt-record-once__loan{font-size:15px;line-height:1.7}
+body.reader-loans-it .plrt-record-once__results{container:li-results / inline-size}
+body.reader-loans-it .plrt-record-once__results>div{padding-top:21px;margin-top:21px;min-width:0}
+body.reader-loans-it .plrt-record-once__results dt{font-size:15px;line-height:1.6;max-width:26ch;min-width:0}
+body.reader-loans-it .plrt-record-once__results dd{font-size:31px;line-height:1.3;letter-spacing:-.04em;flex:none;max-width:100%}
+body.reader-loans-it .it-loan-token{display:inline;white-space:nowrap;font:inherit;letter-spacing:inherit;color:inherit}
+body.reader-loans-it .plrt-record-once__results :is(dt,dd) span.it-loan-token{display:inline;white-space:nowrap;font:inherit;color:inherit;margin:0}
+body.reader-loans-it .plrt-record-once__results dd>span:not(.it-loan-token){font-size:13px;line-height:1.5;letter-spacing:0}
+body.reader-loans-it .plrt-record-once__results .li-installment-result{display:block;padding:21px;margin-inline:-7px;border:0;border-radius:21px;background:#e6f5ec}
+body.reader-loans-it .li-installment-result dt{max-width:none}
+body.reader-loans-it .li-installment-result dd{margin:10px 0 0;text-align:start;color:var(--green);font-size:35px}
+body.reader-loans-it .plrt-record-once__handoff{grid-column:1/-1;grid-row:auto;display:flex;align-items:center;gap:24px 38px;min-width:0;margin-top:5px}
+body.reader-loans-it .iphone-handoff.plrt-record-once__qr[data-iphone-handoff-mode="visible"]{flex:0 1 460px;min-width:0;width:min(100%,460px);max-width:100%;padding:20px;margin:0}
+body.reader-loans-it .iphone-handoff.plrt-record-once__qr .iphone-handoff__visible-layout{display:grid!important;grid-template-columns:106px minmax(0,1fr);gap:19px!important;align-items:center;min-width:0}
+body.reader-loans-it .iphone-handoff.plrt-record-once__qr .iphone-handoff__qr{width:106px;height:106px;flex:none;grid-column:1;grid-row:1}
+body.reader-loans-it .iphone-handoff.plrt-record-once__qr .iphone-handoff__visible-copy{grid-column:2;grid-row:1;min-width:0;font-size:14px;line-height:1.5}
+body.reader-loans-it .iphone-handoff.plrt-record-once__qr [data-iphone-handoff-instruction]{font:inherit;font-size:1em!important;line-height:1.5!important}
+body.reader-loans-it .iphone-handoff.plrt-record-once__qr .iphone-handoff__visible-layout:has(>[data-iphone-handoff-qr][hidden]):before{content:"";grid-column:1;grid-row:1;width:106px;height:106px;visibility:hidden}
+body.reader-loans-it .iphone-handoff.plrt-record-once__qr .iphone-handoff__visible-copy:has(>[data-iphone-handoff-instruction][hidden]):after{content:"Inquadra con la fotocamera dell’iPhone.";display:block;visibility:hidden;font:inherit;line-height:1.5}
+body.reader-loans-it .iphone-handoff.plrt-record-once__qr:has([data-iphone-handoff-qr][hidden]){visibility:hidden}
+body.reader-loans-it .plrt-record-once__download{min-width:0;max-width:100%}
+body.reader-loans-it .plrt-record-once__context{padding-top:24px;border-top:1px solid var(--line)}
+body.reader-loans-it .plrt-record-once__continuation{padding-top:34px;max-width:85ch}
+body.reader-loans-it .plrt-record-once__continuation li{line-height:1.75}
+body.reader-loans-it .plrt-product-visual{max-width:265px;width:100%;margin:0;justify-self:center}
+body.reader-loans-it .plrt-product-visual img{width:100%;height:auto;object-fit:contain;max-height:none}
+body.reader-loans-it :is(.plrt-hero__visual,.plrt-product-visual--plan)>img{display:block;border:1px solid #deebe3;border-radius:26px;box-shadow:0 18px 36px #174b331c;filter:none}
+body.reader-loans-it .plrt-mini-record{background:#eaf7ef;border:1px solid var(--line);border-radius:26px;padding:27px;margin:28px 0}
+body.reader-loans-it .plrt-mini-record h3{font-size:23px;line-height:1.4;margin:0 0 20px}
+body.reader-loans-it .plrt-mini-record dl{margin:0}
+body.reader-loans-it .plrt-mini-record dl>div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:15px;padding-block:15px;border-top:1px solid #cfe3d5}
+body.reader-loans-it .plrt-mini-record dt{font-size:16px;line-height:1.65}
+body.reader-loans-it .plrt-mini-record dd{margin:0;font-size:18px;line-height:1.65;text-align:end}
+body.reader-loans-it .plrt-relationship-map{display:grid;grid-template-columns:minmax(0,1fr);gap:15px;padding:29px;background:#f1faf5;border:1px solid var(--line);border-radius:28px;font-size:17px;min-width:0;container:li-person / inline-size}
+body.reader-loans-it .plrt-relationship-map__person{display:flex;gap:12px;align-items:center}
+body.reader-loans-it .plrt-relationship-map__person-mark{display:block;width:12px;height:12px;border:3px solid #8bc6a7;border-radius:50%;flex:none}
+body.reader-loans-it .plrt-relationship-map p{margin:0;line-height:1.6}
+body.reader-loans-it .plrt-relationship-map__loans{display:grid;gap:15px}
+body.reader-loans-it .plrt-relationship-map__loan{padding:20px;border-radius:20px;background:#fff;min-width:0}
+body.reader-loans-it .plrt-relationship-map__loan-name{font-size:15px;color:var(--sub)}
+body.reader-loans-it .plrt-relationship-map__amount{font-size:21px;font-weight:700;color:var(--hot);margin-top:10px!important}
+body.reader-loans-it .plrt-relationship-map__summary{padding-top:20px;border-top:1px solid #c9dfd0}
+body.reader-loans-it .plrt-relationship-map__summary-label{font-size:15px;color:var(--sub)}
+body.reader-loans-it .plrt-relationship-map__summary-amount{font-size:35px;font-weight:750;color:var(--green)}
+body.reader-loans-it .plrt-relationship-map__connector{display:none}
+@container li-person (max-width:10em){body.reader-loans-it .plrt-relationship-map__summary{margin-inline:-17px}}
+body.reader-loans-it .plrt-table-wrap{container:li-table / inline-size;overflow:visible;border:1px solid var(--line);border-radius:25px;margin-top:30px}
+body.reader-loans-it .plrt-table{width:100%;min-width:0;table-layout:fixed;border-collapse:separate;border-spacing:0;font-size:17px;line-height:1.65}
+body.reader-loans-it .plrt-table caption{padding:25px;text-align:start;font-size:18px;color:var(--hot);font-weight:650;line-height:1.5;text-wrap:balance}
+body.reader-loans-it .plrt-table :is(th,td){vertical-align:top;padding:23px 25px;border-top:1px solid var(--line);overflow-wrap:normal;hyphens:auto;line-height:1.7}
+body.reader-loans-it .plrt-table thead th{font-size:14px;color:var(--green);background:#edf8f1}
+body.reader-loans-it .plrt-table tbody th{width:48%;font-weight:650}
+body.reader-loans-it [aria-labelledby="method-heading"] .plrt-table tbody td{background:#f1faf5}
+body.reader-loans-it .best-next-step__card strong{display:block;position:relative;width:100%;max-width:100%;padding-inline-end:1.4em;line-height:1.45;text-wrap:balance}
+body.reader-loans-it .best-next-step__card strong:after{position:absolute;inset-inline-end:0;inset-block-start:0;content:'↗' / '';margin:0}
+body.reader-loans-it .site-locale-fallback{display:inline;white-space:nowrap;font:inherit;color:inherit;letter-spacing:inherit}
+body.reader-loans-it .plrt-final .plrt-actions{align-items:center}
+body.reader-loans-it .lt-pageMeta{margin:0;padding:12px var(--side) 45px;font-size:13px}
+@container li-results (max-width:21em){body.reader-loans-it .plrt-record-once__results>div:not(.li-installment-result){display:grid;grid-template-columns:minmax(0,1fr);gap:10px}body.reader-loans-it .plrt-record-once__results dd{text-align:start}}
+@container li-results (max-width:14em){body.reader-loans-it .plrt-record-once__results dd{font-size:28px}}
+@container li-table (max-width:40em){body.reader-loans-it .plrt-table{display:block}body.reader-loans-it .plrt-table caption{display:block;width:100%;padding:23px}body.reader-loans-it .plrt-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}body.reader-loans-it .plrt-table thead tr{display:flex;width:max-content;max-width:none}body.reader-loans-it .plrt-table thead th{flex:none;width:auto!important;max-width:none;white-space:nowrap;padding:0}body.reader-loans-it .plrt-table tbody{display:block}body.reader-loans-it .plrt-table tbody tr{display:block;padding:23px;border-top:1px solid var(--line)}body.reader-loans-it .plrt-table tbody :is(th,td){display:block;width:100%;max-width:100%;border:0;padding:0;background:none;font-size:17px}body.reader-loans-it .plrt-table tbody td{margin-top:20px}body.reader-loans-it .plrt-table tbody :is(th,td):before{content:attr(data-label) / '';display:block;font-size:12px;font-weight:650;color:var(--green);margin-bottom:7px}body.reader-loans-it [aria-labelledby="method-heading"] .plrt-table tbody tr{background:#f4faf6}}
+@container li-main (max-width:43em){body.reader-loans-it :is(.plrt-record-once__grid,.plrt-media-section,.plrt-plan-section__grid,.plrt-option-grid,.plrt-proof-grid,.plrt-boundary-grid,.plrt-role-grid){grid-template-columns:minmax(0,1fr)}body.reader-loans-it .plrt-record-once__handoff{flex-direction:column;align-items:start;gap:25px}body.reader-loans-it .plrt-record-once__handoff .iphone-handoff{flex:none}body.reader-loans-it .plrt-mini-record dl>div{grid-template-columns:minmax(0,1fr)}body.reader-loans-it .plrt-mini-record dd{text-align:start}body.reader-loans-it .plrt-product-visual{max-width:245px;margin-top:30px}}
+@media(max-width:760px){body.reader-loans-it .plrt-hero{grid-template-columns:minmax(0,1fr);padding-top:23px;padding-bottom:32px;gap:30px}body.reader-loans-it h1{font-size:34px;line-height:1.15;max-width:100%}body.reader-loans-it .plrt-hero .plrt-actions{margin-top:25px;gap:14px;align-items:start}body.reader-loans-it .plrt-hero .plrt-button{font-size:14px}body.reader-loans-it .plrt-hero__visual{width:190px}body.reader-loans-it .plrt-hero__visual .it-screen-caption{margin-inline:0}body.reader-loans-it .li-hero-notes .plrt-hero__answer{font-size:18px;line-height:1.7}body.reader-loans-it .plrt-section{padding-block:43px;font-size:17px}body.reader-loans-it .plrt-record-once{padding-inline:min(20px,var(--side));margin-inline:max(0px,calc(var(--side) - 20px))}body.reader-loans-it .plrt-record-once__connected{padding:21px}body.reader-loans-it .plrt-record-once__copy>p:not(.plrt-eyebrow){font-size:18px;line-height:1.65}body.reader-loans-it .plrt-routing{padding:23px}body.reader-loans-it .plrt-record-once__handoff{margin-top:0}}
+@container li-main (max-width:24em){body.reader-loans-it .plrt-hero .plrt-actions{flex-direction:column;align-items:start}}
+@media(max-width:350px){body.reader-loans-it h1{font-size:31px}body.reader-loans-it .plrt-eyebrow{font-size:11px}body.reader-loans-it .plrt-hero .plrt-button{padding-inline:16px}}
+@container li-main (max-width:14em){body.reader-loans-it :is(h1,h2,h3,summary){hyphens:auto;overflow-wrap:normal;text-wrap:wrap;-webkit-hyphenate-limit-before:3;-webkit-hyphenate-limit-after:3}}
+/* Received150 of the scheduled200, separate from the loan balance above. */
+body.reader-loans-it .li-installment{width:100%;max-width:100%;margin-top:20px}
+body.reader-loans-it .li-installment-track{position:relative;height:7px;border-radius:999px;overflow:hidden;background:#cde5d7}
+body.reader-loans-it .li-installment-track:before{content:"";display:block;width:75%;height:100%;background:#287258;border-radius:inherit;transform-origin:left;animation:li-payment .75s cubic-bezier(.2,.65,.25,1) both}
+body.reader-loans-it .li-installment-track.motion-paused:before{animation-play-state:paused}
+body.reader-loans-it .li-installment-legend{display:block;font:470 13px/1.5 DM,sans-serif;letter-spacing:0;color:var(--green);margin-top:8px}
+body.reader-loans-it .li-installment-legend:before{content:attr(data-value);white-space:nowrap}
+@keyframes li-payment{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@media(prefers-reduced-motion:reduce),print{body.reader-loans-it .li-installment-track:before{animation:none;transform:none}}
+@media(scripting:none){body.reader-loans-it .li-installment-track:before{animation:none;transform:none}}
+/* Enlarge naturally before allowing automatic hyphens in tight cards. */
+body.reader-loans-it :is(.plrt-card,.plrt-routing,.plrt-mini-record){container-type:inline-size}
+@container (width < 12em){body.reader-loans-it :is(h2,h3){hyphens:auto;overflow-wrap:anywhere;hyphenate-limit-chars:7 3 3}}
+body.reader-loans-it .plrt-table :is(th,td){hyphens:manual}
+@container li-table (width < 12em){body.reader-loans-it .plrt-table :is(th,td){hyphens:auto;overflow-wrap:anywhere}}
+/* The source introduction precedes actions on wide screens. Phones retain
+   immediate actions, the adjacent plan note, then the complete explanation. */
+body.reader-loans-it .plrt-hero__content>.plrt-hero__answer{font-size:20px;line-height:1.65;letter-spacing:0;margin:24px 0 0;max-width:37em;color:var(--sub)}
+body.reader-loans-it .plrt-hero .plrt-button[href="#loan-example"]{display:block;min-height:44px;padding:7px 0;border:0;background:transparent;color:var(--green);font-size:16px;line-height:1.5;text-align:start;text-decoration:underline;text-underline-offset:.22em;transform:none}
+body.reader-loans-it .plrt-hero .plrt-button[href="#loan-example"]:is(:hover,:active,:visited){background:transparent;color:var(--green);transform:none}
+body.reader-loans-it .li-example-ending{display:inline-block;white-space:nowrap}
+body.reader-loans-it .li-example-ending:after{content:'↓';display:inline-block;margin-inline-start:.4em}
+@media(max-width:760px){
+ body.reader-loans-it .plrt-hero__content{display:flex;flex-direction:column}
+ body.reader-loans-it .plrt-hero__content>.plrt-eyebrow{order:0}
+ body.reader-loans-it .plrt-hero__content>header{order:1}
+ body.reader-loans-it .plrt-hero__content>.plrt-actions{order:2}
+ body.reader-loans-it .plrt-hero__content>.plrt-support-line{order:3}
+ body.reader-loans-it .plrt-hero__content>.li-language{order:4}
+ body.reader-loans-it .plrt-hero__content>.plrt-hero__answer{order:5;font-size:18px;line-height:1.7;margin-top:24px}
+}
+/* The payment card spans the introduction and its local iPhone actions.
+   Enlarged text returns to the source reading order before either column is tight. */
+@media(min-width:1150px){
+ @container li-main (min-width:50em){
+  body.reader-loans-it .plrt-record-once__grid{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:min-content 1fr;gap:30px 6%}
+  body.reader-loans-it .plrt-record-once__copy{grid-column:1;grid-row:1}
+  body.reader-loans-it .plrt-record-once__connected{grid-column:2;grid-row:1 / span 2}
+  body.reader-loans-it .plrt-record-once__handoff{grid-column:1;grid-row:2;flex-wrap:wrap;gap:24px;align-self:start;margin-top:0}
+  body.reader-loans-it .plrt-record-once__handoff .iphone-handoff{flex:0 1 100%}
+ }
+}
+/* Native tablet rules place the payment on row two; give that sequence one
+   complete column instead of leaving a second, unused track. */
+@media(max-width:960px){
+ body.reader-loans-it .plrt-record-once__grid{grid-template-columns:minmax(0,1fr)}
+}
