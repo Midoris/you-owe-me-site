@@ -1,0 +1,157 @@
+/* Spanish reminder guide: original examples are alternatives, not an escalation sequence.
+   The reviewed shared locale shell and functional controller are reused unchanged. */
+body.reader-page.repayment-es-page #main{background:#fff}
+.repayment-es-page .post.featured{padding:0;margin:0;border:0}
+.repayment-es-page .repayment-es-breadcrumb{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin:22px var(--side) 0;font-size:13px;line-height:1.7;color:var(--sub)}
+.repayment-es-page .repayment-es-breadcrumb a{text-decoration:none}
+.repayment-es-page .repayment-es-hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);align-items:center;gap:8%;padding:56px var(--side) 74px;background:radial-gradient(ellipse at 83% 70%,#d7f2e3,transparent 59%),linear-gradient(#fff,#f1fbf6);border-radius:0 0 50px 50px;overflow:hidden}
+.repayment-es-page .repayment-es-eyebrow{font:750 12px/1.6 var(--display);letter-spacing:.07em;color:var(--green);margin:0 0 20px}
+.repayment-es-page h1{font:760 clamp(40px,4.25vw,62px)/1.09 var(--display);letter-spacing:-.052em;text-wrap:balance;max-width:760px;margin:0 0 28px}
+.repayment-es-page h1>span{color:var(--green)}
+.repayment-es-page .repayment-es-hero-copy>p:not(.repayment-es-eyebrow){font-size:20px;line-height:1.65;color:var(--sub);margin-top:20px;max-width:680px}
+.repayment-es-page .repayment-es-actions{display:flex;align-items:center;flex-wrap:wrap;gap:15px 24px;margin-top:28px}
+.repayment-es-page .repayment-es-primary{display:inline-flex;align-items:center;justify-content:center;padding:14px 23px;min-height:48px;border-radius:30px;background:var(--hot);color:#fff;text-decoration:none;font-size:16px;line-height:1.5}
+.repayment-es-page .repayment-es-primary:hover{background:#1b5945}
+.repayment-es-page .repayment-es-secondary{display:inline-flex;align-items:center;min-height:44px;font-size:16px;line-height:1.5;text-decoration:none}
+.repayment-es-page .repayment-es-hero-copy>.repayment-es-app-jump{font-size:15px!important;margin-top:25px!important}
+.repayment-es-page .repayment-es-visual{position:relative;isolation:isolate;border:1px solid #dcecdf;border-radius:30px 30px 7px 30px;background:#fffffff2;padding:34px 32px;box-shadow:0 22px 46px #1b503612;transform:rotate(1.5deg)}
+.repayment-es-page .repayment-es-visual:before{content:"";position:absolute;inset:-20px 18px 18px -18px;border:1px solid #fff;border-radius:34px;background:#ffffff24;z-index:-1;pointer-events:none;transform:rotate(-4deg)}
+.repayment-es-page .repayment-es-visual h2{font:750 14px/1.5 var(--display);color:var(--green);letter-spacing:0;margin:0 0 24px}
+.repayment-es-page .repayment-es-visual blockquote{font:550 clamp(22px,2vw,28px)/1.5 DM,system-ui,sans-serif;letter-spacing:-.025em;color:var(--hot);margin:0;padding:0;border:0}
+.repayment-es-page .repayment-es-visual .repayment-es-note{font-size:14px;line-height:1.6;color:var(--sub);border-top:1px solid var(--line);padding-top:20px;margin-top:26px}
+.repayment-es-page .reminder-es-question{background:#e0f3e8;box-decoration-break:clone;-webkit-box-decoration-break:clone;border-radius:3px}
+.repayment-es-page .reminder-es-reading{grid-template-columns:minmax(0,780px) minmax(210px,290px);gap:7%;padding-block:65px 60px}
+.repayment-es-page .repayment-es-contents{max-height:calc(100svh - 80px);overflow:auto;padding-bottom:12px}
+.repayment-es-page .repayment-es-contents>strong{display:block;font:760 17px/1.4 var(--display);color:var(--ink);margin-bottom:18px}
+.repayment-es-page .repayment-es-contents ul{list-style:none;padding:0;margin:0}
+.repayment-es-page .repayment-es-contents li{margin:0}
+.repayment-es-page .repayment-es-contents a{min-height:44px;display:flex;align-items:center}
+.repayment-es-page .repayment-es-section{margin:0 0 65px;scroll-margin-block-start:32px}
+.repayment-es-page .repayment-es-section>h2{font:750 clamp(30px,2.8vw,40px)/1.2 var(--display);letter-spacing:-.04em;text-wrap:pretty;margin:0 0 25px;color:var(--ink)}
+.repayment-es-page .repayment-es-section>p{font-size:18px;line-height:1.8;margin:20px 0;color:var(--sub)}
+.repayment-es-page .repayment-es-situations{border-block:1px solid var(--line);padding:21px 0;margin:30px 0}
+.repayment-es-page .repayment-es-situations>summary{font:730 18px/1.4 var(--display);min-height:44px;letter-spacing:-.02em}
+.repayment-es-page .repayment-es-situations ul{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 26px;padding:0;margin:18px 0 0}
+.repayment-es-page .repayment-es-situations li{margin:0}
+.repayment-es-page .repayment-es-situations a{display:block;min-height:44px;line-height:1.6;padding:12px 0;font-size:16px;border-bottom:1px solid var(--line)}
+.repayment-es-page .repayment-es-message-grid{display:grid;grid-template-columns:1fr;gap:32px;margin-top:30px}
+.repayment-es-page .repayment-es-card{min-width:0}
+.repayment-es-page .repayment-es-message-grid>.repayment-es-card{background:#fff;border:1px solid #dfeee5;border-radius:28px;padding:29px;scroll-margin-block-start:34px}
+.repayment-es-page .repayment-es-card h3{font:745 25px/1.35 var(--display);letter-spacing:-.035em;color:var(--ink);margin:0 0 18px;text-wrap:pretty}
+.repayment-es-page .repayment-es-number{display:block;font-size:14px;font-weight:800;line-height:1.4;color:var(--green);letter-spacing:.06em;margin-bottom:15px}
+.repayment-es-page .repayment-es-card p{font-size:16px;line-height:1.75;color:var(--sub);margin:18px 0}
+.repayment-es-page .repayment-es-guidance{padding-bottom:20px;border-bottom:1px solid var(--line)}
+.repayment-es-page .repayment-es-message-grid blockquote{margin:22px 0;padding:23px 25px;border:0;border-radius:22px 22px 22px 7px;background:#eaf7f0;font-size:21px;line-height:1.75;color:var(--hot)}
+.repayment-es-page .reminder-es-copy-action{display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:"button" "feedback";gap:12px 20px;margin-top:25px}
+.repayment-es-page .copy-button{grid-area:button;justify-self:start;min-inline-size:min(100%,12em);max-width:100%;min-height:3.3em;padding:10px 20px;background:var(--hot);color:white;border-radius:30px;font-size:16px;line-height:1.35;text-wrap:balance}
+.repayment-es-page .copy-button:hover{background:#1b5945}
+body.reader-page.article.repayment-es-page p.repayment-es-copy-status{grid-area:feedback;margin:0;font-size:15px;line-height:1.6;color:var(--green);align-self:start}
+.repayment-es-page .reminder-es-feedback-measure{display:grid;grid-area:feedback;visibility:hidden;pointer-events:none;font-size:15px;line-height:1.6;align-self:start}
+.repayment-es-page .reminder-es-feedback-measure>span{grid-area:1/1}
+.repayment-es-page .reminder-es-feedback-measure>span:before{content:attr(data-reserve)}
+.repayment-es-page .reminder-es-copy-action:has(>button[hidden]){display:none}
+.repayment-es-page .repayment-es-copy-hint{font-size:15px!important;color:var(--sub)}
+.repayment-es-page :is(.repayment-es-check-grid,.repayment-es-feature-grid){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 36px;margin-top:28px}
+.repayment-es-page :is(.repayment-es-check-grid,.repayment-es-feature-grid)>.repayment-es-card{padding:27px 0;border-top:1px solid var(--line)}
+.repayment-es-page .repayment-es-table-hint{font-size:14px!important;color:var(--green)!important;margin-top:25px!important}
+.repayment-es-page .repayment-es-table-wrap{position:relative;overflow:auto;border:1px solid var(--line);border-radius:20px;margin:20px 0 30px;isolation:isolate;scrollbar-width:thin}
+body.reader-page.article.repayment-es-page .copy table{border-collapse:separate;border-spacing:0;width:100%;min-width:550px;font-size:16px;line-height:1.65;color:var(--ink);text-align:start}
+.repayment-es-page .repayment-es-table-wrap caption{position:sticky;left:0;max-width:100%;font:730 17px/1.5 var(--display);text-align:start;padding:22px 20px;color:var(--ink);background:white}
+.repayment-es-page .repayment-es-table-wrap :is(th,td){padding:18px 16px;border:0;border-bottom:1px solid var(--line);vertical-align:top}
+.repayment-es-page .repayment-es-table-wrap th{font-weight:750;background:#e8f5ed}
+.repayment-es-page .repayment-es-table-wrap tr:last-child td{border-bottom:0}
+.repayment-es-page .repayment-es-callout{padding:26px 28px;border-inline-start:3px solid #a9d8bf;background:#f1f9f5;margin:30px 0;border-radius:0 24px 24px 0}
+.repayment-es-page .repayment-es-callout p{margin-bottom:0}
+.repayment-es-page .repayment-es-money{white-space:nowrap}
+.repayment-es-page .repayment-es-handoff{padding:30px;background:#eff8f3;border-radius:28px;margin-top:30px}
+.repayment-es-page .repayment-es-store{display:inline-block;max-width:100%;margin-top:16px}
+.repayment-es-page .repayment-es-store img{width:154px;height:auto}
+.repayment-es-page .iphone-handoff{border:1px solid var(--line);border-radius:24px;background:white;box-shadow:none;padding:22px;margin-top:25px;font-family:DM,system-ui,sans-serif}
+.repayment-es-page .iphone-handoff__visible-layout{display:flex;align-items:center;gap:20px}
+.repayment-es-page .iphone-handoff__visible-copy{flex:1}
+.repayment-es-page .iphone-handoff__instruction{font-size:16px;line-height:1.6;color:var(--ink)}
+.repayment-es-page .iphone-handoff__fallback{font-size:14px;line-height:1.6}
+.repayment-es-page .iphone-handoff__qr{width:200px;height:200px;flex:none}
+.repayment-es-page .repayment-es-record{background:#f1f9f5;border:1px solid var(--line);padding:29px;border-radius:26px;margin:30px 0}
+.repayment-es-page .repayment-es-record pre{white-space:pre-wrap;overflow-wrap:anywhere;font:500 17px/1.8 DM,system-ui,sans-serif;color:var(--hot);margin:0}
+.repayment-es-page .repayment-es-faq details{padding:23px 0;border-bottom:1px solid var(--line)}
+.repayment-es-page .repayment-es-faq summary{font:740 22px/1.4 var(--display);letter-spacing:-.025em;min-height:44px}
+.repayment-es-page .repayment-es-faq p{font-size:17px;line-height:1.8;color:var(--sub);margin-top:23px}
+.repayment-es-page .repayment-es-related{text-decoration:none}
+.repayment-es-page .repayment-es-related h3{color:var(--green)}
+.repayment-es-page .repayment-es-related-cta{display:block;min-height:44px;padding-block:10px;font-size:16px;line-height:1.6;color:var(--green)}
+.repayment-es-page .repayment-es-byline{font-size:14px;line-height:1.7;color:var(--sub);border-top:1px solid var(--line);padding-top:26px;margin-top:45px}
+.repayment-es-page .repayment-es-byline time{white-space:normal}
+@media(prefers-reduced-motion:no-preference){.reader-ready.repayment-es-page .reminder-es-question{animation:reminder-es-question 520ms 1 both}.reader-ready.repayment-es-page .reminder-es-question.motion-paused{animation-play-state:paused}}
+@keyframes reminder-es-question{from{background-color:transparent}to{background-color:#e0f3e8}}
+@container(min-width:34em){.repayment-es-page .reminder-es-copy-action{grid-template-columns:max-content minmax(0,1fr);grid-template-areas:"button feedback";align-items:center}.repayment-es-page .reminder-es-copy-action .repayment-es-copy-status,.repayment-es-page .reminder-es-feedback-measure{align-self:center}}
+@media(max-width:1100px){.repayment-es-page .repayment-es-hero{gap:5%}.repayment-es-page .reminder-es-reading{grid-template-columns:1fr;gap:35px}.repayment-es-page .support{grid-row:1}.repayment-es-page .repayment-es-contents{position:static;max-height:none;border-bottom:1px solid var(--line);padding-bottom:24px}.repayment-es-page .repayment-es-contents ul{display:flex;flex-wrap:wrap;gap:0 20px}.repayment-es-page .repayment-es-contents a{border:0;padding:10px 0}}
+@media(max-width:760px){
+ .repayment-es-page .repayment-es-hero{grid-template-columns:1fr;gap:40px;padding-top:38px;padding-bottom:40px;border-radius:0 0 32px 32px}
+ .repayment-es-page h1{font-size:clamp(34px,9.5vw,48px);line-height:1.1;margin-bottom:23px}
+ .repayment-es-page .repayment-es-hero-copy>p:not(.repayment-es-eyebrow){font-size:18px;line-height:1.65}
+ .repayment-es-page .repayment-es-hero-copy>.repayment-es-app-jump{font-size:15px!important}
+ .repayment-es-page .repayment-es-actions{gap:13px 22px;margin-top:24px}
+ .repayment-es-page .repayment-es-visual{padding:28px 25px;margin:0 0 4px;transform:rotate(.6deg)}
+ .repayment-es-page .repayment-es-visual blockquote{font-size:22px;line-height:1.6}
+ .repayment-es-page .reminder-es-reading{padding-block:38px 45px}
+ .repayment-es-page .repayment-es-section{margin-bottom:45px}
+ .repayment-es-page .repayment-es-section>h2{font-size:30px}
+ .repayment-es-page .repayment-es-section>p{font-size:17px}
+ .repayment-es-page .repayment-es-message-grid>.repayment-es-card{padding:25px}
+ .repayment-es-page .repayment-es-card h3{font-size:23px}
+ .repayment-es-page .repayment-es-message-grid blockquote{font-size:20px;line-height:1.75}
+ .repayment-es-page :is(.repayment-es-check-grid,.repayment-es-feature-grid){grid-template-columns:1fr}
+ .repayment-es-page .repayment-es-situations ul{grid-template-columns:1fr}
+ body.reader-page.article.repayment-es-page .copy table{min-width:415px;table-layout:fixed}
+ .repayment-es-page .repayment-es-table-wrap caption{width:calc(100vw - 2*var(--side) - 2px);max-width:calc(100vw - 2*var(--side) - 2px);font-size:16px;padding:20px 15px}
+ .repayment-es-page .repayment-es-table-wrap :is(th,td){padding:15px 12px;overflow-wrap:normal}
+ .repayment-es-page .repayment-es-table-wrap :is(th,td):first-child{position:sticky;left:0;width:120px;background:#f4faf6;border-inline-end:1px solid var(--line);z-index:1}
+ .repayment-es-page .repayment-es-table-wrap th:first-child{background:#e8f5ed;z-index:2}
+ .repayment-es-page .repayment-es-table-wrap :is(th,td):nth-child(2){width:140px}
+ .repayment-es-page .repayment-es-table-wrap :is(th,td):nth-child(3){width:155px}
+ .repayment-es-page .repayment-es-handoff{padding:25px}
+ .repayment-es-page .iphone-handoff__visible-layout{flex-wrap:wrap}
+ .repayment-es-page .iphone-handoff__visible-copy{flex-basis:150px}
+ .repayment-es-page .repayment-es-record{padding:25px}
+}
+
+.repayment-es-page .template-card{container-type:inline-size}
+@media(max-width:760px){.repayment-es-page .repayment-es-message-grid blockquote{padding:22px 20px}}
+
+html:has(.repayment-es-page .bmes-feedback-visible){scroll-behavior:auto}
+.repayment-es-page .repayment-es-copy-status{scroll-margin-block:18px}
+.repayment-es-page .reminder-es-word{display:inline-block;max-inline-size:100%;overflow-wrap:normal;white-space:normal}
+.repayment-es-page #saldo{container-type:inline-size}
+/* Four original situations, each with its three original fields. Keep real
+   column headers available to assistive technology when the visual rows stack. */
+@container(max-width:600px){
+ .repayment-es-page #saldo .repayment-es-table-hint{display:none}
+ .repayment-es-page #saldo .repayment-es-table-wrap{overflow:visible;border:0;border-radius:0}
+ body.reader-page.article.repayment-es-page #saldo .repayment-es-table-wrap table{display:block;min-width:0;width:100%;table-layout:auto}
+ .repayment-es-page #saldo .repayment-es-table-wrap caption{display:block;position:static;width:100%;max-width:100%;padding:0 0 24px;font-size:17px;line-height:1.6}
+ .repayment-es-page #saldo .repayment-es-table-wrap thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+ .repayment-es-page #saldo .repayment-es-table-wrap thead tr{display:flex;width:max-content;max-width:none}
+ .repayment-es-page #saldo .repayment-es-table-wrap thead th{position:static;flex:none;width:auto;max-width:none;white-space:nowrap;border:0}
+ .repayment-es-page #saldo .repayment-es-table-wrap tbody{display:block}
+ .repayment-es-page #saldo .repayment-es-table-wrap tbody tr{display:block;margin:0 0 18px;padding:8px 22px;border:1px solid var(--line);border-radius:24px;background:#f5fbf7}
+ .repayment-es-page #saldo .repayment-es-table-wrap tbody td{display:grid;position:static;width:auto;max-width:100%;gap:7px;padding:18px 0;border:0;border-bottom:1px solid var(--line);background:transparent;font-size:17px;line-height:1.7;overflow-wrap:normal}
+ .repayment-es-page #saldo .repayment-es-table-wrap tbody td:last-child{border:0;color:var(--green);font-weight:750}
+ .repayment-es-page #saldo .repayment-es-table-wrap tbody td:before{content:attr(data-label) / "";font:700 .88em/1.5 var(--display);color:var(--sub)}
+}
+body.reader-page.article.repayment-es-page .copy .copy-button{min-height:3.3em;font-size:16px}
+body.reader-page.article.repayment-es-page .copy .copy-button:hover{background:#1b5945}
+
+/* Every supported layout fits: stacked fields on narrow containers, a full
+   table above600px. Keep the original scroll hint in source, not a false cue. */
+.repayment-es-page .repayment-es-table-hint{display:none}
+
+/* Preserve exactly the replaced official badge space, inside the QR card.
+   Natural Spanish SVG:119.66407×40; displayed154px, with16px top margin. */
+.repayment-es-page .repayment-es-handoff:has(>.iphone-handoff:not([hidden])){--reminder-es-badge-space:calc(154px * 40 / 119.66407 + 16px);display:flex;flex-direction:column}
+.repayment-es-page .repayment-es-handoff:has(>.iphone-handoff:not([hidden]))>.repayment-es-store:not([hidden]){display:block;inline-size:154px;max-inline-size:100%;margin-block:16px 0;flex:none}
+.repayment-es-page .repayment-es-handoff:has(>.iphone-handoff:not([hidden]))>.iphone-handoff .iphone-handoff__visible-layout{min-block-size:200px}
+.repayment-es-page .repayment-es-handoff:has(>.repayment-es-store[hidden])>.iphone-handoff:not([hidden]){padding-block:calc(16px + var(--reminder-es-badge-space) / 2)}
+
+/* Explicit Spanish syllables are used only when an enlarged heading cannot fit. */
+.repayment-es-page .copy .reminder-es-break{display:inline-block;max-inline-size:100%;overflow-wrap:normal;white-space:normal}
