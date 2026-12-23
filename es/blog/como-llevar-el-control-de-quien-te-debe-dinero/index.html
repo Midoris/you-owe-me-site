@@ -214,36 +214,35 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="stylesheet" href="/assets/css/fontawesome-all.min.css" />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Merriweather:300,700,300italic,700italic%7CSource+Sans+Pro:900&amp;display=swap" />
-    <link rel="stylesheet" href="/assets/css/main.css" />
     <noscript><link rel="stylesheet" href="/assets/css/noscript.css" /></noscript>
-    <link rel="stylesheet" href="/styles/blog.css" />
-    <link rel="stylesheet" href="/styles/site-nav.css?v=ar20261020" />
-    <link rel="stylesheet" href="/styles/site-locale.css?v=review20261020" />
-    <link rel="stylesheet" href="/styles/tools.css" />
-    <link rel="stylesheet" href="/styles/running-balance-answer.css" />
-    <link rel="stylesheet" href="/styles/repayment-reminder-text-examples.css" />
-    <link rel="stylesheet" href="/styles/best-next-step.css" />
-    <link rel="stylesheet" href="/styles/money-owed-record-answer.css?v=20260920" />
+    <link rel="preload" href="/assets/home/manrope.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/assets/home/dm-sans.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/scripts/reader-locale-guides.js" as="script" />
+    <link rel="stylesheet" href="/styles/reader.css" />
+    <link rel="stylesheet" href="/styles/reader-articles.css" />
+    <link rel="stylesheet" href="/styles/reader-locales.css" />
+    <link rel="stylesheet" href="/styles/reader-locale-start.css" />
     <link rel="stylesheet" href="/styles/app-language-support.css" />
-      <link rel="stylesheet" href="/styles/loan-import-entry.css?v=20260925-mobile-layout-1" />
+    <link rel="stylesheet" href="/styles/loan-import-entry.css?v=20260925-mobile-layout-1" />
+    <link rel="stylesheet" href="/styles/reader-owed-record-es.css" />
+    <noscript><style>.reader-owed-record-es .or-copy-action{display:none}</style></noscript>
   </head>
 
-  <body class="is-preload blog-page running-balance-answer-page money-owed-record-page site-nav-page">
+  <body class="reader-page article locale-page reader-owed-record-es is-preload blog-page running-balance-answer-page money-owed-record-page site-nav-page">
     <div id="wrapper" class="fade-in">
       <header id="header">
         <a href="/es/" class="logo">You Owe Me</a>
       </header>
 
-      <nav id="nav">
-        <ul class="links">
-          <li><a href="/es/">You Owe Me</a></li><li><a href="/solutions/">Soluciones (en inglés)</a></li><li><a href="/features/">Funciones (en inglés)</a></li><li><a href="/reviews/">Opiniones (en inglés)</a></li><li><a href="/tools/">Herramientas (en inglés)</a></li><li><a href="/compare/">Comparar (en inglés)</a></li><li class="active"><a href="/blog/">Blog (en inglés)</a></li>
+      <div class="read-progress" aria-hidden="true"></div>
+      <nav id="nav"><div class="identity"><a href="/es/"><img src="/images/shared/brand/icon_3_0.png" alt="" width="36" height="36">You Owe Me</a></div>
+        <ul class="links" id="navigation">
+          <li><a href="/solutions/">Soluciones (en inglés)</a></li><li><a href="/features/">Funciones (en inglés)</a></li><li><a href="/reviews/">Opiniones (en inglés)</a></li><li><a href="/tools/">Herramientas (en inglés)</a></li><li><a href="/compare/">Comparar (en inglés)</a></li><li class="active"><a href="/blog/">Blog (en inglés)</a></li>
         </ul>
-      </nav>
+      <div class="navend"><button class="menu" type="button" aria-expanded="false" aria-controls="navigation" aria-label="Abrir menú" aria-labelledby="toggle-label"><span class="sr-only" id="toggle-label"><span class="menu">Abrir menú</span><span class="close">Cerrar</span></span><svg class="sym menu" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg><svg class="sym close" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M5 19 19 5"/></svg></button></div></nav>
 
-      <div id="main">
-        <article class="post featured">
+      <main id="main" role="main">
+        <article class="post featured" data-reader-locale-status data-reader-article-feedback>
           <!-- spanish-section:start -->
           <nav class="site-spanish-section" aria-label="Páginas en español"><a href="/es/">You Owe Me: controla préstamos, gastos y pagos</a>
               <a href="/es/soluciones/app-para-registrar-dinero-adeudado/">App para registrar el dinero que te deben</a>
@@ -254,7 +253,8 @@
               <a href="/es/herramientas/calculadora-de-gastos-compartidos/">Calculadora de gastos compartidos</a>
               <a href="/es/herramientas/plantilla-gastos-piso-compartido/">Plantilla de gastos del piso compartido</a></nav>
           <!-- spanish-section:end -->
-          <nav class="lt-breadcrumb" aria-label="Ruta de navegación">
+          <script src="/scripts/reader-locale-guides.js"></script>
+          <div class="banner or-banner"><div class="bound">          <nav class="lt-breadcrumb" aria-label="Ruta de navegación">
             <a href="/es/">Inicio</a>
             <span aria-hidden="true">/</span>
             <a href="/blog/">Blog (en inglés)</a>
@@ -262,33 +262,34 @@
             <span aria-current="page">Cómo llevar el control de quién te debe dinero</span>
           </nav>
 
-          <section class="lt-toolsHero rb-answer-hero mow-hero">
+          <section class="lt-toolsHero rb-answer-hero mow-hero or-hero">
             <div class="lt-toolsHeroCopy">
               <p class="lt-eyebrow">Dinero pendiente</p>
               <header class="major">
-                <h1>Cómo llevar el control de quién te debe dinero</h1>
+                <h1>Cómo llevar el control de <em>quién te debe dinero</em></h1>
               </header>
-              <p class="lt-heroBody">
-                Para llevar el control de quién te debe dinero, anota la persona, el importe, el motivo, la fecha, el estado del pago, lo que ya se ha devuelto y lo que queda pendiente. Para un importe pequeño puede bastar una nota. Si hay devoluciones, pagos parciales, gastos repetidos o recordatorios, usa un saldo acumulado para tener claro el importe actual.
-              </p>
-              <p class="lt-heroSupport">
-                Usa esta guía si no tienes claro qué registrar, cómo gestionar los pagos parciales o qué método sencillo de seguimiento te basta.
-              </p>
-              <div class="rb-answer-chipRow" aria-label="Qué ayuda a registrar esta guía">
-                <span>Quién debe a quién</span>
-                <span>Importe original</span>
-                <span>Pagos parciales</span>
-                <span>Saldo pendiente</span>
-                <span>El siguiente paso, con calma</span>
-              </div>
+              <p class="lt-heroBody">Para llevar el control de quién te debe dinero, anota la persona, el importe, el motivo, la fecha, el estado del pago, lo que ya se ha devuelto y lo que queda pendiente.</p>
+
+
               <div class="lt-ctaRow">
                 <a href="#simple-record" class="lt-primaryCta" data-track-location="money_owed_record_hero_record">Copiar un registro sencillo</a>
                 <a href="/compare/best-way-to-track-ious-between-people/" class="lt-textCta" data-track-location="money_owed_record_hero_compare">Comparar métodos de registro (en inglés)</a>
               </div>
             </div>
-            <div class="site-locale-example"><p class="site-locale-example__label">Ejemplo ilustrativo</p><strong>El saldo que importa ahora</strong><ul><li>Alex · Importe original: 80 USD</li><li>30 USD devueltos</li><li>50 USD pendientes</li></ul><p class="site-locale-example__note">No es una captura de la app.</p></div>
+            <div class="site-locale-example or-record-scene"><img class="or-ticket" src="/assets/home/objects/ticket.webp" alt="" width="112" height="112" /><p class="or-example-date">10 jun. · Cena y entradas</p><p class="site-locale-example__label">Ejemplo ilustrativo</p><strong>El saldo que importa ahora</strong><ul><li><span>Alex · Importe original:</span> <b>80 USD</b></li><li><b>30 USD</b> <span>devueltos</span></li><li class="or-balance motion-paused" data-motion><b>50 USD</b> <span>pendientes</span></li></ul><p class="site-locale-example__note">No es una captura de la app.</p></div>
           </section>
 
+          </div></div>
+          <div class="bound reading or-reading"><div class="copy">
+            <div class="or-intro"><p>Para un importe pequeño puede bastar una nota. Si hay devoluciones, pagos parciales, gastos repetidos o recordatorios, usa un saldo acumulado para tener claro el importe actual.</p>              <p class="lt-heroSupport">
+                Usa esta guía si no tienes claro qué registrar, cómo gestionar los pagos parciales o qué método sencillo de seguimiento te basta.
+              </p><div class="or-glance">              <div class="rb-answer-chipRow" aria-label="Qué ayuda a registrar esta guía">
+                <span>Quién debe a quién</span>
+                <span>Importe original</span>
+                <span>Pagos parciales</span>
+                <span>Saldo pendiente</span>
+                <span>El siguiente paso, con calma</span>
+              </div></div></div>
           <section class="lt-toolsSection rb-answer-card rb-answer-card--short" aria-labelledby="direct-answer-title">
             <p class="lt-sectionEyebrow">Respuesta directa</p>
             <h2 id="direct-answer-title">Empieza por el importe actual, además del original</h2>
@@ -300,12 +301,12 @@
 
           <section class="lt-toolsSection rb-answer-section" id="simple-record" aria-labelledby="simple-record-title">
             <h2 id="simple-record-title">El registro sencillo que necesitas</h2>
-            <p>Un registro útil del dinero que te deben debe responder a estas preguntas: ¿Quién debe a quién? ¿Para qué era el dinero? ¿Cuándo ocurrió? ¿Cuál era el importe original? ¿Se ha devuelto algo? ¿Cuánto queda pendiente ahora? ¿Cuál es el siguiente paso para hablarlo con calma?</p>
-            <p>La cifra más importante no siempre es el importe original. Es lo que queda pendiente ahora.</p>
             <div data-copy-page="money_owed_record">
               <article class="mow-message-card template-card" data-template-id="money-owed-blank-record" data-tone="clear" data-category="record">
                 <h3>Copia este registro del dinero que te deben</h3>
                 <p>Pégalo en Notas o en un documento. Usa un registro por persona y moneda. Añade cada pago real en una línea nueva.</p>
+
+                <div class="or-copy-action"><span class="or-button-reserve" data-reader-button-label="Copiar registro"><button type="button" class="copy-button" data-copy-template="money-owed-blank-record" aria-label="Copiar el registro vacío del dinero adeudado">Copiar registro</button></span><div class="or-feedback-slot" data-reader-status-slot data-reader-status-success="Copiado: Copia este registro del dinero que te deben."><p class="repayment-copy-status mow-copy-status" aria-live="polite" data-copy-status></p></div></div>
                 <p class="template-card__message" data-template="Quién debe a quién: [nombre] debe a [nombre]&#10;Moneda: [moneda]&#10;Importe original: [importe]&#10;Motivo y fecha: [motivo], [fecha]&#10;Pagos: [fecha] - [importe realmente pagado]&#10;Total devuelto: [importe]&#10;Pendiente: [importe original menos total devuelto]&#10;Estado: [pendiente / pagado en parte / pagado / por comprobar]&#10;Próximo pago o conversación: [fecha o sin acordar]">Quién debe a quién: [nombre] debe a [nombre]
 Moneda: [moneda]
 Importe original: [importe]
@@ -315,10 +316,10 @@ Total devuelto: [importe]
 Pendiente: [importe original menos total devuelto]
 Estado: [pendiente / pagado en parte / pagado / por comprobar]
 Próximo pago o conversación: [fecha o sin acordar]</p>
-                <button type="button" class="copy-button" data-copy-template="money-owed-blank-record" aria-label="Copiar el registro vacío del dinero adeudado">Copiar registro</button>
               </article>
             </div>
-            <p class="repayment-copy-status mow-copy-status" aria-live="polite" data-copy-status></p>
+            <p>Un registro útil del dinero que te deben debe responder a estas preguntas: ¿Quién debe a quién? ¿Para qué era el dinero? ¿Cuándo ocurrió? ¿Cuál era el importe original? ¿Se ha devuelto algo? ¿Cuánto queda pendiente ahora? ¿Cuál es el siguiente paso para hablarlo con calma?</p>
+            <p>La cifra más importante no siempre es el importe original. Es lo que queda pendiente ahora.</p>
             <p>Para un préstamo con calendario de pagos, usa la <a href="/blog/how-to-track-a-personal-loan-between-friends-or-family/#personal-loan-record">plantilla de registro de préstamo personal y plan de pagos (en inglés)</a>. Si solo necesitas calcular cuánto queda, usa la <a href="/tools/partial-repayment-calculator/">Calculadora de pagos parciales (en inglés)</a>.</p>
             <div class="mow-checklist-card" aria-labelledby="minimum-record-checklist-title">
               <h3 id="minimum-record-checklist-title">Datos mínimos del registro</h3>
@@ -353,68 +354,68 @@ Próximo pago o conversación: [fecha o sin acordar]</p>
                 </div>
               </div>
             </section>
-            
+
           </div>
           <!-- loan-import-offer:end -->
 
           <section class="lt-toolsSection rb-answer-section" aria-labelledby="example-ledger-title">
             <h2 id="example-ledger-title">Ejemplo de registro del dinero adeudado</h2>
             <p>Este ejemplo sencillo muestra cómo un registro claro puede evitar confusiones más adelante.</p>
-            <div class="rb-tableWrap" role="region" aria-label="Ejemplo de registro del dinero adeudado" tabindex="0">
-              <table class="rb-answer-table mow-ledger-table">
+            <div class="rb-tableWrap or-table" role="region" aria-label="Ejemplo de registro del dinero adeudado" tabindex="0">
+              <table role="table" class="rb-answer-table mow-ledger-table">
                 <caption>Ejemplo de registro del dinero adeudado, los pagos y el saldo pendiente · Importes en USD</caption>
-                <thead>
-                  <tr>
-                    <th scope="col">Fecha</th>
-                    <th scope="col">Persona</th>
-                    <th scope="col">Motivo</th>
-                    <th scope="col">Importe original</th>
-                    <th scope="col">Devuelto</th>
-                    <th scope="col">Pendiente</th>
-                    <th scope="col">Estado</th>
-                    <th scope="col">Siguiente paso</th>
+                <thead role="rowgroup">
+                  <tr role="row">
+                    <th role="columnheader" scope="col">Fecha</th>
+                    <th role="columnheader" scope="col">Persona</th>
+                    <th role="columnheader" scope="col">Motivo</th>
+                    <th role="columnheader" scope="col">Importe original</th>
+                    <th role="columnheader" scope="col">Devuelto</th>
+                    <th role="columnheader" scope="col">Pendiente</th>
+                    <th role="columnheader" scope="col">Estado</th>
+                    <th role="columnheader" scope="col">Siguiente paso</th>
                   </tr>
                 </thead>
-                <tbody>
-                  <tr>
-                    <th scope="row">10 jun.</th>
-                    <td>Alex</td>
-                    <td>Cena y entradas</td>
-                    <td>80 USD</td>
-                    <td>30 USD</td>
-                    <td>50 USD</td>
-                    <td><span class="mow-status mow-status--partial">Pagado en parte</span></td>
-                    <td>Volver a hablar el viernes</td>
+                <tbody role="rowgroup">
+                  <tr role="row">
+                    <th role="rowheader" scope="row" data-label="Fecha">10 jun.</th>
+                    <td role="cell" data-label="Persona">Alex</td>
+                    <td role="cell" data-label="Motivo">Cena y entradas</td>
+                    <td role="cell" data-label="Importe original">80 USD</td>
+                    <td role="cell" data-label="Devuelto">30 USD</td>
+                    <td role="cell" data-label="Pendiente">50 USD</td>
+                    <td role="cell" data-label="Estado"><span class="mow-status mow-status--partial">Pagado en parte</span></td>
+                    <td role="cell" data-label="Siguiente paso">Volver a hablar el viernes</td>
                   </tr>
-                  <tr>
-                    <th scope="row">12 jun.</th>
-                    <td>Maya</td>
-                    <td>Parte del taxi</td>
-                    <td>18 USD</td>
-                    <td>18 USD</td>
-                    <td>0 USD</td>
-                    <td><span class="mow-status mow-status--paid">Pagado</span></td>
-                    <td>Nada pendiente</td>
+                  <tr role="row">
+                    <th role="rowheader" scope="row" data-label="Fecha">12 jun.</th>
+                    <td role="cell" data-label="Persona">Maya</td>
+                    <td role="cell" data-label="Motivo">Parte del taxi</td>
+                    <td role="cell" data-label="Importe original">18 USD</td>
+                    <td role="cell" data-label="Devuelto">18 USD</td>
+                    <td role="cell" data-label="Pendiente">0 USD</td>
+                    <td role="cell" data-label="Estado"><span class="mow-status mow-status--paid">Pagado</span></td>
+                    <td role="cell" data-label="Siguiente paso">Nada pendiente</td>
                   </tr>
-                  <tr>
-                    <th scope="row">15 jun.</th>
-                    <td>Chris</td>
-                    <td>Alimentos</td>
-                    <td>42 USD</td>
-                    <td>0 USD</td>
-                    <td>42 USD</td>
-                    <td><span class="mow-status mow-status--open">Pendiente</span></td>
-                    <td>Recordar la próxima semana</td>
+                  <tr role="row">
+                    <th role="rowheader" scope="row" data-label="Fecha">15 jun.</th>
+                    <td role="cell" data-label="Persona">Chris</td>
+                    <td role="cell" data-label="Motivo">Alimentos</td>
+                    <td role="cell" data-label="Importe original">42 USD</td>
+                    <td role="cell" data-label="Devuelto">0 USD</td>
+                    <td role="cell" data-label="Pendiente">42 USD</td>
+                    <td role="cell" data-label="Estado"><span class="mow-status mow-status--open">Pendiente</span></td>
+                    <td role="cell" data-label="Siguiente paso">Recordar la próxima semana</td>
                   </tr>
-                  <tr>
-                    <th scope="row">18 jun.</th>
-                    <td>Regalo de grupo</td>
-                    <td>Regalo de cumpleaños compartido</td>
-                    <td>120 USD</td>
-                    <td>75 USD</td>
-                    <td>45 USD</td>
-                    <td><span class="mow-status mow-status--partial">Pagado en parte</span></td>
-                    <td>Comprobar quién falta por pagar</td>
+                  <tr role="row">
+                    <th role="rowheader" scope="row" data-label="Fecha">18 jun.</th>
+                    <td role="cell" data-label="Persona">Regalo de grupo</td>
+                    <td role="cell" data-label="Motivo">Regalo de cumpleaños compartido</td>
+                    <td role="cell" data-label="Importe original">120 USD</td>
+                    <td role="cell" data-label="Devuelto">75 USD</td>
+                    <td role="cell" data-label="Pendiente">45 USD</td>
+                    <td role="cell" data-label="Estado"><span class="mow-status mow-status--partial">Pagado en parte</span></td>
+                    <td role="cell" data-label="Siguiente paso">Comprobar quién falta por pagar</td>
                   </tr>
                 </tbody>
               </table>
@@ -457,41 +458,41 @@ Próximo pago o conversación: [fecha o sin acordar]</p>
           <section class="lt-toolsSection rb-answer-section" aria-labelledby="method-choice-title">
             <h2 id="method-choice-title">Elige el método más sencillo que te sirva</h2>
             <p>Empieza por el método más simple que mantenga claro el importe actual. Cada situación necesita un nivel distinto de seguimiento.</p>
-            <div class="rb-tableWrap" role="region" aria-label="Tabla para elegir cómo registrar el dinero adeudado" tabindex="0">
-              <table class="rb-answer-table mow-method-table">
+            <div class="rb-tableWrap or-table" role="region" aria-label="Tabla para elegir cómo registrar el dinero adeudado" tabindex="0">
+              <table role="table" class="rb-answer-table mow-method-table">
                 <caption>Cómo elegir entre una nota, una calculadora, un saldo acumulado, un registro de grupo o una app</caption>
-                <thead>
-                  <tr>
-                    <th scope="col">Situación</th>
-                    <th scope="col">Suele bastar con</th>
-                    <th scope="col">Por qué</th>
+                <thead role="rowgroup">
+                  <tr role="row">
+                    <th role="columnheader" scope="col">Situación</th>
+                    <th role="columnheader" scope="col">Suele bastar con</th>
+                    <th role="columnheader" scope="col">Por qué</th>
                   </tr>
                 </thead>
-                <tbody>
-                  <tr>
-                    <th scope="row">Un importe pequeño que probablemente se devolverá pronto</th>
-                    <td>Una nota o un mensaje</td>
-                    <td>Solo hay un importe y aún no hay historial de pagos.</td>
+                <tbody role="rowgroup">
+                  <tr role="row">
+                    <th role="rowheader" scope="row" data-label="Situación">Un importe pequeño que probablemente se devolverá pronto</th>
+                    <td role="cell" data-label="Suele bastar con">Una nota o un mensaje</td>
+                    <td role="cell" data-label="Por qué">Solo hay un importe y aún no hay historial de pagos.</td>
                   </tr>
-                  <tr>
-                    <th scope="row">Un importe con un pago parcial</th>
-                    <td><a href="/tools/partial-repayment-calculator/">Calculadora de pagos parciales (en inglés)</a></td>
-                    <td>Necesitas restar lo pagado y mostrar cuánto queda pendiente.</td>
+                  <tr role="row">
+                    <th role="rowheader" scope="row" data-label="Situación">Un importe con un pago parcial</th>
+                    <td role="cell" data-label="Suele bastar con"><a href="/tools/partial-repayment-calculator/">Calculadora de pagos parciales (en inglés)</a></td>
+                    <td role="cell" data-label="Por qué">Necesitas restar lo pagado y mostrar cuánto queda pendiente.</td>
                   </tr>
-                  <tr>
-                    <th scope="row">Varios gastos y devoluciones con una persona</th>
-                    <td><a href="/tools/running-balance-calculator/">Calculadora de saldo acumulado (en inglés)</a> o una app de saldo acumulado</td>
-                    <td>El importe actual cambia después de cada nuevo gasto o pago.</td>
+                  <tr role="row">
+                    <th role="rowheader" scope="row" data-label="Situación">Varios gastos y devoluciones con una persona</th>
+                    <td role="cell" data-label="Suele bastar con"><a href="/tools/running-balance-calculator/">Calculadora de saldo acumulado (en inglés)</a> o una app de saldo acumulado</td>
+                    <td role="cell" data-label="Por qué">El importe actual cambia después de cada nuevo gasto o pago.</td>
                   </tr>
-                  <tr>
-                    <th scope="row">Has adelantado un gasto de grupo</th>
-                    <td><a href="/tools/group-payback-calculator/">Calculadora de pagos de grupo (en inglés)</a></td>
-                    <td>Necesitas saber quién ha pagado, quién ha pagado en parte y quién aún debe dinero.</td>
+                  <tr role="row">
+                    <th role="rowheader" scope="row" data-label="Situación">Has adelantado un gasto de grupo</th>
+                    <td role="cell" data-label="Suele bastar con"><a href="/tools/group-payback-calculator/">Calculadora de pagos de grupo (en inglés)</a></td>
+                    <td role="cell" data-label="Por qué">Necesitas saber quién ha pagado, quién ha pagado en parte y quién aún debe dinero.</td>
                   </tr>
-                  <tr>
-                    <th scope="row">Ocurre a menudo o con varias personas</th>
-                    <td>You Owe Me</td>
-                    <td>Necesitas historial, recordatorios, comprobantes, pagos parciales y un lugar claro donde llevar el registro.</td>
+                  <tr role="row">
+                    <th role="rowheader" scope="row" data-label="Situación">Ocurre a menudo o con varias personas</th>
+                    <td role="cell" data-label="Suele bastar con">You Owe Me</td>
+                    <td role="cell" data-label="Por qué">Necesitas historial, recordatorios, comprobantes, pagos parciales y un lugar claro donde llevar el registro.</td>
                   </tr>
                 </tbody>
               </table>
@@ -603,12 +604,12 @@ Próximo pago o conversación: [fecha o sin acordar]</p>
               <article class="mow-message-card template-card" data-template-id="record-confirmation-full" data-tone="clear" data-category="confirmation">
                 <h3>Confirmar el importe original y el pendiente</h3>
                 <blockquote class="template-card__message" data-template="Solo quiero comprobar que mi registro está bien: tengo anotados [importe] como importe original, [importe pagado] devueltos y [importe pendiente] todavía pendientes por [motivo]. ¿Coincide con lo que tienes tú?">«Solo quiero comprobar que mi registro está bien: tengo anotados [importe] como importe original, [importe pagado] devueltos y [importe pendiente] todavía pendientes por [motivo]. ¿Coincide con lo que tienes tú?»</blockquote>
-                <button type="button" class="copy-button" data-copy-template="record-confirmation-full" aria-label="Copiar el mensaje para confirmar el registro">Copiar texto</button>
+                <div class="or-copy-action"><span class="or-button-reserve" data-reader-button-label="Copiar texto"><button type="button" class="copy-button" data-copy-template="record-confirmation-full" aria-label="Copiar el mensaje para confirmar el registro">Copiar texto</button></span><div class="or-feedback-slot" data-reader-status-slot data-reader-status-success="Copiado: Confirmar el importe original y el pendiente."></div></div>
               </article>
               <article class="mow-message-card template-card" data-template-id="record-confirmation-short" data-tone="clear" data-category="confirmation">
                 <h3>Confirmar el importe pendiente actual</h3>
                 <blockquote class="template-card__message" data-template="Estoy actualizando mi registro para no perder el hilo. Tengo [importe pendiente] todavía pendientes por [motivo]. Avísame si me he dejado algo.">«Estoy actualizando mi registro para no perder el hilo. Tengo [importe pendiente] todavía pendientes por [motivo]. Avísame si me he dejado algo.»</blockquote>
-                <button type="button" class="copy-button" data-copy-template="record-confirmation-short" aria-label="Copiar el mensaje breve para confirmar el registro">Copiar texto</button>
+                <div class="or-copy-action"><span class="or-button-reserve" data-reader-button-label="Copiar texto"><button type="button" class="copy-button" data-copy-template="record-confirmation-short" aria-label="Copiar el mensaje breve para confirmar el registro">Copiar texto</button></span><div class="or-feedback-slot" data-reader-status-slot data-reader-status-success="Copiado: Confirmar el importe pendiente actual."></div></div>
               </article>
             </div>
             <p>Este mensaje resulta más suave que una exigencia porque empieza por aclarar los datos. Da a la otra persona la oportunidad de corregir el registro antes de que la conversación se vuelva incómoda.</p>
@@ -705,8 +706,9 @@ Próximo pago o conversación: [fecha o sin acordar]</p>
             <li><a href="/blog/" class="button">Volver al blog (en inglés)</a></li>
             <li><a href="/tools/partial-repayment-calculator/" class="button">Calculadora de pagos parciales (en inglés)</a></li>
           </ul>
+          </div></div>
         </article>
-      </div>
+      </main>
 
       <div id="copyright">
         <ul>
@@ -731,13 +733,9 @@ Próximo pago o conversación: [fecha o sin acordar]</p>
     <script src="/scripts/sales.js?v=kohome20261106"></script>
     <script src="/scripts/recordkeeping-guide-es.js?v=itrecord20261106"></script>
     <script type="module" src="/scripts/analytics.js?v=komoney20261106"></script>
-    <script src="/assets/js/jquery.min.js"></script>
-    <script src="/assets/js/jquery.scrollex.min.js"></script>
-    <script src="/assets/js/jquery.scrolly.min.js"></script>
-    <script src="/assets/js/browser.min.js"></script>
-    <script src="/assets/js/breakpoints.min.js"></script>
-    <script src="/assets/js/util.js"></script>
-    <script src="/assets/js/main.js?v=kohome20261106"></script>
     <script src="/scripts/app-language-support.js?v=kohome20261106"></script>
+    <script src="/scripts/reader.js"></script>
+    <script src="/scripts/reader-locale-status.js"></script>
+    <script src="/scripts/reader-article-feedback.js"></script>
   </body>
 </html>

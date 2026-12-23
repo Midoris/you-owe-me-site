@@ -1,0 +1,9 @@
+/* Keep a slow enhancement from expanding both menus during initial parsing.
+   If either script fails the original links reappear as parsing continues. */
+@media (scripting:enabled){
+ .locale-page article>nav:is(.site-spanish-section,.site-locale-section):has(+ script[src="/scripts/reader-locale-guides.js"]:last-child){display:none}
+}
+@media (scripting:enabled) and (max-width:960px){
+ body.locale-page:not(.reader-ready):not(:has(script[src="/scripts/reader.js"] + *)) #nav #navigation{display:none}
+ body.locale-page:not(.reader-ready):not(:has(script[src="/scripts/reader.js"] + *)) #nav .navend{display:flex}
+}
