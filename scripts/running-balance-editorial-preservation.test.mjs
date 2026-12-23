@@ -1,3 +1,4 @@
+import {normalizeReviewedRunningMeaningReaderSource} from '../tests/helpers/reviewed-running-meaning-reader.mjs';
 import {normalizeReviewedRunningBalanceOpeningSource} from '../tests/helpers/reviewed-language-copy.mjs';
 import {normalizeReviewedConfrontEditorialSource} from '../tests/helpers/reviewed-language-copy.mjs';
 import test from 'node:test';
@@ -9,7 +10,7 @@ import {contentRegistry} from '../content/content-registry.mjs';
 import {renderBestNextStep} from './best-next-step-component.mjs';
 import {normalizeReviewedLoanTrackerEditorialSource} from '../tests/helpers/reviewed-language-copy.mjs';
 const base='e24f5527eea2e786febf4886f3391c5b469cbb8a',file='blog/what-is-a-running-balance-between-two-people/index.html',route='/blog/what-is-a-running-balance-between-two-people/';
-const read=f=>readFileSync(new URL('../'+f,import.meta.url),'utf8'),old=f=>execFileSync('git',['show',base+':'+f],{encoding:'utf8'}),previous=old(file),current=normalizeReviewedRunningBalanceOpeningSource(read(file),file),before=parseStaticPage(previous),after=parseStaticPage(current),attrs=n=>Object.fromEntries([...n.attributes]);
+const read=f=>normalizeReviewedRunningMeaningReaderSource(readFileSync(new URL('../'+f,import.meta.url),'utf8'),f),old=f=>execFileSync('git',['show',base+':'+f],{encoding:'utf8'}),previous=old(file),current=normalizeReviewedRunningBalanceOpeningSource(read(file),file),before=parseStaticPage(previous),after=parseStaticPage(current),attrs=n=>Object.fromEntries([...n.attributes]);
 const scripts=h=>[...h.matchAll(/<script\b[^>]*\bsrc="[^"]+"[^>]*><\/script>/g)].map(m=>m[0]);
 const text=n=>n.textContent.replace(/\s+/g,' ').trim(),normal=s=>s.replace(/&minus;|−|–/g,'-').replace(/[’‘]/g,"'");
 const oldFaqPrefix='A spreadsheet can work for simple or short-term tracking. A dedicated app is usually easier when the balance keeps changing, repayments happen later, recurring costs repeat, or you need reminders and a clear history on mobile.',newFaqPrefix='A spreadsheet can keep a running balance over time. An app may be useful if you want reminders, recurring entries, or a mobile history.';

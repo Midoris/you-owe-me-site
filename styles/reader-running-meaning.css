@@ -1,0 +1,114 @@
+/* Running balance meaning: the real bank statement is the illustration. */
+.reader-running-meaning .rb-answer-hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);align-items:start;gap:35px 7%;padding-block:39px 65px}
+.reader-running-meaning .rb-answer-hero>.lt-breadcrumb{grid-column:1/-1;margin-bottom:0;font-size:13px;line-height:1.5}
+.reader-running-meaning .rb-answer-hero>.lt-breadcrumb [aria-current],.reader-running-meaning .rb-answer-hero>.lt-breadcrumb [aria-hidden]:nth-last-child(2){display:none}
+.reader-running-meaning .rb-answer-hero h1{font-size:clamp(43px,4.1vw,60px);line-height:1.1;max-width:18ch;margin:0}
+.reader-running-meaning .rb-answer-hero h1 em{display:inline}
+.reader-running-meaning .rb-answer-hero .lt-heroBody{font-size:22px;line-height:1.65;letter-spacing:-.025em;margin:24px 0 0;max-width:40ch}
+.reader-running-meaning .rb-simpleFormula{background:#edf9f2;border-left:3px solid #95d2b1;padding:15px 18px;margin-top:25px;font:650 17px/1.65 DM,system-ui,sans-serif;color:var(--hot);max-width:48ch}
+.reader-running-meaning .rb-bank-example{background:#ffffffed;border:1px solid #d5e7dc;border-radius:29px;padding:27px;box-shadow:0 17px 38px #123e320b;min-width:0}
+.reader-running-meaning .rb-bank-example h2{font:750 26px/1.35 Man,system-ui,sans-serif;letter-spacing:-.04em;margin:0 0 21px}
+.reader-running-meaning .rb-bank-example .rb-simpleLedger-wrap{margin:0;border:1px solid #d5e7dc;border-radius:19px;background:#fff;max-width:100%}
+.reader-running-meaning table.rb-answer-table--simple{width:100%;min-width:0;border-collapse:collapse;table-layout:fixed;font:500 16px/1.65 DM,system-ui,sans-serif}
+.reader-running-meaning .rb-answer-table--simple caption{font-size:14px;line-height:1.7;color:var(--sub);text-align:left;padding:17px 15px}
+.reader-running-meaning .rb-answer-table--simple :is(th,td){padding:17px 12px;text-align:left;vertical-align:middle;border-top:1px solid #d5e7dc;border-bottom:0;overflow-wrap:normal;word-break:normal}
+.reader-running-meaning .rb-answer-table--simple thead th{font-size:13px;font-weight:700;background:#f1f9f4;color:var(--sub)}
+.reader-running-meaning .rb-answer-table--simple th:first-child{width:46%}
+.reader-running-meaning .rb-answer-table--simple th:nth-child(2){width:24%}
+.reader-running-meaning .rb-answer-table--simple th:nth-child(3){width:30%}
+.reader-running-meaning .rb-answer-table--simple tbody th{font-size:15px;font-weight:650}
+.reader-running-meaning .rb-answer-table--simple td{font-variant-numeric:tabular-nums;white-space:nowrap}
+.reader-running-meaning .rb-answer-table--simple td:last-child{font-weight:750;color:var(--green)}
+.reader-running-meaning .rb-answer-table--simple tr:last-child td:last-child{background:#dcf4e7}
+.reader-running-meaning .rb-bank-example>p{font-size:16px;line-height:1.8;color:var(--sub);margin-top:21px}
+.reader-running-meaning .rb-opening-links{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:13px 29px;padding:25px 0 8px;border-top:1px solid #bcdcca;font-size:15px;line-height:1.65}
+.reader-running-meaning .rb-opening-links a{min-height:44px;display:inline-flex;align-items:center}
+.reader-running-meaning .rb-bank-available{grid-column:1/-1;max-width:900px}
+.reader-running-meaning .rb-bank-available h2{font-size:28px;line-height:1.35;margin:0 0 18px}
+.reader-running-meaning .rb-bank-available p{font-size:18px;line-height:1.8;margin-bottom:18px}
+.reader-running-meaning .rb-bank-available>a{font-size:15px;line-height:1.7;display:inline-flex;min-height:44px;align-items:center}
+.reader-running-meaning .rb-meaning-reading{display:block;max-width:1120px;width:calc(100% - 2 * var(--side));margin-inline:auto;padding-block:66px 90px}
+.reader-running-meaning .copy>section>p{max-width:74ch}
+.reader-running-meaning .copy :is(.rb-answer-section,.rb-answer-product){margin-block:72px;scroll-margin-top:31px}
+.reader-running-meaning .copy .rb-people-opening{margin-top:0;padding-bottom:35px;border-bottom:1px solid #cbe2d4}
+.reader-running-meaning .copy .rb-answer-section>h2:first-child{margin-top:0;max-width:28ch}
+.reader-running-meaning .copy .rb-answer-section>p+p{margin-top:1em}
+.reader-running-meaning .copy .rb-answer-table{font-size:17px;line-height:1.7;width:100%;margin:0;border-collapse:collapse}
+.reader-running-meaning .copy .rb-tableWrap{max-width:100%;border:1px solid #cbe2d4;border-radius:26px;overflow-x:auto;margin:31px 0;scrollbar-width:thin;scrollbar-color:#8abca1 #eef9f2}
+.reader-running-meaning .copy .rb-answer-table caption{font-size:15px;line-height:1.75;padding:23px 25px;background:#f3faf6;color:var(--sub)}
+.reader-running-meaning .copy .rb-answer-table :is(th,td){padding:22px 24px;border-bottom:1px solid #d5e7dc;vertical-align:top;text-align:left}
+.reader-running-meaning .copy .rb-answer-table thead th{font-size:13px;line-height:1.7;background:#eaf6ee;color:var(--sub)}
+.reader-running-meaning .copy .rb-answer-table tbody th{background:#fff}
+.reader-running-meaning .copy .rb-answer-table tr:last-child :is(th,td){border-bottom:0}
+.reader-running-meaning .copy .rb-answer-table--ledger th:first-child{width:47%}
+.reader-running-meaning .copy .rb-answer-table--ledger th:nth-child(2){width:20%}
+.reader-running-meaning .copy .rb-answer-table--ledger th:nth-child(3){width:33%}
+.reader-running-meaning .copy .rb-ledger-event{display:block;font:730 23px/1.4 Man,system-ui,sans-serif;letter-spacing:-.035em;margin-bottom:12px}
+.reader-running-meaning .copy .rb-ledger-description{display:block;font-size:17px;line-height:1.8;font-weight:470;color:var(--sub)}
+.reader-running-meaning .copy .rb-answer-table--ledger td{font-variant-numeric:tabular-nums}
+.reader-running-meaning .copy .rb-answer-table--ledger td:last-child{font-weight:700;color:#1d6249}
+.reader-running-meaning .copy .rb-answer-table--ledger tr:last-child td:last-child{background:#edf9f2}
+.reader-running-meaning .copy .rb-answer-inlineImage{margin:24px 0}
+.reader-running-meaning .copy .rb-answer-inlineImage img{display:block;width:100%;height:auto;border-radius:25px}
+.reader-running-meaning .copy .rb-answer-product{padding:35px;border:1px solid #d5e7dc;border-radius:30px;background:#eef9f3}
+.reader-running-meaning .copy .rb-answer-product .lt-bridgePanel{display:grid;grid-template-columns:minmax(0,1fr) 235px;gap:35px;align-items:center}
+.reader-running-meaning .copy .rb-answer-product h2{font-size:40px;line-height:1.2;margin:0 0 22px;max-width:24ch}
+.reader-running-meaning .copy .rb-answer-product p{font-size:18px;line-height:1.8;max-width:68ch}
+.reader-running-meaning .copy .rb-answer-product .rb-editorial-pricing{font-size:14px;margin-top:23px;color:var(--sub)}
+.reader-running-meaning .copy .rb-answer-product .rb-editorial-transfer-note{font-size:15px;line-height:1.75;color:var(--sub);max-width:58ch}
+.reader-running-meaning .copy .lt-ctaRow{display:flex;align-items:center;flex-wrap:wrap;gap:15px 25px;margin-top:22px}
+.reader-running-meaning .copy .lt-appStoreBtn{display:inline-flex;margin-top:0}
+.reader-running-meaning .copy .lt-appStoreBtn img{width:150px;height:auto}
+.reader-running-meaning .copy .lt-textCta{display:inline-flex;align-items:center;min-height:44px;font-size:15px;line-height:1.65}
+.reader-running-meaning .copy .rb-product-references{display:flex;align-items:center;flex-wrap:wrap;gap:13px 25px;margin-top:24px}
+.reader-running-meaning .copy .rb-product-references a{font-size:14px;min-height:44px;display:inline-flex;align-items:center}
+.reader-running-meaning .copy .lt-maintenanceProof{border-top:1px solid #cbe2d4;padding-top:23px;margin-top:22px;font-size:14px;line-height:1.8;color:var(--sub)}
+.reader-running-meaning .copy .lt-maintenanceProof>span{display:block}
+.reader-running-meaning .copy .lt-maintenanceProof a{font-size:14px;display:inline-flex;min-height:44px;align-items:center}
+.reader-running-meaning .copy .rb-editorial-iphone-handoff{width:235px;min-width:0;max-width:235px;padding:22px;background:#fff;border:1px solid #d5e7dc;border-radius:24px}
+.reader-running-meaning .copy .rb-editorial-iphone-handoff .iphone-handoff__visible-layout{display:flex;flex-direction:column;gap:18px}
+.reader-running-meaning .copy .rb-editorial-iphone-handoff p{font-size:14px;line-height:1.7}
+.reader-running-meaning .copy .rb-editorial-iphone-handoff .iphone-handoff__fallback{font-size:13px;line-height:1.7;display:inline-block;margin-top:12px;min-height:44px}
+.reader-running-meaning .copy .rb-editorial-iphone-handoff .iphone-handoff__qr{width:124px;height:124px;margin:auto;max-width:100%;display:block}
+.reader-running-meaning .copy .rb-editorial-details{padding-block:24px}
+.reader-running-meaning .copy .rb-editorial-details>summary{font-size:21px;line-height:1.5;cursor:pointer}
+.reader-running-meaning .copy .rb-editorial-details>p{font-size:18px;line-height:1.85;max-width:75ch}
+.reader-running-meaning .copy .rb-editorial-details :is(ol,ul){font-size:18px;line-height:1.85;max-width:73ch}
+.reader-running-meaning .copy .rb-editorial-links li+li{margin-top:19px}
+.reader-running-meaning .copy .rb-editorial-glossary{margin:25px 0}
+.reader-running-meaning .copy .rb-editorial-glossary>div{padding:23px 0;border-top:1px solid #d5e7dc}
+.reader-running-meaning .copy .rb-editorial-glossary dt{font:730 24px/1.4 Man,system-ui,sans-serif;letter-spacing:-.035em}
+.reader-running-meaning .copy .rb-editorial-glossary dd{margin:12px 0 0;font-size:18px;line-height:1.8;max-width:72ch}
+.reader-running-meaning .copy .rb-definitionGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 35px;margin:30px 0}
+.reader-running-meaning .copy .rb-definitionCard{border-top:1px solid #cbe2d4;padding-top:25px}
+.reader-running-meaning .copy .rb-definitionCard h3{font-size:27px;line-height:1.35;margin:0 0 19px}
+.reader-running-meaning .copy .rb-definitionCard p{font-size:17px;line-height:1.8}
+.reader-running-meaning .copy .lt-cardCta{display:inline-flex;min-height:44px;align-items:center;font-size:15px;line-height:1.7;margin-top:14px}
+body.reader-page.reader-running-meaning .copy .rb-answer-table--comparison{min-width:730px;font-size:16px;line-height:1.8}
+body.reader-page.reader-running-meaning .copy .rb-answer-table--comparison tbody th{min-width:160px;font-size:17px;line-height:1.7}
+.reader-running-meaning .copy .rb-table-hint{font-size:13px;line-height:1.75;color:var(--sub);padding:17px 22px;border-bottom:1px solid #d5e7dc;margin:0}
+.reader-running-meaning .copy .faq-list details{padding-block:24px}
+.reader-running-meaning .copy .faq-list summary{font-size:20px;line-height:1.5;cursor:pointer}
+.reader-running-meaning .copy .faq-list p{font-size:18px;line-height:1.8;max-width:74ch}
+.reader-running-meaning .copy .rb-answer-keyTakeaway{padding:30px;border-left:3px solid #93cfae;background:#f3faf6}
+.reader-running-meaning .copy .rb-answer-keyTakeaway h2{font-size:35px;line-height:1.25;margin:0 0 21px}
+.reader-running-meaning .copy .rb-answer-finalCta{background:#eef9f3;border:1px solid #d5e7dc}
+.reader-running-meaning .copy .rb-answer-finalCta h2{font-size:38px;line-height:1.25;margin:0 0 24px}
+.reader-running-meaning .copy .lt-primaryCta{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 23px;background:var(--hot);border:1px solid var(--hot);border-radius:99px;color:#fff;font-size:15px;line-height:1.6;text-decoration:none}
+.reader-running-meaning .copy .lt-primaryCta:hover{background:#1b5945}
+.reader-running-meaning .copy .rb-desktop-store-label{display:none}
+@media(prefers-reduced-motion:no-preference){.reader-running-meaning.reader-ready .rb-answer-table--simple tbody td:last-child{animation:rb-meaning-read .5s ease-in-out both}.reader-running-meaning.reader-ready .rb-answer-table--simple tbody tr:nth-child(2) td:last-child{animation-delay:.54s}.reader-running-meaning.reader-ready .rb-answer-table--simple tbody tr:nth-child(3) td:last-child{animation-name:rb-meaning-final;animation-delay:1.08s}.reader-running-meaning.reader-ready .rb-bank-example:has(.motion-paused) .rb-answer-table--simple tbody tr td:last-child{animation-play-state:paused}@keyframes rb-meaning-read{0%,100%{background:transparent}50%{background:#ccebd9}}@keyframes rb-meaning-final{0%{background:transparent}100%{background:#dcf4e7}}}
+@media(prefers-reduced-motion:reduce){.reader-running-meaning .rb-answer-table--simple td{animation:none!important}}
+@media(max-width:1100px){.reader-running-meaning .rb-answer-hero{gap:30px 5%;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.reader-running-meaning .rb-answer-hero h1{font-size:45px}.reader-running-meaning .rb-answer-hero .lt-heroBody{font-size:20px}.reader-running-meaning .rb-bank-example{padding:23px}.reader-running-meaning .rb-bank-example h2{font-size:24px}.reader-running-meaning .rb-answer-table--simple :is(th,td){padding-inline:9px}.reader-running-meaning .rb-answer-table--simple tbody th{font-size:14px}.reader-running-meaning .rb-simpleFormula{font-size:16px;padding-inline:15px}}
+@media(max-width:960px){body.reader-page.reader-running-meaning .copy .rb-answer-table--ledger{display:block;min-width:0;width:100%}.reader-running-meaning .copy .rb-answer-table--ledger caption{display:block}.reader-running-meaning .copy .rb-answer-table--ledger :is(tbody,tr,th,td){display:block;width:100%;min-width:0;max-width:100%}.reader-running-meaning .copy .rb-answer-table--ledger thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.reader-running-meaning .copy .rb-answer-table--ledger tbody tr{padding:26px;border-bottom:1px solid #d5e7dc}.reader-running-meaning .copy .rb-answer-table--ledger tbody tr:last-child{border:0}.reader-running-meaning .copy .rb-answer-table--ledger tbody :is(th,td){padding:0;border:0;background:transparent}.reader-running-meaning .copy .rb-answer-table--ledger tbody tr th:first-child{width:100%;margin-bottom:22px}.reader-running-meaning .copy .rb-answer-table--ledger tbody td+td{margin-top:20px}.reader-running-meaning .copy .rb-answer-table--ledger td:before{content:attr(data-label);font:650 12px/1.6 DM,system-ui,sans-serif;letter-spacing:.01em;display:block;margin-bottom:8px;color:var(--sub)}.reader-running-meaning .copy .rb-answer-table--ledger td:last-child{font-size:21px;line-height:1.55}.reader-running-meaning .copy .rb-answer-product .lt-bridgePanel{grid-template-columns:1fr}.reader-running-meaning .copy .rb-editorial-iphone-handoff{max-width:100%;width:100%}.reader-running-meaning .copy .rb-editorial-iphone-handoff .iphone-handoff__visible-layout{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:25px}}
+@media(max-width:760px){.reader-running-meaning .rb-answer-hero{display:flex;flex-direction:column;gap:26px;padding-block:22px 36px}.reader-running-meaning .rb-answer-hero>.lt-breadcrumb{font-size:12px}.reader-running-meaning .rb-answer-hero h1{font-size:38px;line-height:1.1;max-width:19ch}.reader-running-meaning .rb-answer-hero .lt-heroBody{font-size:18px;line-height:1.65;margin-top:19px}.reader-running-meaning .rb-simpleFormula{font-size:14px;line-height:1.75;margin-top:20px;padding:12px 15px}.reader-running-meaning .rb-bank-example{width:100%;padding:22px 20px;border-radius:26px}.reader-running-meaning .rb-bank-example h2{font-size:23px;line-height:1.4;margin-bottom:17px}.reader-running-meaning .rb-answer-table--simple{font-size:14px;line-height:1.6}.reader-running-meaning .rb-answer-table--simple caption{font-size:13px;line-height:1.65;padding:15px 11px}.reader-running-meaning .rb-answer-table--simple :is(th,td){padding:13px 9px}.reader-running-meaning .rb-answer-table--simple thead th{font-size:12px}.reader-running-meaning .rb-answer-table--simple tbody th{font-size:14px;line-height:1.5}.reader-running-meaning .rb-bank-example>p{font-size:15px;line-height:1.75;margin-top:18px}.reader-running-meaning .rb-opening-links{padding:22px 0 0;gap:9px 20px;font-size:14px}.reader-running-meaning .rb-bank-available h2{font-size:26px}.reader-running-meaning .rb-bank-available p{font-size:17px;line-height:1.8}.reader-running-meaning .rb-bank-available>a{font-size:14px}.reader-running-meaning .rb-meaning-reading{width:auto;margin-inline:var(--side);padding-block:36px 65px}.reader-running-meaning .copy :is(.rb-answer-section,.rb-answer-product){margin-block:50px}.reader-running-meaning .copy .rb-people-opening{margin-top:0;padding-bottom:26px}.reader-running-meaning .copy .rb-peopleLedger-wrap{margin-block:27px}.reader-running-meaning .copy .rb-answer-table caption{font-size:14px;padding:21px 20px}.reader-running-meaning .copy .rb-answer-table--ledger tbody tr{padding:24px 20px}.reader-running-meaning .copy .rb-ledger-event{font-size:23px}.reader-running-meaning .copy .rb-ledger-description{font-size:16px;line-height:1.8}.reader-running-meaning .copy .rb-answer-table--ledger td{font-size:17px}.reader-running-meaning .copy .rb-answer-table--ledger td:last-child{font-size:20px}.reader-running-meaning .copy .rb-answer-product{padding:25px;border-radius:27px}.reader-running-meaning .copy .rb-answer-product h2{font-size:33px}.reader-running-meaning .copy .rb-answer-product p{font-size:17px}.reader-running-meaning .copy .rb-answer-product .rb-editorial-pricing{font-size:14px}.reader-running-meaning .copy .rb-answer-product .rb-editorial-transfer-note{font-size:14px}.reader-running-meaning .copy .rb-editorial-details>summary{font-size:20px}.reader-running-meaning .copy .rb-editorial-details>p,.reader-running-meaning .copy .rb-editorial-details :is(ol,ul){font-size:17px}.reader-running-meaning .copy .rb-editorial-glossary dd{font-size:17px}.reader-running-meaning .copy .rb-definitionGrid{grid-template-columns:1fr;gap:27px}body.reader-page.reader-running-meaning .copy .rb-answer-table--comparison{min-width:730px;font-size:15px}body.reader-page.reader-running-meaning .copy .rb-answer-table--comparison :is(th,td){padding:19px}.reader-running-meaning .copy .rb-table-hint{font-size:13px;padding:16px 20px}.reader-running-meaning .copy .faq-list summary{font-size:19px}.reader-running-meaning .copy .faq-list p{font-size:17px}.reader-running-meaning .copy .rb-answer-keyTakeaway{padding:25px}.reader-running-meaning .copy .rb-answer-keyTakeaway h2{font-size:31px}.reader-running-meaning .copy .rb-answer-finalCta h2{font-size:32px}.reader-running-meaning .copy .lt-primaryCta{font-size:14px}}
+@media(max-width:370px){.reader-running-meaning .rb-answer-hero h1{font-size:33px;line-height:1.08}.reader-running-meaning .rb-answer-hero{gap:22px}.reader-running-meaning .rb-answer-hero .lt-heroBody{font-size:17px}.reader-running-meaning .rb-bank-example{padding:20px 16px}.reader-running-meaning .rb-answer-table--simple :is(th,td){padding-inline:7px}.reader-running-meaning .rb-answer-table--simple th:nth-child(2){width:25%}.reader-running-meaning .rb-answer-table--simple th:nth-child(3){width:29%}.reader-running-meaning .copy .rb-answer-product{padding:23px}.reader-running-meaning .copy .rb-answer-table--ledger tbody tr{padding-inline:18px}.reader-running-meaning .copy .rb-answer-product h2{font-size:31px}}
+
+/* Preserve the controller’s mutually exclusive badge/QR state. */
+.reader-running-meaning .copy [data-iphone-handoff][hidden],.reader-running-meaning .copy [data-iphone-handoff] [hidden],.reader-running-meaning .copy [data-iphone-handoff-replaceable][hidden]{display:none!important}
+.reader-running-meaning .copy [data-iphone-handoff]:not([hidden]):focus-within{display:block!important}
+.reader-running-meaning #main .copy .loan-import-offer__button{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 23px;border:1px solid #103e32;border-radius:99px;background:#103e32;color:#fff!important;font:650 15px/1.6 DM,system-ui,sans-serif;text-decoration:none}
+.reader-running-meaning #main .copy .loan-import-offer__button:hover{background:#1b5945}
+.reader-running-meaning .copy :is(.rb-tableWrap,.loan-import-offer__button,.rb-opening-links a):focus-visible{outline:3px solid #287258;outline-offset:5px}
+
+.reader-running-meaning #main .copy [data-loan-import-open][hidden]{display:none!important}
