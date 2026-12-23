@@ -1,0 +1,100 @@
+/* Move-in decisions stay separate from actual amounts owed. The preview is an illustration, not a form. */
+.roommate-move-in-page #wrapper{width:100%;max-width:none;margin:0;opacity:1}
+.roommate-move-in-page #main>article{margin:0;padding:0;max-width:none;width:100%}
+.roommate-move-in-page .lt-breadcrumb{display:flex;flex-wrap:wrap;gap:10px;margin:25px var(--side);font-size:13px;line-height:1.6;color:var(--sub)}
+.roommate-move-in-page .lt-breadcrumb a{font-weight:600;text-decoration:none}
+.roommate-move-in-page .move-in-hero{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:7%;align-items:center;padding:47px var(--side) 63px;border-radius:0 0 49px 49px;background:radial-gradient(ellipse at 87% 45%,#d4efdfad,transparent 48%),linear-gradient(#fff,#eff9f3)}
+.roommate-move-in-page .lt-eyebrow{font-size:12px;line-height:1.5;letter-spacing:.09em;text-transform:uppercase;color:var(--green);font-weight:700;margin:0 0 21px}
+.roommate-move-in-page .major{margin:0}
+.roommate-move-in-page h1{font-size:clamp(43px,4.3vw,61px);line-height:1.08;letter-spacing:-.06em;margin:0}
+.roommate-move-in-page h1 em{color:var(--green);font-style:normal}
+.roommate-move-in-page .lt-heroBody{font-size:20px;line-height:1.65;color:var(--sub);margin:25px 0 0;max-width:51ch}
+.roommate-move-in-page .lt-heroSupport{font-size:17px;line-height:1.65;color:var(--sub);margin:18px 0 0;max-width:52ch}
+.roommate-move-in-page .lt-ctaRow{display:flex;align-items:center;flex-wrap:wrap;gap:10px 24px;margin:26px 0 0}
+.roommate-move-in-page .lt-primaryCta{display:inline-flex;justify-content:center;align-items:center;min-height:49px;padding:12px 24px;background:var(--hot);color:#fff;border-radius:99px;text-decoration:none;font-size:15px;font-weight:700;line-height:1.45}
+.roommate-move-in-page .lt-primaryCta:hover{background:#1b5945;color:#fff;transform:translateY(-2px)}
+.roommate-move-in-page .move-in-secondary{display:inline-flex;align-items:center;min-height:44px;font-size:14px;font-weight:650;line-height:1.5}
+.roommate-move-in-page .move-in-app-jump{font-size:14px;line-height:1.65;color:var(--sub);margin:21px 0 0;max-width:56ch}
+.roommate-move-in-page .move-in-preview{position:relative;margin:13px 0 0;padding:31px 30px 25px;background:#fff;border:1px solid #dcebe2;border-radius:27px;box-shadow:0 20px 40px #184b3410;min-width:0;transform:rotate(1deg)}
+.roommate-move-in-page .move-in-house{position:absolute;right:5px;top:-58px;width:91px;height:91px;object-fit:contain;transform:rotate(-6deg)}
+.roommate-move-in-page .move-in-preview h2{font-size:26px;line-height:1.25;letter-spacing:-.04em;margin:0 60px 24px 0;max-width:15ch}
+.roommate-move-in-page .move-in-preview-row{position:relative;border-top:1px solid var(--line);padding:22px 0 19px 36px}
+.roommate-move-in-page .move-in-preview-row h3{font-size:18px;line-height:1.4;letter-spacing:-.025em;margin:0 0 8px;color:var(--green)}
+.roommate-move-in-page .move-in-preview-row h3:before{content:"";position:absolute;left:0;top:24px;width:21px;height:21px;border:1px solid #87b79c;border-radius:50%;background:#eef9f2}
+.roommate-move-in-page .move-in-preview-row h3:after{content:"";position:absolute;left:6px;top:30px;width:9px;height:5px;border-left:2px solid #287258;border-bottom:2px solid #287258;transform:rotate(-45deg)}
+.roommate-move-in-page .move-in-preview-row p{font-size:15px;line-height:1.6;margin:5px 0 0;color:var(--sub)}
+.roommate-move-in-page .move-in-preview-row p:first-of-type{color:var(--ink);font-weight:550}
+.roommate-move-in-page .move-in-small{font-size:12px;line-height:1.65;color:var(--sub);margin:4px 0 0}
+.roommate-move-in-page .move-in-section{margin:0 var(--side);padding:65px 0;border-bottom:1px solid var(--line)}
+.roommate-move-in-page .move-in-section h2{font-size:clamp(33px,3.2vw,46px);line-height:1.16;letter-spacing:-.05em;margin:0 0 24px;max-width:30ch}
+.roommate-move-in-page .move-in-section>p{font-size:18px;line-height:1.7;color:var(--sub);max-width:88ch}
+.roommate-move-in-page .move-in-section h3{font-size:26px;line-height:1.25;letter-spacing:-.035em;margin:0 0 16px}
+.roommate-move-in-page .move-in-section ul,.roommate-move-in-page .move-in-section ol{padding-left:1.3em}
+.roommate-move-in-page .move-in-section li{font-size:17px;line-height:1.7;color:var(--sub)}
+.roommate-move-in-page .move-in-section li+li{margin-top:11px}
+.roommate-move-in-page .move-in-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:33px;margin:33px 0}
+.roommate-move-in-page .move-in-card{min-width:0;border-top:1px solid var(--line);padding:26px 0 0}
+.roommate-move-in-page .move-in-card p{font-size:17px;line-height:1.7;color:var(--sub)}
+.roommate-move-in-page [aria-labelledby="starter-checklist"] .move-in-grid{display:block;margin-top:35px}
+.roommate-move-in-page [aria-labelledby="starter-checklist"] .move-in-card{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:8%;padding:29px 0}
+.roommate-move-in-page [aria-labelledby="starter-checklist"] .move-in-card h3{padding-top:4px;margin:0}
+.roommate-move-in-page [aria-labelledby="starter-checklist"] .move-in-card ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px 40px;margin:0;padding-left:1.2em}
+.roommate-move-in-page [aria-labelledby="starter-checklist"] .move-in-card li+li{margin-top:0}
+.roommate-move-in-page .move-in-column-help{margin-top:30px;border-block:1px solid var(--line);padding:24px 0}
+.roommate-move-in-page summary{min-height:44px;font:710 22px/1.4 Man,system-ui,sans-serif;letter-spacing:-.03em}
+.roommate-move-in-page .move-in-definitions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 7%;margin:23px 0 0}
+.roommate-move-in-page .move-in-definitions>div{padding:24px 0;border-top:1px solid var(--line)}
+.roommate-move-in-page .move-in-definitions dt{font-weight:700;font-size:17px;line-height:1.5;color:var(--ink);margin-bottom:10px}
+.roommate-move-in-page .move-in-definitions dd{font-size:17px;line-height:1.7;color:var(--sub);margin:0}
+.roommate-move-in-page .move-in-note{border-left:2px solid #8fbea1;padding-left:21px;margin-top:29px}
+.roommate-move-in-page .move-in-table-cue{font-size:14px!important;font-weight:650;color:var(--green)!important;margin-top:24px}
+.roommate-move-in-page .move-in-table-scroll{width:100%;max-width:100%;overflow-x:auto;border:1px solid #dce8e0;border-radius:24px;margin:21px 0 28px;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;scrollbar-color:#8ebba0 #eaf3ed;scrollbar-width:thin}
+.roommate-move-in-page .move-in-table-scroll table{min-width:760px;width:100%;border-collapse:separate;border-spacing:0;table-layout:fixed;font-size:16px;line-height:1.65;color:var(--sub)}
+.roommate-move-in-page .move-in-table-scroll :is(th,td){padding:23px 22px;vertical-align:top;text-align:left;border-bottom:1px solid var(--line);overflow-wrap:break-word}
+.roommate-move-in-page .move-in-table-scroll thead th{font-size:12px;line-height:1.5;font-weight:750;letter-spacing:.015em;background:#edf8f1;color:var(--green)}
+.roommate-move-in-page .move-in-table-scroll thead th:nth-child(1){width:17%}
+.roommate-move-in-page .move-in-table-scroll thead th:nth-child(2){width:17%}
+.roommate-move-in-page .move-in-table-scroll thead th:nth-child(3){width:30%}
+.roommate-move-in-page .move-in-table-scroll thead th:nth-child(4){width:36%}
+.roommate-move-in-page .move-in-table-scroll tbody th{font:720 19px/1.4 Man,system-ui,sans-serif;letter-spacing:-.025em;color:var(--ink);background:#fff}
+.roommate-move-in-page .move-in-table-scroll tbody tr:nth-child(even)>*{background:#f7fbf8}
+.roommate-move-in-page .move-in-table-scroll tr:last-child>*{border-bottom:0}
+.roommate-move-in-page .move-in-agreements{max-width:85ch;counter-reset:agreement;list-style:none;padding:0!important;margin-top:35px}
+.roommate-move-in-page .move-in-agreements li{counter-increment:agreement;position:relative;padding:25px 0 25px 54px;border-top:1px solid var(--line);margin:0!important}
+.roommate-move-in-page .move-in-agreements li:before{content:counter(agreement,decimal-leading-zero);position:absolute;left:0;top:27px;color:var(--green);font-size:13px;font-weight:700}
+.roommate-move-in-page .move-in-app{position:relative;margin-top:39px;padding:37px;background:#eff9f3;border:1px solid #dcece2;border-radius:29px;max-width:920px}
+.roommate-move-in-page .move-in-app>p{font-size:17px;line-height:1.7;color:var(--sub);max-width:70ch}
+.roommate-move-in-page .lt-appStoreBtn{display:inline-flex;width:148px;line-height:0;border-radius:8px;margin-top:12px}
+.roommate-move-in-page .lt-appStoreBtn img{width:100%;height:auto;display:block}
+.roommate-move-in-page .iphone-handoff{margin-top:25px;padding:20px;border:1px solid #cfe4d7;background:#ffffffa6;border-radius:21px;max-width:520px}
+.roommate-move-in-page .iphone-handoff__visible-layout{display:flex;gap:21px;align-items:center}
+.roommate-move-in-page .iphone-handoff__visible-copy{min-width:0;flex:1}
+.roommate-move-in-page .iphone-handoff__instruction{font-size:14px;line-height:1.6;margin:0;color:var(--sub)}
+.roommate-move-in-page .iphone-handoff__fallback{display:inline-flex;align-items:center;min-height:44px;font-size:12px;line-height:1.5;margin-top:5px}
+.roommate-move-in-page .iphone-handoff__qr{width:108px;height:108px;flex:none}
+.roommate-move-in-page [data-iphone-handoff][hidden],.roommate-move-in-page [data-iphone-handoff] [hidden],.roommate-move-in-page [data-iphone-handoff-replaceable][hidden]{display:none!important}
+.roommate-move-in-page [data-iphone-handoff]:not([hidden]):focus-within{display:block!important}
+.roommate-move-in-page .move-in-faq{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:31px 7%;margin-top:35px}
+.roommate-move-in-page .move-in-faq article{border-top:1px solid var(--line);padding-top:28px;min-width:0}
+.roommate-move-in-page .move-in-faq h3{font-size:25px;line-height:1.3}
+.roommate-move-in-page .move-in-faq p{font-size:17px;line-height:1.7;color:var(--sub)}
+.roommate-move-in-page .move-in-related{display:block;text-decoration:none}
+.roommate-move-in-page .move-in-related h3{color:var(--green)}
+.roommate-move-in-page .move-in-related:hover h3{text-decoration:underline;text-underline-offset:.16em}
+.roommate-move-in-page .lt-pageMeta{margin:0 var(--side);padding:29px 0 48px;font-size:13px;line-height:1.65;color:var(--sub)}
+.roommate-move-in-page :is([id],summary){scroll-margin-top:5rem}
+@media(min-width:600px){.roommate-move-in-page .move-in-table-scroll thead th:first-child,.roommate-move-in-page .move-in-table-scroll tbody th{position:sticky;left:0;z-index:1;box-shadow:1px 0 #dce8e0}.roommate-move-in-page .move-in-table-scroll thead th:first-child{z-index:2}}
+@media(min-width:761px) and (max-width:1100px){.roommate-move-in-page .move-in-hero{gap:5%;grid-template-columns:1fr 1fr}.roommate-move-in-page h1{font-size:44px}.roommate-move-in-page .lt-heroBody{font-size:18px}.roommate-move-in-page .move-in-preview{padding:26px 23px}.roommate-move-in-page .move-in-preview h2{font-size:24px;margin-right:37px}.roommate-move-in-page .move-in-preview-row{padding-left:33px}.roommate-move-in-page .move-in-preview-row p{font-size:14px}.roommate-move-in-page .move-in-house{width:78px;height:78px;top:-48px}.roommate-move-in-page .move-in-grid{gap:25px}.roommate-move-in-page .move-in-card h3{font-size:23px}}
+@media(max-width:760px){.roommate-move-in-page .lt-breadcrumb{font-size:12px;gap:8px;margin-block:18px}.roommate-move-in-page .move-in-hero{grid-template-columns:1fr;padding:26px var(--side) 39px;gap:40px;border-radius:0 0 31px 31px}.roommate-move-in-page .lt-eyebrow{margin-bottom:17px}.roommate-move-in-page h1{font-size:clamp(35px,9.6vw,53px);line-height:1.09}.roommate-move-in-page .lt-heroBody{font-size:17px;line-height:1.65;margin-top:21px}.roommate-move-in-page .lt-heroSupport{font-size:16px;margin-top:16px}.roommate-move-in-page .lt-ctaRow{margin-top:21px;gap:8px 21px}.roommate-move-in-page .move-in-hero .lt-primaryCta{width:100%;font-size:14px;min-height:48px}.roommate-move-in-page .move-in-secondary{font-size:14px}.roommate-move-in-page .move-in-app-jump{font-size:13px;margin-top:17px}.roommate-move-in-page .move-in-preview{transform:none;width:min(100%,440px);justify-self:center;padding:28px 26px 25px;margin-top:20px}.roommate-move-in-page .move-in-preview h2{font-size:26px;margin-right:63px}.roommate-move-in-page .move-in-house{width:78px;height:78px;top:-41px;right:12px}.roommate-move-in-page .move-in-preview-row{padding:21px 0 17px 35px}.roommate-move-in-page .move-in-preview-row h3{font-size:18px}.roommate-move-in-page .move-in-preview-row p{font-size:15px}.roommate-move-in-page .move-in-section{padding:48px 0}.roommate-move-in-page .move-in-section h2{font-size:33px;line-height:1.16;margin-bottom:21px;max-width:24ch}.roommate-move-in-page .move-in-section>p{font-size:17px}.roommate-move-in-page .move-in-grid{grid-template-columns:1fr;gap:27px;margin:28px 0}.roommate-move-in-page .move-in-card{padding-top:24px}.roommate-move-in-page .move-in-card h3{font-size:26px}.roommate-move-in-page .move-in-card p{font-size:17px}.roommate-move-in-page [aria-labelledby="starter-checklist"] .move-in-card{grid-template-columns:1fr;gap:19px;padding-block:28px}.roommate-move-in-page [aria-labelledby="starter-checklist"] .move-in-card ul{grid-template-columns:1fr;gap:9px;margin:0}.roommate-move-in-page [aria-labelledby="starter-checklist"] .move-in-card li{font-size:17px}.roommate-move-in-page .move-in-definitions{grid-template-columns:1fr;margin-top:18px}.roommate-move-in-page .move-in-definitions>div{padding-block:21px}.roommate-move-in-page .move-in-column-help{padding-block:21px}.roommate-move-in-page summary{font-size:19px}.roommate-move-in-page .move-in-note{padding-left:17px}.roommate-move-in-page .move-in-table-scroll{border-radius:21px}.roommate-move-in-page .move-in-table-scroll table{font-size:16px}.roommate-move-in-page .move-in-table-scroll :is(th,td){padding:21px 18px}.roommate-move-in-page .move-in-table-scroll tbody th{font-size:18px}.roommate-move-in-page .move-in-agreements li{padding:22px 0 22px 44px}.roommate-move-in-page .move-in-agreements li:before{top:25px}.roommate-move-in-page .move-in-app{padding:27px 24px;border-radius:25px}.roommate-move-in-page .move-in-app h3{font-size:27px}.roommate-move-in-page .move-in-app>p{font-size:16px}.roommate-move-in-page .move-in-faq{grid-template-columns:1fr;gap:29px}.roommate-move-in-page .move-in-faq h3{font-size:25px}.roommate-move-in-page .move-in-faq p{font-size:17px}.roommate-move-in-page .lt-pageMeta{font-size:12px;padding-block:26px 38px}}
+@media(max-width:370px){.roommate-move-in-page h1{font-size:34px}.roommate-move-in-page .lt-primaryCta{font-size:13px}.roommate-move-in-page .move-in-secondary{font-size:13px}.roommate-move-in-page .move-in-preview{padding-inline:22px}.roommate-move-in-page .move-in-section h2{font-size:30px}.roommate-move-in-page .move-in-preview h2{font-size:24px;margin-right:49px}.roommate-move-in-page .move-in-app{padding-inline:22px}}
+@media(prefers-reduced-motion:no-preference){.roommate-move-in-page .move-in-preview-row h3:after{animation:move-in-check .3s cubic-bezier(.2,.7,.3,1) both}.roommate-move-in-page .move-in-preview-row:nth-of-type(2) h3:after{animation-delay:.16s}.roommate-move-in-page .move-in-preview-row:nth-of-type(3) h3:after{animation-delay:.32s}.roommate-move-in-page .motion-paused .move-in-preview-row h3:after{animation-play-state:paused}@keyframes move-in-check{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}}
+@media(prefers-reduced-motion:reduce),(scripting:none){.roommate-move-in-page .move-in-preview-row h3:after{animation:none}}
+
+.roommate-move-in-page .move-in-nowrap{white-space:nowrap}
+
+.roommate-move-in-page .move-in-row-label{display:none}
+@media(max-width:599px){.roommate-move-in-page .move-in-row-label{display:block;margin-bottom:12px;font:700 16px/1.45 Man,system-ui,sans-serif;color:var(--green);letter-spacing:-.025em}.roommate-move-in-page .move-in-row-label:before{content:attr(data-row-label)}}
+
+/* Keep the original Decision value readable as one word, including Repayment. */
+.roommate-move-in-page .move-in-table-scroll tbody th,.roommate-move-in-page .move-in-table-scroll :is(th,td):nth-child(2){padding-inline:14px}
+.roommate-move-in-page .move-in-table-scroll tbody td:nth-child(2){white-space:nowrap}
