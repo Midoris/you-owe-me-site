@@ -117,3 +117,6 @@ body.reader-page.roommate-template-es-reader .roommate-template-iphone-handoff h
    at enlarged text. Source links and their accessible names stay unchanged. */
 .roommate-template-es-reader .lt-breadcrumb>[aria-hidden="true"]{display:none}
 .roommate-template-es-reader .lt-breadcrumb>a~a:before,.roommate-template-es-reader .lt-breadcrumb>span:not([aria-hidden]):before{content:"/" / "";display:inline;margin-inline-end:7px;color:var(--sub);font-weight:470}
+/* Keep the workbook anchor steady if the QR fails. Reserve the image and the single instruction line with its gap. */
+body.reader-page.roommate-template-es-reader .roommate-template-iphone-handoff[data-iphone-handoff-mode="visible"] .iphone-handoff__visible-layout:has(>[data-iphone-handoff-qr][hidden]){grid-template-columns:minmax(0,1fr) 200px;min-block-size:200px}
+body.reader-page.roommate-template-es-reader .roommate-template-iphone-handoff[data-iphone-handoff-mode="visible"] .iphone-handoff__visible-copy:has(>[data-iphone-handoff-instruction][hidden]){padding-block-end:calc(4em / 3 + .55rem)}
