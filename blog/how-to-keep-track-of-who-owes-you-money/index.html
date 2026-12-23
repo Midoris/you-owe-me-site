@@ -212,46 +212,37 @@
     }
     </script>
 
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="stylesheet" href="/assets/css/fontawesome-all.min.css" />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Merriweather:300,700,300italic,700italic%7CSource+Sans+Pro:900&amp;display=swap" />
-    <link rel="stylesheet" href="/assets/css/main.css" />
-    <noscript><link rel="stylesheet" href="/assets/css/noscript.css" /></noscript>
-    <link rel="stylesheet" href="/styles/blog.css" />
-    <link rel="stylesheet" href="/styles/site-nav.css?v=ar20261020" />
-    <link rel="stylesheet" href="/styles/tools.css" />
-    <link rel="stylesheet" href="/styles/running-balance-answer.css" />
-    <link rel="stylesheet" href="/styles/repayment-reminder-text-examples.css" />
-    <link rel="stylesheet" href="/styles/best-next-step.css" />
-    <link rel="stylesheet" href="/styles/money-owed-record-answer.css?v=opening20261212-1" />
+    <link rel="preload" href="/assets/home/manrope.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/assets/home/dm-sans.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/styles/loan-import-entry.css?v=20260925-mobile-layout-1" />
+    <link rel="stylesheet" href="/styles/reader.css" />
+    <link rel="stylesheet" href="/styles/reader-articles.css" />
+    <link rel="stylesheet" href="/styles/reader-loan-import.css" />
+    <link rel="stylesheet" href="/styles/reader-notes-ledger.css" />
     <link rel="stylesheet" href="/styles/app-language-support.css" />
-    <link rel="stylesheet" href="/styles/iphone-handoff.css?v=iphone-handoff-phase-d-20260914-1" />
     <noscript><style>html.keep-track-editorial-document[lang="en"] body.money-owed-record-page .template-card .copy-button { display: none !important; }</style></noscript>
-      <link rel="stylesheet" href="/styles/loan-import-entry.css?v=20260925-mobile-layout-1" />
   </head>
 
-  <body class="is-preload blog-page running-balance-answer-page money-owed-record-page site-nav-page">
+  <body class="reader-page article blog-page running-balance-answer-page money-owed-record-page site-nav-page notes-ledger-page">
     <div id="wrapper" class="fade-in">
       <header id="header">
         <a href="../../" class="logo">You Owe Me</a>
       </header>
 
       <nav id="nav">
-        <ul class="links">
-          <li><a href="/">You Owe Me</a></li>
+        <a href="/" class="identity"><img width="36" height="36" alt="" src="/images/shared/brand/icon_3_0.png">You Owe Me</a><ul class="links" id="navigation">
           <li><a href="/solutions/">Solutions</a></li>
           <li><a href="/features/">Features</a></li>
           <li><a href="/reviews/">Reviews</a></li>
           <li><a href="/tools/">Tools</a></li>
           <li><a href="/compare/">Compare</a></li>
-          <li class="active"><a href="/blog/">Blog</a></li>
+          <li class="active"><a href="/blog/" aria-current="page">Blog</a></li>
         </ul>
-      </nav>
+      <div class="navend"><a class="get" href="https://apps.apple.com/us/app/loan-tracker-you-owe-me/id1147058670?ppid=0ad25f49-9026-4d8b-99ea-9581a98702db&amp;pt=117888502&amp;ct=website_cta&amp;mt=8" data-cta-location="navigation">Get the app <svg class="sym next" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"></path></svg></a><button class="menu" type="button" aria-controls="navigation" aria-label="Open menu" aria-expanded="false"><svg class="sym menu" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24"><path d="M3 8h18M3 16h18"></path></svg><svg class="sym close" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"></path></svg></button></div></nav>
 
-      <div id="main">
+      <div class="read-progress" aria-hidden="true"></div><div id="main" role="main" data-reader-article-feedback>
         <article class="post featured">
-          <nav class="lt-breadcrumb" aria-label="Breadcrumb">
+          <div class="banner notes-banner"><div class="bound"><nav class="lt-breadcrumb" aria-label="Breadcrumb">
             <a href="/">Home</a>
             <span aria-hidden="true">/</span>
             <a href="/blog/">Blog</a>
@@ -261,11 +252,11 @@
 
           <section class="lt-toolsHero rb-answer-hero mow-hero">
             <div class="lt-toolsHeroCopy">
-              <header class="major"><h1>How to Keep Track of Who Owes You Money</h1></header>
+              <header class="major"><h1>How to Keep Track of <em>Who Owes You Money</em></h1></header>
               <p class="lt-heroBody">Keep a separate note for each person and currency. Write down what they owe and why, then add each payment with its date. Subtract only money you’ve received.</p>
               <div class="mow-live-note" aria-label="Example record for Alex">
-                <p>June 10 · Alex owes me $80 for dinner and tickets.</p>
-                <p>June 12 · Received $30. Alex still owes me $50.</p>
+                <p><span class="notes-record-date">June 10</span> · Alex owes me <b>$80</b> for dinner and tickets.</p>
+                <p><span class="notes-record-date">June 12</span> · Received $30. Alex still owes me <b class="notes-current motion-paused" data-motion>$50</b>.</p>
               </div>
             </div>
           <section class="lt-toolsSection rb-answer-section" id="simple-record" aria-labelledby="simple-record-title">
@@ -275,7 +266,7 @@
               <article class="mow-message-card template-card" data-template-id="money-owed-blank-record" data-tone="clear" data-category="record">
                 <h3 class="sr-only">blank template</h3>
                 <button type="button" class="copy-button" data-copy-template="money-owed-blank-record" aria-label="Copy blank template">Copy blank template</button>
-                <p class="mow-editorial-copy-feedback" data-copy-feedback role="status" aria-live="polite"></p>
+                <div class="notes-feedback-space"><p class="mow-editorial-copy-feedback" data-copy-feedback role="status" aria-live="polite"></p></div>
                 <p class="mow-template-help">Paste it into Notes and replace the brackets. Add a line for each payment.</p>
                 <p class="template-card__message" data-template="Who owes whom: [name] owes [name]&#10;Currency: [currency]&#10;Original amount: [amount]&#10;Reason and date: [reason], [date]&#10;Repayments: [date] - [amount actually paid]&#10;Total repaid: [amount]&#10;Still owed: [original amount minus total repaid]&#10;Status: [unpaid / partly paid / paid / needs checking]&#10;Next payment or check-in: [date or not agreed]">Who owes whom: [name] owes [name]
 Currency: [currency]
@@ -294,6 +285,7 @@ Next payment or check-in: [date or not agreed]</p>
 
           </section>
 
+</div></div><div class="reading bound"><div class="copy">
           <section class="lt-toolsSection rb-answer-section mow-status-example" aria-labelledby="who-still-owes-title">
             <h2 id="who-still-owes-title">Who paid and who still owes?</h2>
             <dl class="mow-three-statuses">
@@ -352,13 +344,13 @@ Next payment or check-in: [date or not agreed]</p>
                 <p class="mow-script-heading" role="heading" aria-level="3">Confirm the original and remaining amount</p>
                 <blockquote class="template-card__message" data-template="Just keeping my notes clear - I have the original amount as [amount], [amount paid] paid back, and [remaining amount] still open for [reason]. Does that match your side?">Just keeping my notes clear - I have the original amount as [amount], [amount paid] paid back, and [remaining amount] still open for [reason]. Does that match your side?</blockquote>
                 <button type="button" class="copy-button" data-copy-template="record-confirmation-full" aria-label="Copy text to confirm both amounts">Copy text</button>
-                <p class="mow-editorial-copy-feedback" data-copy-feedback role="status" aria-live="polite"></p>
+                <div class="notes-feedback-space"><p class="mow-editorial-copy-feedback" data-copy-feedback role="status" aria-live="polite"></p></div>
               </article>
               <article class="mow-message-card template-card" data-template-id="record-confirmation-short" data-tone="clear" data-category="confirmation">
                 <p class="mow-script-heading" role="heading" aria-level="3">Confirm the current open amount</p>
                 <blockquote class="template-card__message" data-template="I am updating my record so I do not lose track. I have [remaining amount] still open for [reason]. Let me know if I missed anything.">I am updating my record so I do not lose track. I have [remaining amount] still open for [reason]. Let me know if I missed anything.</blockquote>
                 <button type="button" class="copy-button" data-copy-template="record-confirmation-short" aria-label="Copy text to check the balance">Copy text</button>
-                <p class="mow-editorial-copy-feedback" data-copy-feedback role="status" aria-live="polite"></p>
+                <div class="notes-feedback-space"><p class="mow-editorial-copy-feedback" data-copy-feedback role="status" aria-live="polite"></p></div>
               </article>
             </div>
             <p>Give the other person room to correct a missing payment or a different understanding of the amount.</p>
@@ -372,58 +364,58 @@ Next payment or check-in: [date or not agreed]</p>
             <div class="rb-tableWrap" role="region" aria-label="Example money owed ledger" tabindex="0">
               <table class="rb-answer-table mow-ledger-table" role="table">
                 <caption>Example ledger for tracking money owed, repayments, and what is still open</caption>
-                <thead>
-                  <tr>
-                    <th scope="col">Date</th>
-                    <th scope="col">Person</th>
-                    <th scope="col">What it was for</th>
-                    <th scope="col">Original amount</th>
-                    <th scope="col">Repaid</th>
-                    <th scope="col">Still open</th>
-                    <th scope="col">Status</th>
-                    <th scope="col">Next step</th>
+                <thead role="rowgroup">
+                  <tr role="row">
+                    <th scope="col" role="columnheader" id="notes-t1-c0">Date</th>
+                    <th scope="col" role="columnheader" id="notes-t1-c1">Person</th>
+                    <th scope="col" role="columnheader" id="notes-t1-c2">What it was for</th>
+                    <th scope="col" role="columnheader" id="notes-t1-c3">Original amount</th>
+                    <th scope="col" role="columnheader" id="notes-t1-c4">Repaid</th>
+                    <th scope="col" role="columnheader" id="notes-t1-c5">Still open</th>
+                    <th scope="col" role="columnheader" id="notes-t1-c6">Status</th>
+                    <th scope="col" role="columnheader" id="notes-t1-c7">Next step</th>
                   </tr>
                 </thead>
-                <tbody>
-                  <tr>
-                    <th scope="row" data-label="Date">Jun 10</th>
-                    <td data-label="Person">Alex</td>
-                    <td data-label="What it was for">Dinner and tickets</td>
-                    <td data-label="Original amount">$80</td>
-                    <td data-label="Repaid">$30</td>
-                    <td data-label="Still open">$50</td>
-                    <td data-label="Status"><span class="mow-status mow-status--partial">Partly paid</span></td>
-                    <td data-label="Next step">Check in Friday</td>
+                <tbody role="rowgroup">
+                  <tr role="row">
+                    <th scope="row" data-label="Date" role="rowheader" id="notes-t1-r1">Jun 10</th>
+                    <td data-label="Person" role="cell" headers="notes-t1-c1 notes-t1-r1">Alex</td>
+                    <td data-label="What it was for" role="cell" headers="notes-t1-c2 notes-t1-r1">Dinner and tickets</td>
+                    <td data-label="Original amount" role="cell" headers="notes-t1-c3 notes-t1-r1">$80</td>
+                    <td data-label="Repaid" role="cell" headers="notes-t1-c4 notes-t1-r1">$30</td>
+                    <td data-label="Still open" role="cell" headers="notes-t1-c5 notes-t1-r1">$50</td>
+                    <td data-label="Status" role="cell" headers="notes-t1-c6 notes-t1-r1"><span class="mow-status mow-status--partial">Partly paid</span></td>
+                    <td data-label="Next step" role="cell" headers="notes-t1-c7 notes-t1-r1">Check in Friday</td>
                   </tr>
-                  <tr>
-                    <th scope="row" data-label="Date">Jun 12</th>
-                    <td data-label="Person">Maya</td>
-                    <td data-label="What it was for">Taxi share</td>
-                    <td data-label="Original amount">$18</td>
-                    <td data-label="Repaid">$18</td>
-                    <td data-label="Still open">$0</td>
-                    <td data-label="Status"><span class="mow-status mow-status--paid">Paid</span></td>
-                    <td data-label="Next step">No action</td>
+                  <tr role="row">
+                    <th scope="row" data-label="Date" role="rowheader" id="notes-t1-r2">Jun 12</th>
+                    <td data-label="Person" role="cell" headers="notes-t1-c1 notes-t1-r2">Maya</td>
+                    <td data-label="What it was for" role="cell" headers="notes-t1-c2 notes-t1-r2">Taxi share</td>
+                    <td data-label="Original amount" role="cell" headers="notes-t1-c3 notes-t1-r2">$18</td>
+                    <td data-label="Repaid" role="cell" headers="notes-t1-c4 notes-t1-r2">$18</td>
+                    <td data-label="Still open" role="cell" headers="notes-t1-c5 notes-t1-r2">$0</td>
+                    <td data-label="Status" role="cell" headers="notes-t1-c6 notes-t1-r2"><span class="mow-status mow-status--paid">Paid</span></td>
+                    <td data-label="Next step" role="cell" headers="notes-t1-c7 notes-t1-r2">No action</td>
                   </tr>
-                  <tr>
-                    <th scope="row" data-label="Date">Jun 15</th>
-                    <td data-label="Person">Chris</td>
-                    <td data-label="What it was for">Groceries</td>
-                    <td data-label="Original amount">$42</td>
-                    <td data-label="Repaid">$0</td>
-                    <td data-label="Still open">$42</td>
-                    <td data-label="Status"><span class="mow-status mow-status--open">Open</span></td>
-                    <td data-label="Next step">Reminder next week</td>
+                  <tr role="row">
+                    <th scope="row" data-label="Date" role="rowheader" id="notes-t1-r3">Jun 15</th>
+                    <td data-label="Person" role="cell" headers="notes-t1-c1 notes-t1-r3">Chris</td>
+                    <td data-label="What it was for" role="cell" headers="notes-t1-c2 notes-t1-r3">Groceries</td>
+                    <td data-label="Original amount" role="cell" headers="notes-t1-c3 notes-t1-r3">$42</td>
+                    <td data-label="Repaid" role="cell" headers="notes-t1-c4 notes-t1-r3">$0</td>
+                    <td data-label="Still open" role="cell" headers="notes-t1-c5 notes-t1-r3">$42</td>
+                    <td data-label="Status" role="cell" headers="notes-t1-c6 notes-t1-r3"><span class="mow-status mow-status--open">Open</span></td>
+                    <td data-label="Next step" role="cell" headers="notes-t1-c7 notes-t1-r3">Reminder next week</td>
                   </tr>
-                  <tr>
-                    <th scope="row" data-label="Date">Jun 18</th>
-                    <td data-label="Person">Group gift</td>
-                    <td data-label="What it was for">Shared birthday gift</td>
-                    <td data-label="Original amount">$120</td>
-                    <td data-label="Repaid">$75</td>
-                    <td data-label="Still open">$45</td>
-                    <td data-label="Status"><span class="mow-status mow-status--partial">Partly paid</span></td>
-                    <td data-label="Next step">Track remaining people</td>
+                  <tr role="row">
+                    <th scope="row" data-label="Date" role="rowheader" id="notes-t1-r4">Jun 18</th>
+                    <td data-label="Person" role="cell" headers="notes-t1-c1 notes-t1-r4">Group gift</td>
+                    <td data-label="What it was for" role="cell" headers="notes-t1-c2 notes-t1-r4">Shared birthday gift</td>
+                    <td data-label="Original amount" role="cell" headers="notes-t1-c3 notes-t1-r4">$120</td>
+                    <td data-label="Repaid" role="cell" headers="notes-t1-c4 notes-t1-r4">$75</td>
+                    <td data-label="Still open" role="cell" headers="notes-t1-c5 notes-t1-r4">$45</td>
+                    <td data-label="Status" role="cell" headers="notes-t1-c6 notes-t1-r4"><span class="mow-status mow-status--partial">Partly paid</span></td>
+                    <td data-label="Next step" role="cell" headers="notes-t1-c7 notes-t1-r4">Track remaining people</td>
                   </tr>
                 </tbody>
               </table>
@@ -534,38 +526,38 @@ Next payment or check-in: [date or not agreed]</p>
             <div class="rb-tableWrap" role="region" aria-label="Method choice table for tracking money owed" tabindex="0">
               <table class="rb-answer-table mow-method-table" role="table">
                 <caption>How to choose between a note, calculator, running balance, group tracker, or app</caption>
-                <thead>
-                  <tr>
-                    <th scope="col">Situation</th>
-                    <th scope="col">Usually enough</th>
-                    <th scope="col">Why</th>
+                <thead role="rowgroup">
+                  <tr role="row">
+                    <th scope="col" role="columnheader" id="notes-t2-c0">Situation</th>
+                    <th scope="col" role="columnheader" id="notes-t2-c1">Usually enough</th>
+                    <th scope="col" role="columnheader" id="notes-t2-c2">Why</th>
                   </tr>
                 </thead>
-                <tbody>
-                  <tr>
-                    <th scope="row">One small amount, likely paid soon</th>
-                    <td data-label="Usually enough">Note or message</td>
-                    <td data-label="Why">There is only one amount and no repayment history yet.</td>
+                <tbody role="rowgroup">
+                  <tr role="row">
+                    <th scope="row" role="rowheader" id="notes-t2-r1">One small amount, likely paid soon</th>
+                    <td data-label="Usually enough" role="cell" headers="notes-t2-c1 notes-t2-r1">Note or message</td>
+                    <td data-label="Why" role="cell" headers="notes-t2-c2 notes-t2-r1">There is only one amount and no repayment history yet.</td>
                   </tr>
-                  <tr>
-                    <th scope="row">One amount with a partial repayment</th>
-                    <td data-label="Usually enough"><a href="/tools/partial-repayment-calculator/">Partial Repayment Calculator</a></td>
-                    <td data-label="Why">You need to subtract what was paid and show what is still open.</td>
+                  <tr role="row">
+                    <th scope="row" role="rowheader" id="notes-t2-r2">One amount with a partial repayment</th>
+                    <td data-label="Usually enough" role="cell" headers="notes-t2-c1 notes-t2-r2"><a href="/tools/partial-repayment-calculator/">Partial Repayment Calculator</a></td>
+                    <td data-label="Why" role="cell" headers="notes-t2-c2 notes-t2-r2">You need to subtract what was paid and show what is still open.</td>
                   </tr>
-                  <tr>
-                    <th scope="row">Several back-and-forth expenses with one person</th>
-                    <td data-label="Usually enough"><a href="/tools/running-balance-calculator/">Running Balance Calculator</a> or running balance app</td>
-                    <td data-label="Why">The current amount changes after each new expense or repayment.</td>
+                  <tr role="row">
+                    <th scope="row" role="rowheader" id="notes-t2-r3">Several back-and-forth expenses with one person</th>
+                    <td data-label="Usually enough" role="cell" headers="notes-t2-c1 notes-t2-r3"><a href="/tools/running-balance-calculator/">Running Balance Calculator</a> or running balance app</td>
+                    <td data-label="Why" role="cell" headers="notes-t2-c2 notes-t2-r3">The current amount changes after each new expense or repayment.</td>
                   </tr>
-                  <tr>
-                    <th scope="row">You paid first for a group</th>
-                    <td data-label="Usually enough"><a href="/tools/group-payback-calculator/">Group Payback Calculator</a></td>
-                    <td data-label="Why">You need to know who paid, who partly paid, and who still owes.</td>
+                  <tr role="row">
+                    <th scope="row" role="rowheader" id="notes-t2-r4">You paid first for a group</th>
+                    <td data-label="Usually enough" role="cell" headers="notes-t2-c1 notes-t2-r4"><a href="/tools/group-payback-calculator/">Group Payback Calculator</a></td>
+                    <td data-label="Why" role="cell" headers="notes-t2-c2 notes-t2-r4">You need to know who paid, who partly paid, and who still owes.</td>
                   </tr>
-                  <tr>
-                    <th scope="row">This happens often or across several people</th>
-                    <td data-label="Usually enough">You Owe Me</td>
-                    <td data-label="Why">You need history, reminders, receipts, partial repayments, and one clear place to keep the record.</td>
+                  <tr role="row">
+                    <th scope="row" role="rowheader" id="notes-t2-r5">This happens often or across several people</th>
+                    <td data-label="Usually enough" role="cell" headers="notes-t2-c1 notes-t2-r5">You Owe Me</td>
+                    <td data-label="Why" role="cell" headers="notes-t2-c2 notes-t2-r5">You need history, reminders, receipts, partial repayments, and one clear place to keep the record.</td>
                   </tr>
                 </tbody>
               </table>
@@ -702,7 +694,7 @@ Next payment or check-in: [date or not agreed]</p>
             <li><a href="/blog/" class="button">Back to blog</a></li>
             <li><a href="/tools/partial-repayment-calculator/" class="button">Partial Repayment Calculator</a></li>
           </ul>
-        </article>
+</div><aside><details class="outline" open><summary>On this page</summary><nav aria-label="On this page"><a href="#simple-record-title">Money owed template for Notes</a><a href="#who-still-owes-title">Who paid and who still owes?</a><a href="#you-owe-me-helps-title">When Alex pays you again</a><a href="#confirm-message-title">A simple message to confirm the record</a><a href="#example-ledger-title">Example money-owed ledger</a><a href="#direct-answer-title">Start with the current amount, not just the original amount</a><a href="#loan-import-offer-title">Start with one loan you already have recorded</a><a href="#calculator-enough-title">When a calculator is enough</a><a href="#best-next-step-blog_how_to_keep_track_of_who_owes_you_money-title">Best next step: start with what is unclear</a><a href="#faq-title">Questions about tracking money owed</a><a href="#final-cta-title">Keep the record clear before it becomes awkward</a></nav></details></aside></div>        </article>
       </div>
 
       <div id="copyright">
@@ -728,15 +720,10 @@ Next payment or check-in: [date or not agreed]</p>
     <script src="/scripts/sales.js?v=kohome20261106"></script>
     <script src="/scripts/repayment-reminder-text-examples.js?v=editorial20261201-13"></script>
     <script type="module" src="/scripts/analytics.js?v=editorial20261201-17"></script>
-    <script src="/assets/js/jquery.min.js"></script>
-    <script src="/assets/js/jquery.scrollex.min.js"></script>
-    <script src="/assets/js/jquery.scrolly.min.js"></script>
-    <script src="/assets/js/browser.min.js"></script>
-    <script src="/assets/js/breakpoints.min.js"></script>
-    <script src="/assets/js/util.js"></script>
-    <script src="/assets/js/main.js?v=kohome20261106"></script>
     <script src="/scripts/app-language-support.js?v=kohome20261106"></script>
       <script type="module" src="/scripts/loan-import-entry.mjs?v=20261018-review1"></script>
     <script type="module" src="/scripts/iphone-handoff.mjs?v=iphone-handoff-phase-d-20260914-1"></script>
+    <script src="/scripts/reader.js"></script>
+    <script src="/scripts/reader-article-feedback.js"></script>
   </body>
 </html>

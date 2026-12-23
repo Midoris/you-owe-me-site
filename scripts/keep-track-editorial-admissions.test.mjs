@@ -1,3 +1,4 @@
+import {normalizeReviewedKeepTrackReaderSource as inverseKeepTrackReader} from '../tests/helpers/reviewed-keep-track-reader.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
@@ -12,7 +13,7 @@ const allowed=['blog/how-to-keep-track-of-who-owes-you-money/index.html','styles
 test('keep-track guide and exact English cache metadata reviewed fragments reverse only exact unique changes on seven agreed paths',()=>{
  assert.deepEqual(Object.keys(admissions).sort(),allowed.sort());
  for(const [file,pairs] of Object.entries(admissions)){
-  const current=normalizeReviewedRunningCalcEditorialSource(read(file),file),previous=old(file);let restored=current;
+  const current=normalizeReviewedRunningCalcEditorialSource(inverseKeepTrackReader(read(file),file),file),previous=old(file);let restored=current;
   for(const [now,before] of pairs){assert.notEqual(now,current);assert.ok(now.length>0);assert.equal(previous.includes(now),false,file);assert.equal(restored.split(now).length,2,file);restored=restored.replace(now,()=>before);}
   assert.equal(restored,previous,file);
   assert.equal(normalizeReviewedKeepTrackEditorialSource(previous,file),previous,file);
@@ -35,7 +36,7 @@ test('keep-track asset aliases admit only exact reviewed hashes and retain older
 });
 test('mutations within keep-track guide and exact English cache metadata fragments and duplicate fragments remain observable to historical guards',()=>{
  for(const [file,pairs] of Object.entries(admissions)){
-  const current=normalizeReviewedRunningCalcEditorialSource(read(file),file),baseline=normalizeReviewedSeoSource(old(file),file);
+  const current=normalizeReviewedRunningCalcEditorialSource(inverseKeepTrackReader(read(file),file),file),baseline=normalizeReviewedSeoSource(old(file),file);
   for(const [now] of pairs){assert.equal(current.split(now).length,2,file+': unique mutation target');const middle=Math.floor(now.length/2);const changed=current.replace(now,now.slice(0,middle)+'\nUNREVIEWED CHANGE\n'+now.slice(middle));
    assert.notEqual(changed,current,file+': mutation applied');assert.notEqual(normalizeReviewedSeoSource(changed,file),baseline,file);
    if(file.endsWith("index.html")){assert.notEqual(normalizeReviewedKoreanMoneyOwedIntegration(changed),normalizeReviewedKoreanMoneyOwedIntegration(old(file)));assert.notEqual(normalizeReviewedKoreanMoneyOwedIntegration(current+now),normalizeReviewedKoreanMoneyOwedIntegration(old(file)));}
