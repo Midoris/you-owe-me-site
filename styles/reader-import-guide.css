@@ -105,3 +105,11 @@ body.reader-import-guide.article .copy .ig-table tbody tr:last-child :is(th,td){
 
 /* Keep the entire line visible as text grows; the dated key becomes two readable pairs per row. */
 @container(max-width:16em){.reader-import-guide .ig-graph-key{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 8px}.reader-import-guide .ig-graph-key>div{display:grid;align-content:start;justify-items:center;row-gap:5px}.reader-import-guide .ig-graph-key b{margin-top:0}.reader-import-guide .ig-new-lending em{flex-basis:100%}}
+
+/* The eligible QR replaces only this badge. Convert its exact intrinsic height
+   and two existing 15px margins into the QR panel's own symmetric padding.
+   Hidden QR roots (touch/noJS) retain the accepted layout, without a spare slot. */
+.reader-import-guide .lit-app:has(>.iphone-handoff:not([hidden])){--ig-badge-space:calc(158px * 40 / 119.66407 + 30px);display:flex;flex-direction:column}
+.reader-import-guide .lit-app:has(>.iphone-handoff:not([hidden]))>.lt-appStoreBtn:not([hidden]){display:block;inline-size:158px;max-inline-size:100%;margin-block:15px;flex:none}
+.reader-import-guide .lit-app:has(>.iphone-handoff:not([hidden])) .iphone-handoff__visible-layout{min-block-size:200px}
+.reader-import-guide .lit-app:has(>.lt-appStoreBtn[hidden])>.iphone-handoff:not([hidden]){padding-block:calc(22px + var(--ig-badge-space) / 2)}
