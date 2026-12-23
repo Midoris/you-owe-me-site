@@ -1,0 +1,154 @@
+/* Roommate rules: four source rules, three separate cost categories and repayments. */
+.reader-roommate-rules .rms-hero{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);align-items:center;gap:32px 8%;padding-block:40px 60px}
+.reader-roommate-rules .rms-hero>.lt-breadcrumb{grid-column:1/-1;font-size:13px;line-height:1.6;margin:0 0 12px}
+.reader-roommate-rules .lt-breadcrumb [aria-current],.reader-roommate-rules .lt-breadcrumb [aria-hidden]:nth-last-child(2){display:none}
+.reader-roommate-rules .rms-hero h1{font-size:clamp(42px,4.1vw,61px);line-height:1.08;margin:0;max-width:18ch}
+.reader-roommate-rules .rms-hero h1 em{display:inline}
+.reader-roommate-rules .lt-eyebrow{font:720 12px/1.6 DM,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.09em;color:var(--green);margin-bottom:20px}
+.reader-roommate-rules .lt-heroBody{font-size:21px;line-height:1.7;margin-top:25px;max-width:45ch}
+.reader-roommate-rules .lt-ctaRow{display:flex;flex-wrap:wrap;align-items:center;gap:16px 25px;margin-top:25px}
+.reader-roommate-rules .lt-primaryCta,.reader-roommate-rules .rms-copy-button{display:inline-flex;align-items:center;justify-content:center;background:#103e32;color:#fff;border:1px solid #103e32;min-height:48px;padding:12px 24px;border-radius:99px;font:700 15px/1.6 DM,system-ui,sans-serif;text-decoration:none}
+.reader-roommate-rules .lt-primaryCta:hover,.reader-roommate-rules .rms-copy-button:hover{background:#1b5945}
+.reader-roommate-rules .rms-quiet-app-link{font-size:14px;line-height:1.7;margin-top:20px}
+.reader-roommate-rules .rms-quiet-app-link a{min-height:44px;display:inline-flex;align-items:center}
+.reader-roommate-rules .rms-hero-rules{list-style:none;padding:0;margin:0;background:#ffffffed;border:1px solid #fff;border-radius:30px;box-shadow:0 20px 45px #123e3210;position:relative}
+.reader-roommate-rules .rms-hero-rules li{display:grid;grid-template-columns:52px minmax(0,1fr);gap:22px;align-items:center;position:relative;padding:23px 25px;font-size:17px;line-height:1.75;color:var(--sub)}
+.reader-roommate-rules .rms-hero-rules li+li{border-top:1px solid #d9eade}
+.reader-roommate-rules .rms-hero-rules li strong{display:block;font:740 21px/1.5 Man,system-ui,sans-serif;letter-spacing:-.035em;color:var(--ink);margin-bottom:4px}
+.reader-roommate-rules .rms-hero-rules li img{width:52px;height:52px;object-fit:contain;position:relative;z-index:1}
+.reader-roommate-rules .rms-hero-rules li:not(:last-child):after{content:"";position:absolute;left:50px;top:calc(50% + 30px);bottom:-39px;width:1px;background:#abd3ba}
+.reader-roommate-rules .rms-hero-rules li:last-child{border-radius:0 0 30px 30px;background:#ecf8f0}
+.reader-roommate-rules .rms-jump-links{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px 29px;padding-top:25px;border-top:1px solid #c5dfcf;font-size:14px;line-height:1.6}
+.reader-roommate-rules .rms-jump-links a{display:inline-flex;min-height:44px;align-items:center}
+.reader-roommate-rules .rm-rules-reading{display:block;max-width:1120px;width:calc(100% - 2 * var(--side));margin-inline:auto;padding-block:65px 90px}
+.reader-roommate-rules .copy>section>p{max-width:74ch}
+.reader-roommate-rules .copy .rm-section{margin-block:75px;scroll-margin-top:30px}
+.reader-roommate-rules .copy .rm-section:first-child{margin-top:0}
+.reader-roommate-rules .copy .rm-section>h2:first-child{margin-top:0;max-width:30ch}
+.reader-roommate-rules .copy .rm-record-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:35px 50px;margin:33px 0}
+.reader-roommate-rules .copy .rm-record-grid article{border-top:1px solid #cbe2d3;padding-top:24px}
+.reader-roommate-rules .copy .rm-record-grid article>span{font-size:13px;color:var(--green);display:inline-flex;align-items:center;justify-content:center;width:33px;height:33px;border:1px solid #badbc8;border-radius:50%}
+.reader-roommate-rules .copy .rm-record-grid h3{font-size:28px;line-height:1.35;margin:18px 0}
+.reader-roommate-rules .copy .rm-record-grid p{font-size:18px;line-height:1.8}
+.reader-roommate-rules .copy :is(.rm-card-grid,.rm-compare-grid,.rms-two-column-list){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 45px;margin-block:30px}
+.reader-roommate-rules .copy :is(.rm-card,.rm-compare-card){padding-block:25px;border-top:1px solid #cbe2d3}
+.reader-roommate-rules .copy :is(.rm-card,.rm-compare-card) h3{font-size:27px;line-height:1.4;margin:0 0 18px}
+.reader-roommate-rules .copy :is(.rm-card,.rm-compare-card) :is(p,li){font-size:17px;line-height:1.8}
+.reader-roommate-rules .copy .rm-small-close{border-top:1px solid #cbe2d3;padding-top:25px}
+.reader-roommate-rules .copy :is(.rm-note,.rms-limitation-note){font-size:15px;line-height:1.85;color:var(--sub);padding-left:20px;border-left:2px solid #c1e0cc;margin-block:25px}
+.reader-roommate-rules .copy .rm-result-card{padding:30px;border-radius:25px;background:#f0faf4;margin:30px 0}
+.reader-roommate-rules .copy .rm-result-card h3{font-size:24px;margin:0 0 17px}
+.reader-roommate-rules .copy .rm-result-card p{font-size:18px;line-height:1.8;margin:0}
+.reader-roommate-rules .copy .rm-table-wrap{overflow-x:auto;max-width:100%;border:1px solid #cbe2d3;border-radius:25px;margin:27px 0;scrollbar-width:thin;scrollbar-color:#8dbfa2 #eef8f1}
+body.reader-page.reader-roommate-rules .copy .rm-table{width:100%;font-size:16px;line-height:1.8;border-collapse:collapse;margin:0}
+.reader-roommate-rules .copy .rm-table caption{padding:22px 25px;background:#f2faf5;color:var(--sub);font-size:15px;line-height:1.7}
+.reader-roommate-rules .copy .rm-table :is(th,td){padding:21px 23px;vertical-align:top;border-bottom:1px solid #d7e8dd;text-align:left;overflow-wrap:normal;word-break:normal}
+.reader-roommate-rules .copy .rm-table thead th{font-size:13px;line-height:1.7;background:#eaf6ef;color:var(--sub)}
+.reader-roommate-rules .copy .rm-table tbody th{font-size:18px;line-height:1.7;background:#fff;font-weight:700;color:var(--ink)}
+.reader-roommate-rules .copy .rm-table tbody tr:last-child :is(th,td){border-bottom:0}
+body.reader-page.reader-roommate-rules .copy .rms-rules-table{min-width:730px;table-layout:fixed}
+.reader-roommate-rules .copy .rms-rules-table thead th:first-child{width:150px}
+.reader-roommate-rules .copy .rms-rules-table thead th:nth-child(2){width:180px}
+body.reader-page.reader-roommate-rules .copy .rms-couple-rent-table{min-width:0;table-layout:fixed;font-variant-numeric:tabular-nums}
+.reader-roommate-rules .copy .rms-couple-rent-table :is(th,td){padding:22px 19px;overflow-wrap:normal}
+.reader-roommate-rules .copy .rms-couple-rent-table td{font-size:22px;line-height:1.6;color:var(--green)}
+.reader-roommate-rules .copy .rms-couple-rent-table strong{font-weight:750}
+.reader-roommate-rules .copy .rms-couple-rent-table tbody tr:last-child :is(th,td){background:#edf9f2}
+body.reader-page.reader-roommate-rules .copy .rms-small-table{min-width:0;font-variant-numeric:tabular-nums}
+.reader-roommate-rules .copy .rms-small-table td{font-weight:750;color:var(--green);font-size:22px}
+.reader-roommate-rules .copy .rms-small-table tbody tr:last-child :is(th,td){background:#edf9f2}
+body.reader-page.reader-roommate-rules .copy .rms-ledger-table{min-width:820px;table-layout:fixed}
+body.reader-page.reader-roommate-rules .copy .rms-proof-table{min-width:1050px;table-layout:fixed}
+.reader-roommate-rules .copy :is(.rms-ledger-table,.rms-proof-table) th:first-child{width:150px}
+.reader-roommate-rules .copy :is(.rms-ledger-table,.rms-proof-table) thead th:nth-child(2){width:180px}
+.reader-roommate-rules .copy .rms-table-scroll-hint{font-size:13px;line-height:1.75;color:var(--sub);margin:20px 0 0}
+.reader-roommate-rules .copy [aria-labelledby="repayment-title"] .rms-table-scroll-hint{display:none}
+.reader-roommate-rules .copy .rms-formula-card{display:flex;align-items:center;flex-wrap:wrap;gap:13px 20px;padding:30px;background:#eef9f3;border-radius:24px;margin-block:30px;font:650 20px/1.65 Man,system-ui,sans-serif}
+.reader-roommate-rules .copy .rms-formula-card strong{color:var(--green)}
+.reader-roommate-rules .copy .rm-hero-visual{margin-block:32px 38px;max-width:920px}
+.reader-roommate-rules .copy .rm-hero-visual img{display:block;width:100%;height:auto;border-radius:27px}
+.reader-roommate-rules .copy .rms-monthly-answer{padding:32px;background:#eef9f3;border:1px solid #d2e8da;border-radius:26px;margin-block:30px}
+.reader-roommate-rules .copy .rms-monthly-answer h3{font-size:28px;line-height:1.4;margin:0 0 23px}
+.reader-roommate-rules .copy .rms-transfer-list{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.reader-roommate-rules .copy .rms-transfer-list li{font-size:19px;line-height:1.6;color:var(--green);border-left:2px solid #a5ceb6;padding-left:16px}
+.reader-roommate-rules .copy .rms-original-balances{padding-block:25px;margin:30px 0}
+.reader-roommate-rules .copy .rms-original-balances summary{font-size:20px;line-height:1.6;cursor:pointer}
+.reader-roommate-rules .copy .rms-original-balances li{font-size:17px;line-height:1.8}
+.reader-roommate-rules .copy .rm-product-section{padding:35px;border:1px solid #d2e8da;border-radius:30px;background:#eef9f3}
+.reader-roommate-rules .copy .rm-product-section h2{font-size:39px;line-height:1.25;margin-top:20px}
+.reader-roommate-rules .copy .rms-app-store-callout{border-top:1px solid #c2ddcc;margin-top:30px;padding-top:30px;display:grid;grid-template-columns:minmax(0,1fr) 235px;gap:0 45px}
+.reader-roommate-rules .copy .rms-app-store-callout>h3{font-size:28px;line-height:1.4;margin:0 0 20px}
+.reader-roommate-rules .copy .rms-app-store-callout>:not([data-iphone-handoff]){grid-column:1}
+.reader-roommate-rules .copy .rms-app-store-callout>[data-iphone-handoff]{grid-column:2;grid-row:1/6;align-self:center;width:235px;max-width:235px;min-width:0;padding:22px;border:1px solid #d2e8da;border-radius:24px}
+.reader-roommate-rules .copy .rms-app-store-callout>[data-iphone-handoff] .iphone-handoff__visible-layout{display:flex;flex-direction:column;gap:20px}
+.reader-roommate-rules .copy .rms-app-store-callout .iphone-handoff__qr{width:124px;height:124px;max-width:100%;margin:auto}
+.reader-roommate-rules .copy .rms-app-store-callout .iphone-handoff__instruction{font-size:14px;line-height:1.7}
+.reader-roommate-rules .copy .rms-app-store-callout .iphone-handoff__fallback{font-size:13px;line-height:1.7;min-height:44px;display:inline-flex;align-items:center}
+.reader-roommate-rules .copy .rms-app-note{font-size:14px;line-height:1.8;color:var(--sub)}
+.reader-roommate-rules .copy .lt-appStoreBtn{display:inline-flex;align-items:center}
+.reader-roommate-rules .copy .lt-appStoreBtn img{width:150px;height:auto}
+.reader-roommate-rules .copy .lt-textCta,.reader-roommate-rules .copy .lt-cardCta{min-height:44px;display:inline-flex;align-items:center;font-size:15px;line-height:1.7}
+.reader-roommate-rules .copy .rms-copy-panel{border:1px solid #d2e8da;border-radius:26px;background:#f6fbf7;padding:30px;margin:30px 0}
+.reader-roommate-rules .copy .rms-copy-header{display:flex;align-items:center;justify-content:space-between;gap:25px;margin-bottom:27px}
+.reader-roommate-rules .copy .rms-copy-header h3{font-size:25px;line-height:1.4;margin:0}
+.reader-roommate-rules .copy .rms-template-text{white-space:pre-wrap;overflow-wrap:anywhere;word-break:normal;font:480 16px/1.9 DM,system-ui,sans-serif;margin:0;color:var(--ink);background:none;border:0;padding:0}
+.reader-roommate-rules .copy .rms-copy-status{min-height:29px;font-size:14px;line-height:1.7;color:#103e32;margin:18px 0 0}
+.reader-roommate-rules .copy .rms-copy-status:empty{margin:0;min-height:0}
+.reader-roommate-rules .copy .rms-message-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px;margin-block:30px}
+.reader-roommate-rules .copy .rm-message-card{display:flex;flex-direction:column;align-items:start;padding:30px;background:#fff;border:1px solid #d2e8da;border-radius:26px}
+.reader-roommate-rules .copy .rm-message-card h3{font-size:26px;line-height:1.4;margin:0 0 22px}
+.reader-roommate-rules .copy .rm-message-card p{font-size:18px;line-height:1.85;margin:0 0 25px}
+.reader-roommate-rules .copy .rm-message-card button{margin-top:auto}
+.reader-roommate-rules .copy .rm-faq-item{padding-block:24px}
+.reader-roommate-rules .copy .rm-faq-item summary{font-size:20px;line-height:1.5;cursor:pointer}
+.reader-roommate-rules .copy .rm-faq-item p{font-size:18px;line-height:1.8}
+.reader-roommate-rules .copy .rm-related-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 45px;margin-top:30px}
+.reader-roommate-rules .copy .rm-related-grid .lt-toolCard{border-top:1px solid #c6dfcf;padding-top:25px}
+.reader-roommate-rules .copy .rm-related-grid h3{font-size:27px;line-height:1.4;margin:0 0 20px}
+.reader-roommate-rules .copy .rm-related-grid p{font-size:17px;line-height:1.8}
+.reader-roommate-rules .copy .rms-final-cta{background:#eef9f3;border:1px solid #d2e8da}
+.reader-roommate-rules .copy :is(.rm-table-wrap,.rms-copy-button,.rms-template-text,.rm-message-card p):focus-visible{outline:3px solid #287258;outline-offset:5px}
+.reader-roommate-rules .copy [data-iphone-handoff][hidden],.reader-roommate-rules .copy [data-iphone-handoff] [hidden],.reader-roommate-rules .copy [data-iphone-handoff-replaceable][hidden],.reader-roommate-rules .copy .rms-copy-button[hidden]{display:none!important}
+.reader-roommate-rules .copy [data-iphone-handoff]:not([hidden]):focus-within{display:block!important}
+@media(prefers-reduced-motion:no-preference){.reader-roommate-rules.reader-ready .rms-hero-rules li:last-child{animation:rm-repaid .7s ease-out both}.reader-roommate-rules.reader-ready .rms-hero-rules li:last-child.motion-paused{animation-play-state:paused}.reader-roommate-rules.reader-ready .rm-rent-result{animation:rm-rent-read .75s ease-out both}.reader-roommate-rules.reader-ready .rm-rent-result.motion-paused{animation-play-state:paused}@keyframes rm-repaid{from{background:transparent}to{background:#ecf8f0}}@keyframes rm-rent-read{0%{background:#fff}100%{background:#d9f2e4}}}
+@media(prefers-reduced-motion:reduce){.reader-roommate-rules .rms-hero-rules li,.reader-roommate-rules .rm-rent-result{animation:none!important}}
+@media(max-width:980px){.reader-roommate-rules .rms-hero{gap:30px 5%;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.reader-roommate-rules .rms-hero h1{font-size:44px}.reader-roommate-rules .rms-hero-rules li{padding:20px;font-size:16px;gap:17px;grid-template-columns:44px minmax(0,1fr)}.reader-roommate-rules .rms-hero-rules li img{width:44px;height:44px}.reader-roommate-rules .rms-hero-rules li:not(:last-child):after{left:42px;top:calc(50% + 26px)}.reader-roommate-rules .copy .rms-app-store-callout{grid-template-columns:1fr}.reader-roommate-rules .copy .rms-app-store-callout>[data-iphone-handoff]{grid-column:1;grid-row:auto;width:100%;max-width:100%;margin-top:25px}.reader-roommate-rules .copy .rms-app-store-callout>[data-iphone-handoff] .iphone-handoff__visible-layout{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center}}
+@media(max-width:760px){.reader-roommate-rules .rms-hero{display:flex;flex-direction:column;align-items:stretch;gap:26px;padding-block:23px 35px}.reader-roommate-rules .rms-hero>.lt-breadcrumb{font-size:12px;margin:0 0 7px}.reader-roommate-rules .lt-eyebrow{margin-bottom:17px;font-size:11px}.reader-roommate-rules .rms-hero h1{font-size:37px;line-height:1.09;max-width:20ch}.reader-roommate-rules .lt-heroBody{font-size:18px;line-height:1.7;margin-top:22px}.reader-roommate-rules .lt-ctaRow{margin-top:22px}.reader-roommate-rules .rms-quiet-app-link{font-size:13px;margin-top:14px}.reader-roommate-rules .rms-hero-rules li{padding:20px;gap:18px;font-size:16px;line-height:1.8}.reader-roommate-rules .rms-hero-rules li strong{font-size:21px}.reader-roommate-rules .rms-jump-links{gap:6px 24px;font-size:13px;padding-top:20px}.reader-roommate-rules .rm-rules-reading{width:auto;margin-inline:var(--side);padding-block:35px 65px}.reader-roommate-rules .copy .rm-section{margin-block:52px}.reader-roommate-rules .copy .rm-record-grid,.reader-roommate-rules .copy :is(.rm-card-grid,.rm-compare-grid,.rms-two-column-list,.rms-message-grid,.rm-related-grid){grid-template-columns:1fr;gap:10px;margin-block:25px}.reader-roommate-rules .copy .rm-record-grid h3{font-size:26px}.reader-roommate-rules .copy .rm-record-grid p{font-size:17px}.reader-roommate-rules .copy .rm-table :is(th,td){padding:18px 16px}.reader-roommate-rules .copy .rm-table caption{font-size:14px;padding:20px}.reader-roommate-rules .copy .rm-table tbody th{font-size:16px}.reader-roommate-rules .copy .rms-couple-rent-table :is(th,td){padding:17px 9px;font-size:15px;line-height:1.7}.reader-roommate-rules .copy .rms-couple-rent-table tbody th{font-size:14px}.reader-roommate-rules .copy .rms-couple-rent-table thead th{font-size:12px}.reader-roommate-rules .copy .rms-couple-rent-table td{font-size:16px;line-height:1.7}.reader-roommate-rules .copy :is(.rms-rules-table,.rms-ledger-table,.rms-proof-table) :is(th:first-child,thead th:first-child){position:sticky;left:0;z-index:1;box-shadow:3px 0 5px #173d3210}.reader-roommate-rules .copy :is(.rms-rules-table,.rms-ledger-table,.rms-proof-table) thead th:first-child{background:#eaf6ef}.reader-roommate-rules .copy .rms-transfer-list{grid-template-columns:1fr;gap:15px}.reader-roommate-rules .copy .rms-monthly-answer,.reader-roommate-rules .copy .rm-result-card{padding:25px}.reader-roommate-rules .copy .rms-formula-card{font-size:18px;padding:25px;gap:12px}.reader-roommate-rules .copy .rm-product-section{padding:25px;border-radius:26px}.reader-roommate-rules .copy .rm-product-section h2{font-size:33px}.reader-roommate-rules .copy .rms-app-store-callout>h3{font-size:26px}.reader-roommate-rules .copy .rms-copy-panel{padding:24px}.reader-roommate-rules .copy .rms-copy-header{display:block;margin-bottom:23px}.reader-roommate-rules .copy .rms-copy-header button{margin-top:20px}.reader-roommate-rules .copy .rms-template-text{font-size:16px;line-height:1.85}.reader-roommate-rules .copy .rms-message-grid{gap:25px}.reader-roommate-rules .copy .rm-message-card{padding:25px}.reader-roommate-rules .copy .rm-message-card h3{font-size:25px}.reader-roommate-rules .copy .rm-message-card p{font-size:17px;line-height:1.85}.reader-roommate-rules .copy .rm-faq-item summary{font-size:19px}.reader-roommate-rules .copy .rm-faq-item p{font-size:17px}}
+@media(max-width:370px){.reader-roommate-rules .rms-hero h1{font-size:32px;line-height:1.1}.reader-roommate-rules .lt-heroBody{font-size:17px}.reader-roommate-rules .rms-hero-rules li{padding:19px 17px;gap:15px}.reader-roommate-rules .rms-hero-rules li:not(:last-child):after{left:39px}.reader-roommate-rules .copy .rms-couple-rent-table :is(th,td){padding-inline:7px}.reader-roommate-rules .copy .rms-couple-rent-table td{font-size:15px}.reader-roommate-rules .lt-primaryCta{font-size:14px;padding-inline:21px}.reader-roommate-rules .copy .rm-message-card{padding:23px}}
+
+@media(max-width:760px){.reader-roommate-rules .copy :is(.rms-rules-table,.rms-ledger-table,.rms-proof-table) th:first-child{width:130px}.reader-roommate-rules .copy :is(.rms-rules-table,.rms-ledger-table,.rms-proof-table) thead th:nth-child(2){width:148px}}
+/* Empty reserved slots keep every original group status in stable local space. */
+.reader-roommate-rules .copy .rms-reader-copyrow{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:center;width:100%;margin-top:auto}
+.reader-roommate-rules .copy .rms-reader-feedback-slot{font:500 14px/1.7 DM,system-ui,sans-serif;min-height:calc(2 * 1.7em);display:flex;align-items:center;min-width:0}
+.reader-roommate-rules .copy .rms-reader-feedback-slot .rms-copy-status{font:500 14px/1.7 DM,system-ui,sans-serif;margin:0;min-height:0;color:#103e32;overflow-wrap:anywhere}
+.reader-roommate-rules .copy .rms-copy-header>.rms-reader-copyrow{max-width:470px}
+.reader-roommate-rules .copy .rms-reader-copyrow>.rms-copy-button{margin:0;justify-self:start}
+@media(max-width:980px){.reader-roommate-rules .copy .rms-reader-copyrow{grid-template-columns:1fr;gap:12px}}
+@media(max-width:760px){.reader-roommate-rules .copy .rms-copy-header>.rms-reader-copyrow{margin-top:20px}.reader-roommate-rules .copy .rms-reader-copyrow{gap:12px}}
+@media(max-width:370px){.reader-roommate-rules .copy .rms-reader-feedback-slot{min-height:calc(3 * 1.7em)}}
+.reader-roommate-rules .copy .rms-reader-copyrow:has(>.rms-copy-button[hidden]){display:none}
+/* Reflow long tables into native, explicitly associated records on small screens. */
+@media(max-width:960px){
+body.reader-page.reader-roommate-rules .copy table.rm-records-table{display:block;min-width:0;width:100%;table-layout:auto}
+.reader-roommate-rules .copy .rm-records-table caption{display:block;width:100%;text-align:left;white-space:normal}
+.reader-roommate-rules .copy .rm-records-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.reader-roommate-rules .copy .rm-records-table tbody{display:block}
+.reader-roommate-rules .copy .rm-records-table tbody tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:23px 30px;padding:25px;border-bottom:1px solid #d7e8dd}
+.reader-roommate-rules .copy .rm-records-table tbody tr:last-child{border:0}
+body.reader-page.reader-roommate-rules .copy .rm-records-table tbody tr th:first-child{display:block;grid-column:1/-1;width:100%;position:static;box-shadow:none;font:730 23px/1.45 Man,system-ui,sans-serif;background:none;padding:0;border:0;overflow-wrap:normal}
+.reader-roommate-rules .copy .rm-records-table tbody td{display:block;width:100%;min-width:0;position:static;padding:0;border:0;font-size:17px;line-height:1.85;overflow-wrap:normal}
+.reader-roommate-rules .copy .rm-records-table tbody td:before{content:attr(data-label);display:block;font:700 12px/1.7 DM,system-ui,sans-serif;color:var(--sub);margin-bottom:7px}
+.reader-roommate-rules .copy .rms-table-scroll-hint:has(+.rm-table-wrap .rm-records-table){display:none}
+}
+@media(max-width:760px){.reader-roommate-rules .copy .rm-records-table tbody tr{grid-template-columns:1fr;padding:24px 21px;gap:21px}.reader-roommate-rules .copy .rm-records-table tbody td{font-size:16px;line-height:1.85}}
+/* Edge feedback follows its source card and disappears from overlay on navigation. */
+.reader-roommate-rules .copy .rms-reader-copyrow{position:relative}
+.reader-roommate-rules .copy .rms-reader-feedback-slot.reader-feedback-above .rms-copy-status:not(:empty){position:absolute;left:0;right:0;bottom:calc(100% + 10px);z-index:3;padding:13px 16px;border:1px solid #bfd8c8;border-radius:15px;background:#fff;box-shadow:0 8px 24px #103e3217;color:#103e32;pointer-events:none}
+/* Wrap according to actual text size and available row width, including text zoom.
+   The hidden copy is the existing controller's longest reply, never announced. */
+.reader-roommate-rules .copy .rms-reader-copyrow{display:flex;flex-wrap:wrap;align-items:flex-start;gap:12px 18px}
+.reader-roommate-rules .copy .rms-reader-copyrow>.rms-copy-button{flex:0 1 auto;max-width:100%;white-space:normal;text-align:center}
+.reader-roommate-rules .copy .rms-reader-feedback-slot{flex:1 1 20ch;display:grid;align-items:start;min-height:0;max-width:100%}
+.reader-roommate-rules .copy .rms-reader-feedback-slot:before{content:"Copy did not work. Select the text and copy it manually.";visibility:hidden;pointer-events:none;grid-area:1/1}
+.reader-roommate-rules .copy .rms-reader-feedback-slot .rms-copy-status{grid-area:1/1}
+.reader-roommate-rules .copy .rms-reader-copyrow>.rms-copy-button{min-inline-size:min(100%,calc(13ch + 48px))}
