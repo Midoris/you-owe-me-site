@@ -121,3 +121,6 @@ body.reader-page.roommate-template-de-reader .roommate-template-iphone-handoff h
 @media(prefers-reduced-motion:no-preference){body.reader-ready.roommate-template-de-reader #rt-de-table-2 .rt-de-balance:after{animation:rt-de-share-emphasis .55s ease-out both}body.reader-ready.roommate-template-de-reader #rt-de-table-2 .rt-de-balance.motion-paused:after{animation-play-state:paused}}
 .roommate-template-de-reader :is(h1,h2,h3,summary){hyphens:auto;-webkit-hyphens:auto;hyphenate-limit-chars:7 3 3;-webkit-hyphenate-limit-before:3;-webkit-hyphenate-limit-after:3;overflow-wrap:anywhere}
 .roommate-template-de-reader .roommate-template-hero-actions>a{hyphens:auto;-webkit-hyphens:auto}
+/* Keep the workbook anchor steady if the QR fails. Reserve the image and the single instruction line with its gap. */
+body.reader-page.roommate-template-de-reader .roommate-template-iphone-handoff[data-iphone-handoff-mode="visible"] .iphone-handoff__visible-layout:has(>[data-iphone-handoff-qr][hidden]){grid-template-columns:minmax(0,1fr) 200px;min-block-size:200px}
+body.reader-page.roommate-template-de-reader .roommate-template-iphone-handoff[data-iphone-handoff-mode="visible"] .iphone-handoff__visible-copy:has(>[data-iphone-handoff-instruction][hidden]){padding-block-end:calc(4em / 3 + .55rem)}

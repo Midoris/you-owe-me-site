@@ -8,7 +8,7 @@ export const roommateDeReaderReview=Object.freeze({
   "before": "99dc30725b3373f7f44e43708e95923e7e27e0fc11200972671293c5d32d5bfc",
   "after": "8a87b847034daf648efc480efcd5d7955535b462b00f9e3b5990b56726499dd5",
   "cssFile": "styles/reader-roommate-template-de.css",
-  "css": "655b9ed6f3d997dc5604425ecb4b4e3c9f5b3d952f2260c0bccfa9380ed45cea",
+  "css": "c29cf0bbd884c8c2ad99f5f1bce841da654cb0f8ce31e9fb50629a0a60392d0c",
   "scripts": [
     "/scripts/sales.js?v=kohome20261106",
     "/scripts/analytics.js?v=komoney20261106",
@@ -41,7 +41,7 @@ export const roommateDeReaderReview=Object.freeze({
     "styles/reader-roommate-template.css": "579cecdfeb3e919c9653a38f70d02f4ab9b7a643364e8653dd6365050ccd8666",
     "styles/reader-locales.css": "a95aa63dfd6bc3a855050f226839ac8916a657a784a4e63cf54397170855f5f7",
     "styles/reader-locale-start.css": "1967a5eac78c8c2413108a71a6ad52937a9f9c122c9d38f01ac3dff4609f7e30",
-    "styles/reader-roommate-template-de.css": "655b9ed6f3d997dc5604425ecb4b4e3c9f5b3d952f2260c0bccfa9380ed45cea",
+    "styles/reader-roommate-template-de.css": "c29cf0bbd884c8c2ad99f5f1bce841da654cb0f8ce31e9fb50629a0a60392d0c",
     "styles/iphone-handoff.css": "c047be7c1fb9ee97b0d5956e93d7d57e461dc23c9e5bff056e3ec475f850b686",
     "styles/app-language-support.css": "c22718d5e09816643a4ae5dd292d7961d14794875f7e3d62a38f8c16bfaed245"
   },
