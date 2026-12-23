@@ -3,7 +3,7 @@
   <head>
     <title>Privacy Policy for the YouOweMe iOS App</title>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="apple-itunes-app" content="app-id=1147058670, affiliate-data=pt=117888502&amp;ct=website_smart_banner" />
     <meta name="robots" content="noindex, follow" />
 
@@ -48,25 +48,21 @@
     }
     </script>
 
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="stylesheet" href="/assets/css/fontawesome-all.min.css" />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Merriweather:300,700,300italic,700italic%7CSource+Sans+Pro:900&amp;display=swap" />
-    <link rel="stylesheet" href="../assets/css/main.css" />
-    <noscript><link rel="stylesheet" href="../assets/css/noscript.css" /></noscript>
-    <link rel="stylesheet" href="../styles/site-nav.css" />
-    <link rel="stylesheet" href="../styles/legal.css" />
+    <link rel="preload" href="/assets/home/manrope.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/assets/home/dm-sans.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/styles/reader.css" />
+    <link rel="stylesheet" href="/styles/reader-policy.css" />
   </head>
 
-  <body class="is-preload legal-page site-nav-page">
+  <body class="reader-page policy-page legal-page site-nav-page">
     <div id="wrapper" class="fade-in">
       <header id="header">
         <a href="/" class="logo">You Owe Me</a>
       </header>
 
-      <nav id="nav">
-        <ul class="links">
-          <li><a href="/">You Owe Me</a></li>
+      <nav id="nav" aria-label="Main navigation">
+        <a href="/" class="identity"><img width="36" height="36" alt="" src="/images/shared/brand/icon_3_0.png">You Owe Me</a>
+        <ul class="links" id="navigation">
           <li><a href="/solutions/">Solutions</a></li>
           <li><a href="/features/">Features</a></li>
           <li><a href="/reviews/">Reviews</a></li>
@@ -74,14 +70,16 @@
           <li><a href="/compare/">Compare</a></li>
           <li><a href="/blog/">Blog</a></li>
         </ul>
+        <div class="navend"><button class="menu" type="button" aria-controls="navigation" aria-label="Open menu" aria-expanded="false"><svg class="sym menu" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24"><path d="M3 8h18M3 16h18"></path></svg><svg class="sym close" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"></path></svg></button></div>
       </nav>
 
-      <div id="main">
+      <div class="read-progress" aria-hidden="true"></div>
+      <div id="main" role="main">
         <article class="post featured">
-          <section class="lt-legalHero">
+          <div class="banner policy-banner"><div class="bound policy-intro"><section class="lt-legalHero">
             <p class="lt-eyebrow">Legal</p>
             <header class="major">
-              <h1>Privacy Policy</h1>
+              <h1>Privacy <em>Policy</em></h1>
             </header>
             <p class="lt-legalMeta">Last updated: December 15, 2026</p>
             <p class="lt-heroBody">
@@ -89,10 +87,10 @@
               App Store reviewers a clear, practical summary of what information may be processed, why it may be processed, and what
               choices users have.
             </p>
-          </section>
+          </section><figure class="policy-art" data-motion aria-hidden="true"><svg class="policy-paper" viewBox="0 0 240 264" fill="none"><path class="paper-body" d="M45 21h105l48 48v160a14 14 0 0 1-14 14H45a14 14 0 0 1-14-14V35a14 14 0 0 1 14-14Z"/><path class="paper-fold" d="M150 21v35a13 13 0 0 0 13 13h35"/><path class="paper-lines" d="M62 106h104M62 127h104M62 148h70M62 188h45M62 207h68"/><g class="paper-seal"><circle cx="173" cy="210" r="30"/><circle cx="173" cy="210" r="20"/><path d="M173 199v22m-11-11h22"/></g></svg></figure></div></div><div class="bound reading policy-reading"><div class="copy">
 
           <section class="lt-legalSection">
-            <h2>Quick summary</h2>
+            <h2 id="policy-quick-summary">Quick summary</h2>
             <div class="lt-legalPanel">
               <ul class="lt-legalList">
                 <li>You can use the app without creating a YouOweMe account.</li>
@@ -109,7 +107,7 @@
           </section>
 
           <section class="lt-legalSection">
-            <h2>Owner and Data Controller</h2>
+            <h2 id="policy-owner-and-data-controller">Owner and Data Controller</h2>
             <p>
               Ievgenii Iablonskyi<br />
               Gang Seruni 11, Sawangan, Nusa Dua, Benoa<br />
@@ -121,7 +119,7 @@
           </section>
 
           <section class="lt-legalSection">
-            <h2>What information may be processed in the iOS app</h2>
+            <h2 id="policy-what-information-may-be-processed-in-the-ios-app">What information may be processed in the iOS app</h2>
 
             <h3>App records and content</h3>
             <p>
@@ -215,7 +213,7 @@
           </section>
 
           <section class="lt-legalSection">
-            <h2>How information may be used</h2>
+            <h2 id="policy-how-information-may-be-used">How information may be used</h2>
             <ul class="lt-legalList">
               <li>To provide the app’s core features, including tracking balances, reminders, recurring entries, Balance Sync, statements, AI-assisted text generation, and shared outputs.</li>
               <li>To enable Apple iCloud/CloudKit sync and optional Cloud Accounts.</li>
@@ -226,7 +224,7 @@
           </section>
 
           <section class="lt-legalSection">
-            <h2>Legal bases for processing</h2>
+            <h2 id="policy-legal-bases-for-processing">Legal bases for processing</h2>
             <ul class="lt-legalList">
               <li>Performance of a contract or steps requested by you, for example when the app provides tracking, sync, AI feature requests, sharing, statement, export, or support features you choose to use.</li>
               <li>Legitimate interests, such as keeping the service secure, preventing abuse, debugging issues, maintaining reliability, and improving the app.</li>
@@ -236,7 +234,7 @@
           </section>
 
           <section class="lt-legalSection">
-            <h2>Recipients and sharing</h2>
+            <h2 id="policy-recipients-and-sharing">Recipients and sharing</h2>
             <ul class="lt-legalList">
               <li>Recipients may include Apple for Sign in with Apple and iCloud/CloudKit.</li>
               <li>Recipients may include Google/Firebase for Authentication, Cloud Firestore, Cloud Storage, Cloud Functions, Remote Config, Google Analytics for Firebase, Crashlytics, and App Check.</li>
@@ -253,7 +251,7 @@
           </section>
 
           <section class="lt-legalSection">
-            <h2>International transfers</h2>
+            <h2 id="policy-international-transfers">International transfers</h2>
             <p>
               Firebase share-page, live-link, and Balance Sync functions currently run in the United States. AI-related Firebase
               Functions may be routed through United States, Europe, or Asia regions depending on the feature and device region. OpenAI
@@ -263,7 +261,7 @@
           </section>
 
           <section class="lt-legalSection">
-            <h2>Data retention</h2>
+            <h2 id="policy-data-retention">Data retention</h2>
             <p>
               Local app data remains on the device, and iCloud/CloudKit-synced data may remain in the user’s Apple account, until
               deleted by the user or removed through device or account settings. Firebase cloud-account data may remain until deleted
@@ -297,7 +295,7 @@
           </section>
 
           <section class="lt-legalSection">
-            <h2>Security</h2>
+            <h2 id="policy-security">Security</h2>
             <p>
               Reasonable technical and organizational measures are used to help protect information, but no method of transmission or
               storage is completely secure. If you create statement links or live links, please use them carefully. They are public
@@ -311,7 +309,7 @@
           </section>
 
           <section class="lt-legalSection">
-            <h2>Deletion, consent withdrawal, and privacy requests</h2>
+            <h2 id="policy-deletion-consent-withdrawal-and-privacy-requests">Deletion, consent withdrawal, and privacy requests</h2>
             <ul class="lt-legalList">
               <li>You can delete local records in the app and remove the app to delete on-device storage.</li>
               <li>If you use Cloud Accounts, use the in-app account deletion controls where available in your app version for the fastest result. Deleting a Cloud Account removes Cloud Account data controlled by the app, including account-owned live links.</li>
@@ -327,7 +325,7 @@
           </section>
 
           <section class="lt-legalSection">
-            <h2>Your choices</h2>
+            <h2 id="policy-your-choices">Your choices</h2>
             <ul class="lt-legalList">
               <li>You can use the app without creating a YouOweMe account.</li>
               <li>You can skip Cloud Accounts to keep your ledger out of that service. This choice does not turn off app analytics or crash reporting.</li>
@@ -338,7 +336,7 @@
           </section>
 
           <section class="lt-legalSection">
-            <h2>Your rights</h2>
+            <h2 id="policy-your-rights">Your rights</h2>
             <p>
               Depending on your location and the applicable law, you may have rights to request access, correction, deletion,
               restriction, portability, or objection. You may also be able to withdraw consent for optional processing where consent is
@@ -351,7 +349,7 @@
           </section>
 
           <section class="lt-legalSection">
-            <h2>Changes to this Privacy Policy</h2>
+            <h2 id="policy-changes-to-this-privacy-policy">Changes to this Privacy Policy</h2>
             <p>
               This Privacy Policy may be updated from time to time. Any updated version will be posted on this page with a new
               “Last updated” date.
@@ -359,14 +357,14 @@
           </section>
 
           <section class="lt-finalCta">
-            <h2>Contact</h2>
+            <h2 id="policy-contact">Contact</h2>
             <p>If you have any questions about this Privacy Policy, please use the <a href="../contact/">website support form</a>.</p>
             <div class="lt-ctaRow">
               <a href="../" class="lt-textCta">Back to Home</a>
               <a href="../blog/" class="lt-textCta">Read the Blog</a>
             </div>
           </section>
-        <section class="lt-legalSection" aria-labelledby="prepared-split-transfer-title"><h2 id="prepared-split-transfer-title">Optional prepared split transfer</h2><p>Ordinary split calculations stay in your browser. If you choose Track this split, You Owe Me receives the names, cost labels, amounts, currency label and participants needed to continue your split. No account is required. Anyone with the private transfer link can retrieve it until server access expires after 24 hours. Do not share it.</p><p>Expired transfers are queued for automatic cleanup, normally on a 15-minute schedule, with a database TTL safety net. Physical deletion may take longer than link expiry. A split you accept on your device, including repayments, remains available locally and can transfer to the full app. The continuation page has no analytics or third-party scripts. Infrastructure may process network metadata to serve and protect the transfer.</p></section></article>
+        <section class="lt-legalSection" aria-labelledby="prepared-split-transfer-title"><h2 id="prepared-split-transfer-title">Optional prepared split transfer</h2><p>Ordinary split calculations stay in your browser. If you choose Track this split, You Owe Me receives the names, cost labels, amounts, currency label and participants needed to continue your split. No account is required. Anyone with the private transfer link can retrieve it until server access expires after 24 hours. Do not share it.</p><p>Expired transfers are queued for automatic cleanup, normally on a 15-minute schedule, with a database TTL safety net. Physical deletion may take longer than link expiry. A split you accept on your device, including repayments, remains available locally and can transfer to the full app. The continuation page has no analytics or third-party scripts. Infrastructure may process network metadata to serve and protect the transfer.</p></section></div><aside aria-label="Policy contents"><details class="outline" open><summary>On this page</summary><nav aria-label="Privacy Policy sections"><a href="#policy-quick-summary">Quick summary</a><a href="#policy-owner-and-data-controller">Owner and Data Controller</a><a href="#policy-what-information-may-be-processed-in-the-ios-app">What information may be processed in the iOS app</a><a href="#policy-how-information-may-be-used">How information may be used</a><a href="#policy-legal-bases-for-processing">Legal bases for processing</a><a href="#policy-recipients-and-sharing">Recipients and sharing</a><a href="#policy-international-transfers">International transfers</a><a href="#policy-data-retention">Data retention</a><a href="#policy-security">Security</a><a href="#policy-deletion-consent-withdrawal-and-privacy-requests">Deletion, consent withdrawal, and privacy requests</a><a href="#policy-your-choices">Your choices</a><a href="#policy-your-rights">Your rights</a><a href="#policy-changes-to-this-privacy-policy">Changes to this Privacy Policy</a><a href="#policy-contact">Contact</a><a href="#prepared-split-transfer-title">Optional prepared split transfer</a></nav></details></aside></div></article>
       </div>
 
       <div id="copyright">
@@ -386,13 +384,7 @@
       </div>
     </div>
 
-    <script src="../assets/js/jquery.min.js"></script>
-    <script src="../assets/js/jquery.scrollex.min.js"></script>
-    <script src="../assets/js/jquery.scrolly.min.js"></script>
-    <script src="../assets/js/browser.min.js"></script>
-    <script src="../assets/js/breakpoints.min.js"></script>
-    <script src="../assets/js/util.js"></script>
     <script type="module" src="../scripts/analytics.js?v=komoney20261106"></script>
-    <script src="../assets/js/main.js?v=kohome20261106"></script>
+    <script src="/scripts/reader.js"></script>
   </body>
 </html>
