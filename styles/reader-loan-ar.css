@@ -1,0 +1,102 @@
+/* Approved Arabic reader: frozen home/Family Reimbursement palette and the
+   reviewed PLRT layout. System Arabic glyphs follow the Arabic home. Original
+   LTR bdi, localized generated content and independent QR remain authored.
+   Loan total has no progress bar: progress belongs to the 200 USD installment. */
+body.reader-loan-ar{--copy:var(--display);font-family:var(--display);letter-spacing:normal;line-height:1.8}
+.reader-loan-ar :is(h1,h2,h3,h4,p,a,li,dt,dd,b,strong,span,figcaption,.plrt-eyebrow){font-family:var(--display);letter-spacing:normal;word-spacing:normal}
+.reader-loan-ar :is(h1,h2,h3,h4){line-height:1.5;text-wrap:balance;hyphens:manual;overflow-wrap:normal}
+.reader-loan-ar bdi[dir=ltr]{direction:ltr;unicode-bidi:isolate}
+.reader-loan-ar bdi:has(+span),.reader-loan-ar bdi{white-space:nowrap}
+.reader-loan-ar .read-progress{transform-origin:right center}
+.reader-loan-ar .plrt-hero{background:radial-gradient(ellipse at 20% 31%,#d5f5e5,transparent 45%),linear-gradient(#fff,#f2fcf7 55%,#fff);padding-top:48px}
+.reader-loan-ar h1{font-size:clamp(36px,3.5vw,51px);line-height:1.45;max-width:23ch}
+.reader-loan-ar .plrt-hero__answer{font-size:20px;line-height:1.9;margin-top:23px;max-width:43ch}
+.reader-loan-ar .plrt-hero .plrt-actions{margin-top:25px;gap:12px 22px}
+.reader-loan-ar .site-locale-store-link{line-height:1.7;min-height:48px;padding:10px 22px;white-space:normal}
+.reader-loan-ar .site-locale-store-link>span{display:block;white-space:normal}
+.reader-loan-ar .plrt-button{line-height:1.8}
+.reader-loan-ar .plrt-support-line{font-size:14px;line-height:1.8}
+.reader-loan-ar .lo-hero-record{padding-inline:29px}
+.reader-loan-ar .ld-laptop{right:auto;left:10px;transform:rotate(-5deg)}
+.reader-loan-ar .ld-loan-sheet>strong{padding-right:0;padding-inline-end:40px;line-height:1.6;font-size:28px;max-width:none}
+.reader-loan-ar .lo-hero-record ul{font-size:13px;line-height:1.7}
+.reader-loan-ar .lo-hero-record li:first-child{font-size:18px}
+.reader-loan-ar :is(.lo-hero-total,.lo-installment)>span{font-size:15px;line-height:1.8}
+.reader-loan-ar :is(.lo-hero-total,.lo-installment)>b{display:block;letter-spacing:normal;line-height:1.35}
+.reader-loan-ar .lo-hero-total>b{font-size:45px}
+.reader-loan-ar .lo-installment>b{font-size:36px}
+.reader-loan-ar .lo-installment>p{max-width:100%;line-height:1.9;font-size:14px}
+.reader-loan-ar .lo-progress-paid:before,.reader-loan-ar .ld-payment-progress>span:first-child:before{transform-origin:right}
+.reader-loan-ar .lo-hero-details .lo-hero-explanation{line-height:1.9;font-size:19px}
+.reader-loan-ar .lo-hero-qualifiers{line-height:1.9;font-size:16px;max-width:88ch}
+.reader-loan-ar .ld-language{margin-top:18px}
+.reader-loan-ar .lt-breadcrumb{align-items:baseline;line-height:1.9;gap:8px;font-size:13px}
+.reader-loan-ar .lt-breadcrumb>a{display:inline-flex;align-items:center;min-height:44px}
+.reader-loan-ar .plrt-section{line-height:1.9}
+.reader-loan-ar .plrt-section h2,.reader-loan-ar .plrt-final h2{font-size:clamp(28px,2.8vw,37px);line-height:1.5;max-width:36ch}
+.reader-loan-ar .plrt-section h3{font-size:24px;line-height:1.65}
+.reader-loan-ar .plrt-section :is(p,li){line-height:1.9}
+.reader-loan-ar .plrt-section .plrt-card h3{font-size:24px}
+.reader-loan-ar .plrt-section .plrt-card p{line-height:1.85}
+.reader-loan-ar .plrt-record-once__event>strong{line-height:1.65;font-size:28px}
+.reader-loan-ar .plrt-record-once__loan{font-size:16px;line-height:1.9}
+.reader-loan-ar .plrt-record-once__results dt{line-height:1.9;font-size:16px;max-width:57%}
+.reader-loan-ar .plrt-record-once__results dd{font-size:30px;line-height:1.55}
+.reader-loan-ar .plrt-record-once__results dd>span{font-family:var(--display);line-height:1.8;font-size:14px}
+.reader-loan-ar .plrt-record-once__results .ld-installment-result{gap:10px 18px;align-items:baseline}
+.reader-loan-ar .plrt-record-once__results .ld-installment-result dt{max-width:none}
+.reader-loan-ar .plrt-record-once__continuation ul{padding-left:0;padding-inline-start:25px}
+.reader-loan-ar .plrt-record-once__continuation li{line-height:1.95}
+.reader-loan-ar .plrt-record-once__qr [data-iphone-handoff-instruction]{font-family:var(--display);font-size:16px;line-height:1.85}
+.reader-loan-ar .plrt-record-once__download{min-width:0}
+.reader-loan-ar .ld-real-screen{width:285px}
+.reader-loan-ar .ld-real-screen figcaption{line-height:1.8}
+.reader-loan-ar .plrt-mini-record h3{max-width:30ch}
+.reader-loan-ar .plrt-mini-record dt{line-height:1.85;font-size:16px}
+.reader-loan-ar .plrt-mini-record dd{line-height:1.75;font-size:23px}
+.reader-loan-ar .plrt-relationship-map__person{line-height:1.8}
+.reader-loan-ar .plrt-relationship-map__loans:before{left:auto;right:-18px;border:1px solid #75ac91;border-left:0;border-radius:0 9px 9px 0}
+.reader-loan-ar .plrt-relationship-map__summary{border-left:0;padding-left:0;border-inline-start:1px solid #9ecdb7;padding-inline-start:25px}
+.reader-loan-ar .plrt-relationship-map__summary-amount{font-size:32px;line-height:1.5}
+.reader-loan-ar .plrt-media-section[aria-labelledby="timeline-heading"]>.site-locale-example ul{padding:0;padding-inline-start:27px}
+.reader-loan-ar .plrt-media-section[aria-labelledby="timeline-heading"]>.site-locale-example li:before{left:auto;inset-inline-start:-25px}
+.reader-loan-ar .plrt-media-section[aria-labelledby="timeline-heading"]>.site-locale-example li:not(:last-child):after{left:auto;inset-inline-start:-22px;border-left:0;border-inline-start:1px solid #a5d1ba}
+.reader-loan-ar .plrt-table :is(th,td){text-align:start;line-height:1.9;hyphens:manual;overflow-wrap:normal}
+.reader-loan-ar .plrt-table caption{text-align:start;line-height:1.8}
+.reader-loan-ar .plrt-final p{line-height:1.9}
+.reader-loan-ar .plrt-final .plrt-button{text-align:start}
+.reader-loan-ar.locale-page #main .loan-import-entry .loan-import-offer :is(a,p,span){line-height:1.9;hyphens:manual;overflow-wrap:normal}
+@container(max-width:34em){
+ .reader-loan-ar .plrt-table tbody :is(th,td){line-height:1.9;hyphens:manual;overflow-wrap:anywhere}
+ .reader-loan-ar .plrt-table tbody :is(th,td):before{line-height:1.8}
+}
+@container loan-es-page (max-width:44em){
+ .reader-loan-ar .plrt-relationship-map__summary{border-inline-start:0;padding-inline-start:0}
+}
+@container(max-width:22em){
+ .reader-loan-ar .plrt-record-once__results>div{display:block}
+ .reader-loan-ar .plrt-record-once__results dt{max-width:100%}
+ .reader-loan-ar .plrt-record-once__results dd{margin-top:10px}
+ .reader-loan-ar .plrt-record-once__results .ld-installment-result{display:block}
+ .reader-loan-ar .ld-payment-progress{margin-top:18px}
+}
+@media(max-width:960px){.reader-loan-ar h1{font-size:40px;line-height:1.5}.reader-loan-ar .lo-hero-record{padding-inline:24px}}
+@media(max-width:760px){
+ .reader-loan-ar h1{font-size:36px;line-height:1.5;max-width:24ch}
+ .reader-loan-ar .plrt-hero{padding-top:20px}
+ .reader-loan-ar .plrt-hero__answer{font-size:18px;line-height:1.9;margin-top:18px}
+ .reader-loan-ar .lo-hero-total>b{font-size:42px}
+ .reader-loan-ar .lo-hero-details .lo-hero-explanation{font-size:18px}
+ .reader-loan-ar .plrt-hero .site-locale-store-link{font-size:15px;padding-inline:20px}
+ .reader-loan-ar .plrt-section h2{font-size:29px;line-height:1.55}
+ .reader-loan-ar .plrt-section h3{font-size:23px;line-height:1.6}
+ .reader-loan-ar .plrt-table caption{line-height:1.85}
+}
+@media(max-width:350px){.reader-loan-ar h1{font-size:33px}.reader-loan-ar .plrt-hero .plrt-actions{gap:10px 16px}.reader-loan-ar .site-locale-store-link{padding-inline:17px}}
+/* Keep the iPhone qualification with a balanced phrase on narrow screens. */
+.reader-loan-ar .plrt-hero .plrt-support-line{text-wrap:balance}
+/* Numeric bdi keeps the exact original Latin values and isolation. Bound only
+   oversized display figures to their actual local record width at text zoom. */
+.reader-loan-ar .lo-hero-total bdi,.reader-loan-ar .lo-installment>b bdi{font-size:min(1em,20cqi)!important}
+.reader-loan-ar .plrt-record-once__connected,.reader-loan-ar .plrt-relationship-map__summary{container-type:inline-size}
+.reader-loan-ar .plrt-record-once__results dd>bdi,.reader-loan-ar .plrt-relationship-map__loan bdi,.reader-loan-ar .plrt-relationship-map__summary-amount bdi{font-size:min(1em,20cqi)!important}
