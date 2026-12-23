@@ -1,0 +1,176 @@
+/* Approved white/mint reader library. Original message data, author, filters,
+   six input fields and the original single global copy status are retained.
+   All additions are route-scoped and the controller is unchanged. */
+body.reader-reminder-examples #main{background:#fff}
+body.reader-reminder-examples .post.featured{padding:0;margin:0;max-width:none}
+body.reader-reminder-examples .lt-breadcrumb{display:flex;flex-wrap:wrap;gap:9px;margin:24px var(--side);font-size:13px;line-height:1.6;color:var(--sub)}
+body.reader-reminder-examples .lt-breadcrumb a{text-decoration:none}
+body.reader-reminder-examples .repayment-hero{display:grid;grid-template-columns:minmax(0,1.17fr) minmax(0,.83fr);gap:7%;align-items:center;padding:48px var(--side) 53px;background:radial-gradient(ellipse at 84% 58%,#d8f3e5,transparent 49%),linear-gradient(#fff,#f1fbf6);border-radius:0 0 44px 44px}
+body.reader-reminder-examples .lt-eyebrow{font-size:12px;line-height:1.5;color:var(--green);font-weight:750;letter-spacing:.08em;text-transform:uppercase;margin-bottom:20px}
+body.reader-reminder-examples .major{margin:0}
+body.reader-reminder-examples h1{font-size:clamp(39px,3.8vw,54px);line-height:1.1;letter-spacing:-.05em;max-width:21ch}
+body.reader-reminder-examples .rre-heading-accent{color:var(--green)}
+body.reader-reminder-examples .lt-heroBody{font-size:19px;line-height:1.7;color:var(--sub);max-width:62ch;margin-top:24px}
+body.reader-reminder-examples .lt-ctaRow{display:flex;align-items:center;flex-wrap:wrap;gap:14px 24px;margin-top:27px}
+body.reader-reminder-examples .lt-primaryCta,body.reader-reminder-examples .copy-button{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 23px;border-radius:99px;background:var(--hot);color:#fff;font-size:15px;font-weight:700;line-height:1.45;text-decoration:none;text-align:center}
+body.reader-reminder-examples .lt-primaryCta:hover,body.reader-reminder-examples .copy-button:hover{background:#1b5945;color:#fff}
+body.reader-reminder-examples .lt-primaryCta:after{content:'↓';font-size:18px;margin-left:9px}
+body.reader-reminder-examples .lt-textCta{display:inline-flex;align-items:center;min-height:44px;font-size:15px;line-height:1.5}
+body.reader-reminder-examples .repayment-hero-visual{margin:0;width:100%;max-width:480px;border:1px solid #dce9e1;border-radius:28px;background:#f5fcf8;overflow:hidden;box-shadow:0 18px 40px #184d3210}
+body.reader-reminder-examples .repayment-hero-visual img{display:block;width:100%;height:auto}
+body.reader-reminder-examples .repayment-tool{margin:0 var(--side);padding:48px 0 60px;scroll-margin-top:24px}
+body.reader-reminder-examples .repayment-tool-card{padding:0;min-width:0}
+body.reader-reminder-examples .repayment-tool-heading h2{font-size:34px;line-height:1.17;letter-spacing:-.04em;margin:0 0 27px;max-width:30ch}
+body.reader-reminder-examples .rre-customizer{padding-block:12px 18px;margin-bottom:25px;border-block:1px solid var(--line)}
+body.reader-reminder-examples .rre-customizer>summary{font-size:16px;line-height:1.5;font-weight:650;min-height:44px;color:var(--hot);padding-block:10px}
+body.reader-reminder-examples .rre-customizer>p{font-size:15px;line-height:1.7;max-width:80ch;color:var(--sub);margin-top:20px}
+body.reader-reminder-examples .rre-customizer>.privacy-note{font-size:13px;line-height:1.7;max-width:90ch;color:var(--sub);padding:16px 19px;background:#f0f9f4;border-radius:15px}
+body.reader-reminder-examples .repayment-customizer{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 28px;margin-top:27px;margin-bottom:8px}
+body.reader-reminder-examples .repayment-field{min-width:0}
+body.reader-reminder-examples .repayment-field label{display:block;font-size:14px;font-weight:650;line-height:1.5;margin-bottom:10px;color:var(--ink)}
+body.reader-reminder-examples .repayment-field input{width:100%;min-width:0;min-height:49px;border:1px solid #c8dcd0;border-radius:12px;background:#fcfefc;padding:11px 14px;color:var(--ink);font-size:16px;line-height:1.4}
+body.reader-reminder-examples .repayment-field input:focus-visible{outline:3px solid #287258;outline-offset:3px;border-color:#287258}
+body.reader-reminder-examples .repayment-filter-wrap{display:flex;justify-content:space-between;align-items:end;gap:22px;margin-bottom:23px}
+body.reader-reminder-examples .repayment-filter-buttons{display:flex;flex-wrap:wrap;gap:10px;min-width:0}
+body.reader-reminder-examples .repayment-filter-button{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 17px;max-width:100%;border:1px solid #d5e5db;border-radius:99px;background:#fff;color:var(--sub);font-size:14px;font-weight:600;line-height:1.45;text-align:center}
+body.reader-reminder-examples .repayment-filter-button[aria-pressed=true]{background:#dff3e8;color:#1d6146;border-color:#9bc6ae}
+body.reader-reminder-examples .repayment-filter-button:hover{background:#eef9f2;border-color:#accfb9}
+body.reader-reminder-examples .repayment-filter-count{font-size:13px;line-height:1.5;color:var(--sub);margin:0;flex:none;white-space:nowrap;padding-bottom:12px}
+/* One original global live region: a reserved fallback band near the count.
+   Supported browsers place it in reserved space below the last clicked copy control.
+   It follows that control out of view rather than covering the viewport. */
+body.reader-reminder-examples .repayment-tool-card{display:flex;flex-direction:column}
+body.reader-reminder-examples .rre-status-rail{order:1;min-height:66px}
+body.reader-reminder-examples .repayment-template-grid{order:2}
+body.reader-reminder-examples .repayment-copy-status{position:static;min-height:0;max-width:640px;margin:0;padding:10px 14px;border:1px solid #bfdbca;border-radius:12px;background:#eef8f2;color:#194d39;font-size:12px;line-height:1.6;pointer-events:none;overflow-wrap:anywhere}
+body.reader-reminder-examples .repayment-copy-status:empty{opacity:0}
+@supports(position-anchor:--rre-copy){
+body.reader-reminder-examples{--rre-feedback-inset:31px}
+body.reader-reminder-examples .repayment-template-grid>.template-card{padding-bottom:calc(var(--rre-feedback-inset) + 72px)}
+body.reader-reminder-examples .copy-button[data-reader-copy-source]{anchor-name:--rre-copy}
+body.reader-reminder-examples .template-card:not(.is-hidden):has(.copy-button[data-reader-copy-source]){anchor-name:--rre-card}
+body.reader-reminder-examples:has(.template-card:not(.is-hidden) .copy-button[data-reader-copy-source]) .repayment-copy-status{position:fixed;position-anchor:--rre-copy;z-index:2;inset:auto;top:calc(anchor(--rre-copy bottom) + 8px);left:anchor(--rre-copy left);width:min(360px,calc(anchor-size(--rre-card inline) - var(--rre-feedback-inset)*2 - 2px));max-width:none}
+}
+body.reader-reminder-examples .repayment-template-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px;align-items:start;min-width:0}
+body.reader-reminder-examples .template-card{min-width:0;padding:31px;border:1px solid #dbe8df;border-radius:26px;background:#fff;box-shadow:0 13px 28px #194b3205}
+body.reader-reminder-examples .template-card.is-hidden{display:none}
+body.reader-reminder-examples .template-card:nth-child(4n+2){background:#f7fcf9}
+body.reader-reminder-examples .template-card__meta{display:flex;flex-wrap:wrap;gap:9px 18px;font-size:11px;line-height:1.5;text-transform:uppercase;letter-spacing:.055em;font-weight:700;color:var(--green);margin-bottom:22px}
+body.reader-reminder-examples .template-card__meta>span+span{color:#6b7a72;font-weight:550}
+body.reader-reminder-examples .template-card h3{font-size:27px;line-height:1.22;letter-spacing:-.035em;margin:0 0 19px;max-width:24ch}
+body.reader-reminder-examples .template-card__use,body.reader-reminder-examples .template-card__best{font-size:14px;line-height:1.7;color:var(--sub);margin:0}
+body.reader-reminder-examples .template-card__message{position:relative;margin:25px 0 23px;padding:25px 25px 26px;border-left:2px solid #9bc6ac;border-radius:0 21px 21px 0;background:#f0f9f4;color:#1e4737;font:500 21px/1.75 DM,sans-serif;letter-spacing:-.01em;overflow-wrap:anywhere;white-space:pre-wrap;user-select:text;-webkit-user-select:text;animation:rre-paper-reveal 400ms ease-out both}
+@keyframes rre-paper-reveal{from{background-color:#e0f2e7}to{background-color:#f0f9f4}}
+body.reader-reminder-examples:not(.reader-ready) .template-card__message{animation:none}
+body.reader-reminder-examples .template-card__best+.template-card__best,body.reader-reminder-examples .template-card__use+.template-card__use{margin-top:15px}
+body.reader-reminder-examples .copy-button{min-width:110px;margin-top:25px;font-size:14px;min-height:46px}
+body.reader-reminder-examples .rre-context{margin:0 var(--side);padding:25px 0 55px;display:grid;grid-template-columns:1fr 1fr;gap:25px 50px;border-bottom:1px solid var(--line)}
+body.reader-reminder-examples .rre-context p{font-size:16px;line-height:1.75;color:var(--sub);margin:0;max-width:68ch}
+body.reader-reminder-examples .rre-context .lt-heroSupport{font-size:20px;line-height:1.7;color:var(--ink)}
+body.reader-reminder-examples .best-next-step{margin:0 var(--side);padding:60px 0;border-bottom:1px solid var(--line)}
+body.reader-reminder-examples .best-next-step h2{margin-top:0}
+body.reader-reminder-examples .lt-toolsSection:not(.repayment-tool){margin:0 var(--side);padding:59px 0;border-bottom:1px solid var(--line)}
+body.reader-reminder-examples .lt-toolsSection>h2,body.reader-reminder-examples .lt-bridgePanel h2{font-size:clamp(32px,3.2vw,46px);line-height:1.16;letter-spacing:-.045em;margin:0 0 26px;max-width:28ch}
+body.reader-reminder-examples .lt-toolsSection>p,body.reader-reminder-examples .lt-bridgePanel p{font-size:18px;line-height:1.75;color:var(--sub);max-width:75ch}
+body.reader-reminder-examples .lt-cardCta{display:inline-flex;align-items:center;min-height:44px;font-size:15px;line-height:1.5;margin-top:20px}
+body.reader-reminder-examples .lt-bridgePanel{border-left:3px solid #abd1bb;background:#f3faf6;border-radius:0 24px 24px 0;padding:30px}
+body.reader-reminder-examples .lt-appStoreBtn{display:inline-flex;flex:none;width:149px;max-width:100%;line-height:0}
+body.reader-reminder-examples .lt-appStoreBtn img{display:block;width:100%;height:auto}
+body.reader-reminder-examples .repayment-formula-list{display:grid;grid-template-columns:1fr 1fr;gap:14px 40px;margin-block:30px;padding-left:1.2em}
+body.reader-reminder-examples .repayment-formula-list li,body.reader-reminder-examples .repayment-check-list li{font-size:17px;line-height:1.75;color:var(--sub);padding-left:5px}
+body.reader-reminder-examples .repayment-tone-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:35px;margin-top:34px}
+body.reader-reminder-examples .repayment-tone-card{padding-top:24px;border-top:1px solid var(--line)}
+body.reader-reminder-examples .repayment-tone-card h3{font-size:26px;margin:0 0 20px}
+body.reader-reminder-examples .repayment-tone-card p{font-size:17px;line-height:1.75;color:var(--sub)}
+body.reader-reminder-examples .repayment-example-line{padding:22px 23px;background:#eef8f2;border-radius:20px 20px 20px 6px;color:#285c44!important;font-size:17px!important;line-height:1.75!important}
+body.reader-reminder-examples .repayment-avoid-panel{padding:24px 29px;border-left:2px solid #b7cdc0;margin-block:29px;background:#f7faf8;max-width:850px}
+body.reader-reminder-examples .repayment-avoid-panel p{font-size:16px;font-weight:650;margin-bottom:17px}
+body.reader-reminder-examples .repayment-avoid-panel li{font-size:17px;line-height:1.75;color:var(--sub);margin-bottom:10px}
+body.reader-reminder-examples .repayment-check-list{margin-block:29px;padding-left:1.2em;max-width:75ch}
+body.reader-reminder-examples .repayment-check-list li{margin-block:13px}
+body.reader-reminder-examples .repayment-history-panel{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:30px 45px;padding:30px}
+body.reader-reminder-examples .repayment-history-copy h2{font-size:37px;max-width:24ch}
+body.reader-reminder-examples .repayment-history-copy p{font-size:17px;line-height:1.75}
+body.reader-reminder-examples .repayment-history-visual{margin:0;align-self:center;border:1px solid #d7e8de;border-radius:24px;overflow:hidden}
+body.reader-reminder-examples .repayment-history-visual img{display:block;width:100%;height:auto}
+body.reader-reminder-examples .repayment-feature-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 35px;grid-column:1/-1;margin-top:15px}
+body.reader-reminder-examples .repayment-feature-grid>div{font-size:15px;line-height:1.65;padding:17px 0;border-top:1px solid var(--line);color:var(--sub)}
+body.reader-reminder-examples .repayment-history-panel>.repayment-cta-line,body.reader-reminder-examples .repayment-history-panel>.lt-ctaRow{grid-column:1/-1}
+body.reader-reminder-examples .repayment-history-panel>.lt-ctaRow{margin:0}
+body.reader-reminder-examples .lt-relatedGrid{display:grid;grid-template-columns:1fr 1fr;gap:30px 45px;margin-top:35px}
+body.reader-reminder-examples .lt-toolCard{padding-top:25px;border-top:1px solid var(--line)}
+body.reader-reminder-examples .lt-toolCard h3{font-size:25px;margin:0 0 20px;line-height:1.25}
+body.reader-reminder-examples .lt-toolCard p{font-size:16px;line-height:1.75;color:var(--sub)}
+body.reader-reminder-examples .faq-list{margin-top:30px}
+body.reader-reminder-examples .faq-list details{padding:25px 0;border-bottom:1px solid var(--line)}
+body.reader-reminder-examples .faq-list summary{font:700 21px/1.4 Man,sans-serif;letter-spacing:-.03em;min-height:44px}
+body.reader-reminder-examples .faq-list details p{font-size:17px;line-height:1.75;max-width:80ch;color:var(--sub);margin-top:20px}
+body.reader-reminder-examples .lt-finalCta{margin:35px var(--side);padding:35px;background:#edf9f2;border-radius:28px}
+body.reader-reminder-examples .lt-finalCta h2{font-size:36px;line-height:1.17;letter-spacing:-.04em;margin:0 0 25px;max-width:27ch}
+body.reader-reminder-examples .lt-finalCta p{font-size:18px;line-height:1.75;color:var(--sub);max-width:75ch}
+body.reader-reminder-examples .lt-pageMeta{font-size:13px;color:var(--sub);margin:0 var(--side);padding:20px 0 44px}
+body.reader-reminder-examples .rre-nojs-note{font-size:15px;line-height:1.65;color:var(--green);margin-bottom:25px}
+@media(max-width:1100px){body.reader-reminder-examples .repayment-hero{gap:5%}body.reader-reminder-examples h1{font-size:44px}body.reader-reminder-examples .lt-heroBody{font-size:18px}body.reader-reminder-examples .repayment-filter-wrap{align-items:start;flex-direction:column;gap:15px}body.reader-reminder-examples .repayment-filter-count{padding-bottom:0}body.reader-reminder-examples .template-card{padding:27px}body.reader-reminder-examples .template-card h3{font-size:25px}body.reader-reminder-examples .template-card__message{padding:23px;font-size:20px}body.reader-reminder-examples .repayment-tone-grid{grid-template-columns:1fr;gap:28px}body.reader-reminder-examples .repayment-tone-card h3{font-size:27px}}
+@media(max-width:760px){
+body.reader-reminder-examples .lt-breadcrumb{font-size:12px;margin-block:17px;gap:8px}
+body.reader-reminder-examples .repayment-hero{display:block;padding:24px var(--side) 29px;border-radius:0 0 30px 30px}
+body.reader-reminder-examples .lt-eyebrow{font-size:11px;margin-bottom:15px}
+body.reader-reminder-examples h1{font-size:33px;line-height:1.13;max-width:22ch}
+body.reader-reminder-examples .lt-heroBody{font-size:17px;line-height:1.65;margin-top:21px}
+body.reader-reminder-examples .repayment-hero .lt-ctaRow{margin-top:23px;gap:10px 20px}
+body.reader-reminder-examples .lt-primaryCta{font-size:14px;padding-inline:22px}
+body.reader-reminder-examples .lt-textCta{font-size:13px}
+body.reader-reminder-examples .repayment-hero-visual{display:none}
+body.reader-reminder-examples .repayment-tool{padding-top:31px;padding-bottom:44px}
+body.reader-reminder-examples .repayment-tool-heading h2{font-size:29px;line-height:1.2;margin-bottom:24px;max-width:23ch}
+body.reader-reminder-examples .rre-customizer{padding-block:5px 12px;margin-bottom:22px}
+body.reader-reminder-examples .rre-customizer>summary{font-size:14px;min-height:47px}
+body.reader-reminder-examples .rre-customizer>p{font-size:14px;line-height:1.7}
+body.reader-reminder-examples .rre-customizer>.privacy-note{font-size:12px;padding:17px 19px}
+body.reader-reminder-examples .repayment-customizer{grid-template-columns:1fr;gap:22px;margin-top:24px}
+body.reader-reminder-examples .repayment-field label{font-size:13px}
+body.reader-reminder-examples .repayment-field input{font-size:16px}
+body.reader-reminder-examples .repayment-filter-wrap{display:block;margin-bottom:24px}
+body.reader-reminder-examples .repayment-filter-buttons{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;width:100%}
+body.reader-reminder-examples .repayment-filter-button{min-height:48px;font-size:12px;line-height:1.4;padding:9px 10px;width:100%;border-radius:17px;overflow-wrap:normal}
+body.reader-reminder-examples .repayment-filter-count{font-size:12px;margin-top:16px;padding:0}
+body.reader-reminder-examples .repayment-template-grid{grid-template-columns:1fr;gap:24px}
+body.reader-reminder-examples .template-card{padding:27px 24px;border-radius:23px}
+body.reader-reminder-examples .template-card__meta{font-size:10px;margin-bottom:19px;gap:8px 15px}
+body.reader-reminder-examples .template-card h3{font-size:26px;line-height:1.23;margin-bottom:18px}
+body.reader-reminder-examples .template-card__use,body.reader-reminder-examples .template-card__best{font-size:13px;line-height:1.7}
+body.reader-reminder-examples .template-card__message{font-size:19px;line-height:1.75;padding:22px;margin-block:23px;border-radius:0 19px 19px 0}
+body.reader-reminder-examples .copy-button{min-width:108px;font-size:13px;margin-top:23px;min-height:45px}
+body.reader-reminder-examples .rre-context{grid-template-columns:1fr;gap:25px;padding-block:23px 45px}
+body.reader-reminder-examples .rre-context p{font-size:15px;line-height:1.75}
+body.reader-reminder-examples .rre-context .lt-heroSupport{font-size:19px}
+body.reader-reminder-examples .best-next-step{padding-block:43px}
+body.reader-reminder-examples .lt-toolsSection:not(.repayment-tool){padding-block:42px 46px}
+body.reader-reminder-examples .lt-toolsSection>h2,body.reader-reminder-examples .lt-bridgePanel h2{font-size:31px;max-width:25ch}
+body.reader-reminder-examples .lt-toolsSection>p,body.reader-reminder-examples .lt-bridgePanel p{font-size:17px;line-height:1.75}
+body.reader-reminder-examples .lt-bridgePanel{padding:26px 23px;border-radius:0 22px 22px 0}
+body.reader-reminder-examples .repayment-formula-list{grid-template-columns:1fr;gap:13px}
+body.reader-reminder-examples .repayment-formula-list li,body.reader-reminder-examples .repayment-check-list li{font-size:16px}
+body.reader-reminder-examples .repayment-tone-card p{font-size:16px}
+body.reader-reminder-examples .repayment-tone-card h3{font-size:26px}
+body.reader-reminder-examples .repayment-example-line{font-size:17px!important;padding:23px}
+body.reader-reminder-examples .repayment-history-panel{grid-template-columns:1fr;gap:28px;padding:25px 23px}
+body.reader-reminder-examples .repayment-history-copy h2{font-size:31px}
+body.reader-reminder-examples .repayment-history-copy p{font-size:16px}
+body.reader-reminder-examples .repayment-feature-grid{grid-template-columns:1fr;gap:0}
+body.reader-reminder-examples .repayment-feature-grid>div{font-size:14px}
+body.reader-reminder-examples .lt-relatedGrid{grid-template-columns:1fr;gap:28px}
+body.reader-reminder-examples .lt-toolCard h3{font-size:25px}
+body.reader-reminder-examples .lt-toolCard p{font-size:16px}
+body.reader-reminder-examples .faq-list summary{font-size:19px}
+body.reader-reminder-examples .faq-list details p{font-size:16px}
+body.reader-reminder-examples .lt-finalCta{padding:27px;border-radius:24px;margin-block:27px}
+body.reader-reminder-examples .lt-finalCta h2{font-size:30px}
+body.reader-reminder-examples .lt-finalCta p{font-size:16px}
+}
+@media(max-width:370px){body.reader-reminder-examples h1{font-size:31px}body.reader-reminder-examples .template-card{padding:25px 21px}body.reader-reminder-examples .template-card h3{font-size:24px}body.reader-reminder-examples .template-card__message{font-size:18px;padding:20px}body.reader-reminder-examples .repayment-filter-button{font-size:11px;padding-inline:8px}}
+@media(prefers-reduced-motion:reduce){body.reader-reminder-examples .template-card__message{animation:none}body.reader-reminder-examples .copy-button:active{transform:none}}
+
+@media(max-width:1100px){body.reader-reminder-examples{--rre-feedback-inset:27px}}
+@media(max-width:760px){body.reader-reminder-examples{--rre-feedback-inset:24px}}
+@media(max-width:370px){body.reader-reminder-examples{--rre-feedback-inset:21px}}
