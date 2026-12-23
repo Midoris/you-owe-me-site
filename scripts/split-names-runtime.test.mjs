@@ -1,3 +1,5 @@
+import {createHash} from 'node:crypto';
+import {normalizeReviewedSplitEsReaderSource, assertReviewedSplitEsReader, splitEsReview, splitEsFragments} from '../tests/helpers/reviewed-split-es-reader.mjs';
 import {normalizeReviewedPortugueseSplitOpeningSource} from "../tests/helpers/reviewed-language-copy.mjs";
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -81,7 +83,9 @@ test('late clipboard/share results keep true success events but cannot restore f
 
 test('all other locale markup and duplicate-name behavior match the exact production parent',()=>{
  for(const lang of Object.keys(paths).filter(lang=>lang!=='en')){
-  assert.equal(normalizeReviewedPortugueseSplitOpeningSource(read(paths[lang]),paths[lang]),previous(paths[lang]),lang+': markup');const e=runtime(lang,{legacyPortuguese:lang==='pt-BR'}),p=runtime(lang,{parent:true});
+  const markup=lang==='es'?normalizeReviewedSplitEsReaderSource(read(paths[lang]),paths[lang]):read(paths[lang]);
+  assert.equal(normalizeReviewedPortugueseSplitOpeningSource(markup,paths[lang]),previous(paths[lang]),lang+': markup');
+  const e=runtime(lang,{legacyPortuguese:lang==='pt-BR'}),p=runtime(lang,{parent:true});
   for(const env of [e,p]){name(env,0,'Alex');name(env,1,'Alex');enter(env,'90');}
   assert.deepEqual(plain(labels(e)),plain(labels(p)),lang+': names');assert.equal(e.query('[data-settlement]').textContent,p.query('[data-settlement]').textContent,lang+': settlement');assert.equal(e.query('.person-row button').getAttribute('aria-label'),p.query('.person-row button').getAttribute('aria-label'),lang+': accessible label');assert.equal(e.query('#people-message').textContent,p.query('#people-message').textContent,lang+': help');assert.equal(e.query('[data-tool-transfer]').hidden,p.query('[data-tool-transfer]').hidden,lang+': Clip');
  }
@@ -90,4 +94,89 @@ test('all other locale markup and duplicate-name behavior match the exact produc
 
 test('literal numbered-name collisions trigger a unique suffix for every displayed person',()=>{
  const e=runtime();enter(e,'90');name(e,0,'Alex');name(e,1,'Alex');name(e,2,'Alex (1)');assert.deepEqual(plain(labels(e)),['Alex (1)','Alex (2)','Alex (1) (3)']);assert.equal(new Set(labels(e)).size,3);assert.deepEqual(plain(e.api.state.people.map(p=>p.name)),['Alex','Alex','Alex (1)']);assert.equal(e.api.preparedTransfer().draft,null);
+});
+
+// 080 reader checks operate on the active Spanish page independently of the
+// exact inverse used solely by the historical markup assertion above.
+const splitEsBytes=file=>readFileSync(new URL('../'+file,import.meta.url));
+const splitEsBaseline=execFileSync('git',['show','9f9ffa29:'+splitEsReview.file],{encoding:'utf8'});
+test('080 active Spanish reader preserves all source content, controllers, table associations and reversible fragments',()=>{
+ const current=read(splitEsReview.file);assertReviewedSplitEsReader(current,splitEsBaseline,splitEsBytes);
+ assert.equal(normalizeReviewedSplitEsReaderSource(current,splitEsReview.file),splitEsBaseline);
+ assert.equal(normalizeReviewedSplitEsReaderSource(Buffer.from(current),splitEsReview.file).toString(),splitEsBaseline);
+ assert.equal(normalizeReviewedSplitEsReaderSource(current,'unrelated/'+splitEsReview.file),current);
+ assert.equal(createHash('sha256').update(current).digest('hex'),splitEsReview.after);
+ assert.equal(createHash('sha256').update(splitEsBaseline).digest('hex'),splitEsReview.before);
+ assert.equal(createHash('sha256').update(read(splitEsReview.cssFile)).digest('hex'),splitEsReview.css);
+ for(const[now,before]of splitEsFragments){assert.equal(current.split(now).length,2);assert.equal(splitEsBaseline.split(before).length,2)}
+});
+test('080 active document and presentation reject every single copy, action, URL, table, metadata and dependency mutation',()=>{
+ const current=read(splitEsReview.file),mutants=[];assertReviewedSplitEsReader(current,splitEsBaseline,splitEsBytes);
+ const each=(re,change)=>{for(const m of current.matchAll(re))mutants.push(current.slice(0,m.index)+change(m)+current.slice(m.index+m[0].length))};
+ each(/<a\b[^>]*>/g,m=>m[0].replace(/href="([^"]*)"/,'href="$1?changed=1"'));
+ each(/<t[hd]\b[^>]*>[\s\S]*?<\/t[hd]>/g,m=>m[0].replace('>','>changed '));
+ each(/<b>\$\d+<\/b>/g,m=>m[0].replace('$','$9'));
+ each(/<p\b[^>]*>[\s\S]*?<\/p>/g,m=>m[0].replace('>','>changed '));
+ each(/<meta\b[^>]*>/g,m=>m[0].replace(/(content|charset)="/,'$1="changed '));
+ each(/(?:data-action|data-track-location|data-cta-location|data-source-page|data-source-cluster|data-step-analytics-id|data-iphone-handoff-replaces|headers|data-label|aria-live|aria-describedby|datetime)="[^"]*"/g,m=>m[0].replace('="','="changed-'));
+ each(/<script\b[^>]*src="[^"]+"[^>]*><\/script>/g,m=>m[0].replace('src="','src="/changed'));
+ for(let i=0;i<mutants.length;i++){assert.notEqual(mutants[i],current,'mutation '+i);assert.throws(()=>assertReviewedSplitEsReader(mutants[i],splitEsBaseline,splitEsBytes),undefined,'active mutation '+i);assert.equal(normalizeReviewedSplitEsReaderSource(mutants[i],splitEsReview.file),mutants[i],'must not invert mutation '+i)}
+ for(const[file,token]of[[splitEsReview.cssFile,'animation-play-state:paused'],[splitEsReview.cssFile,'content:attr(data-label)'],['scripts/reader-split-es.js','current === prior'],['scripts/split-expense-calculator.js','MAX_PEOPLE = 12']]){
+  const changed=read(file).replace(token,'changed');assert.notEqual(changed,read(file));assert.throws(()=>assertReviewedSplitEsReader(current,splitEsBaseline,f=>f===file?changed:splitEsBytes(f)),undefined,file);
+ }
+});
+test('080 example presentation moves once only after an actual load and cancels before pending work',()=>{
+ function fixture({reduced=false,changed=true,hasResult=true}={}){
+  const listeners=new Map(),microtasks=[],frames=[],calls=[];let loaded=false;
+  const title={focus:args=>calls.push(['focus',JSON.parse(JSON.stringify(args))]),scrollIntoView:args=>calls.push(['scroll',JSON.parse(JSON.stringify(args))])};
+  const prior={},next={},button={getAttribute:()=> 'use-example'},root={classList:{remove(){},add(){}},contains:n=>n===button,querySelector:selector=>selector==='.expense-card'?(loaded&&changed?next:prior):selector==='#results-title'?title:selector==='.settlement-item'&&hasResult?{}:null};
+  const document={querySelector:()=>root,addEventListener:(name,fn)=>listeners.set(name,[...(listeners.get(name)||[]),fn])};
+  vm.runInNewContext(read('scripts/reader-split-es.js'),{document,window:{},performance:{now:()=>0},MutationObserver:class{constructor(){}observe(){}},queueMicrotask:fn=>microtasks.push(fn),requestAnimationFrame:fn=>frames.push(fn),matchMedia:()=>({matches:reduced})});
+  const emit=(name,e={})=>(listeners.get(name)||[]).forEach(fn=>fn(e));
+  return{calls,emit,click:()=>emit('click',{target:{closest:()=>button}}),otherClick:()=>emit('click',{target:{closest:()=>null}}),load:()=>loaded=true,flush:()=>{while(microtasks.length)microtasks.shift()();while(frames.length)frames.shift()()}};
+ }
+ for(const reduced of[false,true]){const f=fixture({reduced});f.click();f.load();f.flush();assert.deepEqual(f.calls,[['focus',{preventScroll:true}],['scroll',{block:'start',inline:'nearest',behavior:reduced?'instant':'smooth'}]]);f.flush();assert.equal(f.calls.length,2)}
+ for(const options of[{changed:false},{hasResult:false}]){const f=fixture(options);f.click();f.load();f.flush();assert.deepEqual(f.calls,[])}
+ for(const[name,event]of[['pointerdown',{}],['wheel',{}],['touchmove',{}],['keydown',{key:'Escape'}],['keydown',{key:'Tab'}],['keydown',{key:'PageDown'}]]){const f=fixture();f.click();f.load();f.emit(name,event);f.flush();assert.deepEqual(f.calls,[],name)}
+ const other=fixture();other.click();other.load();other.otherClick();other.flush();assert.deepEqual(other.calls,[]);
+ const repeat=fixture();repeat.click();repeat.click();repeat.load();repeat.flush();assert.equal(repeat.calls.length,2);
+});
+test('080 local copy presentation owns only completed current replies including Share AbortError',()=>{
+ function fixture({visible=false}={}){
+  const listeners=new Map(),frames=[],calls=[],classes=new Set(),observed=[],pending=[];let observer,clock=0,last;
+  const feedback={textContent:'',contains:n=>n===feedback,getBoundingClientRect:()=>({width:240,height:60,top:visible?100:820,bottom:visible?160:880}),scrollIntoView:args=>calls.push(JSON.parse(JSON.stringify(args)))};
+  const make=action=>{let disabled=false;const b={getAttribute:()=>action};Object.defineProperty(b,'disabled',{get:()=>disabled,set:value=>{if(value!==disabled)pending.push({target:b,type:'attributes',attributeName:'disabled',oldValue:disabled?'':null});disabled=value}});return b};
+  const copyButton=make('copy-summary'),shareButton=make('share-summary');
+  const root={contains:n=>n===copyButton||n===shareButton,classList:{add:n=>classes.add(n),remove:n=>classes.delete(n)},querySelector:s=>s==='[data-copy-status]'?feedback:s==='[data-action="copy-summary"]'?copyButton:s==='[data-action="share-summary"]'?shareButton:null};
+  const document={body:{},querySelector:()=>root,addEventListener:(name,fn)=>listeners.set(name,[...(listeners.get(name)||[]),fn])};
+  const context=vm.createContext({document,window:{},performance:{now:()=>clock},innerHeight:844,queueMicrotask(){throw Error('Copy must not load example')},requestAnimationFrame:fn=>frames.push(fn),MutationObserver:class{constructor(fn){observer=fn}observe(n,options){observed.push({n,options})}}});
+  vm.runInContext(read('scripts/split-expense-locale.js'),context);vm.runInContext(read('scripts/reader-split-es.js'),context);
+  const strings=context.window.UomiSplitExpenseLocales.es;
+  const emit=(type,e={})=>(listeners.get(type)||[]).forEach(fn=>fn(e));
+  const deliver=()=>{const records=pending.splice(0);observer(records)};
+  return{copyButton,shareButton,feedback,calls,classes,observed,strings,emit,clock:n=>clock=n,
+   click:(b,start=true)=>{emit('click',{target:{closest:()=>b}});last=b;if(start){b.disabled=true;if(b===shareButton){feedback.textContent='';pending.push({target:feedback,type:'childList'})}}},
+   flush:()=>{while(frames.length)frames.shift()()},
+   respond:(text,b=last)=>{b.disabled=false;feedback.textContent=text;pending.push({target:feedback,type:'childList'});deliver()},
+   abort:(b,batch=false)=>{b.disabled=false;if(!batch)deliver()}
+  };
+ }
+ for(const reversed of[false,true]){
+  const f=fixture(),a=reversed?f.shareButton:f.copyButton,b=reversed?f.copyButton:f.shareButton;
+  const textA=f.strings[reversed?'Shared result.':'Copied summary and calculator link.'],textB=f.strings[reversed?'Copied summary and calculator link.':'Shared result.'];
+  f.click(a);f.click(b);f.respond(textA,a);f.flush();assert.equal(f.calls.length,0,'old answer while B pending');
+  f.respond(textB,b);f.flush();assert.equal(f.calls.length,1);assert.equal(f.calls[0].behavior,'instant');assert.equal(f.classes.size,0);f.respond(textA,a);f.flush();assert.equal(f.calls.length,1,'operation ends after first response');
+  assert.deepEqual(f.observed.map(o=>o.n),[f.feedback,f.copyButton,f.shareButton]);assert.deepEqual(JSON.parse(JSON.stringify(f.observed[1].options.attributeFilter)),['disabled']);
+ }
+ for(const batch of[false,true]){
+  const f=fixture();f.click(f.copyButton);f.click(f.shareButton);f.abort(f.shareButton,batch);f.respond(f.strings['Copied summary and calculator link.'],f.copyButton);f.flush();assert.equal(f.calls.length,0,'Share AbortError then old Copy, batch='+batch);
+ }
+ const visible=fixture({visible:true});visible.click(visible.copyButton);visible.respond(visible.strings['Copied summary and calculator link.']);visible.flush();assert.equal(visible.calls.length,0);
+ const late=fixture();late.click(late.copyButton);late.clock(701);late.respond(late.strings['Copied summary and calculator link.']);late.flush();assert.equal(late.calls.length,0);
+ for(const[type,event]of[['pointerdown',{}],['wheel',{}],['touchmove',{}],['input',{}],['change',{}],['keydown',{key:'Tab'}],['keydown',{key:'PageDown'}],['focusin',{target:{matches:()=>false}}]]){
+  const f=fixture();f.click(f.copyButton);f.respond(f.strings['Copied summary and calculator link.']);f.emit(type,event);f.flush();assert.equal(f.calls.length,0,type);
+ }
+ const old=fixture();old.feedback.textContent=old.strings['Copied summary and calculator link.'];old.click(old.copyButton);old.flush();assert.equal(old.calls.length,0,'old message is not a new result');
+ const blocked=fixture();blocked.click(blocked.copyButton,false);blocked.respond(blocked.strings['Copied summary and calculator link.']);blocked.flush();assert.equal(blocked.calls.length,0,'no started source action');
+ const changed=fixture();changed.click(changed.copyButton);changed.respond(changed.strings['Copied summary and calculator link.']);changed.feedback.textContent=changed.strings['Shared result.'];changed.flush();assert.equal(changed.calls.length,0,'changed reply before frame');
 });

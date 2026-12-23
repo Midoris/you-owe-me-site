@@ -1,3 +1,4 @@
+import {normalizeReviewedSplitEsReaderSource} from '../tests/helpers/reviewed-split-es-reader.mjs';
 import {normalizeReviewedOwedRecordEsReaderSource,assertOwedRecordEsReaderCurrent,owedRecordEsReview,owedRecordEsFragments} from '../tests/helpers/reviewed-owed-record-es-reader.mjs';
 import {normalizeReviewedRoommateTemplateReaderSource} from '../tests/helpers/reviewed-roommate-template-reader.mjs';
 import {normalizeReviewedAssetHash} from '../tests/helpers/reviewed-language-copy.mjs';
@@ -101,7 +102,13 @@ test('English workbook,CSV,hero,builder,story and Spanish Store assets remain by
    const path=new URL(reference,'https://you-owe-me.com/tools/roommate-expense-tracker-template/').pathname;
    return sharedAssetVersions[path]?start+reference+'?v=approved-cache'+end:original;
   });
- for(const file of ['tools/roommate-expense-tracker-template/index.html','es/herramientas/calculadora-de-gastos-compartidos/index.html','es/blog/como-llevar-el-control-de-quien-te-debe-dinero/index.html'])assert.equal(normalize(file==='es/blog/como-llevar-el-control-de-quien-te-debe-dinero/index.html'?normalizeReviewedOwedRecordEsReaderSource(read(file),file):read(file)),normalize(execFileSync('git',['show','839db23:'+file],{encoding:'utf8'})),file);
+ for(const file of ['tools/roommate-expense-tracker-template/index.html','es/herramientas/calculadora-de-gastos-compartidos/index.html','es/blog/como-llevar-el-control-de-quien-te-debe-dinero/index.html']){
+  const actual=file==='es/blog/como-llevar-el-control-de-quien-te-debe-dinero/index.html'
+   ?normalizeReviewedOwedRecordEsReaderSource(read(file),file)
+   :file==='es/herramientas/calculadora-de-gastos-compartidos/index.html'
+    ?normalizeReviewedSplitEsReaderSource(read(file),file):read(file);
+  assert.equal(normalize(actual),normalize(execFileSync('git',['show','839db23:'+file],{encoding:'utf8'})),file);
+ }
 });
 
 const owedEsFile=owedRecordEsReview.file;
