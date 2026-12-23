@@ -1,3 +1,4 @@
+import {normalizeReviewedFirstRequestReaderSource} from '../tests/helpers/reviewed-first-request-reader.mjs';
 import {normalizeReviewedFirstRequestAcquisitionSource,normalizeReviewedConfrontEditorialSource} from '../tests/helpers/reviewed-language-copy.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -14,6 +15,7 @@ const normalize=s=>s.replace(/[‘’]/g,"'").replace(/[“”]/g,'"').replace(/
 const scriptTags=h=>[...h.matchAll(/<script\b[^>]*\bsrc="[^"]+"[^>]*><\/script>/g)].map(m=>m[0]);
 
 test('first request retains title H1 canonical published identity and only exact approved head edits',()=>{
+ const current=normalizeReviewedFirstRequestAcquisitionSource(normalizeReviewedFirstRequestReaderSource(read(file),file),file),after=parseStaticPage(current); // This historical assertion alone sees the reviewed inverse.
  for(const selector of ['title','h1'])assert.equal(after.querySelector(selector).textContent,before.querySelector(selector).textContent);
  assert.deepEqual(attrs(after.querySelector('link[rel="canonical"]')),attrs(before.querySelector('link[rel="canonical"]')));
  assert.equal(after.querySelectorAll('link[rel="alternate"]').length,0);
@@ -28,6 +30,7 @@ test('first request retains title H1 canonical published identity and only exact
  assert.equal(head(current),expectedHead);
 });
 test('all50 original link attribute sets survive; only the badge pairing and one exact fallback are added',()=>{
+ const current=normalizeReviewedFirstRequestAcquisitionSource(normalizeReviewedFirstRequestReaderSource(read(file),file),file),after=parseStaticPage(current); // This historical assertion alone sees the reviewed inverse.
  const anchors=after.querySelectorAll('a[href]');assert.equal(before.querySelectorAll('a[href]').length,50);assert.equal(anchors.length,51);
  const badge=after.querySelector('.first-request-continuation .lt-appStoreBtn'),oldBadge=before.querySelector('.first-request-continuation .lt-appStoreBtn');
  const a=attrs(badge);assert.equal(a['data-iphone-handoff-replaceable'],'');assert.ok(a.id);delete a.id;delete a['data-iphone-handoff-replaceable'];assert.deepEqual(a,attrs(oldBadge));
@@ -38,12 +41,14 @@ test('all50 original link attribute sets survive; only the badge pairing and one
  const ids=after.querySelectorAll('[id]').map(n=>n.id);assert.equal(ids.length,new Set(ids).size);
 });
 test('all3 agreed-first-request copied messages and semantic control attributes remain exact',()=>{
+ const current=normalizeReviewedFirstRequestAcquisitionSource(normalizeReviewedFirstRequestReaderSource(read(file),file),file),after=parseStaticPage(current); // This historical assertion alone sees the reviewed inverse.
  const was=before.querySelectorAll('[data-template-id]'),now=after.querySelectorAll('[data-template-id]');assert.equal(was.length,3);assert.equal(now.length,3);
  for(const n of was){const id=n.getAttribute('data-template-id'),c=after.querySelector('[data-template-id="'+id+'"]');assert.deepEqual(attrs(c),attrs(n));assert.deepEqual(attrs(c.querySelector('button')),attrs(n.querySelector('button')));const b=n.querySelector('[data-template]'),a=c.querySelector('[data-template]');assert.equal(a.getAttribute('data-template'),b.getAttribute('data-template'));assert.equal(normalize(a.textContent),normalize(b.textContent));assert.equal(normalize(a.textContent),normalize(a.getAttribute('data-template')));assert.equal(c.querySelector('[data-copy-feedback]').getAttribute('aria-live'),'polite');}
  assert.match(current,/proposed time to talk, not a payment deadline/);assert.match(current,/agreed share, not the whole bill/);assert.match(current,/agreed repayments, not gifts/);
  assert.match(current,/<noscript>[\s\S]*?Select a message and copy it manually\./);
 });
 test('runtime raw tags are nonempty and retain all11 old dependencies with only approved cache and one handoff addition',()=>{
+ const current=normalizeReviewedFirstRequestAcquisitionSource(normalizeReviewedFirstRequestReaderSource(read(file),file),file),after=parseStaticPage(current); // This historical assertion alone sees the reviewed inverse.
  const was=scriptTags(previous),now=scriptTags(current);assert.equal(was.length,11);assert.equal(now.length,12);
  const remaining=[...now];for(const tag of was){const expected=tag.replace('/scripts/analytics.js?v=komoney20261106','/scripts/analytics.js?v=editorial20261130-7').replace('/scripts/repayment-reminder-text-examples.js"','/scripts/repayment-reminder-text-examples.js?v=editorial20261130-7"');const i=remaining.indexOf(expected);assert.notEqual(i,-1,tag);remaining.splice(i,1);}
  assert.equal(remaining.length,1);assert.match(remaining[0],/type="module" src="\/scripts\/iphone-handoff\.mjs\?v=iphone-handoff-phase-d-20260914-1"/);
@@ -51,6 +56,7 @@ test('runtime raw tags are nonempty and retain all11 old dependencies with only 
  assert.doesNotMatch(current,/data-loan-offer|loan-import-offer/);
 });
 test('one device handoff preserves money-owed CPP, normal fallback and universal price context',()=>{
+ const current=normalizeReviewedFirstRequestAcquisitionSource(normalizeReviewedFirstRequestReaderSource(read(file),file),file),after=parseStaticPage(current); // This historical assertion alone sees the reviewed inverse.
  const handoffs=after.querySelectorAll('[data-iphone-handoff]');assert.equal(handoffs.length,1);assert.equal(handoffs[0].getAttribute('data-cta-location'),'payback_request_iphone_handoff');
  const qr=after.querySelector('[data-iphone-handoff-qr]');assert.equal(qr.getAttribute('src'),'/images/shared/iphone-handoff/money-owed.png');
  const price=after.querySelector('.first-request-continuation__price');assert.match(price.textContent,/Free download/);assert.match(price.textContent,/In-app purchases/);assert.ok(!price.closest('.iphone-handoff'));
@@ -58,6 +64,7 @@ test('one device handoff preserves money-owed CPP, normal fallback and universal
  const stores=d=>d.querySelectorAll('a[href]').filter(n=>n.getAttribute('href').startsWith('https://apps.apple.com'));assert.equal(stores(after).length,3);for(const n of stores(after))assert.equal(n.getAttribute('href'),stores(before)[0].getAttribute('href'));
 });
 test('five FAQ intents and truthful source references remain;120minus30equals90 check stays explicit',()=>{
+ const current=normalizeReviewedFirstRequestAcquisitionSource(normalizeReviewedFirstRequestReaderSource(read(file),file),file),after=parseStaticPage(current); // This historical assertion alone sees the reviewed inverse.
  const was=before.querySelector('.lt-qa'),now=after.querySelector('.lt-qa');const questions=was.querySelectorAll('h3').map(n=>n.textContent),details=now.querySelectorAll('details');assert.equal(details.length,5);assert.deepEqual(details.map(n=>n.querySelector('summary').textContent),questions);
  const expectedAnswers=was.querySelectorAll('p').map(n=>n.textContent);expectedAnswers[4]='A note, spreadsheet, or tracker can record the original amount, repayments, and what remains. Choose a record you can keep up to date.';assert.deepEqual(details.map(n=>n.querySelector('p').textContent),expectedAnswers);
  const graph=[...current.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map(m=>JSON.parse(m[1]));assert.deepEqual(graph.map(n=>n['@type']),['BlogPosting','BreadcrumbList']);

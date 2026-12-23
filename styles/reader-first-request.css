@@ -1,0 +1,103 @@
+/* First requests use the approved home/reader exception: white, mint,
+   Manrope/DM Sans, forest actions, and the original copy/QR controllers. */
+.first-request-page .first-request-banner{padding:28px 0 66px}
+.first-request-page .first-request-banner .lt-breadcrumb{font-size:13px;margin-bottom:53px}
+.first-request-page .first-request-hero{display:grid;grid-template-columns:1.05fr 1fr;gap:8%;align-items:center}
+.first-request-page .first-request-hero>header{margin:0!important}
+.first-request-page .first-request-hero h1{font-size:clamp(46px,4.2vw,61px);line-height:1.075;letter-spacing:-.055em}
+.first-request-page .first-request-hero h1 em{display:inline}
+.first-request-page .lt-callout{position:relative;background:#fff;border:1px solid #d7e9de;border-radius:28px 28px 28px 7px;box-shadow:0 22px 48px #10433312;padding:31px 32px 22px;margin:0}
+.first-request-page .lt-callout:before{content:"";position:absolute;right:2px;top:-66px;width:128px;aspect-ratio:1;background:url(/assets/home/objects/pizza.webp) center/contain no-repeat;transform:rotate(7deg);filter:drop-shadow(0 12px 12px #153e3214);pointer-events:none}
+.first-request-page .lt-callout>h2{font-size:15px;line-height:1.4;letter-spacing:-.015em;font-weight:750;color:var(--green);margin:0 75px 23px 0}
+.first-request-page .first-request-dinner-example{border:0;padding:0;background:none;box-shadow:none;margin:0}
+.first-request-page .lt-callout .template-card__message{margin:0;padding:0;border:0;background:none;border-radius:0;color:var(--hot);font:540 clamp(23px,1.8vw,27px)/1.48 DM,system-ui,sans-serif;letter-spacing:-.03em;font-style:normal;overflow-wrap:anywhere}
+.first-request-page .first-request-example-actions{display:flex;flex-wrap:wrap;align-items:center;gap:13px 18px;margin-top:24px}
+.first-request-page .copy-button{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:11px 22px;border-radius:99px;border:1px solid var(--hot);background:var(--hot);color:#fff;font:730 15px/1.5 DM,system-ui,sans-serif;letter-spacing:-.015em}
+.first-request-page .copy-button:hover{background:#1b5945;color:#fff}
+.first-request-page .first-request-example-actions p{flex:1 1 140px;font-size:14px;line-height:1.5;color:var(--sub);margin:0}
+.first-request-page .first-request-copy-feedback{font-size:14px;line-height:1.5;color:var(--green);font-weight:650;min-height:42px;margin:11px 0 0;scroll-margin-block:18px;overflow-wrap:anywhere}
+.first-request-page .first-request-lead{font-size:23px;line-height:1.5;font-weight:530;color:var(--ink);letter-spacing:-.025em}
+.first-request-page .copy .first-request-templates{margin:46px 0}
+.first-request-page .copy .first-request-templates h2{margin-top:0}
+.first-request-page .copy .repayment-template-grid{display:block}
+.first-request-page .copy .template-card{border:0;border-top:1px solid var(--line);padding:30px 0 10px;margin:30px 0;box-shadow:none;background:none;border-radius:0}
+.first-request-page .copy .template-card h3{font-size:27px;line-height:1.25;letter-spacing:-.035em;margin:0 0 20px}
+.first-request-page .copy .template-card__message{font-size:21px;line-height:1.6;font-weight:510;letter-spacing:-.02em;overflow-wrap:anywhere}
+.first-request-page .copy .template-card__best{font-size:15px;line-height:1.6;color:var(--sub);margin:17px 0}
+.first-request-page .copy .repayment-copy-status:empty{display:none}
+.first-request-page .copy .first-request-follow-up{margin:30px 0;font-size:17px;line-height:1.65;border-left:2px solid #95c9ae;padding-left:20px}
+.first-request-page .copy .first-request-continuation{padding:29px;background:#edf9f2;border:1px solid var(--line);border-radius:28px;box-shadow:none;margin:46px 0 55px}
+.first-request-page .copy .first-request-continuation h3{font-size:29px;line-height:1.2;margin:25px 0 17px}
+.first-request-page .copy #first-request-continuation-title{scroll-margin-block-start:min(255px,31vh)}
+.first-request-page .copy .first-request-continuation__copy>p{font-size:18px;line-height:1.6;margin:0 0 17px}
+.first-request-page .first-request-dinner-total{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;font-size:15px;line-height:1.5;border-bottom:1px solid #aacfb833;padding-bottom:19px;margin-bottom:24px;color:var(--sub)}
+.first-request-page .first-request-dinner-total b{font:750 33px/1.2 Man,system-ui,sans-serif;letter-spacing:-.045em;color:var(--hot);white-space:nowrap}
+.first-request-page .first-request-dinner-labels{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(5.5em,100%),1fr));gap:18px;margin-bottom:14px}
+.first-request-page .first-request-dinner-labels>div{display:flex;flex-direction:column;gap:8px}
+.first-request-page .first-request-dinner-labels span{font-size:13px;line-height:1.4;font-weight:600;color:var(--sub)}
+.first-request-page .first-request-dinner-labels b{font:750 30px/1.2 Man,system-ui,sans-serif;color:var(--green);white-space:nowrap}
+.first-request-page .first-request-dinner-bar{display:grid;grid-template-columns:1fr 1fr;height:14px;border-radius:99px;overflow:hidden;background:#cce9d9}
+.first-request-page .first-request-dinner-bar i{position:relative;display:block;height:100%;background:#d4ebde}
+.first-request-page .first-request-dinner-bar i+i{background:#bedecb}
+.first-request-page .first-request-dinner-bar i:after{content:"";position:absolute;inset:0;background:#9ed5b8;transform-origin:left;animation:first-request-share .8s ease-out both}
+.first-request-page .first-request-dinner-bar i+i:after{background:#287258;animation-delay:.1s}
+.first-request-page .motion-paused .first-request-dinner-bar i:after{animation-play-state:paused}
+@keyframes first-request-share{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.first-request-page .first-request-continuation .lt-appStoreBtn{display:inline-block;margin-top:6px}
+.first-request-page .first-request-continuation .lt-appStoreBtn img{width:154px}
+.first-request-page .first-request-continuation__link{display:flex;align-items:center;min-height:44px;width:fit-content;font-size:15px;margin-top:7px}
+.first-request-page .first-request-iphone-handoff{padding:23px;margin-top:25px;border:1px solid var(--line);background:#fff;border-radius:23px}
+.first-request-page .iphone-handoff__visible-layout{display:grid;grid-template-columns:1fr 136px;gap:20px;align-items:center}
+.first-request-page .iphone-handoff__instruction{font-size:16px;line-height:1.5;font-weight:650}
+.first-request-page .iphone-handoff__fallback{display:inline-block;font-size:14px;margin-top:13px}
+.first-request-page .iphone-handoff__qr{width:136px;border-radius:10px}
+.first-request-page .copy :is(.first-request-guidance-details,.first-request-faq-details){border:0;border-bottom:1px solid var(--line);background:none;border-radius:0;padding:22px 0;margin:0}
+.first-request-page .copy details summary{font-size:18px;line-height:1.4;min-height:44px}
+.first-request-page .copy details h2{font-size:32px}
+.first-request-page .copy :is(#first-request-guidance,#first-request-sources){scroll-margin-block-start:34vh}
+.first-request-page .copy :is(#first-request-guidance,#first-request-sources):target>summary{background:#edf9f2;border-radius:10px;box-shadow:0 0 0 7px #edf9f2;color:var(--green)}
+.first-request-page .copy .lt-articleImage{margin:30px 0}
+.first-request-page .copy .lt-articleImage img{width:100%;border-radius:25px;border:1px solid #e0ebe4}
+.first-request-page .copy .first-request-product-proof{margin:48px 0;padding:28px;background:#f4fbf7;border:1px solid var(--line);border-radius:28px}
+.first-request-page .copy .first-request-product-proof h2{margin-top:0;font-size:35px}
+.first-request-page .first-request-product-proof__figure{width:min(100%,240px);margin:30px auto 0}
+.first-request-page .first-request-product-proof__figure img{width:100%;height:auto;border-radius:22px}
+.first-request-page .first-request-product-proof__figure figcaption{font-size:14px;line-height:1.5;color:var(--sub);margin-top:17px;text-align:center}
+.first-request-page .copy .lt-scriptList li{margin-top:18px}
+.first-request-page .copy hr{border:0;border-top:1px solid var(--line);margin:45px 0}
+.first-request-page .copy .lt-actions a.button{white-space:normal;text-align:center}
+.first-request-page .copy .lt-pageMeta{margin-top:33px;font-size:14px;line-height:1.65;color:var(--sub)}
+.first-request-page .copy .lt-pageMeta+.lt-pageMeta{margin-top:12px}
+.first-request-page .outline{max-height:calc(100svh - 80px);overflow:auto;padding:4px 5px 8px}
+@media(min-width:1100px){.first-request-page .first-request-product-proof{display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:28px;align-items:center}.first-request-page .first-request-product-proof__figure{width:100%;margin:0}}
+@media(max-width:1100px) and (min-width:761px){.first-request-page .first-request-hero h1{font-size:46px}.first-request-page .first-request-hero{gap:6%}.first-request-page .lt-callout{padding:25px 24px 17px}.first-request-page .lt-callout .template-card__message{font-size:23px}}
+@media(max-width:760px){
+ .first-request-page .first-request-banner{padding:15px 0 35px}
+ .first-request-page .first-request-banner .lt-breadcrumb{font-size:12px;margin-bottom:25px}
+ .first-request-page .first-request-banner .lt-breadcrumb>[aria-current]{display:none}
+ .first-request-page .first-request-hero{display:block}
+ .first-request-page .first-request-hero h1{font-size:clamp(34px,9.8vw,48px);line-height:1.075}
+ .first-request-page .lt-callout{padding:24px 23px 12px;margin-top:60px;border-radius:25px 25px 25px 6px}
+ .first-request-page .lt-callout:before{width:103px;top:-57px;right:4px}
+ .first-request-page .lt-callout>h2{font-size:13px;margin:0 70px 18px 0}
+ .first-request-page .lt-callout .template-card__message{font-size:21px;line-height:1.45}
+ .first-request-page .first-request-example-actions{margin-top:18px;gap:12px}
+ .first-request-page .first-request-example-actions p{font-size:13px;flex-basis:130px}
+ .first-request-page .first-request-lead{font-size:21px}
+ .first-request-page .copy .template-card__message{font-size:19px;padding:23px}
+ .first-request-page .copy .template-card h3{font-size:25px}
+ .first-request-page .copy .first-request-continuation,.first-request-page .copy .first-request-product-proof{padding:23px}
+ .first-request-page .copy .first-request-continuation h3{font-size:27px}
+ .first-request-page .first-request-dinner-total b{font-size:30px}
+ .first-request-page .first-request-dinner-labels b{font-size:28px}
+ .first-request-page .first-request-iphone-handoff{padding:18px}
+ .first-request-page .iphone-handoff__visible-layout{grid-template-columns:1fr 105px;gap:12px}
+ .first-request-page .iphone-handoff__qr{width:105px}
+ .first-request-page .copy .first-request-product-proof h2{font-size:32px}
+ .first-request-page .outline{max-height:none;overflow:visible}
+}
+@media(max-width:350px){.first-request-page .first-request-hero h1{font-size:32px}.first-request-page .lt-callout{padding:21px 20px 10px;margin-top:49px}.first-request-page .lt-callout:before{width:91px;top:-51px}.first-request-page .lt-callout .template-card__message{font-size:19px}.first-request-page .first-request-example-actions p{flex-basis:100px;font-size:12px}.first-request-page .copy-button{padding-inline:18px;font-size:14px}}
+@media(max-height:520px){.first-request-page .copy :is(#first-request-guidance,#first-request-sources){scroll-margin-block-start:24vh}}
+@media(prefers-reduced-motion:reduce){.first-request-page .first-request-dinner-bar i:after{animation:none}.first-request-page *{scroll-behavior:auto!important}}
+@media(scripting:none){.first-request-page .first-request-copy-feedback{display:none}.first-request-page .first-request-dinner-bar i:after{animation:none}}
+@media print{@page{margin:15mm}.first-request-page .reading{display:block}.first-request-page .reading>aside,.first-request-page .copy-button,.first-request-page .first-request-copy-feedback,.first-request-page .iphone-handoff,.first-request-page .lt-appStoreBtn{display:none!important}.first-request-page .first-request-banner{background:none}.first-request-page .first-request-hero{display:block}.first-request-page .lt-callout{margin-top:20px;box-shadow:none}.first-request-page .lt-callout:before{display:none}.first-request-page .template-card{break-inside:avoid}}
