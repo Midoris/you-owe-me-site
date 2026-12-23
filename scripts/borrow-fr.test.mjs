@@ -1,3 +1,4 @@
+import {normalizeReviewedRepaymentFrReaderSource,repaymentFrReview} from '../tests/helpers/reviewed-repayment-fr-reader.mjs';
 import {normalizeReviewedBorrowArReaderSource,assertReviewedBorrowArReader,assertBorrowArReaderSemantics,borrowArReview,borrowArFragments} from '../tests/helpers/reviewed-borrow-ar-reader.mjs';
 import {normalizeReviewedBorrowDeReaderSource} from '../tests/helpers/reviewed-borrow-de-reader.mjs';
 import {normalizeReviewedBorrowEsReaderSource} from '../tests/helpers/reviewed-borrow-es-reader.mjs';
@@ -109,8 +110,12 @@ test('prior borrowing guides and French repayment retain accepted authored bytes
   .replace(/\s*<!-- locale-alternates:start -->[\s\S]*?<!-- locale-alternates:end -->/g,'')
   .replace(/\s*<!-- locale-switch:start -->[\s\S]*?<!-- locale-switch:end -->/g,'')
   .replace(/((?:src|href)="[^"?]*scripts\/analytics\.js)(?:\?[^" ]*)?/g,'$1?v=approved-cache');
- for(const file of ['de/blog/freunde-um-geld-bitten/index.html','ar/blog/how-to-ask-to-borrow-money-from-a-friend-without-making-it-awkward/index.html','es/blog/como-pedir-dinero-prestado-a-un-amigo/index.html','blog/how-to-ask-to-borrow-money-from-a-friend-without-making-it-awkward/index.html','fr/blog/comment-reclamer-son-argent-poliment/index.html'])
-  assert.equal(normalize(normalizeReviewedFriendRequestReaderSource(normalizeReviewedBorrowEsReaderSource(normalizeReviewedBorrowDeReaderSource(file===borrowArReview.file?normalizeReviewedBorrowArReaderSource(read(file),file):read(file),file),file),file)),normalize(execFileSync('git',['show',`7196090:${file}`],{encoding:'utf8'})),file);
+ for(const file of ['de/blog/freunde-um-geld-bitten/index.html','ar/blog/how-to-ask-to-borrow-money-from-a-friend-without-making-it-awkward/index.html','es/blog/como-pedir-dinero-prestado-a-un-amigo/index.html','blog/how-to-ask-to-borrow-money-from-a-friend-without-making-it-awkward/index.html','fr/blog/comment-reclamer-son-argent-poliment/index.html']){
+  const source=read(file);
+  const original=file===repaymentFrReview.file?normalizeReviewedRepaymentFrReaderSource(source,file)
+   :file===borrowArReview.file?normalizeReviewedBorrowArReaderSource(source,file):source;
+  assert.equal(normalize(normalizeReviewedFriendRequestReaderSource(normalizeReviewedBorrowEsReaderSource(normalizeReviewedBorrowDeReaderSource(original,file),file),file)),normalize(execFileSync('git',['show',`7196090:${file}`],{encoding:'utf8'})),file);
+ }
 });
 
 const acquisitionBase='effee8dd5452250fb94c044f715e9ef0c1c3319a';

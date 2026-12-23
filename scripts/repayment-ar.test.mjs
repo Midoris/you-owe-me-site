@@ -1,3 +1,4 @@
+import {normalizeReviewedRepaymentFrReaderSource,repaymentFrReview} from '../tests/helpers/reviewed-repayment-fr-reader.mjs';
 import {normalizeReviewedRepaymentDeReaderSource,assertRepaymentDeReaderPins,assertRepaymentDeReaderSemantics,repaymentDeReview,repaymentDeFragments} from '../tests/helpers/reviewed-repayment-de-reader.mjs';
 import {normalizeReviewedPoliteTextsReaderSource} from '../tests/helpers/reviewed-polite-texts-reader.mjs';
 import {normalizeReviewedRepaymentEsReaderSource,assertRepaymentEsReaderPins,assertRepaymentEsReaderSemantics,assertRepaymentEsHiddenRules,repaymentEsReaderReview,repaymentEsReaderFragments} from '../tests/helpers/reviewed-repayment-es-reader.mjs';
@@ -106,8 +107,12 @@ test('prior repayment guides retain all authored bytes outside generated counter
  const normalize=html=>normalizeReviewedFrenchRoommateCopy(normalizeReviewedSpanishRoommateCopy(normalizeReviewedFrenchBorrowCopy(normalizeReviewedArabicBorrowCopy(normalizeReviewedGermanBorrowCopy(normalizeReviewedGermanRoommateCopy(html)))))).replace(/\s*<!-- locale-alternates:start -->[\s\S]*?<!-- locale-alternates:end -->/g,'')
   .replace(/\s*<!-- locale-switch:start -->[\s\S]*?<!-- locale-switch:end -->/g,'')
   .replace(/((?:src|href)="[^"?]*scripts\/analytics\.js)(?:\?[^" ]*)?/g,'$1?v=approved-cache');
- for(const file of ['de/blog/geld-freundlich-zurueckfordern/index.html','fr/blog/comment-reclamer-son-argent-poliment/index.html','es/blog/como-pedir-que-te-devuelvan-dinero/index.html','blog/how-to-remind-someone-they-owe-you-money-politely/index.html'])
-  assert.equal(normalize(normalizeReviewedPoliteTextsReaderSource(file==='es/blog/como-pedir-que-te-devuelvan-dinero/index.html'?normalizeReviewedRepaymentEsReaderSource(read(file),file):normalizeReviewedRepaymentDeReaderSource(read(file),file),file)),normalize(execFileSync('git',['show',`b8f7ed5:${file}`],{encoding:'utf8'})),file);
+ for(const file of ['de/blog/geld-freundlich-zurueckfordern/index.html','fr/blog/comment-reclamer-son-argent-poliment/index.html','es/blog/como-pedir-que-te-devuelvan-dinero/index.html','blog/how-to-remind-someone-they-owe-you-money-politely/index.html']){
+  const source=read(file);
+  const original=file===repaymentFrReview.file?normalizeReviewedRepaymentFrReaderSource(source,file)
+   :file==='es/blog/como-pedir-que-te-devuelvan-dinero/index.html'?normalizeReviewedRepaymentEsReaderSource(source,file):normalizeReviewedRepaymentDeReaderSource(source,file);
+  assert.equal(normalize(normalizeReviewedPoliteTextsReaderSource(original,file)),normalize(execFileSync('git',['show',`b8f7ed5:${file}`],{encoding:'utf8'})),file);
+ }
 });
 
 //078 historical inversion is restricted to its one entry above; these tests use actual raw.
