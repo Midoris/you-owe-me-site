@@ -1,3 +1,4 @@
+import { normalizeReviewedReminderJaReaderSource as restoreReminderReader } from '../tests/helpers/reviewed-reminder-ja-reader.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
@@ -14,7 +15,7 @@ function runtime(options={}){
  const e=pageRuntime(html,options),remove=n=>{n.remove=()=>n.parentNode?.removeChild(n);return n;};e.document.querySelectorAll('*').forEach(remove);const create=e.document.createElement;e.document.createElement=tag=>remove(create(tag));e.window.getSelection=()=>({removeAllRanges(){},addRange(){},toString:()=>e.selections.at(-1)?.textContent.trim()||''});e.run(read(jsFile));return e;
 }
 
-test('Japanese LINE revision exact inverses retain unique fragments and all historical source/mutation guarantees',()=>assertExactReviewedInverses({files:[file,cssFile,'content/site-locales.mjs','sitemap.xml'],admissions:JSON.parse(read('tests/fixtures/japanese-reminder-opening-reviewed-admissions.json')),readSource:read,readBase:old,prepareCurrent:normalizeReviewedRepeatBorrowingOpeningSource,normalize:normalizeReviewedJapaneseReminderOpeningSource,normalizeAll:normalizeReviewedSeoSource}));
+test('Japanese LINE revision exact inverses retain unique fragments and all historical source/mutation guarantees',()=>assertExactReviewedInverses({files:[file,cssFile,'content/site-locales.mjs','sitemap.xml'],admissions:JSON.parse(read('tests/fixtures/japanese-reminder-opening-reviewed-admissions.json')),readSource:f=>restoreReminderReader(read(f),f),readBase:old,prepareCurrent:normalizeReviewedRepeatBorrowingOpeningSource,normalize:normalizeReviewedJapaneseReminderOpeningSource,normalizeAll:normalizeReviewedSeoSource}));
 
 test('Japanese search identity, published/modified dates, live FAQ and localized metadata agree with the revised answer',()=>{
  const title='友達に貸したお金を返してもらう言い方｜LINEの例文10選 | You Owe Me',h1='友達に貸したお金を返してもらう言い方',description='友達にお金を返してほしいとき、LINEでどう伝える？初めてのお願い、立て替え、約束の日を過ぎたとき、一部だけ返してもらったときなど、状況別にコピーできる例文10選。返済後の残額の計算例も紹介します。';assert.equal(text(doc.querySelector('title')),title);assert.equal(text(doc.querySelector('h1')),h1);for(const selector of ['meta[property="og:title"]','meta[name="twitter:title"]'])assert.equal(doc.querySelector(selector).getAttribute('content'),title);for(const selector of ['meta[name="description"]','meta[property="og:description"]','meta[name="twitter:description"]'])assert.equal(doc.querySelector(selector).getAttribute('content'),description);
@@ -29,13 +30,43 @@ test('real first Copy precedes mobile quick choices and all ten situations stay 
 });
 
 test('partial-repayment example, nine-line manual record, sole Store/QR and native no-JS controls retain exact purpose and boundaries',()=>{
- const partial=doc.querySelector('#message-4');assert.equal(partial.querySelector('.template-card__message').textContent,revision.messages[3].payload);assert.equal(text(partial.querySelector('.repayment-ja-equation')),'12,000円 − 4,000円 − 3,000円 = 5,000円');assert.equal(12000-4000-3000,5000);assert.equal(partial.querySelector('.repayment-ja-mini-balance a').getAttribute('href'),'#balance');assert.deepEqual(serialize(doc.querySelector('#balance')),serialize(before.querySelector('#balance')));const record=doc.querySelector('#record pre');assert.equal(record.textContent,revision.record);assert.equal(record.textContent.split('\n').length,9);assert.equal(record.textContent,before.querySelector('#record pre').textContent);
+ const partial=doc.querySelector('#message-4');assert.equal(partial.querySelector('.template-card__message').textContent,revision.messages[3].payload);assert.equal(text(partial.querySelector('.repayment-ja-equation')),'12,000円 − 4,000円 − 3,000円 = 5,000円');assert.equal(12000-4000-3000,5000);assert.equal(partial.querySelector('.repayment-ja-mini-balance a').getAttribute('href'),'#balance');const historical=parseStaticPage(restoreReminderReader(html,file));
+ assert.deepEqual(serialize(historical.querySelector('#balance')),serialize(before.querySelector('#balance')));
+ const balance=doc.querySelector('#balance'),story=balance.querySelector('.reminder-ja-balance-story');
+ assert.equal(story.getAttribute('aria-hidden'),'true');
+ assert.deepEqual(story.querySelectorAll('li').map(n=>[text(n.querySelector('span')),text(n.querySelector('b')),text(n.querySelector('small'))]),[
+  ['10月4日','12,000円','悠太さんに貸した'],['10月12日','8,000円','4,000円を受け取る'],['10月20日','5,000円','3,000円を受け取る']
+ ]);
+ const liveTable=balance.querySelector('table'),priorTable=before.querySelector('#balance table');
+ for(const selector of ['caption','th','td'])assert.deepEqual(liveTable.querySelectorAll(selector).map(text),priorTable.querySelectorAll(selector).map(text));
+ assert.equal(liveTable.getAttribute('role'),'table');
+ const headers=liveTable.querySelectorAll('th');
+ assert.equal(headers.length,4);
+ headers.forEach((h,i)=>{assert.equal(h.getAttribute('scope'),'col');assert.equal(h.getAttribute('role'),'columnheader');assert.equal(h.id,'reminder-ja-col-'+(i+1));});
+ const rows=liveTable.querySelectorAll('tbody tr');
+ assert.equal(rows.length,3);
+ rows.forEach((row,i)=>{
+  const cells=row.querySelectorAll('td');
+  assert.equal(row.getAttribute('role'),'row');
+  assert.equal(cells.length,4);
+  assert.equal(cells[0].id,'reminder-ja-row-'+(i+1));
+  cells.forEach((c,j)=>{
+   assert.equal(c.getAttribute('role'),j?'cell':'rowheader');
+   assert.equal(c.getAttribute('data-label'),text(headers[j]));
+   assert.equal(c.getAttribute('headers'),headers[j].id+(j?' '+cells[0].id:''));
+  });
+ });
+ const record=doc.querySelector('#record pre');assert.equal(record.textContent,revision.record);assert.equal(record.textContent.split('\n').length,9);assert.equal(record.textContent,before.querySelector('#record pre').textContent);
  const app=doc.querySelector('#app');assert.match(text(app),/自分用のリマインダー/);assert.match(text(app),/iPhoneやiPad/);assert.match(text(app),/相手にアプリは必要ありません/);assert.ok(app.querySelectorAll('a').find(a=>a.getAttribute('href')==='#record'));assert.equal(app.querySelector('.repayment-ja-app-price'),null);const stores=d=>d.querySelectorAll('a[href]').filter(n=>n.getAttribute('href').startsWith('https://apps.apple.com'));assert.deepEqual(stores(doc).map(attrs),stores(before).map(attrs));for(const selector of ['[data-iphone-handoff]','[data-iphone-handoff-qr]'])assert.deepEqual(doc.querySelectorAll(selector).map(attrs),before.querySelectorAll(selector).map(attrs));assert.equal(read(jsFile),old(jsFile));assert.equal(read('tests/fixtures/japanese-repayment-copy.json'),old('tests/fixtures/japanese-repayment-copy.json'));
  const plain=pageRuntime(html);assert.equal(plain.document.querySelectorAll('[data-copy-template]').every(n=>n.hidden),true);assert.equal(plain.document.querySelectorAll('[data-copy-hint]').every(n=>!n.hidden),true);assert.equal(doc.querySelectorAll('[data-template-id="ja_repayment_first_reminder"]').length,1);
 });
 
 test('Japanese style additions are local, do not hide real templates or erase related-card borders, and preserve native copy focus',()=>{
- const css=read(cssFile);assert.ok(css.startsWith(old(cssFile)));const added=css.slice(old(cssFile).length).replace(/\/\*[\s\S]*?\*\//g,'');assert.doesNotMatch(added,/^\s*[+-]/m);for(const m of added.matchAll(/([^{}]+)\{/g)){const selector=m[1].trim();if(!selector.startsWith('@'))assert.ok(selector.startsWith('html[lang="ja"] body.repayment-ja-page')||selector==='html[lang="ja"]:has(> body.repayment-ja-page)',selector);}assert.doesNotMatch(added,/#main a:not/);const rootRules=[...added.matchAll(/html\[lang="ja"\]:has\(> body\.repayment-ja-page\) \{([^{}]*)\}/g)];assert.equal(rootRules.length,1);assert.equal(rootRules[0][1].trim(),'min-width: 0;');assert.match(added,/@media \(max-width: 480px\) \{\s*html\[lang="ja"\]:has\(> body\.repayment-ja-page\)/);assert.doesNotMatch(added,/overflow(?:-x|-y)?\s*:\s*(?:hidden|clip)|scrollbar-width\s*:\s*none/);assert.doesNotMatch(added,/(?:#message-1|\.template-card)[^{]*\{[^}]*display:\s*none/);assert.match(css,/\.app-language-support__text \{ text-wrap: balance; \}/);assert.match(css,/\.repayment-ja-token \{ white-space: nowrap; \}/);assert.match(html,/repayment-ja\.css\?v=opening20261212-1/);assert.equal(doc.querySelector('meta[name="viewport"]').getAttribute('content'),'width=device-width, initial-scale=1');assert.equal(doc.querySelector('.repayment-ja-related').getAttribute('class'),before.querySelector('.repayment-ja-related').getAttribute('class'));
+ const css=read(cssFile);assert.ok(css.startsWith(old(cssFile)));const added=css.slice(old(cssFile).length).replace(/\/\*[\s\S]*?\*\//g,'');assert.doesNotMatch(added,/^\s*[+-]/m);for(const m of added.matchAll(/([^{}]+)\{/g)){const selector=m[1].trim();if(!selector.startsWith('@'))assert.ok(selector.startsWith('html[lang="ja"] body.repayment-ja-page')||selector==='html[lang="ja"]:has(> body.repayment-ja-page)',selector);}assert.doesNotMatch(added,/#main a:not/);const rootRules=[...added.matchAll(/html\[lang="ja"\]:has\(> body\.repayment-ja-page\) \{([^{}]*)\}/g)];assert.equal(rootRules.length,1);assert.equal(rootRules[0][1].trim(),'min-width: 0;');assert.match(added,/@media \(max-width: 480px\) \{\s*html\[lang="ja"\]:has\(> body\.repayment-ja-page\)/);assert.doesNotMatch(added,/overflow(?:-x|-y)?\s*:\s*(?:hidden|clip)|scrollbar-width\s*:\s*none/);assert.doesNotMatch(added,/(?:#message-1|\.template-card)[^{]*\{[^}]*display:\s*none/);assert.match(css,/\.app-language-support__text \{ text-wrap: balance; \}/);assert.match(css,/\.repayment-ja-token \{ white-space: nowrap; \}/);const current=read('styles/reader-remind-ja.css');
+ assert.equal(doc.querySelectorAll('link').filter(n=>n.getAttribute('href')==='/styles/reader-remind-ja.css'&&n.getAttribute('rel')==='stylesheet').length,1);
+ assert.doesNotMatch(current,/100vw|overflow-x:\s*(?:hidden|clip)/);
+ assert.match(current,/prefers-reduced-motion/);
+ assert.match(restoreReminderReader(html,file),/repayment-ja\.css\?v=opening20261212-1/);assert.equal(doc.querySelector('meta[name="viewport"]').getAttribute('content'),'width=device-width, initial-scale=1');assert.equal(doc.querySelector('.repayment-ja-related').getAttribute('class'),before.querySelector('.repayment-ja-related').getAttribute('class'));
 });
 
 for(const scenario of ['api','fallback','manual','terminal','pending'])test('current eleven Japanese payloads preserve visible Copy, focus and private event boundaries through '+scenario,async()=>{
