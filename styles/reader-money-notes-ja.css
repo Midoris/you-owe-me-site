@@ -1,0 +1,116 @@
+/* Japanese record guide: approved white/mint reader extension.
+   System Japanese glyphs follow the locale home. All figures are source examples;
+   the decorative ledger is not an app screen. Original copy controller is unchanged. */
+.reader-money-notes-ja{--display:Manrope,"Hiragino Sans","Yu Gothic",Meiryo,system-ui,sans-serif}
+body.reader-money-notes-ja :is(p,li,a,button,summary,table,dt,dd){font-family:DM,"Hiragino Sans","Yu Gothic",Meiryo,system-ui,sans-serif;letter-spacing:normal;line-break:strict;word-break:normal}
+.reader-money-notes-ja .or-banner{padding-block:25px 56px}
+.reader-money-notes-ja .lt-breadcrumb{container:notes-crumb / inline-size;line-height:1.7}
+.reader-money-notes-ja .notes-hero{display:grid;grid-template-columns:minmax(0,1.14fr) minmax(0,.86fr);gap:7%;align-items:center}
+.reader-money-notes-ja h1{font:780 clamp(34px,4.2vw,57px)/1.45 var(--display);letter-spacing:-.035em;line-break:strict;word-break:normal;max-width:9em;text-wrap:balance}
+.reader-money-notes-ja h1 em{font-style:normal;color:var(--green);display:inline;white-space:nowrap}
+.reader-money-notes-ja .lt-heroBody{font-size:19px;line-height:1.9;margin-block:23px;max-width:30em}
+.reader-money-notes-ja .ja-record-jumps{display:flex;flex-wrap:wrap;align-items:center;gap:10px 20px;margin-top:25px;font-size:14px;line-height:1.7}
+.reader-money-notes-ja .ja-record-jumps a{min-height:44px;display:inline-flex;align-items:center}
+.reader-money-notes-ja .ja-record-jumps a:first-child{flex-basis:100%;width:fit-content;max-width:max-content;padding:13px 24px}
+.reader-money-notes-ja .notes-ledger-scene{position:relative;isolation:isolate;background:white;border:1px solid var(--line);border-radius:26px;padding:29px;box-shadow:0 20px 46px #123e3210;min-width:0}
+.reader-money-notes-ja .notes-ledger-date{font-size:13px;color:var(--sub);margin:0 0 15px}
+.reader-money-notes-ja .notes-ledger-scene>strong{font:750 29px/1.5 var(--display)}
+.reader-money-notes-ja .notes-ledger-reason{font-size:14px;line-height:1.7;color:var(--sub);margin:5px 0 23px}
+.reader-money-notes-ja .notes-ledger-scene dl{margin:0}
+.reader-money-notes-ja .notes-ledger-scene dl>div{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 15px;padding-block:15px;border-top:1px solid var(--line)}
+.reader-money-notes-ja .notes-ledger-scene dt{font-size:14px;line-height:1.7;color:var(--sub)}
+.reader-money-notes-ja .notes-ledger-scene dd{margin:0;font:700 28px/1.4 var(--display);letter-spacing:-.03em;white-space:nowrap}
+.reader-money-notes-ja .notes-ledger-scene .notes-ledger-balance{background:#e5f7ed;margin:5px -12px -8px;padding:15px 12px;border:0;border-radius:14px}
+.reader-money-notes-ja .notes-ledger-balance dt{color:var(--hot)}
+.reader-money-notes-ja .notes-ledger-balance dd{font-size:36px;color:var(--hot)}
+.reader-money-notes-ja .notes-ledger-final{position:relative;isolation:isolate}
+.reader-money-notes-ja .notes-ledger-final:after{content:"";position:absolute;inset:auto 0 0;height:4px;background:#85bea0;border-radius:4px;z-index:-1;transform-origin:left}
+.reader-money-notes-ja .notes-reading{display:block;max-width:1080px;padding-block:42px 80px}
+.reader-money-notes-ja .notes-reading>.copy{max-width:900px;font-size:18px;line-height:1.9}
+.reader-money-notes-ja .copy p{max-width:100%;line-height:1.9}
+.reader-money-notes-ja .copy :is(h2,h3){font-family:var(--display);line-height:1.6;letter-spacing:normal;line-break:strict;word-break:normal;text-wrap:pretty;max-width:100%}
+.reader-money-notes-ja .copy h2{font-size:clamp(25px,2.5vw,33px);margin-bottom:23px}
+.reader-money-notes-ja .copy h3{font-size:22px;line-height:1.65}
+.reader-money-notes-ja .copy>section{margin-block:60px;scroll-margin-block:28px}
+.reader-money-notes-ja .copy>#simple-record{margin-top:28px}
+.reader-money-notes-ja .ja-money-amount{font:inherit;white-space:nowrap}
+.reader-money-notes-ja .ja-record-live-example{padding:18px 23px;border-inline-start:3px solid #8fc8a8;background:#f1faf5;border-radius:0 16px 16px 0;margin:0 0 37px;font-size:17px}
+body.reader-money-notes-ja.article .copy .template-card{container-type:inline-size;border:1px solid var(--line);border-radius:25px;padding:27px;margin-block:25px;background:white}
+body.reader-money-notes-ja.article .copy .template-card__message{font:500 18px/1.95 DM,"Hiragino Sans","Yu Gothic",Meiryo,system-ui,sans-serif;letter-spacing:normal;padding:24px;background:#edf9f3;line-break:strict;overflow-wrap:break-word;border-radius:19px;margin:20px 0}
+body.reader-money-notes-ja.article .copy #simple-record .template-card__message{font-size:16px;white-space:pre-wrap;background:#f4faf7;padding:22px;line-height:2}
+.reader-money-notes-ja .ja-record-card-title{font-size:16px!important;margin-bottom:17px!important}
+.reader-money-notes-ja .notes-copy-action{display:grid;grid-template-columns: minmax(0,1fr);gap:10px 20px;align-items:start;font:700 15px/1.8 DM,"Hiragino Sans","Yu Gothic",Meiryo,system-ui,sans-serif;color:var(--green);margin-block:17px 6px}
+.reader-money-notes-ja .notes-copy-action:has(button[hidden]){display:none}
+.reader-money-notes-ja .notes-copy-action:before{content:attr(data-reader-button-label);visibility:hidden;pointer-events:none;grid-area:1/1}
+.reader-money-notes-ja .notes-copy-action:before,.reader-money-notes-ja .notes-copy-action button{font:700 1em/1.7 DM,"Hiragino Sans","Yu Gothic",Meiryo,system-ui,sans-serif;padding:11px 23px;box-sizing:border-box;border:1px solid var(--line);border-radius:99px;min-height:49px;max-width:100%;width:100%;white-space:normal;text-wrap:balance}
+.reader-money-notes-ja .notes-copy-action button{grid-area:1/1;background:var(--hot);color:white}
+.reader-money-notes-ja .notes-copy-action button:hover{background:#1b5945}
+.reader-money-notes-ja .notes-feedback-slot{display:grid;grid-area:2/1;align-self:start;min-width:0;font:500 14px/1.8 DM,"Hiragino Sans","Yu Gothic",Meiryo,system-ui,sans-serif}
+.reader-money-notes-ja .notes-feedback-slot:before,.reader-money-notes-ja .notes-feedback-slot:after{visibility:hidden;pointer-events:none;grid-area:1/1;font:inherit;line-break:strict;overflow-wrap:break-word;box-sizing:border-box}
+.reader-money-notes-ja .notes-feedback-slot:before{content:"自動でコピーできないため、本文を選択しました。端末のコピー操作を使ってください。"}
+.reader-money-notes-ja .notes-feedback-slot:after{content:"「そのまま使える記録テンプレート」をコピーしました。"}
+body.reader-money-notes-ja.article .copy .notes-copy-action [data-copy-status]{grid-area:2/1;align-self:start;font:500 14px/1.8 DM,"Hiragino Sans","Yu Gothic",Meiryo,system-ui,sans-serif;color:inherit;margin:0;min-height:0;white-space:normal;line-break:strict;overflow-wrap:break-word;scroll-margin-block:20px}
+body.reader-money-notes-ja.article .copy .notes-feedback-slot>[data-copy-status]{grid-area:1/1}
+.reader-money-notes-ja .ja-record-product{background:#edf9f3;border:1px solid var(--line);border-radius:28px;padding:30px}
+.reader-money-notes-ja .ja-record-product h2{max-width:20em}
+.reader-money-notes-ja .ja-record-download{margin-block:22px 0;line-height:0}
+.reader-money-notes-ja .ja-record-download a:not([hidden]){display:inline-block;width:174px;max-width:100%;padding:0;background:none;border:0}
+.reader-money-notes-ja .ja-record-download img{display:block;width:100%;height:auto}
+.reader-money-notes-ja .ja-record-product-links a{display:inline-flex;align-items:center;min-height:44px;line-height:1.8;font-size:16px;margin-top:14px}
+.reader-money-notes-ja .ja-record-handoff{margin-top:20px}
+.reader-money-notes-ja .iphone-handoff__visible-layout{display:flex;flex-wrap:wrap;align-items:center;gap:20px;min-height:200px;max-width:100%}
+.reader-money-notes-ja .iphone-handoff__qr{display:block;width:200px;height:200px;max-width:100%;object-fit:contain}
+.reader-money-notes-ja .iphone-handoff__visible-copy{flex:1 1 12em;font-size:15px;line-height:1.85;min-width:0}
+.reader-money-notes-ja .iphone-handoff__visible-copy p{margin:0}
+.reader-money-notes-ja .iphone-handoff__fallback{min-height:44px;display:inline-flex;align-items:center;margin-top:8px;line-height:1.8}
+.reader-money-notes-ja .ja-record-product-copy:has(.ja-record-handoff:not([hidden])):has(#ja-record-app-download[hidden]) .ja-record-download{margin:0}
+.reader-money-notes-ja .ja-record-product-copy:has(.ja-record-handoff:not([hidden])):has(#ja-record-app-download[hidden]) .iphone-handoff__visible-layout{padding-block:calc((174px * 40 / 108.85157 + 22px) / 2);box-sizing:content-box}
+.reader-money-notes-ja .copy .ja-record-details{margin-block:22px;border-bottom:1px solid var(--line);padding-block:13px}
+.reader-money-notes-ja .copy .ja-record-details summary{cursor:pointer;display:block;position:relative;padding-inline-end:30px;min-height:44px;line-height:1.8;font-weight:700;letter-spacing:normal}
+.reader-money-notes-ja .copy .ja-record-details summary:after{position:absolute;inset-inline-end:4px;top:.6em}
+.reader-money-notes-ja .copy .ja-record-details[open]>summary{margin-bottom:25px}
+.reader-money-notes-ja .ja-record-tips{margin-block:65px}
+.reader-money-notes-ja .copy .faq-list summary{display:block;position:relative;padding-inline-end:30px;font-size:19px;line-height:1.85;letter-spacing:normal}
+.reader-money-notes-ja .copy .faq-list summary:after{position:absolute;inset-inline-end:4px;top:.6em;margin:0}
+.reader-money-notes-ja .copy .mow-checklist{font-size:17px;line-height:1.9}
+.reader-money-notes-ja .copy :is(.rb-definitionCard,.rb-relatedCard) p{font-size:16px;line-height:1.85}
+.reader-money-notes-ja .notes-table{container:notes-table / inline-size}
+body.reader-money-notes-ja.article .copy .notes-table table{min-width:0;font-size:15px;line-height:1.85}
+.reader-money-notes-ja .copy .notes-table :is(th,td){line-height:1.8;line-break:strict;overflow-wrap:break-word}
+.reader-money-notes-ja .copy .notes-table caption{font:700 17px/1.8 var(--display);letter-spacing:normal}
+.reader-money-notes-ja .copy .ja-record-final{background:#edf9f3;border:1px solid var(--line);padding:30px;border-radius:24px}
+.reader-money-notes-ja .ja-record-final>div{display:flex;flex-direction:column;align-items:start;gap:8px}
+.reader-money-notes-ja .ja-record-final a{font-size:16px;line-height:1.8;min-height:44px;display:inline-flex;align-items:center}
+.reader-money-notes-ja .copy .lt-pageMeta{line-height:2.1}
+.reader-money-notes-ja .copy .lt-pageMeta time{white-space:nowrap}
+.reader-money-notes-ja .copy .lt-actions a.button{display:block;text-align:center}
+@container notes-crumb (max-width:14em){.reader-money-notes-ja .lt-breadcrumb>[aria-hidden]{display:none}.reader-money-notes-ja .lt-breadcrumb>*{flex-basis:100%}}
+@container (min-width:30em){.reader-money-notes-ja .notes-copy-action{grid-template-columns:max-content minmax(0,1fr)}.reader-money-notes-ja .notes-feedback-slot,.reader-money-notes-ja.article .copy .notes-copy-action>[data-copy-status]{grid-area:1/2}.reader-money-notes-ja .notes-copy-action button{min-width:11.5em}}
+@container notes-table (max-width:50em){.reader-money-notes-ja .notes-table tbody :is(th,td):before{content:attr(data-label) / ""}.reader-money-notes-ja .notes-table .mow-ledger-table tbody :is(th,td){grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);line-height:1.9}.reader-money-notes-ja .notes-table .mow-ledger-table tbody :is(th,td):nth-child(2){font-weight:750}.reader-money-notes-ja .notes-table tbody :is(th,td):before{line-height:1.9}}
+@container notes-table (max-width:23em){.reader-money-notes-ja .notes-table .mow-ledger-table tbody :is(th,td){display:block}.reader-money-notes-ja .notes-table .mow-ledger-table tbody :is(th,td):before{display:block;margin-bottom:5px}.reader-money-notes-ja .notes-table tbody tr{padding-inline:18px}}
+@container notes-table (max-width:36em){.reader-money-notes-ja .notes-table .mow-method-table tbody :is(th,td){display:block}.reader-money-notes-ja .notes-table .mow-method-table tbody :is(th,td):before{display:block;margin-bottom:6px}}
+@media(max-width:960px){.reader-money-notes-ja .notes-reading{width:auto;max-width:900px;margin-inline:var(--side)}.reader-money-notes-ja h1{font-size:40px}.reader-money-notes-ja .notes-ledger-scene{padding:25px 22px}.reader-money-notes-ja .notes-ledger-scene dd{font-size:25px}.reader-money-notes-ja .notes-ledger-balance dd{font-size:33px}}
+@media(max-width:760px){.reader-money-notes-ja .or-banner{padding-block:22px 35px}.reader-money-notes-ja .lt-breadcrumb{margin-bottom:22px}.reader-money-notes-ja .lt-breadcrumb>[aria-hidden]:nth-last-child(2){display:none}.reader-money-notes-ja .notes-hero{grid-template-columns:minmax(0,1fr);gap:27px}.reader-money-notes-ja h1{font-size:clamp(30px,8.6vw,40px);line-height:1.5;max-width:12em}.reader-money-notes-ja h1 em{display:inline}.reader-money-notes-ja .lt-heroBody{font-size:17px;line-height:1.85;margin-block:18px}.reader-money-notes-ja .ja-record-jumps{margin-top:20px;gap:8px 16px}.reader-money-notes-ja .ja-record-jumps a:first-child{flex-basis:auto}.reader-money-notes-ja .notes-ledger-scene{padding:22px 24px;width:100%;max-width:470px}.reader-money-notes-ja .notes-ledger-reason{margin-bottom:17px}.reader-money-notes-ja .notes-ledger-scene dl>div{padding-block:10px}.reader-money-notes-ja .notes-ledger-scene .notes-ledger-balance{padding-block:12px}.reader-money-notes-ja .notes-reading{padding-block:32px 55px}.reader-money-notes-ja .notes-reading>.copy{font-size:17px;line-height:1.9}.reader-money-notes-ja .copy>section{margin-block:45px}.reader-money-notes-ja .copy :is(.template-card,.ja-record-product,.ja-record-final){padding:23px}.reader-money-notes-ja .copy h2{font-size:26px}.reader-money-notes-ja .copy h3{font-size:21px}.reader-money-notes-ja .ja-record-live-example{padding:16px 20px;font-size:16px}.reader-money-notes-ja .ja-record-card-title{font-size:16px!important}.reader-money-notes-ja .copy #simple-record .template-card__message{padding:18px;font-size:15px}.reader-money-notes-ja .copy .template-card__message{font-size:17px;padding:20px}.reader-money-notes-ja .notes-ledger-balance dd{font-size:32px}}
+@media(scripting:none){.reader-money-notes-ja .notes-copy-action{display:none}}
+@keyframes notes-remainder-reveal{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@media(prefers-reduced-motion:no-preference){.reader-money-notes-ja.reader-ready .notes-ledger-final:after{animation:notes-remainder-reveal 550ms ease-out both}.reader-money-notes-ja.reader-ready .notes-ledger-final.motion-paused:after{animation-play-state:paused}}
+/* Keep the ledger result wholly visible in the common iPhone first viewport. */
+@media(min-width:375px) and (max-width:430px){.reader-money-notes-ja .or-banner{padding-top:15px}.reader-money-notes-ja .lt-breadcrumb{margin-bottom:17px}.reader-money-notes-ja .notes-hero{gap:22px}.reader-money-notes-ja .notes-ledger-date{margin-bottom:8px}.reader-money-notes-ja .notes-ledger-reason{margin-bottom:14px}.reader-money-notes-ja .notes-ledger-scene dl>div{padding-block:8px}}
+/* Match the longest original busy label without changing the controller text. */
+.reader-money-notes-ja .notes-copy-action:before{content:"コピーしています…"}
+@container (min-width:30em){body.reader-money-notes-ja.article .copy .notes-copy-action>[data-copy-status]{grid-area:1/2}}
+.reader-money-notes-ja .notes-copy-action button{align-self:stretch}
+/* Preserve the Japanese phrase and its particle without adding spoken spacing. */
+.reader-money-notes-ja .lt-toolsHeroCopy{container:notes-heading / inline-size}
+.reader-money-notes-ja .notes-title-first{display:inline;white-space:nowrap;font:inherit}
+@container notes-heading (max-width:14em){.reader-money-notes-ja .notes-title-first{white-space:normal}}
+/* The reader's generic Store margin and column-reverse scene do not apply here.
+   Use the actual local badge ratio and transfer precisely its occupied height
+   into symmetric QR space only while the source controller hides that badge. */
+.reader-money-notes-ja .ja-record-download a:not([hidden]){margin:0}
+.reader-money-notes-ja .iphone-handoff__visible-layout{flex-direction:row;text-align:start}
+/* Keep each onward arrow on its own edge, and the original language note whole. */
+.reader-money-notes-ja .best-next-step__card strong{position:relative;align-self:stretch;padding-inline-end:1.5em;text-wrap:balance}
+.reader-money-notes-ja .best-next-step__card strong:after{position:absolute;inset-inline-end:0;inset-block-start:0}
+.reader-money-notes-ja .best-next-step__card strong .site-locale-fallback{white-space:nowrap}
+html:has(.reader-money-notes-ja [data-reader-money-notes-ja].notes-feedback-visible){scroll-behavior:auto}

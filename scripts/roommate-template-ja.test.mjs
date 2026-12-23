@@ -1,3 +1,4 @@
+import { normalizeReviewedMoneyNotesJaReaderSource } from '../tests/helpers/reviewed-money-notes-ja-reader.mjs';
 import { normalizeReviewedOwedJaReaderSource } from '../tests/helpers/reviewed-owed-ja-reader.mjs';
 import {normalizeReviewedRoommateEditorialSource,normalizeReviewedAssetHash} from '../tests/helpers/reviewed-language-copy.mjs';
 import {normalizeReviewedPortugueseRepaymentSource} from '../tests/helpers/reviewed-language-copy.mjs';
@@ -125,7 +126,7 @@ test('Japanese page preserves exact parent-approved active copy, section order, 
 
 test('Japanese template allows only exact approved integration changes against the immutable LOC16 source',()=>{
  const base='e32a337ae360f6c4817cd38622892d69bf6b75e4';
- for(const file of execFileSync('git',['diff','--name-only','--diff-filter=M',base,'--','*.html'],{encoding:'utf8'}).trim().split('\n').filter(Boolean))assert.equal(normalizeReviewedJapaneseRoommateIntegration(normalizeReviewedOwedJaReaderSource(read(file),file)),execFileSync('git',['show',base+':'+file],{encoding:'utf8'}),file);
+ for(const file of execFileSync('git',['diff','--name-only','--diff-filter=M',base,'--','*.html'],{encoding:'utf8'}).trim().split('\n').filter(Boolean))assert.equal(normalizeReviewedJapaneseRoommateIntegration(normalizeReviewedMoneyNotesJaReaderSource(normalizeReviewedOwedJaReaderSource(read(file),file),file)),execFileSync('git',['show',base+':'+file],{encoding:'utf8'}),file);
  const nav='\n              <a href="'+route+'">ルームシェアの家計・精算表</a>';
  assert.equal(normalizeReviewedJapaneseRoommateIntegration(nav),'');assert.notEqual(normalizeReviewedJapaneseRoommateIntegration(nav.replace('href=','data-unapproved="x" href=')),'');
  assert.equal(normalizeReviewedPortugueseRepaymentSource(read('scripts/analytics.js'),'scripts/analytics.js').replaceAll('ptsplit20261105','ptloan20261105').replaceAll('ptloan20261105','ptrecord20261105').replaceAll('ptrecord20261105','ptmoney20261105').replaceAll('ptmoney20261105','pt20261105').replaceAll('pt20261105','jaroommate20261105').replaceAll('jaroommate20261105','jaborrow20261105'),execFileSync('git',['show',base+':scripts/analytics.js'],{encoding:'utf8'}));
