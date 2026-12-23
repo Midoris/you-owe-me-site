@@ -1,0 +1,150 @@
+/* French workbook page reuses the reviewed English template and locale shell.
+   The picture is the original workbook preview; the separately recorded200€ repayment stays distinct from the three expenses. */
+.roommate-template-fr-reader .lt-breadcrumb{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px;font-size:13px;line-height:1.6}
+.roommate-template-fr-reader .roommate-template-hero{padding-top:28px;gap:5%}
+.roommate-template-fr-reader h1{font-size:clamp(36px,3.9vw,56px);max-width:21ch;text-wrap:balance;letter-spacing:-.045em}
+.roommate-template-fr-reader .roommate-template-hero-visual{padding:10px;border:1px solid #dce9e1;border-radius:27px;background:#f4faf6;box-shadow:0 20px 40px #164c3412}
+.roommate-template-fr-reader .roommate-template-hero-visual img{width:100%;height:auto;border-radius:19px}
+.roommate-template-fr-reader .roommate-template-hero-actions>a{white-space:normal;max-width:100%;text-wrap:balance}
+.roommate-template-fr-reader .roommate-template-section{container-type:inline-size}
+.roommate-template-fr-reader .roommate-template-section>p{max-width:83ch}
+.roommate-template-fr-reader .roommate-template-csv{margin:28px 0 0;padding:25px 0;grid-template-columns:minmax(0,.7fr) minmax(0,1.4fr) minmax(0,.8fr);gap:25px}
+.roommate-template-fr-reader .roommate-template-csv h3{font-size:22px;line-height:1.35}
+.roommate-template-fr-reader .roommate-template-csv a{font-size:14px;white-space:normal}
+.roommate-template-fr-reader .roommate-template-boundary{max-width:90ch}
+.roommate-template-fr-reader .roommate-template-amount{white-space:nowrap;font:inherit;color:inherit}
+.roommate-template-fr-reader .roommate-template-mobile-swipe{display:none}
+body.reader-roommate-template.roommate-template-fr-reader .roommate-template-table-scroll table{width:100%;min-width:0;table-layout:fixed}
+body.reader-roommate-template.roommate-template-fr-reader .roommate-template-table-scroll :is(th,td){padding:19px 14px;line-height:1.65;font-size:16px;overflow-wrap:break-word;hyphens:auto}
+body.reader-roommate-template.roommate-template-fr-reader .roommate-template-table-scroll thead th{font-size:13px;line-height:1.6}
+.roommate-template-fr-reader #rt-fr-table-1 tbody tr:last-child>*{background:#ecf8f0;border-top:2px solid #bcdcc9}
+.roommate-template-fr-reader .roommate-template-callout-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px;margin-top:34px}
+.roommate-template-fr-reader .roommate-template-callout-grid article{border-top:1px solid var(--line);padding-top:25px}
+.roommate-template-fr-reader .roommate-template-callout-grid p{font-size:17px;line-height:1.75;color:var(--sub)}
+.roommate-template-fr-reader .roommate-template-copy-row{display:grid;grid-template-columns:1fr;grid-template-areas:'button' 'feedback';gap:14px;align-items:start}
+.roommate-template-fr-reader .roommate-template-copy-row:has(>button[hidden]){display:none}
+.roommate-template-fr-reader .roommate-template-copy-button{grid-area:button;justify-self:start;max-width:100%;min-height:68px;white-space:normal;transform:none!important}
+.roommate-template-fr-reader .roommate-template-copy-status,.roommate-template-fr-reader .rt-fr-feedback-measure{grid-area:feedback;font-size:14px;line-height:1.65;color:var(--hot);scroll-margin-block:18px}
+.roommate-template-fr-reader .rt-fr-feedback-measure{display:grid;visibility:hidden;pointer-events:none}
+.roommate-template-fr-reader .rt-fr-feedback-measure>span{grid-area:1/1}
+.roommate-template-fr-reader .rt-fr-feedback-measure>span:before{content:attr(data-reserve)}
+.roommate-template-fr-reader .roommate-template-product-actions{align-items:center}
+.roommate-template-fr-reader .roommate-template-trust-chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.roommate-template-fr-reader .roommate-template-trust-chips span{font-size:13px;line-height:1.65;padding:7px 12px;border:1px solid #cfe4d7;border-radius:10px;background:#fff8;color:var(--sub)}
+.roommate-template-fr-reader .lt-pageMeta{font-size:13px;line-height:1.7;color:var(--sub);margin:28px var(--side) 0;padding-bottom:40px}
+.roommate-template-fr-reader .roommate-template-iphone-handoff{margin-inline:var(--side);max-width:900px;padding:29px;background:#f0f9f3}
+.roommate-template-fr-reader .roommate-template-iphone-handoff h2{font-size:28px;line-height:1.25;letter-spacing:-.035em;margin-bottom:18px}
+.roommate-template-fr-reader .iphone-handoff__benefit{font-size:17px;line-height:1.65;color:var(--sub);margin-bottom:18px}
+.roommate-template-fr-reader .iphone-handoff__clarification{font-size:14px;line-height:1.65;margin-top:14px;color:var(--sub)}
+.roommate-template-fr-reader .roommate-template-iphone-handoff .iphone-handoff__qr{width:180px;height:180px}
+@media(max-width:1100px){.roommate-template-fr-reader .roommate-template-csv{grid-template-columns:1fr 1.4fr}.roommate-template-fr-reader .roommate-template-csv>a{grid-column:2;justify-self:start}.roommate-template-fr-reader .roommate-template-callout-grid{grid-template-columns:1fr;gap:27px}}
+@media(max-width:760px){
+.roommate-template-fr-reader .lt-breadcrumb{font-size:12px;gap:7px}
+.roommate-template-fr-reader .roommate-template-hero{padding-top:12px;gap:27px}
+.roommate-template-fr-reader h1{font-size:clamp(32px,9.3vw,43px);max-width:22ch;line-height:1.12}
+.roommate-template-fr-reader .lt-heroBody{font-size:17px;line-height:1.65}
+.roommate-template-fr-reader .lt-heroSupport{font-size:15px;line-height:1.65;margin-top:14px}
+.roommate-template-fr-reader .roommate-template-hero-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.roommate-template-fr-reader .roommate-template-hero-actions>a{padding:12px 11px;font-size:14px;min-height:68px}
+.roommate-template-fr-reader .roommate-template-hero-visual{padding:7px;border-radius:20px}
+.roommate-template-fr-reader .roommate-template-hero-visual img{border-radius:14px}
+.roommate-template-fr-reader .roommate-template-csv{grid-template-columns:1fr;gap:15px;padding-block:24px}
+.roommate-template-fr-reader .roommate-template-csv>a{grid-column:auto;justify-self:start}
+.roommate-template-fr-reader .roommate-template-copy-button{width:100%;font-size:14px}
+.roommate-template-fr-reader .roommate-template-iphone-handoff{padding:24px}
+.roommate-template-fr-reader .roommate-template-iphone-handoff .iphone-handoff__visible-layout{flex-wrap:wrap}
+.roommate-template-fr-reader .roommate-template-iphone-handoff .iphone-handoff__qr{width:160px;height:160px}
+}
+@container (max-width:38em){
+body.reader-roommate-template.roommate-template-fr-reader .roommate-template-table-scroll{overflow:visible;border:0;border-radius:0}
+body.reader-roommate-template.roommate-template-fr-reader .roommate-template-table-scroll :is(table,tbody){display:block;min-width:0;width:100%}
+body.reader-roommate-template.roommate-template-fr-reader .roommate-template-table-scroll caption{display:block;position:static;width:100%;max-width:100%;padding:0 0 20px;background:transparent;font-size:20px;line-height:1.5;text-align:start}
+body.reader-roommate-template.roommate-template-fr-reader .roommate-template-table-scroll thead{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}
+body.reader-roommate-template.roommate-template-fr-reader .roommate-template-table-scroll thead tr{display:flex;width:max-content;max-width:none}
+body.reader-roommate-template.roommate-template-fr-reader .roommate-template-table-scroll thead th{flex:none;width:auto;max-width:none;white-space:nowrap}
+body.reader-roommate-template.roommate-template-fr-reader .roommate-template-table-scroll tbody tr{display:block;width:100%;padding:9px 23px 20px;border:1px solid #d5e7dc;border-radius:23px;background:#f5fbf7;margin-bottom:20px}
+body.reader-roommate-template.roommate-template-fr-reader .roommate-template-table-scroll tbody :is(th,td){display:block;position:static;box-shadow:none;width:100%;max-width:100%;border:0;border-bottom:1px solid var(--line);padding:16px 0;background:transparent!important;font-size:17px;line-height:1.7}
+body.reader-roommate-template.roommate-template-fr-reader .roommate-template-table-scroll tbody tr>:last-child{border-bottom:0;padding-bottom:0}
+body.reader-roommate-template.roommate-template-fr-reader .roommate-template-table-scroll tbody th{font:730 22px/1.5 var(--display);letter-spacing:-.025em;color:var(--ink)}
+body.reader-roommate-template.roommate-template-fr-reader .roommate-template-table-scroll tbody :is(th,td):before{content:attr(data-label) / "";display:block;font:700 13px/1.6 var(--display);letter-spacing:0;color:var(--green);margin-bottom:6px}
+}
+
+@media(max-width:760px){.roommate-template-fr-reader .lt-eyebrow{margin-bottom:12px}}
+@container (max-width:38em){
+body.reader-roommate-template.roommate-template-fr-reader #rt-fr-table-1 tbody tr:last-child{background:#e9f7ef;border-color:#b6d9c5}
+body.reader-roommate-template.roommate-template-fr-reader #rt-fr-table-1 tbody tr:last-child>:is(th,td){border-top:0}
+body.reader-roommate-template.roommate-template-fr-reader #rt-fr-table-1 tbody tr:last-child td:nth-child(3){font-weight:750;color:var(--green)}
+}
+@media(max-width:340px){
+.roommate-template-fr-reader .lt-breadcrumb{margin-bottom:10px}
+.roommate-template-fr-reader .roommate-template-hero{padding-top:0}
+.roommate-template-fr-reader .lt-eyebrow{margin-bottom:7px}
+.roommate-template-fr-reader .lt-heroBody{margin-top:8px;line-height:1.53}
+.roommate-template-fr-reader .roommate-template-hero-actions{margin-top:9px}
+}
+
+html:has(.roommate-template-fr-reader [data-reader-workbook-feedback].rt-es-feedback-visible){scroll-behavior:auto}
+.roommate-template-fr-reader .lt-pageMeta time{white-space:normal;overflow-wrap:normal}
+
+
+/* The original controller replaces button.textContent. Its sibling measure
+   keeps the initial label's real dimensions while the shorter French busy/success text is shorter. */
+.roommate-template-fr-reader .roommate-template-copy-button{justify-self:stretch;width:100%;align-self:stretch}
+.roommate-template-fr-reader .rt-fr-button-measure{grid-area:button;display:flex;align-items:center;justify-content:center;width:100%;max-width:100%;min-height:68px;padding:13px 22px;border:1px solid transparent;font:700 14px/1.4 var(--display);text-align:center;visibility:hidden;pointer-events:none;white-space:normal}
+.roommate-template-fr-reader .rt-fr-button-measure:before{content:attr(data-reserve)}
+
+/* The standalone handoff shares the content row. Its later global stylesheet
+   has a margin shorthand, so this local selector deliberately wins the cascade. */
+body.reader-page.roommate-template-fr-reader .roommate-template-iphone-handoff[data-iphone-handoff-mode="visible"]{width:calc(100% - var(--side) - var(--side));max-width:none;margin:44px var(--side) 48px;padding:29px;border-radius:26px;background:#f0f9f3;box-shadow:none}
+body.reader-page.roommate-template-fr-reader .roommate-template-iphone-handoff h2{font-size:28px;line-height:1.3;letter-spacing:-.035em}
+@media(max-width:760px){body.reader-page.roommate-template-fr-reader .roommate-template-iphone-handoff[data-iphone-handoff-mode="visible"]{padding:24px}}
+/* Keep each decorative breadcrumb slash with the following item, including
+   at enlarged text. Source links and their accessible names stay unchanged. */
+.roommate-template-fr-reader .lt-breadcrumb>[aria-hidden="true"]{display:none}
+.roommate-template-fr-reader .lt-breadcrumb>a~a:before,.roommate-template-fr-reader .lt-breadcrumb>span:not([aria-hidden]):before{content:"/" / "";display:inline;margin-inline-end:7px;color:var(--sub);font-weight:470}
+
+.roommate-template-fr-reader :is(h1,h2,h3,summary){hyphens:auto;-webkit-hyphens:auto;hyphenate-limit-chars:7 3 3;-webkit-hyphenate-limit-before:3;-webkit-hyphenate-limit-after:3;overflow-wrap:anywhere}
+.roommate-template-fr-reader .roommate-template-hero-actions>a{hyphens:auto;-webkit-hyphens:auto}
+
+/* French copy keeps ordinary words whole and allows dictionary breaks when enlarged. */
+.roommate-template-fr-reader #main{container:roommate-fr-main / inline-size}
+.roommate-template-fr-reader h1{hyphens:manual;-webkit-hyphens:manual;overflow-wrap:normal}
+.roommate-template-fr-reader h1 em{display:inline;font-style:normal;color:var(--green)}
+.roommate-template-fr-reader :is(h2,h3,summary){hyphens:manual;-webkit-hyphens:manual;overflow-wrap:normal;text-wrap:balance}
+.roommate-template-fr-reader .roommate-template-faq-list summary{display:block;position:relative;padding-inline-end:32px;font-size:21px;line-height:1.6}
+.roommate-template-fr-reader .roommate-template-faq-list summary:after{position:absolute;inset-inline-end:5px;inset-block-start:.75em;margin:0}
+.roommate-template-fr-reader .rt-fr-ending{display:inline-block;max-inline-size:100%;white-space:nowrap;vertical-align:baseline}
+.roommate-template-fr-reader .roommate-template-faq-list .roommate-template-brand{white-space:normal;overflow-wrap:normal}
+.roommate-template-fr-reader .roommate-template-hero .roommate-template-hero-actions{display:flex;flex-direction:row;flex-wrap:wrap;justify-content:flex-start;align-items:stretch;width:100%;gap:12px}
+.roommate-template-fr-reader .roommate-template-hero .roommate-template-hero-actions>a{flex:0 1 auto;width:auto;font-size:14px;min-height:48px;padding:13px 19px;line-height:1.5}
+.roommate-template-fr-reader .roommate-template-final .lt-ctaRow{display:flex;flex-direction:row;flex-wrap:wrap;justify-content:flex-start;align-items:stretch;gap:12px}
+.roommate-template-fr-reader .roommate-template-final .lt-ctaRow>a{flex:0 1 auto;width:auto;max-width:100%;white-space:normal}
+.roommate-template-fr-reader .roommate-template-copy-status,.roommate-template-fr-reader .rt-fr-feedback-measure{align-self:start;overflow-wrap:anywhere;hyphens:auto;-webkit-hyphens:auto;font:470 14px/1.65 DM,sans-serif}
+.roommate-template-fr-reader .roommate-template-copy-status{margin:0}
+.roommate-template-fr-reader .roommate-template-copy-button,.roommate-template-fr-reader .rt-fr-button-measure{font-family:DM,sans-serif}
+.roommate-template-fr-reader .rt-fr-payment{display:inline-block;position:relative;isolation:isolate;white-space:nowrap;font:inherit;font-weight:750;color:var(--green)}
+.roommate-template-fr-reader .rt-fr-payment:after{content:"";position:absolute;inset-inline:0;bottom:1px;height:5px;border-radius:3px;background:#abd7bd;z-index:-1;transform-origin:left center;transform:scaleX(1)}
+@keyframes rt-fr-paid{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@media(prefers-reduced-motion:no-preference){.reader-ready.roommate-template-fr-reader .rt-fr-payment:after{animation:rt-fr-paid .7s ease-out both}.reader-ready.roommate-template-fr-reader .rt-fr-payment.motion-paused:after{animation-play-state:paused}}
+@media(prefers-reduced-motion:reduce),print{.roommate-template-fr-reader .rt-fr-payment:after{animation:none}}
+@media(scripting:none){.roommate-template-fr-reader .rt-fr-payment:after{animation:none}}
+@container roommate-fr-main (max-width:18em){.roommate-template-fr-reader :is(h1,h2,h3,summary){hyphens:auto;-webkit-hyphens:auto;overflow-wrap:anywhere}}
+@media(max-width:760px){.roommate-template-fr-reader .roommate-template-hero .roommate-template-hero-actions{flex-direction:column;width:max-content;max-width:100%;gap:11px}.roommate-template-fr-reader .roommate-template-hero .roommate-template-hero-actions>a{flex:none;width:auto;min-height:48px;padding:12px 20px}.roommate-template-fr-reader .roommate-template-faq-list summary{font-size:20px}}
+@media(scripting:enabled){.roommate-template-fr-reader .roommate-template-copy-row:has(>button[hidden]){display:grid;visibility:hidden}.roommate-template-fr-reader .roommate-template-copy-row>button[hidden]{display:inline-flex!important;visibility:hidden;pointer-events:none}}
+.roommate-template-fr-reader .rr-moving-note{margin:36px var(--side) 0;max-width:74ch;padding-bottom:32px;font-size:16px;line-height:1.75;color:var(--sub)}
+.roommate-template-fr-reader h1 .rt-fr-title-end{display:inline;font:inherit;letter-spacing:inherit;color:inherit}
+@media(max-width:760px){.roommate-template-fr-reader h1 .rt-fr-title-end{display:inline-block;max-inline-size:100%;white-space:normal;hyphens:inherit;-webkit-hyphens:inherit;overflow-wrap:inherit}}
+/* Preserve the authored separator before an inline-block phrase in WebKit's
+   selectable text and accessible heading, including when the line wraps. */
+@media(max-width:760px){.roommate-template-fr-reader h1 em{white-space:pre-wrap}}
+/* Long French endings retain enough space for their question mark at 2×.
+   The generated next-step heading remains byte-identical. */
+@media(max-width:760px){body.roommate-template-fr-reader #comparison-title{font-size:clamp(24px,7.5vw,32px)}body.roommate-template-fr-reader .best-next-step h2{font-size:clamp(24px,7.5vw,32px);text-wrap:wrap}}
+/* An unsuccessful image must not remove the box before #workbook-title.
+   The actual hidden nodes stay hidden; invisible layout measures reserve the
+   original instruction and image without adding accessible text or controls. */
+body.reader-page.roommate-template-fr-reader .roommate-template-iphone-handoff[data-iphone-handoff-mode="visible"] .iphone-handoff__visible-layout{display:grid;grid-template-columns:minmax(0,1fr) 180px;gap:26px;align-items:center}
+body.reader-page.roommate-template-fr-reader .roommate-template-iphone-handoff[data-iphone-handoff-mode="visible"] .iphone-handoff__visible-copy{display:flex;flex-direction:column;align-items:stretch;font-size:16px}
+body.reader-page.roommate-template-fr-reader .roommate-template-iphone-handoff[data-iphone-handoff-mode="visible"] .iphone-handoff__fallback{align-self:flex-start;max-width:100%;white-space:normal}
+body.reader-page.roommate-template-fr-reader .roommate-template-iphone-handoff[data-iphone-handoff-mode="visible"] .iphone-handoff__visible-layout:has(>[data-iphone-handoff-qr][hidden]):after{content:"";grid-column:2;grid-row:1;inline-size:180px;block-size:180px;visibility:hidden;pointer-events:none}
+body.reader-page.roommate-template-fr-reader .roommate-template-iphone-handoff[data-iphone-handoff-mode="visible"] .iphone-handoff__visible-copy:has(>[data-iphone-handoff-instruction][hidden]):after{content:"Scannez avec votre iPhone ou iPad";display:block;margin-top:.55rem;font-size:1em;line-height:1.5;visibility:hidden;pointer-events:none}
