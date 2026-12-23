@@ -39,7 +39,7 @@ export const roommateEsReaderReview=Object.freeze({
   "stylePins": {
     "styles/reader.css": "766aacc5391d11824985e944bab086e7956a13abf122316bdfb17c06088aa032",
     "styles/reader-roommate-template.css": "579cecdfeb3e919c9653a38f70d02f4ab9b7a643364e8653dd6365050ccd8666",
-    "styles/reader-locales.css": "a95aa63dfd6bc3a855050f226839ac8916a657a784a4e63cf54397170855f5f7",
+    "styles/reader-locales.css": "8e4b3f50c6d4636f11920ca40caebdbb07dfc9082d23caefd49b3f32b0fead0a",
     "styles/reader-locale-start.css": "1967a5eac78c8c2413108a71a6ad52937a9f9c122c9d38f01ac3dff4609f7e30",
     "styles/reader-roommate-template-es.css": "222cc24ac200493d738b81c68a51e04183ef469e4c89b42942c97d305b3adc25",
     "styles/iphone-handoff.css": "c047be7c1fb9ee97b0d5956e93d7d57e461dc23c9e5bff056e3ec475f850b686",

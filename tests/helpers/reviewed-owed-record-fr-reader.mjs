@@ -138,7 +138,7 @@ export const owedRecordFrReview=Object.freeze({
     "styles/loan-import-entry.css": "18321d214fdb98b992ea333cb2f281a620b4ff131f3d1f23d134c8f6b1117911",
     "styles/reader.css": "766aacc5391d11824985e944bab086e7956a13abf122316bdfb17c06088aa032",
     "styles/reader-articles.css": "509dbf39058dc8c4b6ae2db40d0cd527822fc66282f5225ee06d42e1dfeeb364",
-    "styles/reader-locales.css": "a95aa63dfd6bc3a855050f226839ac8916a657a784a4e63cf54397170855f5f7",
+    "styles/reader-locales.css": "8e4b3f50c6d4636f11920ca40caebdbb07dfc9082d23caefd49b3f32b0fead0a",
     "styles/reader-locale-start.css": "1967a5eac78c8c2413108a71a6ad52937a9f9c122c9d38f01ac3dff4609f7e30",
     "styles/reader-owed-record-es.css": "f4ffd15023ad4e77b5e3cd8a2704f082fdf83c591c0ea7feee9a44295ae35eb8",
     "scripts/sales.js": "00965c91d934c981e1c5574d5c9b6f29156ae52103a132a52cd079c7a15ebc86",

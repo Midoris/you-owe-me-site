@@ -22,7 +22,7 @@ export const splitFrReview=Object.freeze({
     "scripts/anniversary-announcement.js": "88189613553312a2ef0b668864763793d62f3ee5f012b0e07dd7e707503a476b",
     "scripts/sales.js": "00965c91d934c981e1c5574d5c9b6f29156ae52103a132a52cd079c7a15ebc86",
     "styles/reader.css": "766aacc5391d11824985e944bab086e7956a13abf122316bdfb17c06088aa032",
-    "styles/reader-locales.css": "a95aa63dfd6bc3a855050f226839ac8916a657a784a4e63cf54397170855f5f7",
+    "styles/reader-locales.css": "8e4b3f50c6d4636f11920ca40caebdbb07dfc9082d23caefd49b3f32b0fead0a",
     "styles/reader-locale-start.css": "1967a5eac78c8c2413108a71a6ad52937a9f9c122c9d38f01ac3dff4609f7e30",
     "styles/reader-split-calculator.css": "1e2611035c3fab56e113f153d61948cac92fbefc1e256351ad6a3a9e710e11fd",
     "styles/reader-split-es.css": "b1f31b127d267e649d7f423e4ce6dcd02b0b4ed4db85773e6f7b4037f6fbfdaa",

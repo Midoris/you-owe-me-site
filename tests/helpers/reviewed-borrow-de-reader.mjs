@@ -17,7 +17,7 @@ export const borrowDeReview=Object.freeze({
     "scripts/analytics.js": "6f6afd2dc2865fbc5bcd6e72f89cd6dc05744d01cd38ac8043456dd9d46062c0",
     "scripts/app-language-support.js": "77f9c3beff60126b1456d73b808e5e641bd4f681d17ed798aac6016f4abfdab1",
     "scripts/iphone-handoff.mjs": "538b75c3c0153fe486ddf8f3e9dcb9390642677c4d09058f11404e126a207399",
-    "styles/reader-locales.css": "a95aa63dfd6bc3a855050f226839ac8916a657a784a4e63cf54397170855f5f7",
+    "styles/reader-locales.css": "8e4b3f50c6d4636f11920ca40caebdbb07dfc9082d23caefd49b3f32b0fead0a",
     "styles/reader-locale-start.css": "1967a5eac78c8c2413108a71a6ad52937a9f9c122c9d38f01ac3dff4609f7e30",
     "images/de/app-store/download-on-the-app-store-black.svg": "4f2967e1f642dd16eec36ac4022f07b7a881cab6301a13be3a4ccfcd3206a614",
     "images/de/iphone-handoff/app-store.png": "c242f9fa09e3c1f8ae14adb264ab0f925c0c54061db095052db04577a6b30516"

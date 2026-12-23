@@ -90,3 +90,17 @@ body.locale-page:is(:lang(ar),:lang(ja),:lang(ko)) #main .loan-import-entry :is(
 body.locale-page #main .loan-import-entry .loan-import-offer__button:focus-visible{outline:3px solid var(--green);outline-offset:4px}
 body.locale-page #main .loan-import-entry,body.locale-page #main .loan-import-entry h2{text-align:start}
 body.locale-page #main .loan-import-entry .loan-import-offer__button{text-decoration:none}
+
+/* Preserve full text enlargement in the localized shell. The brand may wrap
+   between words; menu columns follow the text measure, with at most two. */
+@media(max-width:960px){
+ body.locale-page:dir(rtl) #nav .identity{flex:0 1 auto;min-inline-size:0}
+ body.locale-page:dir(rtl) #nav .identity>a{min-inline-size:0;max-inline-size:100%}
+ body.locale-page:dir(rtl) #nav .identity bdi{min-inline-size:0;white-space:normal;text-wrap:balance}
+ body.locale-page:not(:dir(rtl)) #nav .identity{flex:0 1 auto;min-inline-size:0}
+ body.locale-page:not(:dir(rtl)) #nav .identity>:is(a,span){min-inline-size:0;max-inline-size:100%;white-space:normal;text-wrap:balance}
+ body.locale-page #nav.open #navigation{--locale-menu-gap:22px;grid-template-columns:repeat(auto-fit,minmax(min(100%,max(7em,calc((100% - var(--locale-menu-gap))/2))),1fr))}
+}
+@media(max-width:700px){
+ body.locale-page #nav.open #navigation{--locale-menu-gap:18px}
+}

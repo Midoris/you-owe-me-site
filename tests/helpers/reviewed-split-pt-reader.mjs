@@ -23,7 +23,7 @@ export const splitPtReview=Object.freeze({
     "styles/app-language-support.css": "c22718d5e09816643a4ae5dd292d7961d14794875f7e3d62a38f8c16bfaed245",
     "styles/anniversary-signals.css": "0afbaface14de3a8cca11db39c9978f131ca3bc56b4ab8c6bd6eb4f70d7a364a",
     "styles/reader.css": "766aacc5391d11824985e944bab086e7956a13abf122316bdfb17c06088aa032",
-    "styles/reader-locales.css": "a95aa63dfd6bc3a855050f226839ac8916a657a784a4e63cf54397170855f5f7",
+    "styles/reader-locales.css": "8e4b3f50c6d4636f11920ca40caebdbb07dfc9082d23caefd49b3f32b0fead0a",
     "styles/reader-locale-start.css": "1967a5eac78c8c2413108a71a6ad52937a9f9c122c9d38f01ac3dff4609f7e30",
     "styles/reader-split-calculator.css": "1e2611035c3fab56e113f153d61948cac92fbefc1e256351ad6a3a9e710e11fd",
     "scripts/reader-locale-guides.js": "9a0e9e2389ff8c284a6dbd064b0fcfd9e6a9923307c390f7fa37636a34d34c0b",

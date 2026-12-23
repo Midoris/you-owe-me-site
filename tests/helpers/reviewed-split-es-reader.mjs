@@ -21,7 +21,7 @@ export const splitEsReview=Object.freeze({
     "scripts/sales.js": "00965c91d934c981e1c5574d5c9b6f29156ae52103a132a52cd079c7a15ebc86",
     "styles/reader.css": "766aacc5391d11824985e944bab086e7956a13abf122316bdfb17c06088aa032",
     "styles/reader-split-calculator.css": "1e2611035c3fab56e113f153d61948cac92fbefc1e256351ad6a3a9e710e11fd",
-    "styles/reader-locales.css": "a95aa63dfd6bc3a855050f226839ac8916a657a784a4e63cf54397170855f5f7",
+    "styles/reader-locales.css": "8e4b3f50c6d4636f11920ca40caebdbb07dfc9082d23caefd49b3f32b0fead0a",
     "styles/reader-locale-start.css": "1967a5eac78c8c2413108a71a6ad52937a9f9c122c9d38f01ac3dff4609f7e30",
     "images/es/iphone-handoff/app-store.png": "c242f9fa09e3c1f8ae14adb264ab0f925c0c54061db095052db04577a6b30516"
   }

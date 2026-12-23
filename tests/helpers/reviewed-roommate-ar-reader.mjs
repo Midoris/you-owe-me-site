@@ -18,7 +18,7 @@ export const roommateArReaderReview=Object.freeze({
     "scripts/app-language-support.js": "77f9c3beff60126b1456d73b808e5e641bd4f681d17ed798aac6016f4abfdab1",
     "styles/reader.css": "766aacc5391d11824985e944bab086e7956a13abf122316bdfb17c06088aa032",
     "styles/reader-roommate-template.css": "579cecdfeb3e919c9653a38f70d02f4ab9b7a643364e8653dd6365050ccd8666",
-    "styles/reader-locales.css": "a95aa63dfd6bc3a855050f226839ac8916a657a784a4e63cf54397170855f5f7",
+    "styles/reader-locales.css": "8e4b3f50c6d4636f11920ca40caebdbb07dfc9082d23caefd49b3f32b0fead0a",
     "styles/reader-locale-start.css": "1967a5eac78c8c2413108a71a6ad52937a9f9c122c9d38f01ac3dff4609f7e30",
     "downloads/ar/roommate-expense-tracker-template.xlsx": "b8c5eac7d6da4282f00f49db062af4242e7e1f46177cea67f0b1ad52bd0466ff",
     "downloads/ar/roommate-expense-tracker-template.csv": "55be38ab66edc3f9bc66013f97a75fcba2dda94a4d41013e8874aa6e6371957b",

@@ -8,7 +8,7 @@ export const owedEsReaderReview=Object.freeze({
   "before": "343abab87d46b3926bb1cc6a60d9039d982515401d37175a126281cf7ae160e5",
   "after": "c85bd6034cf9bfd62ad40cf0769f1331a017a756a4a909e7f8718fdd3b096a66",
   "styles": {
-    "styles/reader-locales.css": "a95aa63dfd6bc3a855050f226839ac8916a657a784a4e63cf54397170855f5f7",
+    "styles/reader-locales.css": "8e4b3f50c6d4636f11920ca40caebdbb07dfc9082d23caefd49b3f32b0fead0a",
     "styles/reader-locale-start.css": "1967a5eac78c8c2413108a71a6ad52937a9f9c122c9d38f01ac3dff4609f7e30",
     "styles/reader-owed-es.css": "2ffd7f60972958fea3466cafd1bb2d801b5966396ccb2e120ec625f36b5a49c7"
   },

@@ -14,7 +14,7 @@ export const borrowArReview=Object.freeze({
     "styles/iphone-handoff.css": "c047be7c1fb9ee97b0d5956e93d7d57e461dc23c9e5bff056e3ec475f850b686",
     "styles/reader.css": "766aacc5391d11824985e944bab086e7956a13abf122316bdfb17c06088aa032",
     "styles/reader-articles.css": "509dbf39058dc8c4b6ae2db40d0cd527822fc66282f5225ee06d42e1dfeeb364",
-    "styles/reader-locales.css": "a95aa63dfd6bc3a855050f226839ac8916a657a784a4e63cf54397170855f5f7",
+    "styles/reader-locales.css": "8e4b3f50c6d4636f11920ca40caebdbb07dfc9082d23caefd49b3f32b0fead0a",
     "styles/reader-locale-start.css": "1967a5eac78c8c2413108a71a6ad52937a9f9c122c9d38f01ac3dff4609f7e30",
     "styles/reader-borrow-message-ar.css": "19cb04115a5afe9f5d084ec1b77804fc882ec803893a13276f152a58ecf12d70",
     "images/ar/app-store/download-on-the-app-store-black.svg": "1824fcf05bd3d5a01d0992f6eae6f6d5b26e4a2db07a144d56fa0e12216c238d",

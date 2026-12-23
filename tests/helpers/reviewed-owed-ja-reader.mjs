@@ -12,7 +12,7 @@ export const owedJaReview=Object.freeze({
   "assets": {
     "styles/reader.css": "766aacc5391d11824985e944bab086e7956a13abf122316bdfb17c06088aa032",
     "styles/reader-solutions.css": "6fb215a095a5d84fbd8520282c0151f650b18604391eb11cafa7a6e5ce0d5ab8",
-    "styles/reader-locales.css": "a95aa63dfd6bc3a855050f226839ac8916a657a784a4e63cf54397170855f5f7",
+    "styles/reader-locales.css": "8e4b3f50c6d4636f11920ca40caebdbb07dfc9082d23caefd49b3f32b0fead0a",
     "styles/reader-locale-start.css": "1967a5eac78c8c2413108a71a6ad52937a9f9c122c9d38f01ac3dff4609f7e30",
     "styles/app-screens.css": "eded5cdd370a32a5d89613a7575d38e8a64d9779e4c3e24a651ca1a1637aed15",
     "scripts/reader.js": "a3b148db7a2d70eef1f89355ac600ece153fb0a2cc8066e50e1d80d964bb168b",

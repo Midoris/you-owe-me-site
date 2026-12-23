@@ -20,7 +20,7 @@ export const owedRecordDeReview=Object.freeze({
     "scripts/site-analytics-config.mjs": "28935393bc054eba4358ee39d3c7b8dbd3b7b74a399ef0c96d20084164ecf96a",
     "styles/reader.css": "766aacc5391d11824985e944bab086e7956a13abf122316bdfb17c06088aa032",
     "styles/reader-articles.css": "509dbf39058dc8c4b6ae2db40d0cd527822fc66282f5225ee06d42e1dfeeb364",
-    "styles/reader-locales.css": "a95aa63dfd6bc3a855050f226839ac8916a657a784a4e63cf54397170855f5f7",
+    "styles/reader-locales.css": "8e4b3f50c6d4636f11920ca40caebdbb07dfc9082d23caefd49b3f32b0fead0a",
     "styles/reader-locale-start.css": "1967a5eac78c8c2413108a71a6ad52937a9f9c122c9d38f01ac3dff4609f7e30",
     "styles/reader-owed-record-es.css": "f4ffd15023ad4e77b5e3cd8a2704f082fdf83c591c0ea7feee9a44295ae35eb8",
     "styles/app-language-support.css": "c22718d5e09816643a4ae5dd292d7961d14794875f7e3d62a38f8c16bfaed245",
