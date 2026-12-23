@@ -1,4 +1,6 @@
 (function () {
+  var copyStates = new WeakMap();
+  var statusOwners = new WeakMap();
   function ready(callback) {
     if (document.readyState === "loading") {
       document.addEventListener("DOMContentLoaded", callback, { once: true });
@@ -64,11 +66,12 @@
       document.querySelector("#partial-repayment-texts [data-copy-status]");
   }
 
-  function announce(button, message) {
+  function announce(button, message, operation) {
     var status = findStatus(button);
-    if (status) {
+    if (status && statusOwners.get(status) === operation) {
       status.textContent = message;
       window.setTimeout(function () {
+        if (statusOwners.get(status) !== operation) return;
         status.textContent = "";
       }, 1800);
     }
@@ -106,18 +109,33 @@
   function handleCopy(button, text, label, type, id) {
     if (!text || button.disabled) return;
 
-    var originalText = button.textContent;
+    var previous = copyStates.get(button);
+    var originalText = previous ? previous.originalText : button.textContent;
+    var operation = { originalText: originalText };
+    copyStates.set(button, operation);
+    var status = findStatus(button);
+    if (status) {
+      statusOwners.set(status, operation);
+      status.textContent = "";
+    }
+    button.textContent = originalText;
+    function isCurrent() {
+      return copyStates.get(button) === operation;
+    }
 
     copyText(text).then(function () {
-      button.textContent = "Copied";
-      announce(button, "Copied " + label + ".");
       trackCopy(type, id);
+      if (!isCurrent()) return;
+      button.textContent = "Copied";
+      announce(button, "Copied " + label + ".", operation);
 
       window.setTimeout(function () {
+        if (copyStates.get(button) !== operation) return;
         button.textContent = originalText;
       }, 1800);
     }).catch(function () {
-      announce(button, "Copy did not work. Select the text and copy it manually.");
+      if (!isCurrent()) return;
+      announce(button, "Copy did not work. Select the text and copy it manually.", operation);
     });
   }
 

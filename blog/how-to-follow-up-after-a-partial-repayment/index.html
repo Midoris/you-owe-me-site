@@ -161,79 +161,76 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="stylesheet" href="/assets/css/fontawesome-all.min.css" />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Merriweather:300,700,300italic,700italic%7CSource+Sans+Pro:900&amp;display=swap" />
-    <link rel="stylesheet" href="/assets/css/main.css" />
-    <noscript><link rel="stylesheet" href="/assets/css/noscript.css" /></noscript>
-    <link rel="stylesheet" href="/styles/blog.css" />
-    <link rel="stylesheet" href="/styles/site-nav.css" />
-    <link rel="stylesheet" href="/styles/tools.css" />
-    <link rel="stylesheet" href="/styles/repayment-reminder-text-examples.css" />
-    <link rel="stylesheet" href="/styles/polite-money-reminder-answer.css" />
-    <link rel="stylesheet" href="/styles/partial-repayment-follow-up.css?v=20261114" />
-    <link rel="stylesheet" href="../../styles/best-next-step.css" />
     <link rel="stylesheet" href="/styles/app-language-support.css" />
+    <link rel="preload" href="/assets/home/manrope.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/assets/home/dm-sans.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/styles/reader.css" />
+    <link rel="stylesheet" href="/styles/reader-articles.css" />
+    <link rel="stylesheet" href="/styles/reader-follow-up.css" />
+    <noscript><style>body.reader-follow-up .copy-button{display:none!important}body.reader-follow-up .partial-balance-card--open:before{animation:none}body.reader-follow-up :is(.partial-helper-form,.partial-helper-results){display:none!important}</style></noscript>
   </head>
 
-  <body class="is-preload blog-page polite-reminder-answer-page partial-repayment-page site-nav-page">
+  <body class="reader-page article blog-page polite-reminder-answer-page partial-repayment-page reader-follow-up site-nav-page">
     <div id="wrapper" class="fade-in">
       <header id="header">
         <a href="../../" class="logo">You Owe Me</a>
       </header>
 
       <nav id="nav">
-        <ul class="links">
-          <li><a href="/">You Owe Me</a></li>
+        <a href="/" class="identity"><img width="36" height="36" alt="" src="/images/shared/brand/icon_3_0.png">You Owe Me</a><ul class="links" id="navigation">
           <li><a href="/solutions/">Solutions</a></li>
           <li><a href="/features/">Features</a></li>
           <li><a href="/reviews/">Reviews</a></li>
           <li><a href="/tools/">Tools</a></li>
           <li><a href="/compare/">Compare</a></li>
-          <li class="active"><a href="/blog/">Blog</a></li>
+          <li class="active"><a href="/blog/" aria-current="page">Blog</a></li>
         </ul>
-      </nav>
+      <div class="navend"><a class="get" href="https://apps.apple.com/us/app/loan-tracker-you-owe-me/id1147058670?ppid=0ad25f49-9026-4d8b-99ea-9581a98702db&amp;pt=117888502&amp;ct=website_cta&amp;mt=8" data-cta-location="navigation">Get the app <svg class="sym next" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"></path></svg></a><button class="menu" type="button" aria-controls="navigation" aria-label="Open menu" aria-expanded="false"><svg class="sym menu" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24"><path d="M3 8h18M3 16h18"></path></svg><svg class="sym close" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"></path></svg></button></div></nav>
 
-      <div id="main">
+      <div class="read-progress" aria-hidden="true"></div><div id="main" role="main">
         <article class="post featured">
-          <nav class="lt-breadcrumb" aria-label="Breadcrumb">
+
+
+          <section class="banner partial-repayment-hero rf-hero"><div class="bound"><nav class="lt-breadcrumb" aria-label="Breadcrumb">
             <a href="../../">Home</a>
             <span aria-hidden="true">/</span>
             <a href="../">Blog</a>
             <span aria-hidden="true">/</span>
             <span aria-current="page">How to Follow Up After a Partial Repayment</span>
-          </nav>
-
-          <section class="lt-toolsHero polite-answer-hero partial-repayment-hero">
-            <div class="lt-toolsHeroCopy">
-              <p class="lt-eyebrow">Money owed</p>
-              <header class="major">
-                <h1>How to Follow Up After a Partial Repayment</h1>
-              </header>
-              <p class="lt-heroBody">
+          </nav><div class="rf-hero-grid"><div class="rf-hero-copy"><p class="lt-eyebrow">Money owed</p><header class="major"><h1>How to Follow Up After a <em>Partial Repayment</em></h1></header><p class="lt-heroBody">
                 If someone already paid back part of what they owe, the best follow-up is calm and specific: thank them for what they sent, name the remaining balance, and make the next step easy to answer. The goal is not to pressure them. The goal is to keep both people working from the same number.
-              </p>
-              <p class="partial-trust-note partial-scope-note lt-paragraphGap">This guide is for everyday personal money situations, not legal collections or formal financial advice. Use it when you want to keep a personal repayment, reimbursement, or shared balance clear without making the conversation heavier than it needs to be. It is for the person waiting for the rest; if you are the person who owes money and need more time, use <a href="/blog/how-to-send-a-repayment-update-when-you-need-more-time/">how to send a repayment update when you need more time</a> instead.</p>
-              <p class="partial-trust-note partial-scope-note lt-paragraphGap">Written and reviewed by Ievgenii Iablonskyi, creator of You Owe Me. For a broader framework on clear informal money arrangements, see the <a href="https://www.consumerfinance.gov/consumer-tools/educator-tools/adult-financial-education/tips-for-managing-family-lending-and-borrowing/">Consumer Financial Protection Bureau&rsquo;s family lending and borrowing guidance</a>.</p>
-              <div class="lt-ctaRow">
+              </p><div class="lt-ctaRow">
                 <a href="#partial-repayment-texts" class="lt-primaryCta">Copy a partial repayment message</a>
                 <a href="/tools/partial-repayment-calculator/" class="lt-textCta">Calculate the remaining balance</a>
-              </div>
-            </div>
-            <figure class="polite-answer-hero-visual partial-repayment-hero-visual">
+              </div><a class="rf-local-jump" href="#remaining-balance-helper">Browser-only helper <span aria-hidden="true">↓</span></a></div><div class="rf-scene"><div class="partial-balance-grid rf-receipt" aria-label="Partial repayment balance example"><img class="rf-receipt-object" src="/assets/home/objects/receipt.webp" width="140" height="140" alt="" aria-hidden="true" />
+              <article class="partial-balance-card">
+                <p>Original amount</p>
+                <strong>$75</strong>
+                <span>Dinner and parking</span>
+              </article>
+              <article class="partial-balance-card">
+                <p>Already repaid</p>
+                <strong>$40</strong>
+                <span>Sent yesterday</span>
+              </article>
+              <article class="partial-balance-card partial-balance-card--open motion-paused" data-motion>
+                <p>Still open</p>
+                <strong>$35</strong>
+                <span>Remaining balance</span>
+              </article>
+            </div></div></div></div></section><div class="bound rf-reading"><div class="copy"><noscript><p class="rf-nojs">Select a message and copy it manually. JavaScript adds the balance helper and Copy buttons.</p></noscript><div class="rf-intro"><p class="partial-trust-note partial-scope-note lt-paragraphGap">This guide is for everyday personal money situations, not legal collections or formal financial advice. Use it when you want to keep a personal repayment, reimbursement, or shared balance clear without making the conversation heavier than it needs to be. It is for the person waiting for the rest; if you are the person who owes money and need more time, use <a href="/blog/how-to-send-a-repayment-update-when-you-need-more-time/">how to send a repayment update when you need more time</a> instead.</p><p class="partial-trust-note partial-scope-note lt-paragraphGap">Written and reviewed by Ievgenii Iablonskyi, creator of You Owe Me. For a broader framework on clear informal money arrangements, see the <a href="https://www.consumerfinance.gov/consumer-tools/educator-tools/adult-financial-education/tips-for-managing-family-lending-and-borrowing/">Consumer Financial Protection Bureau&rsquo;s family lending and borrowing guidance</a>.</p></div>
+
+          <section class="lt-toolsSection partial-direct-answer" aria-labelledby="direct-answer-title"><figure class="polite-answer-hero-visual partial-repayment-hero-visual">
               <img
                 src="/images/blog/how-to-follow-up-after-a-partial-repayment/partial-repayment-hero.webp"
                 alt="Polite partial repayment follow-up message beside a clear remaining balance card."
-                loading="eager"
-                fetchpriority="high"
+                loading="lazy"
                 decoding="async"
                 sizes="(max-width: 736px) 92vw, (max-width: 980px) 34rem, 31rem"
                 width="1672"
                 height="941"
               />
             </figure>
-          </section>
-
-          <section class="lt-toolsSection partial-direct-answer" aria-labelledby="direct-answer-title">
             <div class="polite-answer-card polite-answer-example">
               <p class="lt-sectionEyebrow">Direct answer</p>
               <h2 id="direct-answer-title">The safest way to follow up after a partial repayment</h2>
@@ -284,29 +281,13 @@
 
           <section class="lt-toolsSection" aria-labelledby="quick-example-title">
             <h2 id="quick-example-title">Quick example</h2>
-            <div class="partial-balance-grid" aria-label="Partial repayment balance example">
-              <article class="partial-balance-card">
-                <p>Original amount</p>
-                <strong>$75</strong>
-                <span>Dinner and parking</span>
-              </article>
-              <article class="partial-balance-card">
-                <p>Already repaid</p>
-                <strong>$40</strong>
-                <span>Sent yesterday</span>
-              </article>
-              <article class="partial-balance-card partial-balance-card--open">
-                <p>Still open</p>
-                <strong>$35</strong>
-                <span>Remaining balance</span>
-              </article>
-            </div>
-            <div class="partial-copy-panel template-card" data-template-id="quick-example-message" data-tone="polite" data-category="partial-repayment">
+
+            <div class="partial-copy-panel template-card" data-template-id="quick-example-message" data-tone="polite" data-category="partial-repayment" data-copy-scope>
               <div>
                 <h3>Copyable message</h3>
                 <blockquote class="template-card__message">Thanks for sending the $40. I still have $35 open from dinner and parking. Could you send the rest this week, or let me know what timing works?</blockquote>
               </div>
-              <button type="button" class="copy-button" data-copy-template="quick-example-message" aria-label="Copy quick partial repayment follow-up message">Copy text</button>
+              <div class="rf-copy-action"><button type="button" class="copy-button" data-copy-template="quick-example-message" aria-label="Copy quick partial repayment follow-up message">Copy text</button><p class="repayment-copy-status rf-local-status" aria-live="polite" data-copy-status></p></div>
             </div>
             <figure class="polite-answer-image partial-article-image">
               <img
@@ -327,10 +308,10 @@
                 <p class="lt-sectionEyebrow">Browser-only helper</p>
                 <h2 id="remaining-balance-helper-title">Calculate the remaining balance before you send the message</h2>
                 <p>Before you follow up, make sure the number is clear. If the amount is wrong or vague, the conversation becomes harder than it needs to be.</p>
-                <p>For more than one partial repayment, use the dedicated <a href="/tools/partial-repayment-calculator/">Partial Repayment Calculator</a>. It shows total repaid, remaining balance, and a copyable update.</p>
-                <p>If you are not sure what remains after several expenses and a partial repayment, use the <a href="/tools/running-balance-calculator/">Running Balance Calculator</a>. Add the original expenses, the repayment, and any newer costs to see the current balance before sending a follow-up.</p>
-                <p>If the remaining amount is clear but paying it all at once is not realistic, learn how to <a href="/blog/how-to-suggest-a-repayment-plan-to-someone-who-owes-you-money/">suggest a repayment plan</a> instead of sending the same reminder again.</p>
-                <p class="partial-trust-note">This helper runs in your browser. It does not send or store anything you enter.</p>
+
+
+
+
               </div>
 
               <form class="partial-helper-form" data-partial-helper aria-label="Partial repayment remaining balance helper">
@@ -368,20 +349,20 @@
                   <p class="repayment-copy-status" aria-live="polite" data-copy-status></p>
                 </div>
                 <div class="partial-helper-messages" role="group" aria-label="Generated partial repayment follow-up messages" hidden>
-                  <article class="partial-helper-message">
+                  <article class="partial-helper-message" data-copy-scope>
                     <h3>Warm</h3>
                     <p id="partial-helper-warm"></p>
-                    <button type="button" class="copy-button" data-copy-text-target="partial-helper-warm" aria-label="Copy warm partial repayment follow-up message" disabled>Copy warm message</button>
+                    <div class="rf-copy-action"><button type="button" class="copy-button" data-copy-text-target="partial-helper-warm" aria-label="Copy warm partial repayment follow-up message" disabled>Copy warm message</button><p class="repayment-copy-status rf-local-status" aria-live="polite" data-copy-status></p></div>
                   </article>
-                  <article class="partial-helper-message">
+                  <article class="partial-helper-message" data-copy-scope>
                     <h3>Clearer</h3>
                     <p id="partial-helper-clear"></p>
-                    <button type="button" class="copy-button" data-copy-text-target="partial-helper-clear" aria-label="Copy clearer partial repayment follow-up message" disabled>Copy clearer message</button>
+                    <div class="rf-copy-action"><button type="button" class="copy-button" data-copy-text-target="partial-helper-clear" aria-label="Copy clearer partial repayment follow-up message" disabled>Copy clearer message</button><p class="repayment-copy-status rf-local-status" aria-live="polite" data-copy-status></p></div>
                   </article>
                 </div>
               </div>
 
-              <div class="partial-helper-footnote">
+              <div class="rf-helper-context"><p>For more than one partial repayment, use the dedicated <a href="/tools/partial-repayment-calculator/">Partial Repayment Calculator</a>. It shows total repaid, remaining balance, and a copyable update.</p><p>If you are not sure what remains after several expenses and a partial repayment, use the <a href="/tools/running-balance-calculator/">Running Balance Calculator</a>. Add the original expenses, the repayment, and any newer costs to see the current balance before sending a follow-up.</p><p>If the remaining amount is clear but paying it all at once is not realistic, learn how to <a href="/blog/how-to-suggest-a-repayment-plan-to-someone-who-owes-you-money/">suggest a repayment plan</a> instead of sending the same reminder again.</p><p class="partial-trust-note">This helper runs in your browser. It does not send or store anything you enter.</p></div><div class="partial-helper-footnote">
                 <p>Need a message for a specific relationship, tone, or situation? Use the free Polite Payback Reminder Generator.</p>
                 <a href="/tools/polite-payback-reminder-generator/" class="lt-cardCta">Create a custom reminder</a>
               </div>
@@ -424,57 +405,57 @@
             <p>Choose the version that matches the relationship and how direct you need to be. Adjust the amount, reason, and timing before sending.</p>
             <p class="repayment-copy-status" aria-live="polite" data-copy-status></p>
             <div class="repayment-template-grid partial-template-grid">
-              <article class="template-card lt-roomyCard" data-template-id="friendly-partial-repayment-follow-up" data-tone="friendly" data-category="partial-repayment">
+              <article class="template-card lt-roomyCard" data-template-id="friendly-partial-repayment-follow-up" data-tone="friendly" data-category="partial-repayment" data-copy-scope>
                 <div class="template-card__meta">
                   <span>Friendly</span>
                 </div>
                 <h3 class="lt-cardHeadingGap">Friendly partial repayment follow-up</h3>
                 <p class="template-card__use">Use when: They probably meant well and you want to keep the tone easy.</p>
                 <blockquote class="template-card__message">Thanks for sending part of it. I still have $25 remaining, so I just wanted to check when you&rsquo;ll be able to send the rest.</blockquote>
-                <button type="button" class="copy-button" data-copy-template="friendly-partial-repayment-follow-up" aria-label="Copy friendly partial repayment follow-up text">Copy text</button>
+                <div class="rf-copy-action"><button type="button" class="copy-button" data-copy-template="friendly-partial-repayment-follow-up" aria-label="Copy friendly partial repayment follow-up text">Copy text</button><p class="repayment-copy-status rf-local-status" aria-live="polite" data-copy-status></p></div>
               </article>
 
-              <article class="template-card" data-template-id="polite-clear-partial-repayment" data-tone="polite" data-category="partial-repayment">
+              <article class="template-card" data-template-id="polite-clear-partial-repayment" data-tone="polite" data-category="partial-repayment" data-copy-scope>
                 <div class="template-card__meta">
                   <span>Polite</span>
                 </div>
                 <h3>Polite and clear</h3>
                 <p class="template-card__use">Use when: You want the message to be warm but specific.</p>
                 <blockquote class="template-card__message">Thanks for sending the $40. That leaves $35 still open from dinner and parking. Could you send the rest this week, or let me know what timing works?</blockquote>
-                <button type="button" class="copy-button" data-copy-template="polite-clear-partial-repayment" aria-label="Copy polite and clear partial repayment text">Copy text</button>
+                <div class="rf-copy-action"><button type="button" class="copy-button" data-copy-template="polite-clear-partial-repayment" aria-label="Copy polite and clear partial repayment text">Copy text</button><p class="repayment-copy-status rf-local-status" aria-live="polite" data-copy-status></p></div>
               </article>
 
-              <article class="template-card" data-template-id="direct-not-rude-partial-repayment" data-tone="direct" data-category="partial-repayment">
+              <article class="template-card" data-template-id="direct-not-rude-partial-repayment" data-tone="direct" data-category="partial-repayment" data-copy-scope>
                 <div class="template-card__meta">
                   <span>Direct</span>
                 </div>
                 <h3>Direct but not rude</h3>
                 <p class="template-card__use">Use when: The remaining amount needs a clearer next step.</p>
                 <blockquote class="template-card__message">Thanks for the partial repayment. I still have $35 listed as the remaining balance. Please let me know when you&rsquo;ll be able to send it.</blockquote>
-                <button type="button" class="copy-button" data-copy-template="direct-not-rude-partial-repayment" aria-label="Copy direct partial repayment text">Copy text</button>
+                <div class="rf-copy-action"><button type="button" class="copy-button" data-copy-template="direct-not-rude-partial-repayment" aria-label="Copy direct partial repayment text">Copy text</button><p class="repayment-copy-status rf-local-status" aria-live="polite" data-copy-status></p></div>
               </article>
 
-              <article class="template-card lt-roomyCard" data-template-id="no-pressure-partial-repayment" data-tone="friendly" data-category="partial-repayment">
+              <article class="template-card lt-roomyCard" data-template-id="no-pressure-partial-repayment" data-tone="friendly" data-category="partial-repayment" data-copy-scope>
                 <div class="template-card__meta">
                   <span>No pressure</span>
                 </div>
                 <h3 class="lt-cardHeadingGap">Low-pressure version</h3>
                 <p class="template-card__use">Use when: The relationship is close and you want to leave room for timing.</p>
                 <blockquote class="template-card__message">Thanks for sending part of it. No pressure if you need a little more time &mdash; I just want to keep the remaining $35 clear so we both have the same number.</blockquote>
-                <button type="button" class="copy-button" data-copy-template="no-pressure-partial-repayment" aria-label="Copy low-pressure partial repayment text">Copy text</button>
+                <div class="rf-copy-action"><button type="button" class="copy-button" data-copy-template="no-pressure-partial-repayment" aria-label="Copy low-pressure partial repayment text">Copy text</button><p class="repayment-copy-status rf-local-status" aria-live="polite" data-copy-status></p></div>
               </article>
 
-              <article class="template-card lt-roomyCard" data-template-id="promised-date-partial-repayment" data-tone="polite" data-category="promised-date">
+              <article class="template-card lt-roomyCard" data-template-id="promised-date-partial-repayment" data-tone="polite" data-category="promised-date" data-copy-scope>
                 <div class="template-card__meta">
                   <span>Promised date</span>
                 </div>
                 <h3 class="lt-cardHeadingGap">After they promised to send the rest</h3>
                 <p class="template-card__use">Use when: They already said they would send the remaining amount.</p>
                 <blockquote class="template-card__message">Thanks again for sending the first part. I wanted to follow up on the remaining $35 &mdash; does Friday still work for sending the rest?</blockquote>
-                <button type="button" class="copy-button" data-copy-template="promised-date-partial-repayment" aria-label="Copy promised-date partial repayment follow-up text">Copy text</button>
+                <div class="rf-copy-action"><button type="button" class="copy-button" data-copy-template="promised-date-partial-repayment" aria-label="Copy promised-date partial repayment follow-up text">Copy text</button><p class="repayment-copy-status rf-local-status" aria-live="polite" data-copy-status></p></div>
               </article>
 
-              <article class="template-card" data-template-id="after-silence-partial-repayment" data-tone="polite" data-category="after-silence">
+              <article class="template-card" data-template-id="after-silence-partial-repayment" data-tone="polite" data-category="after-silence" data-copy-scope>
                 <div class="template-card__meta">
                   <span>No reply</span>
                 </div>
@@ -482,47 +463,47 @@
                 <p class="template-card__use">Use when: You already asked once and they have not responded.</p>
                 <blockquote class="template-card__message">Hey, just following up once more on the remaining $35 from dinner and parking. Could you let me know when you&rsquo;ll be able to send it?</blockquote>
                 <p class="template-card__use lt-actionLead">If silence continues and the situation starts to feel heavier than a partial-repayment reminder, use the guide on <a href="/blog/how-do-you-confront-someone-who-owes-you-money-without-ruining-the-relationship/">how to confront someone who owes you money without ruining the relationship</a>.</p>
-                <button type="button" class="copy-button" data-copy-template="after-silence-partial-repayment" aria-label="Copy after-silence partial repayment follow-up text">Copy text</button>
+                <div class="rf-copy-action"><button type="button" class="copy-button" data-copy-template="after-silence-partial-repayment" aria-label="Copy after-silence partial repayment follow-up text">Copy text</button><p class="repayment-copy-status rf-local-status" aria-live="polite" data-copy-status></p></div>
               </article>
 
-              <article class="template-card lt-roomyCard" data-template-id="family-partial-repayment" data-tone="family" data-category="family">
+              <article class="template-card lt-roomyCard" data-template-id="family-partial-repayment" data-tone="family" data-category="family" data-copy-scope>
                 <div class="template-card__meta">
                   <span>Family</span>
                 </div>
                 <h3 class="lt-cardHeadingGap">Family reimbursement</h3>
                 <p class="template-card__use">Use when: You paid for something for a family member and they reimbursed part of it. For repeated family balances, use the <a href="/tools/family-reimbursement-tracker-template/">Family Reimbursement Tracker Template</a> or the <a href="/solutions/family-reimbursement-tracker/">family reimbursement tracker</a>.</p>
                 <blockquote class="template-card__message">Thanks for sending part of the reimbursement. I still have $35 open from the pharmacy pickup and subscription renewal, so I&rsquo;m just keeping the family balance clear.</blockquote>
-                <button type="button" class="copy-button" data-copy-template="family-partial-repayment" aria-label="Copy family reimbursement partial repayment text">Copy text</button>
+                <div class="rf-copy-action"><button type="button" class="copy-button" data-copy-template="family-partial-repayment" aria-label="Copy family reimbursement partial repayment text">Copy text</button><p class="repayment-copy-status rf-local-status" aria-live="polite" data-copy-status></p></div>
               </article>
 
-              <article class="template-card lt-roomyCard" data-template-id="roommate-partial-repayment" data-tone="roommate" data-category="roommate">
+              <article class="template-card lt-roomyCard" data-template-id="roommate-partial-repayment" data-tone="roommate" data-category="roommate" data-copy-scope>
                 <div class="template-card__meta">
                   <span>Roommate</span>
                 </div>
                 <h3 class="lt-cardHeadingGap">Roommate bill</h3>
                 <p class="template-card__use">Use when: A roommate paid part of their share of a bill or household cost. For recurring household bills, a <a href="/solutions/roommate-expense-tracker/">roommate expense tracker</a> can keep the balance clear.</p>
                 <blockquote class="template-card__message">Thanks for sending part of your share. There&rsquo;s still $35 remaining for this month&rsquo;s utilities, so could you send the rest by Friday?</blockquote>
-                <button type="button" class="copy-button" data-copy-template="roommate-partial-repayment" aria-label="Copy roommate partial repayment text">Copy text</button>
+                <div class="rf-copy-action"><button type="button" class="copy-button" data-copy-template="roommate-partial-repayment" aria-label="Copy roommate partial repayment text">Copy text</button><p class="repayment-copy-status rf-local-status" aria-live="polite" data-copy-status></p></div>
               </article>
 
-              <article class="template-card lt-roomyCard" data-template-id="partner-partial-repayment" data-tone="partner" data-category="partner">
+              <article class="template-card lt-roomyCard" data-template-id="partner-partial-repayment" data-tone="partner" data-category="partner" data-copy-scope>
                 <div class="template-card__meta">
                   <span>Partner</span>
                 </div>
                 <h3 class="lt-cardHeadingGap">Partner-sensitive shared spending</h3>
                 <p class="template-card__use">Use when: You want clarity without making it feel like scorekeeping. For ongoing shared costs, see the <a href="/solutions/expense-tracker-for-couples/">expense tracker for couples</a>.</p>
                 <blockquote class="template-card__message">Thanks for sending that. I still have $35 open from the shared costs this week &mdash; no stress, I just want to keep the balance clear.</blockquote>
-                <button type="button" class="copy-button" data-copy-template="partner-partial-repayment" aria-label="Copy partner-sensitive partial repayment text">Copy text</button>
+                <div class="rf-copy-action"><button type="button" class="copy-button" data-copy-template="partner-partial-repayment" aria-label="Copy partner-sensitive partial repayment text">Copy text</button><p class="repayment-copy-status rf-local-status" aria-live="polite" data-copy-status></p></div>
               </article>
 
-              <article class="template-card" data-template-id="repayment-update-when-you-paid-part" data-tone="repayment-update" data-category="repayment-update">
+              <article class="template-card" data-template-id="repayment-update-when-you-paid-part" data-tone="repayment-update" data-category="repayment-update" data-copy-scope>
                 <div class="template-card__meta">
                   <span>Repayment update</span>
                 </div>
                 <h3>When you are the one who paid part</h3>
                 <p class="template-card__use">Use when: You owe someone and want to send a responsible update.</p>
                 <blockquote class="template-card__message">I sent $40 today, and I still have $35 remaining. I&rsquo;ll send the rest by Friday &mdash; just wanted to keep you updated.</blockquote>
-                <button type="button" class="copy-button" data-copy-template="repayment-update-when-you-paid-part" aria-label="Copy repayment update after paying part text">Copy text</button>
+                <div class="rf-copy-action"><button type="button" class="copy-button" data-copy-template="repayment-update-when-you-paid-part" aria-label="Copy repayment update after paying part text">Copy text</button><p class="repayment-copy-status rf-local-status" aria-live="polite" data-copy-status></p></div>
               </article>
             </div>
           </section>
@@ -553,13 +534,13 @@
                 <p><strong>Did the $50 cover dinner? Part of the ticket? The old balance? Something else?</strong></p>
                 <p>Do not guess if the payment could apply to more than one thing. Ask a neutral clarification question first. Once you agree, You Owe Me can split a payment across several loans and an ordinary debt for that same person. If they overpay a loan, you can apply the extra to another debt with that person.</p>
                 <div class="partial-allocation-messages" data-copy-scope>
-                  <article class="template-card" data-template-id="clarify-payment-allocation-1" data-tone="polite" data-category="payment-allocation">
+                  <article class="template-card" data-template-id="clarify-payment-allocation-1" data-tone="polite" data-category="payment-allocation" data-copy-scope>
                     <blockquote class="template-card__message">Thanks for sending the $50. Just so I keep the balance clear, should I apply that to dinner, the ticket, or the older balance?</blockquote>
-                    <button type="button" class="copy-button" data-copy-template="clarify-payment-allocation-1" aria-label="Copy payment allocation clarification message">Copy text</button>
+                    <div class="rf-copy-action"><button type="button" class="copy-button" data-copy-template="clarify-payment-allocation-1" aria-label="Copy payment allocation clarification message">Copy text</button><p class="repayment-copy-status rf-local-status" aria-live="polite" data-copy-status></p></div>
                   </article>
-                  <article class="template-card" data-template-id="clarify-payment-allocation-2" data-tone="polite" data-category="payment-allocation">
+                  <article class="template-card" data-template-id="clarify-payment-allocation-2" data-tone="polite" data-category="payment-allocation" data-copy-scope>
                     <blockquote class="template-card__message">Thanks for the payment. I want to make sure I record it correctly &mdash; what should I apply the $50 to?</blockquote>
-                    <button type="button" class="copy-button" data-copy-template="clarify-payment-allocation-2" aria-label="Copy shorter payment allocation clarification message">Copy text</button>
+                    <div class="rf-copy-action"><button type="button" class="copy-button" data-copy-template="clarify-payment-allocation-2" aria-label="Copy shorter payment allocation clarification message">Copy text</button><p class="repayment-copy-status rf-local-status" aria-live="polite" data-copy-status></p></div>
                   </article>
                 </div>
                 <p>This is where memory and chat history start to break down. A repayment should reduce confusion, not create another thing to reconstruct later. If this keeps happening across shared costs, a <a href="/solutions/shared-expense-tracker/">shared expense tracker</a> can keep the running balance clearer.</p>
@@ -581,45 +562,45 @@
           <section class="lt-toolsSection" aria-labelledby="partial-tracker-title">
             <h2 id="partial-tracker-title">Simple partial repayment tracker</h2>
             <p>If this is only one small balance, a simple table can be enough. The important thing is to write down the original amount, what was repaid, and what remains.</p>
-            <div class="partial-table-actions">
-              <button type="button" class="copy-button" data-copy-table="partial-tracker-table" aria-label="Copy simple partial repayment tracker table">Copy table</button>
+            <div class="partial-table-actions" data-copy-scope>
+              <div class="rf-copy-action"><button type="button" class="copy-button" data-copy-table="partial-tracker-table" aria-label="Copy simple partial repayment tracker table">Copy table</button><p class="repayment-copy-status rf-local-status" aria-live="polite" data-copy-status></p></div>
             </div>
             <div class="partial-table-wrap">
-              <table id="partial-tracker-table" class="partial-tracker-table">
-                <thead>
-                  <tr>
-                    <th scope="col">Date</th>
-                    <th scope="col">What it was for</th>
-                    <th scope="col">Original amount</th>
-                    <th scope="col">Repaid</th>
-                    <th scope="col">Still open</th>
-                    <th scope="col">Notes</th>
+              <table id="partial-tracker-table" class="partial-tracker-table" role="table">
+                <thead role="rowgroup">
+                  <tr role="row">
+                    <th scope="col" role="columnheader">Date</th>
+                    <th scope="col" role="columnheader">What it was for</th>
+                    <th scope="col" role="columnheader">Original amount</th>
+                    <th scope="col" role="columnheader">Repaid</th>
+                    <th scope="col" role="columnheader">Still open</th>
+                    <th scope="col" role="columnheader">Notes</th>
                   </tr>
                 </thead>
-                <tbody>
-                  <tr>
-                    <td data-label="Date">May 12</td>
-                    <td data-label="What it was for">Dinner and parking</td>
-                    <td data-label="Original amount">$75</td>
-                    <td data-label="Repaid">$40</td>
-                    <td data-label="Still open">$35</td>
-                    <td data-label="Notes">Alex sent partial repayment</td>
+                <tbody role="rowgroup">
+                  <tr role="row">
+                    <td role="cell" data-label="Date">May 12</td>
+                    <td role="cell" data-label="What it was for">Dinner and parking</td>
+                    <td role="cell" data-label="Original amount">$75</td>
+                    <td role="cell" data-label="Repaid">$40</td>
+                    <td role="cell" data-label="Still open">$35</td>
+                    <td role="cell" data-label="Notes">Alex sent partial repayment</td>
                   </tr>
-                  <tr>
-                    <td data-label="Date">May 18</td>
-                    <td data-label="What it was for">Concert ticket</td>
-                    <td data-label="Original amount">$42</td>
-                    <td data-label="Repaid">$0</td>
-                    <td data-label="Still open">$42</td>
-                    <td data-label="Notes">Still unpaid</td>
+                  <tr role="row">
+                    <td role="cell" data-label="Date">May 18</td>
+                    <td role="cell" data-label="What it was for">Concert ticket</td>
+                    <td role="cell" data-label="Original amount">$42</td>
+                    <td role="cell" data-label="Repaid">$0</td>
+                    <td role="cell" data-label="Still open">$42</td>
+                    <td role="cell" data-label="Notes">Still unpaid</td>
                   </tr>
-                  <tr>
-                    <td data-label="Date">May 20</td>
-                    <td data-label="What it was for">Repayment received</td>
-                    <td data-label="Original amount">&mdash;</td>
-                    <td data-label="Repaid">$25</td>
-                    <td data-label="Still open">$10</td>
-                    <td data-label="Notes">Applied to dinner balance</td>
+                  <tr role="row">
+                    <td role="cell" data-label="Date">May 20</td>
+                    <td role="cell" data-label="What it was for">Repayment received</td>
+                    <td role="cell" data-label="Original amount">&mdash;</td>
+                    <td role="cell" data-label="Repaid">$25</td>
+                    <td role="cell" data-label="Still open">$10</td>
+                    <td role="cell" data-label="Notes">Applied to dinner balance</td>
                   </tr>
                 </tbody>
               </table>
@@ -701,7 +682,7 @@
                     data-track-location="partial_repayment_tracking_cta"
                   >
                     <span class="sr-only">Track money owed in You Owe Me</span>
-                    <img src="https://tools.applemediaservices.com/api/badges/download-on-the-app-store/black/en-us?size=250x83" alt="Download You Owe Me on the App Store" width="250" height="83" />
+                    <img src="/images/shared/app-store/download-on-the-app-store-black.svg" alt="Download You Owe Me on the App Store" width="250" height="83" />
                   </a>
                   <a href="/solutions/app-to-track-money-owed/" class="lt-textCta">See how the money-owed app works</a>
                 </div>
@@ -823,7 +804,7 @@
                 data-track-location="partial_repayment_final_app_store_cta"
               >
                 <span class="sr-only">Download You Owe Me on the App Store</span>
-                <img src="https://tools.applemediaservices.com/api/badges/download-on-the-app-store/black/en-us?size=250x83" alt="Download You Owe Me on the App Store" width="250" height="83" />
+                <img src="/images/shared/app-store/download-on-the-app-store-black.svg" alt="Download You Owe Me on the App Store" width="250" height="83" />
               </a>
               <a href="/tools/polite-payback-reminder-generator/" class="lt-textCta">Try the reminder generator</a>
             </div>
@@ -835,7 +816,7 @@
             <li><a href="../" class="button">Back to blog</a></li>
             <li><a href="../../tools/polite-payback-reminder-generator/" class="button">Reminder generator</a></li>
           </ul>
-        </article>
+        </div></div></article>
       </div>
 
       <div id="copyright">
@@ -856,15 +837,9 @@
     </div>
 
     <script src="/scripts/sales.js?v=kohome20261106"></script>
-    <script src="/scripts/partial-repayment-follow-up.js?v=20261114"></script>
+    <script src="/scripts/partial-repayment-follow-up.js?v=reader047-copy-1"></script>
     <script type="module" src="/scripts/analytics.js?v=komoney20261106"></script>
-    <script src="/assets/js/jquery.min.js"></script>
-    <script src="/assets/js/jquery.scrollex.min.js"></script>
-    <script src="/assets/js/jquery.scrolly.min.js"></script>
-    <script src="/assets/js/browser.min.js"></script>
-    <script src="/assets/js/breakpoints.min.js"></script>
-    <script src="/assets/js/util.js"></script>
-    <script src="/assets/js/main.js?v=kohome20261106"></script>
     <script src="/scripts/app-language-support.js?v=kohome20261106"></script>
+    <script src="/scripts/reader.js"></script>
   </body>
 </html>
