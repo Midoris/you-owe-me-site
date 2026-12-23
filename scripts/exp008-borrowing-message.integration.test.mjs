@@ -1,3 +1,6 @@
+import {normalizeReviewedFriendRequestReaderSource,assertFriendRequestReaderSemantics,friendRequestReaderReview} from '../tests/helpers/reviewed-friend-request-reader.mjs';
+import {execFileSync} from 'node:child_process';
+import {parseStaticPage} from '../tests/helpers/static-dom.mjs';
 import {normalizeReviewedBorrowHeroSource} from "../tests/helpers/reviewed-language-copy.mjs";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
@@ -7,7 +10,7 @@ import vm from "node:vm";
 const root = new URL("../", import.meta.url);
 const routePath = "blog/how-to-ask-to-borrow-money-from-a-friend-without-making-it-awkward/index.html";
 const [page, analytics, sitemap, storyStyles, storyScript] = await Promise.all([
-  readFile(new URL(routePath, root), "utf8").then(source => normalizeReviewedBorrowHeroSource(source, routePath)),
+  readFile(new URL(routePath, root), "utf8").then(source => normalizeReviewedBorrowHeroSource(normalizeReviewedFriendRequestReaderSource(source,routePath), routePath)),
   readFile(new URL("scripts/analytics.js", root), "utf8"),
   readFile(new URL("sitemap.xml", root), "utf8").then(source => normalizeReviewedBorrowHeroSource(source, "sitemap.xml")),
   readFile(new URL("styles/money-story.css", root), "utf8"),
@@ -159,4 +162,16 @@ test("EXP-008 sends friend template and record copies through the existing two e
     { name: "temporary_help_support_record_copy", params: { sale_active: 0, copy_type: "record", template_id: "friend-borrow-example-record" } },
     { name: "temporary_help_template_copy", params: { sale_active: 0, copy_type: "template", template_id: "simple-family-money-ask" } },
   ]);
+});
+
+// Parallel checks on the actual reader HTML; the original historical assertions
+// above continue to inspect their exact pre-reader authored layout.
+test('EXP-008 active reader retains the original seven ordered choices, immediate hero copy and record-to-story path',async()=>{
+ const actual=await readFile(new URL(routePath,root),'utf8'),original=execFileSync('git',['show','9f9ffa29:'+routePath],{encoding:'utf8'}),css=await readFile(new URL(friendRequestReaderReview.cssFile,root),'utf8'),doc=parseStaticPage(actual);
+ assertFriendRequestReaderSemantics(actual,original,css);
+ const ids=doc.querySelector('#copyable-text-examples').querySelectorAll('[data-template-id]').map(n=>n.getAttribute('data-template-id'));
+ assert.deepEqual(ids,['short-ask','clear-ask-with-repayment-plan','cannot-promise-exact-date','cover-something-temporarily','slightly-more-personal','respectful-reply-if-no','reply-after-yes']);
+ const hero=doc.querySelector('.fr-hero'),figure=hero.querySelector('#friend-borrow-worked-example');assert.ok(figure);assert.equal(figure.querySelector('blockquote').textContent,'Hey Maya, could I borrow $60 to cover groceries until payday? I can pay you back Friday. Totally okay if you can’t.');assert.equal(figure.querySelector('[data-copy-template]').getAttribute('data-copy-template'),'friend-ask-example');assert.equal(figure.querySelector('button').textContent,'Copy example');assert.equal(figure.querySelector('button').hasAttribute('data-friend-borrow-post-copy-eligible'),false);assert.deepEqual(hero.querySelectorAll('.fr-hero-actions a').map(n=>n.getAttribute('href')),['#copyable-text-examples','#simple-record']);
+ const anchors=['class="fr-hero','id="copyable-text-examples"','id="borrow-or-repayment-title"','id="before-you-ask-title"','id="how-to-ask-title"','id="kind-of-help-title"','id="simple-record"','<!-- money-story:start -->'];const points=anchors.map(a=>{const i=actual.indexOf(a);assert.ok(i>=0,a);return i});assert.deepEqual([...points].sort((a,b)=>a-b),points);assert.ok(actual.indexOf('</section>',points[6])<points[7]);
+ for(const [a,b]of[['data-template-id="short-ask"','data-template-id="wrong"'],['id="simple-record"','id="wrong-record"'],['data-money-story="borrower"','data-money-story="wrong"']])assert.throws(()=>assertFriendRequestReaderSemantics(actual.replace(a,b),original,css));
 });

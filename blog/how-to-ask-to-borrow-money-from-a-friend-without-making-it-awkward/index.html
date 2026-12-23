@@ -173,82 +173,58 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="stylesheet" href="/assets/css/fontawesome-all.min.css" />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Merriweather:300,700,300italic,700italic%7CSource+Sans+Pro:900&amp;display=swap" />
-    <link rel="stylesheet" href="/assets/css/main.css" />
-    <noscript><link rel="stylesheet" href="/assets/css/noscript.css" /></noscript>
-    <link rel="stylesheet" href="/styles/blog.css" />
-    <link rel="stylesheet" href="/styles/site-nav.css?v=ar20261020" />
-    <link rel="stylesheet" href="/styles/tools.css" />
-    <link rel="stylesheet" href="/styles/repayment-reminder-text-examples.css" />
-    <link rel="stylesheet" href="/styles/how-to-ask-to-borrow-money-from-a-friend-without-making-it-awkward.css?v=borrow20261212-1" />
     <link rel="stylesheet" href="/styles/iphone-handoff.css?v=iphone-handoff-phase-d-20260914-1" />
     <link rel="stylesheet" href="/styles/friend-borrow-money-proposal.css?v=20261121" />
     <link rel="stylesheet" href="/styles/money-story.css?v=20260926-13" />
-    <link rel="stylesheet" href="../../styles/best-next-step.css" />
     <link rel="stylesheet" href="/styles/app-language-support.css" />
+    <link rel="preload" href="/assets/home/manrope.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/assets/home/dm-sans.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/styles/reader.css" />
+    <link rel="stylesheet" href="/styles/reader-articles.css" />
+    <link rel="stylesheet" href="/styles/reader-friend-request.css" />
   </head>
 
-  <body class="friend-borrow-money-page blog-page site-nav-page is-preload">
+  <body class="reader-page article friend-borrow-money-page blog-page site-nav-page reader-friend-request">
     <div id="wrapper" class="fade-in">
       <header id="header">
         <a href="../../" class="logo">You Owe Me</a>
       </header>
 
       <nav id="nav">
-        <ul class="links">
-          <li><a href="/">You Owe Me</a></li>
+        <a href="/" class="identity"><img width="36" height="36" alt="" src="/images/shared/brand/icon_3_0.png">You Owe Me</a><ul class="links" id="navigation">
           <li><a href="/solutions/">Solutions</a></li>
           <li><a href="/features/">Features</a></li>
           <li><a href="/reviews/">Reviews</a></li>
           <li><a href="/tools/">Tools</a></li>
           <li><a href="/compare/">Compare</a></li>
-          <li class="active"><a href="/blog/">Blog</a></li>
+          <li class="active"><a href="/blog/" aria-current="page">Blog</a></li>
         </ul>
-      </nav>
+      <div class="navend"><a class="get" href="https://apps.apple.com/us/app/loan-tracker-you-owe-me/id1147058670?ppid=d845bed2-b88d-47a2-854a-9aa0c35eb049&amp;pt=117888502&amp;ct=website_cta&amp;mt=8" data-cta-location="navigation">Get the app <svg class="sym next" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"></path></svg></a><button class="menu" type="button" aria-controls="navigation" aria-label="Open menu" aria-expanded="false"><svg class="sym menu" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24"><path d="M3 8h18M3 16h18"></path></svg><svg class="sym close" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"></path></svg></button></div></nav>
 
-      <div id="main">
+      <div class="read-progress" aria-hidden="true"></div><div id="main" role="main" data-reader-article-feedback>
         <article class="post featured">
-          <nav class="lt-breadcrumb" aria-label="Breadcrumb">
+
+
+          <section class="banner friend-borrow-hero fr-hero"><div class="bound"><nav class="lt-breadcrumb" aria-label="Breadcrumb">
             <a href="../../">Home</a>
             <span aria-hidden="true">/</span>
             <a href="../">Blog</a>
             <span aria-hidden="true">/</span>
             <span aria-current="page">Borrowing money from a friend</span>
-          </nav>
-
-          <section class="lt-toolsHero friend-borrow-hero">
-            <div class="lt-toolsHeroCopy">
-              <p class="lt-eyebrow">Borrowing from a friend</p>
+          </nav><div class="fr-hero-grid"><div class="fr-hero-copy"><div class="fr-heading"><p class="lt-eyebrow">Borrowing from a friend</p>
               <header class="major">
-                <h1>How to Ask to Borrow Money From a Friend</h1>
+                <h1>How to Ask to <em>Borrow Money</em> From a Friend</h1>
               </header>
-              <p class="lt-heroBody">Say how much you need, why and when you can repay it or check in. Give your friend room to say no.</p>
-              <figure class="friend-borrow-worked-example template-card friend-borrow-hero-example" id="friend-borrow-worked-example" data-template-id="friend-ask-example" data-tone="simple" data-category="friend">
-                <figcaption>Text or WhatsApp example</figcaption>
-                <blockquote class="template-card__message" data-template="Hey Maya, could I borrow $60 to cover groceries until payday? I can pay you back Friday. Totally okay if you can’t.">Hey Maya, could I borrow $60 to cover groceries until payday? I can pay you back Friday. Totally okay if you can’t.</blockquote>
-                <p class="template-card__best">Change the name, amount and timing before sending.</p>
-                <button type="button" class="copy-button" data-copy-template="friend-ask-example" aria-label="Copy friend borrowing example">Copy example</button>
-                <p class="friend-borrow-copy-status" aria-live="polite" data-copy-feedback></p>
-              </figure>
-              <div class="lt-ctaRow">
+              <p class="lt-heroBody">Say how much you need, why and when you can repay it or check in. Give your friend room to say no.</p></div><div class="fr-hero-actions"><div class="lt-ctaRow">
                 <a href="#copyable-text-examples" class="lt-primaryCta" data-track-location="friend_borrow_hero_examples">Choose a text message</a>
                 <a href="#simple-record" class="lt-textCta" data-track-location="friend_borrow_hero_record">See what to write down</a>
-              </div>
-            </div>
-            <figure class="friend-borrow-hero-visual">
-              <img
-                src="/images/blog/how-to-ask-to-borrow-money-from-a-friend-without-making-it-awkward/friend-borrow-money-calm-conversation-hero.webp"
-                alt="Two friends having a calm conversation about borrowing money."
-                loading="eager"
-                fetchpriority="high"
-                decoding="async"
-                sizes="(max-width: 736px) 92vw, (max-width: 980px) 32rem, 33rem"
-                width="1672"
-                height="941"
-              />
-            </figure>
-          </section>
+              </div></div></div><div class="fr-scene"><figure class="friend-borrow-worked-example template-card friend-borrow-hero-example" id="friend-borrow-worked-example" data-template-id="friend-ask-example" data-tone="simple" data-category="friend">
+                <figcaption>Text or WhatsApp example</figcaption><img class="fr-beverage" src="/assets/home/objects/hot_beverage.webp" width="128" height="128" alt="" aria-hidden="true" />
+                <blockquote class="template-card__message" data-template="Hey Maya, could I borrow $60 to cover groceries until payday? I can pay you back Friday. Totally okay if you can’t.">Hey Maya, could I borrow $60 to cover groceries until payday? I can pay you back Friday. Totally okay if you can’t.</blockquote>
+                <p class="template-card__best">Change the name, amount and timing before sending.</p>
+                <div class="fr-copy-action"><button type="button" class="copy-button" data-copy-template="friend-ask-example" aria-label="Copy friend borrowing example">Copy example</button>
+                <p class="friend-borrow-copy-status" aria-live="polite" data-copy-feedback></p></div>
+              </figure></div></div></div></section><div class="bound fr-reading"><div class="copy">
 
           <section class="lt-toolsSection" id="copyable-text-examples" aria-labelledby="copyable-text-examples-title" data-copy-scope>
             <h2 id="copyable-text-examples-title">Text Messages to Ask a Friend for a Loan</h2>
@@ -260,52 +236,52 @@
               <article class="template-card" data-template-id="short-ask" data-tone="simple" data-category="friend">
                   <h3>Short ask</h3>
                 <blockquote class="template-card__message" data-template="Hi [name], could I borrow [amount] for [reason]? I can pay you back on [date]. It&rsquo;s completely okay if you can&rsquo;t.">Hi [name], could I borrow [amount] for [reason]? I can pay you back on [date]. It&rsquo;s completely okay if you can&rsquo;t.</blockquote>
-                <button type="button" class="copy-button" data-copy-template="short-ask" aria-label="Copy short ask message">Copy template</button>
-                <p class="friend-borrow-copy-status" aria-live="polite" data-copy-feedback></p>
+                <div class="fr-copy-action"><button type="button" class="copy-button" data-copy-template="short-ask" aria-label="Copy short ask message">Copy template</button>
+                <p class="friend-borrow-copy-status" aria-live="polite" data-copy-feedback></p></div>
               </article>
 
               <article class="template-card" data-template-id="clear-ask-with-repayment-plan" data-tone="clear" data-category="repayment">
                   <h3>Propose payments in parts</h3>
                 <blockquote class="template-card__message" data-template="Hi [name], could you lend me [amount] for [reason]? I could repay [first amount] on [first date] and [remaining amount] on [final date]. Would that work for you?">Hi [name], could you lend me [amount] for [reason]? I could repay [first amount] on [first date] and [remaining amount] on [final date]. Would that work for you?</blockquote>
                 <p class="friend-borrow-template-help">Check that both payments add up to the amount requested, and use dates you can reasonably meet.</p>
-                <button type="button" class="copy-button" data-copy-template="clear-ask-with-repayment-plan" aria-label="Copy clear ask with repayment plan message">Copy template</button>
-                <p class="friend-borrow-copy-status" aria-live="polite" data-copy-feedback></p>
+                <div class="fr-copy-action"><button type="button" class="copy-button" data-copy-template="clear-ask-with-repayment-plan" aria-label="Copy clear ask with repayment plan message">Copy template</button>
+                <p class="friend-borrow-copy-status" aria-live="polite" data-copy-feedback></p></div>
               </article>
 
               <article class="template-card" data-template-id="cannot-promise-exact-date" data-tone="honest" data-category="update">
                   <h3>If you can’t promise a date</h3>
                 <blockquote class="template-card__message" data-template="Hi [name], could you lend me [amount] for [reason]? I can&rsquo;t promise a repayment date yet, but I can update you by [date]. I understand if you&rsquo;d rather not.">Hi [name], could you lend me [amount] for [reason]? I can&rsquo;t promise a repayment date yet, but I can update you by [date]. I understand if you&rsquo;d rather not.</blockquote>
-                <button type="button" class="copy-button" data-copy-template="cannot-promise-exact-date" aria-label="Copy uncertain repayment date message">Copy template</button>
-                <p class="friend-borrow-copy-status" aria-live="polite" data-copy-feedback></p>
+                <div class="fr-copy-action"><button type="button" class="copy-button" data-copy-template="cannot-promise-exact-date" aria-label="Copy uncertain repayment date message">Copy template</button>
+                <p class="friend-borrow-copy-status" aria-live="polite" data-copy-feedback></p></div>
               </article>
 
               <article class="template-card" data-template-id="cover-something-temporarily" data-tone="temporary" data-category="cover">
                   <h3>Ask them to cover an expense</h3>
                 <blockquote class="template-card__message" data-template="Would you be able to cover [expense] for me? It comes to [amount], and I can repay you on [date]. I understand if you can’t.">Would you be able to cover [expense] for me? It comes to [amount], and I can repay you on [date]. I understand if you can’t.</blockquote>
-                <button type="button" class="copy-button" data-copy-template="cover-something-temporarily" aria-label="Copy temporary cover message">Copy template</button>
-                <p class="friend-borrow-copy-status" aria-live="polite" data-copy-feedback></p>
+                <div class="fr-copy-action"><button type="button" class="copy-button" data-copy-template="cover-something-temporarily" aria-label="Copy temporary cover message">Copy template</button>
+                <p class="friend-borrow-copy-status" aria-live="polite" data-copy-feedback></p></div>
               </article>
 
               <article class="template-card" data-template-id="slightly-more-personal" data-tone="open" data-category="personal">
                   <h3>If asking feels uncomfortable</h3>
                 <blockquote class="template-card__message" data-template="I feel awkward asking, but could I borrow [amount] for [reason]? I can repay it on [date]. Please feel free to say no.">I feel awkward asking, but could I borrow [amount] for [reason]? I can repay it on [date]. Please feel free to say no.</blockquote>
-                <button type="button" class="copy-button" data-copy-template="slightly-more-personal" aria-label="Copy more open ask message">Copy template</button>
-                <p class="friend-borrow-copy-status" aria-live="polite" data-copy-feedback></p>
+                <div class="fr-copy-action"><button type="button" class="copy-button" data-copy-template="slightly-more-personal" aria-label="Copy more open ask message">Copy template</button>
+                <p class="friend-borrow-copy-status" aria-live="polite" data-copy-feedback></p></div>
               </article>
 
               <article class="template-card" data-template-id="respectful-reply-if-no" data-tone="respectful" data-category="after-no">
                   <h3>If they say no</h3>
                 <blockquote class="template-card__message" data-template="Thanks for being honest. I understand, and I appreciate you replying.">Thanks for being honest. I understand, and I appreciate you replying.</blockquote>
-                <button type="button" class="copy-button" data-copy-template="respectful-reply-if-no" aria-label="Copy respectful reply if they say no">Copy text</button>
-                <p class="friend-borrow-copy-status" aria-live="polite" data-copy-feedback></p>
+                <div class="fr-copy-action"><button type="button" class="copy-button" data-copy-template="respectful-reply-if-no" aria-label="Copy respectful reply if they say no">Copy text</button>
+                <p class="friend-borrow-copy-status" aria-live="polite" data-copy-feedback></p></div>
               </article>
 
               <article class="template-card" data-template-id="reply-after-yes" data-tone="confirmation" data-category="after-yes">
                   <h3>After you agree</h3>
                 <blockquote class="template-card__message" data-template="Thank you for helping. Just confirming what we agreed: I’m borrowing [amount] for [reason] and will repay it on [date]. I’ll let you know before then if anything changes.">Thank you for helping. Just confirming what we agreed: I’m borrowing [amount] for [reason] and will repay it on [date]. I’ll let you know before then if anything changes.</blockquote>
                 <p class="friend-borrow-template-help">Use only after you’ve agreed on these terms.</p>
-                <button type="button" class="copy-button" data-copy-template="reply-after-yes" data-friend-borrow-post-copy-eligible aria-label="Copy reply after they agree">Copy template</button>
-                <p class="friend-borrow-copy-status" aria-live="polite" data-copy-feedback></p>
+                <div class="fr-copy-action"><button type="button" class="copy-button" data-copy-template="reply-after-yes" data-friend-borrow-post-copy-eligible aria-label="Copy reply after they agree">Copy template</button>
+                <p class="friend-borrow-copy-status" aria-live="polite" data-copy-feedback></p></div>
               </article>
             </div>
             <details class="repayment-proposal-builder" data-proposal-builder data-loan-private hidden>
@@ -434,7 +410,17 @@
             <p>This page is for a new loan or temporary cover. If someone already owes you money, use a repayment request instead: read <a href="/blog/how-to-ask-someone-to-pay-you-back-without-being-rude/">how to ask someone to pay you back without being rude</a> or copy a message from the <a href="/tools/repayment-reminder-text-examples/">repayment reminder text examples</a>.</p>
           </aside>
 
-          <section class="lt-toolsSection" aria-labelledby="before-you-ask-title">
+          <section class="lt-toolsSection" aria-labelledby="before-you-ask-title"><figure class="friend-borrow-hero-visual">
+              <img
+                src="/images/blog/how-to-ask-to-borrow-money-from-a-friend-without-making-it-awkward/friend-borrow-money-calm-conversation-hero.webp"
+                alt="Two friends having a calm conversation about borrowing money."
+                loading="lazy"
+                decoding="async"
+                sizes="(max-width: 736px) 92vw, (max-width: 980px) 32rem, 33rem"
+                width="1672"
+                height="941"
+              />
+            </figure>
             <h2 id="before-you-ask-title">Before you ask</h2>
             <p>Decide how much you need, whether you can suggest a repayment date or only a date to check in, and what kind of help you’re asking for.</p>
             <h3 id="how-to-ask-title">Make the request clear</h3>
@@ -503,8 +489,8 @@ Plan: Repay on July 18
 Update rule: Send update by July 18 if timing changes
 Repayments so far: $0
 Remaining balance: $120</pre>
-                <button type="button" class="copy-button" data-copy-text-target="friend-borrow-example-record" data-friend-borrow-post-copy-eligible aria-label="Copy example borrowed money record">Copy record</button>
-                <p class="friend-borrow-copy-status" aria-live="polite" data-copy-feedback></p>
+                <div class="fr-copy-action"><button type="button" class="copy-button" data-copy-text-target="friend-borrow-example-record" data-friend-borrow-post-copy-eligible aria-label="Copy example borrowed money record">Copy record</button>
+                <p class="friend-borrow-copy-status" aria-live="polite" data-copy-feedback></p></div>
               </article>
             </div>
             <p>If you want a copyable version of this structure, use the <a href="/tools/temporary-financial-support-record-template/">Temporary Financial Support Record Template</a> after your friend agrees.</p>
@@ -522,7 +508,7 @@ Remaining balance: $120</pre>
             </figure>
           </section>
 
-          <!-- money-story:start -->
+          </div></div><!-- money-story:start -->
           <section id="money-story" class="money-story money-story--borrower money-story--open-close" data-money-story="borrower" aria-labelledby="money-story-intro-title">
             <div class="money-story__intro">
               <div class="money-story__eyebrow"><span class="money-story__dot" aria-hidden="true"></span> After they say yes</div>
@@ -633,7 +619,7 @@ Remaining balance: $120</pre>
             </div>
           </section>
           <div id="money-story-end" tabindex="-1"></div>
-          <!-- money-story:end -->
+          <!-- money-story:end --><div class="bound fr-reading fr-reading--after"><div class="copy">
 
           <section class="lt-toolsSection" aria-labelledby="need-more-time-title" data-copy-scope>
             <h2 id="need-more-time-title">If You Need More Time, Say So Early</h2>
@@ -642,8 +628,8 @@ Remaining balance: $120</pre>
             <article class="template-card friend-borrow-update-card" data-template-id="need-more-time-update" data-tone="update" data-category="repayment">
               <h3>Suggested update script</h3>
               <blockquote class="template-card__message" data-template="I wanted to update you before [agreed date]. I can repay [amount] on [date], but I can’t confirm when I can pay the rest yet. I’ll update you again on [check-in date]. Thank you for your patience.">I wanted to update you before [agreed date]. I can repay [amount] on [date], but I can’t confirm when I can pay the rest yet. I’ll update you again on [check-in date]. Thank you for your patience.</blockquote>
-              <button type="button" class="copy-button" data-copy-template="need-more-time-update" data-friend-borrow-post-copy-eligible aria-label="Copy repayment update when you need more time">Copy template</button>
-                <p class="friend-borrow-copy-status" aria-live="polite" data-copy-feedback></p>
+              <div class="fr-copy-action"><button type="button" class="copy-button" data-copy-template="need-more-time-update" data-friend-borrow-post-copy-eligible aria-label="Copy repayment update when you need more time">Copy template</button>
+                <p class="friend-borrow-copy-status" aria-live="polite" data-copy-feedback></p></div>
             </article>
             <p>If repayment timing changes later, use the <a href="/blog/how-to-send-a-repayment-update-when-you-need-more-time/">repayment update guide</a> for calm wording before your friend has to ask.</p>
             <p class="lt-paragraphGap">Say what you can commit to now, and name the next date you will be in touch. A check-in date is an update, not a promise that the rest will be repaid then.</p>
@@ -738,7 +724,7 @@ Remaining balance: $120</pre>
             <li><a href="../" class="button">Back to blog</a></li>
             <li><a href="/tools/temporary-financial-support-record-template/" class="button">Create a support record</a></li>
           </ul>
-        </article>
+        </div></div></article>
       </div>
 
       <div id="copyright">
@@ -766,15 +752,10 @@ Remaining balance: $120</pre>
     <script src="/scripts/friend-borrow-post-copy.js?v=borrow20261212-1"></script>
     <script type="module" src="/scripts/analytics.js?v=editorial20261130-3"></script>
     <script type="module" src="/scripts/repayment-proposal-sender.mjs?v=20261121"></script>
-    <script src="/assets/js/jquery.min.js"></script>
-    <script src="/assets/js/jquery.scrollex.min.js"></script>
-    <script src="/assets/js/jquery.scrolly.min.js"></script>
-    <script src="/assets/js/browser.min.js"></script>
-    <script src="/assets/js/breakpoints.min.js"></script>
-    <script src="/assets/js/util.js"></script>
-    <script src="/assets/js/main.js?v=kohome20261106"></script>
     <script src="/scripts/app-language-support.js?v=kohome20261106"></script>
     <script type="module" src="/scripts/iphone-handoff.mjs?v=iphone-handoff-phase-d-20260914-1"></script>
     <script type="module" src="/assets/js/money-story.mjs?v=20260926-10"></script>
+    <script src="/scripts/reader.js"></script>
+    <script src="/scripts/reader-article-feedback.js"></script>
   </body>
 </html>

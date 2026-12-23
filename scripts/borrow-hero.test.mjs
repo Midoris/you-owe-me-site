@@ -1,3 +1,4 @@
+import {normalizeReviewedFriendRequestReaderSource,friendRequestReaderReview,friendRequestReaderFragments,assertFriendRequestReaderPins,assertFriendRequestReaderSemantics} from '../tests/helpers/reviewed-friend-request-reader.mjs';
 import {normalizeReviewedFrenchBorrowSmsSource} from '../tests/helpers/reviewed-language-copy.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -13,20 +14,20 @@ import {contentRegistry} from '../content/content-registry.mjs';
 const read=file=>readFileSync(new URL('../'+file,import.meta.url),'utf8');
 const base='25378c85394e74c56bee9dcd5490c2b9045e2ff7';
 const old=file=>execFileSync('git',['show',base+':'+file],{encoding:'utf8'});
-const file='blog/how-to-ask-to-borrow-money-from-a-friend-without-making-it-awkward/index.html',raw=read(file),doc=parseStaticPage(raw),parent=parseStaticPage(old(file)),attrs=n=>Object.fromEntries([...n.attributes]);
+const file='blog/how-to-ask-to-borrow-money-from-a-friend-without-making-it-awkward/index.html',activeRaw=read(file),raw=normalizeReviewedFriendRequestReaderSource(activeRaw,file),doc=parseStaticPage(raw),parent=parseStaticPage(old(file)),attrs=n=>Object.fromEntries([...n.attributes]);
 const engine=read('scripts/friend-borrow-money-answer.js'),continuation=read('scripts/friend-borrow-post-copy.js');
 const admissions=JSON.parse(read('tests/fixtures/borrow-hero-reviewed-admissions.json'));
 const example='Hey Maya, could I borrow $60 to cover groceries until payday? I can pay you back Friday. Totally okay if you can’t.';
 const variant='If you borrow $120 and pay back $30, record both in You Owe Me to see the $90 left and when you made the payment.';
 const selector=id=>id==='record'?'[data-copy-text-target="friend-borrow-example-record"]':`[data-copy-template="${id}"]`;
 const flush=async()=>{for(let i=0;i<20;i++)await Promise.resolve();};
-function fixture(options={},setup){const env=pageRuntime(raw,options);if(setup)setup(env);env.run(engine);env.run(continuation);return env;}
+function fixture(options={},setup){const env=pageRuntime(activeRaw,options);if(setup)setup(env);env.run(engine);env.run(continuation);return env;}
 const state=env=>{const p=env.query('[data-friend-borrow-post-copy]');return[p.parentNode,p.querySelector('h3').textContent,p.querySelector('.friend-borrow-post-copy__message').textContent,env.document.activeElement,env.events.length,env.selections.length,env.scrolls.length];};
 
 test('borrow hero inverses are exact, unique, parent-safe, idempotent, path-bound and mutation-sensitive',()=>{
  assert.deepEqual(Object.keys(admissions).sort(),[file,'scripts/friend-borrow-money-answer.js','scripts/friend-borrow-post-copy.js','styles/how-to-ask-to-borrow-money-from-a-friend-without-making-it-awkward.css','content/content-registry.mjs','sitemap.xml'].sort());
  for(const[file,pairs]of Object.entries(admissions)){
-  const current=normalizeReviewedRoommateExampleSource(read(file),file),parent=old(file);let restored=current;
+  const current=normalizeReviewedRoommateExampleSource(normalizeReviewedFriendRequestReaderSource(read(file),file),file),parent=old(file);let restored=current;
   for(const[now,before]of pairs){assert.ok(now.length>0);assert.notEqual(now,current);assert.equal(restored.split(now).length,2,file);restored=restored.replace(now,()=>before);}
   assert.equal(restored,parent,file);assert.equal(normalizeReviewedBorrowHeroSource(current,file),parent,file);assert.equal(normalizeReviewedBorrowHeroSource(parent,file),parent,file+': parent');assert.equal(normalizeReviewedBorrowHeroSource(normalizeReviewedBorrowHeroSource(current,file),file),parent,file+': idempotence');assert.equal(normalizeReviewedBorrowHeroSource(Buffer.from(current),file).toString(),parent,file+': Buffer');assert.equal(normalizeReviewedBorrowHeroSource(current,'unknown/'+file),current,file+': path');assert.equal(normalizeReviewedSeoSource(current,file),normalizeReviewedSeoSource(parent,file),file+': chain');
   for(const[now]of pairs){for(const position of[0,Math.floor(now.length/2),now.length]){const changed=current.replace(now,()=>now.slice(0,position)+'\nUNREVIEWED CHANGE\n'+now.slice(position));assert.notEqual(normalizeReviewedBorrowHeroSource(changed,file),parent,file);assert.notEqual(normalizeReviewedSeoSource(changed,file),normalizeReviewedSeoSource(parent,file),file);}assert.notEqual(normalizeReviewedBorrowHeroSource(current+now,file),parent,file+': duplicate');}
@@ -85,4 +86,20 @@ test('final discovery, conditional record variant and official badges are scoped
 test('active English root owns appended contrast, selection and badge-fit CSS; the isolated copy engine has one English consumer',()=>{
  const f='styles/how-to-ask-to-borrow-money-from-a-friend-without-making-it-awkward.css',css=read(f),before=old(f);assert.ok(css.startsWith(before));const added=css.slice(before.length).replace(/\/\*[\s\S]*?\*\//g,'');assert.equal(doc.querySelector('html').getAttribute('lang'),'en');assert.ok(doc.querySelector('body').className.includes('friend-borrow-money-page'));for(const rule of added.matchAll(/([^{}]+)\{([^{}]*)\}/g))assert.ok(rule[1].trim().startsWith('html[lang="en"] body.friend-borrow-money-page'),rule[1]);assert.match(added,/user-select: text/);assert.match(added,/min-height: 44px/);assert.match(added,/background: #afe780/);assert.match(added,/color: #18212b !important/);assert.match(added,/outline: 3px solid #355428/);assert.match(added,/\.lt-appStoreBtn\s*\{\s*width: min\(200px, 100%\);\s*height: auto/);assert.match(raw,/<noscript><style>\.friend-borrow-money-page \.copy-button \{ display: none !important; \}/);
  const consumers=[];const walk=dir=>{for(const e of readdirSync(new URL('../'+dir,import.meta.url),{withFileTypes:true})){if(e.name==='.git')continue;const f=dir+e.name;if(e.isDirectory())walk(f+'/');else if(f.endsWith('.html')&&read(f).includes('scripts/friend-borrow-money-answer.js'))consumers.push(f);}};walk('');assert.deepEqual(consumers,[file]);
+});
+
+// The historical guards above keep their complete authored expectations; these
+// independent guards inspect the real reader DOM, without an inverse or pin.
+const readerOriginal=execFileSync('git',['show','9f9ffa29:'+file],{encoding:'utf8'}),readerCss=read(friendRequestReaderReview.cssFile);
+test('052 reader pins and literal route-only inverse accept exactly the reviewed bytes',()=>{
+ assertFriendRequestReaderPins(activeRaw,readerOriginal,readerCss,Object.fromEntries(Object.keys(friendRequestReaderReview.controllers).map(f=>[f,read(f)])));
+ assert.equal(normalizeReviewedFriendRequestReaderSource(readerOriginal,file),readerOriginal);assert.equal(normalizeReviewedFriendRequestReaderSource(normalizeReviewedFriendRequestReaderSource(activeRaw,file),file),readerOriginal);assert.equal(normalizeReviewedFriendRequestReaderSource(Buffer.from(activeRaw),file).toString(),readerOriginal);assert.ok(Buffer.isBuffer(normalizeReviewedFriendRequestReaderSource(Buffer.from(activeRaw),file)));assert.equal(normalizeReviewedFriendRequestReaderSource(activeRaw,'other/'+file),activeRaw);
+ for(const[now]of friendRequestReaderFragments){assert.notEqual(now,activeRaw);assert.equal(activeRaw.split(now).length,2);for(const position of[0,Math.floor(now.length/2),now.length]){const changed=activeRaw.replace(now,()=>now.slice(0,position)+'UNREVIEWED'+now.slice(position));assert.equal(normalizeReviewedFriendRequestReaderSource(changed,file),changed)}assert.equal(normalizeReviewedFriendRequestReaderSource(activeRaw+now,file),activeRaw+now)}
+});
+test('052 active reader independently retains all words, nine messages, record, native controls, story, SEO and actions',()=>{
+ assertFriendRequestReaderSemantics(activeRaw,readerOriginal,readerCss);assert.equal(renderLocaleHtml(activeRaw,'/blog/how-to-ask-to-borrow-money-from-a-friend-without-making-it-awkward/','en'),activeRaw,'real raw locale idempotence');
+});
+test('052 active semantics reject altered messages, metadata, actions, hooks, story, QR, duplicate IDs and styling',()=>{
+ const changes=[['Hey Maya, could I borrow $60','Hey Maya, could I borrow $61'],['data-copy-template="short-ask"','data-copy-template="wrong"'],['id="proposal-amount"','id="proposal-count"'],['data-friend-borrow-post-copy-eligible','data-reader-extra'],['/images/shared/iphone-handoff/repayment-plan.png','/images/shared/iphone-handoff/split.png'],['name="robots" content="index, follow"','name="robots" content="noindex"'],['data-cta-location="navigation"','data-cta-location="wrong"'],['Copy message &amp; link','Copy wrong link'],['"dateModified": "2026-12-12"','"dateModified": "2026-12-13"'],['data-money-story="borrower"','data-money-story="wrong"'],['data-template-id="short-ask"','data-template-id="wrong"'],['aria-live="polite"','aria-live="off"']];
+ for(const[now,was]of changes){assert.ok(activeRaw.includes(now),now);assert.throws(()=>assertFriendRequestReaderSemantics(activeRaw.replace(now,was),readerOriginal,readerCss),now)}assert.throws(()=>assertFriendRequestReaderSemantics(activeRaw,readerOriginal,readerCss.replace('color:#fff!important','color:#103e32!important')));
 });

@@ -1,3 +1,4 @@
+import {normalizeReviewedFriendRequestReaderSource} from '../tests/helpers/reviewed-friend-request-reader.mjs';
 import { normalizeReviewedArabicRoommateCopy, normalizeReviewedGermanRoommateCopy, normalizeReviewedSpanishRoommateCopy, normalizeReviewedArabicBorrowCopy } from "../tests/helpers/reviewed-language-copy.mjs";
 import assert from 'node:assert/strict';
 import test from 'node:test';
@@ -104,5 +105,5 @@ test('previous borrowing guides and Arabic repayment guide preserve accepted aut
   .replace(/\s*<!-- locale-switch:start -->[\s\S]*?<!-- locale-switch:end -->/g,'')
   .replace(/((?:src|href)="[^"?]*scripts\/analytics\.js)(?:\?[^" ]*)?/g,'$1?v=approved-cache');
  for(const file of ['de/blog/freunde-um-geld-bitten/index.html','es/blog/como-pedir-dinero-prestado-a-un-amigo/index.html','blog/how-to-ask-to-borrow-money-from-a-friend-without-making-it-awkward/index.html','ar/blog/how-to-remind-someone-they-owe-you-money-politely/index.html'])
-  assert.equal(normalize(read(file)),normalize(execFileSync('git',['show',`dc93b99:${file}`],{encoding:'utf8'})),file);
+  assert.equal(normalize(normalizeReviewedFriendRequestReaderSource(read(file),file)),normalize(execFileSync('git',['show',`dc93b99:${file}`],{encoding:'utf8'})),file);
 });
