@@ -1,0 +1,141 @@
+/* Approved white/mint reader exception: original loan history and future plan
+   remain separate. System navigation and article styling are reused unchanged. */
+.loan-ledger-page .plg-guide{width:100%;margin:0;padding:0}
+.loan-ledger-page .plg-breadcrumb{margin:0 var(--side) 28px;padding-top:28px;font-size:13px}
+.loan-ledger-page .plg-breadcrumb [aria-current=page]{display:none}
+.loan-ledger-page .plg-hero{display:grid;grid-template-columns:1.05fr 1fr;gap:6%;align-items:center;padding:26px var(--side) 64px;background:radial-gradient(ellipse at 80% 95%,#d2f3e4,transparent 60%),linear-gradient(#fff,#f4fcf8);border-radius:0 0 54px 54px}
+.loan-ledger-page .plg-hero h1{font-size:clamp(42px,3.8vw,57px);line-height:1.09;letter-spacing:-.052em;margin:0}
+.loan-ledger-page .plg-hero h1 em{display:inline}
+.loan-ledger-page .plg-eyebrow{font-size:12px;font-weight:750;letter-spacing:.065em;text-transform:uppercase;color:var(--green);margin:0 0 19px}
+.loan-ledger-page .plg-hero__answer{font-size:20px;line-height:1.6;color:var(--sub);margin:25px 0}
+.loan-ledger-page .plg-actions{display:flex;flex-wrap:wrap;gap:14px 22px;align-items:center}
+.loan-ledger-page .plg-button{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:12px 21px;border-radius:99px;font-size:15px;font-weight:730;line-height:1.4;text-align:center;text-decoration:none;scroll-margin-block:18px}
+.loan-ledger-page .plg-button--primary{background:var(--hot);color:#fff}
+.loan-ledger-page .plg-button--primary:hover{background:#1b5945}
+.loan-ledger-page .plg-button--secondary{background:#e5f5ec;color:var(--hot)}
+.loan-ledger-page .plg-button--secondary:hover{background:#d4eddf}
+.loan-ledger-page .plg-feedback-space{display:grid;font-size:13px;font-weight:600;line-height:1.5;color:var(--green);margin:12px 0 0;overflow-wrap:anywhere}
+.loan-ledger-page .plg-feedback-space:before{grid-area:1/1;visibility:hidden;content:"Couldn’t copy automatically. Select and copy the template below."}
+.loan-ledger-page .plg-feedback-space[data-feedback-kind=migration]:before{content:"Couldn’t copy automatically. Select and copy the note above."}
+.loan-ledger-page .plg-copy-status{grid-area:1/1;font:inherit;color:inherit;margin:0;scroll-margin-block:18px}
+.loan-ledger-page .plg-hero-visual{margin:0;background:#ffffffd9;padding:27px;border:1px solid #d9e9df;border-radius:28px;box-shadow:0 22px 48px #123e320d}
+.loan-ledger-page .plg-hero-visual figcaption{font:730 19px/1.35 Man,system-ui,sans-serif;letter-spacing:-.025em;margin-bottom:25px}
+.loan-ledger-page .plg-layer-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:22px}
+.loan-ledger-page .plg-layer-card{padding:0;margin:0}
+.loan-ledger-page .plg-layer-card h2{font-size:17px;line-height:1.35;margin:0 0 20px;letter-spacing:-.025em}
+.loan-ledger-page .plg-layer-card--actual h2{color:var(--green)}
+.loan-ledger-page .plg-layer-card--plan{border-left:1px dashed #a9bdaf;padding-left:19px}
+.loan-ledger-page .plg-layer-card ul{list-style:none;padding:0;margin:0}
+.loan-ledger-page .plg-layer-card li{position:relative;font-size:13px;line-height:1.45;margin:0;padding:0 0 20px 16px;color:var(--sub)}
+.loan-ledger-page .plg-layer-card li span{display:block;color:var(--ink);font-size:15px;font-weight:580;margin-top:4px}
+.loan-ledger-page .plg-layer-card--actual li{border-left:1px solid #a9caba}
+.loan-ledger-page .plg-layer-card--actual li:before{content:"";position:absolute;left:-4px;top:5px;width:7px;height:7px;background:#679a82;border-radius:50%;box-shadow:0 0 0 4px #f5fbf7}
+.loan-ledger-page .plg-layer-card--plan li{padding-left:0}
+.loan-ledger-page .plg-layer-card p{font-size:13px;line-height:1.5;padding-top:17px;border-top:1px solid var(--line)}
+.loan-ledger-page .loan-ledger-current{position:relative;display:inline-block;color:var(--green);font:740 27px/1.4 Man,system-ui,sans-serif;white-space:nowrap}
+.loan-ledger-page .loan-ledger-current:after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:#8bc9a9;transform-origin:left;border-radius:4px}
+body.reader-ready.loan-ledger-page .loan-ledger-current:after{animation:loan-ledger-mark .7s ease-out both}
+body.reader-ready.loan-ledger-page .loan-ledger-current.motion-paused:after{animation-play-state:paused}
+@keyframes loan-ledger-mark{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.loan-ledger-page .plg-visual-rule{margin-top:22px;font-size:14px;line-height:1.6;color:var(--hot)}
+.loan-ledger-page .plg-visual-note{margin-top:12px;font-size:12px;color:var(--sub)}
+.loan-ledger-page .copy .plg-hero__irregular-payment{font-size:21px;line-height:1.55;color:var(--ink)}
+.loan-ledger-page .copy :is(.plg-supporting-line,.plg-qualifier){margin-top:23px}
+.loan-ledger-page .copy .plg-section{margin-top:65px;scroll-margin-block-start:32px}
+.loan-ledger-page .copy .plg-section>h2{margin-top:0}
+.loan-ledger-page .copy h3{font-size:25px;line-height:1.25;letter-spacing:-.035em;margin:30px 0 13px}
+.loan-ledger-page .copy p+p{margin-top:22px}
+.loan-ledger-page .plg-callout{margin:27px 0;padding:22px 25px;border-left:3px solid #84bb9f;border-radius:0 20px 20px 0;background:#edf8f2;font-weight:580;color:var(--hot)}
+.loan-ledger-page .plg-closing-line{margin-top:25px;color:var(--hot);font-weight:650}
+.loan-ledger-page .plg-record-grid{display:grid;gap:25px;margin:30px 0}
+.loan-ledger-page .plg-record-card{padding:27px;border:1px solid var(--line);border-radius:25px}
+.loan-ledger-page .plg-record-card>h3{margin-top:0}
+.loan-ledger-page .plg-record-card--plan{background:#f2f8f5}
+.loan-ledger-page .plg-record-card--actual{background:#fcfefd}
+.loan-ledger-page .plg-field-list{list-style:none;padding:0!important;margin:20px 0!important}
+.loan-ledger-page .plg-field-list li{border-bottom:1px solid var(--line);padding:11px 0;margin:0!important;font-size:16px}
+.loan-ledger-page .plg-template-card{padding:27px;border:1px solid #cddfd3;background:#f3faf6;border-radius:26px;margin:30px 0}
+.loan-ledger-page .plg-template-card__head{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:19px}
+.loan-ledger-page .plg-template-card__head h3{margin:0}
+.loan-ledger-page #personal-loan-template{font:470 15px/1.8 DM,system-ui,sans-serif;white-space:pre-wrap;overflow-wrap:anywhere;margin:25px 0 0;padding:25px 0 0;border-top:1px solid var(--line);color:var(--hot)}
+.loan-ledger-page #migration-note{margin:0 0 27px;font-size:19px;line-height:1.65}
+.loan-ledger-page .plg-tool-bridge{padding:25px 0;border-block:1px solid var(--line);margin:30px 0}
+.loan-ledger-page .plg-tool-bridge .plg-button{margin-top:20px}
+.loan-ledger-page .plg-checklist{list-style:none;padding:0!important;counter-reset:facts}
+.loan-ledger-page .plg-checklist li{position:relative;padding:26px 0 26px 44px;border-top:1px solid var(--line);margin:0!important;counter-increment:facts}
+.loan-ledger-page .plg-checklist li:before{content:counter(facts,decimal-leading-zero);position:absolute;left:0;top:27px;font-size:14px;color:var(--green);font-weight:700}
+.loan-ledger-page .plg-checklist h3{margin-top:0}
+.loan-ledger-page .plg-plan-framework{margin:30px 0}
+.loan-ledger-page .plg-plan-framework__flow{display:flex;flex-wrap:wrap;gap:10px;font-weight:650;color:var(--green);font-size:16px}
+.loan-ledger-page .plg-plan-framework__steps{list-style:none;padding:0!important}
+.loan-ledger-page .plg-plan-framework__steps li{border-bottom:1px solid var(--line);padding:25px 0;margin:0!important}
+.loan-ledger-page .plg-plan-framework__steps h3{margin-top:8px}
+.loan-ledger-page .plg-plan-framework__number{font-size:14px;color:var(--green);font-weight:750}
+.loan-ledger-page .plg-plan-framework__question{font-size:17px}
+.loan-ledger-page .plg-plan-example-list li{padding:16px 0}
+.loan-ledger-page :is(.plg-bns__grid,.plg-sharing-grid,.plg-boundary-grid,.plg-related-grid,.plg-feature-grid)>article{padding:26px 0;border-top:1px solid var(--line)}
+.loan-ledger-page :is(.plg-bns__grid,.plg-sharing-grid,.plg-boundary-grid,.plg-related-grid,.plg-feature-grid)>article>h3{margin-top:0}
+.loan-ledger-page .plg-related-grid a{display:inline-flex;align-items:center;min-height:44px;margin-top:15px}
+.loan-ledger-page .plg-product-shot{margin:35px 0;padding:25px;background:radial-gradient(ellipse,#d6f1e2,transparent 75%);border-radius:28px}
+.loan-ledger-page .plg-product-shot img{width:265px;max-width:100%;margin:auto;border-radius:25px;box-shadow:0 20px 38px #123e3212}
+.loan-ledger-page .plg-app-store{padding:25px;background:#f1faf5;border:1px solid var(--line);border-radius:25px;margin-top:30px}
+.loan-ledger-page .plg-app-store h3{margin-top:0}
+.loan-ledger-page .lt-appStoreBtn{display:inline-block;margin-top:25px}
+.loan-ledger-page .lt-appStoreBtn img{width:154px;height:auto}
+.loan-ledger-page .plg-page-meta{margin-top:55px;border-top:1px solid var(--line);padding-top:25px;font-size:14px;color:var(--sub)}
+.loan-ledger-page .plg-table-wrap{container-type:inline-size;max-width:100%;margin:30px 0}
+body.reader-page.article.loan-ledger-page .copy table.plg-table{width:100%;min-width:0;table-layout:fixed;border-collapse:collapse;font-size:14px;line-height:1.6;margin:0}
+body.reader-page.article.loan-ledger-page .copy table.plg-table :is(th,td){padding:15px 10px;border-bottom:1px solid var(--line);overflow-wrap:anywhere;vertical-align:top}
+.loan-ledger-page .copy .plg-table caption{font-size:16px;font-weight:700;line-height:1.5;color:var(--hot);padding:0 0 21px}
+.loan-ledger-page .copy .plg-table thead th{background:#f0faf4;font-size:13px}
+@container(max-width:34em){
+ body.reader-page.article.loan-ledger-page .copy table.plg-table,body.reader-page.article.loan-ledger-page .copy table.plg-table :is(caption,tbody){display:block;width:100%}
+ body.reader-page.article.loan-ledger-page .copy table.plg-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ body.reader-page.article.loan-ledger-page .copy table.plg-table thead tr{display:flex;width:max-content;max-width:none}
+ body.reader-page.article.loan-ledger-page .copy table.plg-table thead th{flex:none;width:auto;max-width:none;white-space:nowrap}
+ body.reader-page.article.loan-ledger-page .copy table.plg-table tbody tr{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,11em),1fr));padding:15px 19px;margin-top:18px;border:1px solid var(--line);border-radius:22px;background:#fff}
+ body.reader-page.article.loan-ledger-page .copy table.plg-table tbody :is(td,th){display:block;width:100%;padding:16px 0;border-bottom:1px solid var(--line);font-size:16px;line-height:1.65}
+ body.reader-page.article.loan-ledger-page .copy table.plg-table tbody :is(td,th):before{content:attr(data-label);display:block;color:var(--green);font-size:12px;font-weight:700;margin-bottom:7px;line-height:1.4}
+}
+@media(max-width:960px){.loan-ledger-page .plg-hero{grid-template-columns:1fr;gap:38px}.loan-ledger-page .plg-hero h1{max-width:20ch}.loan-ledger-page .plg-hero-visual{max-width:650px}.loan-ledger-page .reading{max-width:760px}.loan-ledger-page .plg-hero__answer{max-width:52ch}}
+@media(max-width:700px){.loan-ledger-page .plg-breadcrumb{padding-top:12px;margin-bottom:27px}.loan-ledger-page .plg-hero{padding-top:0;padding-bottom:36px;border-radius:0 0 32px 32px;gap:30px}.loan-ledger-page .plg-hero h1{font-size:clamp(34px,9.4vw,48px);line-height:1.1;max-width:100%}.loan-ledger-page .plg-eyebrow{font-size:11px;margin-bottom:17px}.loan-ledger-page .plg-hero__answer{font-size:18px;line-height:1.6;margin:23px 0}.loan-ledger-page .plg-actions{gap:10px}.loan-ledger-page .plg-actions .plg-button{width:100%}.loan-ledger-page .plg-hero-visual{padding:22px}.loan-ledger-page .plg-layer-grid{gap:15px}.loan-ledger-page .plg-layer-card--plan{padding-left:14px}.loan-ledger-page .plg-layer-card li span{font-size:14px}.loan-ledger-page .plg-layer-card li{font-size:12px;padding-bottom:19px}.loan-ledger-page .plg-hero-visual figcaption{font-size:19px}.loan-ledger-page .plg-hero-visual h2{font-size:15px}.loan-ledger-page .copy .plg-section{margin-top:45px}.loan-ledger-page .copy .plg-hero__irregular-payment{font-size:20px}.loan-ledger-page .copy h3{font-size:23px}.loan-ledger-page :is(.plg-template-card,.plg-record-card){padding:23px}.loan-ledger-page .plg-template-card__head .plg-button{width:100%}.loan-ledger-page #personal-loan-template{font-size:15px}.loan-ledger-page .plg-table-wrap{margin-block:26px}}
+@media(prefers-reduced-motion:reduce){.loan-ledger-page .loan-ledger-current:after{animation:none!important;transform:none}}
+@media(scripting:none){.loan-ledger-page [data-copy-target],.loan-ledger-page .plg-feedback-space{display:none}}
+@media print{@page{margin:15mm}.loan-ledger-page .reading{display:block}.loan-ledger-page .outline,.loan-ledger-page [data-copy-target],.loan-ledger-page .plg-feedback-space{display:none}.loan-ledger-page .loan-ledger-current:after{animation:none!important}.loan-ledger-page .plg-hero{display:block;background:none}}
+.loan-ledger-page .plg-current-divider{display:none}
+.loan-ledger-page .plg-layer-card li span.plg-event-amount{display:inline;white-space:nowrap;font:inherit;color:inherit;margin:0}
+.loan-ledger-page .plg-copy-unit{display:flex;flex-direction:column;align-items:flex-start;max-width:100%}
+.loan-ledger-page .plg-actions{align-items:flex-start}
+.loan-ledger-page .plg-actions>.plg-button{align-self:flex-start}
+.loan-ledger-page .plg-copy-unit .plg-feedback-space{width:100%;max-width:24em}
+.loan-ledger-page .plg-template-card--migration>h3{margin-top:0}
+@media(max-width:700px){.loan-ledger-page .plg-actions .plg-copy-unit,.loan-ledger-page .plg-template-card__head .plg-copy-unit{width:100%}.loan-ledger-page .plg-copy-unit>.plg-button{width:100%}.loan-ledger-page .plg-actions{gap:7px}.loan-ledger-page .plg-actions .plg-feedback-space{max-width:none}}
+/* The original label measures the action row even while its text says Copied. */
+.loan-ledger-page .plg-copy-unit{display:grid;grid-template-columns:minmax(0,1fr);width:min(100%,320px);font:730 15px/1.4 DM,system-ui,sans-serif}
+.loan-ledger-page .plg-copy-unit:before{content:"Copy the personal loan record";visibility:hidden;grid-area:1/1;padding:12px 21px;min-height:46px;display:flex;align-items:center;justify-content:center;text-align:center}
+.loan-ledger-page .plg-template-card--migration .plg-copy-unit:before{content:"Copy the migration note"}
+.loan-ledger-page .plg-copy-unit>.plg-button{grid-area:1/1;font:inherit;align-self:stretch}
+.loan-ledger-page .plg-copy-unit>.plg-feedback-space{grid-column:1;grid-row:2;max-width:none}
+
+body.reader-page.loan-ledger-page #main .loan-import-offer{background:#edf9f2;border:1px solid #cfe5d8;border-radius:27px;padding:27px;color:var(--ink)}
+body.reader-page.loan-ledger-page #main .loan-import-offer h2{font-size:32px;line-height:1.2;margin-top:0}
+body.reader-page.loan-ledger-page #main .loan-import-offer p{font-family:DM,system-ui,sans-serif;color:var(--sub)}
+body.reader-page.loan-ledger-page #main .loan-import-offer .loan-import-offer__eyebrow{color:var(--green);font-size:12px;letter-spacing:.06em}
+body.reader-page.loan-ledger-page #main .loan-import-offer .loan-import-offer__button{background:var(--hot);color:#fff;border-radius:99px;min-height:48px;border:0;color:#fff!important;font:700 15px/1.4 DM,system-ui,sans-serif;padding:12px 21px}
+body.reader-page.loan-ledger-page #main .loan-import-offer .loan-import-offer__guide{color:var(--green);min-height:44px}
+
+/* The embedded importer has a reading-column budget, unlike full-width tools. */
+body.reader-page.loan-ledger-page #import-loan-history.loan-import .loan-import-source-choices{container-type:inline-size;grid-template-columns:minmax(0,1fr)}
+body.reader-page.loan-ledger-page #import-loan-history.loan-import .loan-import-source-choices button{min-height:94px;padding:20px;gap:18px}
+body.reader-page.loan-ledger-page #main .loan-import-offer__button:hover{background:#1b5945}
+body.reader-page.loan-ledger-page #main .loan-import-offer__button:focus-visible{outline:3px solid var(--green);outline-offset:4px}
+@container(max-width:18em){body.reader-page.loan-ledger-page #import-loan-history.loan-import .loan-import-source-choices button{display:grid;grid-template-columns:1fr auto;grid-template-areas:"icon arrow" "label label";align-items:center;padding:16px}}
+
+@container(max-width:18em){
+ body.reader-page.loan-ledger-page #import-loan-history.loan-import .loan-import-source-choices button>span:first-child{grid-area:icon;justify-self:start}
+ body.reader-page.loan-ledger-page #import-loan-history.loan-import .loan-import-source-choices button>span:nth-child(2){grid-area:label}
+ body.reader-page.loan-ledger-page #import-loan-history.loan-import .loan-import-source-choices button>span:last-child{grid-area:arrow;place-self:center end}
+}
+
+.loan-ledger-page:not(.plg-copy-ready) [data-copy-target]{visibility:hidden}
+.loan-ledger-page .plg-copy-unit:before{box-sizing:border-box}
