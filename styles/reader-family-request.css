@@ -1,0 +1,112 @@
+/* This article follows the approved white/mint reader prototype, Manrope/DM Sans
+   and forest controls: the opt-in exception in docs/page-design-contract.md. */
+.family-ask-page .family-request-banner{padding:28px 0 64px}
+.family-ask-page .lt-breadcrumb{font-size:13px;gap:8px;margin-bottom:38px}
+.family-ask-page .temporary-help-hero{display:grid;grid-template-columns:1.06fr 1fr;column-gap:7%;align-items:start}
+.family-ask-page .lt-toolsHeroCopy{display:contents}
+.family-ask-page .temporary-help-hero .lt-eyebrow{grid-column:1;grid-row:1;color:var(--green);font-size:13px;font-weight:750;letter-spacing:.07em;text-transform:uppercase;margin:0 0 17px}
+.family-ask-page .temporary-help-hero header{grid-column:1;grid-row:2}
+.family-ask-page h1{font-size:clamp(43px,4.35vw,63px);line-height:1.08;letter-spacing:-.055em}
+.family-ask-page .temporary-help-hero .lt-heroBody{grid-column:1;grid-row:3;font-size:21px;line-height:1.5;margin-top:25px;max-width:32em}
+.family-ask-page .temporary-help-hero .lt-ctaRow{grid-column:1;grid-row:4;display:flex;flex-wrap:wrap;align-items:center;gap:15px 22px;margin:25px 0 20px}
+.family-ask-page .lt-primaryCta,.family-ask-page .family-request-scene .copy-button{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:10px 22px;border:1px solid var(--hot);border-radius:99px;background:var(--hot);color:#fff;font-size:15px;font-weight:730;text-decoration:none}
+.family-ask-page .lt-primaryCta:hover,.family-ask-page .copy-button:hover{background:#1b5945;color:#fff}
+.family-ask-page .temporary-help-note{grid-column:1;grid-row:5;border-left:2px solid #98c9b4;padding-left:16px;font-size:14px;line-height:1.55;color:var(--sub);max-width:38em}
+.family-ask-page .family-ask-friend-link{grid-column:1;grid-row:6;font-size:15px;margin:18px 0 0}
+.family-ask-page .family-request-scene{position:relative;grid-column:2;grid-row:1/7;align-self:center;padding-top:65px}
+.family-ask-page .family-request-scene:before{content:"";position:absolute;width:120px;aspect-ratio:1;right:8px;top:-2px;background:url(/assets/home/objects/shopping_bags.webp) center/contain no-repeat;filter:drop-shadow(0 12px 12px #103e3212);transform:rotate(6deg);pointer-events:none}
+.family-ask-page .family-ask-hero-example{margin:0;padding:31px 32px 22px;background:#fff;border:1px solid #d5e8dd;border-radius:29px 29px 29px 7px;box-shadow:0 20px 48px #10433312}
+.family-ask-page .family-ask-hero-example h2{font-size:15px;letter-spacing:-.015em;line-height:1.4;margin:0 72px 23px 0;color:var(--green);font-weight:750}
+.family-ask-page .family-ask-hero-example blockquote{margin:0;padding:0;font-size:clamp(21px,1.8vw,27px);line-height:1.48;letter-spacing:-.03em;font-weight:545;color:var(--hot);border:0}
+.family-ask-page .family-request-amount{position:relative;isolation:isolate;white-space:nowrap;font-weight:735}
+.family-ask-page .family-request-amount:before{content:"";position:absolute;inset:5% -3px 0;background:#cdf0dd;border-radius:5px;z-index:-1;transform-origin:left;animation:family-request-mark .85s .12s ease-out both}
+.family-ask-page .motion-paused .family-request-amount:before{animation-play-state:paused}
+@keyframes family-request-mark{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.family-ask-page .family-ask-example-hint{font-size:14px;color:var(--sub);line-height:1.5;margin-top:22px}
+.family-ask-page .family-ask-example-actions{margin-top:17px}
+.family-ask-page .family-ask-example-actions{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:16px}
+.family-ask-page .family-ask-example-actions .family-help-copy-feedback{margin:0!important;min-height:46px;display:flex;align-items:center}
+.family-ask-page .family-help-copy-feedback{font-size:14px!important;line-height:1.45!important;font-weight:650;color:var(--green);min-height:42px;margin:10px 0 0!important;overflow-wrap:anywhere;scroll-margin-block:18px}
+.family-ask-page .family-ask-quick-links{display:flex;flex-wrap:wrap;gap:4px 24px;margin:14px 5px 0;font-size:14px;line-height:1.5}
+.family-ask-page .family-ask-quick-links a{display:flex;align-items:center;min-height:44px}
+.family-ask-page .copy>.lt-toolsSection:first-child{margin-top:0}
+.family-ask-page .copy .temporary-help-hero-visual{margin:30px 0 36px}
+.family-ask-page .copy .temporary-help-hero-visual img,.family-ask-page .copy .lt-articleImage img{border-radius:26px;border:1px solid #e0ebe4;width:100%}
+.family-ask-page .copy .template-card{padding:30px 0 10px;margin:30px 0;border-top:1px solid var(--line)}
+.family-ask-page .copy .template-card__meta{display:flex;flex-wrap:wrap;gap:8px 22px;color:var(--green);font-size:13px;font-weight:700}
+.family-ask-page .copy .template-card h3{margin:12px 0 18px;font-size:27px}
+.family-ask-page .copy .template-card__message{font-size:20px;line-height:1.6;font-weight:510;margin:18px 0;padding:24px 27px;overflow-wrap:anywhere}
+.family-ask-page .copy .template-card__best{font-size:15px;line-height:1.55;color:var(--sub);margin-bottom:18px}
+.family-ask-page .temporary-help-copy-status:empty{display:none}
+.family-ask-page .copy .temporary-help-card,.family-ask-page .copy .temporary-help-checklist{padding:27px;border:1px solid var(--line);border-radius:24px;background:#f6fcf8;margin:25px 0}
+.family-ask-page .copy .temporary-help-card h3{margin-top:0}
+.family-ask-page .copy pre{white-space:pre-wrap;overflow-wrap:anywhere;font:500 16px/1.7 DM,system-ui,sans-serif;color:var(--ink);background:#fff;border:1px solid var(--line);padding:22px;border-radius:16px;margin:22px 0}
+.family-ask-page .copy .temporary-help-table-wrap{margin-block:30px;border:1px solid var(--line);border-radius:22px;overflow:hidden}
+.family-ask-page .copy .temporary-help-table{margin:0;font-size:16px}
+.family-ask-page .copy .temporary-help-table th:first-child{width:24%}
+.family-ask-page .copy .temporary-help-table td{width:38%}
+.family-ask-page .copy .temporary-help-table tbody th{background:#f4fbf7}
+.family-ask-page .copy .temporary-help-table tbody tr:last-child>*{border-bottom:0}
+.family-ask-page .copy .family-help-continuation{padding:30px;background:#edf9f2;border:1px solid var(--line);border-radius:28px;margin:48px 0}
+.family-ask-page .copy .family-help-continuation h2{margin-top:0}
+.family-ask-page .family-request-split{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(9ch,100%),1fr));gap:13px;margin:25px 0}
+.family-ask-page .family-request-split>div{display:flex;flex-direction:column;gap:8px;padding:19px 21px;background:white;border:1px solid #d1e9dc;border-radius:18px;color:var(--sub);font-size:15px}
+.family-ask-page .family-request-split b{font:760 33px/1.15 Man,sans-serif;color:var(--green);white-space:nowrap}
+.family-ask-page .family-request-split>div+div{background:#d8f1e3}
+.family-ask-page .family-help-iphone-handoff{margin-top:25px;padding:23px;background:#fff;border:1px solid var(--line);border-radius:22px}
+.family-ask-page .iphone-handoff__visible-layout{display:grid;grid-template-columns:1fr 136px;align-items:center;gap:20px}
+.family-ask-page .iphone-handoff__instruction{font-size:16px;font-weight:650;line-height:1.5}
+.family-ask-page .iphone-handoff__fallback{display:inline-block;font-size:14px;margin-top:12px}
+.family-ask-page .iphone-handoff__qr{width:136px;border-radius:10px}
+.family-ask-page .copy :is(.family-help-task-links,.family-help-resource-links){list-style:none;padding:0;margin:25px 0}
+.family-ask-page .copy :is(.family-help-task-links,.family-help-resource-links) li{padding:20px 0;border-top:1px solid var(--line);margin:0;line-height:1.55}
+.family-ask-page .copy .family-help-task-links strong{display:block;margin-bottom:9px}
+.family-ask-page .copy .family-help-task-links a,.family-ask-page .copy .family-help-resource-links a{display:inline-flex;align-items:center;min-height:44px}
+.family-ask-page .family-help-manual-copy{font-size:15px;line-height:1.55;margin:15px 0;color:var(--sub)}
+.family-ask-page .copy .lt-pageMeta{margin-top:44px}
+.family-ask-page .outline{max-height:calc(100svh - 80px);overflow:auto;padding:4px 5px 8px}
+@media(min-width:1100px){.family-ask-page .temporary-help-hero{min-height:565px}.family-ask-page .copy .template-card__message{font-size:21px}}
+@media(max-width:1100px) and (min-width:761px){.family-ask-page h1{font-size:46px}.family-ask-page .temporary-help-hero{column-gap:5%}.family-ask-page .family-ask-hero-example{padding:26px 24px 14px}.family-ask-page .family-ask-hero-example blockquote{font-size:22px}.family-ask-page .temporary-help-hero .lt-heroBody{font-size:19px}}
+@media(max-width:760px){
+ .family-ask-page .family-request-banner{padding:15px 0 40px}
+ .family-ask-page .lt-breadcrumb{margin-bottom:24px;font-size:12px;gap:5px 8px}
+ .family-ask-page .lt-breadcrumb>[aria-current]{display:none}
+ .family-ask-page .temporary-help-hero{display:flex;flex-direction:column}
+ .family-ask-page .temporary-help-hero .lt-eyebrow{order:0;margin-bottom:12px;font-size:12px}
+ .family-ask-page .temporary-help-hero header{order:1}
+ .family-ask-page h1{font-size:clamp(38px,10.6vw,48px);line-height:1.07;letter-spacing:-.053em}
+ .family-ask-page h1 em{display:inline}
+ .family-ask-page .family-request-scene{order:2;align-self:stretch;padding-top:45px;margin-top:12px}
+ .family-ask-page .family-request-scene:before{width:90px;right:12px;top:-7px}
+ .family-ask-page .family-ask-hero-example{padding:23px 23px 8px;border-radius:24px 24px 24px 6px}
+ .family-ask-page .family-ask-hero-example h2{font-size:13px;margin:0 65px 18px 0}
+ .family-ask-page .family-ask-hero-example blockquote{font-size:21px;line-height:1.43}
+ .family-ask-page .family-ask-example-hint{margin-top:17px;font-size:13px}
+ .family-ask-page .family-ask-example-actions{margin-top:14px}
+ .family-ask-page .family-ask-quick-links{font-size:14px;column-gap:22px;margin-top:9px}
+ .family-ask-page .temporary-help-hero .lt-heroBody{order:3;font-size:19px;margin-top:22px}
+ .family-ask-page .temporary-help-hero .lt-ctaRow{order:4;margin:23px 0}
+ .family-ask-page .temporary-help-note{order:5;font-size:14px}
+ .family-ask-page .family-ask-friend-link{order:6}
+ .family-ask-page .reading{padding-top:36px}
+ .family-ask-page .copy .template-card__message{font-size:19px;padding:22px}
+ .family-ask-page .copy .temporary-help-card,.family-ask-page .copy .family-help-continuation{padding:22px}
+ body.reader-page.article.family-ask-page .copy table.temporary-help-table{min-width:0;display:block;width:100%}
+ .family-ask-page .temporary-help-table thead{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden;white-space:nowrap}
+ .family-ask-page .temporary-help-table tbody{display:block}
+ .family-ask-page .copy .temporary-help-table tr{display:block;border-bottom:1px solid var(--line);padding:22px}
+ .family-ask-page .copy .temporary-help-table tr:last-child{border:0}
+ .family-ask-page .copy .temporary-help-table :is(th,td){display:block;width:100%!important;padding:0;border:0;background:none}
+ .family-ask-page .copy .temporary-help-table tbody th{font:750 20px/1.3 Man,sans-serif;margin-bottom:19px}
+ .family-ask-page .copy .temporary-help-table td+td{margin-top:20px}
+ .family-ask-page .temporary-help-table td:before{content:attr(data-label);display:block;font-size:12px;font-weight:750;letter-spacing:.04em;color:var(--green);margin-bottom:6px}
+ .family-ask-page .family-request-split>div{padding:17px}
+ .family-ask-page .iphone-handoff__visible-layout{grid-template-columns:1fr 105px;gap:12px}
+ .family-ask-page .iphone-handoff__qr{width:105px}
+ .family-ask-page .family-help-iphone-handoff{padding:18px}
+ .family-ask-page .outline{max-height:none;overflow:visible}
+}
+@media(max-width:350px){.family-ask-page .lt-breadcrumb{margin-bottom:18px}.family-ask-page h1{font-size:36px}.family-ask-page .family-request-scene{padding-top:34px;margin-top:6px}.family-ask-page .family-request-scene:before{width:80px;top:-11px}.family-ask-page .family-ask-hero-example{padding:19px 20px 16px}.family-ask-page .family-ask-hero-example h2{margin-bottom:13px}.family-ask-page .family-ask-hero-example blockquote{font-size:19px}.family-ask-page .family-help-copy-feedback{min-height:42px}.family-ask-page .family-ask-example-hint{font-size:12px;margin-top:12px}.family-ask-page .family-ask-example-actions{margin-top:10px}.family-ask-page .family-ask-example-actions .family-help-copy-feedback{font-size:12px!important;min-height:52px}.family-ask-page .family-request-split>div{padding:14px}}
+@media(prefers-reduced-motion:reduce){.family-ask-page .family-request-amount:before{animation:none}.family-ask-page *{scroll-behavior:auto!important}}
+@media(scripting:none){.family-ask-page .family-ask-example-actions,.family-ask-page .family-help-copy-feedback{display:none!important}.family-ask-page .family-request-amount:before{animation:none}}
+@media print{@page{margin:15mm}.family-ask-page .family-request-banner{background:none}.family-ask-page .family-request-scene:before,.family-ask-page .copy-button,.family-ask-page .family-help-copy-feedback,.family-ask-page .family-ask-quick-links,.family-ask-page .lt-ctaRow,.family-ask-page .iphone-handoff,.family-ask-page .lt-appStoreBtn,.family-ask-page .reading>aside{display:none!important}.family-ask-page .temporary-help-hero,.family-ask-page .reading{display:block}.family-ask-page .template-card,.family-ask-page .temporary-help-card{break-inside:avoid}.family-ask-page .family-request-scene{padding:20px 0}.family-ask-page .family-ask-hero-example{box-shadow:none}}

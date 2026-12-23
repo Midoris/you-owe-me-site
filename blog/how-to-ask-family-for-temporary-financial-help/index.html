@@ -176,67 +176,62 @@
     }
     </script>
 
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="stylesheet" href="/assets/css/fontawesome-all.min.css" />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Merriweather:300,700,300italic,700italic%7CSource+Sans+Pro:900&amp;display=swap" />
-    <link rel="stylesheet" href="/assets/css/main.css" />
-    <noscript><link rel="stylesheet" href="/assets/css/noscript.css" /></noscript>
-    <noscript><style>html.family-help-editorial-document[lang="en"] body.temporary-help-answer-page .copy-button { display: none !important; }</style></noscript>
-    <link rel="stylesheet" href="/styles/blog.css" />
-    <link rel="stylesheet" href="/styles/site-nav.css" />
-    <link rel="stylesheet" href="/styles/tools.css" />
-    <link rel="stylesheet" href="/styles/repayment-reminder-text-examples.css" />
-    <link rel="stylesheet" href="/styles/temporary-financial-help-answer.css?v=familyask20261212-1" />
-    <link rel="stylesheet" href="../../styles/best-next-step.css" />
+    <link rel="preload" href="/assets/home/manrope.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/assets/home/dm-sans.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/styles/reader.css" />
+    <link rel="stylesheet" href="/styles/reader-articles.css" />
+    <link rel="stylesheet" href="/styles/reader-family-request.css" />
     <link rel="stylesheet" href="/styles/app-language-support.css" />
-  <link rel="stylesheet" href="/styles/iphone-handoff.css?v=iphone-handoff-phase-d-20260914-1" />
-    </head>
+    <noscript><style>html.family-help-editorial-document[lang="en"] body.temporary-help-answer-page .copy-button { display: none !important; }</style></noscript>
+  </head>
 
-  <body class="is-preload blog-page temporary-help-answer-page family-ask-page site-nav-page">
+  <body class="reader-page article blog-page temporary-help-answer-page family-ask-page site-nav-page">
     <div id="wrapper" class="fade-in">
       <header id="header">
         <a href="../../" class="logo">You Owe Me</a>
       </header>
 
       <nav id="nav">
-        <ul class="links">
-          <li><a href="/">You Owe Me</a></li>
+        <a href="/" class="identity"><img width="36" height="36" alt="" src="/images/shared/brand/icon_3_0.png">You Owe Me</a><ul class="links" id="navigation">
           <li><a href="/solutions/">Solutions</a></li>
           <li><a href="/features/">Features</a></li>
           <li><a href="/reviews/">Reviews</a></li>
           <li><a href="/tools/">Tools</a></li>
           <li><a href="/compare/">Compare</a></li>
-          <li class="active"><a href="/blog/">Blog</a></li>
+          <li class="active"><a href="/blog/" aria-current="page">Blog</a></li>
         </ul>
-      </nav>
+      <div class="navend"><a class="get" href="https://apps.apple.com/us/app/loan-tracker-you-owe-me/id1147058670?ppid=d845bed2-b88d-47a2-854a-9aa0c35eb049&amp;pt=117888502&amp;ct=website_cta&amp;mt=8" data-cta-location="navigation">Get the app <svg class="sym next" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"></path></svg></a><button class="menu" type="button" aria-controls="navigation" aria-label="Open menu" aria-expanded="false"><svg class="sym menu" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24"><path d="M3 8h18M3 16h18"></path></svg><svg class="sym close" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"></path></svg></button></div></nav>
 
-      <div id="main">
-        <article class="post featured">
-          <nav class="lt-breadcrumb" aria-label="Breadcrumb">
+      <div class="read-progress" aria-hidden="true"></div><div id="main" role="main">
+        <article class="post featured" data-reader-article-feedback data-reader-record-feedback>
+
+
+          <div class="banner family-request-banner"><div class="bound"><nav class="lt-breadcrumb" aria-label="Breadcrumb">
             <a href="../../">Home</a>
             <span aria-hidden="true">/</span>
             <a href="../">Blog</a>
             <span aria-hidden="true">/</span>
             <span aria-current="page">How to Ask Family for Temporary Financial Help</span>
           </nav>
-
           <section class="lt-toolsHero temporary-help-hero">
             <div class="lt-toolsHeroCopy">
               <p class="lt-eyebrow">Temporary support</p>
               <header class="major">
-                <h1>How to Ask Family for Temporary Financial Help</h1>
+                <h1>How to Ask Family for <em>Temporary Financial Help</em></h1>
               </header>
               <p class="lt-heroBody">Name the amount and what it’s for. Say whether you’re asking for a gift or a loan, and give them room to say no.</p>
+              <div class="family-request-scene motion-paused" data-motion>
               <article class="template-card family-ask-hero-example" data-template-id="ask-dad-groceries-example" data-tone="gentle" data-category="parent">
                 <h2>Example text to Dad</h2>
-                <blockquote class="template-card__message" data-template="Hi Dad, could you lend me $80 for groceries this week? I can pay you back on Friday when I get paid. It’s okay if you can’t.">Hi Dad, could you lend me $80 for groceries this week? I can pay you back on Friday when I get paid. It’s okay if you can’t.</blockquote>
+                <blockquote class="template-card__message" data-template="Hi Dad, could you lend me $80 for groceries this week? I can pay you back on Friday when I get paid. It’s okay if you can’t.">Hi Dad, could you lend me <span class="family-request-amount">$80</span> for groceries this week? I can pay you back on Friday when I get paid. It’s okay if you can’t.</blockquote>
                 <p class="family-ask-example-hint">Change the amount and date before sending.</p>
                 <div class="family-ask-example-actions"><button type="button" class="copy-button" data-copy-template="ask-dad-groceries-example" aria-label="Copy example text to Dad">Copy text</button>
                 <p class="family-help-copy-feedback" data-copy-feedback role="status" aria-live="polite"></p></div>
                 <noscript><p class="family-help-manual-copy">Select the example text and copy it manually.</p></noscript>
               </article>
               <div class="family-ask-quick-links"><a href="#ask-family-gift">Ask for a gift</a><a href="#uncertain-repayment-date">Unsure when you can repay?</a></div>
+              </div>
+
               <div class="lt-ctaRow">
                 <a href="#ask-family-money-templates" class="lt-primaryCta" data-track-location="temporary_help_hero_primary">More family texts</a>
                 <a href="/tools/temporary-financial-support-record-template/" class="lt-textCta" data-track-event="temporary_help_related_tool_click" data-track-location="temporary_help_hero_secondary">Record an agreement</a>
@@ -245,6 +240,14 @@
               <p class="lt-heroSupport family-ask-friend-link"><a href="/blog/how-to-ask-to-borrow-money-from-a-friend-without-making-it-awkward/">Asking a friend instead?</a></p>
 
             </div>
+
+          </section>
+          </div></div><div class="bound reading"><div class="copy">
+
+<section class="lt-toolsSection" id="simplest-way" aria-labelledby="simplest-way-title" data-copy-scope>
+<h2 id="simplest-way-title">The simplest way to ask</h2>
+<noscript><p class="family-help-manual-copy">Select any message or the blank record and copy it manually. All examples remain available without JavaScript.</p></noscript>
+<p>Name the amount, share the context you’re comfortable giving, and discuss whether the help would be a gift or a loan. If repayment is uncertain, suggest a date to check in.</p>
             <figure class="temporary-help-hero-visual">
               <img
                 src="/images/blog/how-to-ask-family-for-temporary-financial-help/ask-family-temporary-financial-help-hero.webp"
@@ -257,12 +260,6 @@
                 height="1024"
               />
             </figure>
-          </section>
-
-<section class="lt-toolsSection" id="simplest-way" aria-labelledby="simplest-way-title" data-copy-scope>
-<h2 id="simplest-way-title">The simplest way to ask</h2>
-<noscript><p class="family-help-manual-copy">Select any message or the blank record and copy it manually. All examples remain available without JavaScript.</p></noscript>
-<p>Name the amount, share the context you’re comfortable giving, and discuss whether the help would be a gift or a loan. If repayment is uncertain, suggest a date to check in.</p>
 <p class="temporary-help-copy-status" aria-live="polite" data-copy-status></p>
 <article class="template-card" data-template-id="simple-family-money-ask" data-tone="polite" data-category="borrower">
                 <div class="template-card__meta">
@@ -434,39 +431,39 @@
             <h2 id="gift-loan-flexible-title">Is this a gift, a loan, or flexible support?</h2>
             <p>Discuss the expectation before money moves. A gift has no repayment; a loan does. Flexible timing needs its own check-in agreement.</p>
             <div class="temporary-help-table-wrap">
-              <table class="temporary-help-table">
-                <thead>
-                  <tr>
-                    <th scope="col">Type of help</th>
-                    <th scope="col">What it means</th>
-                    <th scope="col">Example wording</th>
+              <table class="temporary-help-table" role="table" aria-labelledby="gift-loan-flexible-title">
+                <thead role="rowgroup">
+                  <tr role="row">
+                    <th scope="col" role="columnheader" id="family-request-col-1">Type of help</th>
+                    <th scope="col" role="columnheader" id="family-request-col-2">What it means</th>
+                    <th scope="col" role="columnheader" id="family-request-col-3">Example wording</th>
                   </tr>
                 </thead>
-                <tbody>
-                  <tr>
-                    <th scope="row">Gift</th>
-                    <td data-label="What it means">No repayment is expected.</td>
-                    <td data-label="Example wording">&ldquo;Would you be open to helping with this as a gift?&rdquo;</td>
+                <tbody role="rowgroup">
+                  <tr role="row">
+                    <th scope="row" role="rowheader" id="family-request-row-1">Gift</th>
+                    <td data-label="What it means" role="cell" headers="family-request-row-1 family-request-col-2">No repayment is expected.</td>
+                    <td data-label="Example wording" role="cell" headers="family-request-row-1 family-request-col-3">&ldquo;Would you be open to helping with this as a gift?&rdquo;</td>
                   </tr>
-                  <tr>
-                    <th scope="row">Loan between you and family</th>
-                    <td data-label="What it means">Repayment is expected between the two of you.</td>
-                    <td data-label="Example wording">&ldquo;I&rsquo;d like to repay this in monthly steps.&rdquo;</td>
+                  <tr role="row">
+                    <th scope="row" role="rowheader" id="family-request-row-2">Loan between you and family</th>
+                    <td data-label="What it means" role="cell" headers="family-request-row-2 family-request-col-2">Repayment is expected between the two of you.</td>
+                    <td data-label="Example wording" role="cell" headers="family-request-row-2 family-request-col-3">&ldquo;I&rsquo;d like to repay this in monthly steps.&rdquo;</td>
                   </tr>
-                  <tr>
-                    <th scope="row">Flexible support</th>
-                    <td data-label="What it means">Repayment is expected, but timing may change.</td>
-                    <td data-label="Example wording">&ldquo;Could we set a check-in date and adjust the plan if needed?&rdquo;</td>
+                  <tr role="row">
+                    <th scope="row" role="rowheader" id="family-request-row-3">Flexible support</th>
+                    <td data-label="What it means" role="cell" headers="family-request-row-3 family-request-col-2">Repayment is expected, but timing may change.</td>
+                    <td data-label="Example wording" role="cell" headers="family-request-row-3 family-request-col-3">&ldquo;Could we set a check-in date and adjust the plan if needed?&rdquo;</td>
                   </tr>
-                  <tr>
-                    <th scope="row">Partial gift / partial repayment</th>
-                    <td data-label="What it means">Part of the help is a gift, and part is repaid.</td>
-                    <td data-label="Example wording">&ldquo;Could we count $80 of the $200 as a gift and the other $120 as a loan?&rdquo;</td>
+                  <tr role="row">
+                    <th scope="row" role="rowheader" id="family-request-row-4">Partial gift / partial repayment</th>
+                    <td data-label="What it means" role="cell" headers="family-request-row-4 family-request-col-2">Part of the help is a gift, and part is repaid.</td>
+                    <td data-label="Example wording" role="cell" headers="family-request-row-4 family-request-col-3">&ldquo;Could we count $80 of the $200 as a gift and the other $120 as a loan?&rdquo;</td>
                   </tr>
-                  <tr>
-                    <th scope="row">Undecided</th>
-                    <td data-label="What it means">You need to discuss what feels fair.</td>
-                    <td data-label="Example wording">&ldquo;I&rsquo;m not sure what arrangement would feel right to both of us. Can we talk through it?&rdquo;</td>
+                  <tr role="row">
+                    <th scope="row" role="rowheader" id="family-request-row-5">Undecided</th>
+                    <td data-label="What it means" role="cell" headers="family-request-row-5 family-request-col-2">You need to discuss what feels fair.</td>
+                    <td data-label="Example wording" role="cell" headers="family-request-row-5 family-request-col-3">&ldquo;I&rsquo;m not sure what arrangement would feel right to both of us. Can we talk through it?&rdquo;</td>
                   </tr>
                 </tbody>
               </table>
@@ -527,7 +524,7 @@ Note: Timing can change if income is delayed.</pre>
 <aside class="lt-finalCta family-help-continuation" aria-labelledby="family-help-continuation-title">
 <div class="family-help-continuation__copy">
             <h2 id="family-help-continuation-title">Track only what you agreed to repay</h2>
-            <p>Say you received $200 from family. If you agreed that $80 was a gift, enter only the $120 loan in You Owe Me. After you pay back $40, you still owe $80.</p>
+            <p>Say you received $200 from family. If you agreed that $80 was a gift, enter only the $120 loan in You Owe Me. After you pay back $40, you still owe $80.</p><div class="family-request-split" aria-hidden="true"><div><span>Gift</span><b>$80</b></div><div><span>Loan</span><b>$120</b></div></div>
             <p class="temporary-help-app-pricing">For iPhone and iPad.</p>
             <div data-app-language-support-anchor hidden></div>
             <div class="lt-ctaRow">
@@ -644,7 +641,8 @@ Note: Timing can change if income is delayed.</pre>
             <li><a href="../" class="button">Back to blog</a></li>
             <li><a href="/solutions/temporary-financial-support-tracker/" class="button">Temporary support tracker</a></li>
           </ul>
-        </article>
+</div><aside><details class="outline" open><summary>On this page</summary><nav aria-label="On this page"><a href="#simplest-way">The simplest way to ask</a><a href="#ask-family-money-templates">Copyable messages</a><a href="#family-help-replies-title">After their answer</a><a href="#before-you-ask-title">Before you send</a><a href="#gift-loan-flexible-title">Gift, loan, or flexible support?</a><a href="#confirm-details-title">Confirm the details</a><a href="#family-help-continuation-title">Track only what you agreed to repay</a><a href="#simple-note-vs-app-title">When a simple note is enough</a><a href="#what-next-title">What to do next</a><a href="#temporary-help-faq-title">Frequently asked questions</a><a href="#related-guides-title">Related guides and tools</a></nav></details></aside></div></article>
+
       </div>
 
       <div id="copyright">
@@ -668,13 +666,9 @@ Note: Timing can change if income is delayed.</pre>
     <script src="/scripts/temporary-financial-help-answer.js?v=familyask20261212-1"></script>
     <script type="module" src="/scripts/analytics.js?v=editorial20261130-9"></script>
     <script type="module" src="/scripts/iphone-handoff.mjs?v=iphone-handoff-phase-d-20260914-1"></script>
-    <script src="/assets/js/jquery.min.js"></script>
-    <script src="/assets/js/jquery.scrollex.min.js"></script>
-    <script src="/assets/js/jquery.scrolly.min.js"></script>
-    <script src="/assets/js/browser.min.js"></script>
-    <script src="/assets/js/breakpoints.min.js"></script>
-    <script src="/assets/js/util.js"></script>
-    <script src="/assets/js/main.js?v=kohome20261106"></script>
     <script src="/scripts/app-language-support.js?v=kohome20261106"></script>
+    <script src="/scripts/reader.js"></script>
+    <script src="/scripts/reader-article-feedback.js"></script>
+    <script src="/scripts/reader-record-feedback.js"></script>
   </body>
 </html>
