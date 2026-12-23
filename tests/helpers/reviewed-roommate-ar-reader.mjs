@@ -8,7 +8,7 @@ export const roommateArReaderReview=Object.freeze({
   "before": "23600c7bfa6080184047c5e169b611e1da04d1b6e3facfe1c60dfe0f6d593644",
   "after": "2af4cd2392c7a9307dd725ab4855753fcd19552a8dfa00d9bce03ca7ac175a4f",
   "cssFile": "styles/reader-roommate-template-ar.css",
-  "css": "7f6a47f8eaff2dcbe32bee18715351841ca627c2283e5f49102c9b023717f347",
+  "css": "a392e94c938be13d9688b27c89fd49fb38d45015135806e9615f01aa9af74085",
   "assets": {
     "scripts/roommate-expense-tracker-template-ar.js": "33becf4f2acbe5c9d88ca74469c9ac0fcd115e96f4e3f2209d5d3944e48d2849",
     "scripts/reader-roommate-template-feedback.js": "15081a2c4cbaef8d7aaac00d78c17d6576a8c3aa96a5d48d08ae8ebc425f11b7",
