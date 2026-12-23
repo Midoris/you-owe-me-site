@@ -3,7 +3,7 @@
   <head>
     <title>10 Years of You Owe Me (2016–2026) | Our Story</title>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="apple-itunes-app" content="app-id=1147058670, affiliate-data=pt=117888502&amp;ct=website_smart_banner" />
     <meta name="robots" content="index, follow" />
 
@@ -85,28 +85,21 @@
     }
     </script>
 
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="stylesheet" href="/assets/css/fontawesome-all.min.css" />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Merriweather:300,700,300italic,700italic%7CSource+Sans+Pro:900&amp;display=swap" />
-    <link rel="stylesheet" href="../assets/css/main.css" />
-    <noscript><link rel="stylesheet" href="../assets/css/noscript.css" /></noscript>
-    <link rel="stylesheet" href="../styles/site-nav.css" />
-    <link rel="stylesheet" href="../styles/ten-years.css" />
-    <link rel="stylesheet" href="../styles/best-next-step.css" />
+    <link rel="stylesheet" href="/styles/reader.css" />
+    <link rel="stylesheet" href="/styles/reader-anniversary.css" />
     <link rel="stylesheet" href="/styles/app-language-support.css" />
     <link rel="stylesheet" href="/styles/app-screens.css?v=20261215-1" />
   </head>
 
-  <body class="is-preload ten-years-page site-nav-page">
+  <body class="reader-page ten-years-page site-nav-page">
     <div id="wrapper" class="fade-in">
       <header id="header">
         <a href="/" class="logo">You Owe Me</a>
       </header>
 
       <nav id="nav">
-        <ul class="links">
-          <li><a href="/">You Owe Me</a></li>
+        <a href="/" class="identity"><img width="36" height="36" alt="" src="/images/shared/brand/icon_3_0.png">You Owe Me</a>
+        <ul class="links" id="navigation">
           <li><a href="/solutions/">Solutions</a></li>
           <li><a href="/features/">Features</a></li>
           <li><a href="/reviews/">Reviews</a></li>
@@ -114,7 +107,9 @@
           <li><a href="/compare/">Compare</a></li>
           <li><a href="/blog/">Blog</a></li>
         </ul>
+        <div class="navend"><a class="get" href="https://apps.apple.com/us/app/loan-tracker-you-owe-me/id1147058670?pt=117888502&amp;ct=website_cta&amp;mt=8" data-cta-location="navigation">Get the app <svg class="sym next" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"></path></svg></a><button class="menu" type="button" aria-controls="navigation" aria-label="Open menu" aria-expanded="false"><svg class="sym menu" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24"><path d="M3 8h18M3 16h18"></path></svg><svg class="sym close" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"></path></svg></button></div>
       </nav>
+      <div class="read-progress" aria-hidden="true"></div>
 
       <div id="main">
         <article class="post featured">
@@ -128,9 +123,8 @@
             <div class="ty-hero__copy">
               <p class="ty-eyebrow">2016–2026</p>
               <header class="major">
-                <h1 id="ten-years-title">Ten years of clearer money between people.</h1>
+                <h1 id="ten-years-title">Ten years of <span>clearer money</span> between people.</h1>
               </header>
-              <p class="ty-hero__lead">You Owe Me launched on August 26, 2016, with one focused idea: when money passes between people, the record should stay clear. Ten years later, the app has grown from everyday IOUs to separate loans and repayment plans—but that idea has never changed.</p>
               <p class="ty-hero__support">This is the story of what changed, what stayed the same, and why You Owe Me is still being actively built today.</p>
               <div class="ty-actions">
                 <a class="ty-button ty-button--primary" href="#clarity-ledger" data-cta-location="ten_years_hero_journey">See the ten-year journey</a>
@@ -150,6 +144,16 @@
             </picture>
           </section>
 
+          <section class="ty-intro" aria-label="The ten-year story">
+              <p class="ty-hero__lead">You Owe Me launched on August 26, 2016, with one focused idea: when money passes between people, the record should stay clear. Ten years later, the app has grown from everyday IOUs to separate loans and repayment plans—but that idea has never changed.</p>
+          <ul class="ty-proof" aria-label="Ten-year product facts">
+            <li>Launched August 26, 2016</li>
+            <li>Maintained through ten years of iOS change</li>
+            <li>Available in 10 languages</li>
+            <li>Still being actively developed in 2026</li>
+          </ul>
+          </section>
+
           <aside class="ty-campaign" aria-labelledby="anniversary-campaign-title" data-ten-years-campaign>
             <div class="ty-campaign__copy">
               <p class="ty-eyebrow" data-campaign-eyebrow>10-year anniversary</p>
@@ -163,12 +167,7 @@
             </div>
           </aside>
 
-          <ul class="ty-proof" aria-label="Ten-year product facts">
-            <li>Launched August 26, 2016</li>
-            <li>Maintained through ten years of iOS change</li>
-            <li>Available in 10 languages</li>
-            <li>Still being actively developed in 2026</li>
-          </ul>
+
 
           <section class="ty-section ty-promise" aria-labelledby="promise-title">
             <div class="ty-section__heading">
@@ -436,7 +435,11 @@
               >
                 <span class="sr-only">Download You Owe Me on the App Store</span>
                 <img
-                  src="https://tools.applemediaservices.com/api/badges/download-on-the-app-store/black/en-us?size=250x83"
+                  src="/images/shared/app-store/download-on-the-app-store-black.svg"
+                  width="156"
+                  height="52"
+                  loading="lazy"
+                  decoding="async"
                   alt="Download You Owe Me on the App Store"
                 />
               </a>
@@ -473,13 +476,7 @@
     <script src="../scripts/sales.js?v=kohome20261106"></script>
     <script src="../scripts/ten-years.js"></script>
     <script type="module" src="../scripts/analytics.js?v=komoney20261106"></script>
-    <script src="../assets/js/jquery.min.js"></script>
-    <script src="../assets/js/jquery.scrollex.min.js"></script>
-    <script src="../assets/js/jquery.scrolly.min.js"></script>
-    <script src="../assets/js/browser.min.js"></script>
-    <script src="../assets/js/breakpoints.min.js"></script>
-    <script src="../assets/js/util.js"></script>
-    <script src="../assets/js/main.js?v=kohome20261106"></script>
     <script src="/scripts/app-language-support.js?v=kohome20261106"></script>
+    <script src="/scripts/reader.js"></script>
   </body>
 </html>
