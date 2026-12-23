@@ -25,3 +25,23 @@ test('058 actual controller re-renders and copies all four authored payloads wit
 test('058 latest operation alone owns out-of-order native success/refusal; same and different pending controls preserve authored labels',async()=>{
  for(const pair of [[ids[0],ids[1]],[ids[0],ids[0]],[ids[2],ids[3]]])for(const outcomes of [[true,true],[true,false],[false,true],[false,false]])for(const order of [[0,1],[1,0]]){const e=run(),pending=[];let fallbacks=0;e.document.execCommand=()=>{fallbacks++;return false};e.window.navigator.clipboard.writeText=text=>new Promise((resolve,reject)=>pending.push({finish(i){if(outcomes[i]){e.copied.push(text);resolve()}else reject(Error('Synthetic refusal'))}}));await e.click(select(pair[0]));await e.click(select(pair[1]));assert.equal(pending.length,2);for(const i of order){pending[i].finish(i);await flush()}assert.equal(e.events.length,outcomes[1]?1:0);if(outcomes[1])assert.equal(e.events[0].detail.template_id,pair[1]);assert.equal(fallbacks,outcomes[1]?0:1);assert.equal(e.document.querySelectorAll('textarea').length,0);for(const timer of e.timers.splice(0))timer();for(const id of ids){assert.equal(e.query(select(id)).textContent,id===ids[0]?'Copy example':'Copy message');assert.equal(status(e,id).textContent,outcomes[1]||id!==pair[1]?'':'Copy did not work. Select the message text and copy it manually.')}}
 });
+
+// Addressed correction only: the original article and CSS remain exact prefixes.
+test('058 stable QR is the sole HTML version change from377ec825 and strictly appends the reviewed replacement-space CSS',()=>{
+ const parent='377ec8257d5e16ee16899327ac168b7f23caaad2';
+ const oldHtml=execFileSync('git',['show',parent+':'+file],{encoding:'utf8'});
+ const oldCss=execFileSync('git',['show',parent+':'+review.cssFile],{encoding:'utf8'});
+ const from='href="/styles/reader-first-request.css"',to='href="/styles/reader-first-request.css?v=stable-qr"';
+ const suffix="\n/* Keep the native QR/badge replacement from shortening the preceding record.\n   The official SVG is 119.66407×40, displayed at 154px with 6px top margin.\n   Only a visible desktop QR opts into this layout; phone/noJS stay unchanged. */\n.first-request-page .first-request-continuation:has(>.first-request-iphone-handoff:not([hidden])){--first-request-badge-space:calc(154px * 40 / 119.66407 + 6px)}\n.first-request-page .first-request-continuation:has(>.first-request-iphone-handoff:not([hidden]))>.first-request-continuation__copy{display:flex;flex-direction:column}\n.first-request-page .first-request-continuation:has(>.first-request-iphone-handoff:not([hidden])) #payback-first-request-download:not([hidden]){display:block;inline-size:154px;max-inline-size:100%;margin-block:6px 0;flex:none}\n.first-request-page .first-request-continuation:has(>.first-request-iphone-handoff:not([hidden])) .iphone-handoff__visible-layout{min-block-size:136px}\n.first-request-page .first-request-continuation:has(#payback-first-request-download[hidden])>.first-request-iphone-handoff:not([hidden]){padding-block:calc(23px + var(--first-request-badge-space) / 2)}\n";
+ const verify=(html,style)=>{
+  assert.equal(sha(oldHtml),'b36e21bf00bff49d83a407decc9d0b2e60de38b82cb4b33faa7553e96ec4aa38');
+  assert.equal(sha(oldCss),'934a408b1c9fab473572de30efbf9d62a4ba976ac7baf9ce16804c537c6c2caa');
+  assert.equal(oldHtml.split(from).length,2);assert.equal(html,oldHtml.replace(from,to));
+  assert(style.startsWith(oldCss));assert.equal(style.slice(oldCss.length),suffix);
+  active(html,original,style);
+ };
+ verify(actual,css);
+ for(const html of [actual.replace('?v=stable-qr','?v=unreviewed'),actual.replace('money-owed.png','wrong.png'),actual.replace('data-iphone-handoff-replaceable','data-wrong-replaceable'),actual.replace('first-request-before-send','wrong-anchor')])assert.throws(()=>verify(html,css));
+ for(const[from,to]of [['154px * 40 / 119.66407 + 6px','154px * 40 / 119.66407 + 5px'],['min-block-size:136px','min-block-size:0'],['padding-block:calc(23px + var(--first-request-badge-space) / 2)','padding-block:23px'],['>.first-request-iphone-handoff:not([hidden])','>.first-request-iphone-handoff'],['#payback-first-request-download:not([hidden])','#payback-first-request-download']]){assert(suffix.includes(from));assert.throws(()=>verify(actual,css.slice(0,oldCss.length)+suffix.replaceAll(from,to)),undefined,from)}
+ assert.throws(()=>verify(actual,css.replace('.first-request-banner{padding:28px','.first-request-banner{padding:29px')));
+});

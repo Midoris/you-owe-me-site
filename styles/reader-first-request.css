@@ -101,3 +101,12 @@
 @media(prefers-reduced-motion:reduce){.first-request-page .first-request-dinner-bar i:after{animation:none}.first-request-page *{scroll-behavior:auto!important}}
 @media(scripting:none){.first-request-page .first-request-copy-feedback{display:none}.first-request-page .first-request-dinner-bar i:after{animation:none}}
 @media print{@page{margin:15mm}.first-request-page .reading{display:block}.first-request-page .reading>aside,.first-request-page .copy-button,.first-request-page .first-request-copy-feedback,.first-request-page .iphone-handoff,.first-request-page .lt-appStoreBtn{display:none!important}.first-request-page .first-request-banner{background:none}.first-request-page .first-request-hero{display:block}.first-request-page .lt-callout{margin-top:20px;box-shadow:none}.first-request-page .lt-callout:before{display:none}.first-request-page .template-card{break-inside:avoid}}
+
+/* Keep the native QR/badge replacement from shortening the preceding record.
+   The official SVG is 119.66407×40, displayed at 154px with 6px top margin.
+   Only a visible desktop QR opts into this layout; phone/noJS stay unchanged. */
+.first-request-page .first-request-continuation:has(>.first-request-iphone-handoff:not([hidden])){--first-request-badge-space:calc(154px * 40 / 119.66407 + 6px)}
+.first-request-page .first-request-continuation:has(>.first-request-iphone-handoff:not([hidden]))>.first-request-continuation__copy{display:flex;flex-direction:column}
+.first-request-page .first-request-continuation:has(>.first-request-iphone-handoff:not([hidden])) #payback-first-request-download:not([hidden]){display:block;inline-size:154px;max-inline-size:100%;margin-block:6px 0;flex:none}
+.first-request-page .first-request-continuation:has(>.first-request-iphone-handoff:not([hidden])) .iphone-handoff__visible-layout{min-block-size:136px}
+.first-request-page .first-request-continuation:has(#payback-first-request-download[hidden])>.first-request-iphone-handoff:not([hidden]){padding-block:calc(23px + var(--first-request-badge-space) / 2)}
