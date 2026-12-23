@@ -157,13 +157,19 @@ test('076 no-JS correction removes exactly the legacy stylesheet line from publi
  const published=execFileSync('git',['show','3aa7717fe2fec6ad3ae3f99cef4d6eaabd9cc05e:'+owedEsFile],{encoding:'utf8'});
  const line='    <noscript><link rel="stylesheet" href="/assets/css/noscript.css" /></noscript>\n';
  assert.equal(published.split(line).length,2,'exactly one published legacy noscript link');
- assert.equal(owedEsRaw,published.replace(line,''),'all other published bytes unchanged');
+ const priorCell=execFileSync('git',['show','ddd0b9b2:'+owedEsFile],{encoding:'utf8'});
+ assert.equal(published.replace(line,''),priorCell,'exact published no-JS correction before cell grouping');
+ const cell='<td role="cell" data-label="Suele bastar con"><a href="/tools/running-balance-calculator/">Calculadora de saldo acumulado (en inglés)</a> o una app de saldo acumulado</td>';
+ const grouped=cell.replace('><a','><span><a').replace('</td>','</span></td>');
+ assert.equal(priorCell.split(cell).length,2,'exactly one original mixed-content cell');
+ const expected=priorCell.replace(cell,grouped);
+ assert.equal(owedEsRaw,expected,'only reviewed cell wrapper follows exact published no-JS correction');
  assert.equal(owedEsRaw.includes(line),false);
  const inline=html=>[...html.matchAll(/<noscript><style>[\s\S]*?<\/style><\/noscript>/g)].map(m=>m[0]);
  assert.equal(inline(published).length,1);assert.deepEqual(inline(owedEsRaw),inline(published));
  assert.equal(createHash('sha256').update(owedEsRaw).digest('hex'),owedRecordEsReview.after);
- for(const mutation of [owedEsRaw+'\nUNREVIEWED',owedEsRaw.replace('.or-copy-action{display:none}', '.or-copy-action{display:block}')]){
-  assert.notEqual(mutation,owedEsRaw);assert.notEqual(mutation,published.replace(line,''));
+ for(const mutation of [owedEsRaw+'\nUNREVIEWED',owedEsRaw.replace('.or-copy-action{display:none}', '.or-copy-action{display:block}'),owedEsRaw.replace(grouped,grouped.replace('</span></td>','</td>'))]){
+  assert.notEqual(mutation,owedEsRaw);assert.notEqual(mutation,expected);
   assert.equal(normalizeReviewedOwedRecordEsReaderSource(mutation,owedEsFile),mutation);
  }
 });
