@@ -1,0 +1,143 @@
+/* Approved reader contract: the home palette and typography frame the original five-choice planner. */
+body.reader-page.reader-separate-accounts article.post.featured{margin:0!important;padding:0!important;width:100%!important}
+.reader-separate-accounts .ses-hero{display:grid;grid-template-columns:1.15fr 1fr;gap:7%;align-items:center;padding-block:48px 70px}
+.reader-separate-accounts .ses-hero h1{font-size:clamp(42px,4.25vw,63px)}
+.reader-separate-accounts .ses-hero .lt-eyebrow{font-size:14px;color:var(--green);font-weight:720;margin-bottom:18px}
+.reader-separate-accounts .ses-hero .lt-ctaRow{display:flex;flex-wrap:wrap;align-items:center;gap:14px 20px;margin-block:25px}
+.reader-separate-accounts :is(.ses-hero,.copy) .lt-primaryCta{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:12px 21px;border:1px solid #103e32;border-radius:99px;background:#103e32;color:white;font-size:15px;font-weight:720;line-height:1.4;text-decoration:none}
+.reader-separate-accounts :is(.ses-hero,.copy) .lt-primaryCta:hover{background:#1b5945;color:white}
+.reader-separate-accounts .ses-hero .lt-heroBody{font-size:19px;line-height:1.55;margin-top:0}
+.reader-separate-accounts .ses-hero :is(.lt-heroSupport,.ses-situationLine){font-size:16px;line-height:1.55;color:var(--sub);margin-top:16px}
+.reader-separate-accounts .ses-heroVisual{margin:0;position:relative}
+.reader-separate-accounts .ses-heroVisual:before{content:"";position:absolute;inset:-8%;border:1px solid #ffffffa0;border-radius:50%;z-index:-1}
+.reader-separate-accounts .ses-heroVisual img{width:100%;border-radius:32px;box-shadow:0 18px 42px #123e3210}
+body.reader-page.reader-separate-accounts .ses-reading{display:block;max-width:1100px;margin-inline:auto;width:calc(100% - 2 * var(--side));padding-block:65px 90px}
+.reader-separate-accounts .copy{width:100%}
+.reader-separate-accounts .copy .ses-section{margin-block:75px}
+.reader-separate-accounts .copy .ses-section:first-child{margin-top:0}
+.reader-separate-accounts .copy :is(.ses-section,.ses-finalCta)>p{max-width:800px}
+.reader-separate-accounts .copy aside{order:0}
+.reader-separate-accounts .copy :is(.ses-definitionCard,.ses-principleCard,.ses-productSoft){margin-block:30px;padding:26px 30px;background:#f0faf5;border:1px solid var(--line);border-radius:25px}
+.reader-separate-accounts .copy .ses-definitionCard h3{font:600 22px/1.5 DM,sans-serif;letter-spacing:-.025em;margin:0}
+.reader-separate-accounts .copy :is(.ses-principleCard,.ses-productSoft) h3{margin-top:0}
+.ses-layerDiagram__side,.ses-layerDiagram__center{padding:22px;border:1px solid var(--line);border-radius:24px;background:#fff;line-height:1.5;font-size:16px}
+.ses-layerDiagram__side strong,.ses-layerDiagram__side span{display:block}.ses-layerDiagram__side span{font-size:15px;color:var(--sub);margin-top:9px}
+.ses-layerDiagram__center{background:#e5f7ed;border-color:#b9decb}
+.reader-separate-accounts .copy .ses-layerDiagram__center ul{font-size:15px;padding-left:18px;margin-block:12px 0}
+
+.reader-separate-accounts .copy .ses-cardGrid{display:grid;grid-template-columns:1fr 1fr;gap:30px 36px;margin-block:32px}
+.reader-separate-accounts .copy .ses-card{padding-top:20px;border-top:1px solid var(--line)}
+.reader-separate-accounts .copy .ses-card :is(h3,h4){margin-top:0}.reader-separate-accounts .copy .ses-card p{font-size:17px;line-height:1.6}
+.reader-separate-accounts .copy .ses-tableWrap{max-width:100%;margin-block:30px;border:1px solid var(--line);border-radius:24px;overflow-x:auto}
+body.reader-page.reader-separate-accounts .copy table.ses-table{width:100%;min-width:0;border-collapse:collapse;table-layout:fixed;margin:0;font-size:16px;line-height:1.55}
+.reader-separate-accounts .copy table.ses-table :is(th,td){padding:18px 20px;border-bottom:1px solid var(--line);vertical-align:top;overflow-wrap:anywhere}
+.reader-separate-accounts .copy table.ses-table thead{background:#e6f6ee;color:#103e32}
+.reader-separate-accounts .copy table.ses-table tbody tr:last-child>*{border-bottom:0}
+.reader-separate-accounts .copy table.ses-table tbody th{font-weight:700;color:var(--ink);background:#f6fbf8}
+.reader-separate-accounts .copy :is(.ses-tableFootnote,.ses-boundaryNote,.ses-helperNote){font-size:16px;color:var(--sub);line-height:1.55}
+.reader-separate-accounts .copy .ses-plannerSection{padding:32px;background:radial-gradient(ellipse at top left,#dcf4e7,transparent 70%),#f4faf7;border-radius:32px;scroll-margin-block:20px}
+.reader-separate-accounts .copy .ses-plannerSection>h2{margin-top:8px}
+.reader-separate-accounts .ses-plannerShell{margin-top:30px}
+.reader-separate-accounts .ses-fieldset{border:1px solid #d5e5dc;background:#fff;border-radius:24px;padding:25px;margin-bottom:22px;min-inline-size:0}
+.reader-separate-accounts .ses-fieldset legend{float:left;width:100%;font:730 21px/1.4 Man,sans-serif;margin-bottom:14px;letter-spacing:-.035em}
+.reader-separate-accounts .ses-fieldset legend+*{clear:both}.reader-separate-accounts .ses-fieldset:after{content:"";display:block;clear:both}
+.reader-separate-accounts .ses-fieldset>p{font-size:16px;line-height:1.55}
+.reader-separate-accounts .ses-choiceGrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}
+.reader-separate-accounts .ses-choice{display:flex;align-items:flex-start;gap:12px;padding:17px 16px;border:1px solid #d9e7de;border-radius:17px;min-height:56px;font-size:16px;line-height:1.45;background:#fff}
+.reader-separate-accounts .ses-choice:hover{background:#f5fcf8;border-color:#94bfa7}
+.reader-separate-accounts .ses-choice:has(input:checked){border-color:#287258;background:#ecf9f1;box-shadow:inset 0 0 0 1px #287258}
+.reader-separate-accounts .ses-choice input:is([type=radio],[type=checkbox]){flex:0 0 19px;width:19px;height:19px;accent-color:#287258;margin:2px 0 0;padding:0}
+.reader-separate-accounts .ses-choice :is(strong,small){display:block}.reader-separate-accounts .ses-choice small{margin-top:6px;font-size:14px;line-height:1.5;color:var(--sub)}
+.reader-separate-accounts .ses-otherField{margin-top:20px}.reader-separate-accounts .ses-otherField label{display:block;font-size:15px;font-weight:700;margin-bottom:6px}
+.reader-separate-accounts .ses-otherField input{width:100%;min-height:48px;border:1px solid #bdd2c6;border-radius:12px;background:#fff}
+.reader-separate-accounts .ses-formActions{display:flex;align-items:center;flex-wrap:wrap;gap:12px 20px}
+.reader-separate-accounts .ses-resetButton{padding:10px 20px;border:1px solid #b6cdbf;border-radius:99px;background:#fff}
+.reader-separate-accounts .ses-fieldError:not(:empty),.reader-separate-accounts .ses-errorSummary{padding:13px 16px;background:#fff4f1;color:#843631;border-radius:12px;font-size:16px;margin:12px 0}
+.reader-separate-accounts .ses-fieldset[aria-invalid=true]{border-color:#843631}
+.reader-separate-accounts .ses-fieldError:empty{display:none}
+.reader-separate-accounts .copy .ses-result{margin-top:30px;background:#fff;border:1px solid #c6dfd1;border-radius:25px;padding:30px;scroll-margin-block:20px}
+.reader-separate-accounts .copy #ses-result-title{margin-top:8px}.reader-separate-accounts #ses-result-title:focus:not(:focus-visible){outline:0}
+.reader-separate-accounts .ses-resultFields{display:grid;grid-template-columns:1fr 1fr;gap:22px 30px;margin-block:25px}
+.reader-separate-accounts .ses-resultFields>div{border-top:1px solid var(--line);padding-top:16px}
+.reader-separate-accounts .ses-resultFields dt{font-size:14px;font-weight:740;color:var(--green)}
+.reader-separate-accounts .ses-resultFields dd{margin:7px 0 0;font-size:17px;line-height:1.6;overflow-wrap:anywhere}
+.reader-separate-accounts .ses-copyBlock{background:#f0faf5;padding:22px;border-radius:20px;margin-top:25px}
+.reader-separate-accounts .copy .ses-copySummary{white-space:pre-wrap;font-size:16px;line-height:1.65;margin:0;overflow-wrap:anywhere;user-select:text}
+.reader-separate-accounts .ses-copyActions{display:grid;justify-items:start;gap:10px;margin-top:20px}
+.reader-separate-accounts .ses-copyStatus{min-height:3.2em;font-size:15px;line-height:1.6;color:#103e32;overflow-wrap:anywhere}
+.reader-separate-accounts .copy .ses-recommendation{order:0;border-top:1px solid var(--line);padding-top:24px;margin-top:28px;font-size:16px}
+.reader-separate-accounts .copy .ses-recommendation h4{font-size:23px;margin-bottom:12px}
+.reader-separate-accounts .copy .ses-recommendation a{display:inline-flex;align-items:center;min-height:44px;margin-top:12px}
+.reader-separate-accounts .ses-autopayIntro{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:30px;margin-block:25px}
+.reader-separate-accounts .ses-autopayVisual img{border-radius:24px}
+.reader-separate-accounts .copy .ses-autopayExample{margin-block:30px;padding:26px 30px;border:1px solid #b6deca;border-radius:25px;background:#f0faf5}
+.reader-separate-accounts .copy .ses-autopayExample p{font-size:17px;margin-top:9px}.reader-separate-accounts .copy .ses-autopayExample p:last-child{border-top:1px solid #b6deca;padding-top:17px;margin-top:18px;font-size:25px;line-height:1.4;letter-spacing:-.035em}
+.reader-separate-accounts .copy .ses-autopayExample p:last-child strong{color:#287258}
+.reader-separate-accounts .copy .ses-faqList{margin-top:28px}.reader-separate-accounts .copy .ses-faqList details{padding:22px 0;border-top:1px solid var(--line)}
+.reader-separate-accounts .copy .ses-faqList summary{min-height:44px}.reader-separate-accounts .copy .ses-faqList details p{margin-top:18px;font-size:17px}
+.reader-separate-accounts .copy .lt-appStoreBtn{align-self:center;flex:none}.reader-separate-accounts .copy .lt-appStoreBtn img{width:154px}
+.reader-separate-accounts :is(h2,h3,[id]){scroll-margin-block:24px}
+@media(max-width:1000px){.reader-separate-accounts .ses-hero{grid-template-columns:1fr;gap:30px;max-width:750px;margin-inline:auto;padding-block:30px 50px}.reader-separate-accounts .ses-heroVisual{max-width:600px}.reader-separate-accounts .ses-hero h1{font-size:clamp(42px,6vw,60px)}.reader-separate-accounts .ses-layerDiagram__side,.reader-separate-accounts .ses-layerDiagram__center{padding:18px}}
+@media(max-width:650px){.reader-separate-accounts .ses-hero{padding-block:24px 38px;gap:28px}.reader-separate-accounts .ses-hero h1{font-size:clamp(39px,10.5vw,46px)}.reader-separate-accounts .ses-hero .lt-ctaRow{gap:13px;margin-block:22px}.reader-separate-accounts .ses-hero .lt-primaryCta{padding-inline:17px;font-size:14px}.reader-separate-accounts .ses-hero .lt-heroBody{font-size:18px}.reader-separate-accounts .ses-heroVisual img{border-radius:25px}.reader-separate-accounts .ses-hero .lt-eyebrow{font-size:12px;margin-bottom:14px}.reader-separate-accounts .ses-heroVisual:before{inset:-3%}
+body.reader-page.reader-separate-accounts .ses-reading{padding-block:42px 65px}.reader-separate-accounts .copy .ses-section{margin-block:52px}.reader-separate-accounts .copy :is(.ses-definitionCard,.ses-principleCard,.ses-productSoft){padding:22px}.reader-separate-accounts .copy .ses-definitionCard h3{font-size:19px}.ses-layerDiagram__side strong{font-size:16px}.ses-layerDiagram__side span{font-size:14px}
+.reader-separate-accounts .copy .ses-cardGrid,.reader-separate-accounts .ses-choiceGrid,.reader-separate-accounts .ses-resultFields,.reader-separate-accounts .ses-autopayIntro{grid-template-columns:1fr}.reader-separate-accounts .copy .ses-cardGrid{gap:18px}.reader-separate-accounts .copy .ses-plannerSection{padding:23px 15px;border-radius:26px;margin-inline:-7px}.reader-separate-accounts .ses-fieldset{padding:21px 16px}.reader-separate-accounts .ses-fieldset legend{font-size:20px}.reader-separate-accounts .ses-choice{padding:16px 14px}.reader-separate-accounts .ses-choiceGrid--checks{grid-template-columns:1fr 1fr;gap:9px}.reader-separate-accounts .ses-choiceGrid--checks .ses-choice{font-size:14px;padding:13px 10px;gap:8px}.reader-separate-accounts .copy .ses-result{padding:22px 18px}.reader-separate-accounts .ses-copyBlock{padding:18px}.reader-separate-accounts .copy .ses-autopayExample{padding:23px}.reader-separate-accounts .copy .ses-autopayExample p:last-child{font-size:24px}
+body.reader-page.reader-separate-accounts .copy table.ses-table{display:block;min-width:0;width:100%;table-layout:auto;background:none}
+body.reader-page.reader-separate-accounts .copy table.ses-table thead{display:block;position:absolute;width:1px;height:1px;max-width:1px;overflow:hidden;clip-path:inset(50%)}
+body.reader-page.reader-separate-accounts .copy table.ses-table thead tr{display:table-row;width:max-content;max-width:none}
+body.reader-page.reader-separate-accounts .copy table.ses-table thead th{display:table-cell;width:auto;min-width:0;max-width:none;padding:0;white-space:nowrap}
+body.reader-page.reader-separate-accounts .copy table.ses-table tbody{display:grid;gap:16px;width:100%}
+body.reader-page.reader-separate-accounts .copy table.ses-table tbody tr{display:block;padding:20px;background:#f5fbf8;border:1px solid var(--line);border-radius:20px;width:100%}
+body.reader-page.reader-separate-accounts .copy table.ses-table tbody :is(td,th){display:block;width:100%;padding:12px 0;border:0;background:none;font-size:16px;overflow-wrap:anywhere}
+body.reader-page.reader-separate-accounts .copy table.ses-table tbody :is(td,th):first-child{padding-top:0}
+body.reader-page.reader-separate-accounts .copy table.ses-table tbody :is(td,th):last-child{padding-bottom:0}
+body.reader-page.reader-separate-accounts .copy table.ses-table tbody :is(td,th):before{content:attr(data-label) / "";display:block;font-size:12px;line-height:1.5;font-weight:740;color:#287258;margin-bottom:5px}
+.reader-separate-accounts .copy .ses-tableWrap{overflow:visible;border:0;border-radius:0}
+}
+
+@media print{.reader-separate-accounts .ses-hero{display:block}.reader-separate-accounts .ses-fieldset{break-inside:avoid}.reader-separate-accounts .copy .ses-result{break-inside:auto}}
+/* Error paragraphs can be empty; the choices must clear the floated legend themselves. */
+.reader-separate-accounts .ses-fieldset>.ses-choiceGrid{clear:both;width:100%}
+@media(max-width:1000px){.reader-separate-accounts .ses-hero{width:calc(100% - 2 * var(--side))}}
+
+
+/* Labels occupy their own track. Only the connector, never its words, moves. */
+.reader-separate-accounts .copy .ses-layerDiagram{display:grid;grid-template-columns:minmax(0,1fr) 110px minmax(0,1.25fr) 110px minmax(0,1fr);gap:16px}
+.reader-separate-accounts .ses-layerDiagram__arrow{height:auto;min-height:65px;width:100%;display:flex;align-self:center;justify-content:center;padding-bottom:21px;background:none;animation:none;transform:none;scale:none}
+.reader-separate-accounts .ses-layerDiagram__arrow span,.reader-separate-accounts .ses-layerDiagram__arrow--reverse span{position:static;transform:none;width:100%;font-size:12px;line-height:1.5;text-align:center}
+.reader-separate-accounts .ses-layerDiagram__arrow:before{content:"";position:absolute;left:0;right:0;bottom:0;width:100%;height:8px;background:#287258;clip-path:polygon(0 40%,90% 40%,90% 0,100% 50%,90% 100%,90% 60%,0 60%);transform-origin:left;animation:separate-line .75s ease-out both}
+.reader-separate-accounts .ses-layerDiagram__arrow--reverse:before{clip-path:polygon(0 50%,10% 0,10% 40%,100% 40%,100% 60%,10% 60%,10% 100%);transform-origin:right;animation-delay:.12s}
+.reader-separate-accounts .ses-layerDiagram.motion-paused .ses-layerDiagram__arrow:before{animation-play-state:paused}
+@keyframes separate-line{from{scale:0 1;opacity:.25}to{scale:1 1;opacity:1}}
+@media(max-width:1000px){
+.reader-separate-accounts .copy .ses-layerDiagram{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+.reader-separate-accounts .ses-layerDiagram__side{grid-row:1;grid-column:1}
+.reader-separate-accounts .ses-layerDiagram__side:last-of-type{grid-column:2;grid-row:1}
+.reader-separate-accounts .ses-layerDiagram__center{grid-row:3;grid-column:1/-1}
+.reader-separate-accounts .ses-layerDiagram__arrow,.reader-separate-accounts .ses-layerDiagram__arrow--reverse{grid-column:1;grid-row:2;align-self:stretch;justify-self:center;width:100%;height:auto;min-height:0;padding-bottom:48px;background:none}
+.reader-separate-accounts .ses-layerDiagram__arrow--reverse{grid-column:2}
+.reader-separate-accounts .ses-layerDiagram__arrow span,.reader-separate-accounts .ses-layerDiagram__arrow--reverse span{width:100%;max-width:150px;margin-inline:auto}
+.reader-separate-accounts .ses-layerDiagram__arrow:before,.reader-separate-accounts .ses-layerDiagram__arrow--reverse:before{left:calc(50% - 4px);right:auto;bottom:0;width:8px;height:35px;clip-path:polygon(40% 0,60% 0,60% 80%,100% 80%,50% 100%,0 80%,40% 80%);transform-origin:top;animation-name:separate-line-down}
+.reader-separate-accounts .copy .ses-layerDiagram__center ul{columns:2 7em;column-gap:25px}
+@keyframes separate-line-down{from{scale:1 0;opacity:.25}to{scale:1 1;opacity:1}}}
+@media(prefers-reduced-motion:reduce){.reader-separate-accounts .ses-layerDiagram__arrow:before{animation:none}}
+body.reader-separate-accounts:not(.reader-ready) .ses-layerDiagram__arrow:before{animation:none}
+@media(max-width:1000px){.reader-separate-accounts .ses-heroVisual:before{inset:-3%}}
+
+.reader-separate-accounts .copy .ses-layerDiagram{margin-block:36px;padding:24px 0;align-items:center}
+.reader-separate-accounts .ses-layerDiagram__arrow{position:relative}
+@media(max-width:1000px){.reader-separate-accounts .copy .ses-layerDiagram{padding:0}}
+@media print{.reader-separate-accounts .ses-layerDiagram__arrow:before{animation:none}}
+/* Programmatic planner focus must not inherit an in-progress document animation. */
+html:has(body.reader-separate-accounts :is(button[type=submit],#ses-result-title,.ses-fieldset,#ses-other-expense,#ses-reset):focus){scroll-behavior:auto}
+.reader-separate-accounts .ses-copyStatus{scroll-margin-block:16px}
+/* Keep complete option words readable instead of forcing two narrow phone columns. */
+.reader-separate-accounts .ses-choiceGrid--checks{grid-template-columns:repeat(auto-fit,minmax(min(100%,14em),1fr))}
+/* A larger reading size needs wider account cards; preserve the pair when it fits. */
+.reader-separate-accounts .ses-layerDiagram{container:separate-layer / inline-size}
+@container separate-layer (width < 18em){
+.reader-separate-accounts .ses-layerDiagram__side{grid-column:1/-1;grid-row:1}
+.reader-separate-accounts .ses-layerDiagram__side:last-of-type{grid-column:1/-1;grid-row:2}
+.reader-separate-accounts .ses-layerDiagram__arrow{grid-column:1;grid-row:3}
+.reader-separate-accounts .ses-layerDiagram__arrow--reverse{grid-column:2;grid-row:3}
+.reader-separate-accounts .ses-layerDiagram__center{grid-column:1/-1;grid-row:4}
+}

@@ -3,7 +3,7 @@
   <head>
     <title>How to Track Shared Expenses Without a Joint Account</title>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="apple-itunes-app" content="app-id=1147058670, affiliate-data=pt=117888502&amp;ct=website_smart_banner" />
     <meta name="robots" content="index, follow" />
     <meta name="description" content="Keep shared bills clear while your bank accounts and personal spending stay separate. Decide what counts as shared, how to split it, and who keeps the record." />
@@ -125,26 +125,19 @@
     }
     </script>
 
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="stylesheet" href="/assets/css/fontawesome-all.min.css" />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Merriweather:300,700,300italic,700italic%7CSource+Sans+Pro:900&amp;display=swap" />
-    <link rel="stylesheet" href="/assets/css/main.css" />
-    <noscript><link rel="stylesheet" href="/assets/css/noscript.css" /></noscript>
-    <link rel="stylesheet" href="/styles/blog.css" />
-    <link rel="stylesheet" href="/styles/site-nav.css" />
-    <link rel="stylesheet" href="/styles/tools.css" />
-    <link rel="stylesheet" href="/styles/best-next-step.css" />
-    <link rel="stylesheet" href="/styles/shared-expense-setup-guide.css?v=20261114" />
-    <link rel="stylesheet" href="/styles/app-language-support.css" />
+    <link rel="preload" href="/assets/home/manrope.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/assets/home/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/styles/reader.css">
+    <link rel="stylesheet" href="/styles/reader-articles.css">
+    <link rel="stylesheet" href="/styles/app-language-support.css">
+    <link rel="stylesheet" href="/styles/reader-separate-accounts.css">
   </head>
 
-  <body class="is-preload shared-expense-setup-guide-page blog-page site-nav-page">
+  <body class="reader-page article reader-separate-accounts is-preload shared-expense-setup-guide-page blog-page site-nav-page">
     <div id="wrapper" class="fade-in">
       <header id="header"><a href="/" class="logo">You Owe Me</a></header>
-      <nav id="nav">
-        <ul class="links">
-          <li><a href="/">You Owe Me</a></li>
+      <nav id="nav"><a href="/" class="identity"><img width="36" height="36" alt="" src="/images/shared/brand/icon_3_0.png">You Owe Me</a>
+        <ul class="links" id="navigation">
           <li><a href="/solutions/">Solutions</a></li>
           <li><a href="/features/">Features</a></li>
           <li><a href="/reviews/">Reviews</a></li>
@@ -152,29 +145,30 @@
           <li><a href="/compare/">Compare</a></li>
           <li class="active"><a href="/blog/">Blog</a></li>
         </ul>
-      </nav>
+      <div class="navend"><a class="get" href="https://apps.apple.com/us/app/loan-tracker-you-owe-me/id1147058670?ppid=8e720a01-7489-4044-9f6a-0080793442a0&amp;pt=117888502&amp;ct=website_cta&amp;mt=8" data-cta-location="navigation">Get the app <svg class="sym next" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"></path></svg></a><button class="menu" type="button" aria-controls="navigation" aria-label="Open menu" aria-expanded="false"><svg class="sym menu" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24"><path d="M3 8h18M3 16h18"></path></svg><svg class="sym close" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"></path></svg></button></div></nav>
 
-      <main id="main">
+      <main id="main"><div class="read-progress" aria-hidden="true"></div>
         <article class="post featured">
-          <nav class="lt-breadcrumb" aria-label="Breadcrumb">
+<div class="banner">
+
+          <section class="bound ses-hero" aria-labelledby="hero-title">
+            <div class="ses-heroCopy"><nav class="lt-breadcrumb" aria-label="Breadcrumb">
             <a href="/">Home</a>
             <span aria-hidden="true">/</span>
             <a href="/blog/">Blog</a>
             <span aria-hidden="true">/</span>
             <span aria-current="page">How to Track Shared Expenses Without a Joint Account</span>
           </nav>
-
-          <section class="lt-toolsHero ses-hero" aria-labelledby="hero-title">
-            <div class="lt-toolsHeroCopy">
               <p class="lt-eyebrow">Shared expenses &middot; Separate finances</p>
-              <header class="major"><h1 id="hero-title">How to Track Shared Expenses Without a Joint Account</h1></header>
-              <p class="lt-heroBody">You do not need a joint account to keep shared expenses clear. Keep personal spending in your own accounts, record only the costs you both agree are shared, use an agreed rule for dividing them, and keep one current balance until you settle.</p>
-              <p class="lt-heroSupport">The goal is to share the shared part of your money—not your entire financial life.</p>
-              <p class="ses-situationLine">Works for recurring shared costs such as rent, utilities, groceries, household subscriptions, travel, and other expenses you have actually agreed to share.</p>
+              <header class="major"><h1 id="hero-title">How to Track Shared Expenses <em>Without a Joint Account</em></h1></header>
               <div class="lt-ctaRow">
                 <a href="#shared-expense-setup" class="lt-primaryCta">Build your shared-expense setup</a>
                 <a href="#shared-money-layer" class="lt-textCta">See the method first</a>
               </div>
+              <p class="lt-heroBody">You do not need a joint account to keep shared expenses clear. Keep personal spending in your own accounts, record only the costs you both agree are shared, use an agreed rule for dividing them, and keep one current balance until you settle.</p>
+              <p class="lt-heroSupport">The goal is to share the shared part of your money—not your entire financial life.</p>
+              <p class="ses-situationLine">Works for recurring shared costs such as rent, utilities, groceries, household subscriptions, travel, and other expenses you have actually agreed to share.</p>
+
             </div>
             <figure class="ses-heroVisual">
               <img
@@ -189,6 +183,7 @@
             </figure>
           </section>
 
+</div><div class="bound reading ses-reading"><div class="copy">
           <section class="lt-toolsSection ses-section" id="shared-money-layer" aria-labelledby="shared-money-layer-title">
             <p class="lt-sectionEyebrow">The core idea</p>
             <h2 id="shared-money-layer-title">Share the shared part, not everything</h2>
@@ -199,7 +194,7 @@
               <h3 id="shared-layer-definition-title">A shared-money layer is the small record of expenses, shares, and repayments that both people have agreed belong between them. Personal purchases, unrelated income, savings, and other private spending do not need to become part of that record.</h3>
             </aside>
 
-            <figure class="ses-layerDiagram" aria-labelledby="shared-layer-diagram-caption">
+            <figure class="ses-layerDiagram" data-motion aria-labelledby="shared-layer-diagram-caption">
               <div class="ses-layerDiagram__side">
                 <strong>Your finances</strong>
                 <span>Personal spending stays personal.</span>
@@ -239,15 +234,15 @@
 
             <h3>What belongs in the shared layer?</h3>
             <div class="ses-tableWrap" role="region" aria-label="Shared and personal expense examples" tabindex="0">
-              <table class="ses-table">
-                <thead><tr><th scope="col">Usually enters the shared layer</th><th scope="col">Usually stays personal</th></tr></thead>
-                <tbody>
-                  <tr><td>Agreed rent or housing share</td><td>Personal clothing</td></tr>
-                  <tr><td>Agreed utilities</td><td>Individual hobbies</td></tr>
-                  <tr><td>Groceries you both classify as shared</td><td>Personal subscriptions</td></tr>
-                  <tr><td>Shared household subscriptions</td><td>Personal meals or purchases</td></tr>
-                  <tr><td>Shared travel or bookings</td><td>Unrelated savings or spending</td></tr>
-                  <tr><td>Repayments that change the shared balance</td><td>Anything neither person agreed was shared</td></tr>
+              <table role="table" class="ses-table">
+                <thead role="rowgroup"><tr role="row"><th id="separate-1-col-1" role="columnheader" scope="col">Usually enters the shared layer</th><th id="separate-1-col-2" role="columnheader" scope="col">Usually stays personal</th></tr></thead>
+                <tbody role="rowgroup">
+                  <tr role="row"><td role="cell" headers="separate-1-col-1" data-label="Usually enters the shared layer">Agreed rent or housing share</td><td role="cell" headers="separate-1-col-2" data-label="Usually stays personal">Personal clothing</td></tr>
+                  <tr role="row"><td role="cell" headers="separate-1-col-1" data-label="Usually enters the shared layer">Agreed utilities</td><td role="cell" headers="separate-1-col-2" data-label="Usually stays personal">Individual hobbies</td></tr>
+                  <tr role="row"><td role="cell" headers="separate-1-col-1" data-label="Usually enters the shared layer">Groceries you both classify as shared</td><td role="cell" headers="separate-1-col-2" data-label="Usually stays personal">Personal subscriptions</td></tr>
+                  <tr role="row"><td role="cell" headers="separate-1-col-1" data-label="Usually enters the shared layer">Shared household subscriptions</td><td role="cell" headers="separate-1-col-2" data-label="Usually stays personal">Personal meals or purchases</td></tr>
+                  <tr role="row"><td role="cell" headers="separate-1-col-1" data-label="Usually enters the shared layer">Shared travel or bookings</td><td role="cell" headers="separate-1-col-2" data-label="Usually stays personal">Unrelated savings or spending</td></tr>
+                  <tr role="row"><td role="cell" headers="separate-1-col-1" data-label="Usually enters the shared layer">Repayments that change the shared balance</td><td role="cell" headers="separate-1-col-2" data-label="Usually stays personal">Anything neither person agreed was shared</td></tr>
                 </tbody>
               </table>
             </div>
@@ -263,7 +258,7 @@
             <noscript><p class="ses-noScript">The setup planner needs JavaScript to build a personalized result. The guide below still explains the full method, and you can copy the setup checklist manually.</p></noscript>
 
             <div class="ses-plannerShell">
-              <form id="shared-expense-setup-form" novalidate>
+              <form id="shared-expense-setup-form" method="dialog" novalidate>
                 <div id="ses-error-summary" class="ses-errorSummary" role="alert" tabindex="-1" hidden></div>
 
                 <fieldset id="ses-expenses-fieldset" class="ses-fieldset" aria-describedby="ses-expenses-help ses-expenses-error">
@@ -385,11 +380,11 @@
             <h2 id="split-rule-title">Choose a split rule once—not a new argument every time</h2>
             <p>The page should not decide what is “fair” for you. The useful goal is to agree on a rule before the same question comes up again.</p>
             <div class="ses-tableWrap" role="region" aria-label="Shared expense split methods" tabindex="0">
-              <table class="ses-table"><thead><tr><th scope="col">Method</th><th scope="col">Useful when</th></tr></thead><tbody>
-                <tr><th scope="row">50/50</th><td>Both people agree that an equal contribution is appropriate.</td></tr>
-                <tr><th scope="row">Income-proportional</th><td>Both people prefer contributions tied to an agreed income percentage.</td></tr>
-                <tr><th scope="row">Category-based</th><td>Different categories use different rules—for example, rent one way and groceries another.</td></tr>
-                <tr><th scope="row">Custom</th><td>The appropriate share changes by expense or situation.</td></tr>
+              <table role="table" class="ses-table"><thead role="rowgroup"><tr role="row"><th id="separate-2-col-1" role="columnheader" scope="col">Method</th><th id="separate-2-col-2" role="columnheader" scope="col">Useful when</th></tr></thead><tbody role="rowgroup">
+                <tr role="row"><th scope="row" role="rowheader" headers="separate-2-col-1" data-label="Method">50/50</th><td role="cell" headers="separate-2-col-2" data-label="Useful when">Both people agree that an equal contribution is appropriate.</td></tr>
+                <tr role="row"><th scope="row" role="rowheader" headers="separate-2-col-1" data-label="Method">Income-proportional</th><td role="cell" headers="separate-2-col-2" data-label="Useful when">Both people prefer contributions tied to an agreed income percentage.</td></tr>
+                <tr role="row"><th scope="row" role="rowheader" headers="separate-2-col-1" data-label="Method">Category-based</th><td role="cell" headers="separate-2-col-2" data-label="Useful when">Different categories use different rules—for example, rent one way and groceries another.</td></tr>
+                <tr role="row"><th scope="row" role="rowheader" headers="separate-2-col-1" data-label="Method">Custom</th><td role="cell" headers="separate-2-col-2" data-label="Useful when">The appropriate share changes by expense or situation.</td></tr>
               </tbody></table>
             </div>
             <p class="lt-actionLead">A single percentage does not have to control every category. The important part is that both people understand which rule applies before the expense becomes part of the open balance.</p>
@@ -403,11 +398,11 @@
             <p>Separate finances do not require the same participation model for every couple.</p>
             <p class="lt-paragraphGap">The lightest setup that stays clear is usually the better one.</p>
             <div class="ses-tableWrap" role="region" aria-label="Shared expense participation models" tabindex="0">
-              <table class="ses-table"><thead><tr><th scope="col">Need</th><th scope="col">Best operating model</th></tr></thead><tbody>
-                <tr><th scope="row">Only one person needs the working record</th><td>Keep one private record.</td></tr>
-                <tr><th scope="row">One person maintains it; the other only needs visibility</th><td>One person keeps the record and shares a current view.</td></tr>
-                <tr><th scope="row">Exactly two people both need to update it</th><td>Use a private two-person shared record.</td></tr>
-                <tr><th scope="row">Several people need to add or edit</th><td>Use a collaborative group-expense ledger.</td></tr>
+              <table role="table" class="ses-table"><thead role="rowgroup"><tr role="row"><th id="separate-3-col-1" role="columnheader" scope="col">Need</th><th id="separate-3-col-2" role="columnheader" scope="col">Best operating model</th></tr></thead><tbody role="rowgroup">
+                <tr role="row"><th scope="row" role="rowheader" headers="separate-3-col-1" data-label="Need">Only one person needs the working record</th><td role="cell" headers="separate-3-col-2" data-label="Best operating model">Keep one private record.</td></tr>
+                <tr role="row"><th scope="row" role="rowheader" headers="separate-3-col-1" data-label="Need">One person maintains it; the other only needs visibility</th><td role="cell" headers="separate-3-col-2" data-label="Best operating model">One person keeps the record and shares a current view.</td></tr>
+                <tr role="row"><th scope="row" role="rowheader" headers="separate-3-col-1" data-label="Need">Exactly two people both need to update it</th><td role="cell" headers="separate-3-col-2" data-label="Best operating model">Use a private two-person shared record.</td></tr>
+                <tr role="row"><th scope="row" role="rowheader" headers="separate-3-col-1" data-label="Need">Several people need to add or edit</th><td role="cell" headers="separate-3-col-2" data-label="Best operating model">Use a collaborative group-expense ledger.</td></tr>
               </tbody></table>
             </div>
             <aside class="ses-productSoft" aria-labelledby="map-models-title">
@@ -431,11 +426,11 @@
             <p>Tracking every shared expense does not mean transferring money after every shared expense.</p>
             <p class="lt-paragraphGap">A settlement rhythm can keep the record accurate without turning everyday life into constant reimbursement.</p>
             <div class="ses-tableWrap" role="region" aria-label="Shared expense settlement rhythms" tabindex="0">
-              <table class="ses-table"><thead><tr><th scope="col">Rhythm</th><th scope="col">Useful when</th></tr></thead><tbody>
-                <tr><th scope="row">Settle immediately</th><td>Shared expenses are occasional and both people prefer to close each one.</td></tr>
-                <tr><th scope="row">Settle weekly</th><td>Shared spending happens often, but you want the balance cleared regularly.</td></tr>
-                <tr><th scope="row">Settle monthly or after the billing cycle</th><td>Rent, utilities, subscriptions, groceries, and other recurring household costs are easier to review together.</td></tr>
-                <tr><th scope="row">Settle at an agreed threshold</th><td>Both people are comfortable carrying a small balance and prefer fewer transfers.</td></tr>
+              <table role="table" class="ses-table"><thead role="rowgroup"><tr role="row"><th id="separate-4-col-1" role="columnheader" scope="col">Rhythm</th><th id="separate-4-col-2" role="columnheader" scope="col">Useful when</th></tr></thead><tbody role="rowgroup">
+                <tr role="row"><th scope="row" role="rowheader" headers="separate-4-col-1" data-label="Rhythm">Settle immediately</th><td role="cell" headers="separate-4-col-2" data-label="Useful when">Shared expenses are occasional and both people prefer to close each one.</td></tr>
+                <tr role="row"><th scope="row" role="rowheader" headers="separate-4-col-1" data-label="Rhythm">Settle weekly</th><td role="cell" headers="separate-4-col-2" data-label="Useful when">Shared spending happens often, but you want the balance cleared regularly.</td></tr>
+                <tr role="row"><th scope="row" role="rowheader" headers="separate-4-col-1" data-label="Rhythm">Settle monthly or after the billing cycle</th><td role="cell" headers="separate-4-col-2" data-label="Useful when">Rent, utilities, subscriptions, groceries, and other recurring household costs are easier to review together.</td></tr>
+                <tr role="row"><th scope="row" role="rowheader" headers="separate-4-col-1" data-label="Rhythm">Settle at an agreed threshold</th><td role="cell" headers="separate-4-col-2" data-label="Useful when">Both people are comfortable carrying a small balance and prefer fewer transfers.</td></tr>
               </tbody></table>
             </div>
             <p>There is no universally correct settlement rhythm. If you want fewer transfers while the balance stays current, read <a href="/blog/how-to-track-shared-expenses-without-constantly-reconciling-every-transaction/">how to track shared expenses without constantly reconciling every transaction</a>.</p>
@@ -475,13 +470,13 @@
             <p>Maya and Noah keep their bank accounts and personal purchases separate.</p>
             <p class="lt-paragraphGap">They have agreed that rent, groceries, and one streaming subscription are shared 50/50. Their personal clothing, hobbies, and individual memberships stay outside the shared record.</p>
             <div class="ses-tableWrap" role="region" aria-label="Maya and Noah shared balance example" tabindex="0">
-              <table class="ses-table ses-exampleTable"><thead><tr><th scope="col">Event</th><th scope="col">Shared?</th><th scope="col">Effect on the shared balance</th></tr></thead><tbody>
-                <tr><th scope="row">Maya pays $1,200 rent</th><td>Yes &middot; 50/50</td><td>Noah owes Maya $600.</td></tr>
-                <tr><th scope="row">Noah pays $120 for groceries</th><td>Yes &middot; 50/50</td><td>Maya’s $60 share reduces the balance. Noah now owes Maya $540.</td></tr>
-                <tr><th scope="row">Maya pays a $20 shared streaming subscription</th><td>Yes &middot; 50/50</td><td>Noah’s $10 share increases the balance to $550.</td></tr>
-                <tr><th scope="row">Maya buys clothes</th><td>No</td><td>No change.</td></tr>
-                <tr><th scope="row">Noah pays for his gym</th><td>No</td><td>No change.</td></tr>
-                <tr><th scope="row">Noah transfers $550 to Maya</th><td>Settlement</td><td>The shared balance returns to $0.</td></tr>
+              <table role="table" class="ses-table ses-exampleTable"><thead role="rowgroup"><tr role="row"><th id="separate-5-col-1" role="columnheader" scope="col">Event</th><th id="separate-5-col-2" role="columnheader" scope="col">Shared?</th><th id="separate-5-col-3" role="columnheader" scope="col">Effect on the shared balance</th></tr></thead><tbody role="rowgroup">
+                <tr role="row"><th scope="row" role="rowheader" headers="separate-5-col-1" data-label="Event">Maya pays $1,200 rent</th><td role="cell" headers="separate-5-col-2" data-label="Shared?">Yes &middot; 50/50</td><td role="cell" headers="separate-5-col-3" data-label="Effect on the shared balance">Noah owes Maya $600.</td></tr>
+                <tr role="row"><th scope="row" role="rowheader" headers="separate-5-col-1" data-label="Event">Noah pays $120 for groceries</th><td role="cell" headers="separate-5-col-2" data-label="Shared?">Yes &middot; 50/50</td><td role="cell" headers="separate-5-col-3" data-label="Effect on the shared balance">Maya’s $60 share reduces the balance. Noah now owes Maya $540.</td></tr>
+                <tr role="row"><th scope="row" role="rowheader" headers="separate-5-col-1" data-label="Event">Maya pays a $20 shared streaming subscription</th><td role="cell" headers="separate-5-col-2" data-label="Shared?">Yes &middot; 50/50</td><td role="cell" headers="separate-5-col-3" data-label="Effect on the shared balance">Noah’s $10 share increases the balance to $550.</td></tr>
+                <tr role="row"><th scope="row" role="rowheader" headers="separate-5-col-1" data-label="Event">Maya buys clothes</th><td role="cell" headers="separate-5-col-2" data-label="Shared?">No</td><td role="cell" headers="separate-5-col-3" data-label="Effect on the shared balance">No change.</td></tr>
+                <tr role="row"><th scope="row" role="rowheader" headers="separate-5-col-1" data-label="Event">Noah pays for his gym</th><td role="cell" headers="separate-5-col-2" data-label="Shared?">No</td><td role="cell" headers="separate-5-col-3" data-label="Effect on the shared balance">No change.</td></tr>
+                <tr role="row"><th scope="row" role="rowheader" headers="separate-5-col-1" data-label="Event">Noah transfers $550 to Maya</th><td role="cell" headers="separate-5-col-2" data-label="Shared?">Settlement</td><td role="cell" headers="separate-5-col-3" data-label="Effect on the shared balance">The shared balance returns to $0.</td></tr>
               </tbody></table>
             </div>
             <aside class="ses-principleCard"><p><strong>The useful transparency is the shared balance—not complete visibility into each other’s financial lives.</strong></p></aside>
@@ -554,7 +549,7 @@
             <div class="lt-ctaRow ses-productActions">
               <a href="https://apps.apple.com/us/app/loan-tracker-you-owe-me/id1147058670?ppid=8e720a01-7489-4044-9f6a-0080793442a0&amp;pt=117888502&amp;ct=website_cta&amp;mt=8" class="lt-appStoreBtn" aria-label="Download You Owe Me on the App Store" data-track-location="shared_expense_setup_guide_product_primary_cta">
                 <span class="sr-only">Download You Owe Me on the App Store</span>
-                <img src="https://tools.applemediaservices.com/api/badges/download-on-the-app-store/black/en-us?size=250x83" alt="Download You Owe Me on the App Store" />
+                <img src="/images/shared/app-store/download-on-the-app-store-black.svg" width="250" height="83" loading="lazy" alt="Download You Owe Me on the App Store" />
               </a>
               <a href="/features/" class="lt-textCta">See all You Owe Me features</a>
               <a href="/privacy-and-data/" class="lt-textCta">Privacy and data in You Owe Me</a>
@@ -586,11 +581,12 @@
             <h2 id="final-cta-title">Separate finances do not have to mean separate memories</h2>
             <p>If your shared balance keeps changing through groceries, bills, subscriptions, travel, repayments, or recurring costs, keep the shared record in one place instead of rebuilding it from messages every time.</p>
             <p class="lt-paragraphGap">You Owe Me keeps the balance, history, repayments, and sharing options connected while unrelated personal spending stays outside the record.</p>
-            <div class="lt-ctaRow"><a href="https://apps.apple.com/us/app/loan-tracker-you-owe-me/id1147058670?ppid=8e720a01-7489-4044-9f6a-0080793442a0&amp;pt=117888502&amp;ct=website_cta&amp;mt=8" class="lt-appStoreBtn" aria-label="Download You Owe Me on the App Store" data-track-location="shared_expense_setup_guide_final_primary_cta"><span class="sr-only">Download You Owe Me on the App Store</span><img src="https://tools.applemediaservices.com/api/badges/download-on-the-app-store/black/en-us?size=250x83" alt="Download You Owe Me on the App Store" /></a><a href="/quick-start/" class="lt-textCta">See how You Owe Me works</a></div>
+            <div class="lt-ctaRow"><a href="https://apps.apple.com/us/app/loan-tracker-you-owe-me/id1147058670?ppid=8e720a01-7489-4044-9f6a-0080793442a0&amp;pt=117888502&amp;ct=website_cta&amp;mt=8" class="lt-appStoreBtn" aria-label="Download You Owe Me on the App Store" data-track-location="shared_expense_setup_guide_final_primary_cta"><span class="sr-only">Download You Owe Me on the App Store</span><img src="/images/shared/app-store/download-on-the-app-store-black.svg" width="250" height="83" loading="lazy" alt="Download You Owe Me on the App Store" /></a><a href="/quick-start/" class="lt-textCta">See how You Owe Me works</a></div>
           </section>
 
           <p class="lt-pageMeta">Published <time datetime="2026-08-10">August 10, 2026</time> &middot; Updated <time datetime="2026-11-14">November 14, 2026</time></p>
           <ul class="actions lt-actions"><li><a href="/blog/" class="button">Back to blog</a></li></ul>
+</div></div>
         </article>
       </main>
 
@@ -614,13 +610,8 @@
     <script src="/scripts/sales.js?v=kohome20261106"></script>
     <script src="/scripts/shared-expense-setup-planner.js?v=20261114"></script>
     <script type="module" src="/scripts/analytics.js?v=komoney20261106"></script>
-    <script src="/assets/js/jquery.min.js"></script>
-    <script src="/assets/js/jquery.scrollex.min.js"></script>
-    <script src="/assets/js/jquery.scrolly.min.js"></script>
-    <script src="/assets/js/browser.min.js"></script>
-    <script src="/assets/js/breakpoints.min.js"></script>
-    <script src="/assets/js/util.js"></script>
-    <script src="/assets/js/main.js?v=kohome20261106"></script>
     <script src="/scripts/app-language-support.js?v=kohome20261106"></script>
+    <script src="/scripts/reader.js"></script>
+    <script src="/scripts/reader-separate-accounts.js"></script>
   </body>
 </html>
