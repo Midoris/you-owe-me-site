@@ -238,17 +238,9 @@
     }
     </script>
 
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="stylesheet" href="/assets/css/fontawesome-all.min.css" />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Merriweather:300,700,300italic,700italic%7CSource+Sans+Pro:900&amp;display=swap" />
-    <link rel="stylesheet" href="../../assets/css/main.css" />
-    <noscript><link rel="stylesheet" href="../../assets/css/noscript.css" /></noscript>
-    <link rel="stylesheet" href="../../styles/site-nav.css?v=ar20261020" />
-    <link rel="stylesheet" href="../../styles/solutions.css" />
-    <link rel="stylesheet" href="../../styles/solution-detail.css?v=moneyowed20261212-1" />
+    <link rel="stylesheet" href="/styles/reader.css" />
+    <link rel="stylesheet" href="/styles/reader-solutions.css" />
     <link rel="stylesheet" href="../../styles/iphone-handoff.css?v=iphone-handoff-phase-d-20260914-1" />
-    <link rel="stylesheet" href="../../styles/best-next-step.css" />
     <link rel="stylesheet" href="/styles/app-language-support.css" />
     <link rel="stylesheet" href="/styles/anniversary-signals.css?v=anniversary-signals-1" />
       <link rel="stylesheet" href="/styles/loan-import-entry.css?v=20260925-mobile-layout-1" />
@@ -324,27 +316,29 @@
       }
     </style>
     <link rel="stylesheet" href="/styles/app-screens.css?v=20261215-1" />
+    <link rel="stylesheet" href="/styles/reader-loan-import.css" />
+    <link rel="stylesheet" href="/styles/reader-money-owed.css" />
   </head>
 
-  <body class="is-preload solutions-page solution-detail-page money-owed-solution-page site-nav-page">
+  <body class="reader-page reader-solution is-preload solutions-page solution-detail-page money-owed-solution-page site-nav-page">
     <div id="wrapper" class="fade-in">
       <header id="header">
         <a href="/" class="logo">You Owe Me</a>
       </header>
 
       <nav id="nav">
-        <ul class="links">
-          <li><a href="/">You Owe Me</a></li>
+        <a class="identity" href="/"><img src="/images/shared/brand/icon_3_0.png" alt="" width="36" height="36">You Owe Me</a>
+        <ul class="links" id="navigation">
           <li class="active"><a href="/solutions/">Solutions</a></li>
           <li><a href="/features/">Features</a></li>
           <li><a href="/reviews/">Reviews</a></li>
           <li><a href="/tools/">Tools</a></li>
           <li><a href="/compare/">Compare</a></li>
           <li><a href="/blog/">Blog</a></li>
-        </ul>
-      </nav>
+        </ul><div class="navend"><a class="get" href="https://apps.apple.com/us/app/loan-tracker-you-owe-me/id1147058670?ppid=0ad25f49-9026-4d8b-99ea-9581a98702db&amp;pt=117888502&amp;ct=website_cta&amp;mt=8" data-cta-location="navigation">Get the app <svg class="sym next" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"></path></svg></a><button class="menu" type="button" aria-controls="navigation" aria-label="Open menu" aria-expanded="false"><svg class="sym menu" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24"><path d="M3 8h18M3 16h18"></path></svg><svg class="sym close" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"></path></svg></button></div>
+      </nav><div class="read-progress" aria-hidden="true"></div>
 
-      <div id="main">
+      <div id="main" role="main">
         <article class="post featured">
           <nav class="lt-breadcrumb" aria-label="Breadcrumb">
             <a href="../../">You Owe Me</a>
@@ -359,7 +353,7 @@
               <div class="lt-detailHeroContent">
                 <p class="lt-eyebrow">Money-owed tracker for iPhone and iPad</p>
                 <header class="major">
-                  <h1>Simple App to Track Who Owes You Money</h1>
+                  <h1>Simple App to Track <span class="solution-heading-accent">Who Owes You Money</span></h1>
                 </header>
                 <p>You Owe Me tracks what you owe and what others owe you. Log each repayment to see the balance with each person.</p>
                 <div data-app-language-support-anchor hidden></div>
@@ -399,7 +393,7 @@
                   </div>
                 </section>
               </div>
-              <figure class="lt-detailHeroVisual money-owed-balance-preview">
+              <div class="money-owed-hero-scene" data-motion><figure class="lt-detailHeroVisual money-owed-balance-preview">
                 <img
                   src="/images/shared/screens-734/en/guide/tickets-alex.webp"
                   alt="Alex owes you $90 after repaying $30 of the $120 you paid for tickets."
@@ -411,7 +405,7 @@
                 <figcaption>
                   <a href="/images/shared/screens-734/en/alex-screen-full.webp">View full repayment history</a>
                 </figcaption>
-              </figure>
+              </figure><img class="money-owed-ticket" src="/assets/home/objects/ticket.webp" alt="" width="256" height="256" aria-hidden="true"></div>
             </div>
           </section>
 
@@ -459,7 +453,7 @@
             <article id="loan-and-iou-example" tabindex="-1">
               <div>
                 <span>Example &middot; Loan and IOU</span>
-                <h3>The loan is paid off. Why does Mia still owe you $40?</h3>
+                <h3>The loan is paid off. Why does Mia still owe you <span class="money-owed-open-amount">$40</span>?</h3>
                 <p>Mia’s $100 and $200 payments covered her $300 interest-free loan. She still owes you $40 for tickets.</p>
               </div>
               <table aria-label="What Mia still owes you after each loan payment">
@@ -857,14 +851,8 @@
     <script src="/scripts/anniversary-announcement.js?v=kohome20261106"></script>
     <script type="module" src="../../scripts/analytics.js?v=komoney20261106"></script>
     <script type="module" src="../../scripts/iphone-handoff.mjs?v=iphone-handoff-phase-d-20260914-1"></script>
-    <script src="../../assets/js/jquery.min.js"></script>
-    <script src="../../assets/js/jquery.scrollex.min.js"></script>
-    <script src="../../assets/js/jquery.scrolly.min.js"></script>
-    <script src="../../assets/js/browser.min.js"></script>
-    <script src="../../assets/js/breakpoints.min.js"></script>
-    <script src="../../assets/js/util.js"></script>
-    <script src="../../assets/js/main.js?v=kohome20261106"></script>
     <script src="/scripts/app-language-support.js?v=kohome20261106"></script>
       <script type="module" src="/scripts/loan-import-entry.mjs?v=20261018-review1"></script>
+    <script src="/scripts/reader.js"></script>
   </body>
 </html>

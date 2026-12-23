@@ -12,6 +12,31 @@ const base='f1cd0a162780fa00511d71105824dae82890a5fd';
 const old=file=>execFileSync('git',['show',base+':'+file],{encoding:'utf8'});
 const file='solutions/app-to-track-money-owed/index.html',raw=read(file),doc=parseStaticPage(raw),parent=parseStaticPage(old(file)),attrs=n=>Object.fromEntries([...n.attributes]);
 const admissions=JSON.parse(read('tests/fixtures/money-owed-clarity-reviewed-admissions.json'));
+const readerBaseline=execFileSync('git',['show','9f9ffa29:'+file],{encoding:'utf8'});
+const readerStoreUrl='https://apps.apple.com/us/app/loan-tracker-you-owe-me/id1147058670?ppid=0ad25f49-9026-4d8b-99ea-9581a98702db&pt=117888502&ct=website_cta&mt=8';
+function assertReaderShell(source){
+ const page=parseStaticPage(source),original=parseStaticPage(readerBaseline),nav=page.querySelector('#nav'),brand=nav.querySelector('.identity'),get=nav.querySelector('.get'),links=page.querySelector('#navigation'),menu=nav.querySelector('button.menu');
+ assert.equal(nav.querySelectorAll('.identity').length,1);assert.equal(nav.querySelectorAll('.get').length,1);
+ assert.deepEqual(attrs(brand),{class:'identity',href:'/'});assert.deepEqual(attrs(get),{class:'get',href:readerStoreUrl,'data-cta-location':'navigation'});
+ assert.deepEqual(attrs(brand.querySelector('img')),{src:'/images/shared/brand/icon_3_0.png',alt:'',width:'36',height:'36'});
+ assert.equal(brand.parentNode,nav);assert.equal(links.parentNode,nav);assert.equal(get.parentNode.parentNode,nav);assert.equal(get.parentNode.className,'navend');
+ assert.deepEqual(attrs(links),{class:'links',id:'navigation'});assert.equal(links.tagName,'ul');
+ assert.deepEqual(attrs(menu),{class:'menu',type:'button','aria-controls':'navigation','aria-label':'Open menu','aria-expanded':'false'});
+ assert.equal(nav.querySelectorAll('a[href="/"]').length,1);assert.equal(links.querySelectorAll('a[href="/"]').length,0);
+ const oldHome=original.querySelector('#nav').querySelectorAll('a[href]').find(n=>n.getAttribute('href')==='/');
+ // Two new masthead anchors replace one old Home list anchor: net +1, not a duplicate Home link.
+ assert.equal(page.querySelectorAll('a[href]').length,original.querySelectorAll('a[href]').length+1);
+ assert.deepEqual(page.querySelectorAll('a[href]').filter(n=>n!==brand&&n!==get).map(attrs),original.querySelectorAll('a[href]').filter(n=>n!==oldHome).map(attrs));
+ const ids=page.querySelectorAll('[id]').map(n=>n.id);assert.equal(ids.length,new Set(ids).size);
+ assert.deepEqual(ids.filter(id=>id!=='navigation'),original.querySelectorAll('[id]').map(n=>n.id));
+ for(const n of original.querySelectorAll('[id]'))assert.deepEqual(attrs(page.querySelector('[id="'+n.id+'"]')),n.id==='main'?{...attrs(n),role:'main'}:attrs(n));
+ const retired=['jquery.min.js','jquery.scrollex.min.js','jquery.scrolly.min.js','browser.min.js','breakpoints.min.js','util.js','main.js?v=kohome20261106'].map(n=>'../../assets/js/'+n);
+ // The static DOM helper omits script elements; inspect actual source attributes instead.
+ const scriptAttributes=text=>[...text.matchAll(/<script\b([^>]*\bsrc="[^"]+"[^>]*)>\s*<\/script>/g)].map(m=>Object.fromEntries([...m[1].matchAll(/([\w:-]+)="([^"]*)"/g)].map(a=>[a[1],a[2]])));
+ assert.deepEqual(scriptAttributes(source),[...scriptAttributes(readerBaseline).filter(n=>!retired.includes(n.src)),{src:'/scripts/reader.js'}]);
+ assert.deepEqual(page.querySelectorAll('link[rel="stylesheet"]').map(n=>n.getAttribute('href')),['/styles/reader.css','/styles/reader-solutions.css','../../styles/iphone-handoff.css?v=iphone-handoff-phase-d-20260914-1','/styles/app-language-support.css','/styles/anniversary-signals.css?v=anniversary-signals-1','/styles/loan-import-entry.css?v=20260925-mobile-layout-1','/styles/app-screens.css?v=20261215-1','/styles/reader-loan-import.css','/styles/reader-money-owed.css']);
+ assert.equal(page.querySelector('h1').textContent,original.querySelector('h1').textContent);assert.equal(page.querySelector('h1 .solution-heading-accent').textContent,'Who Owes You Money');
+}
 
 test('money-owed clarity inverses remain unique, literal, parent-safe and mutation-sensitive',()=>{
  assert.deepEqual(Object.keys(admissions).sort(),[file,'styles/solution-detail.css','content/content-registry.mjs','sitemap.xml'].sort());
@@ -37,9 +62,20 @@ test('raw discovery and workflow copy keeps both people and reciprocal balances 
  assert.equal(example.closest('details'), null);
  assert.deepEqual(attrs(link), {href: '#loan-and-iou-example'});
  assert.deepEqual(attrs(example), {id: 'loan-and-iou-example', tabindex: '-1'});
- assert.deepEqual(doc.querySelectorAll('a[href]').filter(n => n !== link).map(attrs), parent.querySelectorAll('a[href]').map(attrs));
- assert.deepEqual(doc.querySelectorAll('[id]').filter(n => n !== example).map(attrs), parent.querySelectorAll('[id]').map(attrs));
- assert.deepEqual(doc.querySelectorAll('script[src]').map(attrs), parent.querySelectorAll('script[src]').map(attrs));
+ const authored=readFileSync(new URL('../'+file,import.meta.url),'utf8');assertReaderShell(authored);
+ const getTag=authored.match(/<a class="get"[\s\S]*?<\/a>/)[0];
+ for(const mutation of[
+  authored.replace('class="identity" href="/"','class="identity" href="/wrong/"'),
+  authored.replace('data-cta-location="navigation"','data-cta-location="wrong"'),
+  authored.replace(getTag,getTag+getTag),
+  authored.replace('href="#money-owed-first-minute-title"','href="#wrong"'),
+  authored.replace('id="platform-availability"','id="lost-platform"'),
+  authored.replace('id="navigation"','id="wrong-navigation"'),
+  authored.replace('aria-controls="navigation"','aria-controls="wrong-navigation"'),
+  authored.replace('href="/styles/reader.css"','href="/styles/wrong.css"'),
+  authored.replace('<ul class="links" id="navigation">','<a href="/">Duplicate Home</a><ul class="links" id="navigation">'),
+  authored.replace('</body>','<script src="/scripts/unreviewed.js"></script></body>'),
+ ]){assert.notEqual(mutation,authored);assert.throws(()=>assertReaderShell(mutation));}
  assert.deepEqual(doc.querySelectorAll('link[rel="alternate"]').map(attrs), parent.querySelectorAll('link[rel="alternate"]').map(attrs));
 });
 
