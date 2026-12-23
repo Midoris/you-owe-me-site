@@ -1,3 +1,4 @@
+import { normalizeReviewedLoanJaReaderSource as restoreLoanReader } from '../tests/helpers/reviewed-loan-ja-reader.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -12,19 +13,33 @@ import {renderLocaleHtml} from './sync-site-locales.mjs';
 import {createIphoneHandoff} from './iphone-handoff.mjs';
 const base='b9b072c3a084d09657aab2cc288fd3701ec0d3ec',route='/ja/solutions/personal-loan-repayment-tracker/',file=route.slice(1)+'index.html',cssFile='styles/personal-loan-repayment-ja.css';
 const read=f=>normalizeReviewedScreensSource(fs.readFileSync(new URL('../'+f,import.meta.url),'utf8'), f),old=f=>execFileSync('git',['show',base+':'+f],{encoding:'utf8',maxBuffer:14*1024*1024});
+// Only the historical inverse fixture sees the previous shell. Exercise the current DOM below.
+const openingSource=f=>normalizeReviewedScreensSource(restoreLoanReader(fs.readFileSync(new URL('../'+f,import.meta.url),'utf8'),f),f);
 const html=read(file),prior=old(file),doc=parseStaticPage(html),before=parseStaticPage(prior),text=n=>{assert.ok(n);return n.textContent.replace(/\s+/g,' ').trim();},attrs=n=>Object.fromEntries(n.attributes);
 const block=(source,name)=>{const found=source.match(new RegExp('<!-- '+name+':start -->[\\s\\S]*?<!-- '+name+':end -->'));assert.ok(found);return found[0];};
 const store='https://apps.apple.com/app/id1147058670?pt=117888502&ct=website_cta&mt=8';
 
 test('JA loan exact inverses recover four parent sources with every mutation, duplicate, Buffer and path guard',()=>{
- const counts=assertExactReviewedInverses({files:[file,cssFile,'content/site-locales.mjs','sitemap.xml'],admissions:JSON.parse(read('tests/fixtures/japanese-loan-opening-reviewed-admissions.json')),readSource:read,readBase:old,normalize:normalizeReviewedJapaneseLoanOpeningSource,normalizeAll:normalizeReviewedSeoSource});
+ const counts=assertExactReviewedInverses({files:[file,cssFile,'content/site-locales.mjs','sitemap.xml'],admissions:JSON.parse(read('tests/fixtures/japanese-loan-opening-reviewed-admissions.json')),readSource:openingSource,readBase:old,normalize:normalizeReviewedJapaneseLoanOpeningSource,normalizeAll:normalizeReviewedSeoSource});
  assert.equal(counts.paths,4);assert.ok(counts.fragments>10);assert.equal(counts.mutatedInputs,counts.fragments*3);assert.equal(counts.duplicateInputs,counts.fragments);
 });
 
 test('real DOM opens with one hero, two distinct balances and an ordinary badge before the three useful jumps',()=>{
- const main=doc.querySelector('#main'),children=main.children.filter(n=>n.tagName!=='#text');assert.equal(children[0].tagName,'div');assert.equal(children[0].className,'ja-loan-opening');assert.equal(children[0].getAttribute('aria-labelledby'),null);assert.equal(children.filter(n=>n.tagName==='article').length,1);
- const hero=children[0].querySelector('.ja-loan-hero'),copy=hero.querySelector('.plrt-hero__content');assert.equal(text(hero.querySelector('h1')),'友人や家族との貸し借りと返済計画');assert.equal(doc.querySelectorAll('h1').length,1);assert.equal(hero.getAttribute('aria-labelledby'),'page-title');
- assert.deepEqual(hero.querySelectorAll('.ja-loan-opening-results dt').map(text),['今月分の残り','貸し借り全体の残額']);assert.deepEqual(hero.querySelectorAll('.ja-loan-opening-results dd').map(text),['5,000円','105,000円']);assert.ok(text(hero).includes('パソコン代として友人の悠太さんに貸した120,000円（無利息）'));assert.ok(text(hero).includes('毎月20,000円ずつ返してもらう約束で、今月は15,000円を受け取りました。'));assert.equal(text(hero.querySelector('.ja-loan-opening-included')),'今月分の5,000円は、残額の105,000円に含まれます。');
+ const previous=parseStaticPage(openingSource(file)),priorMain=previous.querySelector('#main');
+ const main=doc.querySelector('#main'),children=priorMain.children.filter(n=>n.tagName!=='#text');assert.equal(children[0].tagName,'div');assert.equal(children[0].className,'ja-loan-opening');assert.equal(children[0].getAttribute('aria-labelledby'),null);assert.equal(children.filter(n=>n.tagName==='article').length,1);
+ const oldHero=children[0].querySelector('.ja-loan-hero');
+ assert.deepEqual(oldHero.querySelectorAll('.ja-loan-opening-results dt').map(text),['今月分の残り','貸し借り全体の残額']);
+ assert.deepEqual(oldHero.querySelectorAll('.ja-loan-opening-results dd').map(text),['5,000円','105,000円']);
+ assert.equal(main.children.filter(n=>n.tagName==='article').length,1);
+ assert.equal(main.querySelectorAll('.ja-loan-opening').length,1);
+ assert.equal(main.querySelectorAll('.ja-loan-hero').length,1);
+ const hero=main.querySelector('.ja-loan-opening .ja-loan-hero'),copy=hero.querySelector('.plrt-hero__content');assert.equal(text(hero.querySelector('h1')),'友人や家族との貸し借りと返済計画');assert.equal(doc.querySelectorAll('h1').length,1);assert.equal(hero.getAttribute('aria-labelledby'),'page-title');
+ assert.deepEqual(hero.querySelectorAll('.ja-loan-opening-results dt').map(text),['貸し借り全体の残額','今月分の残り']);
+ const amounts=hero.querySelectorAll('.ja-loan-opening-results dd');
+ assert.equal(amounts.length,2);
+ assert.deepEqual(amounts.map(n=>text(n.querySelector('.ja-loan-token'))),['105,000円','5,000円']);
+ assert.equal(amounts[0].querySelector('.lj-inner-results dd'),amounts[1]);
+ assert.ok(text(hero).includes('パソコン代として友人の悠太さんに貸した120,000円（無利息）'));assert.ok(text(hero).includes('毎月20,000円ずつ返してもらう約束で、今月は15,000円を受け取りました。'));assert.equal(text(hero.querySelector('.ja-loan-opening-included')),'今月分の5,000円は、残額の105,000円に含まれます。');
  const actions=copy.querySelector('.ja-loan-main-actions'),jumps=copy.querySelector('.ja-loan-opening-jumps');assert.ok(copy.children.indexOf(actions)<copy.children.indexOf(jumps));assert.deepEqual(jumps.querySelectorAll('a').map(n=>[text(n),n.getAttribute('href')]),[['追加で返済があったら？','#loan-example'],['途中から記録する','#in-progress-heading'],['返済計画を立てる','#realistic-plan-heading']]);for(const a of jumps.querySelectorAll('a'))assert.equal(doc.querySelector(a.getAttribute('href')).closest('details'),null);assert.equal(hero.querySelectorAll('[data-app-language-support-anchor]').length,1);assert.equal(text(hero.querySelector('.plrt-support-line')),'標準の無料枠で、返済計画を同時に1件まで使えます。');
 });
 
@@ -38,7 +53,9 @@ test('all previous destinations, IDs, measured actions, BNS, import offer and sc
  const ids=doc.querySelectorAll('[id]').map(n=>n.getAttribute('id'));assert.ok(ids.length>25);assert.ok(ids.every(Boolean));assert.equal(new Set(ids).size,ids.length);for(const node of before.querySelectorAll('[id]'))assert.ok(ids.includes(node.getAttribute('id')),node.getAttribute('id'));
  const hrefs=new Set(doc.querySelectorAll('a').map(n=>n.getAttribute('href')));assert.ok(hrefs.size>30);for(const a of before.querySelectorAll('a'))assert.ok(hrefs.has(a.getAttribute('href')),a.getAttribute('href'));
  const measured=d=>d.querySelectorAll('[data-track-location]').map(n=>[n.getAttribute('href'),...Object.entries(attrs(n)).filter(([k])=>k.startsWith('data-'))]);assert.ok(measured(before).length>3);assert.deepEqual(measured(doc),measured(before));for(const name of ['localized-next-step','loan-import-offer'])assert.equal(block(html,name),block(prior,name));
- const scripts=s=>[...s.matchAll(/<script\b[^>]*>[\s\S]*?<\/script>/g)].filter(m=>!m[0].includes('application/ld+json')).map(m=>m[0]);assert.ok(scripts(prior).length>5);assert.deepEqual(scripts(html),scripts(prior));assert.equal(doc.querySelector('[data-tool-transfer]'),null);
+ const scripts=s=>[...s.matchAll(/<script\b[^>]*>[\s\S]*?<\/script>/g)].filter(m=>!m[0].includes('application/ld+json')).map(m=>m[0]);assert.ok(scripts(prior).length>5);assert.deepEqual(scripts(openingSource(file)),scripts(prior));
+ assert.deepEqual(scripts(html),['<script src="/scripts/reader-locale-guides.js"></script>','<script src="/scripts/reader.js"></script>',...scripts(prior).filter(s=>!s.startsWith('<script src="/assets/js/'))]);
+ assert.equal(doc.querySelector('[data-tool-transfer]'),null);
 });
 
 test('metadata keeps the strong original title, synchronizes H1/schema description and dates while preserving canonical and alternates',()=>{
@@ -50,7 +67,16 @@ test('metadata keeps the strong original title, synchronizes H1/schema descripti
 });
 
 test('locale nav is byte-identical, follows the author hero and remains idempotent across all real generator routes',()=>{
- assert.equal(block(html,'japanese-section'),block(prior,'japanese-section'));const article=doc.querySelector('article.post.featured');assert.equal(article.children.filter(n=>n.tagName!=='#text')[0].tagName,'nav');assert.equal(article.querySelectorAll('.site-locale-section a').length,8);assert.ok(html.indexOf('class="ja-loan-opening"')<html.indexOf('japanese-section:start'));assert.equal(renderLocaleHtml(html,'/solutions/personal-loan-repayment-tracker/','ja'),html);
+ assert.equal(block(html,'japanese-section'),block(prior,'japanese-section'));const article=doc.querySelector('article.post.featured');const first=article.children.filter(n=>n.tagName!=='#text').slice(0,4);
+ assert.deepEqual(first.map(n=>n.tagName),['nav','h2','nav','div']);
+ assert.equal(first[0],article.querySelector('.site-locale-section'));
+ assert.equal(first[1].className,'ja-loan-guides-title sr-only');
+ assert.equal(first[3],article.querySelector('.ja-loan-opening'));
+ const guides=html.indexOf('<script src="/scripts/reader-locale-guides.js"></script>');
+ assert.ok(guides>html.indexOf('japanese-section:end')&&guides<html.indexOf('class="lt-breadcrumb"'));
+ assert.equal(first[2],article.querySelector('.lt-breadcrumb'));assert.equal(article.querySelectorAll('.site-locale-section a').length,8);const priorOpening=openingSource(file);
+ assert.ok(priorOpening.indexOf('class="ja-loan-opening"')<priorOpening.indexOf('japanese-section:start'));
+ assert.ok(html.indexOf('japanese-section:end')<html.indexOf('class="ja-loan-opening"'));assert.equal(renderLocaleHtml(html,'/solutions/personal-loan-repayment-tracker/','ja'),html);
  let count=0;for(const locale of siteLocales){if(locale.code==='en')continue;for(const page of locale.pages){const target=page[locale.code];if(!target||page.complete===false)continue;const path=target.slice(1)+'index.html';assert.equal(renderLocaleHtml(read(path),page.en,locale.code),read(path),path);count++;}}assert.ok(count>=60);assert.equal(read('scripts/sync-site-locales.mjs'),old('scripts/sync-site-locales.mjs'));
 });
 
@@ -72,5 +98,6 @@ test('real stock pairing preserves main attribution and handles delayed QR, focu
 });
 
 test('appended CSS is page-scoped and guards real narrow rails, caption positioning, readable values, focus and hidden priority',()=>{
- const css=read(cssFile),prefix=old(cssFile);assert.ok(css.startsWith(prefix.trimEnd()));const added=css.slice(prefix.trimEnd().length);assert.ok(added.length>10000);assert.equal((added.match(/\{/g)||[]).length,(added.match(/\}/g)||[]).length);for(const match of added.replace(/\/\*[\s\S]*?\*\//g,'').matchAll(/([^{}]+)\{/g)){const selector=match[1].trim();if(!selector.startsWith('@'))assert.ok(selector.startsWith('html[lang="ja"] body.personal-loan-repayment-tracker-page')||selector.startsWith('html[lang="ja"]:has(> body.personal-loan-repayment-tracker-page)'),selector);}assert.doesNotMatch(added,/100vw|overflow-x:\s*(?:hidden|clip)/);for(const token of ['min-width: 0','overflow-x: visible','min-height: 44px','width: 174px','height: auto','width: 176px; height: 176px','outline: 3px solid #355428','ja-loan-hero-handoff:not([hidden]):focus-within','[hidden] { display: none !important','caption { position: static; display: block; width: 100%; height: auto','clip: auto; clip-path: none','scroll-margin-top: 4.5rem','min-height: 0','box-sizing: border-box','right: max(16px,env(safe-area-inset-right,0px))'])assert.ok(added.includes(token),token);assert.match(added,/\.ja-loan-example-store a \{ display: inline-flex; align-items: center; min-height: 44px; padding-block: \.5rem; text-decoration: underline;/);assert.match(html,/personal-loan-repayment-ja\.css\?v=loanopening20261213-1/);
+ const css=read(cssFile),prefix=old(cssFile);assert.ok(css.startsWith(prefix.trimEnd()));const added=css.slice(prefix.trimEnd().length);assert.ok(added.length>10000);assert.equal((added.match(/\{/g)||[]).length,(added.match(/\}/g)||[]).length);for(const match of added.replace(/\/\*[\s\S]*?\*\//g,'').matchAll(/([^{}]+)\{/g)){const selector=match[1].trim();if(!selector.startsWith('@'))assert.ok(selector.startsWith('html[lang="ja"] body.personal-loan-repayment-tracker-page')||selector.startsWith('html[lang="ja"]:has(> body.personal-loan-repayment-tracker-page)'),selector);}assert.doesNotMatch(added,/100vw|overflow-x:\s*(?:hidden|clip)/);for(const token of ['min-width: 0','overflow-x: visible','min-height: 44px','width: 174px','height: auto','width: 176px; height: 176px','outline: 3px solid #355428','ja-loan-hero-handoff:not([hidden]):focus-within','[hidden] { display: none !important','caption { position: static; display: block; width: 100%; height: auto','clip: auto; clip-path: none','scroll-margin-top: 4.5rem','min-height: 0','box-sizing: border-box','right: max(16px,env(safe-area-inset-right,0px))'])assert.ok(added.includes(token),token);assert.match(added,/\.ja-loan-example-store a \{ display: inline-flex; align-items: center; min-height: 44px; padding-block: \.5rem; text-decoration: underline;/);assert.equal(doc.querySelectorAll('link').filter(n=>n.getAttribute('rel')==='stylesheet'&&n.getAttribute('href')==='/styles/reader-repayment-plan-ja.css').length,1);
+ assert.match(openingSource(file),/personal-loan-repayment-ja\.css\?v=loanopening20261213-1/);
 });

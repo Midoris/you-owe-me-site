@@ -1,0 +1,129 @@
+/* Japanese loan: one computer obligation, with the monthly remainder inside it.
+   White / mint reader contract, original Japanese screens and wording. */
+body.reader-loan-ja{--display:Man,-apple-system,BlinkMacSystemFont,'Hiragino Sans','Yu Gothic',Meiryo,sans-serif;font-family:DM,-apple-system,BlinkMacSystemFont,'Hiragino Sans','Yu Gothic',Meiryo,sans-serif;letter-spacing:0;line-height:1.9;line-break:strict;word-break:normal}
+body.reader-loan-ja #main{container:loan-ja-main / inline-size}
+body.reader-loan-ja #main :is(h1,h2,h3,h4,summary,.plrt-eyebrow,.plrt-card__eyebrow){letter-spacing:0;text-transform:none;word-break:normal;line-break:strict}
+body.reader-loan-ja .ja-loan-guides-title{font-size:14px;line-height:1.8;margin:22px var(--side) 0;color:var(--sub)}
+body.reader-loan-ja .lt-breadcrumb{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px;margin:20px var(--side);font-size:12px;line-height:1.8}
+body.reader-loan-ja .lt-breadcrumb>[aria-hidden=true]{display:none}
+body.reader-loan-ja .lt-breadcrumb>a~a:before,body.reader-loan-ja .lt-breadcrumb>[aria-current]:before{content:'/' / '';margin-inline-end:8px;color:var(--sub)}
+body.reader-loan-ja .plrt-hero{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:30px 7%;padding:35px var(--side) 56px;align-items:center;background:radial-gradient(ellipse at 80% 48%,#d3f2e1,transparent 55%),linear-gradient(#fff,#f3fcf7);border-radius:0 0 48px 48px}
+body.reader-loan-ja .plrt-hero__content{display:block;min-width:0}
+body.reader-loan-ja .plrt-hero .plrt-eyebrow{margin:0 0 16px;padding:0;border:0;font-size:13px;line-height:1.7}
+body.reader-loan-ja h1{font-size:clamp(32px,3.5vw,46px);line-height:1.55;max-width:none;text-wrap:balance;letter-spacing:0;font-weight:780}
+body.reader-loan-ja .ja-loan-title-part:last-child{color:var(--green)}
+body.reader-loan-ja .plrt-hero__answer{font-size:18px;line-height:1.95;margin-top:22px;max-width:32em}
+body.reader-loan-ja .ja-loan-main-actions{margin-top:24px;min-height:56px;align-items:center}
+body.reader-loan-ja .lt-appStoreBtn{display:inline-block;width:151px;max-width:100%;padding:0;border:0;border-radius:0;background:none;box-shadow:none;line-height:0}
+body.reader-loan-ja .lt-appStoreBtn img{width:100%;height:auto;aspect-ratio:108.85157 / 40}
+body.reader-loan-ja .ja-loan-main-actions:has(>#ja-loan-primary-download[hidden]):after{content:'';visibility:hidden;pointer-events:none;display:block;flex:none;box-sizing:border-box;inline-size:151px;max-inline-size:100%;aspect-ratio:108.85157 / 40}
+body.reader-loan-ja .plrt-support-line{font-size:14px;line-height:1.9;margin-top:16px;max-width:35em}
+body.reader-loan-ja .ja-loan-opening-jumps{display:flex;flex-wrap:wrap;gap:10px 25px;margin-top:20px;font-size:15px;line-height:1.85}
+body.reader-loan-ja .ja-loan-opening-jumps a{display:inline-flex;align-items:center;min-height:44px;max-width:100%;text-underline-offset:4px}
+body.reader-loan-ja .lj-loan-sheet{position:relative;align-self:center;padding:33px;background:#fffffff2;border:1px solid #d3e9dc;border-radius:28px;box-shadow:0 20px 45px #17452c11;margin-top:55px;max-width:100%;container:loan-ja-sheet / inline-size}
+body.reader-loan-ja .lj-laptop{position:absolute;right:18px;top:-71px;width:105px;height:auto;pointer-events:none;transform:rotate(4deg)}
+body.reader-loan-ja .lj-loan-sheet>p{font-size:16px;line-height:1.85;color:var(--sub)}
+body.reader-loan-ja .lj-loan-sheet>p:first-of-type{font-size:19px;font-weight:650;color:var(--hot);padding-right:10px}
+body.reader-loan-ja .lj-loan-sheet>p+p{margin-top:18px}
+body.reader-loan-ja .ja-loan-token{display:inline-block;white-space:nowrap;font:inherit;letter-spacing:inherit}
+body.reader-loan-ja .lj-progress{display:grid;grid-template-columns:3fr 1fr;gap:4px;height:6px;margin-top:23px;max-width:100%}
+body.reader-loan-ja .lj-progress i{display:block;position:relative;border-radius:8px;background:#90bca4}
+body.reader-loan-ja .lj-progress i:first-child{background:#c7e5d6;isolation:isolate}
+body.reader-loan-ja .lj-progress i:first-child:before{content:'';position:absolute;inset:0;background:#287258;border-radius:inherit;transform-origin:left;transform:scaleX(1)}
+@keyframes lj-paid{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@media(prefers-reduced-motion:no-preference){body.reader-loan-ja.reader-ready .lj-progress i:first-child:before{animation:lj-paid .75s ease-out both}body.reader-loan-ja.reader-ready .lj-progress.motion-paused i:first-child:before{animation-play-state:paused}}
+body.reader-loan-ja .ja-loan-opening-results{margin:27px 0 0}
+body.reader-loan-ja .ja-loan-opening-results>div>dt{font-size:15px;line-height:1.8;color:var(--sub)}
+body.reader-loan-ja .ja-loan-opening-results>div>dd{font:750 clamp(32px,9cqw,48px)/1.4 var(--display);color:var(--hot);margin:5px 0 0;letter-spacing:0}
+body.reader-loan-ja .lj-installment{padding:20px;margin:23px -10px -10px;border:1px solid #d2eadc;border-radius:20px;background:#e7f7ed}
+body.reader-loan-ja .lj-installment>div{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 15px}
+body.reader-loan-ja .lj-installment dt{font-size:15px;line-height:1.8}
+body.reader-loan-ja .lj-installment dd{font:730 29px/1.45 var(--display);margin:0;color:var(--green)}
+body.reader-loan-ja .ja-loan-opening-included{font-size:13px;line-height:1.9;color:var(--sub);margin-top:14px}
+body.reader-loan-ja .ja-loan-hero-handoff{grid-column:1/-1;margin:0;max-width:none}
+body.reader-loan-ja .ja-loan-hero-handoff .iphone-handoff__visible-layout{display:grid;grid-template-columns:minmax(0,1fr) 106px;align-items:center;gap:24px}
+body.reader-loan-ja .ja-loan-hero-handoff .iphone-handoff__visible-copy{display:flex;flex-direction:column;align-items:flex-start;font-size:15px;line-height:1.8}
+body.reader-loan-ja .ja-loan-hero-handoff p{font:inherit;max-width:35em}
+body.reader-loan-ja .ja-loan-hero-handoff .iphone-handoff__qr{width:106px;height:106px}
+body.reader-loan-ja .ja-loan-hero-handoff .iphone-handoff__fallback{max-width:100%;white-space:normal;line-height:1.8}
+body.reader-loan-ja .ja-loan-hero-handoff .iphone-handoff__visible-layout:has(>[data-iphone-handoff-qr][hidden]):after{content:'';visibility:hidden;pointer-events:none;grid-column:2;grid-row:1;width:106px;height:106px}
+body.reader-loan-ja .ja-loan-hero-handoff .iphone-handoff__visible-copy:has(>[data-iphone-handoff-instruction][hidden]):before{content:'iPhoneのカメラで読み取って、App StoreでYou Owe Meを開きます。' / '';visibility:hidden;pointer-events:none;display:block;font:inherit}
+body.reader-loan-ja .plrt-section{container-type:inline-size;font-size:18px;line-height:1.95;padding-block:66px}
+body.reader-loan-ja .plrt-section :is(h2,h3),body.reader-loan-ja .plrt-final h2{line-height:1.65;letter-spacing:0;text-wrap:pretty;max-width:none}
+body.reader-loan-ja .plrt-section h2{font-size:clamp(27px,2.8vw,36px)}
+body.reader-loan-ja .plrt-section h3{font-size:24px}
+body.reader-loan-ja .plrt-card p,body.reader-loan-ja .plrt-routing li{font-size:17px;line-height:1.95}
+body.reader-loan-ja .plrt-role-grid{margin-top:25px}
+body.reader-loan-ja .ja-loan-record-screen{width:270px;max-width:100%;margin:35px auto;padding:13px;border:1px solid var(--line);border-radius:27px;background:#f0faf5}
+body.reader-loan-ja .ja-loan-record-screen img{border-radius:16px;width:100%}
+body.reader-loan-ja .ja-screen-caption{font-size:13px;line-height:1.9;color:var(--sub);margin-top:17px}
+body.reader-loan-ja .plrt-routing ul,body.reader-loan-ja .plrt-bullet-list,body.reader-loan-ja .plrt-boundary-grid ul,body.reader-loan-ja .plrt-record-once__continuation ul{padding-inline-start:24px;margin-top:24px}
+body.reader-loan-ja :is(.plrt-routing ul,.plrt-bullet-list,.plrt-boundary-grid ul,.plrt-record-once__continuation ul) li+li{margin-top:17px}
+body.reader-loan-ja .plrt-record-once{background:linear-gradient(125deg,#fff,#f1faf5);border-radius:30px;padding-inline:28px;margin-inline:calc(var(--side) - 28px)}
+body.reader-loan-ja .plrt-record-once__results>div{flex-wrap:wrap;gap:12px 24px}
+body.reader-loan-ja .plrt-record-once__results dt{font-size:16px;line-height:1.9;max-width:none}
+body.reader-loan-ja .plrt-record-once__results dd{font:700 28px/1.7 var(--display);margin:0}
+body.reader-loan-ja .plrt-record-once__results :is(dt,dd)>.ja-loan-token{font:inherit;display:inline-block}
+body.reader-loan-ja .plrt-record-once__results :is(dt,dd)>span:not(.ja-loan-token){display:block;font-size:14px;line-height:1.9;max-width:none}
+body.reader-loan-ja .plrt-record-once__event>strong{font-size:24px;line-height:1.8}
+body.reader-loan-ja .plrt-record-once__context{padding-top:25px;border-top:1px solid var(--line);font-size:14px}
+body.reader-loan-ja .plrt-mini-record dl>div{flex-wrap:wrap}
+body.reader-loan-ja .plrt-mini-record dd{font-size:23px;line-height:1.8}
+body.reader-loan-ja .plrt-relationship-map{grid-template-columns:minmax(0,.6fr) minmax(0,1.1fr) minmax(0,1fr)}
+body.reader-loan-ja .plrt-relationship-map p{line-height:1.9}
+body.reader-loan-ja .plrt-relationship-map__summary-amount{font-size:32px;line-height:1.7}
+body.reader-loan-ja .plrt-plan-section__grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:35px 7%;align-items:start}
+body.reader-loan-ja .plrt-product-visual{width:285px;max-width:100%;justify-self:center;margin:0;padding:13px;border:1px solid var(--line);border-radius:27px;background:#f0faf5}
+body.reader-loan-ja .plrt-product-visual img{width:100%;border-radius:16px}
+body.reader-loan-ja .plrt-option-grid{margin-top:0}
+body.reader-loan-ja .plrt-table-wrap{container:loan-ja-table / inline-size;max-width:100%}
+body.reader-loan-ja .plrt-table{min-width:0;width:100%;table-layout:fixed}
+body.reader-loan-ja .plrt-table caption{font-size:17px;line-height:1.9;text-align:start}
+body.reader-loan-ja .plrt-table :is(th,td){font-size:17px;line-height:1.9;padding:20px 23px;vertical-align:top;overflow-wrap:normal;word-break:normal}
+body.reader-loan-ja .plrt-table thead th{font-size:15px;background:#f0faf5;color:var(--hot)}
+body.reader-loan-ja .plrt-table tbody th{width:46%}
+body.reader-loan-ja .ja-loan-help-detail{margin:0 var(--side);padding:14px 0;border-bottom:1px solid var(--line);font-size:18px;line-height:1.95;container:loan-ja-detail / inline-size}
+body.reader-loan-ja .ja-loan-help-detail>summary{display:block;position:relative;padding:25px 35px 25px 0;font:700 24px/1.8 var(--display);list-style:none}
+body.reader-loan-ja .ja-loan-help-detail>summary::-webkit-details-marker{display:none}
+body.reader-loan-ja .ja-loan-help-detail>summary:after{content:'+';position:absolute;right:0;top:25px;color:var(--green)}
+body.reader-loan-ja .ja-loan-help-detail[open]>summary:after{content:'−'}
+body.reader-loan-ja .ja-loan-help-detail[open]{padding-bottom:35px}
+body.reader-loan-ja .ja-loan-help-detail p+p{margin-top:22px}
+body.reader-loan-ja .ja-loan-help-detail .plrt-product-visual{margin:30px auto}
+body.reader-loan-ja .best-next-step{margin:60px var(--side);font-size:17px;line-height:1.95}
+body.reader-loan-ja .best-next-step h2{font-size:33px;line-height:1.7;letter-spacing:0}
+body.reader-loan-ja .best-next-step__card strong{font-size:21px;line-height:1.85;letter-spacing:0}
+body.reader-loan-ja .best-next-step__card span{line-height:1.9}
+body.reader-loan-ja .plrt-final{margin:45px var(--side);padding:35px;border-radius:30px;background:#eef9f3;font-size:18px;line-height:1.95}
+body.reader-loan-ja .plrt-final h2{font-size:32px;margin:0 0 23px}
+body.reader-loan-ja .plrt-actions{align-items:center;flex-wrap:wrap}
+body.reader-loan-ja .plrt-button{line-height:1.9;max-width:100%;white-space:normal}
+body.reader-loan-ja .lt-pageMeta{margin:0 var(--side);padding:12px 0 38px;font-size:13px;line-height:1.9}
+@container loan-ja-main (max-width:57em){body.reader-loan-ja .plrt-hero{grid-template-columns:minmax(0,1fr)}body.reader-loan-ja .lj-loan-sheet{width:min(100%,520px);margin-top:45px}body.reader-loan-ja .plrt-record-once__grid,body.reader-loan-ja .plrt-plan-section__grid{grid-template-columns:minmax(0,1fr)}body.reader-loan-ja .plrt-relationship-map{grid-template-columns:1fr}body.reader-loan-ja .plrt-relationship-map__summary{border-left:0;border-top:1px solid var(--line);padding:24px 0 0}}
+@container loan-ja-table (max-width:29em){body.reader-loan-ja .plrt-table{display:block;min-width:0!important}body.reader-loan-ja .plrt-table caption{display:block}body.reader-loan-ja .plrt-table thead{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}body.reader-loan-ja .plrt-table thead tr{display:table-row;width:max-content;max-width:none}body.reader-loan-ja .plrt-table thead th{width:auto;padding:0;white-space:nowrap}body.reader-loan-ja .plrt-table tbody{display:grid;gap:16px;padding:0 15px 18px}body.reader-loan-ja .plrt-table tbody tr{display:block;border:1px solid var(--line);border-radius:18px;background:#fff;padding:18px}body.reader-loan-ja .plrt-table tbody :is(th,td){display:block;width:auto!important;padding:12px 0;border:0;font-size:17px;line-height:1.95}body.reader-loan-ja .plrt-table tbody td{border-top:1px solid var(--line)}body.reader-loan-ja .plrt-table tbody :is(th,td):before{content:attr(data-label) / '';display:block;font-size:13px;font-weight:650;line-height:1.8;color:var(--green);margin-bottom:7px}}
+@media(max-width:760px){body.reader-loan-ja .plrt-hero{padding:25px var(--side) 38px;gap:22px}body.reader-loan-ja h1{font-size:clamp(27px,7.5vw,36px);line-height:1.6}body.reader-loan-ja .plrt-hero__answer{font-size:17px;margin-top:18px;line-height:1.9}body.reader-loan-ja .ja-loan-main-actions{margin-top:20px}body.reader-loan-ja .plrt-support-line{font-size:13px}body.reader-loan-ja .ja-loan-opening-jumps{margin-top:14px;gap:6px 18px;font-size:14px}body.reader-loan-ja .lj-loan-sheet{padding:26px;margin-top:45px}body.reader-loan-ja .lj-laptop{width:89px;top:-59px;right:16px}body.reader-loan-ja .lj-loan-sheet>p{font-size:15px}body.reader-loan-ja .lj-loan-sheet>p:first-of-type{font-size:17px}body.reader-loan-ja .lj-installment{padding:18px;margin:20px -7px -7px}body.reader-loan-ja .plrt-section{padding-block:43px;font-size:17px}body.reader-loan-ja .plrt-section h2{font-size:27px}body.reader-loan-ja .plrt-section h3{font-size:23px}body.reader-loan-ja .plrt-role-grid,body.reader-loan-ja .plrt-option-grid,body.reader-loan-ja .plrt-boundary-grid{grid-template-columns:minmax(0,1fr);gap:0}body.reader-loan-ja .plrt-record-once{padding-inline:20px;margin-inline:calc(var(--side) - 20px)}body.reader-loan-ja .plrt-record-once__connected{padding:23px}body.reader-loan-ja .plrt-record-once__results dd{font-size:25px}body.reader-loan-ja .ja-loan-help-detail>summary{font-size:21px;line-height:1.85}body.reader-loan-ja .ja-loan-help-detail{font-size:17px}body.reader-loan-ja .best-next-step{margin-block:42px}body.reader-loan-ja .best-next-step h2{font-size:27px}body.reader-loan-ja .plrt-final{padding:27px;margin-block:30px}body.reader-loan-ja .plrt-final h2{font-size:27px}}
+@media(prefers-reduced-motion:reduce),print{body.reader-loan-ja .lj-progress i:first-child:before{animation:none!important;transform:scaleX(1)}}
+/* Source phrases remain intact at normal size; their own line may wrap on zoom. */
+body.reader-loan-ja .lj-inner-results{margin:0;font-size:17px;line-height:1.9}
+body.reader-loan-ja .lj-inner-results>div{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 15px}
+body.reader-loan-ja .best-next-step__card strong{position:relative;padding-inline-end:1.4em}
+body.reader-loan-ja .best-next-step__card strong:after{position:absolute;inset-inline-end:0;bottom:.14em;margin:0;line-height:inherit}
+/* The money grows with text, but starts at a smaller size in a tight record. */
+body.reader-loan-ja .plrt-relationship-map__summary{container:loan-ja-total / inline-size}
+body.reader-loan-ja .plrt-relationship-map__summary-amount{font-size:clamp(22px,6.3vw,32px)}
+body.reader-loan-ja .plrt-relationship-map__loan{container:loan-ja-item / inline-size}
+body.reader-loan-ja .plrt-relationship-map__loan .plrt-relationship-map__amount{font-size:clamp(20px,5.4vw,24px)}
+@media(max-width:370px){body.reader-loan-ja .plrt-record-once__results dd{font-size:22px}body.reader-loan-ja .plrt-relationship-map{padding:24px 18px}body.reader-loan-ja .plrt-record-once__connected{padding-inline:18px}}
+body.reader-loan-ja h1{container:loan-ja-heading / inline-size;max-width:13em}
+body.reader-loan-ja .ja-loan-title-part{display:inline;max-width:none;white-space:nowrap}
+@container loan-ja-heading (max-width:10em){body.reader-loan-ja .ja-loan-title-part{white-space:normal}}
+body.reader-loan-ja .ja-loan-opening-results>div>dd{font-size:clamp(24px,7vw,48px)}
+@media(max-width:350px){body.reader-loan-ja .lj-loan-sheet{padding-inline:20px}body.reader-loan-ja .lj-installment dd{font-size:25px}}
+@media(max-width:760px){body.reader-loan-ja .plrt-record-once{margin-inline:0;padding-inline:var(--side)}}
+body.reader-loan-ja .plrt-table thead tr{max-width:none}
+@container loan-ja-table (max-width:29em){body.reader-loan-ja .plrt-table thead tr{display:flex;width:max-content}body.reader-loan-ja .plrt-table thead th{display:block;flex:none;width:auto!important}}
+/* The shared locale badge has a top margin; its row owns that spacing here. */
+body.reader-loan-ja .lt-appStoreBtn{margin:0}
+/* These use a literal plus/minus, rather than the reader's rotated chevron. */
+body.reader-loan-ja .ja-loan-help-detail>summary:after{width:auto;height:auto;border:0;margin:0;font:500 23px/1 DM,sans-serif;transform:none}
+body.reader-loan-ja .ja-loan-help-detail[open]>summary:after{transform:none}
