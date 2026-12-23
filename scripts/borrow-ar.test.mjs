@@ -1,3 +1,4 @@
+import {normalizeReviewedRepaymentArReaderSource,assertRepaymentArReaderPins,assertRepaymentArReaderSemantics,repaymentArReaderReview,repaymentArReaderFragments} from '../tests/helpers/reviewed-repayment-ar-reader.mjs';
 import {normalizeReviewedBorrowDeReaderSource, assertReviewedBorrowDeReader, borrowDeReview, borrowDeFragments} from '../tests/helpers/reviewed-borrow-de-reader.mjs';
 import {normalizeReviewedBorrowEsReaderSource, assertReviewedBorrowEsReader, borrowEsReview, borrowEsFragments} from '../tests/helpers/reviewed-borrow-es-reader.mjs';
 import {normalizeReviewedFriendRequestReaderSource} from '../tests/helpers/reviewed-friend-request-reader.mjs';
@@ -108,7 +109,7 @@ test('previous borrowing guides and Arabic repayment guide preserve accepted aut
   .replace(/\s*<!-- locale-switch:start -->[\s\S]*?<!-- locale-switch:end -->/g,'')
   .replace(/((?:src|href)="[^"?]*scripts\/analytics\.js)(?:\?[^" ]*)?/g,'$1?v=approved-cache');
  for(const file of ['de/blog/freunde-um-geld-bitten/index.html','es/blog/como-pedir-dinero-prestado-a-un-amigo/index.html','blog/how-to-ask-to-borrow-money-from-a-friend-without-making-it-awkward/index.html','ar/blog/how-to-remind-someone-they-owe-you-money-politely/index.html'])
-  assert.equal(normalize(normalizeReviewedFriendRequestReaderSource(normalizeReviewedBorrowEsReaderSource(normalizeReviewedBorrowDeReaderSource(read(file),file),file),file)),normalize(execFileSync('git',['show',`dc93b99:${file}`],{encoding:'utf8'})),file);
+  assert.equal(normalize(normalizeReviewedFriendRequestReaderSource(normalizeReviewedBorrowEsReaderSource(normalizeReviewedBorrowDeReaderSource(file===repaymentArReaderReview.file?normalizeReviewedRepaymentArReaderSource(read(file),file):read(file),file),file),file)),normalize(execFileSync('git',['show',`dc93b99:${file}`],{encoding:'utf8'})),file);
 });
 
 // 077: independent assertions run on the active Spanish document, before its
@@ -260,5 +261,63 @@ test('087 source, dependency and duplicate mutations remain observable to both g
  for (const [file, needle, replacement] of assets) {
   const changed = Buffer.from(unique(raw(file).toString(), needle, replacement));
   assert.throws(() => assertReviewedBorrowDeReader(active, prior, candidate => candidate === file ? changed : raw(candidate)), file);
+ }
+});
+
+//093 only: historical source restoration above never supplies the DOM or
+//controller for these independent current-document checks.
+const repaymentReaderRaw=()=>read(repaymentArReaderReview.file);
+const repaymentReaderOriginal=execFileSync('git',['show','9f9ffa29:'+repaymentArReaderReview.file],{encoding:'utf8',maxBuffer:10*1024*1024});
+const repaymentReaderRead=file=>fs.readFileSync(new URL('../'+file,import.meta.url));
+const repaymentReaderFixture=JSON.parse(read('tests/fixtures/arabic-repayment-copy.json'));
+const repaymentReaderRecords=[...repaymentReaderFixture.messages,{template:'ar_repayment_record',tone:'neutral',payload:repaymentReaderFixture.record}];
+test('093 exact inverse is unique, path-bound, SHA-bound, Buffer-safe and idempotent; unreviewed edits stay observable',()=>{
+ const raw=repaymentReaderRaw(),file=repaymentArReaderReview.file;
+ assertRepaymentArReaderPins(raw,repaymentReaderOriginal,repaymentReaderRead);
+ assert.equal(normalizeReviewedRepaymentArReaderSource(raw,file),repaymentReaderOriginal);
+ assert.equal(normalizeReviewedRepaymentArReaderSource(repaymentReaderOriginal,file),repaymentReaderOriginal);
+ assert.equal(normalizeReviewedRepaymentArReaderSource(normalizeReviewedRepaymentArReaderSource(raw,file),file),repaymentReaderOriginal);
+ const buffer=normalizeReviewedRepaymentArReaderSource(Buffer.from(raw),file);assert(Buffer.isBuffer(buffer));assert.equal(buffer.toString(),repaymentReaderOriginal);
+ assert.equal(normalizeReviewedRepaymentArReaderSource(raw,'other/'+file),raw);
+ for(const[current]of repaymentArReaderFragments){assert.equal(raw.split(current).length-1,1);for(const replacement of[current+'\n<!-- unreviewed093 -->',current+current]){const mutated=raw.replace(current,replacement);assert.equal(normalizeReviewedRepaymentArReaderSource(mutated,file),mutated);assert.notEqual(normalizeReviewedRepaymentArReaderSource(mutated,file),repaymentReaderOriginal);assert.throws(()=>assertRepaymentArReaderPins(mutated,repaymentReaderOriginal,repaymentReaderRead))}}
+});
+test('093 actual reader retains all source text, metadata, original bdi, tables, hooks, 11 payloads, QR, scripts and raw locale idempotence',()=>{
+ const raw=repaymentReaderRaw();assertRepaymentArReaderSemantics(raw,repaymentReaderOriginal,repaymentReaderRead);
+ assert.equal(renderLocaleHtml(raw,'/blog/how-to-remind-someone-they-owe-you-money-politely/','ar'),raw);
+ assert.equal(repaymentReaderRead('scripts/repayment-ar.js').toString(),execFileSync('git',['show','9f9ffa29:scripts/repayment-ar.js'],{encoding:'utf8'}));
+});
+test('093 independent active guards reject precise payload, metadata, event, script, QR, table, live-region and ownership mutations',()=>{
+ const raw=repaymentReaderRaw(),mutate=(from,to)=>{assert.equal(raw.split(from).length-1,1,from);return raw.replace(from,to)};
+ const title=raw.match(/<title>[\s\S]*?<\/title>/)[0];
+ const firstPayload='<blockquote class="template-card__message">'+repaymentReaderRecords[0].payload+'</blockquote>';
+ const firstButton=raw.match(/<button class="copy-button"[^>]*data-copy-template="ar_repayment_first_reminder"[^>]*>[\s\S]*?<\/button>/)[0];
+ const status='<p class="repayment-ar-copy-status" role="status" aria-live="polite" data-copy-status data-copy-feedback></p>';
+ const changes=[
+  [title,title.replace('</title>',' changed</title>')],
+  ['<html lang="ar" dir="rtl">','<html lang="ar" dir="ltr">'],
+  ['data-copy-template="ar_repayment_first_reminder"','data-copy-template="ar_repayment_wrong"'],
+  ['data-template-id="ar_repayment_record"','data-template-id="ar_repayment_other"'],
+  [firstPayload,firstPayload.replace('؟','!')],
+  ['<pre class="template-card__message">'+repaymentReaderFixture.record,'<pre class="template-card__message">'+repaymentReaderFixture.record.replace('\n',' ')],
+  ['id="rma-col-3"','id="rma-missing-col"'],
+  ['data-reader-ar-copy-feedback','data-reader-ar-unrelated'],
+  ['src="/scripts/repayment-ar.js?v=20261031-1"','src="/scripts/repayment-ar.js?v=unreviewed"'],
+  ['data-track-location="ar_repayment_iphone_handoff"','data-track-location="unreviewed"'],
+  ['data-iphone-handoff-replaces="ar-repayment-app-download"','data-iphone-handoff-replaces="wrong-store"'],
+  ['data-copy-record','data-copy-not-record'],
+  [firstButton+status,(firstButton+status).replace('aria-live="polite"','aria-live="off"')],
+ ];
+ for(const[from,to]of changes){const mutated=mutate(from,to);assert.throws(()=>assertRepaymentArReaderSemantics(mutated,repaymentReaderOriginal,repaymentReaderRead),from);assert.notEqual(normalizeReviewedRepaymentArReaderSource(mutated,repaymentArReaderReview.file),repaymentReaderOriginal)}
+ for(const file of[repaymentArReaderReview.cssFile,'scripts/repayment-ar.js','scripts/reader-repayment-message-ar.js','tests/fixtures/arabic-repayment-copy.json']){const changed=f=>f===file?Buffer.concat([repaymentReaderRead(f),Buffer.from('\n/* unreviewed mutation */')]):repaymentReaderRead(f);assert.throws(()=>assertRepaymentArReaderPins(raw,repaymentReaderOriginal,changed),file)}
+ const controller=repaymentReaderRead('scripts/repayment-ar.js').toString(),binding='root.addEventListener("click", async function (event) {';assert.equal(controller.split(binding).length-1,1);const altered=f=>f==='scripts/repayment-ar.js'?Buffer.from(controller.replace(binding,'root.addEventListener("mouseover", async function (event) {')):repaymentReaderRead(f);assert.throws(()=>assertRepaymentArReaderSemantics(raw,repaymentReaderOriginal,altered));
+});
+function repaymentReaderRuntime(html,options){
+ const env=pageRuntime(html,options),remove=n=>{n.remove=()=>n.parentNode?.removeChild(n);return n};env.document.querySelectorAll('*').forEach(remove);const create=env.document.createElement;env.document.createElement=tag=>remove(create(tag));env.window.getSelection=()=>({removeAllRanges(){},addRange(){},toString:()=>env.selections.at(-1)?.textContent.trim()||''});env.run(read('scripts/repayment-ar.js'));return env;
+}
+test('093 actual and 9f controllers preserve all eleven exact API, fallback, manual and terminal outcomes and original analytics',async()=>{
+ for(const html of[repaymentReaderOriginal,repaymentReaderRaw()])for(const scenario of['api','fallback','manual','terminal']){
+  const env=repaymentReaderRuntime(html,{clipboardFails:scenario!=='api',fallbackFails:['manual','terminal'].includes(scenario)});
+  if(scenario==='terminal')env.document.createRange=()=>{throw Error('Local selection unavailable')};
+  for(const record of repaymentReaderRecords){const selector=`[data-copy-template="${record.template}"]`,button=env.query(selector),status=button.closest('.repayment-ar-card').querySelector('[data-copy-status]'),n=env.events.length,copies=env.copied.length;button.focus();await env.click(selector);assert.equal(button.hasAttribute('aria-busy'),false);assert.equal(env.document.activeElement,button);const success=['api','fallback'].includes(scenario);assert.equal(status.textContent,repaymentReaderFixture.ui[success?'Successful live status':scenario==='manual'?'Manual selection status':'Terminal failure status']);assert.equal(env.events.length,n+(success?1:0));assert.equal(env.copied.length,copies+(success?1:0));if(success){assert.equal(env.copied.at(-1),record.payload);assert.deepEqual(env.events.at(-1),{type:'youoweme:tool-template-copy',detail:{page:'ar_repayment_messages',template_id:record.template,tone:record.tone,category:'repayment'}})}else if(scenario==='manual')assert.equal(env.window.getSelection().toString(),record.payload);assert.equal(env.document.querySelectorAll('textarea').length,0)}
  }
 });
