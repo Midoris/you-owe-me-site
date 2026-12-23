@@ -8,6 +8,7 @@ import { normalizeReviewedLoanSolutionEditorialSource, normalizeReviewedSeoSourc
 
 const read = file => readFileSync(new URL('../' + file, import.meta.url), 'utf8');
 const solution = read('solutions/personal-loan-repayment-tracker/index.html');
+const reviewedOriginalSolution = execFileSync('git', ['show', '9f9ffa29e9e0e199339aa4150a39f10ab9e9047d:solutions/personal-loan-repayment-tracker/index.html'], {encoding:'utf8'});
 const tool = read('tools/personal-loan-payment-tracker/index.html');
 const script = read('scripts/personal-loan-payment-tracker.js');
 const route = '/tools/personal-loan-payment-tracker/#worked-example';
@@ -56,7 +57,18 @@ function runtime(saved) {
 }
 
 test('hero and Record once link to an explicit sample load while preserving static proof and Store attributes', () => {
-  const doc = parseStaticPage(normalizeReviewedLoanSolutionEditorialSource(solution, 'solutions/personal-loan-repayment-tracker/index.html')), hero = doc.querySelector('.plrt-hero');
+  const actual = parseStaticPage(solution), reviewed = parseStaticPage(reviewedOriginalSolution);
+  const attrs = node => Object.fromEntries([...node.attributes]);
+  for (const selector of ['.plrt-hero .plrt-button','.plrt-hero-example a','#loan-example .plrt-record-once__tools a']) {
+    assert.deepEqual(attrs(actual.querySelector(selector)), attrs(reviewed.querySelector(selector)));
+    assert.equal(actual.querySelector(selector).textContent.trim(), reviewed.querySelector(selector).textContent.trim());
+  }
+  assert.equal(actual.querySelector('.plrt-hero .plrt-button').textContent.trim(), 'Try the free web example');
+  assert.equal(actual.querySelector('.plrt-hero-example a').textContent.trim(), 'See the breakdown');
+  for (const selector of ['.lt-appStoreBtn','[data-iphone-handoff]','[data-loan-offer]','[data-track-location]']) assert.deepEqual(actual.querySelectorAll(selector).map(attrs), reviewed.querySelectorAll(selector).map(attrs));
+  assert.equal(actual.querySelector('.plrt-record-once__results').textContent, reviewed.querySelector('.plrt-record-once__results').textContent);
+  assert.equal(actual.querySelector('.plrt-record-once__continuation').textContent, reviewed.querySelector('.plrt-record-once__continuation').textContent);
+  const doc = parseStaticPage(normalizeReviewedLoanSolutionEditorialSource(reviewedOriginalSolution, 'solutions/personal-loan-repayment-tracker/index.html')), hero = doc.querySelector('.plrt-hero');
   assert.equal(hero.querySelector('.plrt-button').getAttribute('href'), route);
   assert.equal(hero.querySelector('.plrt-button').textContent, 'See a sample repayment');
   const content = hero.querySelector('.plrt-hero__content').children.filter(n => n.tagName !== '#text');

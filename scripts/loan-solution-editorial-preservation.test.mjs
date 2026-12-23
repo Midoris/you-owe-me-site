@@ -6,6 +6,7 @@ import {normalizeReviewedHomeSeoMenuSource} from '../tests/helpers/reviewed-lang
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync,existsSync} from 'node:fs';
+import {createHash} from 'node:crypto';
 import {execFileSync} from 'node:child_process';
 import {parseStaticPage} from '../tests/helpers/static-dom.mjs';
 import {contentRegistry} from '../content/content-registry.mjs';
@@ -13,7 +14,61 @@ import {renderBestNextStep} from './best-next-step-component.mjs';
 import {renderLocaleHtml} from './sync-site-locales.mjs';
 import {siteLocales,sharedAssetVersions} from '../content/site-locales.mjs';
 const base='c715c1dd5f36a385c3af3ad7b997ea600aa5c376',file='solutions/personal-loan-repayment-tracker/index.html',route='/solutions/personal-loan-repayment-tracker/';
-const read=f=>{const source=readFileSync(new URL('../'+f,import.meta.url),'utf8');return ['scripts/couple-shared-expense-balance-calculator.js','tools/couple-shared-expense-balance-calculator/index.html'].includes(f)?normalizeReviewedCoupleCalculatorOpeningSource(source,f):f==='scripts/payment-plan-calculator.js'?normalizeReviewedPaymentPlanOpeningSource(source,f):source;},old=f=>execFileSync('git',['show',base+':'+f],{encoding:'utf8'}),previous=old(file),current=normalizeReviewedPersonalLoanOpeningSource(read(file),file),before=parseStaticPage(previous),after=parseStaticPage(current),attrs=n=>Object.fromEntries([...n.attributes]);
+
+// Exact, page-local reader-layout inverse. These unique reviewed fragments
+// restore the immutable 9f9ffa29 page for the older editorial assertions below.
+// The complete restored file must match, so changes outside these fragments are
+// never erased. The actual reader HTML/CSS is independently checked as well.
+const readerSnapshot=execFileSync('git',['show','9f9ffa29e9e0e199339aa4150a39f10ab9e9047d:'+file],{encoding:'utf8'});
+const readerLayoutInverse=[
+  {
+    "current": "    </script>\n\n    <link rel=\"stylesheet\" href=\"/styles/reader.css\" />\n    <link rel=\"stylesheet\" href=\"/styles/app-language-support.css\" />\n    <link rel=\"stylesheet\" href=\"../../styles/iphone-handoff.css?v=iphone-handoff-phase-d-20260914-1\" />\n    <link rel=\"stylesheet\" href=\"/styles/loan-import-entry.css?v=20260925-mobile-layout-1\" />\n    <link rel=\"stylesheet\" href=\"/styles/app-screens.css?v=20261215-1\" />\n    <link rel=\"stylesheet\" href=\"/styles/reader-loan-import.css\" />\n    <link rel=\"stylesheet\" href=\"/styles/reader-personal-loan.css\" />\n  </head>\n\n  <body class=\"reader-page reader-personal-loan personal-loan-repayment-tracker-page solutions-page solution-detail-page site-nav-page\">\n    <div id=\"wrapper\" class=\"fade-in\">\n      <header id=\"header\">\n",
+    "previous": "    </script>\n\n    <link rel=\"preconnect\" href=\"https://fonts.googleapis.com\" />\n    <link rel=\"preconnect\" href=\"https://fonts.gstatic.com\" crossorigin />\n    <link rel=\"stylesheet\" href=\"/assets/css/fontawesome-all.min.css\" />\n    <link rel=\"stylesheet\" href=\"https://fonts.googleapis.com/css?family=Merriweather:300,700,300italic,700italic%7CSource+Sans+Pro:900&amp;display=swap\" />\n    <link rel=\"stylesheet\" href=\"../../assets/css/main.css\" />\n    <noscript><link rel=\"stylesheet\" href=\"../../assets/css/noscript.css\" /></noscript>\n    <link rel=\"stylesheet\" href=\"../../styles/site-nav.css?v=ar20261020\" />\n    <link rel=\"stylesheet\" href=\"../../styles/solutions.css\" />\n    <link rel=\"stylesheet\" href=\"../../styles/solution-detail.css\" />\n    <link rel=\"stylesheet\" href=\"../../styles/best-next-step.css\" />\n    <link rel=\"stylesheet\" href=\"../../styles/personal-loan-repayment-tracker.css?v=personalloan20261212-1\" />\n    <link rel=\"stylesheet\" href=\"/styles/app-language-support.css\" />\n    <link rel=\"stylesheet\" href=\"../../styles/iphone-handoff.css?v=iphone-handoff-phase-d-20260914-1\" />\n      <link rel=\"stylesheet\" href=\"/styles/loan-import-entry.css?v=20260925-mobile-layout-1\" />\n    <link rel=\"stylesheet\" href=\"/styles/app-screens.css?v=20261215-1\" />\n  </head>\n\n  <body class=\"is-preload personal-loan-repayment-tracker-page solutions-page solution-detail-page site-nav-page\">\n    <div id=\"wrapper\" class=\"fade-in\">\n      <header id=\"header\">\n"
+  },
+  {
+    "current": "      </header>\n\n      <nav id=\"nav\"><a href=\"/\" class=\"identity\"><img width=\"36\" height=\"36\" alt=\"\" src=\"/images/shared/brand/icon_3_0.png\">You Owe Me</a><ul class=\"links\" id=\"navigation\">\n          <li class=\"active\"><a href=\"/solutions/\">Solutions</a></li>\n          <li><a href=\"/features/\">Features</a></li>\n",
+    "previous": "      </header>\n\n      <nav id=\"nav\">\n        <ul class=\"links\">\n          <li><a href=\"/\">You Owe Me</a></li>\n          <li class=\"active\"><a href=\"/solutions/\">Solutions</a></li>\n          <li><a href=\"/features/\">Features</a></li>\n"
+  },
+  {
+    "current": "          <li><a href=\"/compare/\">Compare</a></li>\n          <li><a href=\"/blog/\">Blog</a></li>\n        </ul><div class=\"navend\"><a class=\"get\" href=\"https://apps.apple.com/us/app/loan-tracker-you-owe-me/id1147058670?pt=117888502&amp;ct=website_cta&amp;mt=8\" data-cta-location=\"navigation\">Get the app <svg class=\"sym\" aria-hidden=\"true\" width=\"17\" height=\"17\" viewBox=\"0 0 24 24\"><path d=\"M5 12h14m-6-6 6 6-6 6\"/></svg></a><button class=\"menu\" type=\"button\" aria-controls=\"navigation\" aria-label=\"Open menu\" aria-expanded=\"false\"><svg class=\"sym menu\" aria-hidden=\"true\" width=\"22\" height=\"22\" viewBox=\"0 0 24 24\"><path d=\"M3 8h18M3 16h18\"/></svg><svg class=\"sym close\" aria-hidden=\"true\" width=\"22\" height=\"22\" viewBox=\"0 0 24 24\"><path d=\"M5 5l14 14M19 5 5 19\"/></svg></button></div></nav>\n      <div class=\"read-progress\" aria-hidden=\"true\"></div>\n\n      <main id=\"main\">\n",
+    "previous": "          <li><a href=\"/compare/\">Compare</a></li>\n          <li><a href=\"/blog/\">Blog</a></li>\n        </ul>\n      </nav>\n\n      <main id=\"main\">\n"
+  },
+  {
+    "current": "              <p class=\"plrt-eyebrow\">You Owe Me for iPhone and iPad</p>\n              <header class=\"major\">\n                <h1 id=\"page-title\">Personal loan tracker <span>for friends and family</span></h1>\n              </header>\n              <p class=\"plrt-hero__answer\">Whether you lent the money or borrowed it, record each payment once. You Owe Me updates the loan balance and shows how much of the next installment is still due.</p>\n",
+    "previous": "              <p class=\"plrt-eyebrow\">You Owe Me for iPhone and iPad</p>\n              <header class=\"major\">\n                <h1 id=\"page-title\">Personal loan tracker for friends and family</h1>\n              </header>\n              <p class=\"plrt-hero__answer\">Whether you lent the money or borrowed it, record each payment once. You Owe Me updates the loan balance and shows how much of the next installment is still due.</p>\n"
+  },
+  {
+    "current": "            </div>\n            <aside class=\"plrt-hero-example\" aria-label=\"Interest-free loan example\">\n              <div class=\"plrt-example-statement\">\n                <p class=\"plrt-hero-example__label\">Example · No interest</p>\n                <p class=\"plrt-hero-example__intro\">You lend $1,200. Jordan pays back $150.</p>\n                <dl><div><dt>Loan balance</dt><dd>$1,050</dd></div></dl>\n              </div>\n              <div class=\"plrt-installment-card motion-paused\" data-motion>\n                <dl class=\"plrt-installment-remaining\"><div><dt>Still due on this $200 installment</dt><dd>$50</dd></div></dl>\n                <div class=\"plrt-installment-progress\" aria-hidden=\"true\"><i></i><i></i></div>\n              </div>\n              <a href=\"#loan-example\">See the breakdown</a>\n            </aside>\n",
+    "previous": "            </div>\n            <aside class=\"plrt-hero-example\" aria-label=\"Interest-free loan example\">\n              <p class=\"plrt-hero-example__label\">Example · No interest</p>\n              <p class=\"plrt-hero-example__intro\">You lend $1,200. Jordan pays back $150.</p>\n              <dl>\n                <div><dt>Loan balance</dt><dd>$1,050</dd></div>\n                <div><dt>Still due on this $200 installment</dt><dd>$50</dd></div>\n              </dl>\n              <a href=\"#loan-example\">See the breakdown</a>\n            </aside>\n"
+  },
+  {
+    "current": "    <script type=\"module\" src=\"../../scripts/analytics.js?v=editorial20261201-20\"></script>\n    <script type=\"module\" src=\"../../scripts/iphone-handoff.mjs?v=editorial20261201-20\"></script>\n    <script src=\"/scripts/app-language-support.js?v=kohome20261106\"></script>\n  <script type=\"module\" src=\"/scripts/loan-import-entry.mjs?v=20261018-review1\"></script>\n  <script src=\"/scripts/reader.js\"></script>\n</body>\n</html>\n",
+    "previous": "    <script type=\"module\" src=\"../../scripts/analytics.js?v=editorial20261201-20\"></script>\n    <script type=\"module\" src=\"../../scripts/iphone-handoff.mjs?v=editorial20261201-20\"></script>\n    <script src=\"../../assets/js/jquery.min.js\"></script>\n    <script src=\"../../assets/js/jquery.scrollex.min.js\"></script>\n    <script src=\"../../assets/js/jquery.scrolly.min.js\"></script>\n    <script src=\"../../assets/js/browser.min.js\"></script>\n    <script src=\"../../assets/js/breakpoints.min.js\"></script>\n    <script src=\"../../assets/js/util.js\"></script>\n    <script src=\"../../assets/js/main.js?v=kohome20261106\"></script>\n    <script src=\"/scripts/app-language-support.js?v=kohome20261106\"></script>\n  <script type=\"module\" src=\"/scripts/loan-import-entry.mjs?v=20261018-review1\"></script>\n</body>\n</html>\n"
+  }
+];
+const readerCssHash='14a8809700644c384c12f5b7efabe170f7df881a1e2e6596e4e1f7d41f4ba7d5';
+function reverseReaderLayout(source){
+ if(!source.includes('class="reader-page reader-personal-loan '))return source;
+ let restored=source;
+ for(const pair of readerLayoutInverse){assert.equal(restored.split(pair.current).length,2,'exact unique reader inverse');restored=restored.replace(pair.current,()=>pair.previous);}
+ assert.equal(restored,readerSnapshot,'all other original page bytes remain unchanged');
+ return restored;
+}
+function assertActualReaderLayout(source,css){
+ assert.ok(source.includes('class="reader-page reader-personal-loan '));
+ assert.equal(reverseReaderLayout(source),readerSnapshot);
+ assert.equal(createHash('sha256').update(css).digest('hex'),readerCssHash,'actual reader CSS pinned');
+ const d=parseStaticPage(source), hero=d.querySelector('.plrt-hero');
+ assert.equal(hero.querySelector('.plrt-button').textContent.trim(),'Try the free web example');
+ assert.equal(hero.querySelector('.plrt-button').getAttribute('href'),'/tools/personal-loan-payment-tracker/#worked-example');
+ assert.equal(hero.querySelector('.plrt-hero-example a').textContent.trim(),'See the breakdown');
+ assert.equal(hero.querySelector('.plrt-hero-example a').getAttribute('href'),'#loan-example');
+ assert.equal(hero.querySelector('.plrt-example-statement .plrt-installment-progress'),null);
+ assert.ok(hero.querySelector('.plrt-installment-card[data-motion] .plrt-installment-progress'));
+ assert.deepEqual(d.querySelectorAll('link[rel="stylesheet"]').map(n=>n.getAttribute('href')),['/styles/reader.css','/styles/app-language-support.css','../../styles/iphone-handoff.css?v=iphone-handoff-phase-d-20260914-1','/styles/loan-import-entry.css?v=20260925-mobile-layout-1','/styles/app-screens.css?v=20261215-1','/styles/reader-loan-import.css','/styles/reader-personal-loan.css']);
+}
+
+const read=f=>{const raw=readFileSync(new URL('../'+f,import.meta.url),'utf8');const source=f===file?reverseReaderLayout(raw):raw;return ['scripts/couple-shared-expense-balance-calculator.js','tools/couple-shared-expense-balance-calculator/index.html'].includes(f)?normalizeReviewedCoupleCalculatorOpeningSource(source,f):f==='scripts/payment-plan-calculator.js'?normalizeReviewedPaymentPlanOpeningSource(source,f):source;},old=f=>execFileSync('git',['show',base+':'+f],{encoding:'utf8'}),previous=old(file),current=normalizeReviewedPersonalLoanOpeningSource(read(file),file),before=parseStaticPage(previous),after=parseStaticPage(current),attrs=n=>Object.fromEntries([...n.attributes]);
 const text=n=>n.textContent.replace(/\s+/g,' ').trim(),rawScripts=h=>[...h.matchAll(/<script\b[^>]*>[\s\S]*?<\/script>/g)].map(m=>m[0]),key=n=>JSON.stringify(Object.fromEntries(Object.entries(attrs(n)).sort()));
 const fullImport=h=>h.match(/^([ \t]*)<!-- loan-import-offer:start -->[\s\S]*?^\1<!-- loan-import-offer:end -->/m)?.[0];
 test('loan solution search identity, full head, nine alternates and two schema objects remain with only approved date/cache/zoom',()=>{
@@ -44,4 +99,18 @@ test('all new loan-solution CSS is an exact-prefix append under the English docu
 test('global analytics, QR, importer, shared Copy and all prior controllers remain byte-exact to completed page19',()=>{
  const handoff=old('scripts/iphone-handoff.mjs').replace('if (destroyed || !eligible || qrFailed || lifetimeState.qrRecorded) return;','if (destroyed || !eligible || qrFailed) return;\n    if (lifetimeState.qrRecorded) {\n      updatePairedAnchor();\n      return;\n    }');assert.notEqual(handoff,old('scripts/iphone-handoff.mjs'));assert.equal(read('scripts/iphone-handoff.mjs'),handoff);
  for(const path of ['index.html','scripts/analytics.js','scripts/iphone-handoff-analytics-bridge.mjs','scripts/generate-iphone-handoff-qr.swift','images/shared/iphone-handoff/manifest.json','scripts/repayment-reminder-text-examples.js','scripts/couple-shared-expense-balance-calculator.js','scripts/group-payback-calculator.js','scripts/running-balance-calculator.js','scripts/payment-plan-calculator.js','scripts/personal-loan-payment-tracker.js','scripts/loan-import-entry.mjs','scripts/loan-import.mjs','tools/couple-shared-expense-balance-calculator/index.html'])assert.equal(['scripts/group-payback-calculator.js','styles/group-payback-calculator.css'].includes(path)?normalizeReviewedGroupPaybackOpeningSource(read(path),path):path==='scripts/personal-loan-payment-tracker.js'?normalizeReviewedLoanTrackerAcquisitionSource(read(path),path):path==='scripts/iphone-handoff-analytics-bridge.mjs'?normalizeReviewedPoliteNoRepliesSource(read(path),path):path==='index.html'?normalizeReviewedHomeSeoMenuSource(read(path),path):read(path),old(path),path);for(const node of before.querySelectorAll('img')){const url=new URL(node.getAttribute('src'),'https://you-owe-me.com'+route);if(url.host!=='you-owe-me.com')continue;const f=url.pathname.slice(1);assert.deepEqual(readFileSync(new URL('../'+f,import.meta.url)),execFileSync('git',['show',base+':'+f]),f);}
+});
+
+
+test('actual reader layout changes are exact, unique, CSS-bound and preserve the full current loan page',()=>{
+ const raw=readFileSync(new URL('../'+file,import.meta.url),'utf8'),css=readFileSync(new URL('../styles/reader-personal-loan.css',import.meta.url),'utf8');
+ assertActualReaderLayout(raw,css);
+ assert.equal(reverseReaderLayout(readerSnapshot),readerSnapshot);
+ for(const pair of readerLayoutInverse){
+  const index=Math.floor(pair.current.length/2),changed=raw.replace(pair.current,()=>pair.current.slice(0,index)+'UNREVIEWED'+pair.current.slice(index));
+  assert.notEqual(changed,raw);assert.throws(()=>assertActualReaderLayout(changed,css));
+  assert.throws(()=>assertActualReaderLayout(raw+pair.current,css));
+ }
+ assert.throws(()=>assertActualReaderLayout(raw+'\nUNREVIEWED OUTSIDE FRAGMENTS',css));
+ assert.throws(()=>assertActualReaderLayout(raw,css+'\n/* unreviewed CSS */'));
 });
