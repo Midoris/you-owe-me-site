@@ -23,15 +23,8 @@
     <meta name="twitter:image:alt" content="A fictional €60 lunch split becomes two €20 entries" />
     <link rel="icon" href="/favicon.ico" sizes="any" />
     <link rel="apple-touch-icon" href="/images/shared/brand/icon_3_0.png" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="stylesheet" href="/assets/css/fontawesome-all.min.css" />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Merriweather:300,700,300italic,700italic%7CSource+Sans+Pro:900&amp;display=swap" />
-    <link rel="stylesheet" href="/assets/css/main.css" />
-    <noscript><link rel="stylesheet" href="/assets/css/noscript.css" /></noscript>
-    <link rel="stylesheet" href="/styles/site-nav.css" />
-    <link rel="stylesheet" href="/styles/voice-to-entry.css?v=20261002-evergreen2" />
-    <link rel="stylesheet" href="/styles/best-next-step.css" />
+    <link rel="stylesheet" href="/styles/reader.css" />
+    <link rel="stylesheet" href="/styles/reader-voice.css" />
     <link rel="stylesheet" href="/styles/app-language-support.css" />
     <script type="application/ld+json">{
   "@context": "https://schema.org",
@@ -134,13 +127,13 @@
   ]
 }</script>
   </head>
-  <body class="is-preload voice-to-entry-page site-nav-page">
+  <body class="reader-page voice-to-entry-page site-nav-page">
     <a class="ve-skip" href="#main">Skip to content</a>
     <div id="wrapper" class="fade-in">
       <header id="header"><a href="/" class="logo">You Owe Me</a></header>
       <nav id="nav" aria-label="Primary navigation">
-        <ul class="links">
-          <li><a href="/">You Owe Me</a></li>
+        <a class="identity" href="/"><img src="/images/shared/brand/icon_3_0.png" alt="" width="36" height="36">You Owe Me</a>
+        <ul class="links" id="navigation">
           <li><a href="/solutions/">Solutions</a></li>
           <li><a href="/features/">Features</a></li>
           <li><a href="/reviews/">Reviews</a></li>
@@ -148,6 +141,7 @@
           <li><a href="/compare/">Compare</a></li>
           <li><a href="/blog/">Blog</a></li>
         </ul>
+        <div class="navend"><a class="get" href="https://apps.apple.com/us/app/loan-tracker-you-owe-me/id1147058670?pt=117888502&amp;ct=website_cta&amp;mt=8" data-cta-location="navigation">Get the app <svg class="sym next" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"></path></svg></a><button class="menu" type="button" aria-controls="navigation" aria-label="Open menu" aria-expanded="false"><svg class="sym menu" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24"><path d="M3 8h18M3 16h18"></path></svg><svg class="sym close" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"></path></svg></button></div>
       </nav>
 
 
@@ -157,15 +151,15 @@
           <section class="ve-hero" aria-labelledby="voice-title">
             <div class="ve-hero-copy">
               <p class="ve-eyebrow"><img src="/images/pages/features/voice-ai-button.svg" alt="" width="32" height="32" /> Voice to Entry</p>
-              <h1 id="voice-title">Say what happened.<br /><span>Keep the money clear.</span></h1>
+              <h1 id="voice-title">Say what happened. <span>Keep the money clear.</span></h1>
               <p class="ve-lead">The lunch you covered. The money they repaid. The details you still remember. Speak or type naturally, and turn them into entries for the right people.</p>
-              <div class="ve-cta-row"><a class="ve-store" href="https://apps.apple.com/us/app/loan-tracker-you-owe-me/id1147058670?pt=117888502&amp;ct=website_cta&amp;mt=8" target="_blank" rel="noopener" data-cta-location="voice_entry_hero" aria-label="Download You Owe Me on the App Store for voice entries"><img src="https://tools.applemediaservices.com/api/badges/download-on-the-app-store/black/en-us?size=250x83" alt="Download on the App Store" width="250" height="83" /></a><a class="ve-text-link" href="#examples" data-cta-location="voice_entry_examples">See everyday examples <span aria-hidden="true">↓</span></a></div>
+              <div class="ve-cta-row"><a class="ve-store" href="https://apps.apple.com/us/app/loan-tracker-you-owe-me/id1147058670?pt=117888502&amp;ct=website_cta&amp;mt=8" target="_blank" rel="noopener" data-cta-location="voice_entry_hero" aria-label="Download You Owe Me on the App Store for voice entries"><img src="/images/shared/app-store/download-on-the-app-store-black.svg" alt="Download on the App Store" width="250" height="83" /></a><a class="ve-text-link" href="#examples" data-cta-location="voice_entry_examples">See everyday examples <span aria-hidden="true">↓</span></a></div>
               <p class="ve-small">One or several entries · Free and paid plans, with limits<br />Voice and text interpretation need internet. Review anything unclear; edit or undo what saves.</p>
             </div>
-            <figure class="ve-hero-demo" aria-labelledby="hero-example-title">
+            <figure class="ve-hero-demo" aria-labelledby="hero-example-title" data-motion>
               <div class="ve-demo-label"><span>Fictional example</span><span class="ve-demo-dot" aria-hidden="true"></span><span>Voice or text</span></div>
-              <div class="ve-dictation"><img src="/images/pages/features/voice-ai-button.svg" alt="AI button: a lime circle with five white voice bars" width="56" height="56" /><div><p id="hero-example-title">You say</p><blockquote>“I paid €60 for lunch. Split equally between me, Alex and Sam.”</blockquote></div></div>
-              <div class="ve-transform" aria-hidden="true"><span></span><span>↓</span><span></span></div>
+              <div class="ve-dictation"><div class="ve-voice-mark"><img src="/images/pages/features/voice-ai-button.svg" alt="AI button: a lime circle with five white voice bars" width="56" height="56" /><span class="ve-sound" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div><div><p id="hero-example-title">You say</p><blockquote>“I paid €60 for lunch. Split equally between me, Alex and Sam.”</blockquote></div></div>
+              <div class="ve-transform" aria-hidden="true"><span></span><span>↓</span><span></span><svg class="ve-trace" viewBox="0 0 440 45" preserveAspectRatio="none"><path d="M220 0v17M110 45V25q0-8 8-8h204q8 0 8 8v20"></path><path class="ve-trace-pulse" d="M220 0v17M110 45V25q0-8 8-8h204q8 0 8 8v20"></path></svg></div>
               <div class="ve-hero-results"><div class="ve-result ve-result--saved"><div class="ve-result-person"><span class="ve-avatar" aria-hidden="true">A</span><strong>Alex</strong><span class="ve-state"><span aria-hidden="true">✓</span> Saved</span></div><div class="ve-result-money"><strong>€20</strong><span>You → Alex</span></div><p>Lunch</p><span class="ve-result-actions">Edit · Undo</span></div><div class="ve-result ve-result--saved"><div class="ve-result-person"><span class="ve-avatar" aria-hidden="true">S</span><strong>Sam</strong><span class="ve-state"><span aria-hidden="true">✓</span> Saved</span></div><div class="ve-result-money"><strong>€20</strong><span>You → Sam</span></div><p>Lunch</p><span class="ve-result-actions">Edit · Undo</span></div></div>
               <div class="ve-share-note"><strong>€60 ÷ 3 = €20 each</strong><span>Your own €20 share is excluded.</span></div>
               <figcaption>Illustrative results for existing people after validation and allowance checks. These are regular entries in each person’s history.</figcaption>
@@ -231,7 +225,7 @@
           </section>
           <section class="ve-section ve-faq" aria-labelledby="faq-title"><div class="ve-section-heading"><p class="ve-eyebrow">A few useful answers</p><h2 id="faq-title">Before your first dictation.</h2></div><details><summary>Do I need to add people before using voice?</summary><p>No. Tap the AI button on Home even before your first real person is added. Adding people first can make matching easier. For a new explicit name, review the editable name and confirm adding the person. A new person uses your app’s default currency; the entry keeps any supported currency you stated. Applying several entries to that same new person also needs your explicit choice.</p></details><details><summary>Can one recording create several entries or split a bill?</summary><p>Yes. Describe entries for one person or several people. For a shared bill, say who paid, who took part and how to divide it. “I paid €60 for lunch. Split equally between me, Alex and Sam” creates two €20 entries; your own €20 share is excluded. If another person paid, only your own share owed to that payer is recorded. Voice splits create regular entries, not a Group Payback or collaborative group ledger.</p></details><details><summary>What happens if a name or detail is unclear?</summary><p>The entry stays unsaved for review in a prefilled editor. Same-name ambiguity requires selecting exactly one person; approximate names can suggest matches without silently choosing an identity. Unclear participants, payer or unallocated totals need review rather than a guessed split. Saved entries can be edited or undone.</p></details><details><summary>Can I record a loan repayment by voice?</summary><p>Yes. Name the person and an existing loan, for example “Alex paid me €50 towards his Car loan.” You can also add a principal advance to that loan, use either in a batch, or explicitly link one allocated split share. The loan must already exist under the matched person. A clear, unique name can match among several loans; a generic “his loan” only selects automatically when that person has exactly one eligible loan. “Paid me back” alone does not link a loan. Duplicate, unclear or missing loan matches keep the entry for review and selection. The app checks identities and loan eligibility again before saving. Voice does not create loans or change loan terms or repayment plans. Linked payments can retain date, note, currency, recurrence and a due date or one-time reminder; interest belongs to the loan, not a new setting on each payment.</p></details><details><summary>Which financial details can I include?</summary><p>Person, amount, gave or received direction, transaction date, purpose or note, currency, recurrence, interest, and a due date or one-time payment reminder. For an ordinary entry without an explicit currency, the matched person’s currency is used, then your app’s default. A shared-bill split without a currency uses the app default. A stated supported currency is retained.</p></details><details><summary>Does voice work offline, and what are the limits?</summary><p>Transcription and interpretation need internet. Manual entry and local records work offline. Free and paid users can use voice with applicable plan limits. Record for up to three minutes and request up to ten entries at a time, subject to allowances. Entries beyond an allowance stay visible with an explicit Upgrade choice.</p></details></section>
           <section class="ve-section ve-final" aria-labelledby="final-title"><div><p class="ve-eyebrow">Keep it while it’s fresh</p><h2 id="final-title">Less typing between<br />“I’ll remember” and recorded.</h2><p>Make everyday IOUs, repayments and shared bills easier to keep clear—with Voice to Entry in You Owe Me.</p><div data-app-language-support-anchor hidden></div>
-              <div class="ve-cta-row"><a class="ve-store" href="https://apps.apple.com/us/app/loan-tracker-you-owe-me/id1147058670?pt=117888502&amp;ct=website_cta&amp;mt=8" target="_blank" rel="noopener" data-cta-location="voice_entry_final" aria-label="Download You Owe Me on the App Store for voice entries"><img src="https://tools.applemediaservices.com/api/badges/download-on-the-app-store/black/en-us?size=250x83" alt="Download on the App Store" width="250" height="83" /></a><a class="ve-text-link" href="/features/" data-cta-location="voice_entry_all_features">Explore all features <span aria-hidden="true">↗</span></a></div><p class="ve-small">Free download · Applicable limits · Internet required for interpretation</p></div></section>
+              <div class="ve-cta-row"><a class="ve-store" href="https://apps.apple.com/us/app/loan-tracker-you-owe-me/id1147058670?pt=117888502&amp;ct=website_cta&amp;mt=8" target="_blank" rel="noopener" data-cta-location="voice_entry_final" aria-label="Download You Owe Me on the App Store for voice entries"><img src="/images/shared/app-store/download-on-the-app-store-black.svg" alt="Download on the App Store" width="250" height="83" /></a><a class="ve-text-link" href="/features/" data-cta-location="voice_entry_all_features">Explore all features <span aria-hidden="true">↗</span></a></div><p class="ve-small">Free download · Applicable limits · Internet required for interpretation</p></div></section>
           <p class="ve-updated">Updated <time datetime="2026-10-02">October 2, 2026</time></p>
         </article>
       </main>
@@ -257,15 +251,9 @@
     <script src="../scripts/sales.js?v=kohome20261106"></script>
     <script src="/scripts/anniversary-announcement.js?v=kohome20261106"></script>
     <script type="module" src="../scripts/analytics.js?v=komoney20261106"></script>
-    <script src="../assets/js/jquery.min.js"></script>
-    <script src="../assets/js/jquery.scrollex.min.js"></script>
-    <script src="../assets/js/jquery.scrolly.min.js"></script>
-    <script src="../assets/js/browser.min.js"></script>
-    <script src="../assets/js/breakpoints.min.js"></script>
-    <script src="../assets/js/util.js"></script>
-    <script src="../assets/js/main.js?v=kohome20261106"></script>
     <script src="/scripts/app-language-support.js?v=kohome20261106"></script>
     <script src="/scripts/voice-to-entry.js?v=20261002-loans"></script>
+    <script src="/scripts/reader.js"></script>
   </body>
 </html>
 
