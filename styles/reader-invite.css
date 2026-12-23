@@ -1,0 +1,14 @@
+/* Gift variant of the accepted private invitation. Shared reader-connect.css
+   stays unchanged, and the original gift SVG and controller remain in HTML. */
+.invite-page #invitation-ready h1 span{color:var(--green)}
+.invite-page .connect-art--gift{width:174px}
+.invite-page .connect-art--gift g>rect:first-of-type{fill:#bbdfc9}
+.invite-page .connect-art--gift g>rect:nth-of-type(2){fill:#d4eddc}
+.invite-page .connect-art--gift g>path:nth-of-type(2){fill:#9ec6af}
+.invite-page .invite-bow{stroke:#c09748;transform-box:fill-box;transform-origin:50% 80%}
+.invite-page .invite-ribbon{fill:#c09748}
+.invite-page .connect-art--gift>path{fill:#8abca0}
+@media(prefers-reduced-motion:no-preference){.invite-page .invite-bow{animation:invite-knot .85s .1s ease-in-out both}@keyframes invite-knot{0%{transform:rotate(-4deg) scale(.96)}55%{transform:rotate(2deg) scale(1.015)}100%{transform:rotate(0) scale(1)}}}
+@media(max-width:736px){.invite-page .connect-art--gift{width:145px}}
+@media(max-width:355px){.invite-page .connect-art--gift{width:124px}}
+@media(prefers-reduced-motion:reduce){.invite-page .invite-bow{animation:none!important}}

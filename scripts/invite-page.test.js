@@ -6,7 +6,9 @@ const vm = require("node:vm");
 
 const root = path.resolve(__dirname, "..");
 const inviteHTML = fs.readFileSync(path.join(root, "invite/index.html"), "utf8");
-const connectCSS = fs.readFileSync(path.join(root, "styles/connect.css"), "utf8");
+const readerCSS = fs.readFileSync(path.join(root, "styles/reader.css"), "utf8");
+const connectCSS = fs.readFileSync(path.join(root, "styles/reader-connect.css"), "utf8");
+const inviteCSS = fs.readFileSync(path.join(root, "styles/reader-invite.css"), "utf8");
 const inviteJS = fs.readFileSync(path.join(root, "scripts/invite.js"), "utf8");
 
 function fakeElement(textContent) {
@@ -155,11 +157,40 @@ test("invite page has local-only privacy, CSP, accessibility, and restrained Boo
     inviteHTML.matchAll(/<link\b[^>]*\brel="stylesheet"[^>]*\bhref="([^"]+)"/gi),
     (match) => match[1]
   );
-  assert.deepEqual(stylesheets, ["../styles/site-nav.css", "../styles/connect.css"]);
-  assert.match(connectCSS, /@media screen and \(max-width: 980px\)/);
-  assert.match(connectCSS, /@media screen and \(max-width: 736px\)/);
-  assert.match(connectCSS, /outline: 3px solid rgba\(53, 84, 40, 0\.32\)/);
+  assert.deepEqual(stylesheets, ["../styles/reader.css", "../styles/reader-connect.css", "../styles/reader-invite.css"]);
+  // Read the actual linked CSS and every local @import, rather than checking
+  // a historical stylesheet that is no longer loaded by this invitation.
+  const visited = new Set();
+  function checkLocalStylesheet(file) {
+    const relative = path.relative(root, file);
+    assert.ok(relative && !relative.startsWith("..") && !path.isAbsolute(relative));
+    if (visited.has(file)) return;
+    visited.add(file);
+    const css = fs.readFileSync(file, "utf8");
+    assert.doesNotMatch(css, /@import\s+(?:url\(\s*)?["']?(?:https?:)?\/\//i);
+    assert.doesNotMatch(css, /url\(\s*["']?(?:https?:)?\/\//i);
+    const imports = css.matchAll(/@import\s+(?:url\(\s*(?:"([^"]+)"|'([^']+)'|([^\s)]+))\s*\)|"([^"]+)"|'([^']+)')/gi);
+    for (const match of imports) {
+      const href = match.slice(1).find(Boolean);
+      assert.doesNotMatch(href, /^(?:[a-z][a-z0-9+.-]*:|\/\/)/i);
+      const pathname = decodeURIComponent(href.split(/[?#]/)[0]);
+      const next = pathname.startsWith("/")
+        ? path.resolve(root, "." + pathname)
+        : path.resolve(path.dirname(file), pathname);
+      checkLocalStylesheet(next);
+    }
+  }
+  for (const href of stylesheets) checkLocalStylesheet(path.resolve(root, "invite", href));
+  assert.ok(visited.has(path.join(root, "styles/reader.css")));
+  assert.ok(visited.has(path.join(root, "styles/reader-connect.css")));
+  assert.ok(visited.has(path.join(root, "styles/reader-invite.css")));
+  assert.match(connectCSS, /@media\s*\(max-width:\s*980px\)/);
+  assert.match(connectCSS, /@media\s*\(max-width:\s*736px\)/);
+  assert.match(readerCSS, /--green:\s*#287258\b/i);
+  assert.match(connectCSS, /:focus-visible\s*\{\s*outline:\s*3px solid var\(--green\)/);
   assert.match(connectCSS, /:focus-visible/);
+  assert.match(readerCSS, /@media\s*\(prefers-reduced-motion:\s*reduce\)/);
+  assert.match(inviteCSS, /@media\s*\(prefers-reduced-motion:\s*reduce\)\s*\{\s*\.invite-page \.invite-bow\s*\{[^}]*animation:\s*none\s*!important/);
   // The invitation comes first. A hash-based skip link would erase the bearer.
   assert.ok(inviteHTML.indexOf("<main") < inviteHTML.indexOf("<nav"));
   assert.doesNotMatch(inviteHTML, /href="#/);

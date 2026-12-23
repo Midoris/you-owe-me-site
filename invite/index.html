@@ -21,11 +21,14 @@
     <link rel="icon" type="image/png" sizes="16x16" href="/images/shared/brand/icon_3_0.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="/images/shared/brand/icon_3_0.png" />
 
-    <link rel="stylesheet" href="../styles/site-nav.css" />
-    <link rel="stylesheet" href="../styles/connect.css" />
+    <link rel="stylesheet" href="../styles/reader.css" />
+    <link rel="stylesheet" href="../styles/reader-connect.css" />
+    <link rel="stylesheet" href="../styles/reader-invite.css" />
   </head>
 
-  <body class="connect-page site-nav-page">
+  <!-- Private noindex gift handoff. The accepted invitation field is reused;
+       invite.js remains the sole controller, with no menu or tracking. -->
+  <body class="reader-page connect-page invite-page site-nav-page">
     <div id="wrapper">
       <main id="main">
         <article class="connect-card">
@@ -34,18 +37,19 @@
             You Owe Me
           </div>
           <section id="invitation-ready" class="connect-state-card" aria-labelledby="ready-title" hidden>
-            <svg class="connect-art" viewBox="0 0 160 96" width="160" height="96" aria-hidden="true">
+            <svg class="connect-art connect-art--gift" viewBox="0 0 160 96" width="160" height="96" aria-hidden="true">
+              <circle cx="80" cy="48" r="46" fill="#f0faf5"/>
               <g transform="rotate(-7 80 48)">
-                <path d="M80 31C38 31 46 -8 69 13L80 31C112 -10 125 34 80 31Z" stroke="#304c39" stroke-width="6" fill="none" stroke-linejoin="round"/>
+                <path class="invite-bow" d="M80 31C38 31 46 -8 69 13L80 31C112 -10 125 34 80 31Z" stroke="#304c39" stroke-width="6" fill="none" stroke-linejoin="round"/>
                 <rect x="44" y="37" width="72" height="48" rx="9" fill="#9bd66c"/>
                 <path d="M44 45h72v9H44z" fill="#80b659"/>
                 <rect x="39" y="28" width="82" height="20" rx="6" fill="#b9ed8e"/>
-                <path d="M73 28h14v57H73z" fill="#304c39"/>
+                <path class="invite-ribbon" d="M73 28h14v57H73z" fill="#304c39"/>
               </g>
               <path d="M21 27q2 10 10 11-8 2-10 11-2-9-10-11 8-1 10-11M133 47q2 11 11 12-9 1-11 12-2-11-11-12 9-1 11-12" fill="#699bc7"/>
             </svg>
             <p class="connect-eyebrow">Boost Pack invitation</p>
-            <h1 id="ready-title">A gift from a friend</h1>
+            <h1 id="ready-title">A <span>gift</span> from a friend</h1>
             <p class="connect-lead">Track 20 more entries and 2 more people for free. Check your eligibility in the app.</p>
             <a class="connect-primary-cta"
                href="https://apps.apple.com/us/app/loan-tracker-you-owe-me/id1147058670?pt=117888502&amp;ct=share_referral&amp;mt=8"
@@ -55,6 +59,9 @@
               </svg>
               Get it on the App Store
             </a>
+            <button id="copy-invitation" type="button">Copy Invitation Link</button>
+            <p id="copy-status" role="status" aria-live="polite"></p>
+            <p class="connect-note">Private link · Single use · 7-day invitation</p>
             <div class="connect-return">
               <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <path d="m9 4-6 6 6 6M3 10h11a7 7 0 0 1 7 7v3"/>
@@ -66,12 +73,16 @@
               <summary>What’s in the Boost Pack?</summary>
               <p>The one-time Boost Pack adds 2 extra people or borrowers, 20 extra entries, 2 extra reminders and additional smart-tool allowances.</p>
             </details>
-            <button id="copy-invitation" type="button">Copy Invitation Link</button>
-            <p id="copy-status" role="status" aria-live="polite"></p>
-            <p class="connect-note">Private link · Single use · 7-day invitation</p>
           </section>
 
           <section id="invitation-missing" class="connect-state-card" aria-labelledby="missing-title" hidden>
+            <svg class="connect-art connect-art--missing" viewBox="0 0 180 110" width="180" height="110" aria-hidden="true" fill="none">
+              <circle cx="49" cy="72" r="34" fill="#f0faf5"/>
+              <circle cx="130" cy="34" r="34" fill="#edf6f7"/>
+              <rect x="18" y="57" width="68" height="30" rx="15" transform="rotate(-27 52 72)" stroke="#285d47" stroke-width="4.4"/>
+              <rect x="94" y="18" width="68" height="30" rx="15" transform="rotate(-27 128 33)" stroke="#3c6c61" stroke-width="4.4"/>
+              <path d="m82 35 5 10m7 12 5 10" stroke="#68a486" stroke-width="2.6" stroke-linecap="round"/>
+            </svg>
             <p class="connect-eyebrow">Boost Pack invitation</p>
             <h1 id="missing-title">This link is incomplete</h1>
             <p class="connect-lead">Open the full link in the original message or ask your friend for a new invitation.</p>
