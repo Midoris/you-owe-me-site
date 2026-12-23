@@ -108,7 +108,17 @@ test('Japanese page preserves exact parent-approved active copy, section order, 
  assert.ok(nativeLabel);
  assert.equal(nativeLabel.textContent, '日本語');
  const historicalTools = pageRuntime(normalizeReviewedToolsHubEditorialSource(currentToolsHtml, 'tools/index.html')).document;
- const corpus=main.textContent+' '+read('content/site-locales.mjs')+' '+historicalTools.querySelector('#main').textContent+' '+pageRuntime(read('ja/tools/split-expense-calculator/index.html')).document.querySelector('#main').textContent+' '+pageRuntime(read('ja/blog/how-to-keep-track-of-who-owes-you-money/index.html')).document.querySelector('#main').textContent+' '+doc.querySelectorAll('[alt]').map(n=>n.getAttribute('alt')).join(' ')+' '+doc.querySelectorAll('[aria-label]').map(n=>n.getAttribute('aria-label')).join(' ')+' '+page+' '+controller;
+ // The download now follows the first sentence. Check both paragraphs as one exact original lead.
+ const lead=main.querySelector('.lt-heroBody'),rest=main.querySelector('.rhj-intro .rhj-lead-rest');
+ const oldPage=pageRuntime(execFileSync('git',['show','9f9ffa29:'+route.slice(1)+'index.html'],{encoding:'utf8'}));
+ const oldLead=oldPage.document.querySelector('.lt-heroBody').textContent;
+ assert.equal(lead.textContent,oldLead.slice(0,oldLead.indexOf('。')+1));
+ assert.equal(rest.textContent,oldLead.slice(lead.textContent.length));
+ const leadSequence=lead.textContent+rest.textContent;
+ assert.equal(leadSequence,oldLead);
+ assert.ok(page.indexOf(lead.textContent)<page.indexOf('href="/downloads/ja/roommate-expense-tracker.xlsx"'));
+ assert.ok(page.indexOf(rest.textContent)>page.indexOf('href="/downloads/ja/roommate-expense-tracker.xlsx"'));
+ const corpus=main.textContent+' '+leadSequence+' '+read('content/site-locales.mjs')+' '+historicalTools.querySelector('#main').textContent+' '+pageRuntime(read('ja/tools/split-expense-calculator/index.html')).document.querySelector('#main').textContent+' '+pageRuntime(read('ja/blog/how-to-keep-track-of-who-owes-you-money/index.html')).document.querySelector('#main').textContent+' '+doc.querySelectorAll('[alt]').map(n=>n.getAttribute('alt')).join(' ')+' '+doc.querySelectorAll('[aria-label]').map(n=>n.getAttribute('aria-label')).join(' ')+' '+page+' '+controller;
  for(const [section,strings]of Object.entries(expected.sections))for(const value of strings){if(value.startsWith('/')||value.includes('{actual rounded KB}'))continue;assert.ok(corpus.includes(value),section+': '+value);}
  assert.equal(doc.querySelector('title').textContent,expected.title);assert.equal(doc.querySelector('meta[name="description"]').getAttribute('content'),expected.description);
  assert.equal(doc.querySelector('link[rel="canonical"]').getAttribute('href'),'https://you-owe-me.com'+route);

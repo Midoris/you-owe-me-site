@@ -1,0 +1,107 @@
+/* Japanese workbook guide, in the immutable home/Group Payback reader system.
+   The actual XLSX/CSV, Google URL, original image and controller remain owners. */
+body.reader-household-sheet-ja{--display:Man,-apple-system,BlinkMacSystemFont,'Hiragino Sans','Yu Gothic',Meiryo,sans-serif;font-family:DM,-apple-system,BlinkMacSystemFont,'Hiragino Sans','Yu Gothic',Meiryo,sans-serif;letter-spacing:0;line-height:1.85;line-break:strict;word-break:normal}
+body.reader-household-sheet-ja #main{container:rhj-main / inline-size}
+body.reader-household-sheet-ja :is(h1,h2,h3,h4,summary,button,.lt-eyebrow,.lt-sectionEyebrow,.roommate-template-kicker){letter-spacing:0;text-transform:none;line-break:strict;word-break:normal;hyphens:manual;-webkit-hyphens:manual}
+body.reader-household-sheet-ja .roommate-template-hero{padding-top:26px;padding-bottom:34px;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6%}
+body.reader-household-sheet-ja h1{font-size:45px;line-height:1.5;max-width:100%;text-wrap:balance;container:rhj-heading / inline-size}
+body.reader-household-sheet-ja h1 em{display:inline;white-space:nowrap;color:var(--green);font-style:normal}
+body.reader-household-sheet-ja h1 .rhj-title-start{display:inline;color:inherit;white-space:nowrap}
+body.reader-household-sheet-ja .rhj-term{white-space:nowrap}
+@container rhj-heading (max-width:10em){body.reader-household-sheet-ja h1 .rhj-title-start,body.reader-household-sheet-ja h1 em{white-space:normal}}
+body.reader-household-sheet-ja .lt-eyebrow{font-size:12px;line-height:1.8;letter-spacing:0}
+body.reader-household-sheet-ja .lt-heroBody{font-size:20px;line-height:1.9;margin-top:21px;max-width:34em}
+body.reader-household-sheet-ja .roommate-template-hero-actions{display:flex;gap:12px;align-items:start}
+body.reader-household-sheet-ja :is(.lt-primaryCta,.roommate-template-secondaryCta){max-width:100%;white-space:normal;line-height:1.8;font-size:14px}
+body.reader-household-sheet-ja .roommate-template-hero-actions>a{flex:0 1 auto}
+body.reader-household-sheet-ja .roommate-template-hero-visual{padding:10px;border:1px solid #e2eee7;border-radius:24px;background:#ffffffe6;box-shadow:0 19px 42px #1c503313}
+body.reader-household-sheet-ja .roommate-template-hero-visual img{display:block;width:100%;height:auto;border-radius:15px}
+body.reader-household-sheet-ja .rhj-intro{margin:0 var(--side);padding:33px 0 27px;border-bottom:1px solid var(--line);max-width:none}
+body.reader-household-sheet-ja .rhj-intro>p{font-size:17px;line-height:1.95;color:var(--sub);max-width:61em;margin-top:18px}
+body.reader-household-sheet-ja .rhj-intro>p:first-child{margin-top:0}
+body.reader-household-sheet-ja .rhj-intro .roommate-template-trust{font-size:14px;max-width:68em}
+body.reader-household-sheet-ja .rr-moving-note{margin:30px var(--side) 0;padding-bottom:28px;font-size:16px;line-height:1.85;max-width:none}
+body.reader-household-sheet-ja .roommate-template-section h2{font-size:clamp(29px,2.8vw,39px);line-height:1.65;max-width:100%;text-wrap:pretty}
+body.reader-household-sheet-ja .roommate-template-section h3{font-size:25px;line-height:1.75;max-width:100%}
+body.reader-household-sheet-ja .roommate-template-section :is(p,li){line-height:1.95}
+body.reader-household-sheet-ja .roommate-template-section>p{font-size:17px;max-width:66em}
+body.reader-household-sheet-ja .roommate-template-download-card h3{font-size:27px;line-height:1.7}
+body.reader-household-sheet-ja .roommate-template-download-card :is(p,li){font-size:16px;line-height:1.85}
+body.reader-household-sheet-ja .roommate-template-csv h3{line-height:1.7}
+body.reader-household-sheet-ja .roommate-template-csv{grid-template-columns:minmax(0,.65fr) minmax(0,1.3fr) auto;gap:22px;align-items:center}
+body.reader-household-sheet-ja .roommate-template-amount{white-space:nowrap;font:inherit;letter-spacing:inherit}
+body.reader-household-sheet-ja .rhj-settle{position:relative;container:rhj-settle / inline-size;margin:30px 0 36px;padding:28px;display:grid;grid-template-columns:minmax(0,1fr) 170px minmax(0,1fr);grid-template-rows:1fr 1fr auto;gap:14px 0;align-items:center;border-radius:26px;background:#eaf7ef;max-width:970px}
+body.reader-household-sheet-ja .rhj-payer,body.reader-household-sheet-ja .rhj-recipient{padding:18px 22px;background:#fff;border:1px solid #deece4;border-radius:19px;display:flex;justify-content:space-between;align-items:center;gap:15px;min-width:0}
+body.reader-household-sheet-ja .rhj-payer>span,body.reader-household-sheet-ja .rhj-recipient>span{font-size:16px;color:var(--sub)}
+body.reader-household-sheet-ja .rhj-payer>strong{font:750 26px/1.5 var(--display);letter-spacing:0;color:var(--green);white-space:nowrap}
+body.reader-household-sheet-ja .rhj-payer--one{grid-column:1;grid-row:1}
+body.reader-household-sheet-ja .rhj-payer--two{grid-column:1;grid-row:2}
+body.reader-household-sheet-ja .rhj-settle>svg{grid-column:2;grid-row:1/3;width:100%;height:120px;overflow:visible;fill:none;stroke:#55916e;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+body.reader-household-sheet-ja .rhj-settle>svg path{vector-effect:non-scaling-stroke;stroke-dasharray:400;stroke-dashoffset:0}
+body.reader-household-sheet-ja .rhj-settle>svg .rhj-head{stroke-dasharray:none}
+body.reader-household-sheet-ja .rhj-settle>svg.rhj-lines--narrow{display:none}
+body.reader-household-sheet-ja .rhj-recipient{grid-column:3;grid-row:1/3;min-height:112px;flex-direction:column;align-items:flex-start;justify-content:center;font-size:36px;container:rhj-result / inline-size}
+body.reader-household-sheet-ja .rhj-recipient>strong{font:780 36px/1.5 var(--display);letter-spacing:0;color:var(--hot);white-space:nowrap;background:linear-gradient(#b6ddc7,#b6ddc7) 0 88%/100% 32% no-repeat}
+body.reader-household-sheet-ja .rhj-recipient>strong{font-size:min(1em,17cqi)!important}
+body.reader-household-sheet-ja .rhj-already{grid-column:1/-1;grid-row:3;display:flex;gap:16px;flex-wrap:wrap;padding-top:15px;border-top:1px solid #cfe4d7;font-size:14px;line-height:1.9;color:var(--sub)}
+body.reader-household-sheet-ja .rhj-already b{font-weight:650;white-space:nowrap}
+@keyframes rhj-connect{from{stroke-dashoffset:400}to{stroke-dashoffset:0}}
+@keyframes rhj-remaining{from{background-size:0% 32%}to{background-size:100% 32%}}
+@media(prefers-reduced-motion:no-preference){body.reader-household-sheet-ja.reader-ready .rhj-settle>svg path:not(.rhj-head){animation:rhj-connect 900ms ease-out both}body.reader-household-sheet-ja.reader-ready .rhj-recipient>strong{animation:rhj-remaining 750ms 250ms ease-out both}body.reader-household-sheet-ja.reader-ready .rhj-settle.motion-paused>svg path,body.reader-household-sheet-ja.reader-ready .rhj-settle.motion-paused .rhj-recipient>strong{animation-play-state:paused}}
+@keyframes rhj-arrival{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:no-preference){body.reader-household-sheet-ja.reader-ready .rhj-settle>svg .rhj-head{animation:rhj-arrival 150ms 900ms ease-out both}}
+body.reader-household-sheet-ja .roommate-template-table-scroll{container:rhj-table / inline-size;overflow:visible;position:relative;border:0;border-radius:0;padding:0;margin-top:28px}
+body.reader-household-sheet-ja .roommate-template-table-scroll table{min-width:0;width:100%;table-layout:fixed;font-size:16px}
+body.reader-household-sheet-ja .roommate-template-table-scroll caption{font-size:17px;line-height:1.85;text-align:start;padding:0 0 18px}
+body.reader-household-sheet-ja .roommate-template-table-scroll :is(th,td){font-size:15px;line-height:1.9;letter-spacing:0;overflow-wrap:normal;word-break:normal;padding:18px 16px;vertical-align:top}
+body.reader-household-sheet-ja .roommate-template-table-scroll thead th{font-size:13px;line-height:1.85}
+body.reader-household-sheet-ja .roommate-template-table-scroll:focus-visible{outline:3px solid var(--green);outline-offset:8px}
+body.reader-household-sheet-ja .roommate-template-faq-list summary{display:block;position:relative;list-style:none;padding-inline-end:36px;font-size:21px;line-height:1.85;text-wrap:pretty}
+body.reader-household-sheet-ja summary::-webkit-details-marker{display:none}
+body.reader-household-sheet-ja .roommate-template-faq-list summary:after{content:'';position:absolute;inset-inline-end:3px;inset-block-start:.65em;width:9px;height:9px;border:1.5px solid currentColor;border-top:0;border-left:0;transform:rotate(45deg)}
+body.reader-household-sheet-ja .roommate-template-faq-list details[open]>summary:after{transform:rotate(225deg)}
+body.reader-household-sheet-ja #roommate-summary-message{font-size:21px;line-height:1.95;letter-spacing:0;user-select:text;-webkit-user-select:text}
+body.reader-household-sheet-ja .roommate-template-copy-row{display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:'button' 'feedback';gap:15px;align-items:start}
+body.reader-household-sheet-ja .rhj-button-wrap{grid-area:button;display:grid;justify-self:start;max-width:100%;font:700 14px/1.85 DM,-apple-system,BlinkMacSystemFont,'Hiragino Sans','Yu Gothic',Meiryo,sans-serif}
+body.reader-household-sheet-ja .rhj-button-wrap:before,body.reader-household-sheet-ja .rhj-button-wrap:after{visibility:hidden;pointer-events:none;grid-area:1/1;padding:13px 22px;border:1px solid transparent;min-height:48px;box-sizing:border-box;font:inherit;text-align:center;white-space:normal}
+body.reader-household-sheet-ja .rhj-button-wrap:before{content:'コピーしています…'}
+body.reader-household-sheet-ja .rhj-button-wrap:after{content:'メッセージをコピー'}
+body.reader-household-sheet-ja .roommate-template-copy-button{grid-area:1/1;align-self:stretch;width:100%;font:inherit;line-height:inherit;max-width:100%;white-space:normal;transform:none!important}
+body.reader-household-sheet-ja .roommate-template-copy-status,body.reader-household-sheet-ja .rhj-feedback-measure{grid-area:feedback;font:470 14px/1.85 DM,-apple-system,BlinkMacSystemFont,'Hiragino Sans','Yu Gothic',Meiryo,sans-serif;color:var(--hot);max-width:100%;scroll-margin-block:20px;letter-spacing:0}
+body.reader-household-sheet-ja .rhj-feedback-measure{display:grid;visibility:hidden;pointer-events:none}
+body.reader-household-sheet-ja .rhj-feedback-measure>span{grid-area:1/1;font:inherit}
+body.reader-household-sheet-ja .rhj-feedback-measure>span:before{content:attr(data-reserve)}
+body.reader-household-sheet-ja .roommate-template-copy-row:has(button[hidden]){display:none}
+@media(scripting:enabled){body.reader-household-sheet-ja .roommate-template-copy-row:has(button[hidden]){display:grid;visibility:hidden}}
+html:has([data-reader-workbook-feedback].rt-es-feedback-visible){scroll-behavior:auto}
+body.reader-household-sheet-ja .roommate-template-iphone-handoff[data-iphone-handoff-mode='visible']{margin:30px var(--side);width:calc(100% - 2 * var(--side));max-width:none;padding:27px;background:#f0faf4;border-radius:24px}
+body.reader-household-sheet-ja .roommate-template-iphone-handoff[data-iphone-handoff-mode='visible'] .iphone-handoff__visible-layout{display:grid;grid-template-columns:minmax(0,1fr) 180px;gap:26px;align-items:center}
+body.reader-household-sheet-ja .roommate-template-iphone-handoff .iphone-handoff__visible-copy{display:flex;flex-direction:column;align-items:stretch;min-width:0;font-size:16px}
+body.reader-household-sheet-ja .roommate-template-iphone-handoff h2{font-size:27px;line-height:1.65;letter-spacing:0;margin-bottom:15px}
+body.reader-household-sheet-ja .roommate-template-iphone-handoff p{font-size:16px;line-height:1.85;margin-top:12px}
+body.reader-household-sheet-ja .roommate-template-iphone-handoff .iphone-handoff__instruction{font-size:1em;line-height:1.5}
+body.reader-household-sheet-ja .roommate-template-iphone-handoff .iphone-handoff__fallback{align-self:start;max-width:100%;white-space:normal;line-height:1.85}
+body.reader-household-sheet-ja .roommate-template-iphone-handoff .iphone-handoff__qr{width:180px;height:180px;flex:none}
+body.reader-household-sheet-ja .roommate-template-iphone-handoff .iphone-handoff__visible-layout:has(>[data-iphone-handoff-qr][hidden]):after{content:'';grid-column:2;grid-row:1;inline-size:180px;block-size:180px;visibility:hidden;pointer-events:none}
+body.reader-household-sheet-ja .roommate-template-iphone-handoff .iphone-handoff__visible-copy:has(>[data-iphone-handoff-instruction][hidden]):after{content:'iPhoneやiPadのカメラで読み取ってください。';display:block;margin-top:.55rem;font-size:1em;line-height:1.5;visibility:hidden;pointer-events:none}
+body.reader-household-sheet-ja .lt-pageMeta{margin:28px var(--side) 0;padding-bottom:38px;font-size:13px;line-height:1.85;color:var(--sub)}
+body.reader-household-sheet-ja .best-next-step__card strong{display:block;position:relative;padding-inline-end:1.35em;text-wrap:balance;line-height:1.75;letter-spacing:0}
+body.reader-household-sheet-ja .best-next-step__card strong:after{content:'↗' / '';position:absolute;inset-inline-end:0;inset-block-start:0;margin:0}
+body.reader-household-sheet-ja .rhj-crumb{display:inline-flex;align-items:baseline;gap:8px;min-width:0;max-width:100%}
+body.reader-household-sheet-ja .rhj-crumb>[aria-hidden]{flex:none}
+body.reader-household-sheet-ja .rhj-crumb>a,body.reader-household-sheet-ja .rhj-crumb>[aria-current]{min-width:0;max-width:100%}
+@container rhj-table (max-width:45em){body.reader-household-sheet-ja .roommate-template-table-scroll table{display:block;width:100%}body.reader-household-sheet-ja .roommate-template-table-scroll caption{display:block;width:100%;max-width:none}body.reader-household-sheet-ja .roommate-template-table-scroll thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}body.reader-household-sheet-ja .roommate-template-table-scroll thead tr{display:flex;width:max-content;max-width:none}body.reader-household-sheet-ja .roommate-template-table-scroll thead th{flex:none;width:auto!important;max-width:none;padding:0;white-space:nowrap}body.reader-household-sheet-ja .roommate-template-table-scroll tbody{display:grid;gap:17px}body.reader-household-sheet-ja .roommate-template-table-scroll tbody tr{display:block;padding:20px;border:1px solid var(--line);border-radius:23px;background:#f1faf5}body.reader-household-sheet-ja .roommate-template-table-scroll tbody :is(th,td){display:block;width:100%;max-width:100%;padding:16px 0 0;border:0;line-height:1.85;font-size:16px}body.reader-household-sheet-ja .roommate-template-table-scroll tbody :is(th,td):first-child{padding-top:0}body.reader-household-sheet-ja .roommate-template-table-scroll tbody :is(th,td):before{content:attr(data-label) / '';display:block;font-size:12px;font-weight:650;color:var(--sub);margin-bottom:6px}}
+@container rhj-main (max-width:50em){body.reader-household-sheet-ja .roommate-template-mobile-swipe{display:none}body.reader-household-sheet-ja .roommate-template-csv{grid-template-columns:1fr}body.reader-household-sheet-ja .roommate-template-csv>a{grid-column:auto;justify-self:start}}
+@container rhj-settle (max-width:35em){body.reader-household-sheet-ja .rhj-payer,body.reader-household-sheet-ja .rhj-recipient{flex-direction:column;align-items:start}body.reader-household-sheet-ja .rhj-payer>strong{font-size:22px}body.reader-household-sheet-ja .rhj-recipient>strong{font-size:28px}}
+@media(max-width:1100px){body.reader-household-sheet-ja h1{font-size:36px}body.reader-household-sheet-ja .roommate-template-hero-actions>a{flex:0 1 auto}}
+@media(max-width:760px){body.reader-household-sheet-ja .roommate-template-hero{padding-top:20px;padding-bottom:28px;gap:27px}body.reader-household-sheet-ja h1{font-size:clamp(28px,7.8vw,34px);line-height:1.5;max-width:100%}body.reader-household-sheet-ja .lt-heroBody{font-size:18px;line-height:1.85;margin-top:18px}body.reader-household-sheet-ja .roommate-template-hero-actions{flex-direction:column;align-items:start;margin-top:22px;gap:12px}body.reader-household-sheet-ja .roommate-template-hero-actions>a{width:auto;max-width:100%;font-size:13px;padding-inline:17px}body.reader-household-sheet-ja .rhj-intro{padding-block:29px 25px}body.reader-household-sheet-ja .rhj-intro>p{font-size:16px}body.reader-household-sheet-ja .rhj-settle{grid-template-columns:minmax(0,1fr) 62px minmax(0,1fr);padding:18px;gap:12px 0}body.reader-household-sheet-ja .rhj-payer,body.reader-household-sheet-ja .rhj-recipient{padding:13px;flex-direction:column;align-items:start;gap:6px}body.reader-household-sheet-ja .rhj-payer>strong{font-size:17px}body.reader-household-sheet-ja .rhj-recipient>strong{font-size:20px}body.reader-household-sheet-ja .rhj-settle>svg{height:125px}body.reader-household-sheet-ja .roommate-template-section h2{font-size:27px;line-height:1.7}body.reader-household-sheet-ja .roommate-template-section h3{font-size:23px;line-height:1.75}body.reader-household-sheet-ja .roommate-template-faq-list summary{font-size:19px}body.reader-household-sheet-ja .roommate-template-iphone-handoff[data-iphone-handoff-mode='visible'] .iphone-handoff__visible-layout{grid-template-columns:minmax(0,1fr) 106px;gap:18px}body.reader-household-sheet-ja .roommate-template-iphone-handoff .iphone-handoff__qr{width:106px;height:106px}body.reader-household-sheet-ja .roommate-template-iphone-handoff .iphone-handoff__visible-layout:has(>[data-iphone-handoff-qr][hidden]):after{inline-size:106px;block-size:106px}}
+@media(prefers-reduced-motion:reduce),print{body.reader-household-sheet-ja .rhj-settle :is(path,strong){animation:none!important}}
+@media(scripting:none){body.reader-household-sheet-ja .rhj-settle :is(path,strong){animation:none!important}}
+@media(max-width:760px){body.reader-household-sheet-ja .roommate-template-hero{grid-template-columns:minmax(0,1fr)}}
+@container rhj-main (max-width:42em){body.reader-household-sheet-ja .roommate-template-hero{grid-template-columns:minmax(0,1fr)}body.reader-household-sheet-ja .roommate-template-hero-actions{flex-direction:column;width:100%;align-items:stretch}body.reader-household-sheet-ja .roommate-template-hero-actions>a{width:100%;flex:none}body.reader-household-sheet-ja .roommate-template-hero-visual{width:min(100%,340px);justify-self:center}}
+@container rhj-main (max-width:35em){body.reader-household-sheet-ja .rhj-settle{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto 60px auto auto;gap:14px;padding:20px}body.reader-household-sheet-ja .rhj-payer--one{grid-column:1;grid-row:1}body.reader-household-sheet-ja .rhj-payer--two{grid-column:2;grid-row:1}body.reader-household-sheet-ja .rhj-settle>svg.rhj-lines--wide{display:none}body.reader-household-sheet-ja .rhj-settle>svg.rhj-lines--narrow{display:block;grid-column:1/-1;grid-row:2;height:60px}body.reader-household-sheet-ja .rhj-recipient{grid-column:1/-1;grid-row:3;align-items:center;min-height:0;gap:6px}body.reader-household-sheet-ja .rhj-recipient>strong{font-size:31px}body.reader-household-sheet-ja .rhj-already{grid-row:4}}
+@container rhj-main (max-width:16.5em){body.reader-household-sheet-ja .rhj-settle{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto 60px auto auto}body.reader-household-sheet-ja .rhj-payer--one{grid-column:1;grid-row:1}body.reader-household-sheet-ja .rhj-payer--two{grid-column:1;grid-row:2}body.reader-household-sheet-ja .rhj-settle>svg.rhj-lines--narrow{grid-row:3}body.reader-household-sheet-ja .rhj-recipient{grid-row:4}body.reader-household-sheet-ja .rhj-already{grid-row:5}}
+@container rhj-main (max-width:35em){body.reader-household-sheet-ja .rhj-recipient{font-size:31px}}
+
+/* Every table fits or becomes labelled records; the source swipe hint remains in HTML. */
+body.reader-household-sheet-ja .roommate-template-mobile-swipe{display:none}
