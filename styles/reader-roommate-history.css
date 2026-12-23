@@ -139,3 +139,5 @@ body.reader-roommate-history{background:#fff}
 .reader-roommate-history .rm-table--template th:nth-child(6){width:16%}
 .reader-roommate-history .rm-table--template th:nth-child(7){width:20%}
 }
+
+.reader-roommate-history .rh-signed{white-space:nowrap}
