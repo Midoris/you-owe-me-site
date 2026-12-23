@@ -6,7 +6,8 @@ const vm = require("node:vm");
 
 const root = path.resolve(__dirname, "..");
 const connectHTML = fs.readFileSync(path.join(root, "connect/index.html"), "utf8");
-const connectCSS = fs.readFileSync(path.join(root, "styles/connect.css"), "utf8");
+const connectCSS = fs.readFileSync(path.join(root, "styles/reader-connect.css"), "utf8");
+const readerCSS = fs.readFileSync(path.join(root, "styles/reader.css"), "utf8");
 const connectJS = fs.readFileSync(path.join(root, "scripts/connect.js"), "utf8");
 
 function fakeElement(textContent = "") {
@@ -117,7 +118,7 @@ test("connect page has static privacy, security, and accessibility protections",
 
   const stylesheetHrefs = [...connectHTML.matchAll(/<link\b[^>]*\brel="stylesheet"[^>]*\bhref="([^"]+)"/gi)]
     .map((match) => match[1]);
-  assert.deepEqual(stylesheetHrefs, ["../styles/site-nav.css", "../styles/connect.css"]);
+  assert.deepEqual(stylesheetHrefs, ["../styles/reader.css", "../styles/reader-connect.css"]);
   for (const stylesheetHref of stylesheetHrefs) {
     const stylesheetPath = path.resolve(root, "connect", stylesheetHref);
     assert.ok(stylesheetPath.startsWith(`${root}${path.sep}`));
@@ -126,9 +127,12 @@ test("connect page has static privacy, security, and accessibility protections",
     assert.doesNotMatch(stylesheet, /url\(\s*["']?https?:\/\//i);
   }
 
-  assert.match(connectCSS, /@media screen and \(max-width: 980px\)/);
-  assert.match(connectCSS, /@media screen and \(max-width: 736px\)/);
-  assert.match(connectCSS, /outline: 3px solid rgba\(53, 84, 40, 0\.32\)/);
+  assert.match(connectCSS, /@media\s*\(max-width:\s*980px\)/);
+  assert.match(connectCSS, /@media\s*\(max-width:\s*736px\)/);
+  assert.match(readerCSS, /--green:\s*#287258\b/i);
+  assert.match(connectCSS, /:focus-visible\s*\{\s*outline:\s*3px solid var\(--green\)/);
+  assert.match(readerCSS, /@media\s*\(prefers-reduced-motion:\s*reduce\)/);
+  assert.match(connectCSS, /@media\s*\(prefers-reduced-motion:\s*reduce\)\s*\{\s*\.connect-sync-arrow\s*\{[^}]*animation:\s*none\s*!important/);
   assert.doesNotMatch(connectJS, /\b(?:fetch|XMLHttpRequest|sendBeacon|console\.)\b/);
   assert.doesNotMatch(connectJS, /innerHTML|outerHTML|\.dataset\b/);
 
