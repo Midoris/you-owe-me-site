@@ -1,3 +1,4 @@
+import {normalizeReviewedSplitFrReaderSource} from '../tests/helpers/reviewed-split-fr-reader.mjs';
 import {normalizeReviewedSplitArReaderSource} from '../tests/helpers/reviewed-split-ar-reader.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -57,7 +58,7 @@ const acquisitionPaths = ['ar/tools/split-expense-calculator/index.html','conten
 test('calculator acquisition admissions have direct/full-chain parent positive controls and stable unique inverses',()=>{
  assert.deepEqual(Object.keys(acquisitionAdmissions).sort(),acquisitionPaths.sort());
  for(const [file,pairs] of Object.entries(acquisitionAdmissions)){
-  const current=normalizeReviewedRoommateCalcAcquisitionSource(normalizeReviewedSplitArReaderSource(read(file),file),file),parent=execFileSync('git',['show',acquisitionBase+':'+file],{encoding:'utf8'});let reversed=current;
+  const current=normalizeReviewedRoommateCalcAcquisitionSource(normalizeReviewedSplitArReaderSource(normalizeReviewedSplitFrReaderSource(read(file),file),file),file),parent=execFileSync('git',['show',acquisitionBase+':'+file],{encoding:'utf8'});let reversed=current;
   for(const [now,before] of pairs){assert.ok(now.length>0);assert.notEqual(now,current);assert.equal(reversed.split(now).length,2,file);reversed=reversed.replace(now,()=>before);}
   assert.equal(reversed,parent,file);assert.equal(normalizeReviewedSplitAcquisitionSource(current,file),parent,file+': direct positive');assert.equal(normalizeReviewedSplitAcquisitionSource(parent,file),parent,file+': parent stability');assert.equal(normalizeReviewedSplitAcquisitionSource(normalizeReviewedSplitAcquisitionSource(current,file),file),parent,file+': idempotence');assert.equal(normalizeReviewedSplitAcquisitionSource(Buffer.from(current),file).toString(),parent,file+': Buffer');assert.equal(normalizeReviewedSplitAcquisitionSource(current,'unknown/'+file),current,file+': wrong path');assert.equal(normalizeReviewedSeoSource(current,file),normalizeReviewedSeoSource(parent,file),file+': full-chain positive');
  }
@@ -65,7 +66,7 @@ test('calculator acquisition admissions have direct/full-chain parent positive c
 
 test('calculator acquisition mutations and duplicated fragments stay visible against their calibrated parent',()=>{
  for(const [file,pairs] of Object.entries(acquisitionAdmissions)){
-  const current=normalizeReviewedRoommateCalcAcquisitionSource(normalizeReviewedSplitArReaderSource(read(file),file),file),parent=execFileSync('git',['show',acquisitionBase+':'+file],{encoding:'utf8'}),historicalParent=normalizeReviewedSeoSource(parent,file);
+  const current=normalizeReviewedRoommateCalcAcquisitionSource(normalizeReviewedSplitArReaderSource(normalizeReviewedSplitFrReaderSource(read(file),file),file),file),parent=execFileSync('git',['show',acquisitionBase+':'+file],{encoding:'utf8'}),historicalParent=normalizeReviewedSeoSource(parent,file);
   assert.equal(normalizeReviewedSplitAcquisitionSource(current,file),parent,file+': unmutated positive');assert.equal(normalizeReviewedSeoSource(current,file),historicalParent,file+': full-chain positive');
   for(const [now] of pairs){for(const position of [0,Math.floor(now.length/2),now.length]){const changed=current.replace(now,()=>now.slice(0,position)+'\nUNREVIEWED CHANGE\n'+now.slice(position));assert.notEqual(normalizeReviewedSplitAcquisitionSource(changed,file),parent,file);assert.notEqual(normalizeReviewedSeoSource(changed,file),historicalParent,file);}assert.notEqual(normalizeReviewedSplitAcquisitionSource(current+now,file),parent,file);assert.notEqual(normalizeReviewedSeoSource(current+now,file),historicalParent,file);}
  }

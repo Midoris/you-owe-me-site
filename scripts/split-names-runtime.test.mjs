@@ -1,3 +1,4 @@
+import {normalizeReviewedSplitFrReaderSource} from '../tests/helpers/reviewed-split-fr-reader.mjs';
 import {normalizeReviewedSplitArReaderSource, assertReviewedSplitArReader, splitArReview, splitArFragments} from '../tests/helpers/reviewed-split-ar-reader.mjs';
 import {createHash} from 'node:crypto';
 import {normalizeReviewedSplitDeReaderSource, assertReviewedSplitDeReader, splitDeReview, splitDeFragments} from '../tests/helpers/reviewed-split-de-reader.mjs';
@@ -84,8 +85,15 @@ test('late clipboard/share results keep true success events but cannot restore f
 });
 
 test('all other locale markup and duplicate-name behavior match the exact production parent',()=>{
+ const reviewedSplitReaders=new Map([
+  ['es',normalizeReviewedSplitEsReaderSource],
+  ['de',normalizeReviewedSplitDeReaderSource],
+  ['ar',normalizeReviewedSplitArReaderSource],
+  ['fr',normalizeReviewedSplitFrReaderSource],
+ ]);
  for(const lang of Object.keys(paths).filter(lang=>lang!=='en')){
-  const markup=lang==='es'?normalizeReviewedSplitEsReaderSource(read(paths[lang]),paths[lang]):lang==='de'?normalizeReviewedSplitDeReaderSource(read(paths[lang]),paths[lang]):lang==='ar'?normalizeReviewedSplitArReaderSource(read(paths[lang]),paths[lang]):read(paths[lang]);
+  const source=read(paths[lang]),restore=reviewedSplitReaders.get(lang);
+  const markup=restore?restore(source,paths[lang]):source;
   assert.equal(normalizeReviewedPortugueseSplitOpeningSource(markup,paths[lang]),previous(paths[lang]),lang+': markup');
   const e=runtime(lang,{legacyPortuguese:lang==='pt-BR'}),p=runtime(lang,{parent:true});
   for(const env of [e,p]){name(env,0,'Alex');name(env,1,'Alex');enter(env,'90');}

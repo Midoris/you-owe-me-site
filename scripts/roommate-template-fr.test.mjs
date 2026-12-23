@@ -1,3 +1,4 @@
+import {normalizeReviewedSplitFrReaderSource} from '../tests/helpers/reviewed-split-fr-reader.mjs';
 import {normalizeReviewedOwedRecordFrReaderSource} from '../tests/helpers/reviewed-owed-record-fr-reader.mjs';
 import {normalizeReviewedRoommateArReaderSource,assertRoommateArReaderCurrent,assertRoommateArReaderSemantics,roommateArReaderReview,roommateArReaderFragments} from '../tests/helpers/reviewed-roommate-ar-reader.mjs';
 import {normalizeReviewedRoommateDeReaderSource} from '../tests/helpers/reviewed-roommate-de-reader.mjs';
@@ -109,6 +110,7 @@ test('English workbook,CSV,hero,builder,story and French Store assets remain byt
    return sharedAssetVersions[path]?start+reference+'?v=approved-cache'+end:original;
   });
  const reviewedReaders=new Map([
+  ['fr/outils/calculateur-partage-depenses/index.html',normalizeReviewedSplitFrReaderSource],
   ['de/tools/wg-kasse-vorlage/index.html',normalizeReviewedRoommateDeReaderSource],
   ['es/herramientas/plantilla-gastos-piso-compartido/index.html',normalizeReviewedRoommateEsReaderSource],
   ['ar/tools/roommate-expense-tracker-template/index.html',normalizeReviewedRoommateArReaderSource],
