@@ -33,7 +33,7 @@ test('the four complete Maya entries yield30,10,1,21 and a distinct hypothetical
 });
 
 test('the exact six-line manual record, its controller contract and truthful native Copy remain unchanged after the new layout',async()=>{
- const pre=doc.querySelector('#simple-iou-template'),button=doc.querySelector('[data-copy-text-target="simple-iou-template"]');assert.equal(pre.textContent,expectedRecord);assert.equal(pre.textContent,before.querySelector('#simple-iou-template').textContent);assert.equal(pre.textContent.split('\n').length,6);assert.equal(pre.getAttribute('tabindex'),'-1');assert.equal(pre.closest('details'),null);assert.equal(button.hidden,true);assert.deepEqual(attrs(button),attrs(before.querySelector('[data-copy-text-target="simple-iou-template"]')));assert.equal(read(jsFile),old(jsFile));assert.equal(doc.querySelector('.best-way-ious-template-header h3'),null);assert.match(text(pre.closest('[data-copy-scope]')),/separate record for each currency.*personal record, not a legal agreement.*does not create an app record or move money.*Select the record text/);const e=pageRuntime(html);e.run(read(jsFile));await e.click('[data-copy-text-target="simple-iou-template"]');assert.deepEqual(e.copied,[expectedRecord]);assert.equal(e.query('[data-copy-status]').textContent,'Copied.');assert.deepEqual(e.events,[],'Existing copy controller does not emit an analytics event');
+ const pre=doc.querySelector('#simple-iou-template'),button=doc.querySelector('[data-copy-text-target="simple-iou-template"]');assert.equal(pre.textContent,expectedRecord);assert.equal(pre.textContent,before.querySelector('#simple-iou-template').textContent);assert.equal(pre.textContent.split('\n').length,6);assert.equal(pre.getAttribute('tabindex'),'-1');assert.equal(pre.closest('details'),null);assert.equal(button.hidden,true);assert.deepEqual(attrs(button),attrs(before.querySelector('[data-copy-text-target="simple-iou-template"]')));assertCopyPresentationOnly(read(jsFile));assert.equal(doc.querySelector('.best-way-ious-template-header h3'),null);assert.match(text(pre.closest('[data-copy-scope]')),/separate record for each currency.*personal record, not a legal agreement.*does not create an app record or move money.*Select the record text/);const e=pageRuntime(html);e.run(read(jsFile));await e.click('[data-copy-text-target="simple-iou-template"]');assert.deepEqual(e.copied,[expectedRecord]);assert.equal(e.query('[data-copy-status]').textContent,'Copied.');assert.deepEqual(e.events,[],'Existing copy controller does not emit an analytics event');
 });
 
 test('bank evidence keeps all four treatments distinct and optional sharing never implies automatic payments or multi-user Sync',()=>{
@@ -49,5 +49,54 @@ test('the old primary Store and QR pairing is early and local, respects pending 
 });
 
 test('local CSS preserves narrow native table semantics, readable labels, contrast, Copy feedback and focus ownership without page overflow masking',()=>{
- const css=read(cssFile);assert.ok(css.startsWith(old(cssFile)));const added=css.slice(old(cssFile).length).replace(/\/\*[\s\S]*?\*\//g,'');assert.doesNotMatch(added,/^\s*(?:\+|-(?!-))/m);for(const m of added.matchAll(/([^{}]+)\{/g)){const selector=m[1].trim();if(!selector.startsWith('@'))assert.ok(selector.startsWith('html.ious-method-editorial-document[lang="en"] body.best-way-ious-page'),selector);}const head=added.match(/[^{}]*\.compare-table thead \{([^}]*)\}/);assert.ok(head);assert.match(head[1],/position: absolute; width: 1px; height: 1px.*overflow: hidden; clip-path: inset\(50%\)/);assert.doesNotMatch(added.replace(head[0],''),/overflow(?:-x|-y)?\s*:\s*(?:hidden|clip)/);assert.match(added,/#ious-method-primary-download\[hidden\] \{ display: none !important/);assert.match(added,/\.iphone-handoff\[hidden\] \{ display: none !important/);assert.match(added,/\.iphone-handoff:not\(\[hidden\]\):focus-within \{ display: block !important/);assert.match(added,/color: #42515c; font-size: 14px; font-weight: 700; text-transform: none; letter-spacing: normal; line-height: 1\.5/);assert.match(added,/\.best-way-ious-copy-button:is\(:hover, :active, :focus-visible\) \{ color: #18212b !important/);assert.match(added,/\.ious-nowrap \{ white-space: nowrap/);assert.match(added,/scroll-margin-top: 4rem/);assert.match(added,/margin-top: \.85rem/);assert.match(html,/best-way-ious-editorial\.css\?v=opening20261212-1/);assert.equal(doc.querySelector('meta[name="viewport"]').getAttribute('content'),'width=device-width, initial-scale=1');
+ const css=read(cssFile);assert.ok(css.startsWith(old(cssFile)));const added=css.slice(old(cssFile).length).replace(/\/\*[\s\S]*?\*\//g,'');assert.doesNotMatch(added,/^\s*(?:\+|-(?!-))/m);for(const m of added.matchAll(/([^{}]+)\{/g)){const selector=m[1].trim();if(!selector.startsWith('@'))assert.ok(selector.startsWith('html.ious-method-editorial-document[lang="en"] body.best-way-ious-page'),selector);}const head=added.match(/[^{}]*\.compare-table thead \{([^}]*)\}/);assert.ok(head);assert.match(head[1],/position: absolute; width: 1px; height: 1px.*overflow: hidden; clip-path: inset\(50%\)/);assert.doesNotMatch(added.replace(head[0],''),/overflow(?:-x|-y)?\s*:\s*(?:hidden|clip)/);assert.match(added,/#ious-method-primary-download\[hidden\] \{ display: none !important/);assert.match(added,/\.iphone-handoff\[hidden\] \{ display: none !important/);assert.match(added,/\.iphone-handoff:not\(\[hidden\]\):focus-within \{ display: block !important/);assert.match(added,/color: #42515c; font-size: 14px; font-weight: 700; text-transform: none; letter-spacing: normal; line-height: 1\.5/);assert.match(added,/\.best-way-ious-copy-button:is\(:hover, :active, :focus-visible\) \{ color: #18212b !important/);assert.match(added,/\.ious-nowrap \{ white-space: nowrap/);assert.match(added,/scroll-margin-top: 4rem/);assert.match(added,/margin-top: \.85rem/);assert.match(execFileSync('git',['show','9f9ffa29:'+file],{encoding:'utf8'}),/best-way-ious-editorial\.css\?v=opening20261212-1/);assert.equal(doc.querySelector('meta[name="viewport"]').getAttribute('content'),'width=device-width, initial-scale=1');
+});
+
+
+// The approved controller differs only by these two presentation attributes. No timers,
+// clipboard branches, event handlers, fallback selection or announcements are normalized.
+const copyPresentationLines=['      status.removeAttribute("data-copy-success");\n','        status.setAttribute("data-copy-success", "true");\n'];
+function assertCopyPresentationOnly(source){
+ for(const line of copyPresentationLines)assert.equal(source.split(line).length-1,1,'One exact presentation line');
+ assert.equal(copyPresentationLines.reduce((value,line)=>value.replace(line,''),source),execFileSync('git',['show','9f9ffa29:'+jsFile],{encoding:'utf8'}));
+}
+function assertReaderComparison(source,css){
+ const d=parseStaticPage(source),links=d.querySelectorAll('link[rel="stylesheet"]').map(n=>n.getAttribute('href'));
+ assert.deepEqual(links.filter(v=>/reader(?:-compare)?\.css|best-way-ious-editorial\.css/.test(v)),['/styles/reader.css','/styles/reader-compare.css']);
+ assert.ok(d.querySelector('body').getAttribute('class').startsWith('reader-page reader-comparison '));
+ assert.equal(d.querySelector('meta[name="viewport"]').getAttribute('content'),'width=device-width, initial-scale=1');
+ for(const t of d.querySelectorAll('.rc-table--stack')){
+  assert.equal(t.tagName,'table');assert.equal(t.getAttribute('role'),'table');
+  for(const g of t.querySelectorAll('thead,tbody'))assert.equal(g.getAttribute('role'),'rowgroup');
+  for(const row of t.querySelectorAll('tr'))assert.equal(row.getAttribute('role'),'row');
+  for(const th of t.querySelectorAll('thead th')){assert.equal(th.getAttribute('scope'),'col');assert.equal(th.getAttribute('role'),'columnheader');}
+  for(const cell of t.querySelectorAll('tbody td,tbody th')){assert.ok(cell.getAttribute('data-label'));assert.equal(cell.getAttribute('role'),cell.tagName==='th'?'rowheader':'cell');if(cell.tagName==='th')assert.equal(cell.getAttribute('scope'),'row');}
+ }
+ const rule=(selector,expected)=>{const start=css.indexOf(selector+'{');assert.notEqual(start,-1,selector);const body=css.slice(start+selector.length+1,css.indexOf('}',start));for(const declaration of expected)assert.ok(body.includes(declaration),selector+': '+declaration);return body;};
+ rule('.reader-comparison .rc-table--stack thead',['position:absolute','width:1px','height:1px','clip-path:inset(50%)','overflow:hidden']);
+ rule('.reader-comparison .rc-table--stack :is(td,th[scope=row])',['display:block','width:auto','min-width:0']);
+ rule('.reader-comparison .rc-table--stack :is(td,th[scope=row]):before',['content:attr(data-label)','font:650 12px/1.4 DM','color:var(--green)']);
+ rule('.reader-comparison .rc-table-wrap',['overflow-x:auto','max-width:100%']);
+ rule('.reader-comparison .rc-table',['min-width:0','width:100%']);
+ rule('.reader-comparison.best-way-ious-page .best-way-ious-decision-table thead th:first-child',['width:19%']);
+ assert.doesNotMatch(css,/\.best-way-ious-decision-table th:first-child\{/);
+ rule('.reader-comparison .rc-template pre:focus',['outline:3px solid #287258','outline-offset:8px']);
+ rule('.reader-comparison.best-way-ious-page .best-way-ious-copy-button:is(:hover,:active,:focus-visible)',['color:#fff','background:#1b5945']);
+ rule('.reader-comparison.best-way-ious-page .best-way-ious-copy-status[data-copy-success="true"]',['position:absolute','width:1px','height:1px','clip-path:inset(50%)']);
+ rule('.reader-comparison.best-way-ious-page .best-way-ious-copy-status:not(:empty):not([data-copy-success="true"])',['color:#873826']);
+ rule('.reader-comparison [data-iphone-handoff][hidden],.reader-comparison [data-iphone-handoff] [hidden],.reader-comparison [data-iphone-handoff-replaceable][hidden]',['display:none!important']);
+ rule('.reader-comparison [data-iphone-handoff]:not([hidden]):focus-within',['display:block!important']);
+ rule('.reader-comparison .iphone-handoff[data-iphone-handoff-mode="visible"] .iphone-handoff__qr',['width:108px','height:108px','flex:none']);
+ rule('.reader-comparison .ious-nowrap',['white-space:nowrap']);rule('.reader-comparison :is([id],summary)',['scroll-margin-top:5rem']);
+ const safe=css.replace(/\/\*[\s\S]*?\*\//g,'').replace(/[^{}]*\.rc-table--stack thead\{[^}]*\}/g,'').replace(/[^{}]*\.best-way-ious-copy-status\[data-copy-success="true"\]\{[^}]*\}/g,'');
+ assert.doesNotMatch(safe,/overflow(?:-x|-y)?\s*:\s*(?:hidden|clip)/,'No overflow masking outside hidden thead and successful live feedback');
+ assert.doesNotMatch(css,/:has\(#simple-iou-template:focus\)/,'Error visibility must not depend on focus');
+}
+test('reader comparison replaces the retired CSS while preserving active native table, feedback, QR, viewport and focus guarantees',()=>{
+ const css=read('styles/reader-compare.css');assertReaderComparison(html,css);assertCopyPresentationOnly(read(jsFile));
+ for(const [from,to] of [['width:auto','width:19%'],['content:attr(data-label)','content:none'],['color:var(--green)','color:#aaa'],['outline:3px solid #287258','outline:none'],['color:#fff','color:#1b5945'],['color:#873826','color:#eee'],['display:none!important','display:block!important'],['display:block!important','display:none!important'],['width:108px','width:300px'],['white-space:nowrap','white-space:normal'],['scroll-margin-top:5rem','scroll-margin-top:0']])assert.throws(()=>assertReaderComparison(html,css.replaceAll(from,to)),undefined,from+' mutation must fail');
+ for(const [from,to] of [['data-label="Method"','data-label=""'],['role="rowgroup"','role="none"'],['role="cell"','role="none"'],['scope="col"','scope="row"'],['/styles/reader-compare.css','/styles/best-way-ious-editorial.css'],['width=device-width, initial-scale=1','width=1440']])assert.throws(()=>assertReaderComparison(html.replaceAll(from,to),css),undefined,from+' mutation must fail');
+ assert.throws(()=>assertReaderComparison(html,css+'\n.reader-comparison #main{overflow-x:hidden}'));
+ for(const line of copyPresentationLines){assert.throws(()=>assertCopyPresentationOnly(read(jsFile).replace(line,'')));assert.throws(()=>assertCopyPresentationOnly(read(jsFile)+line));}
+ assert.throws(()=>assertCopyPresentationOnly(read(jsFile).replace('}, 1400)','}, 1401)')));
 });

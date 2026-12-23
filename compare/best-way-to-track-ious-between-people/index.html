@@ -163,42 +163,32 @@
     }
     </script>
 
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="stylesheet" href="/assets/css/fontawesome-all.min.css" />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Merriweather:300,700,300italic,700italic%7CSource+Sans+Pro:900&amp;display=swap" />
-    <link rel="stylesheet" href="../../assets/css/main.css" />
-    <noscript><link rel="stylesheet" href="../../assets/css/noscript.css" /></noscript>
-    <link rel="stylesheet" href="../../styles/site-nav.css" />
-    <link rel="stylesheet" href="../../styles/solutions.css" />
-    <link rel="stylesheet" href="../../styles/solution-detail.css" />
-    <link rel="stylesheet" href="../../styles/compare.css" />
-    <link rel="stylesheet" href="/styles/best-way-ious-editorial.css?v=opening20261212-1" />
+    <link rel="stylesheet" href="/styles/reader.css" />
+    <link rel="stylesheet" href="/styles/reader-compare.css" />
     <link rel="stylesheet" href="/styles/iphone-handoff.css?v=iphone-handoff-phase-d-20260914-1" />
-    <link rel="stylesheet" href="../../styles/best-next-step.css" />
     <link rel="stylesheet" href="/styles/app-language-support.css" />
     <link rel="stylesheet" href="/styles/anniversary-signals.css?v=anniversary-signals-1" />
   </head>
 
-  <body class="is-preload solutions-page solution-detail-page compare-page compare-detail-page best-way-ious-page site-nav-page">
+  <body class="reader-page reader-comparison is-preload solutions-page solution-detail-page compare-page compare-detail-page best-way-ious-page site-nav-page">
     <div id="wrapper" class="fade-in">
       <header id="header">
         <a href="/" class="logo">You Owe Me</a>
       </header>
 
       <nav id="nav">
-        <ul class="links">
-          <li><a href="/">You Owe Me</a></li>
+        <a class="identity" href="/"><img src="/images/shared/brand/icon_3_0.png" alt="" width="36" height="36">You Owe Me</a>
+        <ul class="links" id="navigation">
           <li><a href="/solutions/">Solutions</a></li>
           <li><a href="/features/">Features</a></li>
           <li><a href="/reviews/">Reviews</a></li>
           <li><a href="/tools/">Tools</a></li>
           <li class="active"><a href="/compare/">Compare</a></li>
           <li><a href="/blog/">Blog</a></li>
-        </ul>
-      </nav>
+        </ul><div class="navend"><a class="get" href="https://apps.apple.com/us/app/loan-tracker-you-owe-me/id1147058670?ppid=0ad25f49-9026-4d8b-99ea-9581a98702db&amp;pt=117888502&amp;ct=website_cta&amp;mt=8" data-cta-location="navigation">Get the app <svg class="sym next" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"></path></svg></a><button class="menu" type="button" aria-controls="navigation" aria-label="Open menu" aria-expanded="false"><svg class="sym menu" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24"><path d="M3 8h18M3 16h18"></path></svg><svg class="sym close" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"></path></svg></button></div>
+      </nav><div class="read-progress" aria-hidden="true"></div>
 
-      <div id="main">
+      <div id="main" role="main">
         <article class="post featured">
           <nav class="lt-breadcrumb" aria-label="Breadcrumb">
             <a href="../../">Home</a>
@@ -208,14 +198,14 @@
             <span aria-current="page">Best Way to Track IOUs</span>
           </nav>
 
-          <section class="lt-detailHero ious-method-hero">
+          <section class="lt-detailHero ious-method-hero rc-hero rc-hero-grid">
             <div class="ious-opening-answer">
-              <header class="major"><h1>What’s the best way to track IOUs?</h1></header>
+              <header class="major"><h1>What’s the best way <span class="rc-heading-accent">to track IOUs?</span></h1></header>
               <p>For one IOU, note who owes whom, how much and why. Use a spreadsheet for your own ledger or a group app if everyone adds expenses.</p>
-              <p class="ious-mini-example">Maya owed you <strong>$30</strong>. You received <strong>$20</strong>. <span>She still owes you <strong>$10</strong>.</span></p>
-              <nav class="ious-opening-links" aria-label="Choose an IOU tracking method"><a href="#iou-template-card">IOU template</a><a href="/tools/running-balance-calculator/" class="ious-text-link" data-track-location="compare_best_way_ious_hero_tertiary_cta">Calculate a balance</a><a href="#decision-table" class="ious-text-link" data-track-location="compare_best_way_ious_hero_secondary_cta">Compare all 7 methods</a></nav>
+              <nav class="ious-opening-links rc-actions" aria-label="Choose an IOU tracking method"><a href="#iou-template-card" class="rc-primary">IOU template</a><a href="/tools/running-balance-calculator/" class="ious-text-link" data-track-location="compare_best_way_ious_hero_tertiary_cta">Calculate a balance</a><a href="#decision-table" class="ious-text-link" data-track-location="compare_best_way_ious_hero_secondary_cta">Compare all 7 methods</a></nav>
             </div>
-            <div class="ious-hero-app" id="ious-app-start">
+            <div class="rc-scene ious-receipt-scene" data-motion><div class="ious-receipt-orbit" aria-hidden="true"></div><div class="rc-receipt rc-drift"><p class="ious-mini-example"><span class="ious-receipt-line"><span>Maya owed you </span><span><strong>$30</strong>.</span></span> <span class="ious-receipt-line"><span>You received </span><span><strong>$20</strong>.</span></span> <span class="ious-receipt-open"><span>She still owes you </span><span><strong>$10</strong>.</span></span></p></div></div>
+            <div class="ious-hero-app rc-app-bridge" id="ious-app-start">
               <h2>Will the balance change again?</h2>
               <p>Each time you record a payment in You Owe Me, you see what’s left and how you got there. Maya doesn’t need the app.</p>
               <p class="ious-platform">For iPhone and iPad.</p>
@@ -233,71 +223,71 @@
               <section class="iphone-handoff" data-iphone-handoff data-iphone-handoff-mode="visible" data-cta-location="compare_best_way_ious_product_primary_cta" data-iphone-handoff-replaces="ious-method-primary-download" aria-label="Get You Owe Me on iPhone" hidden><div class="iphone-handoff__visible-layout"><div class="iphone-handoff__visible-copy"><p class="iphone-handoff__instruction" data-iphone-handoff-instruction>Scan with your iPhone camera to get You Owe Me.</p><a class="iphone-handoff__fallback" href="https://apps.apple.com/us/app/loan-tracker-you-owe-me/id1147058670?ppid=0ad25f49-9026-4d8b-99ea-9581a98702db&amp;pt=117888502&amp;ct=website_cta&amp;mt=8" data-track-location="compare_best_way_ious_product_primary_cta">View app details on the App Store</a></div><img class="iphone-handoff__qr" data-iphone-handoff-qr src="/images/shared/iphone-handoff/money-owed.png" width="472" height="472" alt="QR code to open You Owe Me on the App Store." loading="eager" /></div></section>
             </div>
           </section>
-          <section class="lt-detailSection" id="decision-table">
+          <section class="lt-detailSection rc-section" id="decision-table">
             <h2>Compare all 7 methods</h2>
-            <div class="compare-table-wrap"><table class="compare-table compare-table--decision best-way-ious-decision-table" role="table">
-              <thead><tr><th scope="col">Method</th><th scope="col">Use it for</th><th scope="col">What you do</th><th scope="col">Next step</th></tr></thead>
-              <tbody>
-                <tr><th scope="row">Notes</th><td data-label="Use it for">One IOU you can update easily.</td><td data-label="What you do">Write the amount, date and each actual payment.</td><td data-label="Next step"><a href="#iou-template-card">Copy the IOU template</a>.</td></tr>
-                <tr><th scope="row">Chat messages</th><td data-label="Use it for">Agreeing on terms or checking a missing payment.</td><td data-label="What you do">Save the agreed terms and update the balance separately.</td><td data-label="Next step">Confirm what both people agreed.</td></tr>
-                <tr><th scope="row">Spreadsheet</th><td data-label="Use it for">Your own continuing ledger.</td><td data-label="What you do">Add rows and maintain the formulas, backups and reminders.</td><td data-label="Next step"><a href="/compare/spreadsheet-vs-app-for-tracking-money-owed/">Compare spreadsheet and app</a>.</td></tr>
-                <tr><th scope="row">Payment app or bank history</th><td data-label="Use it for">Evidence of a completed transfer.</td><td data-label="What you do">Match it to the right IOU before changing the balance.</td><td data-label="Next step"><a href="#match-transfer-to-iou">Match a transfer to the IOU</a>.</td></tr>
-                <tr><th scope="row">One-time calculator</th><td data-label="Use it for">Checking shares or a current balance.</td><td data-label="What you do">Enter the expenses and payments, then save the result.</td><td data-label="Next step"><a href="/tools/running-balance-calculator/">Calculate a balance</a>.</td></tr>
-                <tr><th scope="row">Group expense app</th><td data-label="Use it for">Several people adding costs to one shared ledger.</td><td data-label="What you do">Agree on who’s in the group and how you’ll split costs.</td><td data-label="Next step">For two editors only, <a href="/features/#balance-sync">consider Balance Sync</a>.</td></tr>
-                <tr><th scope="row">You Owe Me</th><td data-label="Use it for">Repeated IOUs, expenses or partial repayments.</td><td data-label="What you do">Record agreed shares and each actual payment.</td><td data-label="Next step"><a href="#ious-app-start">Keep an ongoing app record</a>.</td></tr>
+            <div class="compare-table-wrap rc-table-wrap"><table class="compare-table compare-table--decision best-way-ious-decision-table rc-table rc-table--stack" role="table">
+              <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Method</th><th scope="col" role="columnheader">Use it for</th><th scope="col" role="columnheader">What you do</th><th scope="col" role="columnheader">Next step</th></tr></thead>
+              <tbody role="rowgroup">
+                <tr role="row"><th scope="row" role="rowheader" data-label="Method">Notes</th><td role="cell" data-label="Use it for">One IOU you can update easily.</td><td role="cell" data-label="What you do">Write the amount, date and each actual payment.</td><td role="cell" data-label="Next step"><a href="#iou-template-card">Copy the IOU template</a>.</td></tr>
+                <tr role="row"><th scope="row" role="rowheader" data-label="Method">Chat messages</th><td role="cell" data-label="Use it for">Agreeing on terms or checking a missing payment.</td><td role="cell" data-label="What you do">Save the agreed terms and update the balance separately.</td><td role="cell" data-label="Next step">Confirm what both people agreed.</td></tr>
+                <tr role="row"><th scope="row" role="rowheader" data-label="Method">Spreadsheet</th><td role="cell" data-label="Use it for">Your own continuing ledger.</td><td role="cell" data-label="What you do">Add rows and maintain the formulas, backups and reminders.</td><td role="cell" data-label="Next step"><a href="/compare/spreadsheet-vs-app-for-tracking-money-owed/">Compare spreadsheet and app</a>.</td></tr>
+                <tr role="row"><th scope="row" role="rowheader" data-label="Method">Payment app or bank history</th><td role="cell" data-label="Use it for">Evidence of a completed transfer.</td><td role="cell" data-label="What you do">Match it to the right IOU before changing the balance.</td><td role="cell" data-label="Next step"><a href="#match-transfer-to-iou">Match a transfer to the IOU</a>.</td></tr>
+                <tr role="row"><th scope="row" role="rowheader" data-label="Method">One-time calculator</th><td role="cell" data-label="Use it for">Checking shares or a current balance.</td><td role="cell" data-label="What you do">Enter the expenses and payments, then save the result.</td><td role="cell" data-label="Next step"><a href="/tools/running-balance-calculator/">Calculate a balance</a>.</td></tr>
+                <tr role="row"><th scope="row" role="rowheader" data-label="Method">Group expense app</th><td role="cell" data-label="Use it for">Several people adding costs to one shared ledger.</td><td role="cell" data-label="What you do">Agree on who’s in the group and how you’ll split costs.</td><td role="cell" data-label="Next step">For two editors only, <a href="/features/#balance-sync">consider Balance Sync</a>.</td></tr>
+                <tr role="row"><th scope="row" role="rowheader" data-label="Method">You Owe Me</th><td role="cell" data-label="Use it for">Repeated IOUs, expenses or partial repayments.</td><td role="cell" data-label="What you do">Record agreed shares and each actual payment.</td><td role="cell" data-label="Next step"><a href="#ious-app-start">Keep an ongoing app record</a>.</td></tr>
               </tbody>
             </table></div>
             <p>A note or spreadsheet is enough while you can keep it clear. The number of updates alone doesn’t decide whether you need an app.</p>
           </section>
-          <section class="lt-detailSection">
+          <section class="lt-detailSection rc-section rc-story-section">
             <h2>Example of a running balance with Maya</h2>
             <p>Maya now owes you $21. You received $20 from her, then you both paid for other things. Here’s how each entry changed the balance.</p>
-            <div class="compare-table-wrap" role="region" tabindex="0" aria-label="Fictional Maya expenses and repayments">
-              <table class="compare-table compare-table--example" role="table">
-                <thead>
-                  <tr>
-                    <th scope="col">Date</th>
-                    <th scope="col">What happened</th>
-                    <th scope="col">Balance after</th>
+            <div class="compare-table-wrap rc-table-wrap" role="region" tabindex="0" aria-label="Fictional Maya expenses and repayments">
+              <table class="compare-table compare-table--example rc-table rc-table--stack" role="table">
+                <thead role="rowgroup">
+                  <tr role="row">
+                    <th scope="col" role="columnheader">Date</th>
+                    <th scope="col" role="columnheader">What happened</th>
+                    <th scope="col" role="columnheader">Balance after</th>
                   </tr>
                 </thead>
-                <tbody>
-                  <tr>
-                    <td data-label="Date">June 1</td>
-                    <td data-label="What happened">You paid $60 for groceries. Maya&rsquo;s share was $30.</td>
-                    <td data-label="Balance after">Maya owes you $30</td>
+                <tbody role="rowgroup">
+                  <tr role="row">
+                    <td role="cell" data-label="Date">June 1</td>
+                    <td role="cell" data-label="What happened">You paid $60 for groceries. Maya&rsquo;s share was $30.</td>
+                    <td role="cell" data-label="Balance after">Maya owes you $30</td>
                   </tr>
-                  <tr>
-                    <td data-label="Date">June 5</td>
-                    <td data-label="What happened">You received $20 from Maya.</td>
-                    <td data-label="Balance after">Maya owes you $10</td>
+                  <tr role="row">
+                    <td role="cell" data-label="Date">June 5</td>
+                    <td role="cell" data-label="What happened">You received $20 from Maya.</td>
+                    <td role="cell" data-label="Balance after">Maya owes you $10</td>
                   </tr>
-                  <tr>
-                    <td data-label="Date">June 10</td>
-                    <td data-label="What happened">Maya paid $18 for a taxi you both used. Your share was $9.</td>
-                    <td data-label="Balance after">Maya owes you $1</td>
+                  <tr role="row">
+                    <td role="cell" data-label="Date">June 10</td>
+                    <td role="cell" data-label="What happened">Maya paid $18 for a taxi you both used. Your share was $9.</td>
+                    <td role="cell" data-label="Balance after">Maya owes you $1</td>
                   </tr>
-                  <tr>
-                    <td data-label="Date">June 15</td>
-                    <td data-label="What happened">You paid $40 for tickets. Maya&rsquo;s share was $20.</td>
-                    <td data-label="Balance after">Maya owes you $21</td>
+                  <tr role="row">
+                    <td role="cell" data-label="Date">June 15</td>
+                    <td role="cell" data-label="What happened">You paid $40 for tickets. Maya&rsquo;s share was $20.</td>
+                    <td role="cell" data-label="Balance after">Maya owes you $21</td>
                   </tr>
                 </tbody>
               </table>
             </div>
             <p>Enter the four rows in date order. Split the $60 groceries, $18 taxi and $40 tickets equally. Use the full cost each time. For June 5, enter one $20 repayment from Maya. Leave out the individual shares because the calculator works them out.</p>
-            <blockquote>Hi Maya, I’ve counted your $20 payment, the taxi and the tickets. I get $21 left to pay. Does that match your notes?</blockquote>
+            <blockquote class="rc-quote">Hi Maya, I’ve counted your $20 payment, the taxi and the tickets. I get $21 left to pay. Does that match your notes?</blockquote>
             <div class="lt-ctaRow">
               <a href="/tools/running-balance-calculator/" class="lt-cardCta" data-track-location="compare_best_way_ious_example_calculator_cta">Calculate your own running balance</a>
               <a href="/blog/what-is-a-running-balance-between-two-people/" class="lt-textCta" data-track-location="compare_best_way_ious_example_guide_cta">Read what a running balance means</a>
             </div>
           </section>
 
-          <section class="lt-detailSection" data-copy-scope>
+          <section class="lt-detailSection rc-section" data-copy-scope>
             <h2>Copy a simple IOU record</h2>
             <p>Paste this into a note, replace the brackets and keep a separate record for each currency.</p>
 
-            <div class="compare-panel best-way-ious-template-card" id="iou-template-card">
+            <div class="compare-panel best-way-ious-template-card rc-template" id="iou-template-card">
               <div class="best-way-ious-template-header">
 <button type="button" class="best-way-ious-copy-button" hidden data-copy-text-target="simple-iou-template">Copy text</button>
               </div>
@@ -313,26 +303,26 @@ Record context: [receipt, note, transfer reference, or other useful detail].</pr
             <p class="compare-section-close">A copied template does not create an app record or move money.</p>
             <noscript><p>Select the record text and copy it using your device’s copy command.</p></noscript>
           </section>
-          <section class="lt-detailSection" id="match-transfer-to-iou">
+          <section class="lt-detailSection rc-section" id="match-transfer-to-iou">
             <h2>What did the bank transfer repay?</h2>
             <p>A completed transfer can show who sent money, when and how much. Match it to the agreed IOU. A pending payment or screenshot does not prove receipt.</p>
             <details class="ious-reference"><summary>An $80 IOU and a $30 transfer can mean different things</summary>
               <ul><li>A $30 partial repayment leaves $50.</li><li>If $30 reimburses a separate expense, the original $80 stays open.</li><li>A gift, refund or unrelated transfer does not repay this IOU.</li><li>If you agree that $30 settles it, record the actual $30 received and the agreed treatment of the other $50 separately. Do not mark $80 as paid.</li></ul>
             </details>
           </section>
-          <section class="lt-detailSection" id="ious-participation">
+          <section class="lt-detailSection rc-section" id="ious-participation">
             <h2>Who needs to edit the record?</h2>
             <p>Keep the record yourself or share a <a href="/live-link/">Live Link</a> with the person involved. They can see the published balance in a browser without an app or account. Updates can take time. If you invite them to report payments, sign in to review each report. A report alone doesn’t change the balance or move money.</p>
             <p><a href="/features/#balance-sync" data-track-location="compare_best_way_ious_participation_balance_sync">Balance Sync connects exactly two app users</a>. Both need compatible versions and Sign in with Apple to update supported entries. Choose either Balance Sync or Live Link for that balance. For several editors, use a group expense app.</p>
           </section>
-          <section class="lt-detailSection" id="ious-app-details">
+          <section class="lt-detailSection rc-section" id="ious-app-details">
             <h2>When to use You Owe Me</h2>
             <p>If Maya pays another $5 toward the $21, record it once. You can see the $16 still due and set a reminder to check in. Start a separate record in the app. This page doesn’t transfer entries or move money.</p>
             <p>The standard free version supports 3 people, 30 entries, 2 active loans and 1 active repayment plan. Rewards and previous purchases can change your limits. Voice to Entry has separate limits and needs internet. Spaces is a separate one-time purchase. Check the app for your limits and local prices.</p>
             <p><a href="/solutions/app-to-track-money-owed/" class="ious-text-link" data-track-location="compare_best_way_ious_product_solution_cta">See how to track money owed</a> · <a href="/features/#balance-sync" data-track-location="compare_best_way_ious_product_balance_sync">Explore Balance Sync</a></p>
             <p>A note can be enough for a one-off amount. Use a bank or payment service to move money, and a shared group workspace when everyone must edit. You Owe Me does not replace invoicing, business accounting, legal agreements or debt collection.</p>
           </section>
-          <section class="lt-detailSection" id="quick-verdict">
+          <section class="lt-detailSection rc-section" id="quick-verdict">
             <h2>Which record fits your IOU?</h2>
             <p><a href="#iou-template-card">One IOU</a> · <a href="#decision-table">Your own ledger or a shared group</a> · <a href="#ious-app-start">An app for changing balances</a></p>
             <p>For exactly two app users, <a href="/features/#balance-sync" data-track-location="compare_best_way_ious_quick_balance_sync">see Balance Sync</a>. For one named loan, use the <a href="/blog/how-to-track-a-personal-loan-between-friends-or-family/">personal-loan tracking guide</a>.</p>
@@ -353,11 +343,11 @@ Record context: [receipt, note, transfer reference, or other useful detail].</pr
             </div>
             <a class="lt-anniversaryNotice__link" href="/10-years/" data-anniversary-cta data-track-event="site_link_click" data-track-location="compare_best_way_ious_anniversary_notice">Explore the ten-year story</a>
           </aside>
-          <section class="lt-detailSection">
+          <section class="lt-detailSection rc-section">
             <h2>Why this matters in real life</h2>
             <p>Real App Store reviews already featured on this site mention the same moments this comparison is about: tracking IOUs without awkward talks, keeping family loans clear, and sharing current records with Live Link.</p>
-            <div class="compare-card-grid best-way-ious-review-grid">
-              <article class="compare-card best-way-ious-review-card">
+            <div class="compare-card-grid best-way-ious-review-grid rc-card-grid">
+              <article class="compare-card best-way-ious-review-card rc-card">
                 <div class="best-way-ious-review-top">
                   <p class="best-way-ious-review-stars" aria-label="5 out of 5 stars"><span aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span></p>
                   <span>App Store review</span>
@@ -370,7 +360,7 @@ Record context: [receipt, note, transfer reference, or other useful detail].</pr
                 </blockquote>
                 <p class="best-way-ious-review-author">ThePres_560</p>
               </article>
-              <article class="compare-card best-way-ious-review-card">
+              <article class="compare-card best-way-ious-review-card rc-card">
                 <div class="best-way-ious-review-top">
                   <p class="best-way-ious-review-stars" aria-label="5 out of 5 stars"><span aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span></p>
                   <span>App Store review</span>
@@ -383,7 +373,7 @@ Record context: [receipt, note, transfer reference, or other useful detail].</pr
                 </blockquote>
                 <p class="best-way-ious-review-author">BorrowedSun</p>
               </article>
-              <article class="compare-card best-way-ious-review-card">
+              <article class="compare-card best-way-ious-review-card rc-card">
                 <div class="best-way-ious-review-top">
                   <p class="best-way-ious-review-stars" aria-label="5 out of 5 stars"><span aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span></p>
                   <span>App Store review</span>
@@ -444,14 +434,14 @@ Record context: [receipt, note, transfer reference, or other useful detail].</pr
   </div>
 </section>
 <!-- best-next-step:end -->
-          <section class="lt-detailSection"><h2>Other situations, tools and guides</h2><details class="ious-reference"><summary>Choose a situation</summary><ul class="ious-resource-links"><li><a href="/solutions/group-payback-tracker/">Track group paybacks</a></li><li><a href="/solutions/roommate-expense-tracker/">Roommate Expense Tracker</a></li><li><a href="/solutions/expense-tracker-for-couples/">Expense Tracker for Couples</a></li><li><a href="/solutions/family-reimbursement-tracker/">Family Reimbursement Tracker</a></li><li><a href="/solutions/client-payment-records/">Client Payment Records</a></li></ul></details><details class="ious-reference"><summary>Find another tool or guide</summary><ul class="ious-resource-links"><li><a href="/tools/repayment-receipt-generator/">Write a repayment receipt</a></li><li><a href="/blog/what-to-do-when-you-disagree-about-how-much-money-is-still-owed/">rebuild the agreed record before changing the balance</a></li><li><a href="/tools/personal-loan-payment-tracker/">Personal Loan Payment Tracker</a></li><li><a href="/compare/shared-expense-app-vs-running-balance-app/">Compare shared and personal records</a></li><li><a href="/blog/how-to-keep-track-of-who-owes-you-money/">how to keep track of who owes you money</a></li><li><a href="/voice-to-entry/">Voice to Entry</a></li><li><a href="/tools/repayment-reminder-text-examples/">Browse repayment reminder examples</a></li><li><a href="/tools/payment-plan-calculator/">Payment Plan Calculator</a></li><li><a href="/blog/how-to-send-a-repayment-update-when-you-need-more-time/">Read the repayment update guide</a></li><li><a href="/tools/polite-payback-reminder-generator/">Prepare a repayment reminder</a></li><li><a href="/tools/roommate-bill-split-calculator/">Roommate Bill Split Calculator</a></li><li><a href="/tools/couple-shared-expense-balance-calculator/">Couple Shared Expense Balance Calculator</a></li><li><a href="/tools/family-reimbursement-tracker-template/">Family Reimbursement Tracker Template</a></li><li><a href="/compare/">Compare money-tracking methods</a></li><li><a href="/blog/how-to-split-costs-when-people-pay-at-different-times/">Choose the right method</a></li><li><a href="/compare/splitwise-alternative/">Compare a Splitwise alternative</a></li><li><a href="/features/">All You Owe Me features</a></li></ul></details></section>
-          <section class="lt-detailSection"><h2>Best way to track IOUs FAQ</h2><div class="compare-faq-list"><details class="compare-faq-item"><summary>What is the simplest way to track an IOU?</summary><p>IOU means “I owe you.” For one amount, write down who owes whom, how much, why and when. Add actual repayments and keep the remaining balance current.</p></details><details class="compare-faq-item"><summary>Is a spreadsheet better than an IOU app?</summary><p>Use a spreadsheet if you want to maintain your own rows and formulas. An app can help when you want mobile entry, a payment history and reminders. Both need accurate entries from you.</p></details><details class="compare-faq-item"><summary>Can payment app history replace an IOU tracker?</summary><p>It can show a completed transfer, but not necessarily which IOU it repaid. Match the transfer to the agreed amount and keep the remaining balance separately.</p></details><details class="compare-faq-item"><summary>What should I do when someone pays back only part of what they owe?</summary><p>Record only the amount received as a payment. Keep the original amount and the remaining balance distinct. A promise to pay does not reduce the balance.</p></details><details class="compare-faq-item"><summary>Do both people need to use the same app to track an IOU?</summary><p>No. One person can keep a record or publish a Live Link for a browser view. Reports require an invitation and signed-in owner review. Updates can take time. Balance Sync connects exactly two app users with compatible versions and Sign in with Apple. Choose one sharing mode for that balance.</p></details><details class="compare-faq-item"><summary>What is the difference between an IOU and a running balance?</summary><p>An IOU usually records one amount owed. A running balance includes later expenses and repayments, so it shows who owes whom after each entry.</p></details><details class="compare-faq-item"><summary>When is a split or group expense app better?</summary><p>Use a collaborative group app when several people need to join the same ledger and add their own costs. A one-time calculator can be enough just to divide one bill.</p></details><details class="compare-faq-item"><summary>What makes You Owe Me different from a spreadsheet?</summary><p>You Owe Me provides mobile records, payment history, reminders and optional sharing. You enter the amounts yourself. It does not import this template or calculator result automatically.</p></details><details class="compare-faq-item"><summary>Is You Owe Me a legal loan agreement or debt collection tool?</summary><p>No. It is a personal record for money between people. It does not lend money, move payments, enforce agreements or collect debts.</p></details></div></section>
+          <section class="lt-detailSection rc-section"><h2>Other situations, tools and guides</h2><details class="ious-reference"><summary>Choose a situation</summary><ul class="ious-resource-links"><li><a href="/solutions/group-payback-tracker/">Track group paybacks</a></li><li><a href="/solutions/roommate-expense-tracker/">Roommate Expense Tracker</a></li><li><a href="/solutions/expense-tracker-for-couples/">Expense Tracker for Couples</a></li><li><a href="/solutions/family-reimbursement-tracker/">Family Reimbursement Tracker</a></li><li><a href="/solutions/client-payment-records/">Client Payment Records</a></li></ul></details><details class="ious-reference"><summary>Find another tool or guide</summary><ul class="ious-resource-links"><li><a href="/tools/repayment-receipt-generator/">Write a repayment receipt</a></li><li><a href="/blog/what-to-do-when-you-disagree-about-how-much-money-is-still-owed/">rebuild the agreed record before changing the balance</a></li><li><a href="/tools/personal-loan-payment-tracker/">Personal Loan Payment Tracker</a></li><li><a href="/compare/shared-expense-app-vs-running-balance-app/">Compare shared and personal records</a></li><li><a href="/blog/how-to-keep-track-of-who-owes-you-money/">how to keep track of who owes you money</a></li><li><a href="/voice-to-entry/">Voice to Entry</a></li><li><a href="/tools/repayment-reminder-text-examples/">Browse repayment reminder examples</a></li><li><a href="/tools/payment-plan-calculator/">Payment Plan Calculator</a></li><li><a href="/blog/how-to-send-a-repayment-update-when-you-need-more-time/">Read the repayment update guide</a></li><li><a href="/tools/polite-payback-reminder-generator/">Prepare a repayment reminder</a></li><li><a href="/tools/roommate-bill-split-calculator/">Roommate Bill Split Calculator</a></li><li><a href="/tools/couple-shared-expense-balance-calculator/">Couple Shared Expense Balance Calculator</a></li><li><a href="/tools/family-reimbursement-tracker-template/">Family Reimbursement Tracker Template</a></li><li><a href="/compare/">Compare money-tracking methods</a></li><li><a href="/blog/how-to-split-costs-when-people-pay-at-different-times/">Choose the right method</a></li><li><a href="/compare/splitwise-alternative/">Compare a Splitwise alternative</a></li><li><a href="/features/">All You Owe Me features</a></li></ul></details></section>
+          <section class="lt-detailSection rc-section"><h2>Best way to track IOUs FAQ</h2><div class="compare-faq-list rc-faq"><details class="compare-faq-item"><summary>What is the simplest way to track an IOU?</summary><p>IOU means “I owe you.” For one amount, write down who owes whom, how much, why and when. Add actual repayments and keep the remaining balance current.</p></details><details class="compare-faq-item"><summary>Is a spreadsheet better than an IOU app?</summary><p>Use a spreadsheet if you want to maintain your own rows and formulas. An app can help when you want mobile entry, a payment history and reminders. Both need accurate entries from you.</p></details><details class="compare-faq-item"><summary>Can payment app history replace an IOU tracker?</summary><p>It can show a completed transfer, but not necessarily which IOU it repaid. Match the transfer to the agreed amount and keep the remaining balance separately.</p></details><details class="compare-faq-item"><summary>What should I do when someone pays back only part of what they owe?</summary><p>Record only the amount received as a payment. Keep the original amount and the remaining balance distinct. A promise to pay does not reduce the balance.</p></details><details class="compare-faq-item"><summary>Do both people need to use the same app to track an IOU?</summary><p>No. One person can keep a record or publish a Live Link for a browser view. Reports require an invitation and signed-in owner review. Updates can take time. Balance Sync connects exactly two app users with compatible versions and Sign in with Apple. Choose one sharing mode for that balance.</p></details><details class="compare-faq-item"><summary>What is the difference between an IOU and a running balance?</summary><p>An IOU usually records one amount owed. A running balance includes later expenses and repayments, so it shows who owes whom after each entry.</p></details><details class="compare-faq-item"><summary>When is a split or group expense app better?</summary><p>Use a collaborative group app when several people need to join the same ledger and add their own costs. A one-time calculator can be enough just to divide one bill.</p></details><details class="compare-faq-item"><summary>What makes You Owe Me different from a spreadsheet?</summary><p>You Owe Me provides mobile records, payment history, reminders and optional sharing. You enter the amounts yourself. It does not import this template or calculator result automatically.</p></details><details class="compare-faq-item"><summary>Is You Owe Me a legal loan agreement or debt collection tool?</summary><p>No. It is a personal record for money between people. It does not lend money, move payments, enforce agreements or collect debts.</p></details></div></section>
           <nav class="ious-closing-links" aria-label="More about tracking IOUs"><a
                 href="https://apps.apple.com/us/app/loan-tracker-you-owe-me/id1147058670?ppid=0ad25f49-9026-4d8b-99ea-9581a98702db&amp;pt=117888502&amp;ct=website_cta&amp;mt=8"
                 class="ious-text-link"
                 data-track-location="compare_best_way_ious_final_primary_cta"
               >You Owe Me on the App Store</a><a href="/tools/running-balance-calculator/" class="ious-text-link" data-track-location="compare_best_way_ious_final_calculator_cta">Calculate your own balance</a><a href="/features/" class="ious-text-link" data-track-location="compare_best_way_ious_final_features_cta">Explore all features</a></nav>
-          <p class="lt-pageMeta">Updated <time datetime="2026-12-12">December 12, 2026</time></p>
+          <p class="lt-pageMeta rc-meta">Updated <time datetime="2026-12-12">December 12, 2026</time></p>
         </article>
       </div>
 
@@ -476,14 +466,8 @@ Record context: [receipt, note, transfer reference, or other useful detail].</pr
     <script src="../../scripts/sales.js?v=kohome20261106"></script>
     <script src="/scripts/anniversary-announcement.js?v=kohome20261106"></script>
     <script type="module" src="../../scripts/analytics.js?v=komoney20261106"></script>
-    <script src="../../assets/js/jquery.min.js"></script>
-    <script src="../../assets/js/jquery.scrollex.min.js"></script>
-    <script src="../../assets/js/jquery.scrolly.min.js"></script>
-    <script src="../../assets/js/browser.min.js"></script>
-    <script src="../../assets/js/breakpoints.min.js"></script>
-    <script src="../../assets/js/util.js"></script>
-    <script src="../../assets/js/main.js?v=kohome20261106"></script>
     <script type="module" src="/scripts/iphone-handoff.mjs?v=iphone-handoff-phase-d-20260914-1"></script>
     <script src="/scripts/app-language-support.js?v=kohome20261106"></script>
+    <script src="/scripts/reader.js"></script>
   </body>
 </html>

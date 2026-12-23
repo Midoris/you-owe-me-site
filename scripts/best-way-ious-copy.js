@@ -94,6 +94,7 @@
     if (feedback) {
       feedback.request = request;
       window.clearTimeout(feedback.timer);
+      status.removeAttribute("data-copy-success");
       status.textContent = "";
     }
     function isCurrent() {
@@ -106,6 +107,7 @@
       if (!isCurrent()) return;
       button.textContent = "Copied";
       if (feedback && feedback.request === request) {
+        status.setAttribute("data-copy-success", "true");
         status.textContent = "Copied.";
         feedback.timer = window.setTimeout(function () {
           if (feedback.request === request) status.textContent = "";
