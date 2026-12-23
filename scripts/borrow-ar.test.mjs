@@ -1,3 +1,4 @@
+import {normalizeReviewedBorrowDeReaderSource, assertReviewedBorrowDeReader, borrowDeReview, borrowDeFragments} from '../tests/helpers/reviewed-borrow-de-reader.mjs';
 import {normalizeReviewedBorrowEsReaderSource, assertReviewedBorrowEsReader, borrowEsReview, borrowEsFragments} from '../tests/helpers/reviewed-borrow-es-reader.mjs';
 import {normalizeReviewedFriendRequestReaderSource} from '../tests/helpers/reviewed-friend-request-reader.mjs';
 import { normalizeReviewedArabicRoommateCopy, normalizeReviewedGermanRoommateCopy, normalizeReviewedSpanishRoommateCopy, normalizeReviewedArabicBorrowCopy } from "../tests/helpers/reviewed-language-copy.mjs";
@@ -107,7 +108,7 @@ test('previous borrowing guides and Arabic repayment guide preserve accepted aut
   .replace(/\s*<!-- locale-switch:start -->[\s\S]*?<!-- locale-switch:end -->/g,'')
   .replace(/((?:src|href)="[^"?]*scripts\/analytics\.js)(?:\?[^" ]*)?/g,'$1?v=approved-cache');
  for(const file of ['de/blog/freunde-um-geld-bitten/index.html','es/blog/como-pedir-dinero-prestado-a-un-amigo/index.html','blog/how-to-ask-to-borrow-money-from-a-friend-without-making-it-awkward/index.html','ar/blog/how-to-remind-someone-they-owe-you-money-politely/index.html'])
-  assert.equal(normalize(normalizeReviewedFriendRequestReaderSource(normalizeReviewedBorrowEsReaderSource(read(file),file),file)),normalize(execFileSync('git',['show',`dc93b99:${file}`],{encoding:'utf8'})),file);
+  assert.equal(normalize(normalizeReviewedFriendRequestReaderSource(normalizeReviewedBorrowEsReaderSource(normalizeReviewedBorrowDeReaderSource(read(file),file),file),file)),normalize(execFileSync('git',['show',`dc93b99:${file}`],{encoding:'utf8'})),file);
 });
 
 // 077: independent assertions run on the active Spanish document, before its
@@ -196,4 +197,68 @@ test('077/078 opt-in UI owns only fresh local feedback and yields to every user 
   const env=fixture();env.click();env.emit(type,event);env.respond();assert.equal(env.scrolls.length,0,'cancel '+type);
  }
  const duplicate=fixture();duplicate.click();duplicate.click();duplicate.respond();duplicate.emit('scroll');duplicate.flush();duplicate.emit('scroll');duplicate.flush();assert.ok(duplicate.scrolls.length<=2,'no repeated scroll lock');
+});
+
+// 087: historical comparisons above still execute their complete prior guards.
+// These checks inspect the actual German page and all active dependencies.
+test('087 German request reader has an exact, unique, route-bound and Buffer-safe inverse', () => {
+ const raw = file => fs.readFileSync(new URL('../' + file, import.meta.url));
+ const active = raw(borrowDeReview.file);
+ const prior = execFileSync('git', ['show', '9f9ffa29:' + borrowDeReview.file]);
+ assert.equal(createHash('sha256').update(prior).digest('hex'), borrowDeReview.before);
+ assert.equal(createHash('sha256').update(active).digest('hex'), borrowDeReview.after);
+ for (const [current, original] of borrowDeFragments) {
+  assert.equal(active.toString().split(current).length, 2, 'unique current fragment');
+  assert.equal(prior.toString().split(original).length, 2, 'unique original fragment');
+ }
+ const restored = normalizeReviewedBorrowDeReaderSource(active, borrowDeReview.file);
+ assert.ok(Buffer.isBuffer(restored));
+ assert.deepEqual(restored, prior);
+ assert.equal(normalizeReviewedBorrowDeReaderSource(active.toString(), borrowDeReview.file), prior.toString());
+ assert.strictEqual(normalizeReviewedBorrowDeReaderSource(restored, borrowDeReview.file), restored);
+ assert.strictEqual(normalizeReviewedBorrowDeReaderSource(active, 'fr/blog/comment-demander-de-l-argent-a-un-ami/index.html'), active);
+ assert.strictEqual(normalizeReviewedBorrowDeReaderSource(active, '../' + borrowDeReview.file), active);
+});
+
+test('087 real German DOM preserves every message, hook, schema, table, date, QR and active CSS', () => {
+ const raw = file => fs.readFileSync(new URL('../' + file, import.meta.url));
+ const active = raw(borrowDeReview.file);
+ const prior = execFileSync('git', ['show', '9f9ffa29:' + borrowDeReview.file]);
+ assertReviewedBorrowDeReader(active, prior, raw);
+ assert.equal(renderLocaleHtml(active.toString(), '/blog/how-to-ask-to-borrow-money-from-a-friend-without-making-it-awkward/', 'de'), active.toString(), 'raw locale generator remains idempotent');
+ assert.deepEqual(raw('scripts/borrow-de.js'), execFileSync('git', ['show', '9f9ffa29:scripts/borrow-de.js']), 'original controller stays byte-exact');
+});
+
+test('087 source, dependency and duplicate mutations remain observable to both guards', () => {
+ const raw = file => fs.readFileSync(new URL('../' + file, import.meta.url));
+ const active = raw(borrowDeReview.file).toString();
+ const prior = execFileSync('git', ['show', '9f9ffa29:' + borrowDeReview.file], {encoding:'utf8'});
+ const unique = (source, needle, replacement) => {
+  assert.equal(source.split(needle).length, 2, needle);
+  return source.replace(needle, replacement);
+ };
+ const payload = '<blockquote class="template-card__message">Hey [Name], könntest du mir [Betrag und Währung] für [Anlass] leihen? Ich kann dir das Geld am [Datum] zurückzahlen. Wenn es bei dir gerade nicht passt, verstehe ich das.</blockquote>';
+ const mutations = [
+  unique(active, payload, payload.replace('verstehe ich das.', 'musst du helfen.')),
+  unique(active, 'id="nachricht-1"', 'id="nachricht-falsch"'),
+  unique(active, 'href="#nachrichten">Zu den 8 Nachrichten', 'href="#app">Zu den 8 Nachrichten'),
+  unique(active, 'headers="bmd-col-3" data-label="Noch zurückzuzahlen">Noch kein erhaltener Betrag.', 'headers="bmd-col-falsch" data-label="Noch zurückzuzahlen">Noch kein erhaltener Betrag.'),
+  unique(active, 'data-copy-template="de_friend_borrow_short_ask" data-tone="respectful"', 'data-copy-template="de_friend_borrow_short_ask" data-tone="aggressive"'),
+  unique(active, 'datetime="2026-10-31"', 'datetime="2026-11-01"'),
+  active + borrowDeFragments[0][0],
+ ];
+ for (const changed of mutations) {
+  assert.throws(() => assertReviewedBorrowDeReader(changed, prior, raw));
+  assert.notEqual(normalizeReviewedBorrowDeReaderSource(changed, borrowDeReview.file), prior);
+ }
+ const assets = [
+  ['scripts/borrow-de.js', 'root.addEventListener("click", async function (event)', 'root.addEventListener("keyup", async function (event)'],
+  ['scripts/borrow-de.js', 'return legacyCopy(text);', 'return true;'],
+  ['scripts/borrow-de.js', 'page: "de_blog_freunde_um_geld_bitten"', 'page: "wrong_page"'],
+  [borrowDeReview.cssFile, '.reader-borrow-message-de .bmes-feedback-space{grid-column:1;grid-row:1/span 2;grid-template-rows:subgrid;pointer-events:none}', '.reader-borrow-message-de .bmes-feedback-space{display:none}'],
+ ];
+ for (const [file, needle, replacement] of assets) {
+  const changed = Buffer.from(unique(raw(file).toString(), needle, replacement));
+  assert.throws(() => assertReviewedBorrowDeReader(active, prior, candidate => candidate === file ? changed : raw(candidate)), file);
+ }
 });
