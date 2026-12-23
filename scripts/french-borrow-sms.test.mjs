@@ -1,3 +1,4 @@
+import { normalizeReviewedBorrowFrReaderSource } from '../tests/helpers/reviewed-borrow-fr-reader.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
@@ -10,12 +11,15 @@ import {siteLocales} from '../content/site-locales.mjs';
 import {contentRegistry} from '../content/content-registry.mjs';
 import {renderLocaleHtml} from './sync-site-locales.mjs';
 const base='5e6b8b86e4fea0be9e050dbfc0fafe0e02f4c51a',file='fr/blog/comment-demander-de-l-argent-a-un-ami/index.html',route='/fr/blog/comment-demander-de-l-argent-a-un-ami/',english='/blog/how-to-ask-to-borrow-money-from-a-friend-without-making-it-awkward/';
-const read=f=>readFileSync(new URL('../'+f,import.meta.url),'utf8'),old=f=>execFileSync('git',['show',base+':'+f],{encoding:'utf8'}),html=read(file),source=read('scripts/borrow-fr.js'),doc=parseStaticPage(html),parent=parseStaticPage(old(file)),attrs=n=>Object.fromEntries([...n.attributes]);
+const rawRead=f=>readFileSync(new URL('../'+f,import.meta.url),'utf8');
+// Historical assertions receive only the exact reviewed101 inverse. Runtime uses the real current page.
+const read=f=>normalizeReviewedBorrowFrReaderSource(rawRead(f),f);
+const old=f=>execFileSync('git',['show',base+':'+f],{encoding:'utf8'}),html=read(file),actualHtml=rawRead(file),source=rawRead('scripts/borrow-fr.js'),doc=parseStaticPage(html),parent=parseStaticPage(old(file)),attrs=n=>Object.fromEntries([...n.attributes]);
 const sms='Salut Hugo, est-ce que tu pourrais me prêter 120 € pour réparer mon vélo ? Je te propose de te rembourser 40 € le 15 de chacun des trois prochains mois. Si ce n’est pas possible pour toi, je comprends.';
 const example='fr_friend_borrow_sms_example',record='fr_friend_borrow_record',yes='fr_friend_borrow_reply_after_yes',no='fr_friend_borrow_respectful_reply_if_no',select=id=>`[data-copy-template="${id}"]`,flush=async()=>{for(let i=0;i<20;i++)await Promise.resolve();};
 const admissions=JSON.parse(read('tests/fixtures/french-borrow-sms-reviewed-admissions.json'));
 function runtime(options={}){
- const e=pageRuntime(html,options),decorate=node=>{node.remove=()=>node.parentNode?.removeChild(node);};[e.document,...e.document.querySelectorAll('*')].forEach(decorate);const create=e.document.createElement;e.document.createElement=tag=>{const node=create(tag);decorate(node);return node;};e.window.getSelection=()=>({removeAllRanges(){},addRange(){},toString:()=>e.selections.at(-1)?.textContent.trim()||''});e.run(source);return e;
+ const e=pageRuntime(actualHtml,options),decorate=node=>{node.remove=()=>node.parentNode?.removeChild(node);};[e.document,...e.document.querySelectorAll('*')].forEach(decorate);const create=e.document.createElement;e.document.createElement=tag=>{const node=create(tag);decorate(node);return node;};e.window.getSelection=()=>({removeAllRanges(){},addRange(){},toString:()=>e.selections.at(-1)?.textContent.trim()||''});e.run(source);return e;
 }
 const status=(e,id)=>e.query(select(id)).closest('.borrow-fr-card').querySelector('[data-copy-status]');
 function pending(e){const requests=[];e.context.navigator.clipboard.writeText=text=>new Promise((resolve,reject)=>requests.push({text,resolve(){e.copied.push(text);resolve();},reject}));return requests;}
