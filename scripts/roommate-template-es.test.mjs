@@ -145,3 +145,18 @@ test('076 original and active Spanish controller copy all three exact payloads a
   }
  }
 });
+
+test('076 no-JS correction removes exactly the legacy stylesheet line from published 3aa7717f and preserves every inline fallback',()=>{
+ const published=execFileSync('git',['show','3aa7717fe2fec6ad3ae3f99cef4d6eaabd9cc05e:'+owedEsFile],{encoding:'utf8'});
+ const line='    <noscript><link rel="stylesheet" href="/assets/css/noscript.css" /></noscript>\n';
+ assert.equal(published.split(line).length,2,'exactly one published legacy noscript link');
+ assert.equal(owedEsRaw,published.replace(line,''),'all other published bytes unchanged');
+ assert.equal(owedEsRaw.includes(line),false);
+ const inline=html=>[...html.matchAll(/<noscript><style>[\s\S]*?<\/style><\/noscript>/g)].map(m=>m[0]);
+ assert.equal(inline(published).length,1);assert.deepEqual(inline(owedEsRaw),inline(published));
+ assert.equal(createHash('sha256').update(owedEsRaw).digest('hex'),owedRecordEsReview.after);
+ for(const mutation of [owedEsRaw+'\nUNREVIEWED',owedEsRaw.replace('.or-copy-action{display:none}', '.or-copy-action{display:block}')]){
+  assert.notEqual(mutation,owedEsRaw);assert.notEqual(mutation,published.replace(line,''));
+  assert.equal(normalizeReviewedOwedRecordEsReaderSource(mutation,owedEsFile),mutation);
+ }
+});
