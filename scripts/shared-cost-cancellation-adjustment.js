@@ -7,6 +7,12 @@
   var root;
   var form;
   var els = {};
+  var copyRequest = 0;
+  function cancelCopyFeedback() {
+    copyRequest += 1;
+    window.clearTimeout(setCopyStatus.timer);
+    if (els.copyStatus) els.copyStatus.textContent = "";
+  }
   var state = {
     adjustmentNumber: 1,
     participantNumber: 1,
@@ -719,17 +725,23 @@
   function createResultTable(result) {
     var tableWrap = element("div", "planner-result-table-wrap");
     var table = element("table", "planner-result-table");
+    table.setAttribute("role", "table");
     var header = element("thead");
+    header.setAttribute("role", "rowgroup");
     var headerRow = element("tr");
+    headerRow.setAttribute("role", "row");
     ["Person", "Status", "Original share", "Adjusted share"].concat(result.payment.status === "one-payer" ? ["Paid back", "Result"] : []).forEach(function (label) {
       var th = element("th", "", label);
       th.scope = "col";
+      th.setAttribute("role", "columnheader");
       headerRow.appendChild(th);
     });
     header.appendChild(headerRow);
     var body = element("tbody");
+    body.setAttribute("role", "rowgroup");
     result.people.forEach(function (person, index) {
       var row = element("tr");
+      row.setAttribute("role", "row");
       row.append(element("td", "", person.name), element("td", "", participantStatusText(person.status)), element("td", "", formatMoney(person.share)), element("td", "", formatMoney(result.shares[index])));
       if (result.payment.status === "one-payer") {
         var paid = person.id === result.payment.payerId ? "—" : formatMoney(result.payment.paybacks[person.id] || 0);
@@ -737,6 +749,10 @@
         row.append(element("td", "", paid));
         row.append(element("td", stateText.className, stateText.label));
       }
+      Array.prototype.slice.call(row.querySelectorAll("td")).forEach(function (cell, column) {
+        cell.setAttribute("role", "cell");
+        cell.setAttribute("data-label", headerRow.children[column].textContent);
+      });
       body.appendChild(row);
     });
     table.append(header, body);
@@ -777,15 +793,27 @@
     return lines.join("\n");
   }
 
-  function copyText(text) {
-    if (navigator.clipboard && window.isSecureContext) {
-      return navigator.clipboard.writeText(text).catch(function () { return copyWithTextarea(text); });
+  function copyText(text, request) {
+    try {
+      var clipboard = navigator.clipboard;
+      if (clipboard && window.isSecureContext) {
+        var writeText = clipboard.writeText;
+        if (typeof writeText === "function") {
+          return Promise.resolve(writeText.call(clipboard, text)).catch(function () {
+            if (request !== copyRequest) return;
+            return copyWithTextarea(text, request);
+          });
+        }
+      }
+    } catch (error) {
+      return copyWithTextarea(text, request);
     }
-    return copyWithTextarea(text);
+    return copyWithTextarea(text, request);
   }
 
-  function copyWithTextarea(text) {
+  function copyWithTextarea(text, request) {
     return new Promise(function (resolve, reject) {
+      if (request !== copyRequest) { resolve(); return; }
       var textarea = element("textarea");
       textarea.value = text;
       textarea.setAttribute("readonly", "");
@@ -805,12 +833,19 @@
     });
   }
 
-  function setCopyStatus(message) {
+  function setCopyStatus(message, request) {
+    if (request !== copyRequest) return;
     els.copyStatus.textContent = message;
     window.clearTimeout(setCopyStatus.timer);
     setCopyStatus.timer = window.setTimeout(function () {
-      if (els.copyStatus.textContent === message) els.copyStatus.textContent = "";
+      if (request === copyRequest && els.copyStatus.textContent === message) els.copyStatus.textContent = "";
     }, 3000);
+  }
+
+  function requestCopy(text, success, failure) {
+    cancelCopyFeedback();
+    var request = copyRequest;
+    copyText(text, request).then(function () { setCopyStatus(success, request); }).catch(function () { setCopyStatus(failure, request); });
   }
 
   function renderSummary(result, target) {
@@ -833,6 +868,7 @@
   }
 
   function renderResult(result) {
+    cancelCopyFeedback();
     var target = els.resultContent;
     target.replaceChildren();
     var costs = element("div", "planner-result-costs");
@@ -886,6 +922,7 @@
   }
 
   function clearResult() {
+    cancelCopyFeedback();
     state.lastResult = null;
     els.resultContent.hidden = true;
     els.resultContent.replaceChildren();
@@ -905,7 +942,11 @@
     els.resultStatus.textContent = "Result updated.";
     els.calculateButton.textContent = "Update result";
     if (options.focus !== false) {
-      window.setTimeout(function () { els.resultTitle.focus(); }, 0);
+      window.setTimeout(function () {
+        els.resultTitle.focus({ preventScroll: true });
+        var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        els.resultTitle.scrollIntoView({ block: "start", behavior: reduced ? "instant" : "smooth" });
+      }, 0);
     }
   }
 
@@ -973,6 +1014,7 @@
 
   function openClearDialog() {
     if (els.clearDialog && typeof els.clearDialog.showModal === "function") {
+      els.clearDialog.returnValue = "";
       els.clearDialog.showModal();
       return;
     }
@@ -1041,7 +1083,7 @@
       if (action === "copy-summary") {
         var textarea = els.resultContent.querySelector(".planner-summary-text");
         if (!textarea) return;
-        copyText(textarea.value).then(function () { setCopyStatus("Summary copied."); }).catch(function () { setCopyStatus("The summary could not be copied automatically. Select the text and copy it manually."); });
+        requestCopy(textarea.value, "Summary copied.", "The summary could not be copied automatically. Select the text and copy it manually.");
       }
       if (action === "adjust-manually") switchToCustom();
     });
@@ -1051,7 +1093,7 @@
         var card = button.closest("[data-script-card]");
         var text = card ? card.querySelector("[data-script-text]") : null;
         if (!text) return;
-        copyText(text.textContent.trim()).then(function () { setCopyStatus("Script copied."); }).catch(function () { setCopyStatus("The script could not be copied automatically. Select the text and copy it manually."); });
+        requestCopy(text.textContent.trim(), "Script copied.", "The script could not be copied automatically. Select the text and copy it manually.");
       });
     });
 

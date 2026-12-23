@@ -1,0 +1,280 @@
+/* Cabin changes: cost facts first, then the original allocation and payment controls. */
+.reader-cabin-adjustment .cabin-opening{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:7%;align-items:center;padding-block:40px 70px}
+.reader-cabin-adjustment .cabin-opening .lt-breadcrumb{font-size:13px;line-height:1.5;margin-bottom:28px}
+.reader-cabin-adjustment .cabin-opening .lt-breadcrumb [aria-current],.reader-cabin-adjustment .cabin-opening .lt-breadcrumb [aria-hidden]:nth-last-child(2){display:none}
+.reader-cabin-adjustment .cabin-opening .lt-eyebrow{font-size:12px;font-weight:750;letter-spacing:.075em;text-transform:uppercase;color:var(--green);margin-bottom:19px}
+.reader-cabin-adjustment .cabin-opening h1{font-size:clamp(43px,4.3vw,62px);line-height:1.08;max-width:19ch}
+.reader-cabin-adjustment .cabin-opening h1 em{display:inline}
+.reader-cabin-adjustment .cabin-opening .lt-ctaRow{display:flex;gap:20px 25px;flex-wrap:wrap;align-items:center;margin-top:29px}
+.reader-cabin-adjustment .cabin-opening .lt-primaryCta,.reader-cabin-adjustment .copy .lt-primaryCta{display:inline-flex;align-items:center;justify-content:center;background:#103e32;border:1px solid #103e32;color:#fff;min-height:48px;border-radius:99px;padding:12px 23px;font:720 15px/1.5 DM,system-ui,sans-serif;text-decoration:none;text-align:center}
+.reader-cabin-adjustment .lt-primaryCta:hover{background:#1b5945}
+.reader-cabin-adjustment .cabin-opening .lt-textCta{font-size:15px;min-height:44px}
+.reader-cabin-adjustment .cabin-scene{position:relative;isolation:isolate;display:grid;place-items:center;padding:30px 0}
+.reader-cabin-adjustment .cabin-scene .shine{width:100%;height:auto;max-width:100%}
+.reader-cabin-adjustment .cabin-receipt{width:100%;max-width:408px;padding:31px;background:#ffffffed;border:1px solid #fff;border-radius:29px;box-shadow:0 18px 40px #123e3211;transform:rotate(-1deg)}
+.reader-cabin-adjustment .cabin-scene-label{font:750 15px/1.5 Man,system-ui,sans-serif;color:var(--sub);margin-bottom:24px}
+.reader-cabin-adjustment :is(.cabin-cost-line,.cabin-refund-line){display:flex;align-items:center;justify-content:space-between;gap:20px;padding:18px 0;border-top:1px solid #d4e8dc;font-size:15px;line-height:1.5;color:var(--sub)}
+.reader-cabin-adjustment :is(.cabin-cost-line,.cabin-refund-line) b{font:730 26px/1.2 Man,system-ui,sans-serif;font-variant-numeric:tabular-nums;letter-spacing:-.04em;color:#245f46;white-space:nowrap}
+.reader-cabin-adjustment .cabin-final-line{display:flex;align-items:center;justify-content:space-between;gap:20px;border-top:1px solid #c1dfce;margin-top:2px;padding-top:22px}
+.reader-cabin-adjustment .cabin-final-line span{font-size:15px;line-height:1.5;max-width:14ch;color:var(--sub)}
+.reader-cabin-adjustment .cabin-final-line strong{font:760 61px/1.1 Man,system-ui,sans-serif;color:var(--green);letter-spacing:-.065em;font-variant-numeric:tabular-nums}
+.reader-cabin-adjustment .cabin-next{display:flex;align-items:center;gap:11px;margin-top:27px;padding-top:20px;border-top:1px dashed #b8d8c7;font-size:13px;color:var(--sub)}
+.reader-cabin-adjustment .cabin-next i{font-style:normal;color:var(--green);font-size:20px}
+.reader-cabin-adjustment .cabin-reading{display:block;max-width:1160px;width:calc(100% - 2 * var(--side));margin-inline:auto;padding-block:65px 95px}
+.reader-cabin-adjustment .copy>p,.reader-cabin-adjustment .copy>section>p{max-width:75ch}
+.reader-cabin-adjustment .copy>.lt-heroBody{font-size:24px;line-height:1.65;margin:0 0 40px;max-width:67ch}
+.reader-cabin-adjustment .copy .lt-toolsSection{margin-block:78px;scroll-margin-top:32px}
+.reader-cabin-adjustment .copy .lt-toolsSection>h2:first-child{max-width:27ch;margin-top:0}
+.reader-cabin-adjustment .copy aside{order:0}
+.reader-cabin-adjustment .copy :is(.cancellation-direct-answer,.cancellation-boundary,.cancellation-principle){padding:30px;border-left:3px solid #9bceb3;border-radius:0 24px 24px 0;background:#f1faf5;margin-block:40px;max-width:970px}
+.reader-cabin-adjustment .copy .cancellation-direct-answer h2{font-size:33px;margin:0 0 23px;line-height:1.25;max-width:24ch}
+.reader-cabin-adjustment .copy :is(.cancellation-direct-answer,.cancellation-boundary,.cancellation-principle) p{font-size:17px;line-height:1.85;color:var(--sub)}
+.reader-cabin-adjustment .copy .cancellation-qualification{display:grid;grid-template-columns:1fr 1.5fr;gap:50px;border-block:1px solid #d1e5d8;padding-block:40px}
+.reader-cabin-adjustment .copy .cancellation-qualification h2{font-size:28px;line-height:1.3;margin:0 0 22px}
+.reader-cabin-adjustment .copy .cancellation-qualification p{font-size:17px;line-height:1.8;color:var(--sub)}
+.reader-cabin-adjustment .copy .cancellation-routing-list{display:grid;gap:0}
+.reader-cabin-adjustment .copy .cancellation-routing-row{display:block;text-decoration:none;padding:19px 0;border-top:1px solid #d8e8de}
+.reader-cabin-adjustment .copy .cancellation-routing-row:first-child{padding-top:0;border:0}
+.reader-cabin-adjustment .copy .cancellation-routing-row strong{display:block;font-size:17px;line-height:1.6}
+.reader-cabin-adjustment .copy .cancellation-routing-row span{display:block;font-size:15px;color:var(--green);line-height:1.65;margin-top:10px;text-decoration:underline;text-underline-offset:3px}
+.reader-cabin-adjustment .copy :is(.cancellation-step-grid,.cancellation-lightest-grid){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:33px 50px;margin-top:35px}
+.reader-cabin-adjustment .copy :is(.cancellation-step-grid,.cancellation-lightest-grid)>article{border-top:1px solid #cce1d4;padding-top:25px}
+.reader-cabin-adjustment .copy :is(.cancellation-step-grid,.cancellation-lightest-grid) h3{font-size:27px;line-height:1.25;margin:0 0 20px}
+.reader-cabin-adjustment .copy :is(.cancellation-step-grid,.cancellation-lightest-grid) p{font-size:17px;line-height:1.8;color:var(--sub)}
+.reader-cabin-adjustment .copy .cancellation-lightest-grid a{display:block;font-size:16px;line-height:1.6;min-height:44px;margin-top:21px}
+.reader-cabin-adjustment .copy .cancellation-formula-grid{display:grid;grid-template-columns:1.25fr 1fr;gap:30px;margin:40px 0 22px}
+.reader-cabin-adjustment .copy .cancellation-formula-grid>article{padding:28px;background:#eaf8f0;border-radius:25px;border:1px solid #d7e9de}
+.reader-cabin-adjustment .copy .cancellation-formula-label{font-size:14px;color:var(--green);font-weight:750;margin-bottom:20px}
+.reader-cabin-adjustment .copy .cancellation-formula{font:700 22px/1.7 Man,system-ui,sans-serif;letter-spacing:-.025em;color:#204f3b}
+.reader-cabin-adjustment .copy .cancellation-formula-note{font-size:16px;color:var(--sub)}
+.reader-cabin-adjustment .copy .cancellation-planner-section{padding:38px;border:1px solid #cce3d4;border-radius:32px;background:radial-gradient(ellipse at 5% 5%,#def5e8,transparent 48%),#f3faf6}
+.reader-cabin-adjustment .copy .cancellation-planner-heading h2{font-size:39px;line-height:1.18;margin:15px 0 23px}
+.reader-cabin-adjustment .copy .cancellation-privacy-note{font-size:15px;line-height:1.8;color:var(--sub);max-width:70ch}
+.reader-cabin-adjustment .copy .planner-init-fallback{font-size:15px;line-height:1.7;border-left:3px solid #9b6f69;padding:14px 20px;background:#fff;margin-top:25px;color:#703e35}
+.reader-cabin-adjustment .copy .cancellation-planner-toolbar{display:flex;gap:13px;align-items:center;flex-wrap:wrap;margin:28px 0 33px}
+.reader-cabin-adjustment .copy :is(.cancellation-secondary-button,.planner-small-button,.cancellation-copy-button){display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:10px 19px;border:1px solid #bdd8c8;border-radius:99px;background:#fff;color:#103e32;font:710 14px/1.5 DM,system-ui,sans-serif;text-align:center;text-decoration:none}
+.reader-cabin-adjustment .copy :is(.cancellation-secondary-button,.planner-small-button,.cancellation-copy-button):hover{background:#e7f7ed}
+.reader-cabin-adjustment .copy [data-planner-action=load-example]{background:#103e32;color:#fff;border-color:#103e32}
+.reader-cabin-adjustment .copy .cancellation-planner-layout{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:26px;align-items:start}
+.reader-cabin-adjustment .copy .cancellation-planner-editor{min-width:0}
+.reader-cabin-adjustment .copy .planner-step{min-width:0;margin:0 0 28px;padding:26px 23px;border:1px solid #c9e0d1;border-radius:25px;background:#fff}
+.reader-cabin-adjustment .copy .planner-step legend{font:750 21px/1.4 Man,system-ui,sans-serif;letter-spacing:-.025em;padding:0 8px;color:#1b4732;max-width:100%}
+.reader-cabin-adjustment .copy .planner-step>p{font-size:16px;line-height:1.8;color:var(--sub);margin:0 0 22px}
+.reader-cabin-adjustment .copy .planner-field{margin:0 0 23px}
+.reader-cabin-adjustment .copy .planner-field--currency{max-width:100%}
+.reader-cabin-adjustment .copy .cancellation-planner-shell label{display:block;font-size:15px;line-height:1.6;font-weight:700;color:#214d38;margin-bottom:10px}
+body.reader-page.reader-cabin-adjustment .copy :is(input:not([type=radio]),select,textarea){width:100%;min-width:0;max-width:100%;border:1px solid #b9d2c3;border-radius:13px;background:#fff;padding:13px 14px;min-height:49px;outline-offset:3px;font:500 16px/1.6 DM,system-ui,sans-serif;box-shadow:none;color:#183c2b}
+body.reader-page.reader-cabin-adjustment .copy select{height:calc(1.6em + 28px);padding-right:30px}
+.reader-cabin-adjustment .copy :is(input,select,textarea):focus-visible{outline:3px solid #287258;outline-offset:3px}
+.reader-cabin-adjustment .copy :is(input,select)[aria-invalid=true]{border-color:#8d3d36}
+.reader-cabin-adjustment .copy .planner-helper{font-size:13px;line-height:1.75;color:#52695b;margin-top:10px}
+.reader-cabin-adjustment .copy .planner-helper:empty,.reader-cabin-adjustment .copy .planner-context-note:empty,.reader-cabin-adjustment .copy .planner-inline-error:empty{display:none}
+.reader-cabin-adjustment .copy .planner-inline-error{font-size:14px;line-height:1.7;color:#8d3d36;margin:11px 0}
+.reader-cabin-adjustment .copy .planner-error-summary{padding:25px;background:#fff;border:2px solid #a66860;border-radius:23px;margin-bottom:30px}
+.reader-cabin-adjustment .copy .planner-error-summary h3{font-size:24px;line-height:1.3;margin-top:0}
+.reader-cabin-adjustment .copy .planner-error-summary ul{font-size:15px;line-height:1.8}
+.reader-cabin-adjustment .copy .planner-error-summary a{color:#7a3b32}
+.reader-cabin-adjustment .copy .planner-subheading{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:13px;margin:29px 0 22px}
+.reader-cabin-adjustment .copy .planner-subheading h3{font-size:24px;line-height:1.3;margin:0}
+.reader-cabin-adjustment .copy .planner-dynamic-row{padding:23px 0;border-top:1px solid #d5e6dc;display:grid;gap:19px}
+.reader-cabin-adjustment .copy .planner-dynamic-row>div{min-width:0}
+.reader-cabin-adjustment .copy .planner-dynamic-row>div label{margin-bottom:9px}
+.reader-cabin-adjustment .copy .planner-dynamic-row .planner-row-remove{justify-self:start;margin-top:0}
+.reader-cabin-adjustment .copy .planner-dynamic-row>.planner-inline-error{margin:0}
+.reader-cabin-adjustment .copy :is(.planner-cost-summary,.planner-share-total){margin:27px 0 18px;padding:19px 22px;border-radius:20px;background:#eaf7ef;border:1px solid #d8e9de}
+.reader-cabin-adjustment .copy .planner-cost-summary>div,.reader-cabin-adjustment .copy .planner-share-total{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:10px 15px}
+.reader-cabin-adjustment .copy .planner-cost-summary>div+div{margin-top:15px}
+.reader-cabin-adjustment .copy :is(.planner-cost-summary,.planner-share-total) span{font-size:14px;line-height:1.7;color:#3b5f4b}
+.reader-cabin-adjustment .copy :is(.planner-cost-summary,.planner-share-total) strong{font:740 clamp(15px,1.5vw,22px)/1.5 Man,system-ui,sans-serif;color:#245f43;max-width:100%;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.reader-cabin-adjustment .copy .planner-cost-summary__final{padding-top:16px;border-top:1px solid #bad8c6}
+.reader-cabin-adjustment .copy .planner-context-note{font-size:14px;line-height:1.75;color:#385d48;margin:20px 0}
+.reader-cabin-adjustment .copy :is(.planner-allocation-options,.planner-payment-options){display:grid;gap:14px;margin-top:25px}
+.reader-cabin-adjustment .copy .planner-allocation-card,.reader-cabin-adjustment .copy .planner-payment-options>label{display:grid;grid-template-columns:21px minmax(0,1fr);align-items:start;gap:13px;padding:20px;border:1px solid #c8dfd1;border-radius:20px;background:#fff;margin:0}
+.reader-cabin-adjustment .copy :is(.planner-allocation-card,.planner-payment-options>label):has(input:checked){border-color:#468b68;background:#edf9f2;box-shadow:0 0 0 1px #468b68}
+.reader-cabin-adjustment .copy .planner-allocation-card:has(input:disabled){opacity:.62}
+.reader-cabin-adjustment .copy input[type=radio]{accent-color:#287258;width:20px;height:20px;margin:3px 0 0;min-height:20px;flex:none}
+.reader-cabin-adjustment .copy :is(.planner-allocation-card,.planner-payment-options>label) strong{display:block;font-size:16px;line-height:1.6;color:#194930;font-weight:735}
+.reader-cabin-adjustment .copy :is(.planner-allocation-card,.planner-payment-options>label) small{display:block;font-size:14px;line-height:1.8;font-weight:450;color:#485f51;margin-top:10px}
+.reader-cabin-adjustment .copy :is(.planner-custom-shares,.planner-payment-details){margin-top:23px}
+.reader-cabin-adjustment .copy :is(.planner-custom-row,.planner-payment-row){padding-block:20px;border-top:1px solid #d6e8dd}
+.reader-cabin-adjustment .copy .planner-custom-row>span{display:block;font-weight:700;font-size:16px;margin-bottom:13px;overflow-wrap:anywhere}
+.reader-cabin-adjustment .copy .planner-result-panel{position:static;min-width:0;padding:26px 24px;background:#fff;border:1px solid #c8dfd0;border-radius:26px;order:0}
+.reader-cabin-adjustment .copy .planner-result-panel h3{font-size:29px;line-height:1.3;margin:0 0 22px;scroll-margin-top:25px}
+.reader-cabin-adjustment .copy .planner-result-panel h3:focus:not(:focus-visible){outline:0}
+.reader-cabin-adjustment .copy .planner-result-panel [data-result-empty]{font-size:16px;line-height:1.8;color:var(--sub)}
+.reader-cabin-adjustment .copy .planner-result-status{font-size:13px;line-height:1.7;color:#287258;margin-bottom:17px}
+.reader-cabin-adjustment .copy .planner-result-status:empty{display:none}
+.reader-cabin-adjustment .copy .planner-result-line{display:flex;align-items:baseline;justify-content:space-between;gap:14px;flex-wrap:wrap;padding-block:16px;border-top:1px solid #d4e7dc}
+.reader-cabin-adjustment .copy .planner-result-line span{font-size:14px;line-height:1.65;color:#4b6455}
+.reader-cabin-adjustment .copy .planner-result-line strong{font:730 18px/1.7 Man,system-ui,sans-serif;color:#234f37;max-width:100%;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.reader-cabin-adjustment .copy :is(.planner-result-costs,.planner-result-totals){margin:25px 0}
+.reader-cabin-adjustment .copy .planner-result-content :is(p,li,span,strong){max-width:100%;overflow-wrap:anywhere}
+.reader-cabin-adjustment .copy [data-result-content] :is(p,li,h4){overflow-wrap:anywhere}
+.reader-cabin-adjustment .copy .planner-result-note{font-size:14px;line-height:1.8;color:#496453;margin-block:22px}
+.reader-cabin-adjustment .copy :is(.planner-result-unresolved,.planner-result-several){padding:22px 0;border-block:1px solid #d4e7dc;margin:25px 0}
+.reader-cabin-adjustment .copy :is(.planner-result-unresolved,.planner-result-several) h4{font-size:22px;line-height:1.4;margin:0 0 18px}
+.reader-cabin-adjustment .copy :is(.planner-result-unresolved,.planner-result-several) p{font-size:16px;line-height:1.8}
+.reader-cabin-adjustment .copy .planner-copy-heading{display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between;margin:30px 0 22px}
+.reader-cabin-adjustment .copy .planner-copy-heading h4{font-size:22px;line-height:1.4;margin:0}
+.reader-cabin-adjustment .copy .planner-summary-text{font-size:15px;line-height:1.8;min-height:320px;resize:vertical;white-space:pre-wrap;overflow-wrap:anywhere}
+.reader-cabin-adjustment .copy .planner-manual-button{margin-block:12px 25px}
+.reader-cabin-adjustment .copy .planner-submit-row{margin:3px 0 30px}
+.reader-cabin-adjustment .copy :is(.cancellation-table-wrap,.planner-result-table-wrap){margin:30px 0;max-width:100%;border:1px solid #cce2d4;border-radius:24px}
+body.reader-page.reader-cabin-adjustment .copy :is(table.cancellation-table,table.planner-result-table){width:100%;max-width:100%;min-width:0;table-layout:fixed;border-collapse:collapse;font-size:14px;line-height:1.7;margin:0}
+.reader-cabin-adjustment .copy :is(.cancellation-table,.planner-result-table) :is(th,td){padding:19px 13px;border-bottom:1px solid #d9e8df;text-align:left;vertical-align:top;overflow-wrap:anywhere}
+.reader-cabin-adjustment .copy :is(.cancellation-table,.planner-result-table) thead th{background:#eaf7ef;font-size:12px;font-weight:750;color:#2c573d;line-height:1.7}
+.reader-cabin-adjustment .copy .cancellation-table caption{padding:23px;font-size:15px;line-height:1.7;text-align:left;color:var(--sub);font-weight:650;caption-side:top}
+.reader-cabin-adjustment .copy .cancellation-table tbody th{font-weight:700;color:#245839}
+.reader-cabin-adjustment .copy :is(.cancellation-table,.planner-result-table) tr:last-child :is(th,td){border-bottom:0}
+.reader-cabin-adjustment .copy .cancellation-table--example :is(th,td):not(:first-child){font-variant-numeric:tabular-nums}
+.reader-cabin-adjustment .copy .cabin-example-intro{display:grid;grid-template-columns:1.15fr 1fr;gap:45px;align-items:center;margin-bottom:40px}
+.reader-cabin-adjustment .copy .cabin-example-intro h2{font-size:38px;line-height:1.2;margin:0 0 25px}
+.reader-cabin-adjustment .copy .cancellation-hero-visual{margin:0;width:100%;max-width:100%}
+.reader-cabin-adjustment .copy .cancellation-hero-visual img{width:100%;height:auto;display:block;border-radius:26px}
+.reader-cabin-adjustment .copy .cancellation-inline-cta{display:flex;align-items:center;gap:20px 25px;flex-wrap:wrap;margin-block:30px}
+.reader-cabin-adjustment .copy .cancellation-inline-cta p{font-size:15px;line-height:1.7;color:var(--sub);margin:0;flex:1 0 25ch}
+.reader-cabin-adjustment .copy .cancellation-script-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:25px;margin-top:32px}
+.reader-cabin-adjustment .copy .cancellation-script-grid>article{display:flex;flex-direction:column;padding:29px;border:1px solid #d0e4d6;border-radius:27px;background:#fff}
+.reader-cabin-adjustment .copy .cancellation-script-grid h3{font-size:26px;line-height:1.3;margin:0 0 18px}
+.reader-cabin-adjustment .copy .cancellation-script-grid blockquote{font-size:18px;line-height:1.8;margin:0 0 25px;flex:1}
+.reader-cabin-adjustment .copy .cancellation-script-grid button{align-self:start;min-width:134px}
+.reader-cabin-adjustment .copy .cancellation-product{padding:38px;border-radius:30px;background:#edf9f2}
+.reader-cabin-adjustment .copy .cancellation-product h2{font-size:39px;line-height:1.2;margin-top:15px}
+.reader-cabin-adjustment .copy .cancellation-product p{font-size:17px;line-height:1.85}
+.reader-cabin-adjustment .copy .cancellation-product .cancellation-step-grid{gap:24px}
+.reader-cabin-adjustment .copy .cancellation-product .cancellation-step-grid h3{font-size:23px}
+.reader-cabin-adjustment .copy .cancellation-product .lt-appStoreBtn{margin:25px 0}
+.reader-cabin-adjustment .copy .cancellation-confirm-dialog{border:1px solid #c3decd;border-radius:27px;background:#fff;padding:30px;max-width:min(520px,calc(100vw - 32px));box-shadow:0 15px 60px #123e3233;color:#254b34}
+.reader-cabin-adjustment .copy .cancellation-confirm-dialog::backdrop{background:#173e3255;backdrop-filter:blur(3px)}
+.reader-cabin-adjustment .copy .cancellation-confirm-dialog h2{font-size:30px;line-height:1.3;margin:0 0 20px}
+.reader-cabin-adjustment .copy .cancellation-confirm-dialog p{font-size:17px;line-height:1.8}
+.reader-cabin-adjustment .copy .cancellation-confirm-dialog form>div{display:flex;flex-wrap:wrap;gap:14px;margin-top:27px}
+body.reader-page.reader-cabin-adjustment .copy p.cancellation-copy-status{position:fixed;left:50%;right:auto;bottom:calc(44px + 4.5em + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:10;width:max-content;max-width:min(420px,calc(100vw - 36px));margin:0;padding:16px 20px;border:1px solid #bdd9c8;border-radius:20px;background:#fff;color:#103e32;font:600 14px/1.7 DM,system-ui,sans-serif;box-shadow:0 9px 27px #123e3222;pointer-events:none}
+.reader-cabin-adjustment .copy .cancellation-copy-status:empty{display:none}
+.reader-cabin-adjustment:has(.cancellation-noscript) :is(.cancellation-planner-shell,#planner-init-fallback,.cancellation-copy-button){display:none}
+.reader-cabin-adjustment .copy .cancellation-noscript{border:1px solid #c5dfce;border-radius:22px;background:#fff;padding:24px;font-size:17px;line-height:1.8;margin-top:25px}
+.reader-cabin-adjustment.reader-ready .cabin-final-line{animation:cabin-recovery 750ms 200ms ease-out both}
+.reader-cabin-adjustment.reader-ready .cabin-final-line.motion-paused{animation-play-state:paused}
+@keyframes cabin-recovery{0%{background:#f6fcf8;box-shadow:0 0 0 0 #a8e3c100}50%{background:#e5f8ed;box-shadow:0 0 0 12px #d3f2e077}100%{background:transparent;box-shadow:0 0 0 0 #a8e3c100}}
+@media(max-width:1100px){
+.reader-cabin-adjustment .copy .cancellation-planner-layout{grid-template-columns:1fr}
+.reader-cabin-adjustment .copy .planner-result-panel{padding:29px}
+.reader-cabin-adjustment .copy .planner-dynamic-row{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.reader-cabin-adjustment .copy .planner-dynamic-row>div:last-of-type{grid-column:1/-1}
+.reader-cabin-adjustment .copy .planner-dynamic-row .planner-row-remove{grid-column:1/-1}
+.reader-cabin-adjustment .copy .planner-dynamic-row>.planner-inline-error{grid-column:1/-1}
+.reader-cabin-adjustment .copy :is(.cancellation-table-wrap,.planner-result-table-wrap){border:0;border-radius:0}
+.reader-cabin-adjustment .copy :is(.cancellation-table,.planner-result-table),.reader-cabin-adjustment .copy :is(.cancellation-table,.planner-result-table) :is(thead,tbody,tr,th,td,caption){display:block;width:100%;min-width:0;max-width:100%}
+.reader-cabin-adjustment .copy :is(.cancellation-table,.planner-result-table) thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+body.reader-page.reader-cabin-adjustment .copy :is(.cancellation-table,.planner-result-table) thead tr{display:flex;width:max-content;max-width:none;padding:0;border:0}
+body.reader-page.reader-cabin-adjustment .copy :is(.cancellation-table,.planner-result-table) thead th{display:block;flex:none;width:auto;max-width:none;padding:0;white-space:nowrap}
+.reader-cabin-adjustment .copy :is(.cancellation-table,.planner-result-table) tbody{display:grid;gap:23px}
+.reader-cabin-adjustment .copy :is(.cancellation-table,.planner-result-table) tbody tr{border:1px solid #cce1d3;border-radius:23px;padding:12px 22px;background:#fff}
+.reader-cabin-adjustment .copy :is(.cancellation-table,.planner-result-table) tbody :is(th,td){display:grid;grid-template-columns:minmax(100px,32%) minmax(0,1fr);gap:20px;padding:15px 0;border-bottom:1px solid #dceae2;font-size:16px;line-height:1.8;overflow-wrap:anywhere}
+.reader-cabin-adjustment .copy :is(.cancellation-table,.planner-result-table) tbody :is(th,td):before{content:attr(data-label) / "";font:700 13px/1.7 DM,system-ui,sans-serif;color:#4b6454}
+.reader-cabin-adjustment .copy :is(.cancellation-table,.planner-result-table) tbody :is(th,td):first-child{font-weight:750;color:#245d3c}
+.reader-cabin-adjustment .copy :is(.cancellation-table,.planner-result-table) caption{padding:0 0 24px;font-size:16px}
+}
+@media(max-width:760px){
+.reader-cabin-adjustment .cabin-opening{grid-template-columns:1fr;gap:18px;padding-block:25px 37px}
+.reader-cabin-adjustment .cabin-opening .lt-breadcrumb{font-size:12px;margin-bottom:24px}
+.reader-cabin-adjustment .cabin-opening .lt-eyebrow{font-size:12px;margin-bottom:17px;max-width:30ch}
+.reader-cabin-adjustment .cabin-opening h1{font-size:clamp(35px,9.5vw,44px);line-height:1.1;max-width:18ch}
+.reader-cabin-adjustment .cabin-opening .lt-ctaRow{gap:11px 23px;margin-top:23px}
+.reader-cabin-adjustment .cabin-opening .lt-primaryCta{font-size:14px;padding:12px 20px}
+.reader-cabin-adjustment .cabin-opening .lt-textCta{font-size:14px}
+.reader-cabin-adjustment .cabin-scene{padding:15px 0 0;max-width:395px;width:100%;margin-inline:auto}
+.reader-cabin-adjustment .cabin-receipt{padding:24px 25px;transform:none;border-radius:26px}
+.reader-cabin-adjustment .cabin-scene-label{margin-bottom:18px;font-size:14px}
+.reader-cabin-adjustment :is(.cabin-cost-line,.cabin-refund-line){padding-block:14px;font-size:14px}
+.reader-cabin-adjustment :is(.cabin-cost-line,.cabin-refund-line) b{font-size:25px}
+.reader-cabin-adjustment .cabin-final-line{padding-top:18px}
+.reader-cabin-adjustment .cabin-final-line span{font-size:14px}
+.reader-cabin-adjustment .cabin-final-line strong{font-size:56px}
+.reader-cabin-adjustment .cabin-next{margin-top:22px;padding-top:16px;font-size:12px}
+.reader-cabin-adjustment .cabin-reading{padding-block:44px 70px}
+.reader-cabin-adjustment .copy>.lt-heroBody{font-size:21px;line-height:1.7}
+.reader-cabin-adjustment .copy .lt-toolsSection{margin-block:58px}
+.reader-cabin-adjustment .copy :is(.cancellation-direct-answer,.cancellation-boundary,.cancellation-principle){padding:25px 23px;margin-block:32px}
+.reader-cabin-adjustment .copy .cancellation-direct-answer h2{font-size:29px}
+.reader-cabin-adjustment .copy :is(.cancellation-qualification,.cancellation-step-grid,.cancellation-lightest-grid,.cancellation-formula-grid,.cancellation-script-grid,.cabin-example-intro){grid-template-columns:1fr;gap:28px}
+.reader-cabin-adjustment .copy .cancellation-qualification{padding-block:30px}
+.reader-cabin-adjustment .copy .cancellation-step-grid h3{font-size:26px}
+.reader-cabin-adjustment .copy .cancellation-formula-grid>article{padding:25px 23px}
+.reader-cabin-adjustment .copy .cancellation-formula{font-size:20px}
+.reader-cabin-adjustment .copy .cancellation-planner-section{padding:25px 18px;border-radius:27px}
+.reader-cabin-adjustment .copy .cancellation-planner-heading h2{font-size:32px}
+.reader-cabin-adjustment .copy .cancellation-planner-heading .lt-sectionEyebrow{font-size:13px}
+.reader-cabin-adjustment .copy .cancellation-privacy-note{font-size:14px}
+.reader-cabin-adjustment .copy .cancellation-planner-toolbar{margin:24px 0 28px;gap:11px}
+.reader-cabin-adjustment .copy .cancellation-planner-toolbar button{padding-inline:17px;font-size:13px}
+.reader-cabin-adjustment .copy .planner-step{padding:24px 18px;margin-bottom:25px;border-radius:23px}
+.reader-cabin-adjustment .copy .planner-step legend{font-size:20px;padding-inline:5px}
+.reader-cabin-adjustment .copy .planner-step>p{font-size:15px}
+.reader-cabin-adjustment .copy .planner-dynamic-row{grid-template-columns:1fr;gap:20px}
+.reader-cabin-adjustment .copy .planner-subheading h3{font-size:23px}
+.reader-cabin-adjustment .copy :is(.planner-allocation-card,.planner-payment-options>label){padding:19px 16px;gap:11px}
+.reader-cabin-adjustment .copy :is(.planner-allocation-card,.planner-payment-options>label) strong{font-size:15px}
+.reader-cabin-adjustment .copy :is(.planner-allocation-card,.planner-payment-options>label) small{font-size:13px}
+.reader-cabin-adjustment .copy .planner-result-panel{padding:25px 19px;border-radius:23px}
+.reader-cabin-adjustment .copy .planner-result-panel h3{font-size:27px}
+.reader-cabin-adjustment .copy .planner-result-line strong{font-size:16px}
+.reader-cabin-adjustment .copy :is(.planner-cost-summary,.planner-share-total){padding:17px 15px}
+.reader-cabin-adjustment .copy .planner-submit-row .lt-primaryCta{width:100%;font-size:14px;padding-inline:15px}
+.reader-cabin-adjustment .copy .planner-copy-heading{align-items:start;flex-direction:column;gap:16px}
+.reader-cabin-adjustment .copy :is(.cancellation-table,.planner-result-table) tbody tr{padding:10px 20px}
+.reader-cabin-adjustment .copy :is(.cancellation-table,.planner-result-table) tbody :is(th,td){grid-template-columns:1fr;gap:5px;font-size:16px;padding:14px 0}
+.reader-cabin-adjustment .copy :is(.cancellation-table,.planner-result-table) tbody :is(th,td):before{font-size:12px;line-height:1.65}
+.reader-cabin-adjustment .copy .cabin-example-intro h2{font-size:32px}
+.reader-cabin-adjustment .copy .cancellation-script-grid>article{padding:25px 23px;border-radius:24px}
+.reader-cabin-adjustment .copy .cancellation-script-grid h3{font-size:25px}
+.reader-cabin-adjustment .copy .cancellation-script-grid blockquote{font-size:17px}
+.reader-cabin-adjustment .copy .cancellation-product{padding:28px 24px;border-radius:27px}
+.reader-cabin-adjustment .copy .cancellation-product h2{font-size:32px}
+}
+@media(max-width:350px){.reader-cabin-adjustment .cabin-opening h1{font-size:35px}.reader-cabin-adjustment .cabin-receipt{padding-inline:21px}.reader-cabin-adjustment .cabin-final-line strong{font-size:51px}.reader-cabin-adjustment .copy .planner-step{padding-inline:16px}.reader-cabin-adjustment .copy .cancellation-planner-toolbar{display:grid;justify-items:start}.reader-cabin-adjustment .copy .cancellation-planner-toolbar button{font-size:14px}}
+@media(prefers-reduced-motion:reduce){.reader-cabin-adjustment.reader-ready .cabin-final-line{animation:none}}
+/* Keep each actual amount intact at intermediate widths and enlarged text. */
+.reader-cabin-adjustment .cabin-receipt{container-type:inline-size}
+.reader-cabin-adjustment :is(.cabin-cost-line,.cabin-refund-line,.cabin-final-line){flex-wrap:wrap}
+.reader-cabin-adjustment :is(.cabin-cost-line,.cabin-refund-line) b{white-space:nowrap;flex:0 0 auto;font-size:clamp(1.1rem,12cqw,1.65rem)}
+.reader-cabin-adjustment .cabin-final-line strong{white-space:nowrap;flex:0 0 auto;font-size:clamp(2rem,23cqw,3.5rem)}
+.reader-cabin-adjustment .copy [data-planner-action=load-example]:is(:hover,:focus-visible,:active){background:#1b5945;color:#fff;border-color:#1b5945}
+.reader-cabin-adjustment .cabin-final-line strong{font-size:clamp(2rem,21cqw,3.5rem)}
+body.reader-page.reader-cabin-adjustment .copy p.cancellation-copy-status{max-width:min(420px,calc(100vw - 24px));padding:12px 16px}
+/* Results use their own available width, including the narrow desktop side panel. */
+.reader-cabin-adjustment .copy .planner-result-panel{container-type:inline-size}
+.reader-cabin-adjustment .copy :is(.planner-cost-summary,.planner-share-total) strong{overflow-wrap:normal;word-break:normal;white-space:normal}
+.reader-cabin-adjustment .copy .planner-result-line strong{overflow-wrap:normal;word-break:normal;white-space:normal;font-size:clamp(.875rem,4.2cqw,1.125rem)}
+@media(min-width:1101px){.reader-cabin-adjustment .copy .planner-result-panel:has([data-result-content][hidden]){position:sticky;top:24px}}
+@container(max-width:650px){
+.reader-cabin-adjustment .copy .planner-result-table-wrap{border:0;border-radius:0}
+body.reader-page.reader-cabin-adjustment .copy table.planner-result-table,body.reader-page.reader-cabin-adjustment .copy table.planner-result-table :is(thead,tbody,tr,th,td){display:block;width:100%;min-width:0;max-width:100%}
+.reader-cabin-adjustment .copy table.planner-result-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+body.reader-page.reader-cabin-adjustment .copy table.planner-result-table thead tr{display:flex;width:max-content;max-width:none;padding:0;border:0}
+body.reader-page.reader-cabin-adjustment .copy table.planner-result-table thead th{display:block;flex:none;width:auto;max-width:none;padding:0;white-space:nowrap}
+.reader-cabin-adjustment .copy table.planner-result-table tbody{display:grid;gap:22px}
+.reader-cabin-adjustment .copy table.planner-result-table tbody tr{border:1px solid #cce1d3;border-radius:22px;padding:10px 18px;background:#fff}
+.reader-cabin-adjustment .copy table.planner-result-table tbody td{display:grid;grid-template-columns:1fr;gap:5px;padding:14px 0;border-bottom:1px solid #dceae2;font-size:16px;line-height:1.8;overflow-wrap:anywhere}
+.reader-cabin-adjustment .copy table.planner-result-table tbody td:before{content:attr(data-label) / "";font:700 12px/1.65 DM,system-ui,sans-serif;color:#4b6454}
+.reader-cabin-adjustment .copy table.planner-result-table tbody td:first-child{font-weight:750;color:#245d3c}
+.reader-cabin-adjustment .copy table.planner-result-table tbody td:nth-child(n+3){overflow-wrap:normal;word-break:normal;white-space:normal;font-size:clamp(.875rem,4.2cqw,1rem);font-variant-numeric:tabular-nums}
+}
+@container(max-width:650px){
+body.reader-page.reader-cabin-adjustment .copy table.planner-result-table tbody{display:grid;gap:18px}
+body.reader-page.reader-cabin-adjustment .copy table.planner-result-table tbody td{display:grid;grid-template-columns:1fr;gap:6px}
+}
+@container(min-width:480px) and (max-width:650px){
+body.reader-page.reader-cabin-adjustment .copy table.planner-result-table tbody tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 24px}
+}
+.reader-cabin-adjustment .copy .planner-result-totals>.planner-result-line:first-child strong{overflow-wrap:anywhere;word-break:normal;white-space:normal}
+@container(max-width:650px){
+body.reader-page.reader-cabin-adjustment .copy table.planner-result-table tbody td{border-bottom:1px solid #dceae2}
+body.reader-page.reader-cabin-adjustment .copy table.planner-result-table tbody td:last-child{border-bottom:0}
+}
+@container(min-width:480px) and (max-width:650px){body.reader-page.reader-cabin-adjustment .copy table.planner-result-table tbody td:nth-last-child(-n+2){border-bottom:0}}
+@container(max-width:650px){body.reader-page.reader-cabin-adjustment .copy table.planner-result-table thead{position:absolute;width:1px;height:1px;max-width:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}}
+/* Keep multiline native group names wholly inside each white fieldset. */
+.reader-cabin-adjustment .copy .planner-step legend{float:left;width:100%;padding:0;margin:0 0 20px}
+.reader-cabin-adjustment .copy .planner-step legend+*{clear:both}
+.reader-cabin-adjustment .copy .planner-step:after{content:"";display:table;clear:both}
