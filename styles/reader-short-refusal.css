@@ -1,0 +1,83 @@
+/* Reader exception: approved white/mint home canvas, Manrope/DM Sans and forest controls. Original messages and local live regions remain controller-owned. Pseudo-elements only reserve measured feedback space and are invisible to accessibility. */
+.reader-short-refusal .sr-banner{padding-block:28px 63px}
+.reader-short-refusal .lt-breadcrumb{display:flex;flex-wrap:wrap;gap:9px;font-size:13px;color:var(--sub);margin-bottom:43px}
+.reader-short-refusal .sr-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);gap:22px 8%;align-items:start}
+.reader-short-refusal .sr-hero-title{grid-column:1;grid-row:1}
+.reader-short-refusal .sr-hero-example{grid-column:2;grid-row:1/3;align-self:center}
+.reader-short-refusal .sr-hero>.lt-ctaRow{grid-column:1;grid-row:2}
+.reader-short-refusal .lt-eyebrow{font-size:12px;letter-spacing:.045em;font-weight:750;color:var(--green);margin-bottom:22px}
+.reader-short-refusal .sr-hero h1{font-size:clamp(43px,4.1vw,59px);line-height:1.07;letter-spacing:-.05em;max-width:18ch}
+.reader-short-refusal .sr-hero h1 em{display:inline;white-space:nowrap}
+.reader-short-refusal .lt-heroBody{font-size:21px;color:var(--sub);line-height:1.55;margin-top:26px;max-width:43ch}
+.reader-short-refusal .lt-ctaRow{display:flex;flex-wrap:wrap;gap:17px 22px;align-items:center;margin-top:0}
+.reader-short-refusal .lt-primaryCta{display:inline-flex;align-items:center;justify-content:center;min-height:47px;padding:11px 22px;border-radius:99px;background:var(--hot);color:white;font-size:15px;line-height:1.4;text-align:center;text-decoration:none}
+.reader-short-refusal .lt-primaryCta:hover{background:#1b5945;color:white}
+.reader-short-refusal .lt-textCta,.reader-short-refusal .polite-no-debt-link{font-size:15px;line-height:1.45;min-height:44px;display:inline-flex;align-items:center}
+.reader-short-refusal .sr-hero .polite-no-quick-copy{background:white;border:1px solid #d9eade;padding:30px 30px 20px;border-radius:28px;box-shadow:0 17px 39px #123e3210}
+.reader-short-refusal .polite-no-quick-copy h2{font-size:14px;line-height:1.4;color:var(--green);font-weight:700;margin:0 0 21px;letter-spacing:0}
+.reader-short-refusal .polite-no-quick-copy blockquote{font:600 26px/1.45 Man,system-ui,sans-serif;color:var(--hot);letter-spacing:-.036em;margin:0;border:0;padding:0;user-select:text;-webkit-user-select:text}
+.reader-short-refusal .polite-no-quick-note{font-size:14px;line-height:1.55;color:var(--sub);margin-top:19px;max-width:47ch}
+.reader-short-refusal .sr-reading{display:grid;grid-template-columns:minmax(0,760px) minmax(190px,260px);gap:7%;justify-content:space-between;max-width:1170px;padding-block:45px 90px}
+.reader-short-refusal .copy{font-size:19px;line-height:1.7}
+.reader-short-refusal .copy>.lt-toolsSection,.reader-short-refusal .copy>.polite-no-balance-offer{margin-block:60px;scroll-margin-block:30px}
+.reader-short-refusal .copy h2{font-size:clamp(29px,2.7vw,38px);line-height:1.19;max-width:34ch;margin:0 0 25px}
+.reader-short-refusal .copy h3{font-size:24px;line-height:1.3;letter-spacing:-.035em;margin:0 0 22px}
+.reader-short-refusal .copy p{margin-top:20px;max-width:77ch}
+.reader-short-refusal .copy>.lt-toolsSection>p{max-width:78ch}
+.reader-short-refusal .copy .polite-answer-hero-visual{margin:32px 0 38px;max-width:590px;border-radius:27px;overflow:hidden;border:1px solid var(--line)}
+.reader-short-refusal .copy .polite-answer-hero-visual img{width:100%;height:auto}
+.reader-short-refusal .repayment-template-grid,.reader-short-refusal .polite-no-pushback-grid{display:grid;grid-template-columns:1fr;row-gap:0;margin-top:40px}
+body.reader-short-refusal.article .copy .template-card{padding:32px 0 27px;border-top:1px solid var(--line);margin:0;background:none;border-radius:0;box-shadow:none}
+body.reader-short-refusal.article .copy .template-card__message{font:570 22px/1.55 Man,system-ui,sans-serif;letter-spacing:-.029em;color:var(--hot);padding:22px 24px;margin:0 0 20px;border:0;border-radius:23px 23px 23px 6px;background:#edf9f3;user-select:text;-webkit-user-select:text;overflow-wrap:break-word}
+body.reader-short-refusal.article .copy .template-card>p:not([data-copy-feedback]){font-size:16px;line-height:1.6;color:var(--sub);margin-block:20px 0}
+.reader-short-refusal .sr-copy-action{display:grid;grid-template-columns:1fr;align-items:start;gap:11px 16px;margin-top:23px;font:470 14px/1.5 DM,system-ui,sans-serif;color:var(--green)}
+.reader-short-refusal .sr-copy-action:before,.reader-short-refusal .sr-copy-action:after{visibility:hidden;pointer-events:none;grid-area:2/1;white-space:normal;overflow-wrap:break-word}
+.reader-short-refusal .sr-copy-action:before{content:"Copy did not work. Select the message text and copy it manually."}
+.reader-short-refusal .sr-copy-action:after{content:attr(data-reader-feedback-success)}
+.reader-short-refusal .sr-action-button{display:grid;grid-area:1/1;align-self:start;width:fit-content;max-width:100%;font:700 15px/1.4 DM,system-ui,sans-serif}
+.reader-short-refusal .sr-action-button:before{box-sizing:border-box;content:attr(data-reader-copy-label);visibility:hidden;pointer-events:none;grid-area:1/1;min-height:47px;border:1px solid transparent;padding:11px 20px;text-align:center}
+.reader-short-refusal .copy-button{grid-area:1/1;align-self:stretch;justify-self:stretch;display:flex;align-items:center;justify-content:center;min-height:47px;padding:11px 20px;border:1px solid transparent;border-radius:99px;background:var(--hot);color:white;font:inherit;line-height:1.4;text-align:center}
+.reader-short-refusal .copy-button:hover{background:#1b5945;color:white}
+body.reader-short-refusal.article .sr-copy-action [data-copy-feedback]{grid-area:2/1;align-self:start;font:inherit;color:var(--green);margin:0;max-width:none;scroll-margin-block:18px;overflow-wrap:break-word}
+.reader-short-refusal .polite-answer-copy-status:empty{display:none}
+.reader-short-refusal .copy .polite-answer-template{max-width:820px;margin-top:32px}
+.reader-short-refusal .polite-no-guidance-details{border:1px solid var(--line);padding:23px 25px;border-radius:24px;background:#fbfdfc}
+.reader-short-refusal .polite-no-guidance-details summary{font:680 19px/1.45 Man,system-ui,sans-serif}
+.reader-short-refusal .polite-answer-image{margin-block:27px;border-radius:22px;overflow:hidden}
+.reader-short-refusal .polite-answer-image img{width:100%;height:auto}
+.reader-short-refusal .copy blockquote:not(.template-card__message){font:550 24px/1.5 Man,system-ui,sans-serif;color:var(--hot);border-left:2px solid #97c8b0;padding-left:25px;margin-block:29px;user-select:text;-webkit-user-select:text}
+.reader-short-refusal .sr-remaining{background:linear-gradient(#c6ecd9,#c6ecd9) 0 95%/100% 45% no-repeat;white-space:nowrap;font-weight:730;color:var(--hot)}
+.reader-short-refusal .copy .polite-no-earlier-loan-copy{max-width:840px;margin-top:32px}
+.reader-short-refusal .polite-no-balance-offer{display:grid;grid-template-columns:1fr;gap:29px;align-items:start;padding:39px;border:1px solid var(--line);background:#f1fbf6;border-radius:30px}
+.reader-short-refusal .polite-no-balance-offer__copy .lt-ctaRow{margin-top:26px;display:block}
+.reader-short-refusal .lt-appStoreBtn{display:inline-block;width:158px;max-width:100%;line-height:0;border-radius:8px}
+.reader-short-refusal .lt-appStoreBtn img{width:100%;height:auto}
+.reader-short-refusal .polite-no-balance-offer__figure{max-width:260px;padding:13px;background:#fff;border:1px solid var(--line);border-radius:26px}
+.reader-short-refusal .polite-no-balance-offer__figure img{max-width:100%;height:auto;border-radius:16px}
+.reader-short-refusal .polite-no-balance-offer__figure figcaption{font-size:13px;line-height:1.55;color:var(--sub);margin:15px 4px 5px}
+.reader-short-refusal .polite-no-balance-offer .iphone-handoff[data-iphone-handoff-mode="visible"]{max-width:100%;width:100%;margin-block:23px;padding:20px;border-radius:23px;border:1px solid var(--line);box-shadow:none;background:white}
+.reader-short-refusal .polite-no-balance-offer .iphone-handoff__visible-layout{display:grid;grid-template-columns:minmax(0,1fr) 200px;gap:18px;align-items:center}
+.reader-short-refusal .polite-no-balance-offer .iphone-handoff[data-iphone-handoff-mode="visible"] .iphone-handoff__qr{width:200px;height:200px;border-radius:0}
+.reader-short-refusal .polite-no-balance-offer .iphone-handoff__instruction{font-size:15px;line-height:1.5}
+.reader-short-refusal .polite-no-balance-offer .iphone-handoff__fallback{font-size:14px}
+.reader-short-refusal .copy .polite-answer-bridge{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr);gap:45px;align-items:center;padding-block:30px;border-block:1px solid var(--line)}
+.reader-short-refusal .polite-answer-bridge h2{font-size:32px}
+.reader-short-refusal .polite-answer-bridge .lt-ctaRow{margin-top:25px}
+.reader-short-refusal .copy .polite-answer-faq{margin-top:32px}
+.reader-short-refusal .copy .lt-pageMeta{border-top:1px solid var(--line);padding-top:26px;margin-top:50px;font-size:14px;color:var(--sub)}
+.reader-short-refusal .copy>.lt-actions{flex-wrap:wrap;gap:14px;margin-top:30px}
+.reader-short-refusal .copy>.lt-actions a.button{white-space:normal;text-align:center;padding:11px 21px}
+html:has([data-reader-article-feedback].reader-feedback-visible){scroll-behavior:auto}
+@keyframes sr-balance-underline{from{background-size:0 45%}to{background-size:100% 45%}}
+@media(prefers-reduced-motion:no-preference){.reader-short-refusal.reader-ready .sr-remaining{animation:sr-balance-underline 900ms ease-out both}.reader-short-refusal.reader-ready .sr-remaining.motion-paused{animation-play-state:paused}}
+@media(max-width:1100px){.reader-short-refusal .sr-hero{gap:20px 5%;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.reader-short-refusal .sr-hero h1{font-size:44px}.reader-short-refusal .polite-no-balance-offer{grid-template-columns:1fr;gap:29px;padding:30px}.reader-short-refusal .polite-no-balance-offer .iphone-handoff__visible-layout{grid-template-columns:1fr}.reader-short-refusal .copy .polite-answer-bridge{grid-template-columns:1fr}.reader-short-refusal .polite-answer-bridge .polite-answer-image{max-width:760px}}
+@media(max-width:760px){.reader-short-refusal .sr-banner{padding-block:24px 37px}.reader-short-refusal .lt-breadcrumb{font-size:12px;gap:7px;margin-bottom:25px}.reader-short-refusal .sr-hero{grid-template-columns:1fr;gap:25px}.reader-short-refusal .sr-hero-title,.reader-short-refusal .sr-hero-example,.reader-short-refusal .sr-hero>.lt-ctaRow{grid-column:auto;grid-row:auto}.reader-short-refusal .lt-eyebrow{font-size:11px;margin-bottom:18px}.reader-short-refusal .sr-hero h1{font-size:clamp(33px,9.2vw,38px);max-width:22ch}.reader-short-refusal .lt-heroBody{font-size:17px;line-height:1.5;margin-top:21px}.reader-short-refusal .sr-hero .polite-no-quick-copy{padding:23px 22px 19px;border-radius:25px}.reader-short-refusal .polite-no-quick-copy h2{font-size:13px;margin-bottom:17px}.reader-short-refusal .polite-no-quick-copy blockquote{font-size:21px;line-height:1.45}.reader-short-refusal .polite-no-quick-note{font-size:13px;margin-top:16px}.reader-short-refusal .sr-hero>.lt-ctaRow{gap:12px 18px}.reader-short-refusal .lt-primaryCta,.reader-short-refusal .lt-textCta,.reader-short-refusal .polite-no-debt-link{font-size:14px}.reader-short-refusal .sr-reading{padding-block:28px 65px}.reader-short-refusal .copy{font-size:18px}.reader-short-refusal .copy>.lt-toolsSection,.reader-short-refusal .copy>.polite-no-balance-offer{margin-block:47px}.reader-short-refusal .copy h2{font-size:29px}.reader-short-refusal .copy h3{font-size:23px}.reader-short-refusal .repayment-template-grid,.reader-short-refusal .polite-no-pushback-grid{grid-template-columns:1fr;gap:0;margin-top:32px}body.reader-short-refusal.article .copy .template-card{padding-block:29px 26px}body.reader-short-refusal.article .copy .template-card__message{font-size:21px;padding:22px 23px}.reader-short-refusal .sr-copy-action{grid-template-columns:1fr;row-gap:11px;font-size:14px;margin-top:20px}.reader-short-refusal .sr-action-button{grid-area:1/1;width:fit-content}.reader-short-refusal .sr-copy-action:before,.reader-short-refusal .sr-copy-action:after,body.reader-short-refusal.article .sr-copy-action [data-copy-feedback]{grid-area:2/1}.reader-short-refusal .polite-no-balance-offer{grid-template-columns:1fr;padding:27px 23px;gap:29px}.reader-short-refusal .polite-no-balance-offer__figure{max-width:260px}.reader-short-refusal .polite-no-guidance-details{padding:22px}.reader-short-refusal .copy .polite-answer-bridge{gap:20px}.reader-short-refusal .polite-answer-bridge h2{font-size:29px}}
+
+@media(max-width:960px){.reader-short-refusal .sr-reading{display:flex;flex-direction:column;gap:28px}.reader-short-refusal .sr-reading>aside{order:-1}.reader-short-refusal .sr-reading .outline{position:static}}
+
+/* The card's actual width and text size decide whether feedback fits alongside its action. */
+.reader-short-refusal .template-card{container-type:inline-size}
+@container(min-width:14em){.reader-short-refusal .sr-copy-action{grid-template-columns:max-content minmax(0,1fr);row-gap:0}.reader-short-refusal .sr-copy-action:before,.reader-short-refusal .sr-copy-action:after,body.reader-short-refusal.article .sr-copy-action [data-copy-feedback]{grid-area:1/2}}
+/* Give enlarged headings a full row before any word must split. The normal two-column hero stays unchanged. */
+.reader-short-refusal .sr-banner>.bound{container-type:inline-size}
+@container(max-width:32em){.reader-short-refusal .sr-hero{grid-template-columns:1fr}.reader-short-refusal .sr-hero-title,.reader-short-refusal .sr-hero-example,.reader-short-refusal .sr-hero>.lt-ctaRow{grid-column:auto;grid-row:auto}}

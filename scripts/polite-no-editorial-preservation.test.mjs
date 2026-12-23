@@ -1,3 +1,4 @@
+import {normalizeReviewedShortRefusalReaderSource} from '../tests/helpers/reviewed-short-refusal-reader.mjs';
 import {normalizeReviewedPoliteNoAcquisitionSource,normalizeReviewedConfrontEditorialSource} from '../tests/helpers/reviewed-language-copy.mjs';
 import test from 'node:test';
 import vm from 'node:vm';
@@ -10,7 +11,7 @@ import {renderBestNextStep} from './best-next-step-component.mjs';
 const base='2b00149fbccc6698d99cba7993043fbce0557e96',file='blog/how-to-politely-say-no-when-people-ask-for-money/index.html';
 const read=f=>readFileSync(new URL('../'+f,import.meta.url),'utf8');
 const old=f=>execFileSync('git',['show',base+':'+f],{encoding:'utf8'});
-const previous=old(file),current=normalizeReviewedPoliteNoAcquisitionSource(read(file),file),before=parseStaticPage(previous),after=parseStaticPage(current);
+const previous=old(file),current=normalizeReviewedPoliteNoAcquisitionSource(normalizeReviewedShortRefusalReaderSource(read(file),file),file),before=parseStaticPage(previous),after=parseStaticPage(current);
 const attrs=n=>Object.fromEntries([...n.attributes]);
 const normalized=s=>s.replace(/[‘’]/g,"'").replace(/[“”]/g,'"').replace(/\s+/g,' ').trim();
 const expectedTemplates=[
@@ -193,7 +194,7 @@ test('all new shared refusal CSS is appended under the English document class', 
 
 test('the actual qualified refusal Store offer resolves its money-owed CPP and inline surface while help keeps its original route',()=>{
  const route='/blog/how-to-politely-say-no-when-people-ask-for-money/';
- const raw=parseStaticPage(read(file));
+ const raw=parseStaticPage(normalizeReviewedShortRefusalReaderSource(read(file),file));
  const document={readyState:'loading',title:raw.querySelector('title').textContent,addEventListener(){},querySelectorAll:()=>[],querySelector:()=>null};
  const window={location:{pathname:route,hostname:'localhost',origin:'http://localhost',href:'http://localhost'+route},navigator:{},addEventListener(){}};
  const context=vm.createContext({window,document,URL,Set,Map,console,localizedSourceRoute:()=>null,isSiteAnalyticsHost:()=>false,isProposalSenderPath:()=>false,bindProposalSenderAnalytics(){},bindIphoneHandoffAnalytics(){},FIREBASE_CONFIG:{},createAppStoreCtaViewTracker:()=>({register(){}})});

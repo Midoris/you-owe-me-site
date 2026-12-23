@@ -1,3 +1,4 @@
+import {normalizeReviewedShortRefusalReaderSource} from '../tests/helpers/reviewed-short-refusal-reader.mjs';
 import {normalizeReviewedScreensSource,normalizeReviewedFrenchBorrowSmsSource} from '../tests/helpers/reviewed-language-copy.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -23,7 +24,7 @@ const copy=read('scripts/repayment-reminder-text-examples.js');
 test('refusal replies exact inverses remain unique, parent-safe, idempotent, path-bound and mutation-sensitive',()=>{
  assert.deepEqual(Object.keys(admissions).sort(),[file,'styles/polite-money-reminder-answer.css','content/content-registry.mjs','sitemap.xml','scripts/iphone-handoff-analytics-bridge.mjs'].sort());
  for(const[file,pairs]of Object.entries(admissions)){
-  const current=normalizeReviewedFirstRequestDinnerSource(read(file),file),parent=old(file);let restored=current;
+  const current=normalizeReviewedFirstRequestDinnerSource(normalizeReviewedScreensSource(normalizeReviewedShortRefusalReaderSource(readFileSync(new URL('../'+file,import.meta.url),'utf8'),file),file),file),parent=old(file);let restored=current;
   for(const[now,before]of pairs){assert.ok(now.length>0);assert.notEqual(now,current);assert.equal(restored.split(now).length,2,file);restored=restored.replace(now,()=>before);}
   assert.equal(restored,parent,file);assert.equal(normalizeReviewedPoliteNoRepliesSource(current,file),parent,file);assert.equal(normalizeReviewedPoliteNoRepliesSource(parent,file),parent,file+': parent');assert.equal(normalizeReviewedPoliteNoRepliesSource(normalizeReviewedPoliteNoRepliesSource(current,file),file),parent,file+': idempotence');assert.equal(normalizeReviewedPoliteNoRepliesSource(Buffer.from(current),file).toString(),parent,file+': Buffer');assert.equal(normalizeReviewedPoliteNoRepliesSource(current,'unknown/'+file),current,file+': path');assert.equal(normalizeReviewedSeoSource(current,file),normalizeReviewedSeoSource(parent,file),file+': chain');
   for(const[now]of pairs){for(const position of[0,Math.floor(now.length/2),now.length]){const changed=current.replace(now,()=>now.slice(0,position)+'\nUNREVIEWED CHANGE\n'+now.slice(position));assert.notEqual(normalizeReviewedPoliteNoRepliesSource(changed,file),parent,file);assert.notEqual(normalizeReviewedSeoSource(changed,file),normalizeReviewedSeoSource(parent,file),file);}assert.notEqual(normalizeReviewedPoliteNoRepliesSource(current+now,file),parent,file+': duplicate');}
