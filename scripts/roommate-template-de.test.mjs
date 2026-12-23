@@ -1,3 +1,4 @@
+import {normalizeReviewedRoommateEsReaderSource} from '../tests/helpers/reviewed-roommate-es-reader.mjs';
 import {normalizeReviewedSplitDeReaderSource} from '../tests/helpers/reviewed-split-de-reader.mjs';
 import {normalizeReviewedOwedRecordDeReaderSource,assertOwedRecordDeReaderCurrent,owedRecordDeReview,owedRecordDeFragments} from '../tests/helpers/reviewed-owed-record-de-reader.mjs';
 import {normalizeReviewedRoommateTemplateReaderSource} from '../tests/helpers/reviewed-roommate-template-reader.mjs';
@@ -102,7 +103,7 @@ test('English workbook,CSV,hero,builder,story and German Store assets remain byt
    const path=new URL(reference,'https://you-owe-me.com/tools/roommate-expense-tracker-template/').pathname;
    return sharedAssetVersions[path]?start+reference+'?v=approved-cache'+end:original;
   });
- for(const file of ['tools/roommate-expense-tracker-template/index.html','es/herramientas/plantilla-gastos-piso-compartido/index.html','de/tools/ausgaben-aufteilen/index.html','de/blog/wer-schuldet-mir-geld/index.html'])assert.equal(normalize(normalizeReviewedSplitDeReaderSource(normalizeReviewedOwedRecordDeReaderSource(read(file),file),file)),normalize(execFileSync('git',['show','1c7462e:'+file],{encoding:'utf8'})),file);
+ for(const file of ['tools/roommate-expense-tracker-template/index.html','es/herramientas/plantilla-gastos-piso-compartido/index.html','de/tools/ausgaben-aufteilen/index.html','de/blog/wer-schuldet-mir-geld/index.html'])assert.equal(normalize(normalizeReviewedRoommateEsReaderSource(normalizeReviewedSplitDeReaderSource(normalizeReviewedOwedRecordDeReaderSource(read(file),file),file),file)),normalize(execFileSync('git',['show','1c7462e:'+file],{encoding:'utf8'})),file);
 });
 
 const recordDeBytes=f=>fs.readFileSync(new URL('../'+f,import.meta.url));
