@@ -1,3 +1,4 @@
+import {normalizeReviewedOwedRecordFrReaderSource} from '../tests/helpers/reviewed-owed-record-fr-reader.mjs';
 import {normalizeReviewedFrenchHomeOpeningSource} from "../tests/helpers/reviewed-language-copy.mjs";
 import { normalizeReviewedFrenchRoommateCopy } from "../tests/helpers/reviewed-language-copy.mjs";
 import { normalizeReviewedStatsCopy, normalizeReviewedFrenchBorrowCopy } from "../tests/helpers/reviewed-language-copy.mjs";
@@ -109,7 +110,7 @@ test('all original French page text is preserved outside exact approved navigati
  let reminders=0;
  for(const file of execFileSync('git',['ls-tree','-r','--name-only','693b1f4','fr'],{encoding:'utf8'}).trim().split('\n').filter(file=>file.endsWith('/index.html'))){
   const baseline=execFileSync('git',['show',`693b1f4:${file}`],{encoding:'utf8'});
-  let current=normalizeReviewedFrenchHomeOpeningSource(read(file),file).replace(navAddition,'');
+  let current=normalizeReviewedFrenchHomeOpeningSource(normalizeReviewedOwedRecordFrReaderSource(read(file),file),file).replace(navAddition,'');
   for(const paragraph of paragraphs)current=current.replace(paragraph,'');
   for(const original of baseline.matchAll(/<a\b[^>]*href="\/blog\/how-to-remind-someone-they-owe-you-money-politely\/"[^>]*>[\s\S]*?<\/a>/g)){
    const opening=original[0].match(/^<a\b[^>]*>/)[0].replace(sourceRoute,route);

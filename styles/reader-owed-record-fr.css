@@ -1,0 +1,74 @@
+/* Approved reader extension: French record, source figures and manual-copy fallback.
+   Reuses the frozen white/mint reader shell; no application UI is represented. */
+.reader-owed-record-fr .or-hero{grid-template-areas:"intro scene" "context scene";grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:0 6%;align-items:start}
+.reader-owed-record-fr .lt-toolsHeroCopy{grid-area:intro;container:or-fr-title / inline-size}
+.reader-owed-record-fr .or-fr-context{grid-area:context;min-width:0}
+.reader-owed-record-fr .or-record-scene{grid-area:scene;align-self:center;margin-top:45px}
+.reader-owed-record-fr h1{max-width:21ch;letter-spacing:-.045em;hyphens:auto;-webkit-hyphens:auto}
+.reader-owed-record-fr h1 em{display:block}
+.reader-owed-record-fr .or-fr-wordpair{display:inline;white-space:nowrap;max-width:100%}
+.reader-owed-record-fr :is(.lt-textCta,.lt-cardCta){display:inline-block;padding-block:10px;min-height:44px;text-wrap:pretty}
+.reader-owed-record-fr .lt-ctaRow{align-items:start}
+.reader-owed-record-fr .or-example-date{margin-bottom:15px}
+.reader-owed-record-fr .or-record-scene>strong{max-width:100%;font-size:24px}
+.reader-owed-record-fr .or-record-scene ul{margin-top:21px}
+.reader-owed-record-fr .or-record-scene li:nth-child(2),.reader-owed-record-fr .or-record-scene li.or-balance{flex-direction:row}
+.reader-owed-record-fr .or-record-scene li{padding-block:12px;gap:7px 12px}
+.reader-owed-record-fr .or-record-scene li>span{max-width:23ch}
+.reader-owed-record-fr .or-fr-money{white-space:nowrap}
+.reader-owed-record-fr .or-fr-repayment{position:relative;isolation:isolate}
+.reader-owed-record-fr .or-fr-repayment:after{content:"";position:absolute;inset:auto 0 -5px;height:4px;border-radius:4px;background:#90c9aa;transform-origin:left}
+.reader-owed-record-fr.reader-ready .or-record-scene li.or-balance{animation:none}
+.reader-owed-record-fr .site-locale-example__note{margin-top:15px}
+.reader-owed-record-fr .or-fr-context .lt-heroSupport{font-size:17px;line-height:1.6;color:var(--sub)}
+.reader-owed-record-fr .or-reading>.copy{max-width:900px}
+.reader-owed-record-fr .copy :is(h2,h3){hyphens:auto;-webkit-hyphens:auto;overflow-wrap:normal}
+.reader-owed-record-fr .copy .or-copy-action{margin-block:0 24px}
+.reader-owed-record-fr .or-feedback-slot:before{content:"La copie a échoué. Sélectionnez le texte et copiez-le manuellement."}
+body.reader-owed-record-fr.locale-page #main .copy .loan-import-entry{margin-inline:0;width:100%}
+.reader-owed-record-fr .rb-tableWrap{container:or-fr-table / inline-size}
+.reader-owed-record-fr .lt-breadcrumb{container:or-fr-crumb / inline-size}
+.reader-owed-record-fr .copy .rb-tableWrap :is(th,td){hyphens:auto;-webkit-hyphens:auto;overflow-wrap:normal}
+@container or-fr-title (max-width:13em){.reader-owed-record-fr .or-fr-wordpair{display:inline;white-space:normal}}
+@container or-fr-crumb (max-width:14em){.reader-owed-record-fr .lt-breadcrumb>[aria-hidden]{display:none}.reader-owed-record-fr .lt-breadcrumb>*{flex-basis:100%}}
+@container or-fr-table (max-width:50em){
+ .reader-owed-record-fr .or-table tbody :is(th,td):before{content:attr(data-label) / ""}
+ .reader-owed-record-fr .or-table .mow-ledger-table tbody tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 22px}
+ .reader-owed-record-fr .or-table .mow-ledger-table tbody :is(th,td){grid-column:1/-1;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+ .reader-owed-record-fr .or-table .mow-ledger-table tbody :is(th,td):nth-child(-n+2){display:block;grid-column:auto}
+ .reader-owed-record-fr .or-table .mow-ledger-table tbody :is(th,td):nth-child(-n+2):before{display:block;margin-bottom:5px}
+ .reader-owed-record-fr .or-table .mow-ledger-table tbody :is(th,td):nth-child(3){display:block}
+ .reader-owed-record-fr .or-table .mow-ledger-table tbody :is(th,td):nth-child(3):before{display:block;margin-bottom:5px}
+}
+@container or-fr-table (max-width:36em){.reader-owed-record-fr .or-table .mow-method-table tbody :is(th,td){display:block}.reader-owed-record-fr .or-table .mow-method-table tbody :is(th,td):before{display:block;margin-bottom:6px}}
+@container or-fr-table (max-width:20em){.reader-owed-record-fr .or-table .mow-ledger-table tbody tr{display:block;padding-inline:16px}.reader-owed-record-fr .or-table .mow-ledger-table tbody :is(th,td){display:block}.reader-owed-record-fr .or-table .mow-ledger-table tbody :is(th,td):before{display:block;margin-bottom:6px}}
+@media(max-width:960px){.reader-owed-record-fr h1{font-size:43px}.reader-owed-record-fr .or-hero{gap:0 5%}.reader-owed-record-fr .or-record-scene{padding:27px 22px 20px}.reader-owed-record-fr .or-record-scene>strong{font-size:22px}.reader-owed-record-fr .lt-heroBody{font-size:18px}}
+@media(max-width:760px){
+ .reader-owed-record-fr .or-hero{grid-template-areas:"intro" "scene" "context";grid-template-columns:minmax(0,1fr);gap:0}
+ .reader-owed-record-fr h1{font-size:clamp(33px,8.8vw,45px);max-width:21ch}
+ .reader-owed-record-fr .lt-breadcrumb>[aria-hidden]:nth-last-child(2){display:none}
+ .reader-owed-record-fr .lt-ctaRow{margin-top:20px;gap:8px 16px}
+ .reader-owed-record-fr .or-record-scene{margin-top:45px;max-width:470px;padding:25px 23px 20px}
+ .reader-owed-record-fr .or-record-scene>strong{font-size:23px}
+ .reader-owed-record-fr .or-record-scene li{padding-block:10px;font-size:15px}
+ .reader-owed-record-fr .or-record-scene b{font-size:25px}
+ .reader-owed-record-fr .or-record-scene .or-balance b{font-size:34px}
+ .reader-owed-record-fr .or-fr-context .lt-heroBody{margin-top:29px}
+ .reader-owed-record-fr .copy .or-copy-action{margin-bottom:22px}
+}
+@media(min-width:375px) and (max-width:430px){.reader-owed-record-fr .or-banner{padding-top:18px}.reader-owed-record-fr .lt-breadcrumb{margin-bottom:20px}.reader-owed-record-fr .lt-eyebrow{margin-bottom:13px}.reader-owed-record-fr .or-record-scene li{padding-block:9px}}
+@media(scripting:none){.reader-owed-record-fr .or-copy-action{display:none}}
+@keyframes or-fr-paid-reveal{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@media(prefers-reduced-motion:no-preference){.reader-owed-record-fr.reader-ready .or-fr-repayment:after{animation:or-fr-paid-reveal 550ms ease-out both}.reader-owed-record-fr.reader-ready .or-fr-repayment.motion-paused:after{animation-play-state:paused}}
+/* Keep the source language note in the same phrase as each onward action. */
+body.reader-owed-record-fr .copy .lt-actions a.button{display:block;text-align:center}
+.reader-owed-record-fr .or-record-scene li{align-items:center}
+@container (min-width:28em){.reader-owed-record-fr .or-copy-action{grid-template-columns:max-content minmax(0,1fr)}}
+/* An anonymous flex text box plus the FAQ chevron overflowed at 200%.
+   Keep French prose in a single block flow and give the chevron its own gutter. */
+.reader-owed-record-fr .copy .faq-list summary{display:block;position:relative;padding-inline-end:30px;hyphens:auto;-webkit-hyphens:auto;overflow-wrap:break-word}
+.reader-owed-record-fr .copy .faq-list summary:after{position:absolute;inset-inline-end:4px;top:.6em;margin:0}
+
+/* Grow with text zoom until the complete first word reaches its actual column. */
+.reader-owed-record-fr .or-fr-heading-label{font:inherit;font-size:min(1em,20cqi)!important}
+.reader-owed-record-fr .or-fr-heading-label :is(em,.or-fr-wordpair){font-size:inherit!important}

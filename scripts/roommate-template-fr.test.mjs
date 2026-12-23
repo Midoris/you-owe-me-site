@@ -1,3 +1,4 @@
+import {normalizeReviewedOwedRecordFrReaderSource} from '../tests/helpers/reviewed-owed-record-fr-reader.mjs';
 import {normalizeReviewedRoommateArReaderSource,assertRoommateArReaderCurrent,assertRoommateArReaderSemantics,roommateArReaderReview,roommateArReaderFragments} from '../tests/helpers/reviewed-roommate-ar-reader.mjs';
 import {normalizeReviewedRoommateDeReaderSource} from '../tests/helpers/reviewed-roommate-de-reader.mjs';
 import {normalizeReviewedRoommateEsReaderSource} from '../tests/helpers/reviewed-roommate-es-reader.mjs';
@@ -107,7 +108,16 @@ test('English workbook,CSV,hero,builder,story and French Store assets remain byt
    const path=new URL(reference,'https://you-owe-me.com/tools/roommate-expense-tracker-template/').pathname;
    return sharedAssetVersions[path]?start+reference+'?v=approved-cache'+end:original;
   });
- for(const file of ['tools/roommate-expense-tracker-template/index.html','es/herramientas/plantilla-gastos-piso-compartido/index.html','de/tools/wg-kasse-vorlage/index.html','ar/tools/roommate-expense-tracker-template/index.html','fr/outils/calculateur-partage-depenses/index.html','fr/blog/suivre-qui-vous-doit-de-l-argent/index.html'])assert.equal(normalize(file==='de/tools/wg-kasse-vorlage/index.html'?normalizeReviewedRoommateDeReaderSource(read(file),file):file==='es/herramientas/plantilla-gastos-piso-compartido/index.html'?normalizeReviewedRoommateEsReaderSource(read(file),file):file==='ar/tools/roommate-expense-tracker-template/index.html'?normalizeReviewedRoommateArReaderSource(read(file),file):read(file)),normalize(execFileSync('git',['show','19c0038:'+file],{encoding:'utf8'})),file);
+ const reviewedReaders=new Map([
+  ['de/tools/wg-kasse-vorlage/index.html',normalizeReviewedRoommateDeReaderSource],
+  ['es/herramientas/plantilla-gastos-piso-compartido/index.html',normalizeReviewedRoommateEsReaderSource],
+  ['ar/tools/roommate-expense-tracker-template/index.html',normalizeReviewedRoommateArReaderSource],
+  ['fr/blog/suivre-qui-vous-doit-de-l-argent/index.html',normalizeReviewedOwedRecordFrReaderSource],
+ ]);
+ for(const file of ['tools/roommate-expense-tracker-template/index.html','es/herramientas/plantilla-gastos-piso-compartido/index.html','de/tools/wg-kasse-vorlage/index.html','ar/tools/roommate-expense-tracker-template/index.html','fr/outils/calculateur-partage-depenses/index.html','fr/blog/suivre-qui-vous-doit-de-l-argent/index.html']){
+  const current=read(file),restore=reviewedReaders.get(file);
+  assert.equal(normalize(restore?restore(current,file):current),normalize(execFileSync('git',['show','19c0038:'+file],{encoding:'utf8'})),file);
+ }
 });
 
 
