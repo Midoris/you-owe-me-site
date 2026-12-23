@@ -47,11 +47,49 @@
     var participantNumber = 3;
     var planRevision = 0;
 
-    function announce(message, isPlanCopy) {
+    var copyOperation = 0;
+    var activeCopyRequest = null;
+    function cancelFeedbackScroll() {
+      if (activeCopyRequest) activeCopyRequest.reveal = false;
+    }
+    ["wheel", "touchmove", "pointerdown", "keydown"].forEach(function (type) {
+      window.addEventListener(type, cancelFeedbackScroll, { passive: true });
+    });
+
+    function beginCopy(button, isPlanCopy) {
+      var request = { number: ++copyOperation, button: button, reveal: true, started: Date.now() };
+      activeCopyRequest = request;
+      window.clearTimeout(announce.timer);
+      status.textContent = "";
+      announce.isPlanCopy = isPlanCopy;
+      var owner = button === copyButton ? "copy-plan" : button.getAttribute("data-copy-script");
+      var slot = document.querySelector('[data-sibling-feedback-for="' + owner + '"]');
+      if (slot && status.parentNode !== slot) slot.appendChild(status);
+      return request;
+    }
+
+    function revealFeedback(request) {
+      if (typeof window.requestAnimationFrame !== "function") return;
+      window.requestAnimationFrame(function () {
+        if (request.number !== copyOperation || !request.reveal || Date.now() - request.started > 600 || !status.textContent.trim()) return;
+        var buttonBox = request.button.getBoundingClientRect();
+        if (buttonBox.bottom < 0 || buttonBox.top > window.innerHeight) return;
+        var box = status.getBoundingClientRect();
+        if (box.top < 16 || box.bottom > window.innerHeight - 16) {
+          status.scrollIntoView({ behavior: "instant", block: "nearest" });
+        }
+      });
+    }
+
+    function announce(message, isPlanCopy, request) {
+      if (request.number !== copyOperation) return;
       status.textContent = message;
       announce.isPlanCopy = isPlanCopy;
       window.clearTimeout(announce.timer);
-      announce.timer = window.setTimeout(function () { status.textContent = ""; }, 3000);
+      announce.timer = window.setTimeout(function () {
+        if (request.number === copyOperation) status.textContent = "";
+      }, 3000);
+      revealFeedback(request);
     }
 
     function hideResult(needsUpdate) {
@@ -108,7 +146,8 @@
       result.hidden = false;
       copyButton.disabled = false;
       printButton.disabled = false;
-      document.getElementById("plan-result").scrollIntoView({ behavior: "smooth", block: "start" });
+      var reducedMotion = typeof window.matchMedia === "function" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      document.getElementById("plan-result").scrollIntoView({ behavior: reducedMotion ? "instant" : "smooth", block: "start" });
     });
 
     form.addEventListener("input", invalidateResult);
@@ -152,22 +191,48 @@
     copyButton.addEventListener("click", function () {
       if (result.hidden) return;
       var revision = planRevision;
-      function isCurrent() { return revision === planRevision && !result.hidden; }
+      var request = beginCopy(copyButton, true);
+      function isCurrent() { return request.number === copyOperation && revision === planRevision && !result.hidden; }
       copyText(output.textContent, isCurrent).then(function () {
-        if (isCurrent()) announce("Plan summary copied.", true);
+        if (isCurrent()) announce("Plan summary copied.", true, request);
       }).catch(function () {
         if (!isCurrent()) return;
         var range = document.createRange();
         range.selectNodeContents(output);
         window.getSelection().removeAllRanges();
         window.getSelection().addRange(range);
-        announce("We could not copy the summary. Select the text and copy it manually.", true);
+        announce("We could not copy the summary. Select the text and copy it manually.", true, request);
       });
     });
     printButton.addEventListener("click", function () {
       if (!result.hidden) window.print();
     });
-    document.querySelectorAll("[data-copy-script]").forEach(function (button) { button.addEventListener("click", function () { var source = document.getElementById(button.getAttribute("data-copy-script")); var original = button.textContent; copyText(source.textContent.trim()).then(function () { button.textContent = "Copied"; announce("Copied"); window.setTimeout(function () { button.textContent = original; }, 1800); }).catch(function () { var range = document.createRange(); range.selectNodeContents(source); window.getSelection().removeAllRanges(); window.getSelection().addRange(range); announce("We could not copy this message. Select the text and copy it manually."); }); }); });
+    document.querySelectorAll("[data-copy-script]").forEach(function (button) {
+      var state = { label: button.textContent, request: 0, timer: null };
+      button.addEventListener("click", function () {
+        var source = document.getElementById(button.getAttribute("data-copy-script"));
+        var request = beginCopy(button, false);
+        state.request = request.number;
+        window.clearTimeout(state.timer);
+        if (button.textContent !== state.label) button.textContent = state.label;
+        function isCurrent() { return request.number === copyOperation; }
+        copyText(source.textContent.trim(), isCurrent).then(function () {
+          if (!isCurrent()) return;
+          button.textContent = "Copied";
+          announce("Copied", false, request);
+          state.timer = window.setTimeout(function () {
+            if (state.request === request.number) button.textContent = state.label;
+          }, 1800);
+        }).catch(function () {
+          if (!isCurrent()) return;
+          var range = document.createRange();
+          range.selectNodeContents(source);
+          window.getSelection().removeAllRanges();
+          window.getSelection().addRange(range);
+          announce("We could not copy this message. Select the text and copy it manually.", false, request);
+        });
+      });
+    });
     updateRemoveLabels();
   });
 })();
