@@ -1,4 +1,5 @@
 import fs from "node:fs";
+import {normalizeReviewedSplitContinuationSource} from "./reviewed-split-continuation.mjs";
 import {createHash} from "node:crypto";
 import {execFileSync} from "node:child_process";
 
@@ -1906,6 +1907,7 @@ const portugueseSplitAdmissions = JSON.parse(fs.readFileSync(new URL("../fixture
 // Only exact reviewed PT branch additions/selector changes are reversible here.
 // No arbitrary attributes, prior-language literals or calculation math is erased.
 export function normalizeReviewedPortugueseSplitSource(source, file) {
+  source = normalizeReviewedSplitContinuationSource(source, file);
   source = normalizeReviewedItalianSplitSource(source, file);
   if (!portugueseSplitAdmissions[file]) return source;
   const bytes = Buffer.isBuffer(source);
