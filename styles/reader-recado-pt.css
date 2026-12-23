@@ -1,0 +1,172 @@
+/* Home/reader exception: white/mint, Manrope/DM Sans and forest actions.
+   Original Portuguese sections, eleven cards and controller remain authored.
+   The timeline is the existing fictional loan, not an app interface. */
+body.reader-page.article.reader-recado-pt #main>article.post.featured{padding:0;width:100%;max-width:none}
+.reader-recado-pt .repayment-pt-breadcrumb{container:recado-crumb / inline-size;display:flex;flex-wrap:wrap;gap:7px 10px;margin:25px var(--side) 30px;font-size:13px;line-height:1.6;color:var(--sub)}
+.reader-recado-pt .repayment-pt-breadcrumb a{text-decoration:none}
+.reader-recado-pt #main>article>.repayment-pt-hero{width:100%;max-width:none;display:grid;grid-template-columns:minmax(0,1.13fr) minmax(0,.87fr);gap:45px 8%;align-items:center;padding:30px var(--side) 48px;margin:0;background:radial-gradient(ellipse at 77% 26%,#d4f3e4,transparent 48%),linear-gradient(#fff,#edf9f3);border-radius:0 0 44px 44px}
+.reader-recado-pt .repayment-pt-eyebrow{font-size:13px;color:var(--green);font-weight:750;letter-spacing:.04em;margin-bottom:22px}
+.reader-recado-pt h1{font:770 clamp(42px,4.1vw,60px)/1.09 var(--display);letter-spacing:-.05em;max-width:18ch}
+.reader-recado-pt h1 em{display:inline;color:var(--green);font-style:normal}
+.reader-recado-pt .repayment-pt-actions{display:flex;flex-wrap:wrap;align-items:center;gap:15px 23px;margin-top:29px}
+.reader-recado-pt .repayment-pt-primary{display:inline-flex;align-items:center;justify-content:center;min-height:48px;max-width:100%;padding:12px 23px;background:var(--hot);color:#fff;border-radius:99px;font:720 15px/1.5 DM,system-ui,sans-serif;text-align:center;text-wrap:balance;text-decoration:none}
+.reader-recado-pt .repayment-pt-primary:hover{background:#1b5945}
+.reader-recado-pt .repayment-pt-secondary{display:inline-block;min-height:44px;padding-block:10px;font-size:15px;line-height:1.5}
+.reader-recado-pt .repayment-pt-app-jump{font-size:15px;line-height:1.6;color:var(--sub);margin:23px 0 0;max-width:46ch}
+.reader-recado-pt .repayment-pt-visual{position:relative;padding:31px 30px 78px;background:#fff;border:1px solid var(--line);border-radius:29px;box-shadow:0 18px 42px #123e3210;margin:0 0 10px}
+body.reader-page.article.reader-recado-pt .copy .repayment-pt-visual h2{font:740 18px/1.45 var(--display);letter-spacing:-.025em;margin:0 0 22px;max-width:26ch}
+body.reader-page.article.reader-recado-pt .copy .repayment-pt-visual blockquote{font:550 25px/1.5 var(--display);letter-spacing:-.035em;color:var(--hot);background:none;padding:0;margin:0;border:0;white-space:normal;overflow-wrap:break-word}
+.reader-recado-pt .repayment-pt-visual .repayment-pt-note{font-size:14px;line-height:1.6;color:var(--sub);margin:22px 0 0}
+.reader-recado-pt .recado-reply{position:absolute;right:19px;bottom:-22px;width:91px;height:91px;object-fit:contain;transform:translateY(0);filter:drop-shadow(0 8px 10px #183d3315)}
+.reader-recado-pt .recado-intro{grid-column:1/-1;border-top:1px solid var(--line);padding-top:35px;max-width:100%;font-size:19px;line-height:1.7}
+.reader-recado-pt .recado-intro p{max-width:77ch}
+.reader-recado-pt .recado-intro p+p{margin-top:22px;color:var(--sub)}
+.reader-recado-pt #main>article>:is(.repayment-pt-section,.repayment-pt-contents,.repayment-pt-byline){width:calc(100% - var(--side)*2);max-width:900px;margin:62px 0 0 var(--side)}
+.reader-recado-pt #main>article>.repayment-pt-section{container:recado-titles / inline-size;scroll-margin-block:32px}
+.reader-recado-pt .copy h2{font-size:clamp(28px,2.7vw,38px);line-height:1.23;letter-spacing:-.04em;margin:0 0 24px;text-wrap:wrap;hyphens:manual;-webkit-hyphens:manual;overflow-wrap:anywhere;hyphenate-limit-chars:7 3 3}
+.reader-recado-pt .copy h3{font-size:25px;line-height:1.3;letter-spacing:-.035em;margin:0 0 20px;text-wrap:wrap;hyphens:manual;-webkit-hyphens:manual;overflow-wrap:anywhere;hyphenate-limit-chars:7 3 3}
+.reader-recado-pt .copy p+p{margin-top:21px}
+.reader-recado-pt .copy .repayment-pt-contents{padding-block:25px;border-block:1px solid var(--line)}
+.reader-recado-pt .repayment-pt-contents>strong{display:block;font:740 15px/1.5 var(--display);color:var(--green);margin-bottom:12px}
+.reader-recado-pt .copy .repayment-pt-contents ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px 25px;list-style:none;padding:0;margin:0;font-size:15px;line-height:1.5}
+.reader-recado-pt .copy .repayment-pt-contents li{margin:0}
+.reader-recado-pt .repayment-pt-contents a{display:block;min-height:44px;padding-block:10px;text-decoration:none}
+.reader-recado-pt .repayment-pt-situations{margin-block:30px;border-block:1px solid var(--line);padding:20px 0}
+.reader-recado-pt .repayment-pt-situations summary{font-size:17px;line-height:1.5;min-height:44px;padding-inline-end:8px}
+.reader-recado-pt .recado-question{flex:1;min-width:0;overflow-wrap:anywhere}
+.reader-recado-pt .copy .repayment-pt-situations ul{list-style:none;padding:10px 0 0;margin:0;display:grid;grid-template-columns:1fr 1fr;gap:8px 25px}
+.reader-recado-pt .copy .repayment-pt-situations li{margin:0}
+.reader-recado-pt .repayment-pt-situations a{display:block;min-height:44px;padding-block:10px;font-size:15px;line-height:1.5}
+.reader-recado-pt .repayment-pt-message-grid{display:block}
+.reader-recado-pt .copy .repayment-pt-card.template-card{padding:32px;margin:35px 0;border:1px solid var(--line);border-radius:27px;background:#fff;container:recado-card / inline-size}
+.reader-recado-pt .repayment-pt-number{display:block;font:750 14px/1.5 DM,system-ui,sans-serif;color:var(--green);letter-spacing:.03em;margin-bottom:12px}
+.reader-recado-pt .repayment-pt-guidance{font-size:16px;line-height:1.65;color:var(--sub);margin:0 0 24px}
+body.reader-page.article.reader-recado-pt .copy .template-card__message{font:540 21px/1.65 var(--display);letter-spacing:-.025em;padding:25px;background:#e7f7ee;color:var(--hot);border:0;border-radius:24px 24px 24px 5px;white-space:pre-wrap;overflow-wrap:break-word;margin:24px 0 0;user-select:text;-webkit-user-select:text}
+.reader-recado-pt .repayment-pt-copy-hint{font-size:14px;line-height:1.6;color:var(--sub);margin:18px 0}
+.reader-recado-pt .recado-copy-action{display:grid;grid-template-columns:1fr;gap:12px 21px;align-items:start;margin-top:24px;font:500 14px/1.6 DM,system-ui,sans-serif;color:var(--green)}
+.reader-recado-pt .recado-button-reserve{display:grid;justify-self:start;max-width:100%;font:720 15px/1.5 DM,system-ui,sans-serif}
+.reader-recado-pt .recado-button-reserve:before{content:attr(data-reader-button-label)}
+.reader-recado-pt .recado-button-reserve:after{content:"Copiando…"}
+.reader-recado-pt .recado-button-reserve:before,.reader-recado-pt .recado-button-reserve:after,.reader-recado-pt .copy .recado-button-reserve button{grid-area:1/1;padding:12px 22px;min-height:48px;border:1px solid var(--hot);border-radius:99px;box-sizing:border-box;font:inherit;line-height:inherit;text-align:center;white-space:normal}
+.reader-recado-pt .recado-button-reserve:before,.reader-recado-pt .recado-button-reserve:after{visibility:hidden;pointer-events:none}
+.reader-recado-pt .copy .recado-button-reserve button{align-self:stretch;justify-self:stretch;background:var(--hot);color:#fff;display:flex;align-items:center;justify-content:center}
+.reader-recado-pt .copy .recado-button-reserve button:hover{background:#1b5945}
+.reader-recado-pt .recado-feedback-reserve{display:grid;min-width:0;align-self:center;scroll-margin-block:18px}
+.reader-recado-pt .recado-feedback-reserve:before{content:"Não foi possível copiar automaticamente. O texto está selecionado: use a opção de copiar do seu dispositivo.";visibility:hidden;pointer-events:none;grid-area:1/1}
+.reader-recado-pt .copy .recado-feedback-reserve>[data-copy-status]{grid-area:1/1;margin:0;font:inherit;color:inherit;line-height:inherit;white-space:normal;overflow-wrap:break-word;scroll-margin-block:18px}
+.reader-recado-pt .recado-copy-action:has(button[hidden]){display:none}
+.reader-recado-pt .repayment-pt-check-grid,.reader-recado-pt .repayment-pt-feature-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 35px;margin-top:28px}
+.reader-recado-pt .copy .repayment-pt-check-grid>.repayment-pt-card,.reader-recado-pt .copy .repayment-pt-feature-grid>.repayment-pt-card{padding:25px 0;margin:0;border:0;border-top:1px solid var(--line);border-radius:0;background:none}
+.reader-recado-pt .repayment-pt-feature-grid p,.reader-recado-pt .repayment-pt-check-grid p{font-size:17px;line-height:1.65;color:var(--sub)}
+.reader-recado-pt .recado-history{padding:26px;border-radius:25px;border:1px solid var(--line);background:#edf9f3;margin-block:29px}
+.reader-recado-pt .copy .recado-history ol{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.reader-recado-pt .copy .recado-history li{container:recado-step / inline-size;display:flex;flex-direction:column;gap:12px;padding-inline-start:17px;border-inline-start:2px solid #add7c0;font-size:26px;margin:0}
+.reader-recado-pt .recado-history li span{font-size:14px;line-height:1.5;color:var(--sub)}
+.reader-recado-pt .recado-history li b{font:740 1em/1.35 var(--display);font-size:min(1em,22cqi)!important;color:var(--hot);white-space:nowrap}
+.reader-recado-pt .recado-history li small{font-size:14px;line-height:1.6;color:var(--sub)}
+.reader-recado-pt .recado-current{container:recado-total / inline-size;display:flex;flex-wrap:wrap;gap:13px 25px;align-items:center;justify-content:space-between;padding-top:25px;margin-top:25px;border-top:1px solid var(--line);font-size:42px}
+.reader-recado-pt .recado-current>span{font-size:17px;line-height:1.5;color:var(--sub)}
+.reader-recado-pt .recado-result{position:relative;font:740 1em/1.3 var(--display);font-size:min(1em,28cqi)!important;letter-spacing:-.04em;color:var(--hot);white-space:nowrap}
+.reader-recado-pt .recado-result:after{content:"";position:absolute;inset:auto 0 -5px;height:4px;border-radius:9px;background:#8fc7a8;transform-origin:left}
+.reader-recado-pt .repayment-pt-token{font:inherit;white-space:nowrap}
+.reader-recado-pt .repayment-pt-table-wrap{container:recado-table / inline-size;position:relative;border:1px solid var(--line);border-radius:24px;margin-top:28px;max-width:100%}
+body.reader-page.article.reader-recado-pt .copy table{width:100%;min-width:0;margin:0;border-collapse:collapse;font-size:15px;line-height:1.55}
+.reader-recado-pt .copy table caption{font:720 18px/1.5 var(--display);padding:23px;text-align:start;color:var(--ink)}
+.reader-recado-pt .copy table :is(th,td){padding:18px 15px;text-align:start;overflow-wrap:normal}
+.reader-recado-pt .repayment-pt-table-hint{display:none}
+.reader-recado-pt .copy .repayment-pt-callout{padding:26px;margin-block:28px;background:#f2faf6;border:1px solid var(--line);border-radius:24px}
+.reader-recado-pt .copy .repayment-pt-callout blockquote{font-size:21px;line-height:1.65;margin:0;padding:0;background:none}
+.reader-recado-pt .repayment-pt-related{display:block;text-decoration:none;color:inherit}
+.reader-recado-pt .repayment-pt-related h3{color:var(--green)}
+.reader-recado-pt .repayment-pt-faq details{padding:24px 0;border-bottom:1px solid var(--line)}
+.reader-recado-pt .repayment-pt-faq summary{font:730 21px/1.45 var(--display);letter-spacing:-.025em;padding-inline-end:23px}
+.reader-recado-pt .repayment-pt-faq p{margin-top:20px}
+.reader-recado-pt .repayment-pt-handoff{background:#edf9f3;border:1px solid var(--line);border-radius:28px;padding:30px;margin-top:30px}
+.reader-recado-pt .recado-handoff-group{display:flex;flex-direction:column;align-items:stretch;margin-top:25px}
+.reader-recado-pt .recado-handoff-group>.repayment-pt-store:not([hidden]){display:inline-flex;width:fit-content;align-self:flex-start;line-height:0;margin:0 0 20px}
+.reader-recado-pt .repayment-pt-store img{width:174px;height:auto}
+.reader-recado-pt .recado-handoff-group>.iphone-handoff:not([hidden]){display:block;margin:0;border:0;padding:0;background:none;box-shadow:none}
+.reader-recado-pt .iphone-handoff__visible-layout{display:grid;grid-template-columns:minmax(0,1fr) 200px;gap:25px;align-items:center;min-block-size:200px}
+.reader-recado-pt .iphone-handoff__qr{width:200px;height:200px;max-width:100%;object-fit:contain}
+.reader-recado-pt .iphone-handoff__visible-copy{min-width:0}
+.reader-recado-pt .iphone-handoff__instruction{font-size:16px;line-height:1.6;margin:0}
+.reader-recado-pt .iphone-handoff__fallback{display:inline-block;min-height:44px;font-size:15px;line-height:1.5;padding-block:10px}
+.reader-recado-pt #main>article>.repayment-pt-byline{font-size:14px;line-height:1.7;color:var(--sub);border-top:1px solid var(--line);padding-block:25px 70px}
+html:has(.reader-recado-pt .reader-feedback-visible){scroll-behavior:auto}
+body.reader-recado-pt #nav .identity>span{display:inline-flex;align-items:center;gap:9px}
+body.reader-recado-pt #navigation{grid-template-columns:repeat(7,minmax(0,1fr));font-size:14px;gap:0 18px}
+@media(min-width:961px) and (max-width:1200px){body.reader-recado-pt #navigation{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(min-width:1201px){body.reader-recado-pt #navigation{display:flex;justify-content:space-between;gap:17px;align-items:center}body.reader-recado-pt #navigation li{flex:0 1 auto}body.reader-recado-pt #navigation a{font-size:13px;line-height:1.5;max-width:10em}}
+@container recado-crumb (max-width:14em){.reader-recado-pt .repayment-pt-breadcrumb>[aria-hidden]{display:none}.reader-recado-pt .repayment-pt-breadcrumb>*{flex-basis:100%}}
+@container recado-card (min-width:29em){.reader-recado-pt .recado-copy-action{grid-template-columns:max-content minmax(0,1fr)}}
+@container recado-table (max-width:43em){
+ body.reader-page.article.reader-recado-pt .copy table{display:block}
+ .reader-recado-pt .copy table caption{display:block;width:100%}
+ .reader-recado-pt table thead{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}
+ .reader-recado-pt table thead tr{display:flex;width:max-content;max-width:none}
+ .reader-recado-pt table thead th{flex:none;width:auto;max-width:none;white-space:nowrap}
+ .reader-recado-pt table tbody{display:block}
+ .reader-recado-pt .copy table tbody tr{display:block;padding:22px;border-top:1px solid var(--line)}
+ .reader-recado-pt .copy table tbody td{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:16px;padding:10px 0;width:100%;border:0;background:none;font-weight:470;overflow-wrap:break-word}
+ .reader-recado-pt table tbody td:before{content:attr(data-label) / "";font-size:.87em;font-weight:650;color:var(--sub);line-height:1.6}
+ .reader-recado-pt table tbody td[role=rowheader]{font-weight:720;color:var(--hot)}
+}
+@container recado-table (max-width:18em){.reader-recado-pt .copy table tbody td{display:block}.reader-recado-pt table tbody td:before{display:block;margin-bottom:6px}}
+@container recado-titles (max-width:13em){.reader-recado-pt .copy :is(h2,h3){hyphens:auto;-webkit-hyphens:auto}.reader-recado-pt .repayment-pt-faq summary{display:block;padding-inline-end:0}.reader-recado-pt .repayment-pt-faq summary:after{display:block;margin:14px 5px 2px auto}}
+@media(max-width:960px){.reader-recado-pt #main>article>.repayment-pt-hero{gap:33px 5%;padding-top:23px}.reader-recado-pt h1{font-size:43px}.reader-recado-pt .repayment-pt-visual{padding:27px 25px 73px}.reader-recado-pt .copy .repayment-pt-contents ul{grid-template-columns:1fr 1fr}.reader-recado-pt .recado-history li{font-size:24px}}
+@media(max-width:760px){
+ .reader-recado-pt .repayment-pt-breadcrumb{font-size:12px;margin-block:21px 27px}
+ .reader-recado-pt #main>article>.repayment-pt-hero{grid-template-columns:1fr;gap:31px;padding-top:15px;padding-bottom:36px;border-radius:0 0 32px 32px}
+ .reader-recado-pt h1{font-size:clamp(34px,9.1vw,45px);line-height:1.1;max-width:21ch}
+ .reader-recado-pt .repayment-pt-eyebrow{font-size:12px;margin-bottom:17px}
+ .reader-recado-pt .repayment-pt-actions{gap:12px 20px;margin-top:23px}
+ .reader-recado-pt .repayment-pt-app-jump{font-size:14px;margin-top:18px}
+ .reader-recado-pt .repayment-pt-visual{padding:26px 24px 73px;margin:8px 0 10px}
+ body.reader-page.article.reader-recado-pt .copy .repayment-pt-visual blockquote{font-size:22px;line-height:1.55}
+ .reader-recado-pt .recado-intro{font-size:18px;line-height:1.65;padding-top:29px}
+ .reader-recado-pt #main>article>:is(.repayment-pt-section,.repayment-pt-contents,.repayment-pt-byline){margin-top:49px}
+ .reader-recado-pt .copy h2{font-size:29px;line-height:1.23}
+ .reader-recado-pt .copy h3{font-size:24px}
+ .reader-recado-pt .copy .repayment-pt-card.template-card{padding:25px 22px;margin-block:30px;border-radius:24px}
+ body.reader-page.article.reader-recado-pt .copy .template-card__message{font-size:19px;padding:22px 20px}
+ .reader-recado-pt .copy .repayment-pt-situations ul,.reader-recado-pt .repayment-pt-check-grid,.reader-recado-pt .repayment-pt-feature-grid{grid-template-columns:1fr}
+ .reader-recado-pt .copy .repayment-pt-contents ul{grid-template-columns:1fr;gap:0}
+ .reader-recado-pt .copy .recado-history ol{grid-template-columns:1fr;gap:22px}
+ .reader-recado-pt .recado-history{padding:24px 22px}
+ .reader-recado-pt .recado-history li{font-size:29px}
+ .reader-recado-pt .recado-current{font-size:40px}
+ .reader-recado-pt .repayment-pt-faq summary{font-size:20px}
+ .reader-recado-pt .repayment-pt-handoff{padding:26px 22px}
+}
+@media(prefers-reduced-motion:no-preference){.reader-recado-pt.reader-ready .recado-reply{animation:recado-reply-in .5s ease-out both}.reader-recado-pt.reader-ready .recado-reply.motion-paused{animation-play-state:paused}.reader-recado-pt.reader-ready .recado-result:after{animation:recado-total-in .6s ease-out both}.reader-recado-pt.reader-ready .recado-result.motion-paused:after{animation-play-state:paused}}
+@keyframes recado-reply-in{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+@keyframes recado-total-in{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.reader-recado-pt .recado-friend,.reader-recado-pt .recado-brand{display:inline;white-space:nowrap;font:inherit;letter-spacing:inherit}
+.reader-recado-pt .repayment-pt-app-jump{text-wrap:balance}
+/* Attach the decorative slash to the current crumb, with empty AX alt text. */
+.reader-recado-pt .repayment-pt-breadcrumb>[aria-hidden]{display:none}
+.reader-recado-pt .repayment-pt-breadcrumb>[aria-current]:before{content:"/ " / "";color:var(--sub)}
+.reader-recado-pt .repayment-pt-hero-copy{container:recado-title / inline-size}
+@container recado-title (max-width:11em){.reader-recado-pt h1{hyphens:auto;-webkit-hyphens:auto;hyphenate-limit-chars:7 3 3;text-wrap:wrap}.reader-recado-pt .recado-friend{white-space:normal}}
+@container recado-titles (max-width:13em){.reader-recado-pt .repayment-pt-faq details:nth-child(6) .recado-question{max-inline-size:min(100%,11ch)}}
+@container recado-titles (max-width:13em){.reader-recado-pt .repayment-pt-faq .recado-question{display:block}}
+/* A failed QR hides the original instruction. Its inert grid measure retains
+   the same width and line box, so the following record keeps its position. */
+body.reader-recado-pt #app .iphone-handoff__visible-copy{display:grid;grid-template-areas:"instruction" "fallback";font:500 16px/1.6 DM,system-ui,sans-serif}
+body.reader-recado-pt #app .iphone-handoff__visible-copy:before{content:attr(data-reader-instruction);visibility:hidden;pointer-events:none;grid-area:instruction;font:inherit;white-space:normal}
+body.reader-recado-pt #app .iphone-handoff__visible-copy>[data-iphone-handoff-instruction]{grid-area:instruction;font:inherit;line-height:inherit}
+body.reader-recado-pt #app .iphone-handoff__visible-copy>.iphone-handoff__fallback{grid-area:fallback}
+
+.reader-recado-pt .repayment-pt-table-container+p{margin-top:24px}
+
+.reader-recado-pt .repayment-pt-handoff{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,20em),1fr));gap:25px 32px;align-items:center}
+.reader-recado-pt .repayment-pt-handoff+p{margin-top:24px}
+.reader-recado-pt .recado-handoff-group{margin-top:0;--recado-qr-size:200px}
+.reader-recado-pt .recado-handoff-group:has(>.repayment-pt-store[hidden]){--recado-qr-size:calc(200px + 174px*40/119.66407 + 20px)}
+/* The original QR itself fills the vacated badge height. The hidden measure
+   retains that row on an image error; no controller-hidden node is displayed. */
+body.reader-recado-pt #app .iphone-handoff__visible-layout{grid-template-columns:minmax(0,1fr);grid-template-areas:"copy" "qr";gap:16px;min-block-size:0;padding-block:0}
+body.reader-recado-pt #app .iphone-handoff__visible-copy{grid-area:copy}
+body.reader-recado-pt #app .iphone-handoff__qr{grid-area:qr;width:var(--recado-qr-size);height:var(--recado-qr-size);max-width:100%;padding:0}
+body.reader-recado-pt #app .iphone-handoff__visible-layout:after{content:"";grid-area:qr;justify-self:center;width:var(--recado-qr-size);height:var(--recado-qr-size);max-width:100%;visibility:hidden;pointer-events:none}
+.reader-recado-pt .recado-cell-value{display:block;min-width:0;overflow-wrap:break-word}
