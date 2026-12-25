@@ -1,0 +1,6 @@
+/* The existing mobile grid has one track. Keep the source record in that
+   track after the later wide-layout rules; do not create an implicit column. */
+@media(max-width:760px){
+ .reader-loan-es .plrt-hero>.lo-hero-record{grid-column:1;grid-row:2;min-width:0}
+ .reader-loan-es .lo-hero-details{grid-column:1;grid-row:3}
+}
