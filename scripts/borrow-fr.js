@@ -113,7 +113,7 @@
         }
         lastSuccess = operation;
         button.textContent = "Copié";
-        status.textContent = record ? "Modèle copié." : "Message copié. Vérifie les informations avant de l’envoyer.";
+        status.textContent = record ? "Modèle copié." : button.dataset.copyTemplate === "fr_friend_borrow_sms_example" ? "Vérifie le prénom, la somme et les dates avant l’envoi." : "Message copié. Vérifie les informations avant de l’envoyer.";
         window.dispatchEvent(new CustomEvent("youoweme:tool-template-copy", {
           detail: {
             page: "fr_blog_demander_argent_ami",

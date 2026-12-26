@@ -1,10 +1,12 @@
+import {normalizeReviewedFrTop10Source} from '../tests/helpers/reviewed-fr-top10.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {execFileSync} from 'node:child_process';
 import {pageRuntime} from '../tests/helpers/additional-page-runtime.mjs';
 import {borrowFrReview as review,borrowFrFragments,normalizeReviewedBorrowFrReaderSource,assertReviewedBorrowFrReader,assertBorrowFrReaderSemantics} from '../tests/helpers/reviewed-borrow-fr-reader.mjs';
-const read=file=>readFileSync(new URL('../'+file,import.meta.url));
+// Existing 101 guards assess the exact reviewed inverse; raw top10 guards live in fr-top10.test.mjs.
+const read=file=>normalizeReviewedFrTop10Source(readFileSync(new URL('../'+file,import.meta.url)),file);
 const source=read(review.file).toString(),baseline=execFileSync('git',['show','9f9ffa29:'+review.file],{encoding:'utf8'});
 const controller=read('scripts/borrow-fr.js').toString();
 const fixture=JSON.parse(read('tests/fixtures/french-borrow-copy.json'));
@@ -35,7 +37,7 @@ test('101 exact reversible fragments stay route/SHA bound, unique, idempotent an
   assert.equal(restored,baseline);
 });
 
-test('101 actual page preserves all original copy data, metadata, links, table, handoff and controllers independently',()=>{
+test('101 admitted inverse preserves all original copy data, metadata, links, table, handoff and controllers independently',()=>{
   const doc=assertReviewedBorrowFrReader(source,baseline,read);
   assert.equal(doc.querySelectorAll('[data-copy-template]').length,10);
   records.forEach(record=>{
@@ -73,7 +75,7 @@ test('101 independent active guards reject every individual money, link, trackin
   assert.throws(()=>assertReviewedBorrowFrReader(source,baseline,p=>p===review.cssFile?Buffer.concat([read(p),Buffer.from('UNREVIEWED101')]):read(p)));
 });
 
-for(const mode of ['api','fallback','manual','terminal','pending'])test(`101 current and9f execute all ten verbatim actions through ${mode}`,async()=>{
+for(const mode of ['api','fallback','manual','terminal','pending'])test(`101 admitted inverse and9f execute all ten verbatim actions through ${mode}`,async()=>{
   for(const html of [baseline,source]){
     const env=runtime(html,{clipboardFails:mode!=='api'&&mode!=='pending',fallbackFails:mode==='manual'||mode==='terminal'});
     if(mode==='terminal')env.document.createRange=()=>{throw Error('Selection unavailable')};

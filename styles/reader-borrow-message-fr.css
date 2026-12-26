@@ -73,13 +73,18 @@ html:has(.reader-borrow-message-fr .bmes-feedback-visible){scroll-behavior:auto}
 body.reader-page.article.reader-borrow-message-fr .copy table{width:100%;min-width:0;table-layout:fixed;font-size:16px;line-height:1.65;margin:0}
 .reader-borrow-message-fr .borrow-fr-table-wrap :is(th,td){overflow-wrap:anywhere;hyphens:auto;-webkit-hyphens:auto}
 .reader-borrow-message-fr .borrow-fr-table-wrap td:last-child{font-weight:700;color:var(--green)}
-.reader-borrow-message-fr .borrow-fr-handoff{padding:30px;background:#eff9f3;border:1px solid var(--line);border-radius:27px;margin-top:28px;container:bmfr-handoff / inline-size}
-.reader-borrow-message-fr .borrow-fr-handoff h3{margin-top:0}
+.reader-borrow-message-fr .borrow-fr-handoff{display:grid;grid-template-columns:minmax(0,1fr) 360px;align-items:center;gap:32px;padding:30px;background:#eff9f3;border:1px solid var(--line);border-radius:27px;container:bmfr-handoff / inline-size}
+.reader-borrow-message-fr .borrow-fr-handoff h2{font-size:clamp(29px,3vw,40px);line-height:1.2;max-width:none;margin:0 0 22px}
+.reader-borrow-message-fr .borrow-fr-handoff-copy>p:last-child{margin-bottom:0}
+.reader-borrow-message-fr .borrow-fr-handoff-action{min-width:0}
 .reader-borrow-message-fr .borrow-fr-handoff p{font-size:17px;line-height:1.7}
 .reader-borrow-message-fr .borrow-fr-store:not([hidden]){display:inline-block;width:160px;max-width:100%;margin-block:18px;line-height:0}
 .reader-borrow-message-fr .borrow-fr-store img{width:100%;height:auto}
-.reader-borrow-message-fr .borrow-fr-handoff .iphone-handoff{padding:23px;background:#fff;border:1px solid var(--line);border-radius:23px;box-shadow:none;margin-block:24px}
-.reader-borrow-message-fr .borrow-fr-handoff .iphone-handoff__visible-layout{display:grid;grid-template-columns:minmax(0,1fr) 145px;align-items:center;gap:25px}
+.reader-borrow-message-fr .borrow-fr-handoff .iphone-handoff{padding:20px;background:#fff;border:1px solid var(--line);border-radius:23px;box-shadow:none;margin:0}
+.reader-borrow-message-fr .borrow-fr-handoff .iphone-handoff__visible-layout{display:grid;grid-template-columns:minmax(0,1fr) 145px;align-items:center;gap:20px}
+.reader-borrow-message-fr .borrow-fr-handoff .iphone-handoff__visible-copy{min-width:0}
+.reader-borrow-message-fr .borrow-fr-handoff .iphone-handoff__instruction{margin:0 0 12px}
+.reader-borrow-message-fr .borrow-fr-handoff .iphone-handoff__fallback{font-size:15px;line-height:1.5}
 .reader-borrow-message-fr .borrow-fr-handoff .iphone-handoff__qr{width:145px;height:145px;max-width:100%}
 .reader-borrow-message-fr .borrow-fr-feature-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin:30px 0}
 .reader-borrow-message-fr .borrow-fr-feature-grid .borrow-fr-card{container:bmfr-card / inline-size;padding:24px 0;border-top:1px solid var(--line)}
@@ -98,11 +103,11 @@ body.reader-page.article.reader-borrow-message-fr .copy table{width:100%;min-wid
 @container bmfr-page (max-width:42em){.reader-borrow-message-fr .borrow-fr-message-grid{grid-template-columns:1fr}.reader-borrow-message-fr .borrow-fr-feature-grid{grid-template-columns:1fr}}
 @container bmfr-card (min-width:38em){.reader-borrow-message-fr .bmfr-copy-action{grid-template-columns:max-content minmax(0,1fr);gap:20px}}
 @container bmfr-table (max-width:38em){body.reader-page.article.reader-borrow-message-fr .copy table{display:block;min-width:0;table-layout:auto}.reader-borrow-message-fr .borrow-fr-table-wrap thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.reader-borrow-message-fr .borrow-fr-table-wrap thead tr{display:flex;width:max-content;max-width:none}.reader-borrow-message-fr .borrow-fr-table-wrap thead th{flex:none;width:auto;max-width:none;padding:0;white-space:nowrap}.reader-borrow-message-fr .borrow-fr-table-wrap tbody{display:grid;gap:18px}.reader-borrow-message-fr .borrow-fr-table-wrap tbody tr{display:block;padding:7px 23px;border:1px solid var(--line);border-radius:23px;background:#f4faf7}.reader-borrow-message-fr .borrow-fr-table-wrap tbody td{display:block;width:100%;padding:17px 0;border:0;border-bottom:1px solid var(--line)}.reader-borrow-message-fr .borrow-fr-table-wrap tbody td:last-child{border:0}.reader-borrow-message-fr .borrow-fr-table-wrap tbody td:before{content:attr(data-label) / "";display:block;font:700 14px/1.5 var(--display);color:var(--sub);margin-bottom:8px}}
-@container bmfr-handoff (max-width:32em){.reader-borrow-message-fr .borrow-fr-handoff .iphone-handoff__visible-layout{grid-template-columns:1fr;gap:20px}}
+@container bmfr-page (max-width:42em){.reader-borrow-message-fr .borrow-fr-handoff{grid-template-columns:minmax(0,1fr);gap:22px}}
 @container bmfr-section (max-width:20em){.reader-borrow-message-fr .bmfr-agreement-trail ol{grid-template-columns:1fr}.reader-borrow-message-fr .bmfr-agreement-trail li{grid-template-columns:auto 1fr;align-items:center;gap:18px}}
 @container bmfr-page (max-width:18em){.reader-borrow-message-fr :is(h1,h2,h3,summary){hyphens:auto;-webkit-hyphens:auto;overflow-wrap:anywhere}}
 @media(max-width:1100px){.reader-borrow-message-fr .borrow-fr-feature-grid{grid-template-columns:1fr 1fr}}
-@media(max-width:760px){.reader-borrow-message-fr .bmfr-banner{padding-top:10px;padding-bottom:34px}.reader-borrow-message-fr .borrow-fr-breadcrumb{font-size:12px;margin-bottom:24px}.reader-borrow-message-fr .borrow-fr-hero{display:block}.reader-borrow-message-fr .borrow-fr-eyebrow{font-size:11px;margin-bottom:13px}.reader-borrow-message-fr h1{font-size:clamp(32px,8.9vw,39px);line-height:1.13;max-width:22ch}.reader-borrow-message-fr .borrow-fr-lead{font-size:17px;line-height:1.6;margin-top:18px}.reader-borrow-message-fr .borrow-fr-sms-example{margin-top:27px;padding:23px}.reader-borrow-message-fr .borrow-fr-sms-example h2{font-size:13px;margin-bottom:17px}.reader-borrow-message-fr .borrow-fr-sms-example blockquote{font-size:20px;line-height:1.5}.reader-borrow-message-fr .borrow-fr-hero-followups{margin-top:25px}.reader-borrow-message-fr .bmfr-reading{padding-top:32px}.reader-borrow-message-fr .borrow-fr-section{margin-bottom:50px}.reader-borrow-message-fr .borrow-fr-section>h2{font-size:31px}.reader-borrow-message-fr .borrow-fr-message-grid{grid-template-columns:1fr}.reader-borrow-message-fr .borrow-fr-checklist,.reader-borrow-message-fr .borrow-fr-feature-grid{grid-template-columns:1fr}.reader-borrow-message-fr .borrow-fr-situations ul{grid-template-columns:1fr}body.reader-page.article.reader-borrow-message-fr .copy .template-card{padding:23px}.reader-borrow-message-fr .copy .template-card h3{font-size:24px}.reader-borrow-message-fr .copy .borrow-fr-record,.reader-borrow-message-fr .borrow-fr-handoff{padding:23px}}
+@media(max-width:760px){.reader-borrow-message-fr .bmfr-banner{padding-top:10px;padding-bottom:34px}.reader-borrow-message-fr .borrow-fr-breadcrumb{font-size:12px;margin-bottom:14px}.reader-borrow-message-fr .borrow-fr-hero{display:block}.reader-borrow-message-fr .borrow-fr-eyebrow{font-size:11px;margin-bottom:13px}.reader-borrow-message-fr h1{font-size:clamp(32px,8.9vw,39px);line-height:1.13;max-width:22ch}.reader-borrow-message-fr .borrow-fr-lead{font-size:17px;line-height:1.6;margin-top:14px}.reader-borrow-message-fr .borrow-fr-sms-example{margin-top:20px;padding:23px}.reader-borrow-message-fr .borrow-fr-sms-example h2{font-size:13px;margin-bottom:17px}.reader-borrow-message-fr .borrow-fr-sms-example blockquote{font-size:20px;line-height:1.5}.reader-borrow-message-fr .borrow-fr-hero-followups{margin-top:25px}.reader-borrow-message-fr .bmfr-reading{padding-top:32px}.reader-borrow-message-fr .borrow-fr-section{margin-bottom:50px}.reader-borrow-message-fr .borrow-fr-section>h2{font-size:31px}.reader-borrow-message-fr .borrow-fr-message-grid{grid-template-columns:1fr}.reader-borrow-message-fr .borrow-fr-checklist,.reader-borrow-message-fr .borrow-fr-feature-grid{grid-template-columns:1fr}.reader-borrow-message-fr .borrow-fr-situations ul{grid-template-columns:1fr}body.reader-page.article.reader-borrow-message-fr .copy .template-card{padding:23px}.reader-borrow-message-fr .copy .template-card h3{font-size:24px}.reader-borrow-message-fr .copy .borrow-fr-record,.reader-borrow-message-fr .borrow-fr-handoff{padding:23px}}
 @media(prefers-reduced-motion:reduce),print{.reader-borrow-message-fr .bmfr-date-mark,.reader-borrow-message-fr .bmfr-agreement-trail li{animation:none!important}}
 @media(scripting:none){.reader-borrow-message-fr .bmfr-date-mark,.reader-borrow-message-fr .bmfr-agreement-trail li{animation:none!important}}
 /* Reserve the same controls during controller loading; genuine no-JS keeps only manual text. */
@@ -118,10 +123,17 @@ body.reader-page.article.reader-borrow-message-fr .copy table{width:100%;min-wid
 .reader-borrow-message-fr .borrow-fr-faq summary:after{position:absolute;inset-inline-end:5px;inset-block-start:.7em;margin:0}
 .reader-borrow-message-fr .bmfr-ending,.reader-borrow-message-fr summary .borrow-fr-punctuation{display:inline-block;max-inline-size:100%;white-space:nowrap;vertical-align:baseline}
 @media(max-width:760px){.reader-borrow-message-fr .borrow-fr-faq summary{font-size:20px}}
-/* Paired QR: preserve the exact official badge box, including both margins,
-   when decoding replaces it; no hidden link is kept in the focus or AX tree. */
-.reader-borrow-message-fr .borrow-fr-handoff:has(>.iphone-handoff:not([hidden])){display:flex;flex-direction:column;--bmfr-badge-space:calc(160px * 40 / 126.50751 + 36px)}
-.reader-borrow-message-fr .borrow-fr-handoff:has(>.iphone-handoff:not([hidden]))>#fr-borrow-app-download:not([hidden]){display:block;inline-size:160px;max-inline-size:100%;margin-block:18px;flex:none}
-.reader-borrow-message-fr .borrow-fr-handoff:has(>.iphone-handoff:not([hidden])) .iphone-handoff__visible-layout{min-block-size:max(145px,7em)}
-.reader-borrow-message-fr .borrow-fr-handoff:has(>#fr-borrow-app-download[hidden])>.iphone-handoff:not([hidden]){padding-block:calc(23px + var(--bmfr-badge-space) / 2)}
-@media(min-width:961px){.reader-borrow-message-fr .borrow-fr-handoff .iphone-handoff__visible-layout{grid-template-columns:minmax(0,1fr) 145px}}
+/* Keep the final action compact beside the repayment context on wide screens. */
+.reader-borrow-message-fr .borrow-fr-handoff-action:has(>.iphone-handoff:not([hidden]))>#fr-borrow-app-download:not([hidden]){display:block;margin:0 0 18px}
+@media(max-width:760px){.reader-borrow-message-fr .site-french-disclosure{margin-block:10px 14px}.reader-borrow-message-fr .borrow-fr-sms-example .bmfr-copy-action{margin-top:18px}.reader-borrow-message-fr .borrow-fr-handoff{grid-template-columns:minmax(0,1fr);gap:22px}}
+/* The existing language-support link remains a quiet line beside the action. */
+.reader-borrow-message-fr .borrow-fr-handoff-action .app-language-support{background:none;border:0;border-radius:0;box-shadow:none;padding:0;margin:0 0 18px;font-size:14px;line-height:1.6}
+.reader-borrow-message-fr .borrow-fr-handoff-action .app-language-support__icon{display:none}
+/* Keep French sentence endings and the immediate copy result together. */
+.reader-borrow-message-fr .bmfr-keep{display:inline-block;white-space:nowrap}
+.reader-borrow-message-fr .borrow-fr-sms-example .bmfr-feedback-measure{display:none}
+.reader-borrow-message-fr .borrow-fr-sms-example .bmfr-copy-action{row-gap:0}
+.reader-borrow-message-fr .borrow-fr-sms-example .bmfr-feedback-space:has([data-copy-status]:not(:empty)){padding-top:12px}
+.reader-borrow-message-fr .borrow-fr-handoff-action .borrow-fr-guide{margin:18px 0 0;font-size:16px;line-height:1.6}
+@media(max-width:1100px){.reader-borrow-message-fr .borrow-fr-handoff{grid-template-columns:minmax(0,1fr);gap:22px}.reader-borrow-message-fr .borrow-fr-handoff-action{max-width:400px}}
+@media(max-width:760px){.reader-borrow-message-fr .borrow-fr-handoff .iphone-handoff__visible-layout{grid-template-columns:minmax(0,1fr)}}
