@@ -33,7 +33,7 @@ export const splitPtReview=Object.freeze({
     "scripts/split-expense-locale.js": "c94de9e7ae1bb95a3930ff71040c89dee3eb09b64ec01885b784bef59b13c8df",
     "scripts/tool-transfer.js": "beb800bc5d4b8d52f261c3a1a77bbc0ebc41c039bb0db326ac310f19d86ca927",
     "scripts/portuguese-number-input.js": "7df1a36ab2d58321478d9569ace61f238bb75fa19cb26d40b890e8d9431a9d2d",
-    "scripts/split-expense-calculator.js": "1eeee75e851acb68ecd10afa866645878b779648249e75b5befbc015686162ca",
+    "scripts/split-expense-calculator.js": "b138f4864d8f01403060aad7407bea18348bf2efd2d42ac994974ff692472480",
     "scripts/anniversary-announcement.js": "88189613553312a2ef0b668864763793d62f3ee5f012b0e07dd7e707503a476b",
     "scripts/analytics.js": "6f6afd2dc2865fbc5bcd6e72f89cd6dc05744d01cd38ac8043456dd9d46062c0",
     "scripts/iphone-handoff.mjs": "538b75c3c0153fe486ddf8f3e9dcb9390642677c4d09058f11404e126a207399",

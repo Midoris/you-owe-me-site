@@ -860,7 +860,7 @@ export const siteLocales = [
         "/assets/js/main.js": "homeseo20261207-1",
       },
       "/tools/split-expense-calculator/": {
-        "/scripts/split-expense-calculator.js": "split20261212-1",
+        "/scripts/split-expense-calculator.js": "split-top10-20261226-1",
         "/styles/split-expense-calculator.css": "split20261212-1",
       },
       "/blog/how-to-ask-to-borrow-money-from-a-friend-without-making-it-awkward/": {

@@ -177,9 +177,10 @@
     <link rel="stylesheet" href="/styles/app-language-support.css" />
     <link rel="stylesheet" href="/styles/anniversary-signals.css?v=anniversary-signals-1" />
     <link rel="stylesheet" href="/styles/reader-split-calculator.css" />
+    <link rel="stylesheet" href="/styles/reader-split-top10.css?v=20261226-1" />
   </head>
 
-  <body class="reader-page reader-split-calculator tools-page calculator-page site-nav-page">
+  <body class="reader-page reader-split-calculator split-top10-page tools-page calculator-page site-nav-page">
     <div id="wrapper" class="fade-in">
       <header id="header">
         <a href="/" class="logo">You Owe Me</a>
@@ -207,17 +208,15 @@
 
           <section class="lt-toolsHero calculator-hero">
             <div class="lt-toolsHeroCopy">
-              <p class="lt-eyebrow">Free tool</p>
               <header class="major">
                 <h1><span class="rsc-heading-accent">Split Expense</span> Calculator</h1>
               </header>
               <p class="lt-heroBody">
-                Add what everyone paid. See each person’s share and who needs to pay whom.
+                Enter what each person paid to see who owes what.
               </p>
-              <p class="privacy-note">No account needed. Copy or share the result.</p>
+              <p class="privacy-note">Free to use. No account needed.</p>
               <div class="lt-ctaRow">
                 <a href="#calculator" class="lt-primaryCta">Start calculating</a>
-                <a href="/tools/" class="split-tools-backlink">Back to all tools</a>
               </div>
             </div>
             <div class="calculator-hero-visual rsc-example-scene" aria-hidden="true">
@@ -229,12 +228,12 @@
             </div>
           </section>
 
-          <section class="lt-toolsSection split-calculator" id="calculator" aria-labelledby="calculator-title">
+          <section class="lt-toolsSection split-calculator" id="calculator" aria-labelledby="calculator-title" data-split-result-copy="top10-20261226">
             <noscript><style>#calculator .calculator-card{display:none}</style><p>Turn on JavaScript to use the calculator. You can still read the worked examples below.</p></noscript>
             <div class="calculator-card">
               <div class="calculator-card-header">
-                <h2 id="calculator-title">Add the shared costs</h2>
-                <p>Add one row for each payment. Choose who paid and who shares that expense equally.</p>
+                <h2 id="calculator-title">People and expenses</h2>
+                <p>Add one row per payment. Select the people who split it equally.</p>
               </div>
 
               <div class="calculator-controls">
@@ -250,11 +249,11 @@
                   <button type="button" class="small-action" data-action="add-person">+ Add person</button>
                 </div>
               </div>
-              <p class="split-control-help" id="split-currency-help">Amounts use up to two decimal places. The symbol does not convert them.</p>
+              <p class="split-control-help" id="split-currency-help">Use up to two decimal places. The symbol doesn’t convert currencies.</p>
               <div class="validation-message people-limit-message" id="people-message" aria-live="polite"></div>
 
               <div class="calculator-actions">
-                <button type="button" class="secondary-action" data-action="use-example">Try the worked example</button>
+                <button type="button" class="secondary-action" data-action="use-example">Try an example</button>
                 <button type="button" class="secondary-action" data-action="clear-all">Clear all</button>
               </div>
 
@@ -268,7 +267,6 @@
                       <button type="button" class="small-action" data-action="add-expense">+ Add another expense</button>
                     </div>
                     <div class="expenses-list" data-expenses-list></div>
-                    <p class="expense-entry-help">Everyone selected shares that expense equally. If several people paid, enter a separate expense for each payment.</p>
                     <p class="split-control-help">Any leftover cents are added to shares in the order people are listed.</p>
                   </section>
 
@@ -277,13 +275,12 @@
 
                 <aside class="results-panel" aria-labelledby="results-title">
                   <div class="results-heading">
-                    <h3 id="results-title">Results</h3>
+                    <h3 id="results-title">Who owes whom</h3>
                   </div>
 
-                  <section class="result-block settlement-block">
-                    <h4>Who owes whom</h4>
+                  <div class="result-block settlement-block">
                     <div class="settlement-list" data-settlement></div>
-                  </section>
+                  </div>
 
 
 
@@ -302,16 +299,16 @@
                       <button type="button" class="split-result-action" data-action="share-summary" data-share-summary hidden>Share result</button>
                     </div>
                     <p class="copy-status" aria-live="polite" data-copy-status></p>
-                    <p class="split-result-copy-help">Includes totals, each person’s share, suggested payments, and a link to this calculator.</p>
+                    <p class="split-result-copy-help">Includes totals, shares, suggested payments and a calculator link.</p>
                     <section class="split-result-app-card" aria-labelledby="split-result-actions-title">
-                      <h4 id="split-result-actions-title" data-result-app-title>Getting paid back in parts?</h4>
-                      <p data-result-app-message>Enter what’s owed in You Owe Me. Record each payment to see what’s left. Only you need the app.</p>
+                      <h4 id="split-result-actions-title" data-result-app-title data-split-settled-title="For your next split">Track who’s paid</h4>
+                      <p data-result-app-message data-split-settled-message="Add expenses to You Owe Me as you go. You can check everyone’s balance without starting a new calculation.">Enter each balance in You Owe Me. Every payment you record updates what’s left. Only you need the app.</p>
                       <div class="split-result-app-card__actions">
                         <a
                           href="https://apps.apple.com/us/app/loan-tracker-you-owe-me/id1147058670?ppid=7f9074ac-4090-4e07-aebe-c5722e76eedc&amp;pt=117888502&amp;ct=website_cta&amp;mt=8"
                           class="lt-appStoreBtn"
                           id="split-result-primary-download"
-                          aria-label="Download You Owe Me on the App Store for ongoing shared expenses and repayments"
+                          aria-label="Download You Owe Me on the App Store to track shared expenses"
                           data-track-location="split_expense_result_app_store_cta"
                           data-source-cluster="shared-expenses"
                           data-iphone-handoff-replaceable
@@ -324,14 +321,13 @@
                           <div class="iphone-handoff__visible-copy">
                             <h5 id="split-result-iphone-handoff-title" class="sr-only">Get You Owe Me on iPhone</h5>
                             <p class="iphone-handoff__instruction" data-iphone-handoff-instruction>Scan with your iPhone</p>
-                            <a class="iphone-handoff__fallback" href="https://apps.apple.com/us/app/loan-tracker-you-owe-me/id1147058670?ppid=7f9074ac-4090-4e07-aebe-c5722e76eedc&amp;pt=117888502&amp;ct=website_cta&amp;mt=8">View app details on the App Store</a>
+                            <a class="iphone-handoff__fallback" href="https://apps.apple.com/us/app/loan-tracker-you-owe-me/id1147058670?ppid=7f9074ac-4090-4e07-aebe-c5722e76eedc&amp;pt=117888502&amp;ct=website_cta&amp;mt=8">View on the App Store</a>
                           </div>
                           <img class="iphone-handoff__qr" data-iphone-handoff-qr src="/images/shared/iphone-handoff/split.png" width="472" height="472" alt="QR code to open You Owe Me on the App Store." />
                         </div>
                         </section>
                         <a href="/solutions/shared-expense-tracker/" class="split-result-app-card__learn-more" data-track-location="split_expense_result_solution_cta">See how shared tracking works</a>
                       </div>
-                      <p class="lt-maintenanceProof"><span class="lt-maintenanceProof__since">Since 2016</span><span class="split-maintenance-separator" aria-hidden="true"> · </span><span class="lt-maintenanceProof__text">Actively maintained.</span></p>
                     </section>
                   <details data-tool-transfer hidden>
                     <summary>Continue this split in the App Clip</summary>
@@ -498,9 +494,9 @@
           </section>
 
           <section class="lt-finalCta">
-            <h2>The shares are clear. Repayments may take longer.</h2>
+            <h2>Still waiting for a payment?</h2>
             <p>
-              Record each repayment in You Owe Me on iPhone or iPad and check what is still owed. Keep reminders and the repayment history together.
+              Set a reminder in You Owe Me on iPhone or iPad. Check the remaining balance before you follow up.
             </p>
             <p class="lt-paragraphGap">See what people say about the app: <a href="/reviews/">Read App Store reviews</a>.</p>
             <div data-app-language-support-anchor hidden></div>
@@ -545,7 +541,7 @@
 
     <script src="../../scripts/sales.js?v=kohome20261106"></script>
     <script src="../../scripts/tool-transfer.js?v=plsplit20261106"></script>
-    <script src="../../scripts/split-expense-calculator.js?v=split20261212-1"></script>
+    <script src="../../scripts/split-expense-calculator.js?v=split-top10-20261226-1"></script>
     <script src="/scripts/anniversary-announcement.js?v=kohome20261106"></script>
     <script type="module" src="../../scripts/analytics.js?v=komoney20261106"></script>
     <script type="module" src="../../scripts/iphone-handoff.mjs?v=iphone-handoff-phase-d-20260914-1"></script>

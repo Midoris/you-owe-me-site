@@ -1,3 +1,4 @@
+import {restoreReviewedSplitTop10Source} from '../tests/helpers/reviewed-split-top10.mjs';
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import fs from 'node:fs';
@@ -68,7 +69,7 @@ test('localized presentation derives solely from frozen085 scope and current doc
   .replace("'.reader-split-de[data-reader-split-de]'","'.reader-split-localized[data-reader-split-localized]'")
   .replace('window.UomiSplitExpenseLocales?.de','window.UomiSplitExpenseLocales?.[document.documentElement.lang]');
  assert.equal(source,expected);
- for(const file of['scripts/split-expense-calculator.js','scripts/split-expense-locale.js','scripts/arabic-number-input.js','scripts/tool-transfer.js'])assert.equal(read(file),execFileSync('git',['show','9f9ffa29:'+file],{encoding:'utf8'}),file+' original bytes');
+ for(const file of['scripts/split-expense-calculator.js','scripts/split-expense-locale.js','scripts/arabic-number-input.js','scripts/tool-transfer.js'])assert.equal(restoreReviewedSplitTop10Source(read(file),file),execFileSync('git',['show','9f9ffa29:'+file],{encoding:'utf8'}),file+' original bytes after exact reviewed EN opt-in');
  assert.doesNotMatch(source,/writeText|dispatchEvent|textContent\s*=|innerHTML|localStorage|sessionStorage|setTimeout|setInterval/);
 });
 

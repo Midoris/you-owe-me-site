@@ -18,7 +18,7 @@ export const splitJaReview=Object.freeze({
     "scripts/reader.js": "a3b148db7a2d70eef1f89355ac600ece153fb0a2cc8066e50e1d80d964bb168b",
     "scripts/sales.js": "00965c91d934c981e1c5574d5c9b6f29156ae52103a132a52cd079c7a15ebc86",
     "scripts/split-expense-locale.js": "c94de9e7ae1bb95a3930ff71040c89dee3eb09b64ec01885b784bef59b13c8df",
-    "scripts/split-expense-calculator.js": "1eeee75e851acb68ecd10afa866645878b779648249e75b5befbc015686162ca",
+    "scripts/split-expense-calculator.js": "b138f4864d8f01403060aad7407bea18348bf2efd2d42ac994974ff692472480",
     "scripts/tool-transfer.js": "beb800bc5d4b8d52f261c3a1a77bbc0ebc41c039bb0db326ac310f19d86ca927",
     "scripts/reader-split-localized.js": "963740a00adb100713dbc8c2837c2d5e67dd9e938af69cb99b227bda8fe73a6f",
     "scripts/reader-split-ja.js": "8fb3520bb3aa08c055f96096b188832637be4bf69fd879e4e12e785606b2e11c",

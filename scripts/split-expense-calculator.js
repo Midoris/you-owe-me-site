@@ -24,6 +24,20 @@
   const defaultCurrency = isJapanese ? "円" : isPortuguese ? "R$" : isItalian ? "€" : isPolish ? "zł" : "$";
   const localizedNumberInput = isArabic ? window.UomiArabicNumberInput : isFrench ? window.UomiFrenchNumberInput : isPortuguese ? window.UomiPortugueseNumberInput : isItalian ? window.UomiItalianNumberInput : isPolish ? window.UomiPolishNumberInput : null;
   const localizedStrings = window.UomiSplitExpenseLocales?.[locale];
+  // This reviewed English page owns its two result messages; all other pages
+  // retain the existing controller copy and locale behavior.
+  const englishResultCopyRoot = locale === "en"
+    ? document.querySelector('#calculator[data-split-result-copy="top10-20261226"]') : null;
+  const englishResultCopyTitle = englishResultCopyRoot?.querySelector("[data-result-app-title]");
+  const englishResultCopyMessage = englishResultCopyRoot?.querySelector("[data-result-app-message]");
+  const englishResultCopy = englishResultCopyTitle?.textContent.trim()
+    && englishResultCopyMessage?.textContent.trim()
+    && englishResultCopyTitle.getAttribute("data-split-settled-title")?.trim()
+    && englishResultCopyMessage.getAttribute("data-split-settled-message")?.trim()
+    ? Object.freeze({
+      owed: Object.freeze({ title: englishResultCopyTitle.textContent.trim(), message: englishResultCopyMessage.textContent.trim() }),
+      settled: Object.freeze({ title: englishResultCopyTitle.getAttribute("data-split-settled-title"), message: englishResultCopyMessage.getAttribute("data-split-settled-message") }),
+    }) : null;
   const CANONICAL_CALCULATOR_URL = localizedStrings
     ? document.querySelector('link[rel="canonical"]').getAttribute("href")
     : "https://you-owe-me.com/tools/split-expense-calculator/";
@@ -617,7 +631,11 @@
     } else {
       els.exampleMarker.hidden = meaningfulEdit || !hasValidResult(result);
     }
-    if (result.transfers.length > 0) {
+    if (englishResultCopy) {
+      const copy = result.transfers.length > 0 ? englishResultCopy.owed : englishResultCopy.settled;
+      els.resultAppTitle.textContent = copy.title;
+      els.resultAppMessage.textContent = copy.message;
+    } else if (result.transfers.length > 0) {
       els.resultAppTitle.textContent = locale === "en" ? "Getting paid back in parts?" : translate(localizedStrings ? "Keep track until everyone has paid" : "Track repayments in You Owe Me");
       setTranslatedContent(els.resultAppMessage, locale === "en" ? "Enter what’s owed in You Owe Me. Record each payment to see what’s left. Only you need the app." : localizedStrings ? "Keep this balance in You Owe Me on iPhone. Record each full or partial repayment and see what each person still owes." : "Record each payment and see what each person still owes.");
     } else {

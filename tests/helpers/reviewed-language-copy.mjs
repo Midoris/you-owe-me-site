@@ -1,3 +1,4 @@
+import {restoreReviewedSplitTop10Source} from "./reviewed-split-top10.mjs";
 import fs from "node:fs";
 import {normalizeReviewedSplitContinuationSource} from "./reviewed-split-continuation.mjs";
 import {createHash} from "node:crypto";
@@ -352,6 +353,7 @@ export function normalizeReviewedScreenLayoutSource(source, file) {
 // Only the approved screenshot tags, image metadata and captions on these paths.
 // Some identical tags are reused in the feature summary and its detail view.
 export function normalizeReviewedScreensSource(source, file) {
+  source = restoreReviewedSplitTop10Source(source, file);
   source = normalizeReviewedScreenLayoutSource(source, file);
   const changes = screenshotAdmissions[file];
   if (!changes) return source;

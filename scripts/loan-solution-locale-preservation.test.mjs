@@ -1,3 +1,4 @@
+import {restoreReviewedSplitTop10Source,splitTop10Review} from '../tests/helpers/reviewed-split-top10.mjs';
 import {createHash} from 'node:crypto';
 import {normalizeReviewedSplitPtReaderSource,splitPtReview} from '../tests/helpers/reviewed-split-pt-reader.mjs';
 import {normalizeReviewedHomeSeoMenuSource} from '../tests/helpers/reviewed-language-copy.mjs';
@@ -32,5 +33,13 @@ test('final loan solution roundtrip retains query20 while all69 other reviewed r
  const reviewedPt=job.route.slice(1)+'index.html'===splitPtReview.file;
  const rendered=reviewedPt?reviewedPtRendererResult(source,job,siteLocales,false):renderLocaleHtml(source,job.english,job.language,siteLocales);
  const oldRendered=reviewedPt?reviewedPtRendererResult(source,job,prior.siteLocales,true):renderLocaleHtml(source,job.english,job.language,prior.siteLocales);
- assert.equal(normalizeReviewedHomeSeoMenuSource(rendered,job.route.slice(1)+'index.html'),normalizeReviewedHomeSeoMenuSource(oldRendered,job.route.slice(1)+'index.html'),job.route);count++;}assert.equal(jobs.size,70);assert.equal(count,69);
+ if(job.language==='en'&&job.route==='/tools/split-expense-calculator/'){
+  const file='tools/split-expense-calculator/index.html',tag='split-expense-calculator.js?v=split-top10-20261226-1';
+  assert.equal(source.split(tag).length,2,'one explicit current EN controller query');
+  assert.equal(restoreReviewedSplitTop10Source(source,file),execFileSync('git',['show',splitTop10Review.base+':'+file],{encoding:'utf8'}),'exact approved pilot source, unknown content is not admitted');
+  assert.equal(rendered,source,'current EN cache declaration remains idempotent');
+  assert.equal(prior.siteLocales.find(l=>l.code==='en').assetVersionsByRoute[job.route]['/scripts/split-expense-calculator.js'],'editorial20261130','immutable historical cache declaration');
+  assert.equal(oldRendered,source.replace(tag,'split-expense-calculator.js?v=editorial20261130'),'historical renderer differs only by the approved EN query');
+ }else assert.equal(normalizeReviewedHomeSeoMenuSource(rendered,job.route.slice(1)+'index.html'),normalizeReviewedHomeSeoMenuSource(oldRendered,job.route.slice(1)+'index.html'),job.route);
+ count++;}assert.equal(jobs.size,70);assert.equal(count,69);
 });

@@ -1,3 +1,4 @@
+import {restoreReviewedSplitTop10Source} from '../tests/helpers/reviewed-split-top10.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
@@ -46,7 +47,7 @@ test('113 exact current and legacy renderer inverses accept only this route, sig
 });
 test('113 independent active DOM and every loaded asset preserve the reviewed source and presentation',()=>{
  assertReviewedSplitPtReader(active,original,bytes);
- assert.equal(read(jsFile),old(jsFile),'original controller bytes');
+ assert.equal(restoreReviewedSplitTop10Source(read(jsFile),jsFile),old(jsFile),'original controller bytes after the exact EN-only opt-in; locale no-op is checked separately');
  for(const asset of [splitPtReview.cssFile,splitPtReview.uiFile,...Object.keys(splitPtReview.assets)])assert.throws(()=>assertReviewedSplitPtReader(active,original,p=>p===asset?Buffer.concat([bytes(p),Buffer.from('mutation')]):bytes(p)),undefined,asset);
 });
 test('113 active semantic guards reject each original link and tracking attribute, all messages and table data without the HTML hash',()=>{

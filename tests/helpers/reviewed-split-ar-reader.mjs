@@ -9,7 +9,7 @@ export const splitArReview=Object.freeze({
   "cssFile": "styles/reader-split-ar.css",
   "css": "ce662a8bcc588c8121937ed693ff6c1e467141a3e5ddf225ebf385c047817000",
   "assets": {
-    "scripts/split-expense-calculator.js": "1eeee75e851acb68ecd10afa866645878b779648249e75b5befbc015686162ca",
+    "scripts/split-expense-calculator.js": "b138f4864d8f01403060aad7407bea18348bf2efd2d42ac994974ff692472480",
     "scripts/split-expense-locale.js": "c94de9e7ae1bb95a3930ff71040c89dee3eb09b64ec01885b784bef59b13c8df",
     "scripts/arabic-number-input.js": "4aef68889cc5be33aac105c2fe1d5d5867eb137751d316bc49353537582f414c",
     "scripts/tool-transfer.js": "beb800bc5d4b8d52f261c3a1a77bbc0ebc41c039bb0db326ac310f19d86ca927",

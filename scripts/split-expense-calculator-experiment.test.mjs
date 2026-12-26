@@ -230,7 +230,7 @@ test("the initial result actions preserve the attributed App Store CTA", () => {
   assert.match(styles, /\.split-result-action\[hidden\]\s*\{\s*display: none !important;/);
   assert.ok(page.includes(RESULT_APP_STORE_URL));
   assert.match(page, /data-source-cluster="shared-expenses"/);
-  assert.match(page, /aria-label="Download You Owe Me on the App Store for ongoing shared expenses and repayments"/);
+  assert.match(page, /aria-label="Download You Owe Me on the App Store to track shared expenses"/);
   assert.match(page, /<img[^>]+alt="Download You Owe Me on the App Store"/);
 });
 
@@ -245,8 +245,8 @@ test("results put settlement first and keep the breakdown before optional app co
     "Share result",
     "See calculation details",
     "See how shared tracking works",
-    "Since 2016",
-    "Actively maintained.",
+    "Track who’s paid",
+    "For your next split",
   ]) {
     assert.ok(page.includes(requiredCopy), `missing required copy: ${requiredCopy}`);
   }

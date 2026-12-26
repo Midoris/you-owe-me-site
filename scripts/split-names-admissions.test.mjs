@@ -1,3 +1,4 @@
+import {restoreReviewedSplitTop10Source} from '../tests/helpers/reviewed-split-top10.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync,readdirSync} from 'node:fs';
@@ -38,6 +39,7 @@ const readerCssFile='styles/reader-split-calculator.css';
 const actualReaderCss=readFileSync(new URL('../'+readerCssFile,import.meta.url),'utf8');
 const reviewedReaderCssSha='1e2611035c3fab56e113f153d61948cac92fbefc1e256351ad6a3a9e710e11fd';
 function reverseReaderSplit(raw) {
+ raw=restoreReviewedSplitTop10Source(raw,readerFile);
  let restored=raw;
  for(const[now,was]of reviewedReaderPairs){assert.equal(restored.split(now).length,2,'exact unique reviewed fragment');restored=restored.replace(now,()=>was);}
  assert.equal(restored,readerOriginal,'whole source after exact inverse');return restored;
@@ -49,6 +51,8 @@ const scriptFile=src=>new URL(src,'https://you-owe-me.com/tools/split-expense-ca
 const originalBusinessBytes=Object.fromEntries(originalBusinessScripts.map(x=>{const f=scriptFile(x.src);return[f,execFileSync('git',['show',readerBase+':'+f])]}));
 const actualBusinessBytes=Object.fromEntries(Object.keys(originalBusinessBytes).map(f=>[f,readFileSync(new URL('../'+f,import.meta.url))]));
 function assertReaderSplit(raw,css,scripts=actualBusinessBytes) {
+ raw=restoreReviewedSplitTop10Source(raw,readerFile);
+ scripts=Object.fromEntries(Object.entries(scripts).map(([file,value])=>[file,restoreReviewedSplitTop10Source(value,file)]));
  reverseReaderSplit(raw);
  const actual=parseStaticPage(raw),original=parseStaticPage(readerOriginal),attributes=n=>Object.fromEntries([...n.attributes]);
  assert.ok(actual.querySelector('body').className.split(/\s+/).includes('reader-split-calculator'));
@@ -111,7 +115,10 @@ test('actual reader split is the exact reviewed shell transformation with origin
  assertReaderSplit(actualReaderPage,actualReaderCss);
 });
 test('actual reader split rejects unreviewed fragments, duplicates, original-copy/action/metadata/controller and active CSS mutations',()=>{
- for(const[now]of reviewedReaderPairs){const i=Math.floor(now.length/2),changed=actualReaderPage.replace(now,()=>now.slice(0,i)+'UNREVIEWED'+now.slice(i));assert.notEqual(changed,actualReaderPage);assert.throws(()=>assertReaderSplit(changed,actualReaderCss));assert.throws(()=>assertReaderSplit(actualReaderPage+now,actualReaderCss));}
+ // Historical reader fragments are tested on their exact pre-pilot source;
+ // current pilot fragments have separate raw mutation coverage in split-top10-runtime.
+ const historicalPage=restoreReviewedSplitTop10Source(actualReaderPage,readerFile);
+ for(const[now]of reviewedReaderPairs){const i=Math.floor(now.length/2),changed=historicalPage.replace(now,()=>now.slice(0,i)+'UNREVIEWED'+now.slice(i));assert.notEqual(changed,historicalPage);assert.throws(()=>assertReaderSplit(changed,actualReaderCss));assert.throws(()=>assertReaderSplit(historicalPage+now,actualReaderCss));}
  for(const[from,to]of [['Start calculating','Changed action'],['data-action="copy-summary"','data-action="changed-summary"'],['December 12, 2026','December 13, 2026'],['Sam pays Alex $25','Sam pays Alex $26'],['data-iphone-handoff-mode="visible"','data-iphone-handoff-mode="changed"'],['href="/styles/reader-split-calculator.css"','href="/styles/changed.css"']]){const changed=actualReaderPage.replace(from,to);assert.notEqual(changed,actualReaderPage);assert.throws(()=>assertReaderSplit(changed,actualReaderCss));}
  assert.throws(()=>assertReaderSplit(actualReaderPage,actualReaderCss+'\n/* unreviewed */'));
  const f='scripts/split-expense-calculator.js';assert.throws(()=>assertReaderSplit(actualReaderPage,actualReaderCss,{...actualBusinessBytes,[f]:Buffer.concat([actualBusinessBytes[f],Buffer.from('\n/* unreviewed */')])}));

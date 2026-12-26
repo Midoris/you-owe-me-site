@@ -16,7 +16,8 @@ const attrs = node => Object.fromEntries([...node.attributes]);
 const normalize = value => value.replace(/&(?:ldquo|rdquo);/g, '"').replace(/&(?:lsquo|rsquo);/g, "'").replace(/&(?:mdash|ndash);/g, '-').replace(/&nbsp;/g, ' ').replace(/[“”]/g, '"').replace(/[‘’]/g, "'").replace(/[—–]/g, '-').replace(/\s+/g, ' ').trim();
 
 test('the established search identity, canonical and all published language alternates remain intact', () => {
-  for (const selector of ['title', 'h1', '.lt-heroBody']) assert.equal(after.querySelector(selector).textContent, before.querySelector(selector).textContent, selector);
+  for (const selector of ['title', 'h1']) assert.equal(after.querySelector(selector).textContent, before.querySelector(selector).textContent, selector);
+  assert.equal(after.querySelector('.lt-heroBody').textContent.trim(), 'Enter what each person paid to see who owes what.', 'approved EN-only hero copy');
   for (const selector of ['meta[name="description"]', 'meta[property="og:title"]', 'meta[property="og:description"]', 'meta[property="og:url"]', 'meta[name="twitter:title"]', 'meta[name="twitter:description"]', 'meta[name="apple-itunes-app"]', 'link[rel="canonical"]']) assert.deepEqual(attrs(after.querySelector(selector)), attrs(before.querySelector(selector)), selector);
   assert.deepEqual(after.querySelectorAll('link[rel="alternate"]').map(attrs), before.querySelectorAll('link[rel="alternate"]').map(attrs));
 });
