@@ -1,0 +1,45 @@
+{
+  "rank": 100,
+  "base": "59227b8732c101e8137402d7c1cd17dbb9bf1e39",
+  "route": "/es/blog/como-llevar-el-control-de-quien-te-debe-dinero/",
+  "visible": false,
+  "substantive": false,
+  "date_review_required": false,
+  "files": {
+    "es/blog/como-llevar-el-control-de-quien-te-debe-dinero/index.html": {
+      "before": "1d64facf3c2cfac424ba72bc569f6962682ccc8247d3d6afcab065ac7ea14bd1",
+      "after": "e453a11f919448206e2007cb580f4af51bd131ea1333a85fdeb1a1403cb06ad2",
+      "fragments": [
+        [
+          "    <meta\n      name=\"description\"\n      content=\"Copia la plantilla en Notas y lleva un registro por persona y moneda. Anota cada pago parcial para saber quién te debe dinero y cuánto falta por cobrar.\"\n    />\n    <meta property=\"og:title\" content=\"Cómo llevar el control de quién te debe dinero\" />\n    <meta\n      property=\"og:description\"\n      content=\"Copia la plantilla en Notas y lleva un registro por persona y moneda. Anota cada pago parcial para saber quién te debe dinero y cuánto falta por cobrar.\"\n    />\n    <meta property=\"og:site_name\" content=\"You Owe Me\" />\n",
+          "    <meta\n      name=\"description\"\n      content=\"Copia una plantilla sencilla para registrar lo que te deben, comprueba quién ha pagado y cuánto queda, y lleva el control de los pagos parciales. Incluye un ejemplo y ayuda para elegir entre una nota y una app.\"\n    />\n    <meta property=\"og:title\" content=\"Cómo llevar el control de quién te debe dinero\" />\n    <meta\n      property=\"og:description\"\n      content=\"Una forma sencilla de registrar el dinero adeudado, las devoluciones, los pagos parciales y el saldo pendiente antes de que la confusión dé paso a un recordatorio incómodo.\"\n    />\n    <meta property=\"og:site_name\" content=\"You Owe Me\" />\n"
+        ],
+        [
+          "    <meta\n      name=\"twitter:description\"\n      content=\"Copia la plantilla en Notas y lleva un registro por persona y moneda. Anota cada pago parcial para saber quién te debe dinero y cuánto falta por cobrar.\"\n    />\n    <meta name=\"twitter:image\" content=\"https://you-owe-me.com/images/shared/brand/icon_3_0.png\" />\n",
+          "    <meta\n      name=\"twitter:description\"\n      content=\"Una forma sencilla de registrar el dinero adeudado, las devoluciones, los pagos parciales y el saldo pendiente antes de que la confusión dé paso a un recordatorio incómodo.\"\n    />\n    <meta name=\"twitter:image\" content=\"https://you-owe-me.com/images/shared/brand/icon_3_0.png\" />\n"
+        ],
+        [
+          "      \"@type\": \"Article\",\n      \"headline\": \"Cómo llevar el control de quién te debe dinero\",\n      \"description\": \"Copia la plantilla en Notas y lleva un registro por persona y moneda. Anota cada pago parcial para saber quién te debe dinero y cuánto falta por cobrar.\",\n      \"url\": \"https://you-owe-me.com/es/blog/como-llevar-el-control-de-quien-te-debe-dinero/\",\n      \"inLanguage\": \"es\",\n",
+          "      \"@type\": \"Article\",\n      \"headline\": \"Cómo llevar el control de quién te debe dinero\",\n      \"description\": \"Copia una plantilla sencilla para registrar lo que te deben, comprueba quién ha pagado y cuánto queda, y lleva el control de los pagos parciales. Incluye un ejemplo y ayuda para elegir entre una nota y una app.\",\n      \"url\": \"https://you-owe-me.com/es/blog/como-llevar-el-control-de-quien-te-debe-dinero/\",\n      \"inLanguage\": \"es\",\n"
+        ]
+      ],
+      "expected_title": "Quién te debe dinero: registro sencillo y plantilla",
+      "expected_meta": {
+        "og:title": "Cómo llevar el control de quién te debe dinero",
+        "twitter:title": "Cómo llevar el control de quién te debe dinero",
+        "description": "Copia la plantilla en Notas y lleva un registro por persona y moneda. Anota cada pago parcial para saber quién te debe dinero y cuánto falta por cobrar.",
+        "og:description": "Copia la plantilla en Notas y lleva un registro por persona y moneda. Anota cada pago parcial para saber quién te debe dinero y cuánto falta por cobrar.",
+        "twitter:description": "Copia la plantilla en Notas y lleva un registro por persona y moneda. Anota cada pago parcial para saber quién te debe dinero y cuánto falta por cobrar."
+      },
+      "jsonld_checks": [
+        {
+          "type": "Article",
+          "property": "description",
+          "value": "Copia la plantilla en Notas y lleva un registro por persona y moneda. Anota cada pago parcial para saber quién te debe dinero y cuánto falta por cobrar."
+        }
+      ],
+      "jsonld_software_removed": [],
+      "expected_h1": null
+    }
+  }
+}

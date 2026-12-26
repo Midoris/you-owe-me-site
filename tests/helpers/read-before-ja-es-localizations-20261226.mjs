@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import {normalizeReviewedSevenLocaleSource,sevenLocaleReview} from './reviewed-ja-es-localizations-20261226.mjs';
 import {restoreReviewedSeoQueueSource} from './reviewed-seo-queue-20261226.mjs';
 import {restoreReviewedContinuationSource} from './reviewed-seo-continuation-20261226.mjs';
-const continuationLegacyPaths=new Set(["es/herramientas/calculadora-de-gastos-compartidos/index.html", "es/blog/como-pedir-que-te-devuelvan-dinero/index.html"]);
+const continuationLegacyPaths=new Set(["es/herramientas/calculadora-de-gastos-compartidos/index.html", "es/blog/como-pedir-que-te-devuelvan-dinero/index.html", "es/blog/como-llevar-el-control-de-quien-te-debe-dinero/index.html"]);
 
 const root=path.resolve(fileURLToPath(new URL('../../',import.meta.url)));
 function sourcePath(file){
