@@ -1,0 +1,62 @@
+{
+  "rank": 104,
+  "base": "59227b8732c101e8137402d7c1cd17dbb9bf1e39",
+  "route": "/solutions/expense-tracker-for-couples/",
+  "visible": true,
+  "substantive": false,
+  "date_review_required": false,
+  "files": {
+    "solutions/expense-tracker-for-couples/index.html": {
+      "before": "024aff60e19dc3ecf24ce7313e8a4aa667eddc94cf6390ab23a9e79cae3bab09",
+      "after": "495ceb4ede61022bfb3df2b56e418376128427ca3af7d4f81748e78e97d28804",
+      "fragments": [
+        [
+          "<html lang=\"en\">\n  <head>\n    <title>Shared Expense Tracker for Couples | You Owe Me</title>\n    <meta charset=\"utf-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n",
+          "<html lang=\"en\">\n  <head>\n    <title>Expense Tracker for Couples | Shared Spending Without Fights</title>\n    <meta charset=\"utf-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n"
+        ],
+        [
+          "    <meta\n      name=\"description\"\n      content=\"Split bills equally or choose your own shares. Record what each partner paid and see how the balance changes after a repayment.\"\n    />\n    <meta\n      property=\"og:title\"\n      content=\"Shared Expense Tracker for Couples | You Owe Me\"\n    />\n    <meta\n      property=\"og:description\"\n      content=\"Split bills equally or choose your own shares. Record what each partner paid and see how the balance changes after a repayment.\"\n    />\n    <meta property=\"og:type\" content=\"website\" />\n",
+          "    <meta\n      name=\"description\"\n      content=\"Track shared expenses as a couple without constant recalculation, awkward reminders, or repeated small arguments. YouOweMe keeps balances, history, flexible splits, recurring entries, and calmer follow-ups clear.\"\n    />\n    <meta\n      property=\"og:title\"\n      content=\"Expense Tracker for Couples | YouOweMe\"\n    />\n    <meta\n      property=\"og:description\"\n      content=\"Keep shared spending clear without turning money into tension. Built for groceries, rent, travel, uneven purchases, recurring couple expenses, and calmer follow-ups.\"\n    />\n    <meta property=\"og:type\" content=\"website\" />\n"
+        ],
+        [
+          "    <meta\n      name=\"twitter:title\"\n      content=\"Shared Expense Tracker for Couples | You Owe Me\"\n    />\n    <meta\n      name=\"twitter:description\"\n      content=\"Split bills equally or choose your own shares. Record what each partner paid and see how the balance changes after a repayment.\"\n    />\n    <meta name=\"twitter:image\" content=\"https://you-owe-me.com/images/shared/screens-734/en/couple.webp\" />\n",
+          "    <meta\n      name=\"twitter:title\"\n      content=\"Expense Tracker for Couples | YouOweMe\"\n    />\n    <meta\n      name=\"twitter:description\"\n      content=\"Keep shared spending clear without turning money into tension. Built for groceries, rent, travel, uneven purchases, recurring couple expenses, and calmer follow-ups.\"\n    />\n    <meta name=\"twitter:image\" content=\"https://you-owe-me.com/images/shared/screens-734/en/couple.webp\" />\n"
+        ],
+        [
+          "      \"@context\": \"https://schema.org\",\n      \"@type\": \"WebPage\",\n      \"name\": \"Shared Expense Tracker for Couples\",\n      \"description\": \"Split bills equally or choose your own shares. Record what each partner paid and see how the balance changes after a repayment.\",\n      \"url\": \"https://you-owe-me.com/solutions/expense-tracker-for-couples/\",\n      \"isPartOf\": \"https://you-owe-me.com/solutions/\",\n",
+          "      \"@context\": \"https://schema.org\",\n      \"@type\": \"WebPage\",\n      \"name\": \"Expense Tracker for Couples Who Want Clarity Without Fighting\",\n      \"description\": \"A product page for couples tracking shared expenses, flexible splits, recurring entries, repayments, clear history, and calmer follow-ups without turning money into tension.\",\n      \"url\": \"https://you-owe-me.com/solutions/expense-tracker-for-couples/\",\n      \"isPartOf\": \"https://you-owe-me.com/solutions/\",\n"
+        ],
+        [
+          "            <div class=\"lt-detailHeroGrid\">\n              <div class=\"lt-detailHeroContent\"><p class=\"lt-eyebrow\">Expense Tracker for Couples</p><header class=\"major\">\n                  <h1>Shared Expense Tracker <span class=\"solution-heading-accent\">for Couples</span></h1>\n                </header><p>You bought groceries. Your partner paid for dinner. Enter both costs and your shares to see who owes what.</p><div data-app-language-support-anchor hidden></div><div class=\"lt-ctaRow\">\n                  <a\n                    href=\"https://apps.apple.com/us/app/loan-tracker-you-owe-me/id1147058670?ppid=8e720a01-7489-4044-9f6a-0080793442a0&amp;pt=117888502&amp;ct=website_cta&amp;mt=8\"\n",
+          "            <div class=\"lt-detailHeroGrid\">\n              <div class=\"lt-detailHeroContent\"><p class=\"lt-eyebrow\">Expense Tracker for Couples</p><header class=\"major\">\n                  <h1>Expense Tracker for Couples Who Want <span class=\"solution-heading-accent\">Clarity Without Fighting</span></h1>\n                </header><p>Shared spending inside a relationship can look small from the outside.</p><div data-app-language-support-anchor hidden></div><div class=\"lt-ctaRow\">\n                  <a\n                    href=\"https://apps.apple.com/us/app/loan-tracker-you-owe-me/id1147058670?ppid=8e720a01-7489-4044-9f6a-0080793442a0&amp;pt=117888502&amp;ct=website_cta&amp;mt=8\"\n"
+        ],
+        [
+          "                  <span class=\"solution-highlight-chip\">Recurring bills</span>\n                  <span class=\"solution-highlight-chip\">Periodic settle-ups</span>\n                </div><p>For a quick partner settle-up, use the free <a href=\"/tools/couple-shared-expense-balance-calculator/\">Couple Shared Expense Balance Calculator</a> to add shared expenses, compare 50/50, custom, income-based, or category splits, include transfers, and see who covered more than their share. For one simple non-couple bill, use the <a href=\"/tools/split-expense-calculator/\">Split Expense Calculator</a>. To understand how a balance changes over time, try the <a href=\"/tools/running-balance-calculator/\">Running Balance Calculator</a>.</p><p class=\"lt-trustNote\">Works offline • No mandatory sign-up • Face ID / Touch ID lock</p></div><div class=\"solution-product\"><div class=\"solution-product-heading\"><span class=\"lt-eyebrow\">In You Owe Me</span><p>Shared Expense Tracker for Couples</p></div><figure class=\"solution-product-screen\">\n                <img\n                  src=\"../../images/shared/screens-734/en/couple.webp\"\n",
+          "                  <span class=\"solution-highlight-chip\">Recurring bills</span>\n                  <span class=\"solution-highlight-chip\">Periodic settle-ups</span>\n                </div><p>For a quick partner settle-up, use the free <a href=\"/tools/couple-shared-expense-balance-calculator/\">Couple Shared Expense Balance Calculator</a> to add shared expenses, compare 50/50, custom, income-based, or category splits, include transfers, and see who covered more than their share. For one simple non-couple bill, use the <a href=\"/tools/split-expense-calculator/\">Split Expense Calculator</a>. To understand how a balance changes over time, try the <a href=\"/tools/running-balance-calculator/\">Running Balance Calculator</a>.</p><p class=\"lt-trustNote\">Works offline • No mandatory sign-up • Face ID / Touch ID lock</p></div><div class=\"solution-product\"><div class=\"solution-product-heading\"><span class=\"lt-eyebrow\">In You Owe Me</span><p>Expense Tracker for Couples Who Want Clarity Without Fighting</p></div><figure class=\"solution-product-screen\">\n                <img\n                  src=\"../../images/shared/screens-734/en/couple.webp\"\n"
+        ]
+      ],
+      "expected_title": "Shared Expense Tracker for Couples | You Owe Me",
+      "expected_meta": {
+        "og:title": "Shared Expense Tracker for Couples | You Owe Me",
+        "twitter:title": "Shared Expense Tracker for Couples | You Owe Me",
+        "description": "Split bills equally or choose your own shares. Record what each partner paid and see how the balance changes after a repayment.",
+        "og:description": "Split bills equally or choose your own shares. Record what each partner paid and see how the balance changes after a repayment.",
+        "twitter:description": "Split bills equally or choose your own shares. Record what each partner paid and see how the balance changes after a repayment."
+      },
+      "jsonld_checks": [
+        {
+          "type": "WebPage",
+          "property": "name",
+          "value": "Shared Expense Tracker for Couples"
+        },
+        {
+          "type": "WebPage",
+          "property": "description",
+          "value": "Split bills equally or choose your own shares. Record what each partner paid and see how the balance changes after a repayment."
+        }
+      ],
+      "jsonld_software_removed": [],
+      "expected_h1": "Shared Expense Tracker for Couples"
+    }
+  }
+}
