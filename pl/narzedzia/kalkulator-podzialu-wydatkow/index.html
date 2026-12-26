@@ -3,7 +3,7 @@
   <head>
     <title>Kalkulator podziału wydatków między znajomych</title>
     <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="apple-itunes-app" content="app-id=1147058670, affiliate-data=pt=117888502&amp;ct=website_smart_banner">
     <meta name="robots" content="index, follow">
 
@@ -207,60 +207,64 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="/assets/css/fontawesome-all.min.css">
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Merriweather:300,700,300italic,700italic%7CSource+Sans+Pro:900&amp;display=swap">
-    <link rel="stylesheet" href="/assets/css/main.css">
-    <noscript><link rel="stylesheet" href="/assets/css/noscript.css"></noscript>
-    <link rel="stylesheet" href="/styles/site-nav.css?v=ar20261020">
-    <link rel="stylesheet" href="/styles/tools.css">
     <link rel="stylesheet" href="/styles/split-expense-calculator.css?v=organic-entry-20261011">
     <link rel="stylesheet" href="/styles/iphone-handoff.css?v=iphone-handoff-phase-d-20260914-1">
-    <link rel="stylesheet" href="/styles/best-next-step.css">
     <link rel="stylesheet" href="/styles/app-language-support.css">
-    <link rel="stylesheet" href="/styles/site-locale.css?v=review20261020">
     <link rel="stylesheet" href="/styles/split-expense-pl.css?v=plsplit20261106">
     <link rel="stylesheet" href="/styles/anniversary-signals.css?v=anniversary-signals-1">
+    <link rel="preload" href="/assets/home/manrope.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/assets/home/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/styles/reader.css">
+    <link rel="stylesheet" href="/styles/reader-locales.css">
+    <link rel="stylesheet" href="/styles/reader-locale-start.css">
+    <link rel="stylesheet" href="/styles/reader-split-calculator.css">
+    <link rel="stylesheet" href="/styles/reader-split-pl.css">
+    <link rel="preload" href="/scripts/reader-locale-guides.js" as="script">
   </head>
 
-  <body class="is-preload tools-page calculator-page site-nav-page">
+  <body class="reader-page reader-split-calculator locale-page reader-split-pl is-preload tools-page calculator-page site-nav-page">
     <div id="wrapper" class="fade-in">
       <header id="header">
         <a href="/pl/" class="logo">You Owe Me</a>
       </header>
 
-      <nav id="nav" aria-label="Nawigacja główna">
-        <ul class="links">
-          <li><a href="/pl/">You Owe Me</a></li><li><a href="/solutions/">Zastosowania (po angielsku)</a></li><li><a href="/features/">Funkcje (po angielsku)</a></li><li><a href="/reviews/">Opinie (po angielsku)</a></li><li class="active"><a href="/tools/">Narzędzia (po angielsku)</a></li><li><a href="/compare/">Porównania (po angielsku)</a></li><li><a href="/blog/">Poradniki (po angielsku)</a></li>
+      <div class="read-progress" aria-hidden="true"></div>
+      <nav id="nav" aria-label="Nawigacja główna"><div class="identity"><a href="/pl/"><img src="/images/shared/brand/icon_3_0.png" alt="" width="36" height="36">You Owe Me</a></div>
+        <ul class="links" id="navigation">
+          <li><a href="/solutions/">Zastosowania (po angielsku)</a></li><li><a href="/features/">Funkcje (po angielsku)</a></li><li><a href="/reviews/">Opinie (po angielsku)</a></li><li class="active"><a href="/tools/">Narzędzia (po angielsku)</a></li><li><a href="/compare/">Porównania (po angielsku)</a></li><li><a href="/blog/">Poradniki (po angielsku)</a></li>
         </ul>
+        <div class="navend"><button class="menu" type="button" aria-expanded="false" aria-controls="navigation" aria-label="Otwórz menu" aria-labelledby="toggle-label"><span class="sr-only" id="toggle-label"><span class="menu">Otwórz menu</span><span class="close">Zamknij</span></span><svg class="sym menu" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg><svg class="sym close" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M5 19 19 5"/></svg></button></div>
       </nav>
 
-      <div id="main">
-        <article class="post featured">
+      <main id="main">
+        <article class="post featured reader-split-localized" data-reader-split-localized>
           <!-- polish-section:start -->
           <nav class="site-locale-section" aria-label="Strony po polsku"><a href="/pl/">Pożyczone pieniądze, wspólne wydatki i spłaty</a>
               <a href="/pl/zastosowania/aplikacja-kto-ile-jest-winien/">Aplikacja do zapisywania rozliczeń</a>
               <a href="/pl/narzedzia/kalkulator-podzialu-wydatkow/" aria-current="page">Kalkulator podziału wydatków</a>
               <a href="/pl/blog/jak-poprosic-o-zwrot-pieniedzy/">Wiadomości z prośbą o zwrot pieniędzy</a></nav>
           <!-- polish-section:end -->
+          <script src="/scripts/reader-locale-guides.js"></script>
           <nav class="lt-breadcrumb" aria-label="Ścieżka nawigacji"><a href="/pl/">Strona główna</a><span aria-hidden="true">/</span><a href="/tools/"><span class="pl-link-label">Narzędzia <span class="site-locale-fallback">(po angielsku)</span></span></a><span aria-hidden="true">/</span><span>Podział wydatków</span></nav>
 
           <section class="lt-toolsHero calculator-hero">
             <div class="lt-toolsHeroCopy">
               <p class="lt-eyebrow">Bezpłatne narzędzie</p>
               <header class="major">
-                <h1>Kalkulator podziału wydatków między znajomych</h1>
+                <h1>Kalkulator <em>podziału wydatków</em> <span class="pl-heading-pair">między znajomych</span></h1>
               </header>
               <p class="lt-heroBody">Wpisz, ile zapłaciła każda osoba. Kalkulator pokaże udział każdej osoby w kosztach i kwoty do przekazania, aby się rozliczyć.</p>
-              <p class="privacy-note">Obliczenia pozostają w tej przeglądarce. Dane są wysyłane do You Owe Me tylko wtedy, gdy wybierzesz dalsze prowadzenie rozliczenia na iPhonie.</p>
               <div class="lt-ctaRow">
                 <a href="#calculator" class="lt-primaryCta">Oblicz podział</a>
+                <button type="button" class="secondary-action" data-action="use-example">Wczytaj przykład</button>
                 <a href="/tools/" class="split-tools-backlink"><span class="pl-link-label">Zobacz wszystkie narzędzia <span class="site-locale-fallback">(po angielsku)</span></span></a>
               </div>
+              <p class="privacy-note">Obliczenia pozostają w tej przeglądarce. Dane są wysyłane do You Owe Me tylko wtedy, gdy wybierzesz dalsze prowadzenie rozliczenia na iPhonie.</p>
             </div>
-            <div class="calculator-hero-visual" aria-hidden="true">
-              <span></span>
-              <span></span>
-              <span></span>
+            <div class="pl-split-example" aria-hidden="true">
+              <p>Przykład</p>
+              <div class="pl-split-paid"><span>znajomy<b>120 zł</b></span><span>Ty<b>40 zł</b></span></div>
+              <div class="pl-split-share"><span>po</span><b>80 zł</b><span>na osobę</span></div>
             </div>
           </section>
 
@@ -270,6 +274,10 @@
               <div class="calculator-card-header">
                 <h2 id="calculator-title">Dodaj osoby i wydatki</h2>
                 <p>Dodaj osobny wiersz dla każdej zapłaconej kwoty. Wybierz osobę, która zapłaciła, oraz osoby uczestniczące w tym wydatku.</p>
+              </div>
+
+              <div class="calculator-actions">
+                <button type="button" class="secondary-action" data-action="clear-all">Wyczyść wszystko</button>
               </div>
 
               <div class="calculator-controls">
@@ -287,10 +295,6 @@
               </div>
               <div class="validation-message people-limit-message" id="people-message" aria-live="polite"></div>
 
-              <div class="calculator-actions">
-                <button type="button" class="secondary-action" data-action="use-example">Wczytaj przykład</button>
-                <button type="button" class="secondary-action" data-action="clear-all">Wyczyść wszystko</button>
-              </div>
 
               <div class="calculator-grid">
                 <div class="calculator-editor">
@@ -311,10 +315,10 @@
 
                 <aside class="results-panel" aria-labelledby="results-title">
                   <div class="results-heading">
-                    <h3 id="results-title">Wynik</h3>
+                    <h3 id="results-title" tabindex="-1">Wynik</h3>
                   </div>
 
-                  <section class="result-block settlement-block">
+                  <section class="result-block settlement-block motion-paused" data-motion>
                     <h4>Kto komu ma oddać pieniądze</h4>
                     <div class="settlement-list" data-settlement></div>
                   </section>
@@ -402,6 +406,11 @@
           <section class="lt-toolsSection content-section" id="two-payer-example">
             <h2>Gdy dwie osoby zapłaciły różne kwoty</h2>
             <p>Dzielicie koszty po połowie: znajomy zapłacił <span class="pl-money-token">120 zł</span> za jedzenie, a Ty <span class="pl-money-token">40 zł</span> za napoje. Razem to <span class="pl-money-token">160 zł</span>, czyli po <span class="pl-money-token">80 zł</span> na osobę. Twoje <span class="pl-money-token">40 zł</span> jest już uwzględnione, więc musisz oddać znajomemu jeszcze <span class="pl-money-token">40 zł</span>.</p>
+            <div class="pl-split-scene motion-paused" data-motion aria-hidden="true">
+              <div class="pl-split-measure"><div><span>znajomy</span><b>120 zł</b></div><i style="--share:1"></i></div>
+              <div class="pl-split-measure"><div><span>Ty</span><b>40 zł</b></div><i style="--share:.3333333333"></i></div>
+              <div class="pl-split-equal"><span>po</span><b>80 zł</b><span>na osobę</span></div>
+            </div>
             <p>Dodaj jedzenie i napoje w osobnych wierszach, wskazując, kto za nie zapłacił. Przy obu wydatkach zaznacz obie osoby.</p>
           </section>
 
@@ -460,29 +469,29 @@
             <h2>Przykład: zakupy, kolacja i taksówka</h2>
             <p>Anna, Jakub i Julia dzielą wspólne wydatki. Poniższe kwoty są przykładowe i podane w złotych.</p>
             <div class="example-table-wrap">
-              <table class="example-table"><caption>Kto zapłacił i kto uczestniczy w każdym wydatku</caption>
-                <thead>
-                  <tr>
-                    <th scope="col">Wydatek</th>
-                    <th scope="col">Osoba płacąca</th>
-                    <th scope="col">Uczestnicy</th>
+              <table class="example-table" role="table"><caption>Kto zapłacił i kto uczestniczy w każdym wydatku</caption>
+                <thead role="rowgroup">
+                  <tr role="row">
+                    <th scope="col" role="columnheader" id="pl-split-col-1">Wydatek</th>
+                    <th scope="col" role="columnheader" id="pl-split-col-2">Osoba płacąca</th>
+                    <th scope="col" role="columnheader" id="pl-split-col-3">Uczestnicy</th>
                   </tr>
                 </thead>
-                <tbody>
-                  <tr>
-                    <td>Zakupy spożywcze — <span class="pl-money-token">90 zł</span></td>
-                    <td>Anna</td>
-                    <td>Anna, Jakub i Julia</td>
+                <tbody role="rowgroup">
+                  <tr role="row">
+                    <td role="rowheader" headers="pl-split-col-1" data-label="Wydatek" id="pl-split-row-1"><span>Zakupy spożywcze — <span class="pl-money-token">90 zł</span></span></td>
+                    <td role="cell" headers="pl-split-col-2 pl-split-row-1" data-label="Osoba płacąca"><span>Anna</span></td>
+                    <td role="cell" headers="pl-split-col-3 pl-split-row-1" data-label="Uczestnicy"><span>Anna, Jakub i Julia</span></td>
                   </tr>
-                  <tr>
-                    <td>Kolacja — <span class="pl-money-token">60 zł</span></td>
-                    <td>Jakub</td>
-                    <td>Anna, Jakub i Julia</td>
+                  <tr role="row">
+                    <td role="rowheader" headers="pl-split-col-1" data-label="Wydatek" id="pl-split-row-2"><span>Kolacja — <span class="pl-money-token">60 zł</span></span></td>
+                    <td role="cell" headers="pl-split-col-2 pl-split-row-2" data-label="Osoba płacąca"><span>Jakub</span></td>
+                    <td role="cell" headers="pl-split-col-3 pl-split-row-2" data-label="Uczestnicy"><span>Anna, Jakub i Julia</span></td>
                   </tr>
-                  <tr>
-                    <td>Taksówka — <span class="pl-money-token">30 zł</span></td>
-                    <td>Julia</td>
-                    <td>Anna i Julia</td>
+                  <tr role="row">
+                    <td role="rowheader" headers="pl-split-col-1" data-label="Wydatek" id="pl-split-row-3"><span>Taksówka — <span class="pl-money-token">30 zł</span></span></td>
+                    <td role="cell" headers="pl-split-col-2 pl-split-row-3" data-label="Osoba płacąca"><span>Julia</span></td>
+                    <td role="cell" headers="pl-split-col-3 pl-split-row-3" data-label="Uczestnicy"><span>Anna i Julia</span></td>
                   </tr>
                 </tbody>
               </table>
@@ -712,7 +721,7 @@
 
           <p class="lt-pageMeta">Aktualizacja: <time datetime="2026-11-06">6 listopada 2026</time></p>
         </article>
-      </div>
+      </main>
 
       <div id="copyright">
         <ul>
@@ -745,13 +754,8 @@
     <script src="/scripts/anniversary-announcement.js?v=kohome20261106"></script>
     <script type="module" src="/scripts/analytics.js?v=komoney20261106"></script>
     <script type="module" src="/scripts/iphone-handoff.mjs?v=iphone-handoff-phase-d-20260914-1"></script>
-    <script src="/assets/js/jquery.min.js"></script>
-    <script src="/assets/js/jquery.scrollex.min.js"></script>
-    <script src="/assets/js/jquery.scrolly.min.js"></script>
-    <script src="/assets/js/browser.min.js"></script>
-    <script src="/assets/js/breakpoints.min.js"></script>
-    <script src="/assets/js/util.js"></script>
-    <script src="/assets/js/main.js?v=kohome20261106"></script>
     <script src="/scripts/app-language-support.js?v=kohome20261106"></script>
+    <script src="/scripts/reader-split-localized.js"></script>
+    <script src="/scripts/reader.js"></script><span hidden></span>
   </body>
 </html>

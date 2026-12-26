@@ -1,3 +1,4 @@
+import {normalizeReviewedSplitPlReaderSource} from '../tests/helpers/reviewed-split-pl-reader.mjs';
 import {normalizeReviewedSplitItReaderSource} from '../tests/helpers/reviewed-split-it-reader.mjs';
 import {normalizeReviewedSplitPtReaderSource} from '../tests/helpers/reviewed-split-pt-reader.mjs';
 import {normalizeReviewedSplitJaReaderSource} from '../tests/helpers/reviewed-split-ja-reader.mjs';
@@ -96,6 +97,7 @@ test('all other locale markup and duplicate-name behavior match the exact produc
   ['ja',normalizeReviewedSplitJaReaderSource],
   ['pt-BR',normalizeReviewedSplitPtReaderSource],
   ['it',normalizeReviewedSplitItReaderSource],
+  ['pl',normalizeReviewedSplitPlReaderSource],
  ]);
  for(const lang of Object.keys(paths).filter(lang=>lang!=='en')){
   const source=read(paths[lang]),restore=reviewedSplitReaders.get(lang);
