@@ -1,3 +1,5 @@
+import {createSeoQueueHistoricalProjection} from '../tests/helpers/reviewed-seo-queue-20261226.mjs';
+const projectSeoQueue=createSeoQueueHistoricalProjection(["blog/how-to-ask-to-borrow-money-from-a-friend-without-making-it-awkward/index.html"]);
 import {inverse as restoreBorrowTop10Source} from '../tests/helpers/reviewed-borrow-top10.mjs';
 import {normalizeReviewedFriendRequestReaderSource,assertFriendRequestReaderSemantics,friendRequestReaderReview} from '../tests/helpers/reviewed-friend-request-reader.mjs';
 import {execFileSync} from 'node:child_process';
@@ -11,7 +13,7 @@ import vm from "node:vm";
 const root = new URL("../", import.meta.url);
 const routePath = "blog/how-to-ask-to-borrow-money-from-a-friend-without-making-it-awkward/index.html";
 const [page, analytics, sitemap, storyStyles, storyScript] = await Promise.all([
-  readFile(new URL(routePath, root), "utf8").then(source => normalizeReviewedBorrowHeroSource(normalizeReviewedFriendRequestReaderSource(source,routePath), routePath)),
+  readFile(new URL(routePath, root), "utf8").then(source => normalizeReviewedBorrowHeroSource(normalizeReviewedFriendRequestReaderSource(projectSeoQueue(source,routePath),routePath), routePath)),
   readFile(new URL("scripts/analytics.js", root), "utf8"),
   readFile(new URL("sitemap.xml", root), "utf8").then(source => normalizeReviewedBorrowHeroSource(source, "sitemap.xml")),
   readFile(new URL("styles/money-story.css", root), "utf8"),
@@ -168,7 +170,7 @@ test("EXP-008 sends friend template and record copies through the existing two e
 // Parallel checks on the actual reader HTML; the original historical assertions
 // above continue to inspect their exact pre-reader authored layout.
 test('EXP-008 active reader retains the original seven ordered choices, immediate hero copy and record-to-story path',async()=>{
- const actual=await readFile(new URL(routePath,root),'utf8'),original=execFileSync('git',['show','9f9ffa29:'+routePath],{encoding:'utf8'}),css=await readFile(new URL(friendRequestReaderReview.cssFile,root),'utf8'),doc=parseStaticPage(actual);
+ const actual=projectSeoQueue(await readFile(new URL(routePath,root),'utf8'),routePath),original=execFileSync('git',['show','9f9ffa29:'+routePath],{encoding:'utf8'}),css=await readFile(new URL(friendRequestReaderReview.cssFile,root),'utf8'),doc=parseStaticPage(actual);
  assertFriendRequestReaderSemantics(restoreBorrowTop10Source(actual,routePath),original,restoreBorrowTop10Source(css,friendRequestReaderReview.cssFile));
  const ids=doc.querySelector('#copyable-text-examples').querySelectorAll('[data-template-id]').map(n=>n.getAttribute('data-template-id'));
  assert.deepEqual(ids,['short-ask','clear-ask-with-repayment-plan','cannot-promise-exact-date','cover-something-temporarily','slightly-more-personal','respectful-reply-if-no','reply-after-yes']);

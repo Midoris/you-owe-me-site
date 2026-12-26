@@ -1,3 +1,5 @@
+import {createSeoQueueHistoricalProjection} from '../tests/helpers/reviewed-seo-queue-20261226.mjs';
+const projectSeoQueue=createSeoQueueHistoricalProjection(["blog/how-to-ask-to-borrow-money-from-a-friend-without-making-it-awkward/index.html"]);
 import {normalizeReviewedEsTop10Source} from "../tests/helpers/reviewed-es-top10.mjs";
 import {normalizeReviewedRepaymentArReaderSource,assertRepaymentArReaderPins,assertRepaymentArReaderSemantics,repaymentArReaderReview,repaymentArReaderFragments} from '../tests/helpers/reviewed-repayment-ar-reader.mjs';
 import {normalizeReviewedBorrowDeReaderSource, assertReviewedBorrowDeReader, borrowDeReview, borrowDeFragments} from '../tests/helpers/reviewed-borrow-de-reader.mjs';
@@ -17,7 +19,7 @@ import { renderLocaleHtml, renderLocaleDiscovery } from './sync-site-locales.mjs
 import { bindIphoneHandoffAnalytics } from './iphone-handoff-analytics-bridge.mjs';
 const route='/ar/blog/how-to-ask-to-borrow-money-from-a-friend-without-making-it-awkward/';
 const sourceRoute='/blog/how-to-ask-to-borrow-money-from-a-friend-without-making-it-awkward/';
-const read=path=>readHistorical(new URL('../'+path,import.meta.url),'utf8');
+const read=path=>projectSeoQueue(readHistorical(new URL('../'+path,import.meta.url),'utf8'),path);
 const page=read(route.slice(1)+'index.html');
 const controller=read('scripts/borrow-ar.js');
 const expected=JSON.parse(read('tests/fixtures/arabic-borrow-copy.json'));

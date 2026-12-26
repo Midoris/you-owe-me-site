@@ -1,3 +1,5 @@
+import {createSeoQueueHistoricalProjection} from '../tests/helpers/reviewed-seo-queue-20261226.mjs';
+const projectSeoQueue=createSeoQueueHistoricalProjection(["blog/how-to-ask-to-borrow-money-from-a-friend-without-making-it-awkward/index.html"]);
 import {normalizeReviewedFrTop10Source} from '../tests/helpers/reviewed-fr-top10.mjs';
 import {normalizeReviewedRepaymentFrReaderSource,repaymentFrReview} from '../tests/helpers/reviewed-repayment-fr-reader.mjs';
 import {normalizeReviewedBorrowArReaderSource,assertReviewedBorrowArReader,assertBorrowArReaderSemantics,borrowArReview,borrowArFragments} from '../tests/helpers/reviewed-borrow-ar-reader.mjs';
@@ -20,7 +22,7 @@ import { bindIphoneHandoffAnalytics } from './iphone-handoff-analytics-bridge.mj
 const route='/fr/blog/comment-demander-de-l-argent-a-un-ami/';
 const sourceRoute='/blog/how-to-ask-to-borrow-money-from-a-friend-without-making-it-awkward/';
 // Existing route/history guards assess the exact reviewed inverse; current raw behavior is covered in fr-top10.test.mjs.
-const read=path=>normalizeReviewedFrTop10Source(readHistorical(new URL('../'+path,import.meta.url),'utf8'),path);
+const read=path=>normalizeReviewedFrTop10Source(projectSeoQueue(readHistorical(new URL('../'+path,import.meta.url),'utf8'),path),path);
 const page=read(route.slice(1)+'index.html');
 const controller=read('scripts/borrow-fr.js');
 const expected=JSON.parse(read('tests/fixtures/french-borrow-copy.json'));

@@ -1,0 +1,33 @@
+{
+  "rank": 4,
+  "base": "9f3001f593456935384e05c8e1f0402a2661f588",
+  "files": {
+    "blog/how-to-ask-to-borrow-money-from-a-friend-without-making-it-awkward/index.html": {
+      "before": "a69f4a9750498424450def9a09b6fda4951cb9fa5c44d9901af20612a9e96caf",
+      "after": "1c0a8e7e56bfb772c3616ad13cb9e467312a24287e40d62c9e20bd245d0a07d9",
+      "fragments": [
+        [
+          "<html lang=\"en\">\n  <head>\n    <title>How to Ask to Borrow Money From a Friend | Text Examples</title>\n    <meta charset=\"utf-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n",
+          "<html lang=\"en\">\n  <head>\n    <title>How to Ask to Borrow Money From a Friend | Text Examples | You Owe Me</title>\n    <meta charset=\"utf-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n"
+        ],
+        [
+          "    <meta property=\"article:author\" content=\"Ievgenii Iablonskyi\" />\n    <meta name=\"twitter:card\" content=\"summary_large_image\" />\n    <meta name=\"twitter:title\" content=\"How to Ask to Borrow Money From a Friend | Text Examples\" />\n    <meta\n      name=\"twitter:description\"\n",
+          "    <meta property=\"article:author\" content=\"Ievgenii Iablonskyi\" />\n    <meta name=\"twitter:card\" content=\"summary_large_image\" />\n    <meta name=\"twitter:title\" content=\"How to Ask to Borrow Money From a Friend | Text Examples | You Owe Me\" />\n    <meta\n      name=\"twitter:description\"\n"
+        ],
+        [
+          "        {\n          \"@type\": \"Article\",\n          \"headline\": \"How to Ask to Borrow Money From a Friend\",\n          \"description\": \"Copy a text or WhatsApp message asking a friend for a loan. Give a repayment date or a date to check in. Download the examples as a PDF.\",\n          \"inLanguage\": \"en\",\n",
+          "        {\n          \"@type\": \"Article\",\n          \"headline\": \"How to Ask to Borrow Money From a Friend Without Making It Awkward\",\n          \"description\": \"Copy a text or WhatsApp message asking a friend for a loan. Give a repayment date or a date to check in. Download the examples as a PDF.\",\n          \"inLanguage\": \"en\",\n"
+        ]
+      ],
+      "expected_title": "How to Ask to Borrow Money From a Friend | Text Examples",
+      "expected_description": "Copy a text or WhatsApp message asking a friend for a loan. Give a repayment date or a date to check in. Download the examples as a PDF.",
+      "jsonld_checks": [
+        {
+          "type": "Article",
+          "property": "headline",
+          "value": "How to Ask to Borrow Money From a Friend"
+        }
+      ]
+    }
+  }
+}

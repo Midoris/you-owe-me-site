@@ -1,3 +1,5 @@
+import {createSeoQueueHistoricalProjection} from '../tests/helpers/reviewed-seo-queue-20261226.mjs';
+const projectSeoQueue=createSeoQueueHistoricalProjection(["blog/how-to-ask-to-borrow-money-from-a-friend-without-making-it-awkward/index.html"]);
 import {inverse} from '../tests/helpers/reviewed-borrow-top10.mjs';
 import {normalizeReviewedFriendRequestReaderSource,friendRequestReaderReview,friendRequestReaderFragments,assertFriendRequestReaderPins,assertFriendRequestReaderSemantics} from '../tests/helpers/reviewed-friend-request-reader.mjs';
 import {normalizeReviewedFrenchBorrowSmsSource} from '../tests/helpers/reviewed-language-copy.mjs';
@@ -12,7 +14,7 @@ import {normalizeReviewedRoommateExampleSource,normalizeReviewedBorrowHeroSource
 import {renderLocaleHtml} from './sync-site-locales.mjs';
 import * as model from './repayment-proposal-model.mjs';
 import {contentRegistry} from '../content/content-registry.mjs';
-const read=file=>inverse(readFileSync(new URL('../'+file,import.meta.url),'utf8'),file);
+const read=file=>inverse(projectSeoQueue(readFileSync(new URL('../'+file,import.meta.url),'utf8'),file),file);
 const base='25378c85394e74c56bee9dcd5490c2b9045e2ff7';
 const old=file=>execFileSync('git',['show',base+':'+file],{encoding:'utf8'});
 const file='blog/how-to-ask-to-borrow-money-from-a-friend-without-making-it-awkward/index.html',activeRaw=read(file),raw=normalizeReviewedFriendRequestReaderSource(activeRaw,file),doc=parseStaticPage(raw),parent=parseStaticPage(old(file)),attrs=n=>Object.fromEntries([...n.attributes]);
