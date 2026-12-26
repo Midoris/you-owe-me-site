@@ -2,7 +2,7 @@ import {normalizeReviewedRoommateTemplateReaderSource} from '../tests/helpers/re
 import { normalizeReviewedRoommateAcquisitionSource } from "../tests/helpers/reviewed-language-copy.mjs";
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import fs from 'node:fs';
+import fs from 'node:fs'; import {createHistoricalReader} from '../tests/helpers/read-before-ja-es-localizations-20261226.mjs'; const readHistorical=createHistoricalReader(["es/herramientas/plantilla-gastos-piso-compartido/index.html","ja/tools/roommate-expense-tracker-template/index.html"]);
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { parseStaticPage } from '../tests/helpers/static-dom.mjs';
@@ -15,7 +15,7 @@ import { normalizeReviewedAssetHash,  normalizeReviewedItalianRoommateIntegratio
 const route='/it/strumenti/modello-spese-coinquilini/';
 const sourceRoute='/tools/roommate-expense-tracker-template/';
 const base='967b5a6e9d3dd25ac9c9d6f08f5935bd1e493935';
-const read=file=>normalizeReviewedRoommateTemplateReaderSource(fs.readFileSync(new URL('../'+file,import.meta.url),'utf8'),file);
+const read=file=>normalizeReviewedRoommateTemplateReaderSource(readHistorical(new URL('../'+file,import.meta.url),'utf8'),file);
 const page=read(route.slice(1)+'index.html');
 const controller=read('scripts/roommate-expense-tracker-template-it.js');
 const approved=JSON.parse(read('tests/fixtures/italian-roommate-copy.json'));
@@ -95,10 +95,10 @@ test('Italian template handoff admits one location and rejects payload or unknow
 
 test('Italian integration admits only literal reviewed changes to old authored HTML/shared code and preserves old controllers and assets',()=>{
  const files=execFileSync('git',['ls-tree','-r','--name-only',base],{encoding:'utf8'}).trim().split('\n');const changed=execFileSync('git',['diff','--name-only',base,'--','*.html'],{encoding:'utf8'}).trim().split('\n').filter(f=>f&&files.includes(f));assert.ok(changed.length>100);for(const f of changed)assert.equal(normalizeReviewedItalianRoommateIntegration(read(f)),execFileSync('git',['show',base+':'+f],{encoding:'utf8'}),f);
- const admissions=JSON.parse(read('tests/fixtures/italian-roommate-reviewed-admissions.json'));for(const f of Object.keys(admissions.source))assert.deepEqual(normalizeReviewedItalianRoommateSource(fs.readFileSync(new URL('../'+f,import.meta.url)),f),execFileSync('git',['show',base+':'+f]),f);
+ const admissions=JSON.parse(read('tests/fixtures/italian-roommate-reviewed-admissions.json'));for(const f of Object.keys(admissions.source))assert.deepEqual(normalizeReviewedItalianRoommateSource(readHistorical(new URL('../'+f,import.meta.url)),f),execFileSync('git',['show',base+':'+f]),f);
  const altered=admissions.integrations[0][0].replace(' class=',' data-unapproved="x" class=');assert.equal(normalizeReviewedItalianRoommateIntegration(altered),altered);const binary=Buffer.from([255,254,128,0]);assert.equal(normalizeReviewedItalianRoommateSource(binary,'downloads/protected.xlsx'),binary);
  const protectedFiles=files.filter(f=>f.startsWith('private-continuation/')||f.startsWith('images/')||f.startsWith('downloads/')||f.startsWith('styles/')||f.startsWith('content/roommate-workbooks/')||(/^scripts\/.*\.(?:m?js)$/.test(f)&&!f.includes('.test.')&&!Object.keys(admissions.source).includes(f)));
- const oldObjects=new Map(execFileSync('git',['ls-tree','-r','-z',base],{encoding:'utf8'}).split('\0').filter(Boolean).map(line=>[line.slice(line.indexOf('\t')+1),line.slice(0,line.indexOf('\t')).split(' ')[2]]));const currentObjects=execFileSync('git',['hash-object','--stdin-paths'],{input:protectedFiles.join('\n')+'\n',encoding:'utf8'}).trim().split('\n');protectedFiles.forEach((f,i)=>{const current=fs.readFileSync(new URL('../'+f,import.meta.url));const normalized=normalizeReviewedItalianRoommateSource(current,f);if(f==='styles/split-expense-calculator.css'||normalized.equals(current))assert.equal(normalizeReviewedAssetHash(f,currentObjects[i]),oldObjects.get(f),f);else assert.deepEqual(normalized,execFileSync('git',['show',base+':'+f]),f);});
+ const oldObjects=new Map(execFileSync('git',['ls-tree','-r','-z',base],{encoding:'utf8'}).split('\0').filter(Boolean).map(line=>[line.slice(line.indexOf('\t')+1),line.slice(0,line.indexOf('\t')).split(' ')[2]]));const currentObjects=execFileSync('git',['hash-object','--stdin-paths'],{input:protectedFiles.join('\n')+'\n',encoding:'utf8'}).trim().split('\n');protectedFiles.forEach((f,i)=>{const current=readHistorical(new URL('../'+f,import.meta.url));const normalized=normalizeReviewedItalianRoommateSource(current,f);if(f==='styles/split-expense-calculator.css'||normalized.equals(current))assert.equal(normalizeReviewedAssetHash(f,currentObjects[i]),oldObjects.get(f),f);else assert.deepEqual(normalized,execFileSync('git',['show',base+':'+f]),f);});
 });
 
 test('Italian copy mechanics remain the accepted PT household-controller behavior with exact authored labels only',()=>{

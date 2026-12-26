@@ -60,6 +60,48 @@ export const spanishPages = [
       "primaryCta": "Descargar plantilla de Excel"
     }
   },
+  {
+    "en": "/features/",
+    "es": "/es/funciones/",
+    "relatedPages": [],
+    "relatedTools": ["/es/herramientas/registro-de-pagos-de-prestamos-personales/"],
+    "relatedSolutions": ["/es/soluciones/seguimiento-de-prestamos-personales/", "/es/soluciones/app-para-registrar-dinero-adeudado/"],
+    "title": "Funciones de You Owe Me",
+    "updated": "2026-12-26",
+    "complete": true,
+    "discoveryDescription": "Consulta cómo llevar los saldos por persona, registrar cuotas, repartir gastos y compartir movimientos con otra persona.",
+    "registry": {
+      "primaryAudience": "Personas que quieren llevar cuentas de préstamos y gastos compartidos.",
+      "problemSolved": "Explica cómo registrar pagos y elegir quién puede consultar o editar los datos.",
+      "useWhen": "Al decidir qué funciones usar para llevar las cuentas.",
+      "primaryCta": "Probar el registro de pagos",
+      "nextStep": "Revisar las opciones y crear un registro en la app."
+    }
+  },
+  {
+    "en": "/tools/personal-loan-payment-tracker/",
+    "es": "/es/herramientas/registro-de-pagos-de-prestamos-personales/",
+    "relatedPages": ["/es/funciones/"],
+    "relatedTools": ["/tools/partial-repayment-calculator/", "/tools/running-balance-calculator/"],
+    "relatedSolutions": ["/es/soluciones/seguimiento-de-prestamos-personales/"],
+    "assetVersions": {
+      "/scripts/personal-loan-payment-tracker-localized.js": "jaes20261226-1",
+      "/scripts/personal-loan-payment-tracker-es.js": "jaes20261226-1",
+      "/styles/reader-loan-payment-tracker-localized.css": "jaes20261226-1"
+    },
+    "title": "Registro de pagos de un préstamo personal",
+    "updated": "2026-12-26",
+    "complete": true,
+    "discoveryDescription": "Anota pagos y préstamos adicionales, compara los pagos con las cuotas acordadas y descarga el historial en CSV sin registrarte.",
+    "registry": {
+      "primaryAudience": "Personas que prestaron o pidieron dinero a familiares o amigos.",
+      "problemSolved": "Calcula el saldo pendiente y muestra cuánto falta para completar cada cuota.",
+      "useWhen": "Cuando hay pagos parciales o cambia el importe prestado.",
+      "primaryCta": "Registrar pagos",
+      "nextStep": "Ingresar el saldo inicial y los movimientos posteriores."
+    }
+  },
+
 ];
 
 export const spanishShared = Object.freeze({
@@ -392,7 +434,103 @@ export const japanesePages = [
     "primaryCta": "Excelテンプレートをダウンロード",
     "nextStep": "You Owe Meで相手ごとの残額を記録する"
   }
-}
+},
+  {
+    "en": "/features/",
+    "ja": "/ja/features/",
+    "relatedPages": ["/ja/compare/best-way-to-track-ious-between-people/"],
+    "relatedTools": ["/ja/tools/personal-loan-payment-tracker/"],
+    "relatedSolutions": ["/ja/solutions/personal-loan-repayment-tracker/", "/ja/solutions/app-to-track-money-owed/", "/ja/solutions/shared-expense-tracker/"],
+    "title": "You Owe Meの機能",
+    "updated": "2026-12-26",
+    "complete": true,
+    "discoveryDescription": "貸し借りの残額、返済計画、立て替えの精算、相手との共有方法を具体例で紹介します。",
+    "registry": {
+      "primaryAudience": "個人間の貸し借りや立て替えを管理したい方。",
+      "problemSolved": "残額の確認や履歴の共有に使える機能を整理します。",
+      "useWhen": "一人で記録するか、相手と共有するかを決めたいとき。",
+      "primaryCta": "返済記録ツールを試す",
+      "nextStep": "必要な機能を確認して、アプリで相手を一人登録しましょう。"
+    }
+  },
+  {
+    "en": "/tools/personal-loan-payment-tracker/",
+    "ja": "/ja/tools/personal-loan-payment-tracker/",
+    "relatedPages": ["/ja/features/"],
+    "relatedTools": ["/tools/partial-repayment-calculator/", "/tools/running-balance-calculator/"],
+    "relatedSolutions": ["/ja/solutions/personal-loan-repayment-tracker/"],
+    "assetVersions": {
+      "/scripts/personal-loan-payment-tracker-localized.js": "jaes20261226-1",
+      "/scripts/personal-loan-payment-tracker-ja.js": "jaes20261226-1",
+      "/styles/reader-loan-payment-tracker-localized.css": "jaes20261226-1"
+    },
+    "title": "貸し借りの返済記録ツール",
+    "updated": "2026-12-26",
+    "complete": true,
+    "discoveryDescription": "返済や追加の貸し借りを入力し、残額や返済予定との差を確認できる無料ツールです。履歴はCSVで保存できます。",
+    "registry": {
+      "primaryAudience": "友人や家族との貸し借りを1件ずつ確認したい方。",
+      "problemSolved": "返済のたびに残額を計算し、予定と実績を比較します。",
+      "useWhen": "一部返済や追加の貸し借りがあったとき。",
+      "primaryCta": "返済を記録する",
+      "nextStep": "記録開始日の残額と、その後の取引を入力しましょう。"
+    }
+  },
+  {
+    "en": "/compare/best-way-to-track-ious-between-people/",
+    "ja": "/ja/compare/best-way-to-track-ious-between-people/",
+    "relatedPages": ["/ja/features/"],
+    "relatedTools": ["/ja/tools/personal-loan-payment-tracker/"],
+    "relatedSolutions": ["/ja/solutions/app-to-track-money-owed/", "/ja/solutions/shared-expense-tracker/", "/ja/solutions/roommate-expense-tracker/"],
+    "title": "お金の貸し借りの記録方法",
+    "updated": "2026-12-26",
+    "complete": true,
+    "discoveryDescription": "メモ、表計算、アプリなど7つの方法を比較。コピーできる記入例で、立て替えと返済の残額を確認できます。",
+    "registry": {
+      "primaryAudience": "個人間の貸し借りを記録する方法を選びたい方。",
+      "problemSolved": "取引の頻度や記録を共有する人数に合う方法がわかります。",
+      "useWhen": "一度の立て替えや、繰り返す返済の記録を始めるとき。",
+      "primaryCta": "記録用のテンプレートをコピー",
+      "nextStep": "記入例の名前と金額を自分のものに置き換えましょう。"
+    }
+  },
+  {
+    "en": "/solutions/shared-expense-tracker/",
+    "ja": "/ja/solutions/shared-expense-tracker/",
+    "relatedPages": ["/ja/compare/best-way-to-track-ious-between-people/", "/ja/blog/how-to-keep-track-of-who-owes-you-money/"],
+    "relatedTools": ["/ja/tools/roommate-expense-tracker-template/"],
+    "relatedSolutions": ["/ja/solutions/roommate-expense-tracker/"],
+    "title": "立て替えと割り勘の管理",
+    "updated": "2026-12-26",
+    "complete": true,
+    "discoveryDescription": "支払った人と負担額を分けて記録し、一部だけ返してもらったときや、お互いに立て替えたときの差額を計算します。",
+    "registry": {
+      "primaryAudience": "友人や家族と費用を分けている方。",
+      "problemSolved": "相手の負担分と実際の返済から、精算に必要な金額がわかります。",
+      "useWhen": "立て替えと返済が何度か続いたとき。",
+      "primaryCta": "精算の流れを見る",
+      "nextStep": "支払った総額と一人ずつの負担分を確認しましょう。"
+    }
+  },
+  {
+    "en": "/solutions/roommate-expense-tracker/",
+    "ja": "/ja/solutions/roommate-expense-tracker/",
+    "relatedPages": ["/ja/compare/best-way-to-track-ious-between-people/", "/ja/blog/how-to-keep-track-of-who-owes-you-money/"],
+    "relatedTools": ["/ja/tools/personal-loan-payment-tracker/"],
+    "relatedSolutions": ["/ja/solutions/shared-expense-tracker/"],
+    "title": "ルームシェアの費用管理",
+    "updated": "2026-12-26",
+    "complete": true,
+    "discoveryDescription": "家賃や光熱費、日用品の負担分と支払いを分け、前月の残額を二重に数えずに精算する方法です。",
+    "registry": {
+      "primaryAudience": "ルームメイトと生活費を分けている方。",
+      "problemSolved": "費用ごとに負担する人を決め、月をまたぐ残額を整理します。",
+      "useWhen": "月末の精算や退去前の確認をするとき。",
+      "primaryCta": "家計管理のテンプレートを使う",
+      "nextStep": "今月の負担分と実際にやり取りした金額を照らし合わせましょう。"
+    }
+  },
+
 ];
 export const japaneseShared = Object.freeze({
   "languageLabel": "ページの言語",
@@ -865,6 +1003,9 @@ export const siteLocales = [
         "/scripts/split-expense-calculator.js": "split-top10-20261226-1",
         "/styles/split-expense-calculator.css": "split20261212-1",
       },
+      "/tools/personal-loan-payment-tracker/": {
+        "/scripts/analytics.js": "editorial20261201-12",
+      },
       "/blog/how-to-ask-to-borrow-money-from-a-friend-without-making-it-awkward/": {
         "/scripts/analytics.js": "editorial20261130-3",
       },
@@ -876,11 +1017,11 @@ export const siteLocales = [
       },
     },
   },
-  { code: "es", label: "Español", home: "/es/", pages: spanishPages, shared: spanishShared, assetVersion: spanishAssetVersion, versionedAssets: [...spanishVersionedAssets, "/scripts/borrow-es.js"], sectionMarker: "spanish", sectionClass: "site-spanish-section", nextStepComment: "Spanish next steps are authored in this page; the English module builder does not own this block.", registrySkipReason: "Spanish next steps are translated in the public HTML; the English module generator must not overwrite them." },
+  { code: "es", label: "Español", home: "/es/", pages: spanishPages, shared: spanishShared, assetVersion: spanishAssetVersion, versionedAssets: [...spanishVersionedAssets, "/scripts/borrow-es.js", "/scripts/personal-loan-payment-tracker-localized.js", "/scripts/personal-loan-payment-tracker-es.js", "/styles/reader-loan-payment-tracker-localized.css"], sectionMarker: "spanish", sectionClass: "site-spanish-section", nextStepComment: "Spanish next steps are authored in this page; the English module builder does not own this block.", registrySkipReason: "Spanish next steps are translated in the public HTML; the English module generator must not overwrite them." },
   { code: "de", label: "Deutsch", home: "/de/", pages: germanPages, shared: germanShared, assetVersion: germanAssetVersion, versionedAssets: spanishVersionedAssets, sectionMarker: "german", sectionClass: "site-locale-section", nextStepComment: "Localized next steps are authored in this page; the English module builder does not own this block.", registrySkipReason: "Localized next steps are translated in the public HTML; the English module generator must not overwrite them." },
   { code: "ar", label: "العربية", direction: "rtl", home: "/ar/", pages: arabicPages, shared: arabicShared, assetVersion: "ar20261020", versionedAssets: [...spanishVersionedAssets, "/scripts/arabic-number-input.js"], sectionMarker: "arabic", sectionClass: "site-locale-section", nextStepComment: "Localized next steps are authored in this page; the English module builder does not own this block.", registrySkipReason: "Localized next steps are translated in the public HTML; the English module generator must not overwrite them." },
   { code: "fr", label: "Français", home: "/fr/", pages: frenchPages, shared: frenchShared, assetVersion: "fr20261020", versionedAssets: [...spanishVersionedAssets, "/scripts/french-number-input.js", "/scripts/borrow-fr.js"], sectionMarker: "french", sectionClass: "site-locale-section", nextStepComment: "Localized next steps are authored in this page; the English module builder does not own this block.", registrySkipReason: "Localized next steps are translated in the public HTML; the English module generator must not overwrite them." },
-  { code: "ja", label: "日本語", home: "/ja/", pages: japanesePages, shared: japaneseShared, assetVersion: "ja20261031", versionedAssets: [...spanishVersionedAssets, "/scripts/borrow-ja.js"], sectionMarker: "japanese", sectionClass: "site-locale-section", nextStepComment: "Localized next steps are authored in this page; the English module builder does not own this block.", registrySkipReason: "Localized next steps are translated in the public HTML; the English module generator must not overwrite them." },
+  { code: "ja", label: "日本語", home: "/ja/", pages: japanesePages, shared: japaneseShared, assetVersion: "ja20261031", versionedAssets: [...spanishVersionedAssets, "/scripts/borrow-ja.js", "/scripts/personal-loan-payment-tracker-localized.js", "/scripts/personal-loan-payment-tracker-ja.js", "/styles/reader-loan-payment-tracker-localized.css"], sectionMarker: "japanese", sectionClass: "site-locale-section", nextStepComment: "Localized next steps are authored in this page; the English module builder does not own this block.", registrySkipReason: "Localized next steps are translated in the public HTML; the English module generator must not overwrite them." },
   { code: "pt", documentLanguage: "pt-BR", label: "Português", home: "/pt/", pages: portuguesePages, shared: portugueseShared, assetVersion: "pt20261105", versionedAssets: spanishVersionedAssets, sectionMarker: "portuguese", sectionClass: "site-locale-section", nextStepComment: "Localized next steps are authored in this page; the English module builder does not own this block.", registrySkipReason: "Localized next steps are translated in the public HTML; the English module generator must not overwrite them." },
   { code: "it", label: "Italiano", home: "/it/", pages: italianPages, shared: italianShared, assetVersion: "ithome20261106", versionedAssets: spanishVersionedAssets, sectionMarker: "italian", sectionClass: "site-locale-section", nextStepComment: "Localized next steps are authored in this page; the English module builder does not own this block.", registrySkipReason: "Localized next steps are translated in the public HTML; the English module generator must not overwrite them." },
   { code: "pl", label: "Polski", home: "/pl/", pages: polishPages, shared: polishShared, assetVersion: "plhome20261106", versionedAssets: spanishVersionedAssets, sectionMarker: "polish", sectionClass: "site-locale-section", nextStepComment: "Localized next steps are authored in this page; the English module builder does not own this block.", registrySkipReason: "Localized next steps are translated in the public HTML; the English module generator must not overwrite them." },
@@ -920,9 +1061,9 @@ export function localizedRegistryEntries(englishEntries, locales = siteLocales) 
         problemSolved: editorial.problemSolved || page.title,
         useWhen: editorial.useWhen || locale.shared.useWhen,
         parent: page[locale.code] === locale.home ? "/" : localized("/"),
-        relatedPages: source.relatedPages.map(localized),
-        relatedTools: source.relatedTools.map(localized),
-        relatedSolutions: source.relatedSolutions.map(localized),
+        relatedPages: (page.relatedPages || source.relatedPages).map(localized),
+        relatedTools: (page.relatedTools || source.relatedTools).map(localized),
+        relatedSolutions: (page.relatedSolutions || source.relatedSolutions).map(localized),
         appStoreCpp: "general", appStoreDestinationState: "defaultAppStore",
         updated: page.updated || "2026-10-20", primaryCta: editorial.primaryCta || locale.shared.storeLabel,
         nextStep: editorial.nextStep || locale.shared.nextStep,

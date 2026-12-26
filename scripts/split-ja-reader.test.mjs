@@ -1,13 +1,13 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {readFileSync} from 'node:fs';
+import {readFileSync} from 'node:fs'; import {createHistoricalReader,readCurrentSource} from '../tests/helpers/read-before-ja-es-localizations-20261226.mjs'; const readHistorical=createHistoricalReader(["ja/tools/split-expense-calculator/index.html"]);
 import {execFileSync} from 'node:child_process';
 import vm from 'node:vm';
 import {webcrypto} from 'node:crypto';
 import {parseStaticPage} from '../tests/helpers/static-dom.mjs';
 import {normalizeReviewedSplitJaReaderSource,assertReviewedSplitJaReader,assertSplitJaActiveSemantics,splitJaReview,splitJaFragments} from '../tests/helpers/reviewed-split-ja-reader.mjs';
-const read=f=>readFileSync(new URL('../'+f,import.meta.url),'utf8');
-const bytes=f=>readFileSync(new URL('../'+f,import.meta.url));
+const read=f=>readHistorical(new URL('../'+f,import.meta.url),'utf8');
+const bytes=f=>readHistorical(new URL('../'+f,import.meta.url));
 const previous=f=>execFileSync('git',['show','9f9ffa29:'+f],{encoding:'utf8'});
 const file=splitJaReview.file,active=read(file),original=previous(file);
 const paths={ja:file};
@@ -16,7 +16,7 @@ const dependencies=['split-expense-locale','tool-transfer'].map(name=>read('scri
 const plain=x=>JSON.parse(JSON.stringify(x));
 const originalMessage="割り勘・精算の結果\n\n共有した費用の合計：18,000円\n\n支払った金額：\n悠太：9,000円を支払い\n美咲：6,000円を支払い\n葵：3,000円を支払い\n\nそれぞれの負担額：\n悠太：6,500円を負担\n美咲：5,000円を負担\n葵：6,500円を負担\n\n精算のための支払い：\n葵から悠太へ2,500円\n葵から美咲へ1,000円\n\n自分の金額で計算する：https://you-owe-me.com/ja/tools/split-expense-calculator/";
 function runtime(lang='ja',options={}) {
-  const raw=(options.parent?previous:read)(paths[lang]);const doc=parseStaticPage(raw);doc.documentElement={lang};
+  const raw=options.parent?previous(paths[lang]):readCurrentSource(paths[lang]);const doc=parseStaticPage(raw);doc.documentElement={lang};
   const decorate=node=>{node.focus=()=>{doc.activeElement=node;};node.removeEventListener=(type,callback)=>node.listeners.set(type,(node.listeners.get(type)||[]).filter(item=>item.callback!==callback));Object.defineProperty(node,'dataset',{get:()=>Object.fromEntries([...node.attributes].filter(([key])=>key.startsWith('data-')).map(([key,value])=>[key.slice(5).replace(/-([a-z])/g,(_,c)=>c.toUpperCase()),value]))});};
   [doc,...doc.querySelectorAll('*')].forEach(decorate);const make=doc.createElement;doc.createElement=tag=>{const node=make(tag);decorate(node);return node;};doc.getElementById=id=>doc.querySelector('#'+id);doc.visibilityState='visible';
   const storage=new Map(options.storage||[]),writes=[],requests=[],events=[],copied=[],shared=[],confirmations=[],controls={confirm:true};

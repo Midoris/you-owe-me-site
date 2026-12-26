@@ -1,12 +1,12 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {readFileSync} from 'node:fs';
+import {readFileSync} from 'node:fs'; import {createHistoricalReader,readCurrentSource} from '../tests/helpers/read-before-ja-es-localizations-20261226.mjs'; const readHistorical=createHistoricalReader(["es/blog/como-pedir-dinero-prestado-a-un-amigo/index.html"]);
 import {createHash} from 'node:crypto';
 import {parseStaticPage} from '../tests/helpers/static-dom.mjs';
 import {pageRuntime} from '../tests/helpers/additional-page-runtime.mjs';
 import {esTop10Review,normalizeReviewedEsTop10Source as inverse} from '../tests/helpers/reviewed-es-top10.mjs';
 const file='es/blog/como-pedir-dinero-prestado-a-un-amigo/index.html',jsFile='scripts/borrow-es.js',cssFile='styles/reader-borrow-top10-es.css';
-const read=f=>readFileSync(new URL('../'+f,import.meta.url),'utf8'),source=read(file),controller=read(jsFile),css=read(cssFile),prior=inverse(source,file),p=parseStaticPage(prior),hash=s=>createHash('sha256').update(s).digest('hex');
+const read=f=>readHistorical(new URL('../'+f,import.meta.url),'utf8'),source=read(file),controller=read(jsFile),css=read(cssFile),prior=inverse(source,file),p=parseStaticPage(prior),hash=s=>createHash('sha256').update(s).digest('hex');
 const sms='Hola, [nombre]. ¿Me podrías prestar [cantidad y moneda] para [motivo]? Te lo devuelvo el [fecha]. Si no puedes, lo entiendo.';
 const attrs=n=>Object.fromEntries([...n.attributes]),snapshot=n=>({tag:n.tagName,attrs:attrs(n),text:n.tagName==='#text'?n.textContent:undefined,children:n.children.map(snapshot)});
 const controls=[{id:'whatsapp-opening',payload:sms,record:false},...p.querySelectorAll('[data-copy-template],[data-copy-text-target]').map(b=>({id:b.getAttribute('data-copy-template')||b.getAttribute('data-copy-text-target'),payload:b.closest('.borrow-es-card').querySelector('.template-card__message').textContent.trim(),record:b.hasAttribute('data-copy-text-target')}))];
@@ -33,7 +33,7 @@ function current(html){
  for(const name of ['data-copy-template','data-copy-text-target','data-template-id','data-track-location','data-cta-location','data-iphone-handoff-mode','data-iphone-handoff-replaces','content','lang','hreflang','headers','data-label','aria-label','aria-labelledby','aria-live','scope','role','datetime']){const values=doc=>doc.querySelectorAll('['+name+']').map(n=>n.getAttribute(name)).sort();const expected=values(p);if(name==='data-copy-template')expected.push('whatsapp-opening');if(name==='aria-label')expected.push('Copiar mensaje para pedir dinero por WhatsApp');if(name==='aria-live')expected.push('polite');if(name==='role')expected.push('status');assert.deepEqual(values(d),expected.sort(),'all '+name)}
  return d;
 }
-function runtime(options={}){const e=pageRuntime(source,options),decorate=n=>{n.remove=()=>n.parentNode?.removeChild(n);return n};e.document.querySelectorAll('*').forEach(decorate);const create=e.document.createElement;e.document.createElement=t=>decorate(create(t));e.window.getSelection=()=>({removeAllRanges(){},addRange(){},toString:()=>e.selections.at(-1)?.textContent.trim()||''});e.run(controller);return e;}
+function runtime(options={}){const e=pageRuntime(readCurrentSource("es/blog/como-pedir-dinero-prestado-a-un-amigo/index.html"),options),decorate=n=>{n.remove=()=>n.parentNode?.removeChild(n);return n};e.document.querySelectorAll('*').forEach(decorate);const create=e.document.createElement;e.document.createElement=t=>decorate(create(t));e.window.getSelection=()=>({removeAllRanges(){},addRange(){},toString:()=>e.selections.at(-1)?.textContent.trim()||''});e.run(controller);return e;}
 test('ES top10 exact inverses stay bounded, unique, route/hash bound, Buffer safe and fail closed',()=>{
  assert.equal(hash(prior),esTop10Review[file].before);for(const[f,r]of Object.entries(esTop10Review)){const raw=read(f),before=inverse(raw,f);assert.equal(hash(raw),r.after);assert.equal(hash(before),r.before);assert.equal(inverse(Buffer.from(raw),f).toString(),before);assert.equal(inverse(before,f),before);assert.equal(inverse(inverse(raw,f),f),before);assert.equal(inverse(raw,'unknown/'+f),raw);let restored=raw;for(const[now,was]of r.pairs){assert(now&&now.length<10000);assert.notEqual(now,was);assert.equal(restored.split(now).length,2);restored=restored.replace(now,()=>was);for(const i of[0,Math.floor(now.length/2),now.length]){const changed=raw.replace(now,()=>now.slice(0,i)+'UNREVIEWED'+now.slice(i));assert.equal(inverse(changed,f),changed)}assert.equal(inverse(raw+now,f),raw+now)}assert.equal(restored,before)}
 });

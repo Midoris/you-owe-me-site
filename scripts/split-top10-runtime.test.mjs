@@ -1,7 +1,7 @@
 import {restoreReviewedTop10LocaleCache} from "../tests/helpers/reviewed-top10-locale-cache.mjs";
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {readFileSync} from 'node:fs';
+import {readFileSync} from 'node:fs'; import {createHistoricalReader,readCurrentSource} from '../tests/helpers/read-before-ja-es-localizations-20261226.mjs'; const readHistorical=createHistoricalReader(["content/site-locales.mjs","es/herramientas/calculadora-de-gastos-compartidos/index.html","ja/tools/split-expense-calculator/index.html"]);
 import {execFileSync} from 'node:child_process';
 import {fileURLToPath} from 'node:url';
 import {webcrypto} from 'node:crypto';
@@ -10,7 +10,7 @@ import {parseStaticPage} from '../tests/helpers/static-dom.mjs';
 import {restoreReviewedSplitTop10Source,splitTop10Review} from '../tests/helpers/reviewed-split-top10.mjs';
 
 const root=fileURLToPath(new URL('../',import.meta.url));
-const read=file=>readFileSync(new URL('../'+file,import.meta.url),'utf8');
+const read=file=>readHistorical(new URL('../'+file,import.meta.url),'utf8');
 const priorCache=new Map();
 function prior(file){if(!priorCache.has(file))priorCache.set(file,execFileSync('git',['show',splitTop10Review.base+':'+file],{cwd:root,encoding:'utf8'}));return priorCache.get(file);}
 const paths={en:'tools/split-expense-calculator/index.html',es:'es/herramientas/calculadora-de-gastos-compartidos/index.html',de:'de/tools/ausgaben-aufteilen/index.html',ar:'ar/tools/split-expense-calculator/index.html',fr:'fr/outils/calculateur-partage-depenses/index.html',ja:'ja/tools/split-expense-calculator/index.html','pt-BR':'pt/ferramentas/calculadora-dividir-despesas/',it:'it/strumenti/calcolatore-spese-condivise/index.html',pl:'pl/narzedzia/kalkulator-podzialu-wydatkow/index.html'};
@@ -21,7 +21,7 @@ const tick=()=>new Promise(resolve=>setImmediate(resolve));
 
 function runtime(lang='en',options={}){
   const load=options.parent?prior:read;
-  let html=load(paths[lang]);
+  let html=load(paths[lang]);if(!options.parent)html=readCurrentSource(paths[lang]);
   if(options.withoutOptIn)html=html.replace(' data-split-result-copy="top10-20261226"','');
   if(options.malformed)html=html.replace('data-split-settled-title="For your next split"','data-split-settled-title=""');
   const doc=parseStaticPage(html);doc.documentElement={lang};

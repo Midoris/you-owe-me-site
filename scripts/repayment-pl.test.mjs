@@ -2,7 +2,7 @@ import { normalizeReviewedReminderJaReaderSource as restoreReminderReader } from
 import {normalizeReviewedJapaneseReminderOpeningSource} from '../tests/helpers/reviewed-language-copy.mjs';
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import fs from 'node:fs';
+import fs from 'node:fs'; import {createHistoricalReader} from '../tests/helpers/read-before-ja-es-localizations-20261226.mjs'; const readHistorical=createHistoricalReader(["ja/blog/how-to-remind-someone-they-owe-you-money-politely/index.html"]);
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import {parseStaticPage} from '../tests/helpers/static-dom.mjs';
@@ -14,7 +14,7 @@ import { bindIphoneHandoffAnalytics } from './iphone-handoff-analytics-bridge.mj
 import { normalizeReviewedPolishRepaymentIntegration } from '../tests/helpers/reviewed-language-copy.mjs';
 const route='/pl/blog/jak-poprosic-o-zwrot-pieniedzy/';
 const sourceRoute='/blog/how-to-remind-someone-they-owe-you-money-politely/';
-const read=path=>fs.readFileSync(new URL('../'+path,import.meta.url),'utf8');
+const read=path=>readHistorical(new URL('../'+path,import.meta.url),'utf8');
 const page=read(route.slice(1)+'index.html');
 const controller=read('scripts/repayment-pl.js');
 const approved=JSON.parse(read('tests/fixtures/polish-repayment-copy.json'));
@@ -74,7 +74,7 @@ test('Polish guide has one four-route navigation, exact new links/paragraphs and
  const original=parseStaticPage(normalizeReviewedJapaneseReminderOpeningSource(restoreReminderReader(read(originalFile),originalFile),originalFile)),sections=doc=>doc.querySelectorAll('section').filter(n=>n.parentNode?.tagName==='article'&&n.parentNode.parentNode?.id==='main').map(n=>n.id);assert.equal(sections(d).length,8);assert.deepEqual(sections(d),sections(original));assert.deepEqual(d.querySelectorAll('.repayment-pl-related').map(n=>n.getAttribute('href')),approved.related.map(n=>n.url));assert.deepEqual(d.querySelector('table').querySelectorAll('tbody tr').map(n=>n.children.map(c=>c.textContent)),approved.balance.rows);assert.equal(d.querySelector('[role="region"]').getAttribute('aria-label'),approved.balance.regionLabel);assert.equal(d.querySelector('[role="region"]').getAttribute('tabindex'),'0');assert.equal(localizedSourceRoute(route),sourceRoute);assert.equal(contentRegistry.length,153);assert.equal(renderLocaleHtml(page,sourceRoute,'pl'),page);assert.equal(renderLocaleDiscovery(read('llms.txt')),read('llms.txt'));
  const{normalizeReviewedPolishRepaymentSource,normalizeReviewedPolishRepaymentIntegration}=await import('../tests/helpers/reviewed-language-copy.mjs');const base='3e409f1d73346506c5730d53a94c8edd458deb5c',admissions=JSON.parse(read('tests/fixtures/polish-repayment-reviewed-admissions.json')),present=execFileSync('git',['ls-tree','-r','--name-only',base],{encoding:'utf8'}).trim().split('\n');for(const f of execFileSync('git',['diff','--name-only',base,'--','*.html'],{encoding:'utf8'}).trim().split('\n').filter(f=>present.includes(f)))assert.equal(normalizeReviewedPolishRepaymentIntegration(read(f)),execFileSync('git',['show',base+':'+f],{encoding:'utf8'}),f);for(const f of Object.keys(admissions.source))assert.equal(normalizeReviewedPolishRepaymentSource(read(f),f),execFileSync('git',['show',base+':'+f],{encoding:'utf8'}),f);
  const oldAnchor=admissions.integrations[0][0],altered=oldAnchor.replace('">','" data-unapproved="x">');assert.equal(normalizeReviewedPolishRepaymentIntegration(altered),altered);const bytes=Buffer.from([255,254,128,0]);assert.equal(normalizeReviewedPolishRepaymentSource(bytes,'downloads/protected.xlsx'),bytes);
- for(const f of present.filter(f=>f.startsWith('private-continuation/')||['images/shared/brand/icon_3_0.png','images/pl/app-store/download-on-the-app-store-black.svg','images/pl/iphone-handoff/app-store.png'].includes(f)||/^scripts\/(?:repayment|borrow)-/.test(f)&&f.endsWith('.js')))assert.deepEqual(normalizeReviewedPolishRepaymentSource(fs.readFileSync(new URL('../'+f,import.meta.url)),f),execFileSync('git',['show',base+':'+f]),f);
+ for(const f of present.filter(f=>f.startsWith('private-continuation/')||['images/shared/brand/icon_3_0.png','images/pl/app-store/download-on-the-app-store-black.svg','images/pl/iphone-handoff/app-store.png'].includes(f)||/^scripts\/(?:repayment|borrow)-/.test(f)&&f.endsWith('.js')))assert.deepEqual(normalizeReviewedPolishRepaymentSource(readHistorical(new URL('../'+f,import.meta.url)),f),execFileSync('git',['show',base+':'+f]),f);
 });
 
 test('Polish repayment controller retains accepted Italian mechanics except exact local IDs and authored UI',()=>{

@@ -6,17 +6,17 @@ import { normalizeReviewedFrenchRoommateCopy } from "../tests/helpers/reviewed-l
 import { normalizeReviewedGermanRoommateCopy, normalizeReviewedSpanishRoommateCopy, normalizeReviewedGermanBorrowCopy, normalizeReviewedArabicBorrowCopy, normalizeReviewedFrenchBorrowCopy } from "../tests/helpers/reviewed-language-copy.mjs";
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import fs from 'node:fs';
+import fs from 'node:fs'; import {createHistoricalReader,readCurrentSource} from '../tests/helpers/read-before-ja-es-localizations-20261226.mjs'; const readHistorical=createHistoricalReader(["es/blog/como-pedir-que-te-devuelvan-dinero/index.html"]);
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { pageRuntime } from '../tests/helpers/additional-page-runtime.mjs';
-import { siteLocales, localizedSourceRoute } from '../content/site-locales.mjs';
+import { siteLocales, localizedSourceRoute } from '../tests/helpers/locale-frame-before-ja-es-localizations-20261226.mjs';
 import { contentRegistry } from '../content/content-registry.mjs';
-import { renderLocaleHtml, renderLocaleDiscovery } from './sync-site-locales.mjs';
+import { renderLocaleHtml, renderLocaleDiscovery } from '../tests/helpers/locale-frame-before-ja-es-localizations-20261226.mjs';
 import { bindIphoneHandoffAnalytics } from './iphone-handoff-analytics-bridge.mjs';
 const route='/ar/blog/how-to-remind-someone-they-owe-you-money-politely/';
 const sourceRoute='/blog/how-to-remind-someone-they-owe-you-money-politely/';
-const read=path=>fs.readFileSync(new URL('../'+path,import.meta.url),'utf8');
+const read=path=>readHistorical(new URL('../'+path,import.meta.url),'utf8');
 const page=read(route.slice(1)+'index.html');
 const controller=read('scripts/repayment-ar.js');
 const expected=JSON.parse(read('tests/fixtures/arabic-repayment-copy.json'));
@@ -118,7 +118,7 @@ test('prior repayment guides retain all authored bytes outside generated counter
 //078 historical inversion is restricted to its one entry above; these tests use actual raw.
 const esReaderFile=repaymentEsReaderReview.file,esReaderRaw=read(esReaderFile),esReaderOriginal=execFileSync('git',['show','9f9ffa29:'+esReaderFile],{encoding:'utf8',maxBuffer:10*1024*1024}),esReaderCss=read(repaymentEsReaderReview.cssFile),esReaderControllers=Object.fromEntries(Object.keys(repaymentEsReaderReview.controllers).map(f=>[f,read(f)])),esReaderShared=Object.fromEntries(Object.keys(repaymentEsReaderReview.sharedStyles).map(f=>[f,read(f)]));
 const esOriginalDom=pageRuntime(esReaderOriginal).document,esCopyRecords=esOriginalDom.querySelectorAll('[data-template-id]').map(n=>({id:n.getAttribute('data-template-id'),payload:n.querySelector('.template-card__message').textContent.trim(),tone:n.querySelector('[data-copy-template]').getAttribute('data-tone'),record:n.querySelector('[data-copy-template]').hasAttribute('data-copy-record')}));
-function esReaderRuntime(options={}){const env=pageRuntime(esReaderRaw,options),remove=n=>{n.remove=()=>n.parentNode?.removeChild(n);return n};env.document.querySelectorAll('*').forEach(remove);const create=env.document.createElement;env.document.createElement=t=>remove(create(t));env.window.getSelection=()=>({removeAllRanges(){},addRange(){},toString:()=>env.selections.at(-1)?.textContent.trim()||''});env.run(esReaderControllers['scripts/repayment-es.js']);return env}
+function esReaderRuntime(options={}){const env=pageRuntime(readCurrentSource("es/blog/como-pedir-que-te-devuelvan-dinero/index.html"),options),remove=n=>{n.remove=()=>n.parentNode?.removeChild(n);return n};env.document.querySelectorAll('*').forEach(remove);const create=env.document.createElement;env.document.createElement=t=>remove(create(t));env.window.getSelection=()=>({removeAllRanges(){},addRange(){},toString:()=>env.selections.at(-1)?.textContent.trim()||''});env.run(esReaderControllers['scripts/repayment-es.js']);return env}
 test('078 reader exact pins cover9f, currentHTML, ownCSS, frozen presentation and unchanged controllers',()=>{assertRepaymentEsReaderPins(esReaderRaw,esReaderOriginal,esReaderCss,esReaderControllers,esReaderShared);assert.equal(normalizeReviewedRepaymentEsReaderSource(esReaderOriginal,esReaderFile),esReaderOriginal);assert.equal(normalizeReviewedRepaymentEsReaderSource(normalizeReviewedRepaymentEsReaderSource(esReaderRaw,esReaderFile),esReaderFile),esReaderOriginal);assert.equal(normalizeReviewedRepaymentEsReaderSource(Buffer.from(esReaderRaw),esReaderFile).toString(),esReaderOriginal);assert.equal(normalizeReviewedRepaymentEsReaderSource(esReaderRaw,'other/'+esReaderFile),esReaderRaw)});
 test('078 active DOM independently preserves all authored content,11payloads,9disclosures, SEO, metadata, source links and table associations',()=>{assertRepaymentEsReaderSemantics(esReaderRaw,esReaderOriginal,esReaderCss);assert.equal(renderLocaleHtml(esReaderRaw,sourceRoute,'es'),esReaderRaw)});
 test('078 reviewed inverse rejects mutations and duplicates while real current semantics reject changed source actions and data',()=>{assert.doesNotThrow(()=>assertRepaymentEsReaderSemantics(esReaderRaw,esReaderOriginal,esReaderCss));for(const[now]of repaymentEsReaderFragments){for(const i of[0,Math.floor(now.length/2),now.length]){const changed=esReaderRaw.replace(now,()=>now.slice(0,i)+'UNREVIEWED'+now.slice(i));assert.equal(normalizeReviewedRepaymentEsReaderSource(changed,esReaderFile),changed);assert.throws(()=>assertRepaymentEsReaderPins(changed,esReaderOriginal,esReaderCss,esReaderControllers,esReaderShared))}assert.equal(normalizeReviewedRepaymentEsReaderSource(esReaderRaw+now,esReaderFile),esReaderRaw+now)}
@@ -147,7 +147,7 @@ test('078 QR preserves the exact replaced badge space only in the eligible visib
 const deReaderFile=repaymentDeReview.file;
 const deReaderRaw=read(deReaderFile);
 const deReaderOriginal=execFileSync('git',['show','9f9ffa29:'+deReaderFile],{encoding:'utf8',maxBuffer:10*1024*1024});
-const deReaderRead=file=>fs.readFileSync(new URL('../'+file,import.meta.url));
+const deReaderRead=file=>readHistorical(new URL('../'+file,import.meta.url));
 const deReaderAssert=raw=>assertRepaymentDeReaderSemantics(raw,deReaderOriginal,deReaderRead);
 
 test('086 exact reviewed inverse is route-bound, byte-bound, idempotent and rejects every changed fragment',()=>{

@@ -1,18 +1,18 @@
 import {normalizeReviewedScreensSource,normalizeReviewedStoreNotesSource} from '../tests/helpers/reviewed-language-copy.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {readFileSync} from 'node:fs';
+import {readFileSync} from 'node:fs'; import {createHistoricalReader} from '../tests/helpers/read-before-ja-es-localizations-20261226.mjs'; const readHistorical=createHistoricalReader(["ja/index.html", "es/blog/como-llevar-el-control-de-quien-te-debe-dinero/index.html", "es/blog/como-pedir-dinero-prestado-a-un-amigo/index.html", "es/blog/como-pedir-que-te-devuelvan-dinero/index.html", "es/herramientas/calculadora-de-gastos-compartidos/index.html", "es/herramientas/plantilla-gastos-piso-compartido/index.html", "es/index.html", "es/soluciones/app-para-registrar-dinero-adeudado/index.html", "es/soluciones/seguimiento-de-prestamos-personales/index.html", "ja/blog/how-to-ask-to-borrow-money-from-a-friend-without-making-it-awkward/index.html", "ja/blog/how-to-keep-track-of-who-owes-you-money/index.html", "ja/blog/how-to-remind-someone-they-owe-you-money-politely/index.html", "ja/solutions/app-to-track-money-owed/index.html", "ja/solutions/personal-loan-repayment-tracker/index.html", "ja/tools/roommate-expense-tracker-template/index.html", "ja/tools/split-expense-calculator/index.html"]);
 import {execFileSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
 import {parseStaticPage} from '../tests/helpers/static-dom.mjs';
 import {normalizeReviewedJapaneseHomeAcquisitionSource,normalizeReviewedSeoSource,normalizeReviewedSpanishMoneyOwedAcquisitionSource} from '../tests/helpers/reviewed-language-copy.mjs';
-import {renderLocaleHtml} from './sync-site-locales.mjs';
-import {siteLocales,completedCounterparts,localizedRegistryEntries} from '../content/site-locales.mjs';
+import {renderLocaleHtml} from '../tests/helpers/locale-frame-before-ja-es-localizations-20261226.mjs';
+import {siteLocales,completedCounterparts,localizedRegistryEntries} from '../tests/helpers/locale-frame-before-ja-es-localizations-20261226.mjs';
 import {contentRegistry} from '../content/content-registry.mjs';
 
 const base='39fcca562f558ce62369e2e0719f2de7c782686f';
 const file='ja/index.html';
-const read=f=>normalizeReviewedScreensSource(readFileSync(new URL('../'+f,import.meta.url),'utf8'), f);
+const read=f=>normalizeReviewedScreensSource(readHistorical(new URL('../'+f,import.meta.url),'utf8'), f);
 const old=f=>execFileSync('git',['show',base+':'+f],{encoding:'utf8',maxBuffer:10*1024*1024});
 const html=read(file),prior=old(file),doc=parseStaticPage(html),before=parseStaticPage(prior);
 const text=n=>{assert.ok(n);return n.textContent.trim().replace(/\s+/g,' ');};
@@ -95,7 +95,7 @@ test('Japanese dated example reconciles exactly with the original yen balance an
 test('Japanese genuine screenshots open exact existing full-size sources in the same tab with action names',()=>{
  const links=doc.querySelectorAll('.ja-screen-link');assert.equal(links.length,3);
  const labels=['貸し借りの一覧を拡大表示','返済計画を拡大表示','Live Linkの管理画面を拡大表示'];
- links.forEach((a,i)=>{assert.equal(a.getAttribute('href'),a.querySelector('img').getAttribute('src'));assert.equal(a.getAttribute('aria-label'),labels[i]);assert.equal(a.hasAttribute('target'),false);assert.equal(a.hasAttribute('onclick'),false);assert.equal(readFileSync(new URL('..'+a.getAttribute('href'),import.meta.url)).compare(execFileSync('git',['show',base+':'+a.getAttribute('href').slice(1)],{maxBuffer:10*1024*1024})),0);});
+ links.forEach((a,i)=>{assert.equal(a.getAttribute('href'),a.querySelector('img').getAttribute('src'));assert.equal(a.getAttribute('aria-label'),labels[i]);assert.equal(a.hasAttribute('target'),false);assert.equal(a.hasAttribute('onclick'),false);assert.equal(readHistorical(new URL('..'+a.getAttribute('href'),import.meta.url)).compare(execFileSync('git',['show',base+':'+a.getAttribute('href').slice(1)],{maxBuffer:10*1024*1024})),0);});
  const captions=doc.querySelectorAll('.lt-coreFeatureCard .ja-screen-caption').map(text);assert.equal(captions[0],'画像を選ぶと拡大できます。');assert.deepEqual(captions.slice(1),before.querySelectorAll('.lt-coreFeatureCard .ja-screen-caption').map(text).slice(1));
 });
 

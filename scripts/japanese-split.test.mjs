@@ -3,12 +3,12 @@ import {assertReviewedLoanContinuationBytes} from '../tests/helpers/reviewed-loa
 import {normalizeReviewedSplitEditorialSource} from "../tests/helpers/reviewed-language-copy.mjs";
 import test from "node:test";
 import assert from "node:assert/strict";
-import fs from "node:fs";
+import fs from "node:fs"; import {createHistoricalReader} from '../tests/helpers/read-before-ja-es-localizations-20261226.mjs'; const readHistorical=createHistoricalReader(["ja/tools/split-expense-calculator/index.html"]);
 import {execFileSync} from "node:child_process";
 import vm from "node:vm";
 import {webcrypto} from "node:crypto";
 import {parseStaticPage} from "../tests/helpers/static-dom.mjs";
-const read = file => fs.readFileSync(new URL("../"+file,import.meta.url),"utf8");
+const read = file => readHistorical(new URL("../"+file,import.meta.url),"utf8");
 const page=read("tools/split-expense-calculator/index.html");
 const calculator=read("scripts/split-expense-calculator.js"),spanishLocale=read("scripts/split-expense-locale.js"),transferScript=read("scripts/tool-transfer.js"),arabicInput=read("scripts/arabic-number-input.js"),frenchInput=read("scripts/french-number-input.js");
 const frenchCanonical="https://you-owe-me.com/fr/outils/calculateur-partage-depenses/";
@@ -129,5 +129,5 @@ test('Japanese page retains the full source structure, exact FAQ/schema pairs an
 test('Japanese private continuation is presentation-only and preserves every existing language block and non-split private byte',()=>{
  const html=read('private-continuation/split/index.html'),before=execFileSync('git',['show','0714b406:private-continuation/split/index.html'],{encoding:'utf8'});
  for(const lang of ['en','es','de','ar','fr']){const re=new RegExp(`<section id="${lang}"[\\s\\S]*?</section>`);assert.equal(html.match(re)[0],before.match(re)[0]);}assert.equal((html.match(/data-locale=/g)||[]).length,9);assert.match(html,/data-locale="ja"/);assert.match(html,/href="https:\/\/you-owe-me.com\/ja\/tools\/split-expense-calculator\/"/);assert.match(html,/noindex,nofollow,noarchive/);assert.match(html,/no-referrer/);assert.doesNotMatch(read('private-continuation/split/locale.js'),/fetch\(|location\.search|\.cookie|localStorage|sessionStorage/);
- const privateFiles=execFileSync('git',['ls-tree','-r','--name-only','0714b406','private-continuation'],{encoding:'utf8'}).trim().split('\n').filter(f=>!['private-continuation/split/index.html','private-continuation/split/locale.js'].includes(f));for(const f of [...privateFiles,'firebase.exp003.json','.firebaserc'])assertReviewedLoanContinuationBytes(fs.readFileSync(new URL('../'+f,import.meta.url)),execFileSync('git',['show','0714b406:'+f]),f);
+ const privateFiles=execFileSync('git',['ls-tree','-r','--name-only','0714b406','private-continuation'],{encoding:'utf8'}).trim().split('\n').filter(f=>!['private-continuation/split/index.html','private-continuation/split/locale.js'].includes(f));for(const f of [...privateFiles,'firebase.exp003.json','.firebaserc'])assertReviewedLoanContinuationBytes(readHistorical(new URL('../'+f,import.meta.url)),execFileSync('git',['show','0714b406:'+f]),f);
 });

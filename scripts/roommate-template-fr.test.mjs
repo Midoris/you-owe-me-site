@@ -7,7 +7,7 @@ import {normalizeReviewedRoommateTemplateReaderSource} from '../tests/helpers/re
 import {normalizeReviewedAssetHash} from '../tests/helpers/reviewed-language-copy.mjs';
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import fs from 'node:fs';
+import fs from 'node:fs'; import {createHistoricalReader} from '../tests/helpers/read-before-ja-es-localizations-20261226.mjs'; const readHistorical=createHistoricalReader(["es/herramientas/plantilla-gastos-piso-compartido/index.html"]);
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { pageRuntime } from '../tests/helpers/additional-page-runtime.mjs';
@@ -16,7 +16,7 @@ import { localizedSourceRoute, sharedAssetVersions } from '../content/site-local
 import { renderLocaleHtml } from './sync-site-locales.mjs';
 import { bindIphoneHandoffAnalytics } from './iphone-handoff-analytics-bridge.mjs';
 const route='/fr/outils/tableau-depenses-colocation/';
-const read=path=>normalizeReviewedRoommateTemplateReaderSource(fs.readFileSync(new URL('../'+path,import.meta.url),'utf8'),path);
+const read=path=>normalizeReviewedRoommateTemplateReaderSource(readHistorical(new URL('../'+path,import.meta.url),'utf8'),path);
 const page=read(route.slice(1)+'index.html');
 const controller=read('scripts/roommate-expense-tracker-template-fr.js');
 const expected=JSON.parse(read('tests/fixtures/french-roommate-template-copy.json'));
@@ -125,7 +125,7 @@ test('English workbook,CSV,hero,builder,story and French Store assets remain byt
 
 // 095 Arabic inverse belongs only to the historical comparison above. These
 // assertions read the active page and reject individual real DOM mutations.
-const ar095Bytes=file=>fs.readFileSync(new URL('../'+file,import.meta.url));
+const ar095Bytes=file=>readHistorical(new URL('../'+file,import.meta.url));
 const ar095Baseline=execFileSync('git',['show','9f9ffa29:'+roommateArReaderReview.file],{encoding:'utf8'});
 test('095 active Arabic workbook preserves the complete source, actions, isolates and unique inverse',()=>{
  const current=ar095Bytes(roommateArReaderReview.file).toString();

@@ -3,7 +3,7 @@ import {normalizeReviewedJaTop10Source} from '../tests/helpers/reviewed-ja-top10
 import { normalizeReviewedBorrowJaReaderSource as restoreBorrowReader } from '../tests/helpers/reviewed-borrow-ja-reader.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {readFileSync} from 'node:fs';
+import {readFileSync} from 'node:fs'; import {createHistoricalReader} from '../tests/helpers/read-before-ja-es-localizations-20261226.mjs'; const readHistorical=createHistoricalReader(["content/site-locales.mjs","ja/blog/how-to-ask-to-borrow-money-from-a-friend-without-making-it-awkward/index.html","sitemap.xml"]);
 import {execFileSync} from 'node:child_process';
 import {parseStaticPage} from '../tests/helpers/static-dom.mjs';
 import {pageRuntime} from '../tests/helpers/additional-page-runtime.mjs';
@@ -12,7 +12,7 @@ import {normalizeReviewedJapaneseRecordOpeningSource,normalizeReviewedJapaneseBo
 import {contentRegistry} from '../content/content-registry.mjs';
 import {renderLocaleHtml} from './sync-site-locales.mjs';
 const base='4c505616d4098b0e258d3a3f1153d6e65318297b',route='/ja/blog/how-to-ask-to-borrow-money-from-a-friend-without-making-it-awkward/',file=route.slice(1)+'index.html',cssFile='styles/borrow-ja.css',jsFile='scripts/borrow-ja.js';
-const read=f=>normalizeReviewedJaTop10Source(readFileSync(new URL('../'+f,import.meta.url),'utf8'),f),old=f=>execFileSync('git',['show',base+':'+f],{encoding:'utf8',maxBuffer:10*1024*1024}),html=read(file),prior=old(file),doc=parseStaticPage(html),before=parseStaticPage(prior),attrs=n=>{assert.ok(n);return Object.fromEntries(n.attributes);},text=n=>{assert.ok(n);return n.textContent.replace(/\s+/g,' ').trim();};
+const read=f=>normalizeReviewedJaTop10Source(readHistorical(new URL('../'+f,import.meta.url),'utf8'),f),old=f=>execFileSync('git',['show',base+':'+f],{encoding:'utf8',maxBuffer:10*1024*1024}),html=read(file),prior=old(file),doc=parseStaticPage(html),before=parseStaticPage(prior),attrs=n=>{assert.ok(n);return Object.fromEntries(n.attributes);},text=n=>{assert.ok(n);return n.textContent.replace(/\s+/g,' ').trim();};
 const fixture=JSON.parse(read('tests/fixtures/japanese-borrow-copy.json'));
 const records=[...fixture.messages.map(n=>({id:'ja_borrow_'+n.key,payload:n.text,tone:'respectful',category:'friend_borrow'})),{id:'ja_borrow_record',payload:fixture.record.text,tone:'clear',category:'record'}];
 function rawJsonLd(source){const all=[];for(const tag of source.matchAll(/<script\b[^>]*>/g)){const start=tag.index+tag[0].length,end=source.indexOf('</script>',start);assert.ok(end>=start);if(tag[0].includes('type="application/ld+json"'))all.push(JSON.parse(source.slice(start,end)));}assert.equal(all.length,1);return all[0]['@graph'];}

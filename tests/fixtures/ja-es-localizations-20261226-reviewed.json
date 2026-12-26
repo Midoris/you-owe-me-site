@@ -1,0 +1,696 @@
+{
+  "content/site-locales.mjs": {
+    "before": "3ba8be4911be271e7c4b4f62c96fd427dcefea752ad8f3ede71d69d0bc3a45c9",
+    "after": "08094b11932972e3ce4af57396ea46939f571728f9878b6806e7d78d484c16be",
+    "pairs": [
+      [
+        "    }\n  },\n  {\n    \"en\": \"/features/\",\n    \"es\": \"/es/funciones/\",\n    \"relatedPages\": [],\n    \"relatedTools\": [\"/es/herramientas/registro-de-pagos-de-prestamos-personales/\"],\n    \"relatedSolutions\": [\"/es/soluciones/seguimiento-de-prestamos-personales/\", \"/es/soluciones/app-para-registrar-dinero-adeudado/\"],\n    \"title\": \"Funciones de You Owe Me\",\n    \"updated\": \"2026-12-26\",\n    \"complete\": true,\n    \"discoveryDescription\": \"Consulta cómo llevar los saldos por persona, registrar cuotas, repartir gastos y compartir movimientos con otra persona.\",\n    \"registry\": {\n      \"primaryAudience\": \"Personas que quieren llevar cuentas de préstamos y gastos compartidos.\",\n      \"problemSolved\": \"Explica cómo registrar pagos y elegir quién puede consultar o editar los datos.\",\n      \"useWhen\": \"Al decidir qué funciones usar para llevar las cuentas.\",\n      \"primaryCta\": \"Probar el registro de pagos\",\n      \"nextStep\": \"Revisar las opciones y crear un registro en la app.\"\n    }\n  },\n  {\n    \"en\": \"/tools/personal-loan-payment-tracker/\",\n    \"es\": \"/es/herramientas/registro-de-pagos-de-prestamos-personales/\",\n    \"relatedPages\": [\"/es/funciones/\"],\n    \"relatedTools\": [\"/tools/partial-repayment-calculator/\", \"/tools/running-balance-calculator/\"],\n    \"relatedSolutions\": [\"/es/soluciones/seguimiento-de-prestamos-personales/\"],\n    \"assetVersions\": {\n      \"/scripts/personal-loan-payment-tracker-localized.js\": \"jaes20261226-1\",\n      \"/scripts/personal-loan-payment-tracker-es.js\": \"jaes20261226-1\",\n      \"/styles/reader-loan-payment-tracker-localized.css\": \"jaes20261226-1\"\n    },\n    \"title\": \"Registro de pagos de un préstamo personal\",\n    \"updated\": \"2026-12-26\",\n    \"complete\": true,\n    \"discoveryDescription\": \"Anota pagos y préstamos adicionales, compara los pagos con las cuotas acordadas y descarga el historial en CSV sin registrarte.\",\n    \"registry\": {\n      \"primaryAudience\": \"Personas que prestaron o pidieron dinero a familiares o amigos.\",\n      \"problemSolved\": \"Calcula el saldo pendiente y muestra cuánto falta para completar cada cuota.\",\n      \"useWhen\": \"Cuando hay pagos parciales o cambia el importe prestado.\",\n      \"primaryCta\": \"Registrar pagos\",\n      \"nextStep\": \"Ingresar el saldo inicial y los movimientos posteriores.\"\n    }\n  },\n\n];\n\n",
+        "    }\n  },\n];\n\n"
+      ],
+      [
+        "    \"nextStep\": \"You Owe Meで相手ごとの残額を記録する\"\n  }\n},\n  {\n    \"en\": \"/features/\",\n    \"ja\": \"/ja/features/\",\n    \"relatedPages\": [\"/ja/compare/best-way-to-track-ious-between-people/\"],\n    \"relatedTools\": [\"/ja/tools/personal-loan-payment-tracker/\"],\n    \"relatedSolutions\": [\"/ja/solutions/personal-loan-repayment-tracker/\", \"/ja/solutions/app-to-track-money-owed/\", \"/ja/solutions/shared-expense-tracker/\"],\n    \"title\": \"You Owe Meの機能\",\n    \"updated\": \"2026-12-26\",\n    \"complete\": true,\n    \"discoveryDescription\": \"貸し借りの残額、返済計画、立て替えの精算、相手との共有方法を具体例で紹介します。\",\n    \"registry\": {\n      \"primaryAudience\": \"個人間の貸し借りや立て替えを管理したい方。\",\n      \"problemSolved\": \"残額の確認や履歴の共有に使える機能を整理します。\",\n      \"useWhen\": \"一人で記録するか、相手と共有するかを決めたいとき。\",\n      \"primaryCta\": \"返済記録ツールを試す\",\n      \"nextStep\": \"必要な機能を確認して、アプリで相手を一人登録しましょう。\"\n    }\n  },\n  {\n    \"en\": \"/tools/personal-loan-payment-tracker/\",\n    \"ja\": \"/ja/tools/personal-loan-payment-tracker/\",\n    \"relatedPages\": [\"/ja/features/\"],\n    \"relatedTools\": [\"/tools/partial-repayment-calculator/\", \"/tools/running-balance-calculator/\"],\n    \"relatedSolutions\": [\"/ja/solutions/personal-loan-repayment-tracker/\"],\n    \"assetVersions\": {\n      \"/scripts/personal-loan-payment-tracker-localized.js\": \"jaes20261226-1\",\n      \"/scripts/personal-loan-payment-tracker-ja.js\": \"jaes20261226-1\",\n      \"/styles/reader-loan-payment-tracker-localized.css\": \"jaes20261226-1\"\n    },\n    \"title\": \"貸し借りの返済記録ツール\",\n    \"updated\": \"2026-12-26\",\n    \"complete\": true,\n    \"discoveryDescription\": \"返済や追加の貸し借りを入力し、残額や返済予定との差を確認できる無料ツールです。履歴はCSVで保存できます。\",\n    \"registry\": {\n      \"primaryAudience\": \"友人や家族との貸し借りを1件ずつ確認したい方。\",\n      \"problemSolved\": \"返済のたびに残額を計算し、予定と実績を比較します。\",\n      \"useWhen\": \"一部返済や追加の貸し借りがあったとき。\",\n      \"primaryCta\": \"返済を記録する\",\n      \"nextStep\": \"記録開始日の残額と、その後の取引を入力しましょう。\"\n    }\n  },\n  {\n    \"en\": \"/compare/best-way-to-track-ious-between-people/\",\n    \"ja\": \"/ja/compare/best-way-to-track-ious-between-people/\",\n    \"relatedPages\": [\"/ja/features/\"],\n    \"relatedTools\": [\"/ja/tools/personal-loan-payment-tracker/\"],\n    \"relatedSolutions\": [\"/ja/solutions/app-to-track-money-owed/\", \"/ja/solutions/shared-expense-tracker/\", \"/ja/solutions/roommate-expense-tracker/\"],\n    \"title\": \"お金の貸し借りの記録方法\",\n    \"updated\": \"2026-12-26\",\n    \"complete\": true,\n    \"discoveryDescription\": \"メモ、表計算、アプリなど7つの方法を比較。コピーできる記入例で、立て替えと返済の残額を確認できます。\",\n    \"registry\": {\n      \"primaryAudience\": \"個人間の貸し借りを記録する方法を選びたい方。\",\n      \"problemSolved\": \"取引の頻度や記録を共有する人数に合う方法がわかります。\",\n      \"useWhen\": \"一度の立て替えや、繰り返す返済の記録を始めるとき。\",\n      \"primaryCta\": \"記録用のテンプレートをコピー\",\n      \"nextStep\": \"記入例の名前と金額を自分のものに置き換えましょう。\"\n    }\n  },\n  {\n    \"en\": \"/solutions/shared-expense-tracker/\",\n    \"ja\": \"/ja/solutions/shared-expense-tracker/\",\n    \"relatedPages\": [\"/ja/compare/best-way-to-track-ious-between-people/\", \"/ja/blog/how-to-keep-track-of-who-owes-you-money/\"],\n    \"relatedTools\": [\"/ja/tools/roommate-expense-tracker-template/\"],\n    \"relatedSolutions\": [\"/ja/solutions/roommate-expense-tracker/\"],\n    \"title\": \"立て替えと割り勘の管理\",\n    \"updated\": \"2026-12-26\",\n    \"complete\": true,\n    \"discoveryDescription\": \"支払った人と負担額を分けて記録し、一部だけ返してもらったときや、お互いに立て替えたときの差額を計算します。\",\n    \"registry\": {\n      \"primaryAudience\": \"友人や家族と費用を分けている方。\",\n      \"problemSolved\": \"相手の負担分と実際の返済から、精算に必要な金額がわかります。\",\n      \"useWhen\": \"立て替えと返済が何度か続いたとき。\",\n      \"primaryCta\": \"精算の流れを見る\",\n      \"nextStep\": \"支払った総額と一人ずつの負担分を確認しましょう。\"\n    }\n  },\n  {\n    \"en\": \"/solutions/roommate-expense-tracker/\",\n    \"ja\": \"/ja/solutions/roommate-expense-tracker/\",\n    \"relatedPages\": [\"/ja/compare/best-way-to-track-ious-between-people/\", \"/ja/blog/how-to-keep-track-of-who-owes-you-money/\"],\n    \"relatedTools\": [\"/ja/tools/personal-loan-payment-tracker/\"],\n    \"relatedSolutions\": [\"/ja/solutions/shared-expense-tracker/\"],\n    \"title\": \"ルームシェアの費用管理\",\n    \"updated\": \"2026-12-26\",\n    \"complete\": true,\n    \"discoveryDescription\": \"家賃や光熱費、日用品の負担分と支払いを分け、前月の残額を二重に数えずに精算する方法です。\",\n    \"registry\": {\n      \"primaryAudience\": \"ルームメイトと生活費を分けている方。\",\n      \"problemSolved\": \"費用ごとに負担する人を決め、月をまたぐ残額を整理します。\",\n      \"useWhen\": \"月末の精算や退去前の確認をするとき。\",\n      \"primaryCta\": \"家計管理のテンプレートを使う\",\n      \"nextStep\": \"今月の負担分と実際にやり取りした金額を照らし合わせましょう。\"\n    }\n  },\n\n];\nexport const japaneseShared = Object.freeze({\n",
+        "    \"nextStep\": \"You Owe Meで相手ごとの残額を記録する\"\n  }\n}\n];\nexport const japaneseShared = Object.freeze({\n"
+      ],
+      [
+        "    \"/styles/split-expense-calculator.css\": \"split20261212-1\",\n      },\n      \"/tools/personal-loan-payment-tracker/\": {\n        \"/scripts/analytics.js\": \"editorial20261201-12\",\n      },\n      \"/blog/how-to-ask-to-borrow-money-from-a-friend-without-making-it-awkward/\": {\n   ",
+        "    \"/styles/split-expense-calculator.css\": \"split20261212-1\",\n      },\n      \"/blog/how-to-ask-to-borrow-money-from-a-friend-without-making-it-awkward/\": {\n   "
+      ],
+      [
+        "setVersion, versionedAssets: [...spanishVersionedAssets, \"/scripts/borrow-es.js\", \"/scripts/personal-loan-payment-tracker-localized.js\", \"/scripts/personal-loan-payment-tracker-es.js\", \"/styles/reader-loan-payment-tracker-localized.css\"], sectionMarker: \"spanish\", sectionClass: \"site-spanish-section\", nextStepComment: \"Spanish next steps are authored in this page; the English module builder does not own this block.\", registrySkipReason: \"Spanish next steps are translated in the public HTML; the English module generator must not overwrite them.\" },\n  { code: \"de\", label: \"Deutsch\", home: \"/de/\", pages: germanPages, shared: germanShared, assetVersion: germanAssetVersion, versionedAssets: spanishVersionedAssets, sectionMarker: \"german\", sectionClass: \"site-locale-section\", nextStepComment: \"Localized next steps are authored in this page; the English module builder does not own this block.\", registrySkipReason: \"Localized next steps are translated in the public HTML; the English module generator must not overwrite them.\" },\n  { code: \"ar\", label: \"العربية\", direction: \"rtl\", home: \"/ar/\", pages: arabicPages, shared: arabicShared, assetVersion: \"ar20261020\", versionedAssets: [...spanishVersionedAssets, \"/scripts/arabic-number-input.js\"], sectionMarker: \"arabic\", sectionClass: \"site-locale-section\", nextStepComment: \"Localized next steps are authored in this page; the English module builder does not own this block.\", registrySkipReason: \"Localized next steps are translated in the public HTML; the English module generator must not overwrite them.\" },\n  { code: \"fr\", label: \"Français\", home: \"/fr/\", pages: frenchPages, shared: frenchShared, assetVersion: \"fr20261020\", versionedAssets: [...spanishVersionedAssets, \"/scripts/french-number-input.js\", \"/scripts/borrow-fr.js\"], sectionMarker: \"french\", sectionClass: \"site-locale-section\", nextStepComment: \"Localized next steps are authored in this page; the English module builder does not own this block.\", registrySkipReason: \"Localized next steps are translated in the public HTML; the English module generator must not overwrite them.\" },\n  { code: \"ja\", label: \"日本語\", home: \"/ja/\", pages: japanesePages, shared: japaneseShared, assetVersion: \"ja20261031\", versionedAssets: [...spanishVersionedAssets, \"/scripts/borrow-ja.js\", \"/scripts/personal-loan-payment-tracker-localized.js\", \"/scripts/personal-loan-payment-tracker-ja.js\", \"/styles/reader-loan-payment-tracker-localized.css\"], sectionMarker: \"japanese\", sectionClass: \"site-locale-section\", nextStepCom",
+        "setVersion, versionedAssets: [...spanishVersionedAssets, \"/scripts/borrow-es.js\"], sectionMarker: \"spanish\", sectionClass: \"site-spanish-section\", nextStepComment: \"Spanish next steps are authored in this page; the English module builder does not own this block.\", registrySkipReason: \"Spanish next steps are translated in the public HTML; the English module generator must not overwrite them.\" },\n  { code: \"de\", label: \"Deutsch\", home: \"/de/\", pages: germanPages, shared: germanShared, assetVersion: germanAssetVersion, versionedAssets: spanishVersionedAssets, sectionMarker: \"german\", sectionClass: \"site-locale-section\", nextStepComment: \"Localized next steps are authored in this page; the English module builder does not own this block.\", registrySkipReason: \"Localized next steps are translated in the public HTML; the English module generator must not overwrite them.\" },\n  { code: \"ar\", label: \"العربية\", direction: \"rtl\", home: \"/ar/\", pages: arabicPages, shared: arabicShared, assetVersion: \"ar20261020\", versionedAssets: [...spanishVersionedAssets, \"/scripts/arabic-number-input.js\"], sectionMarker: \"arabic\", sectionClass: \"site-locale-section\", nextStepComment: \"Localized next steps are authored in this page; the English module builder does not own this block.\", registrySkipReason: \"Localized next steps are translated in the public HTML; the English module generator must not overwrite them.\" },\n  { code: \"fr\", label: \"Français\", home: \"/fr/\", pages: frenchPages, shared: frenchShared, assetVersion: \"fr20261020\", versionedAssets: [...spanishVersionedAssets, \"/scripts/french-number-input.js\", \"/scripts/borrow-fr.js\"], sectionMarker: \"french\", sectionClass: \"site-locale-section\", nextStepComment: \"Localized next steps are authored in this page; the English module builder does not own this block.\", registrySkipReason: \"Localized next steps are translated in the public HTML; the English module generator must not overwrite them.\" },\n  { code: \"ja\", label: \"日本語\", home: \"/ja/\", pages: japanesePages, shared: japaneseShared, assetVersion: \"ja20261031\", versionedAssets: [...spanishVersionedAssets, \"/scripts/borrow-ja.js\"], sectionMarker: \"japanese\", sectionClass: \"site-locale-section\", nextStepCom"
+      ],
+      [
+        "page[locale.code] === locale.home ? \"/\" : localized(\"/\"),\n        relatedPages: (page.relatedPages || source.relatedPages).map(localized),\n        relatedTools: (page.relatedTools || source.relatedTools).map(localized),\n        relatedSolutions: (page.relatedSolutions || source.relatedSolutions).map(localized),\n        appStoreCpp: \"general\", appStoreDestinationState: \"defa",
+        "page[locale.code] === locale.home ? \"/\" : localized(\"/\"),\n        relatedPages: source.relatedPages.map(localized),\n        relatedTools: source.relatedTools.map(localized),\n        relatedSolutions: source.relatedSolutions.map(localized),\n        appStoreCpp: \"general\", appStoreDestinationState: \"defa"
+      ]
+    ]
+  },
+  "scripts/sync-site-locales.mjs": {
+    "before": "a42faba87daf1c47df26ad500d994896423651e6ff7e8c6680dd5e396178c618",
+    "after": "c1f97a5caf403e5e1cb05d7dc296a3640ed8aa0cdee68c70a96ebddc69cdfbc2",
+    "pairs": [
+      [
+        "ymentSource = \"/blog/how-to-remind-someone-they-owe-you-money-politely/\";\nconst japaneseGuideNavigationRoutes = new Set([\n  \"/ja/compare/best-way-to-track-ious-between-people/\",\n  \"/ja/solutions/shared-expense-tracker/\",\n  \"/ja/solutions/roommate-expense-tracker/\",\n]);\nconst spanishDisclosureRoutes = new Set([\n  \"/es/soluciones/app-para-registrar-dinero-",
+        "ymentSource = \"/blog/how-to-remind-someone-they-owe-you-money-politely/\";\nconst spanishDisclosureRoutes = new Set([\n  \"/es/soluciones/app-para-registrar-dinero-"
+      ],
+      [
+        "ce('<ul class=\"links langs\">', match => match + switcher)\n    : html.replace(/(<(?:div|footer) id=\"copyright\">\\s*<ul>)/, \"$1\" + switcher);\n  // Shared correctness fixes also ",
+        "ce('<ul class=\"links langs\">', match => match + switcher)\n    : html.replace(/(<div id=\"copyright\">\\s*<ul>)/, \"$1\" + switcher);\n  // Shared correctness fixes also "
+      ],
+      [
+        " (${locale.shared.englishFallback})`;\n  const home = localized(\"/\");\n  const navigationLabel = section => lang === \"ja\" && section === \"tools\" && japaneseGuideNavigationRoutes.has(route)\n    ? esc(locale.shared.navigation[section]).replace(\"・\", \"・<wbr>\").replace(\"テンプレート\", '<span class=\"ja-term\">テンプレート</span>')\n    : locale.shared.navigation[section];\n  const navItems = `<li${englishRoute === \"/\" ? ' class=\"active\"' : \"\"}><a href=\"${home}\">${lang === \"pt\" ? esc(locale.shared.navigation.home) : lang === \"ar\" ? '<bdi dir=\"ltr\">You Owe Me</bdi>' : \"You Owe Me\"}${home === \"/\" ? fallback : \"\"}</a></li>` + sections.map(section => `<li${englishRoute.startsWith(`/${section}/`) ? ' class=\"active\"' : \"\"}><a href=\"/${section}/\">${navigationLabel(section)}${fallback}</a></li>`).join(\"\");\n  html = html.replace(/(<nav id=\"nav\"[^>]*>\\s*<ul class=\"links\">)[\\s\\S]*?(<\\/ul>\\s*<\\/nav>)/, `$1\\n          ${navItems}\\n        $2`);\n  html = html.replace(/(<(?:div|footer) id=\"copyright\">)[\\s\\S]*?(<\\/ul>)/, footer => {\n    for (const [href, label] of [...sections.map(section => [`/${section}/`, locale.shared.navigation[section]]), ...Object.entries(locale.shared.footer)]) {\n      footer = footer.replace(new RegExp(`(<a href=\"${regexEsc(href)}\">)[\\\\s\\\\S]*?(<\\\\/a>)`, \"g\"), `$1${href === \"/tools/\" ? navigationLabel(\"tools\") : label}${fallback}$2`);\n    }\n    return footer;\n",
+        " (${locale.shared.englishFallback})`;\n  const home = localized(\"/\");\n  const navItems = `<li${englishRoute === \"/\" ? ' class=\"active\"' : \"\"}><a href=\"${home}\">${lang === \"pt\" ? esc(locale.shared.navigation.home) : lang === \"ar\" ? '<bdi dir=\"ltr\">You Owe Me</bdi>' : \"You Owe Me\"}${home === \"/\" ? fallback : \"\"}</a></li>` + sections.map(section => `<li${englishRoute.startsWith(`/${section}/`) ? ' class=\"active\"' : \"\"}><a href=\"/${section}/\">${locale.shared.navigation[section]}${fallback}</a></li>`).join(\"\");\n  html = html.replace(/(<nav id=\"nav\"[^>]*>\\s*<ul class=\"links\">)[\\s\\S]*?(<\\/ul>\\s*<\\/nav>)/, `$1\\n          ${navItems}\\n        $2`);\n  html = html.replace(/(<div id=\"copyright\">)[\\s\\S]*?(<\\/ul>)/, footer => {\n    for (const [href, label] of [...sections.map(section => [`/${section}/`, locale.shared.navigation[section]]), ...Object.entries(locale.shared.footer)]) {\n      footer = footer.replace(new RegExp(`(<a href=\"${regexEsc(href)}\">)[\\\\s\\\\S]*?(<\\\\/a>)`, \"g\"), `$1${label}${fallback}$2`);\n    }\n    return footer;\n"
+      ],
+      [
+        ">]*>)([\\\\s\\\\S]*?)(<\\\\/a>)`, \"g\"), (original, start, hash, end, label, close) => {\n      // The new JA/ES manual trackers do not translate the English importer.\n      const englishImport = [\"ja\", \"es\"].includes(lang)\n        && target.en === \"/tools/personal-loan-payment-tracker/\"\n        && [\"#import-loan-history\", \"#loan-import-guide\"].includes(hash);\n      if (/\\blang=\"en\"/.test(start + end) || englishImport) return original;\n      return `${start}${target[lang]}${hash || \"\"}${end}${label.replace(new RegExp(lang === \"ja\" ? `\\\\s*（${regexEsc(locale.shared.englishFallback)}）` : `\\\\s*\\\\(${regexEsc(locale.shared.englishFallback)}\\\\)`, \"g\"), \"\").replace(/<span class=\"site-locale-fallback\">\\s*<\\/span>/g, \"\")}${close}`;\n    });\n  }\n  if ([\"ja\", \"es\"].includes(lang)) {\n    const nativeRoutes = new Set(completed.map(page => page[lang]));\n    const fallbackLabel = new RegExp(lang === \"ja\" ? `\\\\s*（${regexEsc(locale.shared.englishFallback)}）` : `\\\\s*\\\\(${regexEsc(locale.shared.englishFallback)}\\\\)`, \"g\");\n    html = html.replace(/<a\\b[^>]*>/g, tag => {\n      const href = tag.match(/\\shref=\"([^\"]+)\"/)?.[1]?.split(/[?#]/)[0];\n      if (!nativeRoutes.has(href) || /\\blang=\"en\"/.test(tag)) return tag;\n      return tag.replace(/\\baria-label=\"([^\"]*)\"/g, (attribute, label) => `aria-label=\"${label.replace(fallbackLabel, \"\")}\"`);\n    });\n  }\n  const nav = completed.map(target => `<a href=\"${target[lang]}\"${target[",
+        ">]*>)([\\\\s\\\\S]*?)(<\\\\/a>)`, \"g\"), (original, start, hash, end, label, close) => /\\blang=\"en\"/.test(start + end) ? original : `${start}${target[lang]}${hash || \"\"}${end}${label.replace(new RegExp(lang === \"ja\" ? `\\\\s*（${regexEsc(locale.shared.englishFallback)}）` : `\\\\s*\\\\(${regexEsc(locale.shared.englishFallback)}\\\\)`, \"g\"), \"\").replace(/<span class=\"site-locale-fallback\">\\s*<\\/span>/g, \"\")}${close}`);\n  }\n  const nav = completed.map(target => `<a href=\"${target[lang]}\"${target["
+      ],
+      [
+        "ry>${esc(locale.shared.sectionLabel)}</summary>${sectionNav}</details>`\n      : [\"ja\", \"es\"].includes(lang)\n      ? `<details class=\"site-${lang === \"ja\" ? \"japanese\" : \"spanish\"}-disclosure\"><summary>${esc(locale.shared.sectionLabel)}</summary>${sectionNav}</details>`\n      : sectionNav;\n  if (productHome) {\n",
+        "ry>${esc(locale.shared.sectionLabel)}</summary>${sectionNav}</details>`\n      : sectionNav;\n  if (productHome) {\n"
+      ]
+    ]
+  },
+  "scripts/app-language-support-scope.mjs": {
+    "before": "ba7996a7bb0ea776d26e80cea6728a9e28a4ca11ec9151bdebc804c031b85182",
+    "after": "03c2d6de4cfab2f58441e5191d8a96a6f91eb6235af79c567903ac28d96c30b3",
+    "pairs": [
+      [
+        "/blog/how-to-ask-to-borrow-money-from-a-friend-without-making-it-awkward/\",\n  \"/ja/features/\",\n  \"/ja/tools/personal-loan-payment-tracker/\",\n  \"/ja/compare/best-way-to-track-ious-between-people/\",\n  \"/ja/solutions/shared-expense-tracker/\",\n  \"/ja/solutions/roommate-expense-tracker/\",\n  \"/features/\",\n  \"/live-link/\",\n",
+        "/blog/how-to-ask-to-borrow-money-from-a-friend-without-making-it-awkward/\",\n  \"/features/\",\n  \"/live-link/\",\n"
+      ]
+    ]
+  },
+  "sitemap.xml": {
+    "before": "6184d3248505458ac1803e186ec6586ad5a97a66984b9dcec948ec613838ca14",
+    "after": "08742d65c012288f39999d26131ec675930d65b6fd329750e41ede2391eb02d0",
+    "pairs": [
+      [
+        "  </url>\n  <url>\n    <loc>https://you-owe-me.com/es/funciones/</loc>\n    <lastmod>2026-12-26</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>0.9</priority>\n  </url>\n  <url>\n    <loc>https://you-owe-me.com/es/herramientas/registro-de-pagos-de-prestamos-personales/</loc>\n    <lastmod>2026-12-26</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>0.88</priority>\n  </url>\n  <url>\n    <loc>https://you-owe-me.com/de/</loc>\n    <lastmod>2026-12-22</lastmod>\n",
+        "  </url>\n  <url>\n    <loc>https://you-owe-me.com/de/</loc>\n    <lastmod>2026-12-22</lastmod>\n"
+      ],
+      [
+        "  </url>\n  <url>\n    <loc>https://you-owe-me.com/ja/features/</loc>\n    <lastmod>2026-12-26</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>0.9</priority>\n  </url>\n  <url>\n    <loc>https://you-owe-me.com/ja/tools/personal-loan-payment-tracker/</loc>\n    <lastmod>2026-12-26</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>0.88</priority>\n  </url>\n  <url>\n    <loc>https://you-owe-me.com/ja/compare/best-way-to-track-ious-between-people/</loc>\n    <lastmod>2026-12-26</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>0.8</priority>\n  </url>\n  <url>\n    <loc>https://you-owe-me.com/ja/solutions/shared-expense-tracker/</loc>\n    <lastmod>2026-12-26</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>0.85</priority>\n  </url>\n  <url>\n    <loc>https://you-owe-me.com/ja/solutions/roommate-expense-tracker/</loc>\n    <lastmod>2026-12-26</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>0.85</priority>\n  </url>\n  <url>\n    <loc>https://you-owe-me.com/pt/</loc>\n    <lastmod>2026-12-22</lastmod>\n",
+        "  </url>\n  <url>\n    <loc>https://you-owe-me.com/pt/</loc>\n    <lastmod>2026-12-22</lastmod>\n"
+      ]
+    ]
+  },
+  "llms.txt": {
+    "before": "87db94497d874017c5927ce0441b39c5b6aa33fa7719ee21abdc058faf2e7361",
+    "after": "0034970e1f14fd19dadc42bda5f1b47fd82be2ca4f5d88bece7276aa9acfbe44",
+    "pairs": [
+      [
+        "nte. Plantilla gratis en español para Excel y Google Sheets, de 2 a 6 personas.\n- [Funciones de You Owe Me](https://you-owe-me.com/es/funciones/) — Consulta cómo llevar los saldos por persona, registrar cuotas, repartir gastos y compartir movimientos con otra persona.\n- [Registro de pagos de un préstamo personal](https://you-owe-me.com/es/herramientas/registro-de-pagos-de-prestamos-personales/) — Anota pagos y préstamos adicionales, compara los pagos con las cuotas acordadas y descarga el historial en CSV sin registrarte.\n<!-- spanish-pages:end -->\n\n",
+        "nte. Plantilla gratis en español para Excel y Google Sheets, de 2 a 6 personas.\n<!-- spanish-pages:end -->\n\n"
+      ],
+      [
+        "家賃、光熱費、食費と精算をまとめて記録。2〜6人で使える日本語の無料Excel・Googleスプレッドシートテンプレート。均等割りにも、決めた負担額にも対応。\n- [You Owe Meの機能](https://you-owe-me.com/ja/features/) — 貸し借りの残額、返済計画、立て替えの精算、相手との共有方法を具体例で紹介します。\n- [貸し借りの返済記録ツール](https://you-owe-me.com/ja/tools/personal-loan-payment-tracker/) — 返済や追加の貸し借りを入力し、残額や返済予定との差を確認できる無料ツールです。履歴はCSVで保存できます。\n- [お金の貸し借りの記録方法](https://you-owe-me.com/ja/compare/best-way-to-track-ious-between-people/) — メモ、表計算、アプリなど7つの方法を比較。コピーできる記入例で、立て替えと返済の残額を確認できます。\n- [立て替えと割り勘の管理](https://you-owe-me.com/ja/solutions/shared-expense-tracker/) — 支払った人と負担額を分けて記録し、一部だけ返してもらったときや、お互いに立て替えたときの差額を計算します。\n- [ルームシェアの費用管理](https://you-owe-me.com/ja/solutions/roommate-expense-tracker/) — 家賃や光熱費、日用品の負担分と支払いを分け、前月の残額を二重に数えずに精算する方法です。\n<!-- japanese-pages:end -->\n\n",
+        "家賃、光熱費、食費と精算をまとめて記録。2〜6人で使える日本語の無料Excel・Googleスプレッドシートテンプレート。均等割りにも、決めた負担額にも対応。\n<!-- japanese-pages:end -->\n\n"
+      ]
+    ]
+  },
+  "es/blog/como-llevar-el-control-de-quien-te-debe-dinero/index.html": {
+    "before": "0ce4521e9f35ba4c474da0061410cdec5fa26dd0cec14240320011f6024e651b",
+    "after": "1d64facf3c2cfac424ba72bc569f6962682ccc8247d3d6afcab065ac7ea14bd1",
+    "pairs": [
+      [
+        "</li><li><a href=\"/es/funciones/\">Funciones</a></li><li>",
+        "</li><li><a href=\"/features/\">Funciones (en inglés)</a></li><li>"
+      ],
+      [
+        "ta-reader-article-feedback>\n          <!-- spanish-section:start -->\n          <details class=\"site-spanish-disclosure\"><summary>Páginas en español</summary><nav class=\"site-spanish-section\" aria-label=\"Páginas en español\"><a href=\"/es/\">",
+        "ta-reader-article-feedback>\n          <!-- spanish-section:start -->\n          <nav class=\"site-spanish-section\" aria-label=\"Páginas en español\"><a href=\"/es/\">"
+      ],
+      [
+        "s/plantilla-gastos-piso-compartido/\">Plantilla de gastos del piso compartido</a>\n              <a href=\"/es/funciones/\">Funciones de You Owe Me</a>\n              <a href=\"/es/herramientas/registro-de-pagos-de-prestamos-personales/\">Registro de pagos de un préstamo personal</a></nav></details>\n          <!-- spanish-section:end -->\n          <script src=\"/scripts/reader-",
+        "s/plantilla-gastos-piso-compartido/\">Plantilla de gastos del piso compartido</a></nav>\n          <!-- spanish-section:end -->\n          <script src=\"/scripts/reader-"
+      ],
+      [
+        "</li>\n          <li><a href=\"/es/funciones/\">Funciones</a></li>\n          <li>",
+        "</li>\n          <li><a href=\"/features/\">Funciones (en inglés)</a></li>\n          <li>"
+      ]
+    ]
+  },
+  "es/blog/como-pedir-dinero-prestado-a-un-amigo/index.html": {
+    "before": "3f67069d65e277b92894465eaa5e9864d176e072ed93e6b84ac210db706f0d1c",
+    "after": "8315e8c0495b81c1537a72d89f5540ddcad5b5351b2a6d0f321533188166c425",
+    "pairs": [
+      [
+        "</li><li><a href=\"/es/funciones/\">Funciones</a></li><li>",
+        "</li><li><a href=\"/features/\">Funciones (en inglés)</a></li><li>"
+      ],
+      [
+        "s/plantilla-gastos-piso-compartido/\">Plantilla de gastos del piso compartido</a>\n              <a href=\"/es/funciones/\">Funciones de You Owe Me</a>\n              <a href=\"/es/herramientas/registro-de-pagos-de-prestamos-personales/\">Registro de pagos de un préstamo personal</a></nav></details>",
+        "s/plantilla-gastos-piso-compartido/\">Plantilla de gastos del piso compartido</a></nav></details>"
+      ],
+      [
+        "</li>\n          <li><a href=\"/es/funciones/\">Funciones</a></li>\n          <li>",
+        "</li>\n          <li><a href=\"/features/\">Funciones (en inglés)</a></li>\n          <li>"
+      ]
+    ]
+  },
+  "es/blog/como-pedir-que-te-devuelvan-dinero/index.html": {
+    "before": "ea2bda1f46e9e5a669b1a64a921ee46435a509a40ab48acf62e5cda75a68b7a2",
+    "after": "42abcd4e7dfcecc85266e9359a081a0a91d7924f727b31ce63545f149ab2fd3a",
+    "pairs": [
+      [
+        "</li><li><a href=\"/es/funciones/\">Funciones</a></li><li>",
+        "</li><li><a href=\"/features/\">Funciones (en inglés)</a></li><li>"
+      ],
+      [
+        "s/plantilla-gastos-piso-compartido/\">Plantilla de gastos del piso compartido</a>\n              <a href=\"/es/funciones/\">Funciones de You Owe Me</a>\n              <a href=\"/es/herramientas/registro-de-pagos-de-prestamos-personales/\">Registro de pagos de un préstamo personal</a></nav></details>",
+        "s/plantilla-gastos-piso-compartido/\">Plantilla de gastos del piso compartido</a></nav></details>"
+      ],
+      [
+        "</li>\n          <li><a href=\"/es/funciones/\">Funciones</a></li>\n          <li>",
+        "</li>\n          <li><a href=\"/features/\">Funciones (en inglés)</a></li>\n          <li>"
+      ]
+    ]
+  },
+  "es/herramientas/calculadora-de-gastos-compartidos/index.html": {
+    "before": "f9c1aafe294beaa33d011e46ff434872ed9849fa081ba7295994e88e1369c0a8",
+    "after": "e0eef59f2d5c45ea22633c26886cb551e86176e6d262d77b7890c91d86897561",
+    "pairs": [
+      [
+        "</li><li><a href=\"/es/funciones/\">Funciones</a></li><li>",
+        "</li><li><a href=\"/features/\">Funciones (en inglés)</a></li><li>"
+      ],
+      [
+        "icle class=\"post featured\">\n          <!-- spanish-section:start -->\n          <details class=\"site-spanish-disclosure\"><summary>Páginas en español</summary><nav class=\"site-spanish-section\" aria-label=\"Páginas en español\"><a href=\"/es/\">",
+        "icle class=\"post featured\">\n          <!-- spanish-section:start -->\n          <nav class=\"site-spanish-section\" aria-label=\"Páginas en español\"><a href=\"/es/\">"
+      ],
+      [
+        "s/plantilla-gastos-piso-compartido/\">Plantilla de gastos del piso compartido</a>\n              <a href=\"/es/funciones/\">Funciones de You Owe Me</a>\n              <a href=\"/es/herramientas/registro-de-pagos-de-prestamos-personales/\">Registro de pagos de un préstamo personal</a></nav></details>\n          <!-- spanish-section:end -->\n          <script src=\"/scripts/reader-",
+        "s/plantilla-gastos-piso-compartido/\">Plantilla de gastos del piso compartido</a></nav>\n          <!-- spanish-section:end -->\n          <script src=\"/scripts/reader-"
+      ],
+      [
+        "</li>\n          <li><a href=\"/es/funciones/\">Funciones</a></li>\n          <li>",
+        "</li>\n          <li><a href=\"/features/\">Funciones (en inglés)</a></li>\n          <li>"
+      ]
+    ]
+  },
+  "es/herramientas/plantilla-gastos-piso-compartido/index.html": {
+    "before": "c87aa461ad11671222a859a26e6ac9c4cc915961be91737bd39ead91f942d84b",
+    "after": "186f6505414bc14fa304254ed19eefb226175eaef5b27119e9a223ce8f7036c5",
+    "pairs": [
+      [
+        "</li><li><a href=\"/es/funciones/\">Funciones</a></li><li>",
+        "</li><li><a href=\"/features/\">Funciones (en inglés)</a></li><li>"
+      ],
+      [
+        "iso-compartido/\" aria-current=\"page\">Plantilla de gastos del piso compartido</a>\n              <a href=\"/es/funciones/\">Funciones de You Owe Me</a>\n              <a href=\"/es/herramientas/registro-de-pagos-de-prestamos-personales/\">Registro de pagos de un préstamo personal</a></nav></details>",
+        "iso-compartido/\" aria-current=\"page\">Plantilla de gastos del piso compartido</a></nav></details>"
+      ],
+      [
+        "</li>\n          <li><a href=\"/es/funciones/\">Funciones</a></li>\n          <li>",
+        "</li>\n          <li><a href=\"/features/\">Funciones (en inglés)</a></li>\n          <li>"
+      ]
+    ]
+  },
+  "es/index.html": {
+    "before": "a4e6055e4fae8dcd6c0b493f6698d59192d50dc4feaa9ecf93ff94e03b6e976c",
+    "after": "f5a72f6eacb48cb72cbd823f4fcaf7579feb5d35f102add222d5e79a4039a2da",
+    "pairs": [
+      [
+        "You Owe Me</a><nav><a href=\"#how\">Cómo funciona</a><a href=\"/es/funciones/\" aria-label=\"Funciones\">Funciones</a><a href=\"#reviews\">Reseñas</a><a href=\"/tools/\" aria-label=\"Herra",
+        "You Owe Me</a><nav><a href=\"#how\">Cómo funciona</a><a href=\"/features/\" aria-label=\"Funciones (en inglés)\">Funciones</a><a href=\"#reviews\">Reseñas</a><a href=\"/tools/\" aria-label=\"Herra"
+      ],
+      [
+        " préstamo importante su propio nombre, saldo e historial de pagos.</p><a href=\"/es/funciones/#loan-records\">Registros de préstamos </a>\n<a class=\"full\" href=\"/images/home/es/loans.webp\">Ampliar pantalla</a></div",
+        " préstamo importante su propio nombre, saldo e historial de pagos.</p><a href=\"/features/#loan-records\">Registros de préstamos <span class=\"site-locale-fallback\">(en inglés)</span></a>\n<a class=\"full\" href=\"/images/home/es/loans.webp\">Ampliar pantalla</a></div"
+      ],
+      [
+        "o de pagos. El plan se actualiza a medida que registras los pagos.</p><a href=\"/es/funciones/#repayment-plans\">Planes de pagos </a>\n<a class=\"full\" href=\"/images/home/es/plan.webp\">Ampliar pantalla</a></div>",
+        "o de pagos. El plan se actualiza a medida que registras los pagos.</p><a href=\"/features/#repayment-plans\">Planes de pagos <span class=\"site-locale-fallback\">(en inglés)</span></a>\n<a class=\"full\" href=\"/images/home/es/plan.webp\">Ampliar pantalla</a></div>"
+      ],
+      [
+        "a revisar la semana, el mes o el año, con los detalles a un toque.</p><a href=\"/es/funciones/#stats\" class=\"lt-cardCta\" hreflang=\"en\">Explora las estadísticas</a>\n<a class=\"full\" href=\"/images/shared/screens-734/es/stats.webp\">Ampliar pan",
+        "a revisar la semana, el mes o el año, con los detalles a un toque.</p><a href=\"/features/#stats\" class=\"lt-cardCta\" hreflang=\"en\">Explora las estadísticas (en inglés)</a>\n<a class=\"full\" href=\"/images/shared/screens-734/es/stats.webp\">Ampliar pan"
+      ],
+      [
+        "\"extra\"><p>Movimientos recurrentes y registros en varias monedas.</p>\n<a href=\"/es/funciones/\" data-cta-location=\"features-link\">Más funciones <svg class=\"ico\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M4 12h16m-6-6 ",
+        "\"extra\"><p>Movimientos recurrentes y registros en varias monedas.</p>\n<a href=\"/features/\" data-cta-location=\"features-link\">Más funciones (en inglés) <svg class=\"ico\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M4 12h16m-6-6 "
+      ],
+      [
+        ">Recordatorios y Money Conversations para pedir un pago</li><li><span><a href=\"/es/funciones/#spaces\">Spaces </a> para separar contextos; <a href=\"/es/funciones/#groups\">Grupos </a> para organizar a las personas dentro de un mismo contexto. Sincronización o",
+        ">Recordatorios y Money Conversations para pedir un pago</li><li><span><a href=\"/features/#spaces\">Spaces <span class=\"site-locale-fallback\">(en inglés)</span></a> para separar contextos; <a href=\"/features/#groups\">Grupos <span class=\"site-locale-fallback\">(en inglés)</span></a> para organizar a las personas dentro de un mismo contexto. Sincronización o"
+      ],
+      [
+        "s/plantilla-gastos-piso-compartido/\">Plantilla de gastos del piso compartido</a>\n              <a href=\"/es/funciones/\">Funciones de You Owe Me</a>\n              <a href=\"/es/herramientas/registro-de-pagos-de-prestamos-personales/\">Registro de pagos de un préstamo personal</a></nav></details>\n          <!-- spanish-section:end --></div>",
+        "s/plantilla-gastos-piso-compartido/\">Plantilla de gastos del piso compartido</a></nav></details>\n          <!-- spanish-section:end --></div>"
+      ],
+      [
+        "ss=\"site-locale-fallback\">(en inglés)</span></a> del sitio o abrir un <a href=\"/es/funciones/#live-link\">Live Link </a> compartido por un usuario de iPhone o iPad. Con una invitación para informar de pagos también se puede avisar de un pago desde el navegador sin cuenta; el propietario lo revisa antes de registrar nada. Para mantener el registro se necesita la app para iPhone o iPad, y <a href=\"/es/funciones/#balance-sync\">Balance Sync </a> no está disponible para participantes con Android.</p>\n              </deta",
+        "ss=\"site-locale-fallback\">(en inglés)</span></a> del sitio o abrir un <a href=\"/features/#live-link\">Live Link <span class=\"site-locale-fallback\">(en inglés)</span></a> compartido por un usuario de iPhone o iPad. Con una invitación para informar de pagos también se puede avisar de un pago desde el navegador sin cuenta; el propietario lo revisa antes de registrar nada. Para mantener el registro se necesita la app para iPhone o iPad, y <a href=\"/features/#balance-sync\">Balance Sync <span class=\"site-locale-fallback\">(en inglés)</span></a> no está disponible para participantes con Android.</p>\n              </deta"
+      ],
+      [
+        "n inglés)</span></a>\n<a href=\"/solutions/\">Soluciones (en inglés)</a>\n<a href=\"/es/funciones/\">Funciones</a>\n<a href=\"/reviews/\">Opiniones (en inglés)</a>\n<a href=\"/tools/\">Herramienta",
+        "n inglés)</span></a>\n<a href=\"/solutions/\">Soluciones (en inglés)</a>\n<a href=\"/features/\">Funciones (en inglés)</a>\n<a href=\"/reviews/\">Opiniones (en inglés)</a>\n<a href=\"/tools/\">Herramienta"
+      ],
+      [
+        "nd/icon_3_0.png\" alt=\"\">You Owe Me</a><a href=\"#how\">Cómo funciona</a><a href=\"/es/funciones/\" aria-label=\"Funciones\">Funciones</a><a href=\"#reviews\">Reseñas</a><a href=\"/tools/\" aria-label=\"Herra",
+        "nd/icon_3_0.png\" alt=\"\">You Owe Me</a><a href=\"#how\">Cómo funciona</a><a href=\"/features/\" aria-label=\"Funciones (en inglés)\">Funciones</a><a href=\"#reviews\">Reseñas</a><a href=\"/tools/\" aria-label=\"Herra"
+      ]
+    ]
+  },
+  "es/soluciones/app-para-registrar-dinero-adeudado/index.html": {
+    "before": "c85bd6034cf9bfd62ad40cf0769f1331a017a756a4a909e7f8718fdd3b096a66",
+    "after": "a6fdbabf4a35753a2b065cef2e8b414c416f712c65c407dda99e475ca3db0875",
+    "pairs": [
+      [
+        "</li><li><a href=\"/es/funciones/\">Funciones</a></li><li>",
+        "</li><li><a href=\"/features/\">Funciones (en inglés)</a></li><li>"
+      ],
+      [
+        "s/plantilla-gastos-piso-compartido/\">Plantilla de gastos del piso compartido</a>\n              <a href=\"/es/funciones/\">Funciones de You Owe Me</a>\n              <a href=\"/es/herramientas/registro-de-pagos-de-prestamos-personales/\">Registro de pagos de un préstamo personal</a></nav></details>",
+        "s/plantilla-gastos-piso-compartido/\">Plantilla de gastos del piso compartido</a></nav></details>"
+      ],
+      [
+        "ompartir si solo una persona usa la app (en inglés)</a>\n              <a href=\"/es/funciones/#balance-sync\" class=\"lt-cardCta\">Ver Balance Sync</a>\n            </div>\n            <p>",
+        "ompartir si solo una persona usa la app (en inglés)</a>\n              <a href=\"/features/#balance-sync\" class=\"lt-cardCta\">Ver Balance Sync (en inglés)</a>\n            </div>\n            <p>"
+      ],
+      [
+        "Elige un periodo o un grupo para centrar la revisión.</p>\n            <a href=\"/es/funciones/#stats\" class=\"lt-cardCta\" hreflang=\"en\">Ver las estadísticas en detalle</a>\n          </section>\n          <!-- stats-review:end -->",
+        "Elige un periodo o un grupo para centrar la revisión.</p>\n            <a href=\"/features/#stats\" class=\"lt-cardCta\" hreflang=\"en\">Ver las estadísticas en detalle (en inglés)</a>\n          </section>\n          <!-- stats-review:end -->"
+      ],
+      [
+        "es reabrir la deuda si cambian las circunstancias.</p>\n            <p><a href=\"/es/funciones/#close-as-unpaid\">Descubre cómo funciona Cerrar como impagado y qué movimientos admite</a>.</p>\n          </section>",
+        "es reabrir la deuda si cambian las circunstancias.</p>\n            <p><a href=\"/features/#close-as-unpaid\">Descubre cómo funciona Cerrar como impagado y qué movimientos admite (en inglés)</a>.</p>\n          </section>"
+      ],
+      [
+        "ols/\">herramientas web gratuitas (en inglés)</a> del sitio o abrir un <a href=\"/es/funciones/#live-link\">Live Link</a> compartido por un usuario de iPhone o iPad. Con una invitación para informar de pagos también se puede avisar de un pago desde el navegador sin cuenta; el propietario lo revisa antes de registrar nada. Para mantener el registro se necesita la app para iPhone o iPad, y <a href=\"/es/funciones/#balance-sync\">Balance Sync</a> no está disponible para participantes con Android.</p>\n              </deta",
+        "ols/\">herramientas web gratuitas (en inglés)</a> del sitio o abrir un <a href=\"/features/#live-link\">Live Link (en inglés)</a> compartido por un usuario de iPhone o iPad. Con una invitación para informar de pagos también se puede avisar de un pago desde el navegador sin cuenta; el propietario lo revisa antes de registrar nada. Para mantener el registro se necesita la app para iPhone o iPad, y <a href=\"/features/#balance-sync\">Balance Sync (en inglés)</a> no está disponible para participantes con Android.</p>\n              </deta"
+      ],
+      [
+        "<span class=\"lt-statusChip\">Función disponible</span>\n                <a href=\"/es/funciones/#repayment-plans\" class=\"lt-cardCta\">Ver planes de pagos</a>\n              </article>\n              <article class=\"lt-relatedCard\">",
+        "<span class=\"lt-statusChip\">Función disponible</span>\n                <a href=\"/features/#repayment-plans\" class=\"lt-cardCta\">Ver planes de pagos (en inglés)</a>\n              </article>\n              <article class=\"lt-relatedCard\">"
+      ],
+      [
+        "</li>\n          <li><a href=\"/es/funciones/\">Funciones</a></li>\n          <li>",
+        "</li>\n          <li><a href=\"/features/\">Funciones (en inglés)</a></li>\n          <li>"
+      ]
+    ]
+  },
+  "es/soluciones/seguimiento-de-prestamos-personales/index.html": {
+    "before": "1bb673ce49ae7b61d166601f7d59b584e4d257b297384b334201e244eb384779",
+    "after": "c33488c9b7dd4ebd461a63be335007ccf1914e21e5f33d185fdc8e172240506f",
+    "pairs": [
+      [
+        "</li><li><a href=\"/es/funciones/\">Funciones</a></li><li>",
+        "</li><li><a href=\"/features/\">Funciones (en inglés)</a></li><li>"
+      ],
+      [
+        "icle class=\"post featured\">\n          <!-- spanish-section:start -->\n          <details class=\"site-spanish-disclosure\"><summary>Páginas en español</summary><nav class=\"site-spanish-section\" aria-label=\"Páginas en español\"><a href=\"/es/\">",
+        "icle class=\"post featured\">\n          <!-- spanish-section:start -->\n          <nav class=\"site-spanish-section\" aria-label=\"Páginas en español\"><a href=\"/es/\">"
+      ],
+      [
+        "s/plantilla-gastos-piso-compartido/\">Plantilla de gastos del piso compartido</a>\n              <a href=\"/es/funciones/\">Funciones de You Owe Me</a>\n              <a href=\"/es/herramientas/registro-de-pagos-de-prestamos-personales/\">Registro de pagos de un préstamo personal</a></nav></details>\n          <!-- spanish-section:end -->\n          <script src=\"/scripts/reader-",
+        "s/plantilla-gastos-piso-compartido/\">Plantilla de gastos del piso compartido</a></nav>\n          <!-- spanish-section:end -->\n          <script src=\"/scripts/reader-"
+      ],
+      [
+        "  <p class=\"plrt-record-once__tools\">Prueba con tus propios importes: <a href=\"/es/herramientas/registro-de-pagos-de-prestamos-personales/\">registra pagos reales en el navegador</a> o <a href=\"/tools/payment-plan-calculator/\">crea un plan puntual (en inglés",
+        "  <p class=\"plrt-record-once__tools\">Prueba con tus propios importes: <a href=\"/tools/personal-loan-payment-tracker/\">registra pagos reales en el navegador (en inglés)</a> o <a href=\"/tools/payment-plan-calculator/\">crea un plan puntual (en inglés"
+      ],
+      [
+        "       <p>Los registros separados te ayudan a entender cada préstamo. <a href=\"/es/funciones/#loan-outlook\">Loan Outlook</a> reúne sus fechas de pago registradas para que veas lo que tienes que pagar ",
+        "       <p>Los registros separados te ayudan a entender cada préstamo. <a href=\"/features/#loan-outlook\">Loan Outlook (en inglés)</a> reúne sus fechas de pago registradas para que veas lo que tienes que pagar "
+      ],
+      [
+        "</li>\n          <li><a href=\"/es/funciones/\">Funciones</a></li>\n          <li>",
+        "</li>\n          <li><a href=\"/features/\">Funciones (en inglés)</a></li>\n          <li>"
+      ]
+    ]
+  },
+  "ja/blog/how-to-ask-to-borrow-money-from-a-friend-without-making-it-awkward/index.html": {
+    "before": "9e0d9769036967c552ad914b63cbc3685c34d3e8e7e4dc508e876065b0acbbaf",
+    "after": "f4ba2be3f31b74710da474765db8b7685c8cb2237a3d5aea145fe239ec4f1c8a",
+    "pairs": [
+      [
+        "</li><li><a href=\"/ja/features/\">機能</a></li><li>",
+        "</li><li><a href=\"/features/\">機能<span class=\"site-locale-fallback\">（英語）</span></a></li><li>"
+      ],
+      [
+        "        <a href=\"/ja/tools/roommate-expense-tracker-template/\">ルームシェアの家計・精算表</a>\n              <a href=\"/ja/features/\">You Owe Meの機能</a>\n              <a href=\"/ja/tools/personal-loan-payment-tracker/\">貸し借りの返済記録ツール</a>\n              <a href=\"/ja/compare/best-way-to-track-ious-between-people/\">お金の貸し借りの記録方法</a>\n              <a href=\"/ja/solutions/shared-expense-tracker/\">立て替えと割り勘の管理</a>\n              <a href=\"/ja/solutions/roommate-expense-tracker/\">ルームシェアの費用管理</a></nav></details>",
+        "        <a href=\"/ja/tools/roommate-expense-tracker-template/\">ルームシェアの家計・精算表</a></nav></details>"
+      ],
+      [
+        "</li>\n          <li><a href=\"/ja/features/\">機能</a></li>\n          <li>",
+        "</li>\n          <li><a href=\"/features/\">機能<span class=\"site-locale-fallback\">（英語）</span></a></li>\n          <li>"
+      ]
+    ]
+  },
+  "ja/blog/how-to-keep-track-of-who-owes-you-money/index.html": {
+    "before": "67bcec5d890ad604a60b58b2475e437164ad885bc330973a871816880126bbeb",
+    "after": "9767e216b537b4cd3e76bef857230cbf7a2b9a66c57f9f2176287d959589a06f",
+    "pairs": [
+      [
+        "</li><li><a href=\"/ja/features/\">機能</a></li><li>",
+        "</li><li><a href=\"/features/\">機能<span class=\"site-locale-fallback\">（英語）</span></a></li><li>"
+      ],
+      [
+        "ata-reader-money-notes-ja>\n          <!-- japanese-section:start -->\n          <details class=\"site-japanese-disclosure\"><summary>日本語のページ</summary><nav class=\"site-locale-section\" aria-label=\"日本語のページ\"><a href=\"/ja/\">お金の貸し借り・立て替え",
+        "ata-reader-money-notes-ja>\n          <!-- japanese-section:start -->\n          <nav class=\"site-locale-section\" aria-label=\"日本語のページ\"><a href=\"/ja/\">お金の貸し借り・立て替え"
+      ],
+      [
+        "        <a href=\"/ja/tools/roommate-expense-tracker-template/\">ルームシェアの家計・精算表</a>\n              <a href=\"/ja/features/\">You Owe Meの機能</a>\n              <a href=\"/ja/tools/personal-loan-payment-tracker/\">貸し借りの返済記録ツール</a>\n              <a href=\"/ja/compare/best-way-to-track-ious-between-people/\">お金の貸し借りの記録方法</a>\n              <a href=\"/ja/solutions/shared-expense-tracker/\">立て替えと割り勘の管理</a>\n              <a href=\"/ja/solutions/roommate-expense-tracker/\">ルームシェアの費用管理</a></nav></details>\n          <!-- japanese-section:end -->\n<script src=\"/scripts/reader-locale-gu",
+        "        <a href=\"/ja/tools/roommate-expense-tracker-template/\">ルームシェアの家計・精算表</a></nav>\n          <!-- japanese-section:end -->\n<script src=\"/scripts/reader-locale-gu"
+      ],
+      [
+        "</div>\n            <p>メモ、表計算、送金履歴、割り勘アプリなどを詳しく比べたい方は、<a href=\"/ja/compare/best-way-to-track-ious-between-people/\">貸し借りを記録する方法の比較</a>をご覧ください。</p>\n            <p>",
+        "</div>\n            <p>メモ、表計算、送金履歴、割り勘アプリなどを詳しく比べたい方は、<a href=\"/compare/best-way-to-track-ious-between-people/\">貸し借りを記録する方法の比較<span class=\"site-locale-fallback\">（英語）</span></a>をご覧ください。</p>\n            <p>"
+      ],
+      [
+        "で、最初の記録、実際の返済、現在の残額の残し方を確認できます。</p>\n          <p><a href=\"/ja/compare/best-way-to-track-ious-between-people/\" class=\"lt-textCta\" data-track-location=\"money_owed_record_hero_compare\">記録する方法を比較する</a></p></details>",
+        "で、最初の記録、実際の返済、現在の残額の残し方を確認できます。</p>\n          <p><a href=\"/compare/best-way-to-track-ious-between-people/\" class=\"lt-textCta\" data-track-location=\"money_owed_record_hero_compare\">記録する方法を比較する<span class=\"site-locale-fallback\">（英語）</span></a></p></details>"
+      ],
+      [
+        "返済を反映して、現在の金額を計算します。</span>\n    </a>\n    <a class=\"best-next-step__card\" href=\"/ja/compare/best-way-to-track-ious-between-people/\" data-module=\"best-next-step\" data-track-event=\"best_next_step_click\" data-track-location=\"blog_how_to_keep_track_of_who_owes_you_money_best_next_step_3\" data-source-page=\"blog_how_to_keep_track_of_who_owes_you_money\" data-source-cluster=\"money-owed\" data-destination-cluster=\"compare\" data-step-type=\"compare\" data-step-intent=\"compare_methods\" data-step-destination=\"/compare/best-way-to-track-ious-between-people/\" data-step-position=\"3\" data-module-variant=\"guide\" data-module-template=\"custom\" data-step-analytics-id=\"money_owed_record_compare_methods\">\n      <span class=\"best-next-step__label\">方法を選ぶ</span>\n      <strong>記録の付け方を迷っているとき</strong>\n      <span>メモ、表計算、送金履歴、計算ツール、割り勘アプリ、You Owe Meの違いを確認します。</span>",
+        "返済を反映して、現在の金額を計算します。</span>\n    </a>\n    <a class=\"best-next-step__card\" href=\"/compare/best-way-to-track-ious-between-people/\" data-module=\"best-next-step\" data-track-event=\"best_next_step_click\" data-track-location=\"blog_how_to_keep_track_of_who_owes_you_money_best_next_step_3\" data-source-page=\"blog_how_to_keep_track_of_who_owes_you_money\" data-source-cluster=\"money-owed\" data-destination-cluster=\"compare\" data-step-type=\"compare\" data-step-intent=\"compare_methods\" data-step-destination=\"/compare/best-way-to-track-ious-between-people/\" data-step-position=\"3\" data-module-variant=\"guide\" data-module-template=\"custom\" data-step-analytics-id=\"money_owed_record_compare_methods\">\n      <span class=\"best-next-step__label\">方法を選ぶ</span>\n      <strong>記録の付け方を迷っているとき<span class=\"site-locale-fallback\">（英語）</span></strong>\n      <span>メモ、表計算、送金履歴、計算ツール、割り勘アプリ、You Owe Meの違いを確認します。</span>"
+      ],
+      [
+        "</li>\n          <li><a href=\"/ja/features/\">機能</a></li>\n          <li>",
+        "</li>\n          <li><a href=\"/features/\">機能<span class=\"site-locale-fallback\">（英語）</span></a></li>\n          <li>"
+      ]
+    ]
+  },
+  "ja/blog/how-to-remind-someone-they-owe-you-money-politely/index.html": {
+    "before": "68ce58056833b69fcb4efb0c53e3736ee249795afa50f63ee200f79c86808f51",
+    "after": "20d213d1b09d6244239694ab6dc7ef6ffd6b740a440f012d8d5b85183f49c714",
+    "pairs": [
+      [
+        "</li><li><a href=\"/ja/features/\">機能</a></li><li>",
+        "</li><li><a href=\"/features/\">機能<span class=\"site-locale-fallback\">（英語）</span></a></li><li>"
+      ],
+      [
+        "        <a href=\"/ja/tools/roommate-expense-tracker-template/\">ルームシェアの家計・精算表</a>\n              <a href=\"/ja/features/\">You Owe Meの機能</a>\n              <a href=\"/ja/tools/personal-loan-payment-tracker/\">貸し借りの返済記録ツール</a>\n              <a href=\"/ja/compare/best-way-to-track-ious-between-people/\">お金の貸し借りの記録方法</a>\n              <a href=\"/ja/solutions/shared-expense-tracker/\">立て替えと割り勘の管理</a>\n              <a href=\"/ja/solutions/roommate-expense-tracker/\">ルームシェアの費用管理</a></nav></details>",
+        "        <a href=\"/ja/tools/roommate-expense-tracker-template/\">ルームシェアの家計・精算表</a></nav></details>"
+      ],
+      [
+        "</li>\n          <li><a href=\"/ja/features/\">機能</a></li>\n          <li>",
+        "</li>\n          <li><a href=\"/features/\">機能<span class=\"site-locale-fallback\">（英語）</span></a></li>\n          <li>"
+      ]
+    ]
+  },
+  "ja/index.html": {
+    "before": "13d0974ce41a9f1789133ab60f45e119b9911375e85f6e2d0783532a7c732d0a",
+    "after": "6c08d0d8f9a210ba8c5c04414881c165c6529bb05b7b6d674ec6c0555980f834",
+    "pairs": [
+      [
+        "You Owe Me</a><nav><a href=\"#how\">使い方</a><a href=\"/ja/features/\" aria-label=\"機能\">機能</a><a href=\"#reviews\">レビュー</a><a href=\"/tools/\" aria-label=\"ツール（英語）\">",
+        "You Owe Me</a><nav><a href=\"#how\">使い方</a><a href=\"/features/\" aria-label=\"機能（英語）\">機能</a><a href=\"#reviews\">レビュー</a><a href=\"/tools/\" aria-label=\"ツール（英語）\">"
+      ],
+      [
+        "<h3>大切な貸し借りは、別々に管理</h3><p>ひとつひとつに名前を付け、残額と返済の履歴を分けて残せます。</p><a href=\"/ja/features/#loan-records\">貸し借りごとの記録</a>\n<a class=\"full\" href=\"/images/shared/screens-734/ja/loans-full.webp\">画面を拡大<",
+        "<h3>大切な貸し借りは、別々に管理</h3><p>ひとつひとつに名前を付け、残額と返済の履歴を分けて残せます。</p><a href=\"/features/#loan-records\">貸し借りごとの記録<span class=\"site-locale-fallback\">（英語）</span></a>\n<a class=\"full\" href=\"/images/shared/screens-734/ja/loans-full.webp\">画面を拡大<"
+      ],
+      [
+        "ない返済の進め方を考える</h3><p>1回の金額、目標日、返済回数から計画を立てられます。返済を記録すると、計画にも反映されます。</p><a href=\"/ja/features/#repayment-plans\">返済計画</a>\n<a class=\"full\" href=\"/images/shared/screens-734/ja/plan-full.webp\">画面を拡大</",
+        "ない返済の進め方を考える</h3><p>1回の金額、目標日、返済回数から計画を立てられます。返済を記録すると、計画にも反映されます。</p><a href=\"/features/#repayment-plans\">返済計画<span class=\"site-locale-fallback\">（英語）</span></a>\n<a class=\"full\" href=\"/images/shared/screens-734/ja/plan-full.webp\">画面を拡大</"
+      ],
+      [
+        "れた金額、まだ残っている金額、残高の変化をグラフで確認できます。週・月・年ごとに振り返り、気になる数字をタップして詳細を見られます。</p><a href=\"/ja/features/#stats\" class=\"lt-cardCta\">統計機能を見る</a>\n<a class=\"full\" href=\"/images/home/ja/repaid.webp\">画面を拡大</a></div></details",
+        "れた金額、まだ残っている金額、残高の変化をグラフで確認できます。週・月・年ごとに振り返り、気になる数字をタップして詳細を見られます。</p><a href=\"/features/#stats\" class=\"lt-cardCta\">統計機能を見る<span class=\"site-locale-fallback\">（英語）</span></a>\n<a class=\"full\" href=\"/images/home/ja/repaid.webp\">画面を拡大</a></div></details"
+      ],
+      [
+        "</div>\n    <div class=\"extra\"><p>定期的な記録と、複数通貨での管理。</p>\n<a href=\"/ja/features/\" data-cta-location=\"features-link\">すべての機能 <svg class=\"ico\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M4 12h16m-6-6 ",
+        "</div>\n    <div class=\"extra\"><p>定期的な記録と、複数通貨での管理。</p>\n<a href=\"/features/\" data-cta-location=\"features-link\">すべての機能（英語） <svg class=\"ico\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M4 12h16m-6-6 "
+      ],
+      [
+        "<li>リマインダーと、返済のお願いに使えるメッセージ作成機能</li><li><span>用途を分ける<a href=\"/ja/features/#spaces\">スペース</a>と、同じ用途の中で相手を整理する<a href=\"/ja/features/#groups\">グループ</a>。必要に応じて使える端末間の同期や、2人の利用者で記録をつなぐBalance Sync</span></li><li>割合または固定額の利息と、CSV書",
+        "<li>リマインダーと、返済のお願いに使えるメッセージ作成機能</li><li><span>用途を分ける<a href=\"/features/#spaces\">スペース<span class=\"site-locale-fallback\">（英語）</span></a>と、同じ用途の中で相手を整理する<a href=\"/features/#groups\">グループ<span class=\"site-locale-fallback\">（英語）</span></a>。必要に応じて使える端末間の同期や、2人の利用者で記録をつなぐBalance Sync</span></li><li>割合または固定額の利息と、CSV書"
+      ],
+      [
+        "-couples/\">パートナーと生活費を分けている（英語）</a>\n<a data-cta-location=\"situation-card\" href=\"/ja/solutions/roommate-expense-tracker/\">ルームメイトと生活費を分けている</a>\n<a data-cta-location=\"situation-card\" href=\"/ja/solutions/shared-expense-tracker/\">何度も発生する共通の支出を管理したい</a>\n<a data-cta-location=\"situation-card\" href=\"/tools/running-balance-calculat",
+        "-couples/\">パートナーと生活費を分けている（英語）</a>\n<a data-cta-location=\"situation-card\" href=\"/solutions/roommate-expense-tracker/\">ルームメイトと生活費を分けている（英語）</a>\n<a data-cta-location=\"situation-card\" href=\"/solutions/shared-expense-tracker/\">何度も発生する共通の支出を管理したい（英語）</a>\n<a data-cta-location=\"situation-card\" href=\"/tools/running-balance-calculat"
+      ],
+      [
+        "        <a href=\"/ja/tools/roommate-expense-tracker-template/\">ルームシェアの家計・精算表</a>\n              <a href=\"/ja/features/\">You Owe Meの機能</a>\n              <a href=\"/ja/tools/personal-loan-payment-tracker/\">貸し借りの返済記録ツール</a>\n              <a href=\"/ja/compare/best-way-to-track-ious-between-people/\">お金の貸し借りの記録方法</a>\n              <a href=\"/ja/solutions/shared-expense-tracker/\">立て替えと割り勘の管理</a>\n              <a href=\"/ja/solutions/roommate-expense-tracker/\">ルームシェアの費用管理</a></nav></details>\n          <!-- japanese-section:end --></div>",
+        "        <a href=\"/ja/tools/roommate-expense-tracker-template/\">ルームシェアの家計・精算表</a></nav></details>\n          <!-- japanese-section:end --></div>"
+      ],
+      [
+        "分けている</h3><p>家賃、光熱費、食料品、日用品、定期的な支払いと、その後の精算を記録。日々変わる残額をまとめて確認できます。</p><a href=\"/ja/solutions/roommate-expense-tracker/\" class=\"lt-situationPrimaryCta\" data-cta-location=\"situation-card\">ルームメイトとの費用を記録する</a><a href=\"/tools/roommate-bill-split-calculator/\" class=\"lt-situationMicroLin",
+        "分けている</h3><p>家賃、光熱費、食料品、日用品、定期的な支払いと、その後の精算を記録。日々変わる残額をまとめて確認できます。</p><a href=\"/solutions/roommate-expense-tracker/\" class=\"lt-situationPrimaryCta\" data-cta-location=\"situation-card\">ルームメイトとの費用を記録する<span class=\"site-locale-fallback\">（英語）</span></a><a href=\"/tools/roommate-bill-split-calculator/\" class=\"lt-situationMicroLin"
+      ],
+      [
+        "する共通の支出を管理したい</h3><p>友人との外出、旅行、グループでの買い物。一度の割り勘だけでは終わらない、お金のやり取りに。</p><a href=\"/ja/solutions/shared-expense-tracker/\" class=\"lt-situationPrimaryCta\" data-cta-location=\"situation-card\">共通の支出を記録する</a><a href=\"/tools/group-payback-calculator/\" class=\"lt-situationMicroLink\">グルー",
+        "する共通の支出を管理したい</h3><p>友人との外出、旅行、グループでの買い物。一度の割り勘だけでは終わらない、お金のやり取りに。</p><a href=\"/solutions/shared-expense-tracker/\" class=\"lt-situationPrimaryCta\" data-cta-location=\"situation-card\">共通の支出を記録する<span class=\"site-locale-fallback\">（英語）</span></a><a href=\"/tools/group-payback-calculator/\" class=\"lt-situationMicroLink\">グルー"
+      ],
+      [
+        "    <span>返済済み、一部返済、未返済が混在する立て替えを、順に整理します。</span>\n                </a><a href=\"/ja/compare/best-way-to-track-ious-between-people/\" class=\"lt-resourceShelfLink\">\n                  <strong>貸し借りを記録する方法の比較</strong>\n                  <span>メモ、チャット履歴、送金アプリ、表計算、計算ツール、割り勘アプリ、You Owe Meを比較",
+        "    <span>返済済み、一部返済、未返済が混在する立て替えを、順に整理します。</span>\n                </a><a href=\"/compare/best-way-to-track-ious-between-people/\" class=\"lt-resourceShelfLink\">\n                  <strong>貸し借りを記録する方法の比較<span class=\"site-locale-fallback\">（英語）</span></strong>\n                  <span>メモ、チャット履歴、送金アプリ、表計算、計算ツール、割り勘アプリ、You Owe Meを比較"
+      ],
+      [
+        "pan class=\"site-locale-fallback\">（英語）</span></a>や、iPhone・iPadの利用者が共有した<a href=\"/ja/features/#live-link\">Live Link</a>は開けます。支払い報告に招待されていれば、アカウントなしでブラウザーから報告することもできます。報告は記録の管理者が確認してから反映します。継続的な記録の管理にはiPhone・iPadアプリが必要で、Androidの利用者は<a href=\"/ja/features/#balance-sync\">Balance Sync</a>には参加できません。</p>\n              </details>\n              <details id=\"pricing-a",
+        "pan class=\"site-locale-fallback\">（英語）</span></a>や、iPhone・iPadの利用者が共有した<a href=\"/features/#live-link\">Live Link<span class=\"site-locale-fallback\">（英語）</span></a>は開けます。支払い報告に招待されていれば、アカウントなしでブラウザーから報告することもできます。報告は記録の管理者が確認してから反映します。継続的な記録の管理にはiPhone・iPadアプリが必要で、Androidの利用者は<a href=\"/features/#balance-sync\">Balance Sync<span class=\"site-locale-fallback\">（英語）</span></a>には参加できません。</p>\n              </details>\n              <details id=\"pricing-a"
+      ],
+      [
+        "/solutions/\">使い方・用途<span class=\"site-locale-fallback\">（英語）</span></a>\n<a href=\"/ja/features/\">機能</a>\n<a href=\"/reviews/\">レビュー<span class=\"site-locale-fallback\">（英語）</span></a>",
+        "/solutions/\">使い方・用途<span class=\"site-locale-fallback\">（英語）</span></a>\n<a href=\"/features/\">機能<span class=\"site-locale-fallback\">（英語）</span></a>\n<a href=\"/reviews/\">レビュー<span class=\"site-locale-fallback\">（英語）</span></a>"
+      ],
+      [
+        "shared/brand/icon_3_0.png\" alt=\"\">You Owe Me</a><a href=\"#how\">使い方</a><a href=\"/ja/features/\" aria-label=\"機能\">機能</a><a href=\"#reviews\">レビュー</a><a href=\"/tools/\" aria-label=\"ツール（英語）\">",
+        "shared/brand/icon_3_0.png\" alt=\"\">You Owe Me</a><a href=\"#how\">使い方</a><a href=\"/features/\" aria-label=\"機能（英語）\">機能</a><a href=\"#reviews\">レビュー</a><a href=\"/tools/\" aria-label=\"ツール（英語）\">"
+      ]
+    ]
+  },
+  "ja/solutions/app-to-track-money-owed/index.html": {
+    "before": "dfa6b8b5327c679f51f3b7b08ece01a3e762740ed299b89cbc31f65d2827ef69",
+    "after": "143ddf360ef2e72d792914247cc2ac4ed829ca26510c642b643bcc71684432d9",
+    "pairs": [
+      [
+        "機能を使えるブラウザー版はありません。Androidからも、ウェブサイトの無料の計算ツール（英語）や、iPhone・iPadの利用者が共有したLive Linkは開けます。支払い報告に招待されていれば、アカウントなしでブラウザーから報告することもできます。報告は記録の管理者が確認してから反映します。継続的な記録の管理にはiPhone・iPadアプリが必要で、Androidの利用者はBalance Syncには参加できません。\"\n      }\n    },\n    {\n      \"@type\": \"Question\",\n      \"name\": \"誰にいくら",
+        "機能を使えるブラウザー版はありません。Androidからも、ウェブサイトの無料の計算ツール（英語）や、iPhone・iPadの利用者が共有したLive Link（英語）は開けます。支払い報告に招待されていれば、アカウントなしでブラウザーから報告することもできます。報告は記録の管理者が確認してから反映します。継続的な記録の管理にはiPhone・iPadアプリが必要で、Androidの利用者はBalance Sync（英語）には参加できません。\"\n      }\n    },\n    {\n      \"@type\": \"Question\",\n      \"name\": \"誰にいくら"
+      ],
+      [
+        "</li><li><a href=\"/ja/features/\">機能</a></li><li>",
+        "</li><li><a href=\"/features/\">機能<span class=\"site-locale-fallback\">（英語）</span></a></li><li>"
+      ],
+      [
+        "        <a href=\"/ja/tools/roommate-expense-tracker-template/\">ルームシェアの家計・精算表</a>\n              <a href=\"/ja/features/\">You Owe Meの機能</a>\n              <a href=\"/ja/tools/personal-loan-payment-tracker/\">貸し借りの返済記録ツール</a>\n              <a href=\"/ja/compare/best-way-to-track-ious-between-people/\">お金の貸し借りの記録方法</a>\n              <a href=\"/ja/solutions/shared-expense-tracker/\">立て替えと割り勘の管理</a>\n              <a href=\"/ja/solutions/roommate-expense-tracker/\">ルームシェアの費用管理</a></nav></details>",
+        "        <a href=\"/ja/tools/roommate-expense-tracker-template/\">ルームシェアの家計・精算表</a></nav></details>"
+      ],
+      [
+        "表示を切り替えて、自分の返済と残額を見ることもできます。期間やグループを選んで、確認したい範囲に絞れます。</p>\n            <a href=\"/ja/features/#stats\" class=\"lt-cardCta\">統計機能を詳しく見る</a>\n          </section>\n          <!-- stats-review:end -->",
+        "表示を切り替えて、自分の返済と残額を見ることもできます。期間やグループを選んで、確認したい範囲に絞れます。</p>\n            <a href=\"/features/#stats\" class=\"lt-cardCta\">統計機能を詳しく見る<span class=\"site-locale-fallback\">（英語）</span></a>\n          </section>\n          <!-- stats-review:end -->"
+      ],
+      [
+        "（英語）</span></a>\n              <a href=\"/ja/features/#balance-sync\" class=\"lt-cardCta\">Balance Syncについて見る</a>\n            </div>\n            <p>アプリが必要か迷っている方は、<a href=\"/ja/compare/best-way-to-track-ious-between-people/\">貸し借りを記録する方法の比較</a>から、自分が続けやすい方法を選べます。</p>\n            <p>",
+        "（英語）</span></a>\n              <a href=\"/features/#balance-sync\" class=\"lt-cardCta\">Balance Syncについて見る<span class=\"site-locale-fallback\">（英語）</span></a>\n            </div>\n            <p>アプリが必要か迷っている方は、<a href=\"/compare/best-way-to-track-ious-between-people/\">貸し借りを記録する方法の比較<span class=\"site-locale-fallback\">（英語）</span></a>から、自分が続けやすい方法を選べます。</p>\n            <p>"
+      ],
+      [
+        "        <p>食事、チケット、移動、少額の貸し借り、旅行代など、つい忘れがちな返済を記録できます。家賃、光熱費、食費などが中心なら、<a href=\"/ja/solutions/roommate-expense-tracker/\">ルームメイトとの費用の管理</a>をご覧ください。</p>\n                <p class=\"lt-fitLine\">",
+        "        <p>食事、チケット、移動、少額の貸し借り、旅行代など、つい忘れがちな返済を記録できます。家賃、光熱費、食費などが中心なら、<a href=\"/solutions/roommate-expense-tracker/\">ルームメイトとの費用の管理<span class=\"site-locale-fallback\">（英語）</span></a>をご覧ください。</p>\n                <p class=\"lt-fitLine\">"
+      ],
+      [
+        "が、履歴は残ります。実際に受け取った返済とは区別され、状況が変わったら記録を再び開くこともできます。</p>\n            <p><a href=\"/ja/features/#close-as-unpaid\">未返済で記録を閉じる機能と、対応する記録を確認する</a></p>\n          </section>",
+        "が、履歴は残ります。実際に受け取った返済とは区別され、状況が変わったら記録を再び開くこともできます。</p>\n            <p><a href=\"/features/#close-as-unpaid\">未返済で記録を閉じる機能と、対応する記録を確認する<span class=\"site-locale-fallback\">（英語）</span></a></p>\n          </section>"
+      ],
+      [
+        "（英語）</span></a>や、iPhone・iPadの利用者が共有した<a href=\"/ja/features/#live-link\">Live Link</a>は開けます。支払い報告に招待されていれば、アカウントなしでブラウザーから報告することもできます。報告は記録の管理者が確認してから反映します。継続的な記録の管理にはiPhone・iPadアプリが必要で、Androidの利用者は<a href=\"/ja/features/#balance-sync\">Balance Sync</a>には参加できません。</p>\n              </details>",
+        "（英語）</span></a>や、iPhone・iPadの利用者が共有した<a href=\"/features/#live-link\">Live Link<span class=\"site-locale-fallback\">（英語）</span></a>は開けます。支払い報告に招待されていれば、アカウントなしでブラウザーから報告することもできます。報告は記録の管理者が確認してから反映します。継続的な記録の管理にはiPhone・iPadアプリが必要で、Androidの利用者は<a href=\"/features/#balance-sync\">Balance Sync<span class=\"site-locale-fallback\">（英語）</span></a>には参加できません。</p>\n              </details>"
+      ],
+      [
+        "            <span class=\"lt-statusChip\">アプリの機能</span>\n                <a href=\"/ja/features/#repayment-plans\" class=\"lt-cardCta\">返済計画を見る</a>\n              </article>\n              <article class=\"lt-relatedCard\">",
+        "            <span class=\"lt-statusChip\">アプリの機能</span>\n                <a href=\"/features/#repayment-plans\" class=\"lt-cardCta\">返済計画を見る<span class=\"site-locale-fallback\">（英語）</span></a>\n              </article>\n              <article class=\"lt-relatedCard\">"
+      ],
+      [
+        "            <span class=\"lt-statusChip\">使い方ガイド</span>\n                <a href=\"/ja/solutions/roommate-expense-tracker/\" class=\"lt-cardCta\">共同生活の費用を管理する</a>\n              </article>\n              <article class=\"lt-relatedCard\">",
+        "            <span class=\"lt-statusChip\">使い方ガイド</span>\n                <a href=\"/solutions/roommate-expense-tracker/\" class=\"lt-cardCta\">共同生活の費用を管理する<span class=\"site-locale-fallback\">（英語）</span></a>\n              </article>\n              <article class=\"lt-relatedCard\">"
+      ],
+      [
+        "            <span class=\"lt-statusChip\">使い方ガイド</span>\n                <a href=\"/ja/solutions/shared-expense-tracker/\" class=\"lt-cardCta\">共通の支出を管理する</a>\n              </article>\n              <article class=\"lt-relatedCard\">",
+        "            <span class=\"lt-statusChip\">使い方ガイド</span>\n                <a href=\"/solutions/shared-expense-tracker/\" class=\"lt-cardCta\">共通の支出を管理する<span class=\"site-locale-fallback\">（英語）</span></a>\n              </article>\n              <article class=\"lt-relatedCard\">"
+      ],
+      [
+        "</li>\n          <li><a href=\"/ja/features/\">機能</a></li>\n          <li>",
+        "</li>\n          <li><a href=\"/features/\">機能<span class=\"site-locale-fallback\">（英語）</span></a></li>\n          <li>"
+      ]
+    ]
+  },
+  "ja/solutions/personal-loan-repayment-tracker/index.html": {
+    "before": "e73b4f88d6f629fc86d01d15db5101c38516acd2b947dec596e64ef7a9ff4386",
+    "after": "9cb8523480d007d96715663af10293dc8cef1a97533491a4ac5851c34f86eb7d",
+    "pairs": [
+      [
+        "</li><li><a href=\"/ja/features/\">機能</a></li><li>",
+        "</li><li><a href=\"/features/\">機能<span class=\"site-locale-fallback\">（英語）</span></a></li><li>"
+      ],
+      [
+        "cle class=\"post featured\">\n          <!-- japanese-section:start -->\n          <details class=\"site-japanese-disclosure\"><summary>日本語のページ</summary><nav class=\"site-locale-section\" aria-label=\"日本語のページ\"><a href=\"/ja/\">お金の貸し借り・立て替え",
+        "cle class=\"post featured\">\n          <!-- japanese-section:start -->\n          <nav class=\"site-locale-section\" aria-label=\"日本語のページ\"><a href=\"/ja/\">お金の貸し借り・立て替え"
+      ],
+      [
+        "        <a href=\"/ja/tools/roommate-expense-tracker-template/\">ルームシェアの家計・精算表</a>\n              <a href=\"/ja/features/\">You Owe Meの機能</a>\n              <a href=\"/ja/tools/personal-loan-payment-tracker/\">貸し借りの返済記録ツール</a>\n              <a href=\"/ja/compare/best-way-to-track-ious-between-people/\">お金の貸し借りの記録方法</a>\n              <a href=\"/ja/solutions/shared-expense-tracker/\">立て替えと割り勘の管理</a>\n              <a href=\"/ja/solutions/roommate-expense-tracker/\">ルームシェアの費用管理</a></nav></details>\n          <!-- japanese-section:end -->\n<h2 class=\"ja-loan-guides-title sr-onl",
+        "        <a href=\"/ja/tools/roommate-expense-tracker-template/\">ルームシェアの家計・精算表</a></nav>\n          <!-- japanese-section:end -->\n<h2 class=\"ja-loan-guides-title sr-onl"
+      ],
+      [
+        "</p>\n            <p class=\"plrt-record-once__tools\">自分の金額で確認するなら、<a href=\"/ja/tools/personal-loan-payment-tracker/\">実際の返済をブラウザーで記録するツール</a>や、<a href=\"/tools/payment-plan-calculator/\">一度きりの返済計画を作るツール<span class=\"site",
+        "</p>\n            <p class=\"plrt-record-once__tools\">自分の金額で確認するなら、<a href=\"/tools/personal-loan-payment-tracker/\">実際の返済をブラウザーで記録するツール<span class=\"site-locale-fallback\">（英語）</span></a>や、<a href=\"/tools/payment-plan-calculator/\">一度きりの返済計画を作るツール<span class=\"site"
+      ],
+      [
+        "複数の貸し借りの、これからの返済を確認</h2>\n            <p>個別の記録では、それぞれの貸し借りを詳しく確認できます。<a href=\"/ja/features/#loan-outlook\">Loan Outlook</a>では、記録済みの返済日をまとめて表示。今週、今月、指定した期間に、自分が返す予定と、返してもらう予定を確認できます。</p>\n            <",
+        "複数の貸し借りの、これからの返済を確認</h2>\n            <p>個別の記録では、それぞれの貸し借りを詳しく確認できます。<a href=\"/features/#loan-outlook\">Loan Outlook<span class=\"site-locale-fallback\">（英語）</span></a>では、記録済みの返済日をまとめて表示。今週、今月、指定した期間に、自分が返す予定と、返してもらう予定を確認できます。</p>\n            <"
+      ],
+      [
+        "</li>\n          <li><a href=\"/ja/features/\">機能</a></li>\n          <li>",
+        "</li>\n          <li><a href=\"/features/\">機能<span class=\"site-locale-fallback\">（英語）</span></a></li>\n          <li>"
+      ]
+    ]
+  },
+  "ja/tools/roommate-expense-tracker-template/index.html": {
+    "before": "e3d4ac222a30a188fea52d7d1be8fcdca8e0d073508aae8e2876e42199a2f75f",
+    "after": "f7da7777c5923147e21cf09f15bbfc157aa61f17cbb1533de527eb1438510fce",
+    "pairs": [
+      [
+        "</li><li><a href=\"/ja/features/\">機能</a></li><li>",
+        "</li><li><a href=\"/features/\">機能<span class=\"site-locale-fallback\">（英語）</span></a></li><li>"
+      ],
+      [
+        "/tools/roommate-expense-tracker-template/\" aria-current=\"page\">ルームシェアの家計・精算表</a>\n              <a href=\"/ja/features/\">You Owe Meの機能</a>\n              <a href=\"/ja/tools/personal-loan-payment-tracker/\">貸し借りの返済記録ツール</a>\n              <a href=\"/ja/compare/best-way-to-track-ious-between-people/\">お金の貸し借りの記録方法</a>\n              <a href=\"/ja/solutions/shared-expense-tracker/\">立て替えと割り勘の管理</a>\n              <a href=\"/ja/solutions/roommate-expense-tracker/\">ルームシェアの費用管理</a></nav></details>",
+        "/tools/roommate-expense-tracker-template/\" aria-current=\"page\">ルームシェアの家計・精算表</a></nav></details>"
+      ],
+      [
+        "</li>\n          <li><a href=\"/ja/features/\">機能</a></li>\n          <li>",
+        "</li>\n          <li><a href=\"/features/\">機能<span class=\"site-locale-fallback\">（英語）</span></a></li>\n          <li>"
+      ]
+    ]
+  },
+  "ja/tools/split-expense-calculator/index.html": {
+    "before": "8f3356acf0f56d7f533c3c272ccb5503607c8be56a2f015675af7a383c6f00b7",
+    "after": "140a6dac5db2f3bb26fec4409a3db2e55782fe1f3d0f95dd258fba1e5047e899",
+    "pairs": [
+      [
+        "</li><li><a href=\"/ja/features/\">機能</a></li><li>",
+        "</li><li><a href=\"/features/\">機能<span class=\"site-locale-fallback\">（英語）</span></a></li><li>"
+      ],
+      [
+        "cle class=\"post featured\">\n          <!-- japanese-section:start -->\n          <details class=\"site-japanese-disclosure\"><summary>日本語のページ</summary><nav class=\"site-locale-section\" aria-label=\"日本語のページ\"><a href=\"/ja/\">お金の貸し借り・立て替え",
+        "cle class=\"post featured\">\n          <!-- japanese-section:start -->\n          <nav class=\"site-locale-section\" aria-label=\"日本語のページ\"><a href=\"/ja/\">お金の貸し借り・立て替え"
+      ],
+      [
+        "        <a href=\"/ja/tools/roommate-expense-tracker-template/\">ルームシェアの家計・精算表</a>\n              <a href=\"/ja/features/\">You Owe Meの機能</a>\n              <a href=\"/ja/tools/personal-loan-payment-tracker/\">貸し借りの返済記録ツール</a>\n              <a href=\"/ja/compare/best-way-to-track-ious-between-people/\">お金の貸し借りの記録方法</a>\n              <a href=\"/ja/solutions/shared-expense-tracker/\">立て替えと割り勘の管理</a>\n              <a href=\"/ja/solutions/roommate-expense-tracker/\">ルームシェアの費用管理</a></nav></details>\n          <!-- japanese-section:end -->\n          <script src=\"/scripts/reader",
+        "        <a href=\"/ja/tools/roommate-expense-tracker-template/\">ルームシェアの家計・精算表</a></nav>\n          <!-- japanese-section:end -->\n          <script src=\"/scripts/reader"
+      ],
+      [
+        "く記録を作成します。このApp Storeリンクでは、計算結果は引き継がれません。</p>\n                        <a href=\"/ja/solutions/shared-expense-tracker/\" class=\"split-result-app-card__learn-more\" data-track-location=\"split_expense_result_solution_cta\">共有した費用を記録する方法</a>\n                      </div>\n                      <section class=\"iphone-h",
+        "く記録を作成します。このApp Storeリンクでは、計算結果は引き継がれません。</p>\n                        <a href=\"/solutions/shared-expense-tracker/\" class=\"split-result-app-card__learn-more\" data-track-location=\"split_expense_result_solution_cta\">共有した費用を記録する方法<span class=\"site-locale-fallback\">（英語）</span></a>\n                      </div>\n                      <section class=\"iphone-h"
+      ],
+      [
+        "（英語）</span></a>、家賃や生活費、返済の記録を続けるには<a href=\"/ja/solutions/roommate-expense-tracker/\">同居人との費用管理</a>をご覧ください。</p>\n              <p class=\"lt-paragraphGap\">",
+        "（英語）</span></a>、家賃や生活費、返済の記録を続けるには<a href=\"/solutions/roommate-expense-tracker/\">同居人との費用管理<span class=\"site-locale-fallback\">（英語）</span></a>をご覧ください。</p>\n              <p class=\"lt-paragraphGap\">"
+      ],
+      [
+        "            <p>家賃、光熱費、食材、日用品、定期的な支払いと返済を続けて記録します。</p>\n                <a href=\"/ja/solutions/roommate-expense-tracker/\" class=\"lt-cardCta\">同居人との費用管理を見る</a>\n              </article>\n              <article class=\"lt-toolCard\">",
+        "            <p>家賃、光熱費、食材、日用品、定期的な支払いと返済を続けて記録します。</p>\n                <a href=\"/solutions/roommate-expense-tracker/\" class=\"lt-cardCta\">同居人との費用管理を見る<span class=\"site-locale-fallback\">（英語）</span></a>\n              </article>\n              <article class=\"lt-toolCard\">"
+      ],
+      [
+        "             <p>費用と返済をつなげて残し、毎回最初から計算し直す手間を減らせます。</p>\n                <a href=\"/ja/solutions/shared-expense-tracker/\" class=\"lt-cardCta\">共有費用の記録方法を見る</a>\n              </article>\n              <article class=\"lt-toolCard\">",
+        "             <p>費用と返済をつなげて残し、毎回最初から計算し直す手間を減らせます。</p>\n                <a href=\"/solutions/shared-expense-tracker/\" class=\"lt-cardCta\">共有費用の記録方法を見る<span class=\"site-locale-fallback\">（英語）</span></a>\n              </article>\n              <article class=\"lt-toolCard\">"
+      ],
+      [
+        "alt=\"App StoreでYou Owe Meをダウンロード\" />\n              </a>\n              <a href=\"/ja/solutions/shared-expense-tracker/\" class=\"lt-textCta\" data-track-location=\"split_calculator_final_secondary_cta\">共有費用の記録方法を見る</a>\n              <a href=\"/tools/\" class=\"lt-textCta\">ツール一覧へ<span class=\"site-",
+        "alt=\"App StoreでYou Owe Meをダウンロード\" />\n              </a>\n              <a href=\"/solutions/shared-expense-tracker/\" class=\"lt-textCta\" data-track-location=\"split_calculator_final_secondary_cta\">共有費用の記録方法を見る<span class=\"site-locale-fallback\">（英語）</span></a>\n              <a href=\"/tools/\" class=\"lt-textCta\">ツール一覧へ<span class=\"site-"
+      ],
+      [
+        "</li>\n          <li><a href=\"/ja/features/\">機能</a></li>\n          <li>",
+        "</li>\n          <li><a href=\"/features/\">機能<span class=\"site-locale-fallback\">（英語）</span></a></li>\n          <li>"
+      ]
+    ]
+  },
+  "features/index.html": {
+    "before": "34c23dabbca4ce514fa82c3401c92be9040f604ba51283b00ccf525ef3f35c97",
+    "after": "0d834aaf220b7319e494c8980a05e96a841179458e891bb4a1ce694b6d139b73",
+    "pairs": [
+      [
+        "\" />\n\n    <link rel=\"canonical\" href=\"https://you-owe-me.com/features/\" />\n    <!-- locale-alternates:start -->\n    <link rel=\"alternate\" hreflang=\"en\" href=\"https://you-owe-me.com/features/\" />\n    <link rel=\"alternate\" hreflang=\"es\" href=\"https://you-owe-me.com/es/funciones/\" />\n    <link rel=\"alternate\" hreflang=\"ja\" href=\"https://you-owe-me.com/ja/features/\" />\n    <link rel=\"alternate\" hreflang=\"x-default\" href=\"https://you-owe-me.com/features/\" />\n    <!-- locale-alternates:end -->\n    <meta\n      name=\"description\"\n      content=\"See how You Owe Me tracks IOUs, loa",
+        "\" />\n\n    <link rel=\"canonical\" href=\"https://you-owe-me.com/features/\" />\n    <meta\n      name=\"description\"\n      content=\"See how You Owe Me tracks IOUs, loa"
+      ],
+      [
+        "\n\n      <div id=\"copyright\">\n        <ul>\n        <!-- locale-switch:start -->\n        <li class=\"site-language-switch\" aria-label=\"Page language\"><a href=\"/features/\" lang=\"en\" hreflang=\"en\" aria-current=\"page\">English</a><span aria-hidden=\"true\"> · </span><a href=\"/es/funciones/\" lang=\"es\" hreflang=\"es\">Español</a><span aria-hidden=\"true\"> · </span><a href=\"/ja/features/\" lang=\"ja\" hreflang=\"ja\">日本語</a></li>\n        <!-- locale-switch:end -->\n          <li>&copy; 2026 Ievgenii Iablonskyi</li>",
+        "\n\n      <div id=\"copyright\">\n        <ul>\n          <li>&copy; 2026 Ievgenii Iablonskyi</li>"
+      ]
+    ]
+  },
+  "tools/personal-loan-payment-tracker/index.html": {
+    "before": "03a8cc5f536c31d6be073bb80790ad664e3485fb5b703fd4940a6d6c88ab3b9c",
+    "after": "fd1499b425e6a6020503c02f95d1f29feda4d57f516e142ba696ad23c83ba8c3",
+    "pairs": [
+      [
+        "cal\" href=\"https://you-owe-me.com/tools/personal-loan-payment-tracker/\" />\n    <!-- locale-alternates:start -->\n    <link rel=\"alternate\" hreflang=\"en\" href=\"https://you-owe-me.com/tools/personal-loan-payment-tracker/\" />\n    <link rel=\"alternate\" hreflang=\"es\" href=\"https://you-owe-me.com/es/herramientas/registro-de-pagos-de-prestamos-personales/\" />\n    <link rel=\"alternate\" hreflang=\"ja\" href=\"https://you-owe-me.com/ja/tools/personal-loan-payment-tracker/\" />\n    <link rel=\"alternate\" hreflang=\"x-default\" href=\"https://you-owe-me.com/tools/personal-loan-payment-tracker/\" />\n    <!-- locale-alternates:end -->\n    <meta name=\"description\" content=\"Track a loan between friends or family. Log pay",
+        "cal\" href=\"https://you-owe-me.com/tools/personal-loan-payment-tracker/\" />\n    <meta name=\"description\" content=\"Track a loan between friends or family. Log pay"
+      ],
+      [
+        "\n      <div id=\"copyright\"><ul>\n        <!-- locale-switch:start -->\n        <li class=\"site-language-switch\" aria-label=\"Page language\"><a href=\"/tools/personal-loan-payment-tracker/\" lang=\"en\" hreflang=\"en\" aria-current=\"page\">English</a><span aria-hidden=\"true\"> · </span><a href=\"/es/herramientas/registro-de-pagos-de-prestamos-personales/\" lang=\"es\" hreflang=\"es\">Español</a><span aria-hidden=\"true\"> · </span><a href=\"/ja/tools/personal-loan-payment-tracker/\" lang=\"ja\" hreflang=\"ja\">日本語</a></li>\n        <!-- locale-switch:end --><li>&copy; 2026 Ievgenii Iablonskyi</li>",
+        "\n      <div id=\"copyright\"><ul><li>&copy; 2026 Ievgenii Iablonskyi</li>"
+      ]
+    ]
+  },
+  "compare/best-way-to-track-ious-between-people/index.html": {
+    "before": "c7b6989e641191fe1bcbcb0244c682dc8778bd847a304ef6c462447403ff2bb3",
+    "after": "689a04ff0484beddeb6d02cb5036f73222714a76aa45aad8b14af70bfabcca6f",
+    "pairs": [
+      [
+        "\"https://you-owe-me.com/compare/best-way-to-track-ious-between-people/\" />\n    <!-- locale-alternates:start -->\n    <link rel=\"alternate\" hreflang=\"en\" href=\"https://you-owe-me.com/compare/best-way-to-track-ious-between-people/\" />\n    <link rel=\"alternate\" hreflang=\"ja\" href=\"https://you-owe-me.com/ja/compare/best-way-to-track-ious-between-people/\" />\n    <link rel=\"alternate\" hreflang=\"x-default\" href=\"https://you-owe-me.com/compare/best-way-to-track-ious-between-people/\" />\n    <!-- locale-alternates:end -->\n    <meta\n      name=\"description\"\n      content=\"Compare seven ways to track who owe",
+        "\"https://you-owe-me.com/compare/best-way-to-track-ious-between-people/\" />\n    <meta\n      name=\"description\"\n      content=\"Compare seven ways to track who owe"
+      ],
+      [
+        "\n\n      <div id=\"copyright\">\n        <ul>\n        <!-- locale-switch:start -->\n        <li class=\"site-language-switch\" aria-label=\"Page language\"><a href=\"/compare/best-way-to-track-ious-between-people/\" lang=\"en\" hreflang=\"en\" aria-current=\"page\">English</a><span aria-hidden=\"true\"> · </span><a href=\"/ja/compare/best-way-to-track-ious-between-people/\" lang=\"ja\" hreflang=\"ja\">日本語</a></li>\n        <!-- locale-switch:end -->\n          <li>&copy; 2026 Ievgenii Iablonskyi</li>",
+        "\n\n      <div id=\"copyright\">\n        <ul>\n          <li>&copy; 2026 Ievgenii Iablonskyi</li>"
+      ]
+    ]
+  },
+  "solutions/shared-expense-tracker/index.html": {
+    "before": "61c92ca3342b56dc5a58d070a91671d216ae36e0f2b068f1fb8380c21854606c",
+    "after": "e01b981c36b08d5a95b5bcb05825aabb0eb6f6fd4c87e6ca1fe56f07ad824d34",
+    "pairs": [
+      [
+        "onical\" href=\"https://you-owe-me.com/solutions/shared-expense-tracker/\" />\n    <!-- locale-alternates:start -->\n    <link rel=\"alternate\" hreflang=\"en\" href=\"https://you-owe-me.com/solutions/shared-expense-tracker/\" />\n    <link rel=\"alternate\" hreflang=\"ja\" href=\"https://you-owe-me.com/ja/solutions/shared-expense-tracker/\" />\n    <link rel=\"alternate\" hreflang=\"x-default\" href=\"https://you-owe-me.com/solutions/shared-expense-tracker/\" />\n    <!-- locale-alternates:end -->\n    <meta\n      name=\"description\"\n      content=\"Track shared bills and repayments w",
+        "onical\" href=\"https://you-owe-me.com/solutions/shared-expense-tracker/\" />\n    <meta\n      name=\"description\"\n      content=\"Track shared bills and repayments w"
+      ],
+      [
+        "\n\n      <div id=\"copyright\">\n        <ul>\n        <!-- locale-switch:start -->\n        <li class=\"site-language-switch\" aria-label=\"Page language\"><a href=\"/solutions/shared-expense-tracker/\" lang=\"en\" hreflang=\"en\" aria-current=\"page\">English</a><span aria-hidden=\"true\"> · </span><a href=\"/ja/solutions/shared-expense-tracker/\" lang=\"ja\" hreflang=\"ja\">日本語</a></li>\n        <!-- locale-switch:end -->\n          <li>&copy; 2026 Ievgenii Iablonskyi</li>",
+        "\n\n      <div id=\"copyright\">\n        <ul>\n          <li>&copy; 2026 Ievgenii Iablonskyi</li>"
+      ]
+    ]
+  },
+  "solutions/roommate-expense-tracker/index.html": {
+    "before": "eacfb3e208a30b3bc8acafb0d6e8d7947b678a3bf4e8f94b2773c0c95768b8a1",
+    "after": "5a6fe679ab4d07d5e9b7fd6a90f7bbe97d2f825bf7226a81b1693733f00bc8f7",
+    "pairs": [
+      [
+        "ical\" href=\"https://you-owe-me.com/solutions/roommate-expense-tracker/\" />\n    <!-- locale-alternates:start -->\n    <link rel=\"alternate\" hreflang=\"en\" href=\"https://you-owe-me.com/solutions/roommate-expense-tracker/\" />\n    <link rel=\"alternate\" hreflang=\"ja\" href=\"https://you-owe-me.com/ja/solutions/roommate-expense-tracker/\" />\n    <link rel=\"alternate\" hreflang=\"x-default\" href=\"https://you-owe-me.com/solutions/roommate-expense-tracker/\" />\n    <!-- locale-alternates:end -->\n    <meta\n      name=\"description\"\n      content=\"Track rent, utilities, groceries an",
+        "ical\" href=\"https://you-owe-me.com/solutions/roommate-expense-tracker/\" />\n    <meta\n      name=\"description\"\n      content=\"Track rent, utilities, groceries an"
+      ],
+      [
+        "\n\n      <div id=\"copyright\">\n        <ul>\n        <!-- locale-switch:start -->\n        <li class=\"site-language-switch\" aria-label=\"Page language\"><a href=\"/solutions/roommate-expense-tracker/\" lang=\"en\" hreflang=\"en\" aria-current=\"page\">English</a><span aria-hidden=\"true\"> · </span><a href=\"/ja/solutions/roommate-expense-tracker/\" lang=\"ja\" hreflang=\"ja\">日本語</a></li>\n        <!-- locale-switch:end -->\n          <li>&copy; 2026 Ievgenii Iablonskyi</li>",
+        "\n\n      <div id=\"copyright\">\n        <ul>\n          <li>&copy; 2026 Ievgenii Iablonskyi</li>"
+      ]
+    ]
+  },
+  "tools/index.html": {
+    "before": "25a529723da7e1385a940587d6c55be3b043bce6fbed44a3be4e2cd7e1cedbf6",
+    "after": "20d2842885b4e79812105588a0daf7af458b3344ff0513568b54342888a97a41",
+    "pairs": [
+      [
+        "yment-tracker/\" class=\"lt-cardCta\">Track actual repayments</a>\n                <nav class=\"tools-hub-languages\" aria-label=\"Personal loan payment tracker languages\">\n                  <ul>\n                    <li><a class=\"lt-cardCta\" href=\"/ja/tools/personal-loan-payment-tracker/\" lang=\"ja\" hreflang=\"ja\"><span lang=\"ja\">日本語</span></a></li>\n                    <li><a class=\"lt-cardCta\" href=\"/es/herramientas/registro-de-pagos-de-prestamos-personales/\" lang=\"es\" hreflang=\"es\"><span lang=\"es\">Español</span></a></li>\n                  </ul>\n                </nav>\n                <p class=\"lt-bestFit\"><a href=\"/tools/personal-loan-payment-tracker/#loan-import-",
+        "yment-tracker/\" class=\"lt-cardCta\">Track actual repayments</a>\n                <p class=\"lt-bestFit\"><a href=\"/tools/personal-loan-payment-tracker/#loan-import-"
+      ]
+    ]
+  },
+  "solutions/index.html": {
+    "before": "7fc488f3ab8885880a79484a0582219f1bad21b6ac38cb8fac82ba418e8f1be8",
+    "after": "37ff7944ae6fce16d0895663fcadf58fc3d6bc6bc8dd792a4022487b307a45a5",
+    "pairs": [
+      [
+        "<p>See where you stand when you take turns paying.</p><p class=\"lt-bestFit\"><a class=\"lt-cardCta\" href=\"/ja/solutions/shared-expense-tracker/\" lang=\"ja\" hreflang=\"ja\" aria-label=\"立て替えと割り勘の管理（日本語）\">日本語</a></p></li>\n                <li>",
+        "<p>See where you stand when you take turns paying.</p></li>\n                <li>"
+      ],
+      [
+        "<p>Add up rent, utilities and groceries, then settle the difference.</p><p class=\"lt-bestFit\"><a class=\"lt-cardCta\" href=\"/ja/solutions/roommate-expense-tracker/\" lang=\"ja\" hreflang=\"ja\" aria-label=\"ルームシェアの費用管理（日本語）\">日本語</a></p></li>\n                <li>",
+        "<p>Add up rent, utilities and groceries, then settle the difference.</p></li>\n                <li>"
+      ]
+    ]
+  },
+  "find/index.html": {
+    "before": "aca303ab903f14c8ba7cd7db23ed97df7941f04b6e0f495c96312bf4b5302ec1",
+    "after": "1458f79ca43a84919872b54da801e523c3357c67be5ca5c085571281de617880",
+    "pairs": [
+      [
+        "ayment-tracker/\" class=\"lt-cardCta\">Track actual repayments</a>\n                  <div class=\"find-related-links\"><a class=\"lt-cardCta\" href=\"/ja/tools/personal-loan-payment-tracker/\" lang=\"ja\" hreflang=\"ja\" aria-label=\"貸し借りの返済記録ツール（日本語）\">日本語</a> <span aria-hidden=\"true\">·</span> <a class=\"lt-cardCta\" href=\"/es/herramientas/registro-de-pagos-de-prestamos-personales/\" lang=\"es\" hreflang=\"es\" aria-label=\"Registro de pagos de un préstamo personal (español)\">Español</a></div>\n                </article>\n                <article class=\"find-start-card\">",
+        "ayment-tracker/\" class=\"lt-cardCta\">Track actual repayments</a>\n                </article>\n                <article class=\"find-start-card\">"
+      ],
+      [
+        "ker/\" class=\"lt-cardCta\">See how to track roommate bills</a>\n                  <div class=\"find-related-links\"><a class=\"lt-cardCta\" href=\"/ja/solutions/roommate-expense-tracker/\" lang=\"ja\" hreflang=\"ja\" aria-label=\"ルームシェアの費用管理（日本語）\">日本語</a></div>\n                  <ul>\n                    <li>",
+        "ker/\" class=\"lt-cardCta\">See how to track roommate bills</a>\n                  <ul>\n                    <li>"
+      ],
+      [
+        "dCta\">Compare the best ways to track IOUs between people</a>\n                  <div class=\"find-related-links\"><a class=\"lt-cardCta\" href=\"/ja/compare/best-way-to-track-ious-between-people/\" lang=\"ja\" hreflang=\"ja\" aria-label=\"お金の貸し借りの記録方法（日本語）\">日本語</a></div>\n                  <ul>\n                    <li>",
+        "dCta\">Compare the best ways to track IOUs between people</a>\n                  <ul>\n                    <li>"
+      ],
+      [
+        "ses: Shared expense tracker\">See how to track shared expenses</a>\n                  <div class=\"find-related-links\"><a class=\"lt-cardCta\" href=\"/ja/solutions/shared-expense-tracker/\" lang=\"ja\" hreflang=\"ja\" aria-label=\"立て替えと割り勘の管理（日本語）\">日本語</a></div>\n              </article>\n              <article class=\"find-registry-card\" data-find-card data",
+        "ses: Shared expense tracker\">See how to track shared expenses</a>\n              </article>\n              <article class=\"find-registry-card\" data-find-card data"
+      ]
+    ]
+  }
+}

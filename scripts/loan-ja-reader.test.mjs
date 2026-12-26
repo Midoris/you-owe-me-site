@@ -1,9 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import fs from 'node:fs';
+import fs from 'node:fs'; import {createHistoricalReader} from '../tests/helpers/read-before-ja-es-localizations-20261226.mjs'; const readHistorical=createHistoricalReader(["ja/solutions/personal-loan-repayment-tracker/index.html"]);
 import {execFileSync} from 'node:child_process';
 import {loanJaReview,loanJaFragments,normalizeReviewedLoanJaReaderSource,assertLoanJaActiveSemantics,assertReviewedLoanJaReader} from '../tests/helpers/reviewed-loan-ja-reader.mjs';
-const read=file=>fs.readFileSync(new URL('../'+file,import.meta.url));
+const read=file=>readHistorical(new URL('../'+file,import.meta.url));
 const source=read(loanJaReview.file).toString();
 const original=execFileSync('git',['show',loanJaReview.base+':'+loanJaReview.file],{encoding:'utf8'});
 

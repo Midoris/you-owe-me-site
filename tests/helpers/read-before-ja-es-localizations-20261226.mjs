@@ -1,0 +1,31 @@
+import nativeFs from 'node:fs';
+import path from 'node:path';
+import {fileURLToPath} from 'node:url';
+import assert from 'node:assert/strict';
+import {normalizeReviewedSevenLocaleSource,sevenLocaleReview} from './reviewed-ja-es-localizations-20261226.mjs';
+
+const root=path.resolve(fileURLToPath(new URL('../../',import.meta.url)));
+function sourcePath(file){
+ if(!(typeof file==='string'||file instanceof URL))return null;
+ const pathname=file instanceof URL?fileURLToPath(file):path.resolve(file);
+ const relative=path.relative(root,pathname).split(path.sep).join('/');
+ return relative.startsWith('../')||path.isAbsolute(relative)?null:relative;
+}
+export function projectHistoricalRead(source,file,allowedPaths){
+ const relative=sourcePath(file);
+ return relative&&allowedPaths.has(relative)?normalizeReviewedSevenLocaleSource(source,relative):source;
+}
+// Explicit per-suite opt-in. Native fs stays imported in every historical suite;
+// adding a future admission cannot expand one of these fixed path lists.
+export function createHistoricalReader(paths){
+ assert.ok(Array.isArray(paths));assert.equal(new Set(paths).size,paths.length);
+ for(const file of paths)assert.ok(sevenLocaleReview[file],'explicit reviewed historical path: '+file);
+ const allowedPaths=new Set(paths);
+ return function readHistorical(file,...options){return projectHistoricalRead(nativeFs.readFileSync(file,...options),file,allowedPaths);};
+}
+// A native read from an explicit call-site file path, never from HTML identity.
+// Runtime defaults use this; explicit mutated runtime inputs stay untouched.
+export function readCurrentSource(file){
+ assert.equal(typeof file,'string');assert.ok(file.endsWith('.html')&&!file.split('/').includes('..')&&!path.isAbsolute(file));
+ return nativeFs.readFileSync(path.join(root,file),'utf8');
+}

@@ -5,7 +5,7 @@ import {normalizeReviewedRoommateTemplateReaderSource} from '../tests/helpers/re
 import {normalizeReviewedAssetHash} from '../tests/helpers/reviewed-language-copy.mjs';
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import fs from 'node:fs';
+import fs from 'node:fs'; import {createHistoricalReader} from '../tests/helpers/read-before-ja-es-localizations-20261226.mjs'; const readHistorical=createHistoricalReader(["es/herramientas/plantilla-gastos-piso-compartido/index.html"]);
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { pageRuntime } from '../tests/helpers/additional-page-runtime.mjs';
@@ -14,7 +14,7 @@ import { localizedSourceRoute, sharedAssetVersions } from '../content/site-local
 import { renderLocaleHtml } from './sync-site-locales.mjs';
 import { bindIphoneHandoffAnalytics } from './iphone-handoff-analytics-bridge.mjs';
 const route='/de/tools/wg-kasse-vorlage/';
-const read=path=>normalizeReviewedRoommateTemplateReaderSource(fs.readFileSync(new URL('../'+path,import.meta.url),'utf8'),path);
+const read=path=>normalizeReviewedRoommateTemplateReaderSource(readHistorical(new URL('../'+path,import.meta.url),'utf8'),path);
 const page=read(route.slice(1)+'index.html');
 const controller=read('scripts/roommate-expense-tracker-template-de.js');
 const expected=JSON.parse(read('tests/fixtures/german-roommate-template-copy.json'));
@@ -106,7 +106,7 @@ test('English workbook,CSV,hero,builder,story and German Store assets remain byt
  for(const file of ['tools/roommate-expense-tracker-template/index.html','es/herramientas/plantilla-gastos-piso-compartido/index.html','de/tools/ausgaben-aufteilen/index.html','de/blog/wer-schuldet-mir-geld/index.html'])assert.equal(normalize(normalizeReviewedRoommateEsReaderSource(normalizeReviewedSplitDeReaderSource(normalizeReviewedOwedRecordDeReaderSource(read(file),file),file),file)),normalize(execFileSync('git',['show','1c7462e:'+file],{encoding:'utf8'})),file);
 });
 
-const recordDeBytes=f=>fs.readFileSync(new URL('../'+f,import.meta.url));
+const recordDeBytes=f=>readHistorical(new URL('../'+f,import.meta.url));
 const recordDeRaw=f=>recordDeBytes(f).toString('utf8');
 test('083 exact route/HTML/CSS/assets, immutable1c/9f parents, buffers and literal unique inverse fragments',()=>{
  const review=owedRecordDeReview,source=recordDeRaw(review.file),old=execFileSync('git',['show','9f9ffa29:'+review.file],{encoding:'utf8'}),hash=v=>createHash('sha256').update(v).digest('hex');

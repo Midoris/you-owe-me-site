@@ -1,18 +1,18 @@
 import { normalizeReviewedReminderJaReaderSource as restoreReminderReader } from '../tests/helpers/reviewed-reminder-ja-reader.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {readFileSync} from 'node:fs';
+import {readFileSync} from 'node:fs'; import {createHistoricalReader,readCurrentSource} from '../tests/helpers/read-before-ja-es-localizations-20261226.mjs'; const readHistorical=createHistoricalReader(["content/site-locales.mjs","ja/blog/how-to-remind-someone-they-owe-you-money-politely/index.html"]);
 import {execFileSync} from 'node:child_process';
 import {parseStaticPage} from '../tests/helpers/static-dom.mjs';
 import {pageRuntime} from '../tests/helpers/additional-page-runtime.mjs';
 import {assertExactReviewedInverses} from '../tests/helpers/exact-reviewed-inverses.mjs';
 import {normalizeReviewedRepeatBorrowingOpeningSource,normalizeReviewedJapaneseReminderOpeningSource,normalizeReviewedSeoSource} from '../tests/helpers/reviewed-language-copy.mjs';
-import {renderLocaleHtml} from './sync-site-locales.mjs';
+import {renderLocaleHtml} from '../tests/helpers/locale-frame-before-ja-es-localizations-20261226.mjs';
 import {contentRegistry} from '../content/content-registry.mjs';
 const base='1308576faa3713537e4576a2cdae882cff500424',file='ja/blog/how-to-remind-someone-they-owe-you-money-politely/index.html',cssFile='styles/repayment-ja.css',jsFile='scripts/repayment-ja.js',route='/ja/blog/how-to-remind-someone-they-owe-you-money-politely/';
-const read=f=>readFileSync(new URL('../'+f,import.meta.url),'utf8'),old=f=>execFileSync('git',['show',base+':'+f],{encoding:'utf8',maxBuffer:10*1024*1024}),html=read(file),prior=old(file),doc=parseStaticPage(html),before=parseStaticPage(prior),attrs=n=>{assert.ok(n);return Object.fromEntries(n.attributes);},text=n=>{assert.ok(n);return n.textContent.trim().replace(/\s+/g,' ');},serialize=n=>({tag:n.tagName,attrs:attrs(n),text:n._text,children:n.children.map(serialize)}),revision=JSON.parse(read('tests/fixtures/japanese-reminder-opening-copy.json')),records=[...revision.messages,{template:'ja_repayment_record',tone:'neutral',payload:revision.record}];
+const read=f=>readHistorical(new URL('../'+f,import.meta.url),'utf8'),old=f=>execFileSync('git',['show',base+':'+f],{encoding:'utf8',maxBuffer:10*1024*1024}),html=read(file),prior=old(file),doc=parseStaticPage(html),before=parseStaticPage(prior),attrs=n=>{assert.ok(n);return Object.fromEntries(n.attributes);},text=n=>{assert.ok(n);return n.textContent.trim().replace(/\s+/g,' ');},serialize=n=>({tag:n.tagName,attrs:attrs(n),text:n._text,children:n.children.map(serialize)}),revision=JSON.parse(read('tests/fixtures/japanese-reminder-opening-copy.json')),records=[...revision.messages,{template:'ja_repayment_record',tone:'neutral',payload:revision.record}];
 function runtime(options={}){
- const e=pageRuntime(html,options),remove=n=>{n.remove=()=>n.parentNode?.removeChild(n);return n;};e.document.querySelectorAll('*').forEach(remove);const create=e.document.createElement;e.document.createElement=tag=>remove(create(tag));e.window.getSelection=()=>({removeAllRanges(){},addRange(){},toString:()=>e.selections.at(-1)?.textContent.trim()||''});e.run(read(jsFile));return e;
+ const e=pageRuntime(readCurrentSource(file),options),remove=n=>{n.remove=()=>n.parentNode?.removeChild(n);return n;};e.document.querySelectorAll('*').forEach(remove);const create=e.document.createElement;e.document.createElement=tag=>remove(create(tag));e.window.getSelection=()=>({removeAllRanges(){},addRange(){},toString:()=>e.selections.at(-1)?.textContent.trim()||''});e.run(read(jsFile));return e;
 }
 
 test('Japanese LINE revision exact inverses retain unique fragments and all historical source/mutation guarantees',()=>assertExactReviewedInverses({files:[file,cssFile,'content/site-locales.mjs','sitemap.xml'],admissions:JSON.parse(read('tests/fixtures/japanese-reminder-opening-reviewed-admissions.json')),readSource:f=>restoreReminderReader(read(f),f),readBase:old,prepareCurrent:normalizeReviewedRepeatBorrowingOpeningSource,normalize:normalizeReviewedJapaneseReminderOpeningSource,normalizeAll:normalizeReviewedSeoSource}));
@@ -58,7 +58,7 @@ test('partial-repayment example, nine-line manual record, sole Store/QR and nati
  });
  const record=doc.querySelector('#record pre');assert.equal(record.textContent,revision.record);assert.equal(record.textContent.split('\n').length,9);assert.equal(record.textContent,before.querySelector('#record pre').textContent);
  const app=doc.querySelector('#app');assert.match(text(app),/自分用のリマインダー/);assert.match(text(app),/iPhoneやiPad/);assert.match(text(app),/相手にアプリは必要ありません/);assert.ok(app.querySelectorAll('a').find(a=>a.getAttribute('href')==='#record'));assert.equal(app.querySelector('.repayment-ja-app-price'),null);const stores=d=>d.querySelectorAll('a[href]').filter(n=>n.getAttribute('href').startsWith('https://apps.apple.com'));assert.deepEqual(stores(doc).map(attrs),stores(before).map(attrs));for(const selector of ['[data-iphone-handoff]','[data-iphone-handoff-qr]'])assert.deepEqual(doc.querySelectorAll(selector).map(attrs),before.querySelectorAll(selector).map(attrs));assert.equal(read(jsFile),old(jsFile));assert.equal(read('tests/fixtures/japanese-repayment-copy.json'),old('tests/fixtures/japanese-repayment-copy.json'));
- const plain=pageRuntime(html);assert.equal(plain.document.querySelectorAll('[data-copy-template]').every(n=>n.hidden),true);assert.equal(plain.document.querySelectorAll('[data-copy-hint]').every(n=>!n.hidden),true);assert.equal(doc.querySelectorAll('[data-template-id="ja_repayment_first_reminder"]').length,1);
+ const plain=pageRuntime(readCurrentSource(file));assert.equal(plain.document.querySelectorAll('[data-copy-template]').every(n=>n.hidden),true);assert.equal(plain.document.querySelectorAll('[data-copy-hint]').every(n=>!n.hidden),true);assert.equal(doc.querySelectorAll('[data-template-id="ja_repayment_first_reminder"]').length,1);
 });
 
 test('Japanese style additions are local, do not hide real templates or erase related-card borders, and preserve native copy focus',()=>{

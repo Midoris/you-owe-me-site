@@ -7,7 +7,7 @@ import { normalizeReviewedArabicRoommateCopy, normalizeReviewedGermanRoommateCop
 import assert from 'node:assert/strict';
 import vm from 'node:vm';
 import test from 'node:test';
-import fs from 'node:fs';
+import fs from 'node:fs'; import {createHistoricalReader} from '../tests/helpers/read-before-ja-es-localizations-20261226.mjs'; const readHistorical=createHistoricalReader(["es/blog/como-pedir-dinero-prestado-a-un-amigo/index.html"]);
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { pageRuntime } from '../tests/helpers/additional-page-runtime.mjs';
@@ -17,7 +17,7 @@ import { renderLocaleHtml, renderLocaleDiscovery } from './sync-site-locales.mjs
 import { bindIphoneHandoffAnalytics } from './iphone-handoff-analytics-bridge.mjs';
 const route='/ar/blog/how-to-ask-to-borrow-money-from-a-friend-without-making-it-awkward/';
 const sourceRoute='/blog/how-to-ask-to-borrow-money-from-a-friend-without-making-it-awkward/';
-const read=path=>fs.readFileSync(new URL('../'+path,import.meta.url),'utf8');
+const read=path=>readHistorical(new URL('../'+path,import.meta.url),'utf8');
 const page=read(route.slice(1)+'index.html');
 const controller=read('scripts/borrow-ar.js');
 const expected=JSON.parse(read('tests/fixtures/arabic-borrow-copy.json'));
@@ -205,7 +205,7 @@ test('077/078 opt-in UI owns only fresh local feedback and yields to every user 
 // 087: historical comparisons above still execute their complete prior guards.
 // These checks inspect the actual German page and all active dependencies.
 test('087 German request reader has an exact, unique, route-bound and Buffer-safe inverse', () => {
- const raw = file => fs.readFileSync(new URL('../' + file, import.meta.url));
+ const raw = file => readHistorical(new URL('../' + file, import.meta.url));
  const active = raw(borrowDeReview.file);
  const prior = execFileSync('git', ['show', '9f9ffa29:' + borrowDeReview.file]);
  assert.equal(createHash('sha256').update(prior).digest('hex'), borrowDeReview.before);
@@ -224,7 +224,7 @@ test('087 German request reader has an exact, unique, route-bound and Buffer-saf
 });
 
 test('087 real German DOM preserves every message, hook, schema, table, date, QR and active CSS', () => {
- const raw = file => fs.readFileSync(new URL('../' + file, import.meta.url));
+ const raw = file => readHistorical(new URL('../' + file, import.meta.url));
  const active = raw(borrowDeReview.file);
  const prior = execFileSync('git', ['show', '9f9ffa29:' + borrowDeReview.file]);
  assertReviewedBorrowDeReader(active, prior, raw);
@@ -233,7 +233,7 @@ test('087 real German DOM preserves every message, hook, schema, table, date, QR
 });
 
 test('087 source, dependency and duplicate mutations remain observable to both guards', () => {
- const raw = file => fs.readFileSync(new URL('../' + file, import.meta.url));
+ const raw = file => readHistorical(new URL('../' + file, import.meta.url));
  const active = raw(borrowDeReview.file).toString();
  const prior = execFileSync('git', ['show', '9f9ffa29:' + borrowDeReview.file], {encoding:'utf8'});
  const unique = (source, needle, replacement) => {
@@ -270,7 +270,7 @@ test('087 source, dependency and duplicate mutations remain observable to both g
 //controller for these independent current-document checks.
 const repaymentReaderRaw=()=>read(repaymentArReaderReview.file);
 const repaymentReaderOriginal=execFileSync('git',['show','9f9ffa29:'+repaymentArReaderReview.file],{encoding:'utf8',maxBuffer:10*1024*1024});
-const repaymentReaderRead=file=>fs.readFileSync(new URL('../'+file,import.meta.url));
+const repaymentReaderRead=file=>readHistorical(new URL('../'+file,import.meta.url));
 const repaymentReaderFixture=JSON.parse(read('tests/fixtures/arabic-repayment-copy.json'));
 const repaymentReaderRecords=[...repaymentReaderFixture.messages,{template:'ar_repayment_record',tone:'neutral',payload:repaymentReaderFixture.record}];
 test('093 exact inverse is unique, path-bound, SHA-bound, Buffer-safe and idempotent; unreviewed edits stay observable',()=>{

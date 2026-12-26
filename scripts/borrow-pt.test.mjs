@@ -4,7 +4,7 @@ import {normalizeReviewedJapaneseReminderOpeningSource} from '../tests/helpers/r
 import {normalizeReviewedAssetHash,normalizeReviewedItalianRecordGuideSource} from '../tests/helpers/reviewed-language-copy.mjs';
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import fs from 'node:fs';
+import fs from 'node:fs'; import {createHistoricalReader} from '../tests/helpers/read-before-ja-es-localizations-20261226.mjs'; const readHistorical=createHistoricalReader(["ja/blog/how-to-ask-to-borrow-money-from-a-friend-without-making-it-awkward/index.html"]);
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import {parseStaticPage} from '../tests/helpers/static-dom.mjs';
@@ -16,7 +16,7 @@ import { bindIphoneHandoffAnalytics } from './iphone-handoff-analytics-bridge.mj
 import { normalizeReviewedPortugueseBorrowIntegration } from '../tests/helpers/reviewed-language-copy.mjs';
 const route='/pt/blog/como-pedir-dinheiro-emprestado-a-um-amigo/';
 const sourceRoute='/blog/how-to-ask-to-borrow-money-from-a-friend-without-making-it-awkward/';
-const read=path=>fs.readFileSync(new URL('../'+path,import.meta.url),'utf8');
+const read=path=>readHistorical(new URL('../'+path,import.meta.url),'utf8');
 const page=read(route.slice(1)+'index.html');
 const controller=read('scripts/borrow-pt.js');
 const approved=JSON.parse(read('tests/fixtures/portuguese-borrow-copy.json'));

@@ -1,12 +1,12 @@
 import {normalizeReviewedScreensSource,normalizeReviewedItalianHomeIntegration} from '../tests/helpers/reviewed-language-copy.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import fs from 'node:fs';
+import fs from 'node:fs'; import {createHistoricalReader} from '../tests/helpers/read-before-ja-es-localizations-20261226.mjs'; const readHistorical=createHistoricalReader(["es/blog/como-llevar-el-control-de-quien-te-debe-dinero/index.html","es/blog/como-pedir-dinero-prestado-a-un-amigo/index.html","es/blog/como-pedir-que-te-devuelvan-dinero/index.html","es/herramientas/calculadora-de-gastos-compartidos/index.html","es/herramientas/plantilla-gastos-piso-compartido/index.html","es/index.html","es/soluciones/app-para-registrar-dinero-adeudado/index.html","es/soluciones/seguimiento-de-prestamos-personales/index.html","ja/blog/how-to-ask-to-borrow-money-from-a-friend-without-making-it-awkward/index.html","ja/blog/how-to-keep-track-of-who-owes-you-money/index.html","ja/blog/how-to-remind-someone-they-owe-you-money-politely/index.html","ja/index.html","ja/solutions/app-to-track-money-owed/index.html","ja/solutions/personal-loan-repayment-tracker/index.html","ja/tools/roommate-expense-tracker-template/index.html","ja/tools/split-expense-calculator/index.html"]);
 import {execFileSync} from 'node:child_process';
 import {parseStaticPage} from '../tests/helpers/static-dom.mjs';
-import {siteLocales,japanesePages,completedCounterparts,sharedAssetVersions,localeAssetVersion} from '../content/site-locales.mjs';
-import {renderLocaleHtml} from './sync-site-locales.mjs';
-const read=p=>normalizeReviewedScreensSource(fs.readFileSync(new URL('../'+p,import.meta.url),'utf8'), p);
+import {siteLocales,japanesePages,completedCounterparts,sharedAssetVersions,localeAssetVersion} from '../tests/helpers/locale-frame-before-ja-es-localizations-20261226.mjs';
+import {renderLocaleHtml} from '../tests/helpers/locale-frame-before-ja-es-localizations-20261226.mjs';
+const read=p=>normalizeReviewedScreensSource(readHistorical(new URL('../'+p,import.meta.url),'utf8'), p);
 const page=read('ja/index.html'),doc=parseStaticPage(page),expected=JSON.parse(read('tests/fixtures/japanese-home-copy.json'));
 const text=n=>n.textContent.trim().replace(/\s+/g,' ');
 const currentLanguages='アプリは日本語、英語、アラビア語、フランス語、ドイツ語、イタリア語、韓国語、ポーランド語、ポルトガル語、スペイン語、中国語（簡体字・繁体字）の12言語に対応しています。ウェブサイト全体は英語で、一部のページは日本語、スペイン語、ドイツ語、アラビア語、フランス語、ポルトガル語、イタリア語、ポーランド語、韓国語でも読めます。';

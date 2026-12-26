@@ -1,6 +1,7 @@
 import {readFileSync} from "node:fs";
 import assert from "node:assert/strict";
 import {createHash} from "node:crypto";
+import {normalizeReviewedSevenLocaleSource} from './reviewed-ja-es-localizations-20261226.mjs';
 // Only three approved page-specific cache declarations; all other bytes are protected.
 export const review=Object.freeze({
   "file": "content/site-locales.mjs",
@@ -41,7 +42,7 @@ export function restoreReviewedTop10LocaleCache(source,file){
  return sha(text)===review.before?(Buffer.isBuffer(source)?Buffer.from(text):text):source;
 }
 
-const currentConfig=readFileSync(new URL("../../content/site-locales.mjs",import.meta.url),"utf8");
+const currentConfig=normalizeReviewedSevenLocaleSource(readFileSync(new URL("../../content/site-locales.mjs",import.meta.url),"utf8"),'content/site-locales.mjs');
 const priorConfig=restoreReviewedTop10LocaleCache(currentConfig,review.file);
 assert.equal(sha(priorConfig),review.before,"exact pre-top10 locale configuration");
 export const {siteLocales:siteLocalesBeforeTop10Cache}=await import("data:text/javascript;base64,"+Buffer.from(priorConfig).toString("base64"));

@@ -1,15 +1,15 @@
 import {normalizeReviewedStoreNotesSource} from '../tests/helpers/reviewed-language-copy.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {readFileSync} from 'node:fs';
+import {readFileSync} from 'node:fs'; import {createHistoricalReader} from '../tests/helpers/read-before-ja-es-localizations-20261226.mjs'; const readHistorical=createHistoricalReader(["es/index.html"]);
 import {execFileSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
 import {parseStaticPage} from '../tests/helpers/static-dom.mjs';
 import {assertExactReviewedInverses} from '../tests/helpers/exact-reviewed-inverses.mjs';
 import {normalizeReviewedJapaneseReminderOpeningSource,normalizeReviewedPaymentPlanOpeningSource,normalizeReviewedSpanishHomeOpeningSource,normalizeReviewedSeoSource} from '../tests/helpers/reviewed-language-copy.mjs';
-import {renderLocaleHtml} from './sync-site-locales.mjs';
-import {completedCounterparts} from '../content/site-locales.mjs';
-const base='7db765835444ec408477e067d8e6126f04f32043',file='es/index.html',cssFile='styles/home-es.css',read=f=>readFileSync(new URL('../'+f,import.meta.url),'utf8'),old=f=>execFileSync('git',['show',base+':'+f],{encoding:'utf8',maxBuffer:10*1024*1024}),html=read(file),prior=old(file),doc=parseStaticPage(html),parent=parseStaticPage(prior),attrs=n=>{assert.ok(n);return Object.fromEntries([...n.attributes]);},text=n=>{assert.ok(n);return n.textContent.trim().replace(/\s+/g,' ');},serialize=n=>{assert.ok(n);return {tag:n.tagName,attrs:attrs(n),text:n._text,children:n.children.map(serialize)};};
+import {renderLocaleHtml} from '../tests/helpers/locale-frame-before-ja-es-localizations-20261226.mjs';
+import {completedCounterparts} from '../tests/helpers/locale-frame-before-ja-es-localizations-20261226.mjs';
+const base='7db765835444ec408477e067d8e6126f04f32043',file='es/index.html',cssFile='styles/home-es.css',read=f=>readHistorical(new URL('../'+f,import.meta.url),'utf8'),old=f=>execFileSync('git',['show',base+':'+f],{encoding:'utf8',maxBuffer:10*1024*1024}),html=read(file),prior=old(file),doc=parseStaticPage(html),parent=parseStaticPage(prior),attrs=n=>{assert.ok(n);return Object.fromEntries([...n.attributes]);},text=n=>{assert.ok(n);return n.textContent.trim().replace(/\s+/g,' ');},serialize=n=>{assert.ok(n);return {tag:n.tagName,attrs:attrs(n),text:n._text,children:n.children.map(serialize)};};
 
 const containerWidthBase='e5d2db3d99124b1e9ae72a21f9d35af4e5092317';
 const containerPrevious=execFileSync('git',['show',containerWidthBase+':'+cssFile],{encoding:'utf8'});

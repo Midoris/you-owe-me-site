@@ -1,0 +1,89 @@
+/* Authored Japanese solution examples. The approved reader shell owns shared tokens. */
+.localized-solution-ja{line-break:strict;word-break:normal;overflow-wrap:anywhere;letter-spacing:normal}
+.localized-solution-ja .jm-skip{position:absolute;left:16px;top:-90px;z-index:1000;padding:14px 22px;background:var(--hot);color:#fff;border-radius:10px;text-decoration:none}
+.localized-solution-ja .jm-skip:focus{top:12px}
+.localized-solution-ja .lt-breadcrumb{font-size:12px;line-height:1.8}
+.localized-solution-ja .lt-detailHero{padding-block:48px 62px}
+.localized-solution-ja .lt-detailHeroGrid{grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:7%}
+.localized-solution-ja h1{font-size:clamp(34px,3.5vw,51px);line-height:1.55;letter-spacing:normal;font-weight:800;text-wrap:pretty}
+.localized-solution-ja .jg-phrase{display:inline-block;max-width:100%}
+.localized-solution-ja :is(.ja-phrase,.ja-term){display:inline-block;max-width:100%}
+.localized-solution-ja .ja-money{white-space:nowrap}
+.localized-solution-ja .lt-eyebrow{font-size:13px;line-height:1.8;letter-spacing:normal}
+.localized-solution-ja .lt-detailHeroContent>p:not(.lt-eyebrow){font-size:18px;line-height:2;max-width:38em}
+.localized-solution-ja .lt-ctaRow{gap:14px 23px}
+.localized-solution-ja .lt-ctaRow a{min-height:44px;font-size:15px;line-height:1.75}
+.localized-solution-ja .jg-button{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 23px;border:0;border-radius:99px;background:var(--hot);color:#fff;font-family:inherit;font-size:15px;line-height:1.6;text-decoration:none;white-space:normal}
+.localized-solution-ja .jg-button:hover{background:#1b5945;color:#fff}
+.localized-solution-ja .jg-hero-receipt{width:100%;max-width:390px;justify-self:center;padding:29px 30px;border:1px solid #183d3310;border-radius:25px;background:#fff;box-shadow:0 20px 43px #184d3514}
+.localized-solution-ja .jg-hero-receipt>p{font-size:15px;font-weight:700;line-height:1.8;color:var(--green);margin-bottom:19px}
+.localized-solution-ja .jg-hero-receipt dl{margin:0}
+.localized-solution-ja .jg-hero-receipt dl>div{display:flex;align-items:baseline;justify-content:space-between;gap:15px;padding:16px 0;border-top:1px solid var(--line)}
+.localized-solution-ja .jg-hero-receipt dt{font-size:14px;line-height:1.7}
+.localized-solution-ja .jg-hero-receipt dd{font-family:inherit;font-size:27px;line-height:1.4;margin:0;white-space:nowrap;letter-spacing:normal}
+.localized-solution-ja .jg-hero-receipt .jg-total{padding-bottom:0;display:block}
+.localized-solution-ja .jg-total dd{margin-top:7px;font-size:43px;color:var(--green)}
+.localized-solution-ja .lt-detailSection{margin-inline:auto;width:min(calc(100% - 2 * var(--side)),1100px);padding-block:56px}
+.localized-solution-ja .lt-detailSection h2{max-width:none;font-family:inherit;font-size:clamp(27px,2.5vw,37px);line-height:1.65;letter-spacing:normal;margin:0 0 24px;text-wrap:pretty}
+.localized-solution-ja .lt-detailSection h3{font-family:inherit;font-size:23px;line-height:1.7;letter-spacing:normal;margin:0 0 15px;text-wrap:pretty}
+.localized-solution-ja .lt-detailSection p,.localized-solution-ja .lt-detailSection ol{font-size:17px;line-height:2;max-width:49em;color:var(--sub)}
+.localized-solution-ja .jg-table-wrap{margin:30px 0;border:1px solid var(--line);border-radius:22px;overflow:hidden}
+.localized-solution-ja .jg-table{width:100%;table-layout:fixed;font-size:16px;line-height:1.9}
+.localized-solution-ja .jg-table :is(th,td){padding:22px 21px;line-height:1.9;overflow-wrap:anywhere}
+.localized-solution-ja .jg-table thead th{font-size:14px;line-height:1.7}
+.localized-solution-ja .jg-table tr:last-child>*{border-bottom:0}
+.localized-solution-ja .jg-table td:last-child{font-weight:700;color:var(--green);white-space:nowrap}
+.localized-solution-ja.shared-expense-ja .jg-table thead th:first-child{width:44%}
+.localized-solution-ja.roommate-expense-ja .jg-table thead th:first-child{width:18%}
+.localized-solution-ja.roommate-expense-ja .jg-table td:nth-child(2){white-space:nowrap}
+.localized-solution-ja .lt-detailSection .jg-callout{padding:23px 27px;border-left:3px solid #77b99b;background:#edf8f1;border-radius:0 16px 16px 0;font-size:15px}
+.localized-solution-ja .lt-detailSection .jg-equation{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 14px;margin:27px 0;font-size:clamp(24px,2.5vw,35px);line-height:1.7;color:var(--green)}
+.localized-solution-ja .jg-equation strong{color:inherit;font-weight:750}
+.localized-solution-ja .jg-equation strong span{display:inline-block;white-space:nowrap}
+.localized-solution-ja .jg-message{margin-top:35px}
+.localized-solution-ja .jg-message blockquote{font-size:17px;line-height:2;max-width:49em;margin:20px 0;padding:26px 29px;background:#eaf7ee;border-radius:25px 25px 25px 6px;color:var(--ink)}
+.localized-solution-ja .jg-copy-status{min-height:1.8em;font-size:14px!important;margin-top:14px;color:var(--green)!important}
+.localized-solution-ja .jg-modes{display:grid;grid-template-columns:1fr 1fr;gap:32px}
+.localized-solution-ja .jg-modes>div{padding-top:22px;border-top:1px solid var(--line)}
+.localized-solution-ja .jg-participation{display:grid;gap:29px;margin:28px 0}
+.localized-solution-ja .jg-participation>div{max-width:49em;border-top:1px solid var(--line);padding-top:25px}
+.localized-solution-ja .jg-checks{padding-left:1.5em}
+.localized-solution-ja .jg-checks li+li{margin-top:20px}
+.localized-solution-ja .solution-faq-accordion{max-width:none}
+.localized-solution-ja .solution-faq-accordion summary{font-size:18px;line-height:1.8;font-weight:700}
+.localized-solution-ja .solution-faq-accordion p{font-size:16px;line-height:2}
+.localized-solution-ja .jg-app .jm-free{font-size:14px;line-height:1.95;margin-top:26px}
+.localized-solution-ja .jg-app .guide-platform{font-size:13px;line-height:1.7;color:var(--sub);max-width:80ch;margin-top:14px}
+.localized-solution-ja .jg-related ul{display:flex;gap:12px 30px;flex-wrap:wrap;list-style:none;padding:0}
+.localized-solution-ja .jg-related li+li{margin-top:0}
+.localized-solution-ja .jg-related a{display:inline-flex;align-items:center;min-height:44px;font-size:16px;line-height:1.7}
+.localized-solution-ja .lt-pageMeta{margin-inline:var(--side);padding-block:28px 40px;font-size:13px}
+@media(max-width:1000px) and (min-width:761px){.localized-solution-ja .lt-detailHeroGrid{gap:5%;grid-template-columns:1.1fr .9fr}.localized-solution-ja .jg-hero-receipt{padding-inline:22px}.localized-solution-ja .jg-hero-receipt dl>div{display:block}.localized-solution-ja .jg-hero-receipt dd{margin-top:5px}}
+@media(max-width:760px){
+ .localized-solution-ja .lt-detailHero{padding-block:27px 41px;border-radius:0 0 31px 31px}
+ .localized-solution-ja .lt-detailHeroGrid{grid-template-columns:1fr;gap:32px}
+ .localized-solution-ja h1{font-size:34px;line-height:1.6}
+ .localized-solution-ja .lt-detailHeroContent>p:not(.lt-eyebrow){font-size:17px;line-height:2}
+ .localized-solution-ja .jg-hero-receipt{max-width:390px;padding:25px}
+ .localized-solution-ja .jg-hero-receipt dt{font-size:13px}
+ .localized-solution-ja .jg-hero-receipt dd{font-size:25px}
+ .localized-solution-ja .jg-total dd{font-size:39px}
+ .localized-solution-ja .lt-detailSection{padding-block:43px}
+ .localized-solution-ja .lt-detailSection h2{font-size:27px;line-height:1.65}
+ .localized-solution-ja .lt-detailSection h3{font-size:22px}
+ .localized-solution-ja .lt-detailSection p,.localized-solution-ja .lt-detailSection ol{font-size:16px;line-height:2}
+ .localized-solution-ja .jg-table-wrap{border:0;border-radius:0;overflow:visible}
+ .localized-solution-ja .jg-table{display:block}
+ .localized-solution-ja .jg-table thead{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden;white-space:nowrap}
+ .localized-solution-ja .jg-table tbody{display:grid;gap:17px}
+ .localized-solution-ja .jg-table tr{display:grid;border:1px solid var(--line);border-radius:21px;overflow:hidden}
+ .localized-solution-ja .jg-table :is(th,td){display:block;padding:17px 21px;width:auto;border-bottom:1px solid var(--line);font-size:16px;line-height:1.9}
+ .localized-solution-ja .jg-table th[scope=row]{background:#f0f9f4;font-size:20px}
+ .localized-solution-ja .jg-table :is(th,td):before{content:attr(data-label);display:block;font-size:12px;line-height:1.6;font-weight:650;color:var(--green);margin-bottom:7px}
+ .localized-solution-ja .jg-table tr>*:last-child{border-bottom:0}
+ .localized-solution-ja .jg-modes{grid-template-columns:1fr;gap:26px}
+ .localized-solution-ja .jg-message blockquote{padding:22px;font-size:16px}
+ .localized-solution-ja .lt-detailSection .jg-equation{font-size:25px}
+}
+@media(max-width:370px){.localized-solution-ja h1{font-size:30px}.localized-solution-ja .lt-detailSection h2{font-size:25px}.localized-solution-ja .jg-hero-receipt{padding:22px}.localized-solution-ja .jg-hero-receipt dt{font-size:12px}.localized-solution-ja .jg-hero-receipt dd{font-size:22px}.localized-solution-ja .jg-total dd{font-size:36px}}
+@media(prefers-reduced-motion:reduce){.localized-solution-ja *{scroll-behavior:auto}}

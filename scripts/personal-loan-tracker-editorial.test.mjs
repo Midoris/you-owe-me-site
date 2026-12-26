@@ -1,12 +1,12 @@
 import {normalizeReviewedLoanTrackerReaderSource} from '../tests/helpers/reviewed-loan-tracker-reader.mjs';
 import assert from 'node:assert/strict';
-import {readFileSync} from 'node:fs';
+import {readFileSync} from 'node:fs'; import {createHistoricalReader,readCurrentSource} from '../tests/helpers/read-before-ja-es-localizations-20261226.mjs'; const readHistorical=createHistoricalReader(["tools/personal-loan-payment-tracker/index.html"]);
 import {createRequire} from 'node:module';
 import vm from 'node:vm';
 import test from 'node:test';
 import {parseStaticPage} from '../tests/helpers/static-dom.mjs';
 const require=createRequire(import.meta.url),model=require('./personal-loan-payment-tracker.js');
-const read=p=>readFileSync(new URL('../'+p,import.meta.url),'utf8');
+const read=p=>readHistorical(new URL('../'+p,import.meta.url),'utf8');
 const html=read('tools/personal-loan-payment-tracker/index.html'),script=read('scripts/personal-loan-payment-tracker.js');
 const key=model.STORAGE_KEY,limitMessage='This tracker supports up to 10,000 installments. Track the balance without a regular plan, or enter a different plan only if you have agreed it.';
 const base={perspective:'lent',personName:'Alex',loanName:'Synthetic loan',currency:'$',inProgress:false,startBalanceCents:10000,trackingStartDate:'2026-01-01',paidBeforeCents:0,planEnabled:false,regularPaymentCents:0,frequency:'monthly',firstDueDate:'',activities:[]};
@@ -16,7 +16,7 @@ const payload=s=>JSON.stringify({version:1,data:{...base,...s}});
 const code=(fn,value)=>assert.throws(fn,e=>e instanceof RangeError&&e.code===value);
 
 function runtime(options={}){
-  const document=parseStaticPage(html),storage=new Map(options.saved||[]),writes=[],blobs=[],downloads=[],copied=[],events=[],confirmations=[],timers=[],listeners=new Map();
+  const document=parseStaticPage(readCurrentSource("tools/personal-loan-payment-tracker/index.html")),storage=new Map(options.saved||[]),writes=[],blobs=[],downloads=[],copied=[],events=[],confirmations=[],timers=[],listeners=new Map();
   function decorate(node){
     node.removeAttribute = name => node.attributes.delete(name);
     const matches=node.matches.bind(node);node.matches=s=>(!s.includes(':checked')||node.checked)&&matches(s.replace(':checked',''));

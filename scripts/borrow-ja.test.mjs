@@ -6,7 +6,7 @@ import {normalizeReviewedJapaneseBorrowOpeningSource} from '../tests/helpers/rev
 import {normalizeReviewedPortugueseSplitSource} from '../tests/helpers/reviewed-language-copy.mjs';
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import fs from 'node:fs';
+import fs from 'node:fs'; import {createHistoricalReader} from '../tests/helpers/read-before-ja-es-localizations-20261226.mjs'; const readHistorical=createHistoricalReader(["ja/blog/how-to-ask-to-borrow-money-from-a-friend-without-making-it-awkward/index.html"]);
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { pageRuntime } from '../tests/helpers/additional-page-runtime.mjs';
@@ -16,7 +16,7 @@ import { renderLocaleHtml, renderLocaleDiscovery } from './sync-site-locales.mjs
 import { bindIphoneHandoffAnalytics } from './iphone-handoff-analytics-bridge.mjs';
 import { normalizeReviewedJapaneseBorrowIntegration } from '../tests/helpers/reviewed-language-copy.mjs';
 const route='/ja/blog/how-to-ask-to-borrow-money-from-a-friend-without-making-it-awkward/';
-const read=p=>normalizeReviewedJaTop10Source(fs.readFileSync(new URL('../'+p,import.meta.url),'utf8'),p),page=read(route.slice(1)+'index.html'),controller=read('scripts/borrow-ja.js'),copy=JSON.parse(read('tests/fixtures/japanese-borrow-copy.json'));
+const read=p=>normalizeReviewedJaTop10Source(readHistorical(new URL('../'+p,import.meta.url),'utf8'),p),page=read(route.slice(1)+'index.html'),controller=read('scripts/borrow-ja.js'),copy=JSON.parse(read('tests/fixtures/japanese-borrow-copy.json'));
 const records=[...copy.messages.map(v=>({template:'ja_borrow_'+v.key,payload:v.text,tone:'respectful',category:'friend_borrow'})),{template:'ja_borrow_record',payload:copy.record.text,tone:'clear',category:'record'}];
 function runtime(options={}) {
  const env=pageRuntime(page,options);
@@ -39,7 +39,7 @@ test('Japanese borrowing copies all nine exact approved payloads and only existi
 
 test('Japanese borrowing retains proven Japanese copy logic with only scoped UI and source-metadata substitutions',()=>{
  const normalized=controller.replace('Japanese borrowing guide','Japanese repayment guide').replaceAll('borrow-ja','repayment-ja').replace('ja_borrow_messages','ja_repayment_messages').replace('約束の記録をコピー','記録テンプレートをコピー').replace('category: button.dataset.category,','category: "repayment",');assert.equal(normalized,execFileSync('git',['show','2b88200:scripts/repayment-ja.js'],{encoding:'utf8'}));
- for(const f of ['scripts/repayment-ja.js','scripts/borrow-fr.js','scripts/borrow-de.js','scripts/borrow-ar.js','scripts/split-expense-calculator.js','scripts/tool-transfer.js',...execFileSync('git',['ls-tree','-r','--name-only','2b88200','private-continuation'],{encoding:'utf8'}).trim().split('\n')])assertReviewedLoanContinuationBytes(Buffer.from(normalizeReviewedPortugueseSplitSource(fs.readFileSync(new URL('../'+f,import.meta.url)),f)),execFileSync('git',['show','2b88200:'+f]),f);
+ for(const f of ['scripts/repayment-ja.js','scripts/borrow-fr.js','scripts/borrow-de.js','scripts/borrow-ar.js','scripts/split-expense-calculator.js','scripts/tool-transfer.js',...execFileSync('git',['ls-tree','-r','--name-only','2b88200','private-continuation'],{encoding:'utf8'}).trim().split('\n')])assertReviewedLoanContinuationBytes(Buffer.from(normalizeReviewedPortugueseSplitSource(readHistorical(new URL('../'+f,import.meta.url)),f)),execFileSync('git',['show','2b88200:'+f]),f);
 });
 
 test('Japanese borrowing has its full eight-section hierarchy, nine-line record, six matching FAQs and exact borrower-side arithmetic',()=>{

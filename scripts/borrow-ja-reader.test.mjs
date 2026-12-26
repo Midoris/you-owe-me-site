@@ -2,12 +2,12 @@ import {normalizeReviewedJaTop10Source} from '../tests/helpers/reviewed-ja-top10
 // Historical assertions use only the exact top10 inverse; ja-top10.test.mjs checks the actual raw page and controller.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import fs from 'node:fs';
+import fs from 'node:fs'; import {createHistoricalReader} from '../tests/helpers/read-before-ja-es-localizations-20261226.mjs'; const readHistorical=createHistoricalReader(["ja/blog/how-to-ask-to-borrow-money-from-a-friend-without-making-it-awkward/index.html"]);
 import {execFileSync} from 'node:child_process';
 import {pageRuntime} from '../tests/helpers/additional-page-runtime.mjs';
 import {parseStaticPage} from '../tests/helpers/static-dom.mjs';
 import {borrowJaReview,borrowJaFragments,normalizeReviewedBorrowJaReaderSource,assertBorrowJaActiveSemantics,assertReviewedBorrowJaReader} from '../tests/helpers/reviewed-borrow-ja-reader.mjs';
-const read=file=>normalizeReviewedJaTop10Source(fs.readFileSync(new URL('../'+file,import.meta.url)),file);
+const read=file=>normalizeReviewedJaTop10Source(readHistorical(new URL('../'+file,import.meta.url)),file);
 const source=read(borrowJaReview.file).toString();
 const original=execFileSync('git',['show',borrowJaReview.base+':'+borrowJaReview.file],{encoding:'utf8'});
 const fixture=JSON.parse(read('tests/fixtures/japanese-borrow-copy.json'));

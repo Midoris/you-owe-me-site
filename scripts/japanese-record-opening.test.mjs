@@ -1,20 +1,20 @@
 import {normalizeReviewedMoneyNotesJaReaderSource as restoreReader} from '../tests/helpers/reviewed-money-notes-ja-reader.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {readFileSync} from 'node:fs';
+import {readFileSync} from 'node:fs'; import {createHistoricalReader,readCurrentSource} from '../tests/helpers/read-before-ja-es-localizations-20261226.mjs'; const readHistorical=createHistoricalReader(["content/site-locales.mjs", "ja/blog/how-to-keep-track-of-who-owes-you-money/index.html", "sitemap.xml", "scripts/sync-site-locales.mjs", "llms.txt"]);
 import {execFileSync} from 'node:child_process';
 import {parseStaticPage} from '../tests/helpers/static-dom.mjs';
 import {pageRuntime} from '../tests/helpers/additional-page-runtime.mjs';
 import {assertExactReviewedInverses} from '../tests/helpers/exact-reviewed-inverses.mjs';
 import {normalizeReviewedPartialRepaymentOpeningSource,normalizeReviewedJapaneseRecordOpeningSource,normalizeReviewedSeoSource} from '../tests/helpers/reviewed-language-copy.mjs';
-import {renderLocaleHtml} from './sync-site-locales.mjs';
+import {renderLocaleHtml} from '../tests/helpers/locale-frame-before-ja-es-localizations-20261226.mjs';
 import {contentRegistry} from '../content/content-registry.mjs';
 const base='cd3a0175b296d4197d60afa6c57a675880781825',route='/ja/blog/how-to-keep-track-of-who-owes-you-money/',file=route.slice(1)+'index.html',cssFile='styles/money-owed-record-ja.css',jsFile='scripts/recordkeeping-guide-ja.js';
-const read=f=>readFileSync(new URL('../'+f,import.meta.url),'utf8'),old=f=>execFileSync('git',['show',base+':'+f],{encoding:'utf8',maxBuffer:10*1024*1024}),html=read(file),prior=old(file),doc=parseStaticPage(html),before=parseStaticPage(prior),attrs=n=>{assert.ok(n);return Object.fromEntries(n.attributes);},text=n=>{assert.ok(n);return n.textContent.replace(/\s+/g,' ').trim();};
+const read=f=>readHistorical(new URL('../'+f,import.meta.url),'utf8'),old=f=>execFileSync('git',['show',base+':'+f],{encoding:'utf8',maxBuffer:10*1024*1024}),html=read(file),prior=old(file),doc=parseStaticPage(html),before=parseStaticPage(prior),attrs=n=>{assert.ok(n);return Object.fromEntries(n.attributes);},text=n=>{assert.ok(n);return n.textContent.replace(/\s+/g,' ').trim();};
 const copy=JSON.parse(read('tests/fixtures/japanese-record-guide-copy.json')),records=copy.records;
 const selector=r=>'[data-copy-template="'+r.id+'"]',card=r=>'[data-template-id="'+r.id+'"]';
 const flush=async()=>{for(let i=0;i<20;i++)await Promise.resolve();};
-function runtime(options={},setup){const e=pageRuntime(html,options);e.document.documentElement={lang:'ja'};e.window.getSelection=()=>({removeAllRanges(){},addRange(){},toString:()=>e.selections.at(-1)?.textContent.trim()||''});if(setup)setup(e);e.run(read(jsFile));return e;}
+function runtime(options={},setup){const e=pageRuntime(readCurrentSource(file),options);e.document.documentElement={lang:'ja'};e.window.getSelection=()=>({removeAllRanges(){},addRange(){},toString:()=>e.selections.at(-1)?.textContent.trim()||''});if(setup)setup(e);e.run(read(jsFile));return e;}
 function rawGraph(source){const all=[];for(const tag of source.matchAll(/<script\b[^>]*>/g)){const start=tag.index+tag[0].length,end=source.indexOf('</script>',start);assert.ok(end>=start);if(tag[0].includes('type="application/ld+json"'))all.push(JSON.parse(source.slice(start,end)));}assert.equal(all.length,1);return all[0]['@graph'];}
 const adjacent=(e,r)=>{const b=e.query(selector(r)),nodes=b.parentNode.children.filter(n=>n.tagName!=='#text'),i=nodes.indexOf(b);assert.equal(nodes[i+1],e.query('[data-copy-status]'));assert.equal(e.document.querySelectorAll('[aria-live="polite"]').length,1);};
 
@@ -42,7 +42,7 @@ test('the real nine-line Notes template and Copy precede its visible full body i
 test('all three current payload/data-template values and button metadata remain exact except the explicitly corrected first accessible name',async()=>{
  for(const r of records){const n=doc.querySelector(card(r)),was=before.querySelector(card(r));assert.equal(n.querySelector('.template-card__message').textContent,r.payload);assert.equal(n.querySelector('.template-card__message').getAttribute('data-template'),r.payload);assert.deepEqual(attrs(n),attrs(was));const expected=attrs(was.querySelector('button'));if(r===records[0])expected['aria-label']='記録をコピー：空欄の記録テンプレート';assert.deepEqual(attrs(n.querySelector('button')),expected);assert.ok(n.querySelector('button').getAttribute('aria-label').includes(r.button));}
  for(const options of [{},{clipboardFails:true}]){const e=runtime(options);for(const r of records){const b=e.query(selector(r));assert.equal(b.hidden,false);b.focus();await e.click(selector(r));assert.equal(e.copied.at(-1),r.payload);assert.equal(b.textContent,'コピーしました');assert.equal(e.document.activeElement,b);assert.equal(e.query('[data-copy-status]').textContent,'「'+r.heading+'」をコピーしました。');adjacent(e,r);assert.deepEqual(e.events.at(-1),{type:'youoweme:tool-template-copy',detail:{page:'money_owed_record',template_id:r.id,tone:r.tone,category:r.category}});assert.equal(b.getAttribute('aria-busy'),null);}assert.equal(e.events.length,3);assert.equal(e.document.querySelectorAll('textarea').length,0);}
- const noJs=pageRuntime(html);assert.ok(noJs.document.querySelectorAll('[data-copy-template]').every(n=>n.hidden));assert.equal(noJs.document.querySelectorAll('[data-template]').length,3);
+ const noJs=pageRuntime(readCurrentSource(file));assert.ok(noJs.document.querySelectorAll('[data-copy-template]').every(n=>n.hidden));assert.equal(noJs.document.querySelectorAll('[data-template]').length,3);
 });
 
 test('success then immediate denied attempt restores the authored label and reports selected/manual failure nearby without a false success',async()=>{

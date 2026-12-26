@@ -5,7 +5,7 @@ import {normalizeReviewedPortugueseRepaymentSource} from '../tests/helpers/revie
 import {normalizeReviewedPortugueseSplitSource} from '../tests/helpers/reviewed-language-copy.mjs';
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import fs from 'node:fs';
+import fs from 'node:fs'; import {createHistoricalReader} from '../tests/helpers/read-before-ja-es-localizations-20261226.mjs'; const readHistorical=createHistoricalReader(["ja/blog/how-to-remind-someone-they-owe-you-money-politely/index.html"]);
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { pageRuntime } from '../tests/helpers/additional-page-runtime.mjs';
@@ -16,7 +16,7 @@ import { bindIphoneHandoffAnalytics } from './iphone-handoff-analytics-bridge.mj
 import { normalizeReviewedJapaneseRepaymentIntegration } from '../tests/helpers/reviewed-language-copy.mjs';
 const route='/ja/blog/how-to-remind-someone-they-owe-you-money-politely/';
 const sourceRoute='/blog/how-to-remind-someone-they-owe-you-money-politely/';
-const read=path=>fs.readFileSync(new URL('../'+path,import.meta.url),'utf8');
+const read=path=>readHistorical(new URL('../'+path,import.meta.url),'utf8');
 // Keep the pre-opening copy fixture independent of both successive layout revisions.
 const path=route.slice(1)+'index.html';
 const page=normalizeReviewedJapaneseReminderOpeningSource(restoreReminderReader(read(path),path),path);

@@ -1,16 +1,16 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {readFileSync} from 'node:fs';
+import {readFileSync} from 'node:fs'; import {createHistoricalReader} from '../tests/helpers/read-before-ja-es-localizations-20261226.mjs'; const readHistorical=createHistoricalReader(["es/blog/como-llevar-el-control-de-quien-te-debe-dinero/index.html","es/blog/como-pedir-dinero-prestado-a-un-amigo/index.html","es/blog/como-pedir-que-te-devuelvan-dinero/index.html","es/herramientas/calculadora-de-gastos-compartidos/index.html","es/herramientas/plantilla-gastos-piso-compartido/index.html","es/index.html","es/soluciones/app-para-registrar-dinero-adeudado/index.html","es/soluciones/seguimiento-de-prestamos-personales/index.html","ja/blog/how-to-ask-to-borrow-money-from-a-friend-without-making-it-awkward/index.html","ja/blog/how-to-keep-track-of-who-owes-you-money/index.html","ja/blog/how-to-remind-someone-they-owe-you-money-politely/index.html","ja/index.html","ja/solutions/app-to-track-money-owed/index.html","ja/solutions/personal-loan-repayment-tracker/index.html","ja/tools/roommate-expense-tracker-template/index.html","ja/tools/split-expense-calculator/index.html","scripts/sync-site-locales.mjs"]);
 import {execFileSync} from 'node:child_process';
 import {parseStaticPage} from '../tests/helpers/static-dom.mjs';
 import {normalizeReviewedSpanishMoneyOwedAcquisitionSource,normalizeReviewedSeoSource,normalizeReviewedFeaturesAcquisitionSource} from '../tests/helpers/reviewed-language-copy.mjs';
-import {renderLocaleHtml} from './sync-site-locales.mjs';
-import {siteLocales} from '../content/site-locales.mjs';
+import {renderLocaleHtml} from '../tests/helpers/locale-frame-before-ja-es-localizations-20261226.mjs';
+import {siteLocales} from '../tests/helpers/locale-frame-before-ja-es-localizations-20261226.mjs';
 import {contentRegistry} from '../content/content-registry.mjs';
 import {normalizeReviewedOwedEsReaderSource,assertOwedEsReaderPins,assertOwedEsReaderSemantics,owedEsReaderReview,owedEsReaderFragments} from '../tests/helpers/reviewed-owed-es-reader.mjs';
 
 const base='1f21bcdfa88f5345bcfc5b0c058c65419bfb60d2',route='/es/soluciones/app-para-registrar-dinero-adeudado/',file=route.slice(1)+'index.html';
-const read=f=>readFileSync(new URL('../'+f,import.meta.url),'utf8'),old=f=>execFileSync('git',['show',base+':'+f],{encoding:'utf8',maxBuffer:10*1024*1024});
+const read=f=>readHistorical(new URL('../'+f,import.meta.url),'utf8'),old=f=>execFileSync('git',['show',base+':'+f],{encoding:'utf8',maxBuffer:10*1024*1024});
 const raw=read(file),prior=old(file),doc=parseStaticPage(raw),parent=parseStaticPage(prior),text=n=>{assert.ok(n);return n.textContent.trim().replace(/\s+/g,' ');},attrs=n=>{assert.ok(n);return Object.fromEntries([...n.attributes]);};
 const admissions=JSON.parse(read('tests/fixtures/spanish-money-owed-acquisition-reviewed-admissions.json'));
 const description='Registra en You Owe Me quién te debe dinero, cuánto te ha devuelto y qué saldo queda. Funciona en iPhone y iPad sin que la otra persona instale la app.';

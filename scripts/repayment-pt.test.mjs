@@ -3,7 +3,7 @@ import {normalizeReviewedJapaneseReminderOpeningSource} from '../tests/helpers/r
 import {normalizeReviewedAssetHash,normalizeReviewedItalianRecordGuideSource} from '../tests/helpers/reviewed-language-copy.mjs';
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import fs from 'node:fs';
+import fs from 'node:fs'; import {createHistoricalReader} from '../tests/helpers/read-before-ja-es-localizations-20261226.mjs'; const readHistorical=createHistoricalReader(["ja/blog/how-to-remind-someone-they-owe-you-money-politely/index.html"]);
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import {parseStaticPage} from '../tests/helpers/static-dom.mjs';
@@ -15,7 +15,7 @@ import { bindIphoneHandoffAnalytics } from './iphone-handoff-analytics-bridge.mj
 import { normalizeReviewedPortugueseRepaymentIntegration } from '../tests/helpers/reviewed-language-copy.mjs';
 const route='/pt/blog/como-cobrar-um-amigo-com-educacao/';
 const sourceRoute='/blog/how-to-remind-someone-they-owe-you-money-politely/';
-const read=path=>fs.readFileSync(new URL('../'+path,import.meta.url),'utf8');
+const read=path=>readHistorical(new URL('../'+path,import.meta.url),'utf8');
 const page=read(route.slice(1)+'index.html');
 const controller=read('scripts/repayment-pt.js');
 const approved=JSON.parse(read('tests/fixtures/portuguese-repayment-copy.json'));

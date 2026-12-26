@@ -1,9 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {readFileSync} from 'node:fs';
+import {readFileSync} from 'node:fs'; import {createHistoricalReader} from '../tests/helpers/read-before-ja-es-localizations-20261226.mjs'; const readHistorical=createHistoricalReader(["ja/solutions/app-to-track-money-owed/index.html"]);
 import {execFileSync} from 'node:child_process';
 import {normalizeReviewedOwedJaReaderSource,assertReviewedOwedJaReader,assertOwedJaActiveSemantics,owedJaReview,owedJaFragments} from '../tests/helpers/reviewed-owed-ja-reader.mjs';
-const bytes=f=>readFileSync(new URL('../'+f,import.meta.url));
+const bytes=f=>readHistorical(new URL('../'+f,import.meta.url));
 const source=bytes(owedJaReview.file).toString('utf8');
 const original=execFileSync('git',['show',owedJaReview.base+':'+owedJaReview.file],{encoding:'utf8'});
 test('103 exact route and final bytes alone restore the original; Buffer and idempotence remain strict',()=>{

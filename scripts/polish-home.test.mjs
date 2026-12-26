@@ -1,15 +1,15 @@
 import {normalizeReviewedArabicHomeOpeningSource} from '../tests/helpers/reviewed-language-copy.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import fs from 'node:fs';
+import fs from 'node:fs'; import {createHistoricalReader} from '../tests/helpers/read-before-ja-es-localizations-20261226.mjs'; const readHistorical=createHistoricalReader(["llms.txt"]);
 import {execFileSync} from 'node:child_process';
 import {parseStaticPage} from '../tests/helpers/static-dom.mjs';
-import {siteLocales,polishPages,polishShared,completedCounterparts,localizedSourceRoute} from '../content/site-locales.mjs';
+import {siteLocales,polishPages,polishShared,completedCounterparts,localizedSourceRoute} from '../tests/helpers/locale-frame-before-ja-es-localizations-20261226.mjs';
 import {contentRegistry} from '../content/content-registry.mjs';
-import {renderLocaleHtml,renderLocaleDiscovery} from './sync-site-locales.mjs';
+import {renderLocaleHtml,renderLocaleDiscovery} from '../tests/helpers/locale-frame-before-ja-es-localizations-20261226.mjs';
 import { normalizeReviewedAssetHash, normalizeReviewedPolishHomeIntegration,normalizeReviewedPolishHomeSource} from '../tests/helpers/reviewed-language-copy.mjs';
 const base='e6463edf3c4cc781c09d8168c09a4894b051edda';
-const read=f=>fs.readFileSync(new URL('../'+f,import.meta.url),'utf8');
+const read=f=>readHistorical(new URL('../'+f,import.meta.url),'utf8');
 const page=read('pl/index.html'),d=parseStaticPage(page);
 
 test('Polish discovery admits reviewed routes and keeps English-content fallback until real counterparts exist',()=>{
@@ -41,9 +41,9 @@ test('homepage mixed prose and resource cards retain the source component struct
 test('preexisting authored HTML and shared runtime preserve immutable bytes outside exact Polish admissions',()=>{
  const tracked=execFileSync('git',['ls-tree','-r','--name-only',base],{encoding:'utf8'}).trim().split('\n');let changed=0;
  for(const f of tracked.filter(f=>f.endsWith('.html'))){const old=execFileSync('git',['show',base+':'+f],{encoding:'utf8'}),current=read(f);if(current!==old)changed++;assert.equal(normalizeReviewedPolishHomeIntegration(current),old,f);}assert.ok(changed>100);
- const admissions=JSON.parse(read('tests/fixtures/polish-home-reviewed-admissions.json'));for(const f of Object.keys(admissions.source))assert.deepEqual(normalizeReviewedPolishHomeSource(fs.readFileSync(new URL('../'+f,import.meta.url)),f),execFileSync('git',['show',base+':'+f]),f);
+ const admissions=JSON.parse(read('tests/fixtures/polish-home-reviewed-admissions.json'));for(const f of Object.keys(admissions.source))assert.deepEqual(normalizeReviewedPolishHomeSource(readHistorical(new URL('../'+f,import.meta.url)),f),execFileSync('git',['show',base+':'+f]),f);
  const binary=Buffer.from([255,254,0,128]);assert.equal(normalizeReviewedPolishHomeSource(binary,'downloads/protected.xlsx'),binary);
  const extra='<a href="/pl/" lang="pl" data-unapproved="x" hreflang="pl">Polski</a>';assert.equal(normalizeReviewedPolishHomeIntegration(extra),extra);const prose='The full website is available in English, with arbitrary unapproved content.';assert.equal(normalizeReviewedPolishHomeIntegration(prose),prose);
  const protectedFiles=tracked.filter(f=>f.startsWith('private-continuation/')||f.startsWith('images/')||f.startsWith('downloads/')||f.startsWith('styles/')||f.startsWith('content/roommate-workbooks/')||(/^scripts\/.*\.(?:m?js)$/.test(f)&&!f.includes('.test.')&&!Object.keys(admissions.source).includes(f)));
- const oldObjects=new Map(execFileSync('git',['ls-tree','-r','-z',base],{encoding:'utf8'}).split('\0').filter(Boolean).map(line=>[line.slice(line.indexOf('\t')+1),line.slice(0,line.indexOf('\t')).split(' ')[2]]));const currentObjects=execFileSync('git',['hash-object','--stdin-paths'],{input:protectedFiles.join('\n')+'\n',encoding:'utf8'}).trim().split('\n');protectedFiles.forEach((f,i)=>{const current=fs.readFileSync(new URL('../'+f,import.meta.url));const normalized=normalizeReviewedPolishHomeSource(current,f);if(f==='styles/split-expense-calculator.css'||normalized.equals(current))assert.equal(normalizeReviewedAssetHash(f,currentObjects[i]),oldObjects.get(f),f);else assert.deepEqual(normalized,execFileSync('git',['show',base+':'+f]),f);});
+ const oldObjects=new Map(execFileSync('git',['ls-tree','-r','-z',base],{encoding:'utf8'}).split('\0').filter(Boolean).map(line=>[line.slice(line.indexOf('\t')+1),line.slice(0,line.indexOf('\t')).split(' ')[2]]));const currentObjects=execFileSync('git',['hash-object','--stdin-paths'],{input:protectedFiles.join('\n')+'\n',encoding:'utf8'}).trim().split('\n');protectedFiles.forEach((f,i)=>{const current=readHistorical(new URL('../'+f,import.meta.url));const normalized=normalizeReviewedPolishHomeSource(current,f);if(f==='styles/split-expense-calculator.css'||normalized.equals(current))assert.equal(normalizeReviewedAssetHash(f,currentObjects[i]),oldObjects.get(f),f);else assert.deepEqual(normalized,execFileSync('git',['show',base+':'+f]),f);});
 });

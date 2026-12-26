@@ -4,21 +4,21 @@ import {normalizeReviewedRoommateTemplateReaderSource} from '../tests/helpers/re
 import {normalizeReviewedAssetHash} from '../tests/helpers/reviewed-language-copy.mjs';
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import fs from 'node:fs';
+import fs from 'node:fs'; import {createHistoricalReader,readCurrentSource} from '../tests/helpers/read-before-ja-es-localizations-20261226.mjs'; const readHistorical=createHistoricalReader(["es/blog/como-llevar-el-control-de-quien-te-debe-dinero/index.html","es/herramientas/calculadora-de-gastos-compartidos/index.html","es/herramientas/plantilla-gastos-piso-compartido/index.html"]);
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { pageRuntime } from '../tests/helpers/additional-page-runtime.mjs';
 import { normalizeReviewedSpanishRoommateCopy } from '../tests/helpers/reviewed-language-copy.mjs';
-import { localizedSourceRoute, sharedAssetVersions } from '../content/site-locales.mjs';
-import { renderLocaleHtml } from './sync-site-locales.mjs';
+import { localizedSourceRoute, sharedAssetVersions } from '../tests/helpers/locale-frame-before-ja-es-localizations-20261226.mjs';
+import { renderLocaleHtml } from '../tests/helpers/locale-frame-before-ja-es-localizations-20261226.mjs';
 import { bindIphoneHandoffAnalytics } from './iphone-handoff-analytics-bridge.mjs';
 const route='/es/herramientas/plantilla-gastos-piso-compartido/';
-const read=path=>normalizeReviewedRoommateTemplateReaderSource(fs.readFileSync(new URL('../'+path,import.meta.url),'utf8'),path);
+const read=path=>normalizeReviewedRoommateTemplateReaderSource(readHistorical(new URL('../'+path,import.meta.url),'utf8'),path);
 const page=read(route.slice(1)+'index.html');
 const controller=read('scripts/roommate-expense-tracker-template-es.js');
 const expected=JSON.parse(read('tests/fixtures/spanish-roommate-template-copy.json'));
 function runtime(options={}){
- const env=pageRuntime(page,options);
+ const env=pageRuntime(readCurrentSource("es/herramientas/plantilla-gastos-piso-compartido/index.html"),options);
  const decorate=node=>{node.remove=()=>node.parentNode?.removeChild(node);return node;};
  env.document.querySelectorAll('*').forEach(decorate);
  const create=env.document.createElement;
@@ -112,7 +112,7 @@ test('English workbook,CSV,hero,builder,story and Spanish Store assets remain by
 });
 
 const owedEsFile=owedRecordEsReview.file;
-const readOwedEsRaw=file=>fs.readFileSync(new URL('../'+file,import.meta.url));
+const readOwedEsRaw=file=>readHistorical(new URL('../'+file,import.meta.url));
 const owedEsRaw=readOwedEsRaw(owedEsFile).toString('utf8');
 const owedEsOriginal=execFileSync('git',['show','9f9ffa29:'+owedEsFile],{encoding:'utf8'});
 

@@ -3,7 +3,7 @@ import { normalizeReviewedRoommateAcquisitionSource } from "../tests/helpers/rev
 import { normalizeReviewedAssetHash, normalizeReviewedItalianHomeSource} from '../tests/helpers/reviewed-language-copy.mjs';
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import fs from 'node:fs';
+import fs from 'node:fs'; import {createHistoricalReader} from '../tests/helpers/read-before-ja-es-localizations-20261226.mjs'; const readHistorical=createHistoricalReader(["es/herramientas/plantilla-gastos-piso-compartido/index.html","ja/tools/roommate-expense-tracker-template/index.html"]);
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { parseStaticPage } from '../tests/helpers/static-dom.mjs';
@@ -16,7 +16,7 @@ import { normalizeReviewedPortugueseRoommateIntegration, normalizeReviewedPortug
 const route='/pt/ferramentas/planilha-despesas-casa-compartilhada/';
 const sourceRoute='/tools/roommate-expense-tracker-template/';
 const base='6bc192936e10f0eca34448af04f10b297ea8352c';
-const read=file=>normalizeReviewedRoommateTemplateReaderSource(fs.readFileSync(new URL('../'+file,import.meta.url),'utf8'),file);
+const read=file=>normalizeReviewedRoommateTemplateReaderSource(readHistorical(new URL('../'+file,import.meta.url),'utf8'),file);
 const page=read(route.slice(1)+'index.html');
 const controller=read('scripts/roommate-expense-tracker-template-pt.js');
 const approved=JSON.parse(read('tests/fixtures/portuguese-roommate-copy.json'));
@@ -101,7 +101,7 @@ test('Portuguese shared integration keeps every old authored HTML and protected 
  const oldSync=execFileSync('git',['show',base+':scripts/sync-site-locales.mjs'],{encoding:'utf8'});const currentSelector=': lang === "pt" && ["/pt/blog/como-cobrar-um-amigo-com-educacao/", "/pt/blog/como-pedir-dinheiro-emprestado-a-um-amigo/", "'+route+'"].includes(route)';assert.equal(normalizeReviewedItalianHomeSource(read('scripts/sync-site-locales.mjs'),'scripts/sync-site-locales.mjs').replace(currentSelector,currentSelector.replace(', "'+route+'"','')),oldSync);
  const entry={en:sourceRoute,pt:route,title:approved.registry.title,updated:'2026-11-06',complete:true,discoveryDescription:approved.registry.discoveryDescription,registry:Object.fromEntries(['primaryAudience','problemSolved','useWhen','primaryCta','nextStep'].map(k=>[k,approved.registry[k]]))};const config=normalizeReviewedItalianHomeSource(read('content/site-locales.mjs'),'content/site-locales.mjs').replace('\n, '+JSON.stringify(entry,null,2)+'\n];\nexport const portugueseShared','\n];\nexport const portugueseShared').replace('"/scripts/analytics.js": "ptroommate20261106"','"/scripts/analytics.js": "ptborrow20261106"');assert.equal(config,execFileSync('git',['show',base+':content/site-locales.mjs'],{encoding:'utf8'}));
  const protectedFiles=files.filter(f=>f.startsWith('private-continuation/')||f.startsWith('images/')||f.startsWith('downloads/')||f.startsWith('styles/')||f.startsWith('content/roommate-workbooks/')||(/^scripts\/.*\.(?:m?js)$/.test(f)&&!f.includes('.test.')&&!['scripts/analytics.js','scripts/iphone-handoff-analytics-bridge.mjs','scripts/app-language-support-scope.mjs','scripts/sync-site-locales.mjs'].includes(f)));
- const oldObjects=new Map(execFileSync('git',['ls-tree','-r','-z',base],{encoding:'utf8'}).split('\0').filter(Boolean).map(line=>[line.slice(line.indexOf('\t')+1),line.slice(0,line.indexOf('\t')).split(' ')[2]]));const currentObjects=execFileSync('git',['hash-object','--stdin-paths'],{input:protectedFiles.join('\n')+'\n',encoding:'utf8'}).trim().split('\n');protectedFiles.forEach((f,i)=>{const current=fs.readFileSync(new URL('../'+f,import.meta.url));const normalized=normalizeReviewedItalianHomeSource(current,f);if(f==='styles/split-expense-calculator.css'||normalized.equals(current))assert.equal(normalizeReviewedAssetHash(f,currentObjects[i]),oldObjects.get(f),f);else assert.deepEqual(normalized,execFileSync('git',['show',base+':'+f]),f);});
+ const oldObjects=new Map(execFileSync('git',['ls-tree','-r','-z',base],{encoding:'utf8'}).split('\0').filter(Boolean).map(line=>[line.slice(line.indexOf('\t')+1),line.slice(0,line.indexOf('\t')).split(' ')[2]]));const currentObjects=execFileSync('git',['hash-object','--stdin-paths'],{input:protectedFiles.join('\n')+'\n',encoding:'utf8'}).trim().split('\n');protectedFiles.forEach((f,i)=>{const current=readHistorical(new URL('../'+f,import.meta.url));const normalized=normalizeReviewedItalianHomeSource(current,f);if(f==='styles/split-expense-calculator.css'||normalized.equals(current))assert.equal(normalizeReviewedAssetHash(f,currentObjects[i]),oldObjects.get(f),f);else assert.deepEqual(normalized,execFileSync('git',['show',base+':'+f]),f);});
  const extra='\n              <a data-unapproved="x" href="'+route+'">Planilha de despesas da casa</a>';assert.equal(normalizeReviewedPortugueseRoommateIntegration(extra),extra);
 });
 

@@ -1,16 +1,16 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {readFileSync} from 'node:fs';
+import {readFileSync} from 'node:fs'; import {createHistoricalReader,readCurrentSource} from '../tests/helpers/read-before-ja-es-localizations-20261226.mjs'; const readHistorical=createHistoricalReader(["ja/tools/roommate-expense-tracker-template/index.html"]);
 import {execFileSync} from 'node:child_process';
 import {pageRuntime} from '../tests/helpers/additional-page-runtime.mjs';
 import {normalizeReviewedHouseholdJaReaderSource,assertReviewedHouseholdJaReader,assertHouseholdJaActiveSemantics,householdJaReview,householdJaFragments} from '../tests/helpers/reviewed-household-ja-reader.mjs';
-const bytes=f=>readFileSync(new URL('../'+f,import.meta.url));
+const bytes=f=>readHistorical(new URL('../'+f,import.meta.url));
 const read=f=>bytes(f).toString('utf8');
 const file=householdJaReview.file,active=read(file),original=execFileSync('git',['show',householdJaReview.base+':'+file],{encoding:'utf8'});
 const controller=read('scripts/roommate-expense-tracker-template-ja.js');
 const expected=JSON.parse(read('tests/fixtures/japanese-roommate-template-copy.json'));
 function runtime(options={},parent=false){
- const env=pageRuntime(parent?original:active,options);
+ const env=pageRuntime(parent?original:readCurrentSource(file),options);
  const decorate=node=>{node.remove=()=>node.parentNode?.removeChild(node);return node;};
  env.document.querySelectorAll('*').forEach(decorate);const create=env.document.createElement;env.document.createElement=tag=>decorate(create(tag));
  env.window.getSelection=()=>({removeAllRanges(){},addRange(){},toString:()=>env.selections.at(-1)?.textContent.trim()||''});

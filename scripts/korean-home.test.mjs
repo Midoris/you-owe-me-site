@@ -1,15 +1,15 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import fs from 'node:fs';
+import fs from 'node:fs'; import {createHistoricalReader} from '../tests/helpers/read-before-ja-es-localizations-20261226.mjs'; const readHistorical=createHistoricalReader(["llms.txt"]);
 import {execFileSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
 import {parseStaticPage} from '../tests/helpers/static-dom.mjs';
-import {siteLocales,koreanPages,koreanShared,completedCounterparts,localizedSourceRoute} from '../content/site-locales.mjs';
+import {siteLocales,koreanPages,koreanShared,completedCounterparts,localizedSourceRoute} from '../tests/helpers/locale-frame-before-ja-es-localizations-20261226.mjs';
 import {contentRegistry} from '../content/content-registry.mjs';
-import {renderLocaleHtml,renderLocaleDiscovery} from './sync-site-locales.mjs';
+import {renderLocaleHtml,renderLocaleDiscovery} from '../tests/helpers/locale-frame-before-ja-es-localizations-20261226.mjs';
 import { normalizeReviewedAssetHash, normalizeReviewedKoreanHomeIntegration,normalizeReviewedKoreanHomeSource,normalizeReviewedSeoSource} from '../tests/helpers/reviewed-language-copy.mjs';
 const base='624c89a98641c42076dcb21ad2fb05c7cc897b52';
-const read=f=>fs.readFileSync(new URL('../'+f,import.meta.url),'utf8');
+const read=f=>readHistorical(new URL('../'+f,import.meta.url),'utf8');
 const page=read('ko/index.html'),d=parseStaticPage(page);
 
 test('Korean discovery contains only completed home and app solution and exact five editorial fields',()=>{
@@ -40,7 +40,7 @@ test('all existing HTML and nine shared sources roundtrip exactly to accepted pr
  const tracked=execFileSync('git',['ls-tree','-r','--name-only',base],{encoding:'utf8'}).trim().split('\n');
  for(const f of tracked.filter(f=>f.endsWith('.html'))){const old=execFileSync('git',['show',base+':'+f],{encoding:'utf8'});assert.equal(normalizeReviewedKoreanHomeIntegration(read(f)),old,f);}
  const admissions=JSON.parse(read('tests/fixtures/korean-home-reviewed-admissions.json'));assert.equal(Object.keys(admissions.source).length,9);assert.equal(admissions.availability.length,9);
- for(const f of Object.keys(admissions.source))assert.deepEqual(normalizeReviewedKoreanHomeSource(fs.readFileSync(new URL('../'+f,import.meta.url)),f),execFileSync('git',['show',base+':'+f]),f);
+ for(const f of Object.keys(admissions.source))assert.deepEqual(normalizeReviewedKoreanHomeSource(readHistorical(new URL('../'+f,import.meta.url)),f),execFileSync('git',['show',base+':'+f]),f);
  const binary=Buffer.from([255,254,0,128]);assert.equal(normalizeReviewedKoreanHomeSource(binary,'downloads/protected.xlsx'),binary);
  const extra='<a href="/ko/" lang="ko" data-unapproved="x" hreflang="ko">한국어</a>';assert.equal(normalizeReviewedKoreanHomeIntegration(extra),extra);
 });

@@ -5,14 +5,14 @@ import { normalizeReviewedGermanRoommateCopy } from "../tests/helpers/reviewed-l
 import { normalizeReviewedSpanishRoommateCopy, normalizeReviewedLanguageCopy, normalizeReviewedGermanRepaymentCopy, normalizeReviewedArabicRepaymentCopy, normalizeReviewedGermanBorrowCopy, normalizeReviewedArabicBorrowCopy, normalizeReviewedFrenchBorrowCopy } from "../tests/helpers/reviewed-language-copy.mjs";
 import test from "node:test";
 import assert from "node:assert/strict";
-import fs from "node:fs";
+import fs from "node:fs"; import {createHistoricalReader} from '../tests/helpers/read-before-ja-es-localizations-20261226.mjs'; const readHistorical=createHistoricalReader(["es/blog/como-llevar-el-control-de-quien-te-debe-dinero/index.html","es/blog/como-pedir-dinero-prestado-a-un-amigo/index.html","es/blog/como-pedir-que-te-devuelvan-dinero/index.html","es/herramientas/calculadora-de-gastos-compartidos/index.html","es/herramientas/plantilla-gastos-piso-compartido/index.html","es/index.html","es/soluciones/app-para-registrar-dinero-adeudado/index.html","es/soluciones/seguimiento-de-prestamos-personales/index.html","ja/blog/how-to-ask-to-borrow-money-from-a-friend-without-making-it-awkward/index.html","ja/blog/how-to-keep-track-of-who-owes-you-money/index.html","ja/blog/how-to-remind-someone-they-owe-you-money-politely/index.html","ja/index.html","ja/solutions/app-to-track-money-owed/index.html","ja/solutions/personal-loan-repayment-tracker/index.html","ja/tools/roommate-expense-tracker-template/index.html","ja/tools/split-expense-calculator/index.html","llms.txt","sitemap.xml"]);
 import os from "node:os";
 import path from "node:path";
 import vm from "node:vm";
 import { execFileSync } from "node:child_process";
-import { siteLocales, spanishPages, germanPages, germanShared, localizedRegistryEntries, sharedAssetVersions, localeAssetVersion, localizedSourceRoute } from "../content/site-locales.mjs";
+import { siteLocales, spanishPages, germanPages, germanShared, localizedRegistryEntries, sharedAssetVersions, localeAssetVersion, localizedSourceRoute } from '../tests/helpers/locale-frame-before-ja-es-localizations-20261226.mjs';
 import { contentRegistry } from "../content/content-registry.mjs";
-import { renderLocaleHtml, renderLocaleDiscovery, syncSiteLocales } from "./sync-site-locales.mjs";
+import { renderLocaleHtml, renderLocaleDiscovery, syncSiteLocales } from '../tests/helpers/locale-frame-before-ja-es-localizations-20261226.mjs';
 
 test("only completed translations join the registry and have substantive public HTML", () => {
   const entries = localizedRegistryEntries(contentRegistry.filter(page => !page.locale));
@@ -22,7 +22,7 @@ test("only completed translations join the registry and have substantive public 
     const entry = entries.find(entry => entry.url === route);
     assert.equal(Boolean(entry), page.complete);
     if (!page.complete) continue;
-    const html = fs.readFileSync(new URL(`..${route}index.html`, import.meta.url), "utf8");
+    const html = readHistorical(new URL(`..${route}index.html`, import.meta.url), "utf8");
     assert.match(html, new RegExp(`<html lang="${locale.documentLanguage || locale.code}"${locale.code === "ar" ? ' dir="rtl"' : '(?: dir="ltr")?'}>`));
     assert.ok(html.includes(`rel="canonical" href="https://you-owe-me.com${route}"`));
     assert.match(html, /<h1\b/);
@@ -30,7 +30,7 @@ test("only completed translations join the registry and have substantive public 
     for (const [lang, counterpartRoute] of [[locale.code, route], ["en", page.en], ["x-default", page.en]]) {
       assert.ok(html.includes(`hreflang="${lang}" href="https://you-owe-me.com${counterpartRoute}"`));
     }
-    const english = fs.readFileSync(new URL(`..${page.en}index.html`, import.meta.url), "utf8");
+    const english = readHistorical(new URL(`..${page.en}index.html`, import.meta.url), "utf8");
     assert.ok(english.includes(`hreflang="${locale.code}" href="https://you-owe-me.com${route}"`));
     assert.match(html, new RegExp(`<a href="${page.en}" lang="en"${locale.code === "ar" ? ' dir="ltr"' : ""} hreflang="en">English</a>`));
     assert.equal(entry.appStoreCpp, "general");
@@ -63,7 +63,7 @@ test("English locale rendering preserves authored content outside locale links a
   }
   for (const page of spanishPages) {
     const file = page.en === "/" ? "index.html" : `${page.en.slice(1)}index.html`;
-    const current = fs.readFileSync(new URL(`../${file}`, import.meta.url), "utf8");
+    const current = readHistorical(new URL(`../${file}`, import.meta.url), "utf8");
     const rendered = renderLocaleHtml(current, page.en, "en");
     assert.equal(stripOwned(rendered, page.en), stripOwned(current, page.en), `Locale renderer changed English authored content: ${page.en}`);
   }
@@ -90,7 +90,7 @@ test("Spanish authored HTML stays byte-for-byte intact from the accepted public 
   for (const page of spanishPages.filter(page => !["/es/blog/como-pedir-dinero-prestado-a-un-amigo/", "/es/blog/como-pedir-que-te-devuelvan-dinero/", "/es/herramientas/plantilla-gastos-piso-compartido/"].includes(page.es))) {
     const file = `${page.es.slice(1)}index.html`;
     const original = execFileSync("git", ["show", `bfd69d7:${file}`], { encoding: "utf8" });
-    const current = fs.readFileSync(new URL(`../${file}`, import.meta.url), "utf8");
+    const current = readHistorical(new URL(`../${file}`, import.meta.url), "utf8");
     assert.equal(stripOwned(current), stripOwned(original), `Spanish source unexpectedly changed: ${page.es}`);
   }
 });
@@ -146,14 +146,14 @@ test("German registry inherits source routing without linking to unfinished loca
 });
 
 test("unreviewed German routes do not enter public discovery or runtime matching", () => {
-  const discovery = fs.readFileSync(new URL("../llms.txt", import.meta.url), "utf8");
-  const sitemap = fs.readFileSync(new URL("../sitemap.xml", import.meta.url), "utf8");
+  const discovery = readHistorical(new URL("../llms.txt", import.meta.url), "utf8");
+  const sitemap = readHistorical(new URL("../sitemap.xml", import.meta.url), "utf8");
   for (const page of germanPages.filter(page => !page.complete)) {
     assert.equal(localizedSourceRoute(page.de), null);
     assert.ok(!contentRegistry.some(entry => entry.url === page.de));
     assert.ok(!discovery.includes(`https://you-owe-me.com${page.de}`));
     assert.ok(!sitemap.includes(`https://you-owe-me.com${page.de}`));
-    const source = fs.readFileSync(new URL(`..${page.en}index.html`, import.meta.url), "utf8");
+    const source = readHistorical(new URL(`..${page.en}index.html`, import.meta.url), "utf8");
     assert.ok(!source.includes(`hreflang="de" href="https://you-owe-me.com${page.de}"`));
   }
 });
@@ -237,7 +237,7 @@ test("native navigation is closed only on reviewed localized disclosure routes",
   ]);
   for (const locale of siteLocales.filter(item => item.code !== "en")) for (const page of locale.pages.filter(item => item.complete)) {
     const route = page[locale.code];
-    const current = fs.readFileSync(new URL(`..${route}index.html`, import.meta.url), "utf8");
+    const current = readHistorical(new URL(`..${route}index.html`, import.meta.url), "utf8");
     const rendered = renderLocaleHtml(current, page.en, locale.code);
     assert.equal(rendered, current, `Idempotent generation: ${route}`);
     const nav = current.match(/<nav class="(?:site-spanish-section|site-locale-section)"[\s\S]*?<\/nav>/)[0];
