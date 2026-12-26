@@ -1,3 +1,4 @@
+import {restoreReviewedTop10LocaleCache} from "../tests/helpers/reviewed-top10-locale-cache.mjs";
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
@@ -80,7 +81,7 @@ for(const lang of Object.keys(paths).filter(x=>x!=='en'))test(lang+' has byte-id
 
 test('reviewed source adapters admit only the exact unique approved diff and reject wrong paths, mutations and duplicates',()=>{
   for(const [file,review]of Object.entries(splitTop10Review.files)){
-    const current=read(file),old=prior(file);assert.equal(restoreReviewedSplitTop10Source(current,file),old);
+    const current=restoreReviewedTop10LocaleCache(read(file),file),old=prior(file);assert.equal(restoreReviewedSplitTop10Source(current,file),old);
     assert.equal(restoreReviewedSplitTop10Source(old,file),old);assert.equal(restoreReviewedSplitTop10Source(Buffer.from(current),file).toString(),old);
     assert.equal(restoreReviewedSplitTop10Source(current,'wrong/'+file),current);
     for(const [fragment]of review.fragments){

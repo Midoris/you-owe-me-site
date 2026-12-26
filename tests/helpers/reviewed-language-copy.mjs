@@ -1,3 +1,9 @@
+import {restoreReviewedTop10LocaleCache} from "./reviewed-top10-locale-cache.mjs";
+import {normalizeReviewedFrTop10Source} from "./reviewed-fr-top10.mjs";
+import {normalizeReviewedEsTop10Source} from "./reviewed-es-top10.mjs";
+import {normalizeReviewedJaTop10Source} from "./reviewed-ja-top10.mjs";
+import {inverse as restoreRoommatesTop10Source} from "./reviewed-roommates-top10.mjs";
+import {inverse as restoreFamilyTop10Source} from "./reviewed-family-top10.mjs";
 import {normalizeReviewedRemindTop10Source} from './reviewed-remind-top10.mjs';
 import {inverse as restoreBorrowTop10Source} from './reviewed-borrow-top10.mjs';
 import {inverse as restoreDeclineTop10Source} from './reviewed-decline-top10.mjs';
@@ -357,6 +363,8 @@ export function normalizeReviewedScreenLayoutSource(source, file) {
 // Only the approved screenshot tags, image metadata and captions on these paths.
 // Some identical tags are reused in the feature summary and its detail view.
 export function normalizeReviewedScreensSource(source, file) {
+  source = restoreReviewedTop10LocaleCache(source, file);
+  for (const restore of [normalizeReviewedFrTop10Source, normalizeReviewedEsTop10Source, normalizeReviewedJaTop10Source, restoreRoommatesTop10Source, restoreFamilyTop10Source]) source = restore(source, file);
   for (const restore of [normalizeReviewedRemindTop10Source, restoreBorrowTop10Source, restoreDeclineTop10Source, restorePaybackTop10Source]) source = restore(source, file);
   source = restoreReviewedSplitTop10Source(source, file);
   source = normalizeReviewedScreenLayoutSource(source, file);

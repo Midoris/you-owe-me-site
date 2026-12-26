@@ -33,7 +33,7 @@ test('metadata and product description match the visible answer, twelve app lang
 
 test('every current locale replay is idempotent and the original eight-link Portuguese generated block remains byte-exact',()=>{
  assert.equal(renderLocaleHtml(html,'/','pt'),html);const block=h=>h.match(/<!-- portuguese-section:start -->[\s\S]*?<!-- portuguese-section:end -->/)[0];assert.equal(block(html),block(prior));const nav=doc.querySelector('.site-locale-section');assert.equal(nav.querySelectorAll('a').length,8);assert.deepEqual(nav.querySelectorAll('a').map(attrs),before.querySelector('.site-locale-section').querySelectorAll('a').map(attrs));
- for(const locale of siteLocales)for(const page of locale.pages.filter(n=>n.complete)){const f=page[locale.code].slice(1)+'index.html';const source=read(f);assert.equal(renderLocaleHtml(source,page.en,locale.code),source,f);}
+ for(const locale of siteLocales)for(const page of locale.pages.filter(n=>n.complete)){const f=page[locale.code].slice(1)+'index.html';const source=readFileSync(new URL('../'+f,import.meta.url),'utf8');assert.equal(renderLocaleHtml(source,page.en,locale.code),source,f);}
 });
 
 test('original canonical, hreflang, sections, reviews, BNS, IDs, destinations and measured hooks are preserved in the raw current document',()=>{

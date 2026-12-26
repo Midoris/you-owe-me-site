@@ -53,7 +53,7 @@ test('family opening copies the exact visible gift-or-loan conversation without 
   const message = env.query('[data-template-id="simple-family-money-ask"] .template-card__message').textContent.trim();
   await env.click('[data-copy-template="simple-family-money-ask"]');
   assert.equal(env.copied[0], message);
-  assert.match(message, /whether this would be a gift or a loan/);
+  assert.equal(message, 'Hi [Name], I’m short [amount] for [purpose]. Could you help? Before you decide, can we talk about whether it would be a gift or a loan and when I could repay you or check in? It’s okay to say no.');
   assert.deepEqual(env.events[0], { type: 'youoweme:temporary-financial-help-copy', detail: { copy_type: 'template', id: 'simple-family-money-ask' } });
 });
 

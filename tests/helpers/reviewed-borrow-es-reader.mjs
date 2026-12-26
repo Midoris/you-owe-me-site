@@ -1,3 +1,4 @@
+import {normalizeReviewedEsTop10Source} from "./reviewed-es-top10.mjs";
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import {parseStaticPage} from './static-dom.mjs';
@@ -86,6 +87,7 @@ const text=e=>e.textContent.replace(/\s+/g,' ').trim();
 const attrs=e=>Object.fromEntries([...e.attributes].sort(([a],[b])=>a.localeCompare(b)));
 const values=(d,s)=>d.querySelectorAll(s).map(e=>({attrs:attrs(e),text:text(e)}));
 export function normalizeReviewedBorrowEsReaderSource(source,file){
+ source=normalizeReviewedEsTop10Source(source,file);
  if(file!==borrowEsReview.file||hash(source)!==borrowEsReview.after)return source;
  let result=source;
  for(const[current,prior]of borrowEsFragments){assert.equal(result.split(current).length,2,'unique reviewed 077 fragment');result=result.replace(current,prior)}

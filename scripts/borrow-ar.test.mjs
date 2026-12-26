@@ -1,3 +1,4 @@
+import {normalizeReviewedEsTop10Source} from "../tests/helpers/reviewed-es-top10.mjs";
 import {normalizeReviewedRepaymentArReaderSource,assertRepaymentArReaderPins,assertRepaymentArReaderSemantics,repaymentArReaderReview,repaymentArReaderFragments} from '../tests/helpers/reviewed-repayment-ar-reader.mjs';
 import {normalizeReviewedBorrowDeReaderSource, assertReviewedBorrowDeReader, borrowDeReview, borrowDeFragments} from '../tests/helpers/reviewed-borrow-de-reader.mjs';
 import {normalizeReviewedBorrowEsReaderSource, assertReviewedBorrowEsReader, borrowEsReview, borrowEsFragments} from '../tests/helpers/reviewed-borrow-es-reader.mjs';
@@ -112,23 +113,24 @@ test('previous borrowing guides and Arabic repayment guide preserve accepted aut
   assert.equal(normalize(normalizeReviewedFriendRequestReaderSource(normalizeReviewedBorrowEsReaderSource(normalizeReviewedBorrowDeReaderSource(file===repaymentArReaderReview.file?normalizeReviewedRepaymentArReaderSource(read(file),file):read(file),file),file),file)),normalize(execFileSync('git',['show',`dc93b99:${file}`],{encoding:'utf8'})),file);
 });
 
-// 077: independent assertions run on the active Spanish document, before its
-// narrow inverse is admitted to either historical borrowing-guide test.
+// 077 historical reader-layer assertions run after the exact signed top10 inverse.
+// scripts/es-top10.test.mjs independently checks the current document and runtime.
 const esBorrowBaseline=execFileSync('git',['show','9f9ffa29:'+borrowEsReview.file],{encoding:'utf8'});
-const esBorrowActive=()=>read(borrowEsReview.file);
+const esBorrowReaderRead=file=>normalizeReviewedEsTop10Source(read(file),file);
+const esBorrowActive=()=>esBorrowReaderRead(borrowEsReview.file);
 test('077 Spanish reader preserves the original data and exact inverse with active UI checks',()=>{
  const active=esBorrowActive();
- assertReviewedBorrowEsReader(active,esBorrowBaseline,read);
+ assertReviewedBorrowEsReader(active,esBorrowBaseline,esBorrowReaderRead);
  assert.equal(createHash('sha256').update(esBorrowBaseline).digest('hex'),borrowEsReview.before);
  assert.equal(createHash('sha256').update(active).digest('hex'),borrowEsReview.after);
- assert.equal(createHash('sha256').update(read(borrowEsReview.cssFile)).digest('hex'),borrowEsReview.css);
+ assert.equal(createHash('sha256').update(esBorrowReaderRead(borrowEsReview.cssFile)).digest('hex'),borrowEsReview.css);
  assert.equal(normalizeReviewedBorrowEsReaderSource(active,borrowEsReview.file),esBorrowBaseline);
  assert.equal(normalizeReviewedBorrowEsReaderSource(active,'unrelated/index.html'),active);
  for(const[current,prior]of borrowEsFragments){assert.equal(active.split(current).length,2);assert.equal(esBorrowBaseline.split(prior).length,2)}
 });
 test('077 mutations of every original copy, CTA, table value, feedback, metadata and local presentation remain visible',()=>{
  const active=esBorrowActive(),mutants=[];
- assertReviewedBorrowEsReader(active,esBorrowBaseline,read);
+ assertReviewedBorrowEsReader(active,esBorrowBaseline,esBorrowReaderRead);
  const each=(re,change)=>{for(const m of active.matchAll(re))mutants.push(active.slice(0,m.index)+change(m)+active.slice(m.index+m[0].length))};
  each(/<(?:blockquote|pre) class="template-card__message"[^>]*>[\s\S]*?<\/(?:blockquote|pre)>/g,m=>m[0].replace('>','>changed '));
  each(/<a\b[^>]*>/g,m=>m[0].replace(/href="([^"]*)"/,'href="$1?changed=1"'));
@@ -143,8 +145,8 @@ test('077 mutations of every original copy, CTA, table value, feedback, metadata
   assert.equal(normalizeReviewedBorrowEsReaderSource(mutant,borrowEsReview.file),mutant,'inverse must not hide mutation '+i);
  }
  for(const[file,token]of[[borrowEsReview.cssFile,'animation-play-state:paused'],[borrowEsReview.cssFile,'white-space:pre-wrap'],['scripts/reader-borrow-message-es.js','700'],['scripts/borrow-es.js','2200']]){
-  const changed=read(file).replace(token,'changed');assert.notEqual(changed,read(file));
-  assert.throws(()=>assertReviewedBorrowEsReader(active,esBorrowBaseline,f=>f===file?changed:read(f)),undefined,file+' mutation');
+  const changed=esBorrowReaderRead(file).replace(token,'changed');assert.notEqual(changed,esBorrowReaderRead(file));
+  assert.throws(()=>assertReviewedBorrowEsReader(active,esBorrowBaseline,f=>f===file?changed:esBorrowReaderRead(f)),undefined,file+' mutation');
  }
 });
 function esBorrowRuntime(html,options={}){

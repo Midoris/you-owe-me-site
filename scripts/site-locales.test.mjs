@@ -1,3 +1,4 @@
+import {siteLocalesBeforeTop10Cache} from "../tests/helpers/reviewed-top10-locale-cache.mjs";
 import { normalizeReviewedFrenchRoommateCopy } from "../tests/helpers/reviewed-language-copy.mjs";
 import { normalizeReviewedArabicRoommateCopy } from "../tests/helpers/reviewed-language-copy.mjs";
 import { normalizeReviewedGermanRoommateCopy } from "../tests/helpers/reviewed-language-copy.mjs";
@@ -279,8 +280,8 @@ test("original localized navigation retains its immutable pre-polish baseline", 
   for (const locale of siteLocales.filter(item => ["es", "de", "ar", "fr"].includes(item.code))) for (const page of locale.pages.filter(item => item.complete && item[locale.code] !== frenchRoute && item[locale.code] !== "/de/blog/geld-freundlich-zurueckfordern/" && item[locale.code] !== "/ar/blog/how-to-remind-someone-they-owe-you-money-politely/" && item[locale.code] !== "/de/blog/freunde-um-geld-bitten/" && item[locale.code] !== "/ar/blog/how-to-ask-to-borrow-money-from-a-friend-without-making-it-awkward/" && item[locale.code] !== "/fr/blog/comment-demander-de-l-argent-a-un-ami/" && item[locale.code] !== "/es/herramientas/plantilla-gastos-piso-compartido/" && item[locale.code] !== "/de/tools/wg-kasse-vorlage/" && item[locale.code] !== "/ar/tools/roommate-expense-tracker-template/" && item[locale.code] !== "/fr/outils/tableau-depenses-colocation/")) {
     const route = page[locale.code];
     const baseline = execFileSync("git", ["show", `739ee644646dff36eeeb646e6848c7b884cdfb51:${route.slice(1)}index.html`], { encoding: "utf8" });
-    const rendered = renderLocaleHtml(baseline, page.en, locale.code);
-    assert.equal(renderLocaleHtml(rendered, page.en, locale.code), rendered, `Historical source generation is idempotent: ${route}`);
+    const rendered = renderLocaleHtml(baseline, page.en, locale.code, siteLocalesBeforeTop10Cache);
+    assert.equal(renderLocaleHtml(rendered, page.en, locale.code, siteLocalesBeforeTop10Cache), rendered, `Historical source generation is idempotent: ${route}`);
     const nav = html => html.match(/<nav class="(?:site-spanish-section|site-locale-section)"[\s\S]*?<\/nav>/)[0];
     assert.equal(approved(nav(rendered), baseline), nav(baseline), `Immutable navigation labels and current state: ${route}`);
     if (route === "/es/") {

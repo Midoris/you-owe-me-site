@@ -1,3 +1,4 @@
+import {normalizeReviewedFrTop10Source} from "./reviewed-fr-top10.mjs";
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import {parseStaticPage} from './static-dom.mjs';
@@ -181,6 +182,7 @@ const attrs=node=>Object.fromEntries([...node.attributes]);
 const text=node=>node.textContent;
 const values=(doc,selector)=>doc.querySelectorAll(selector).map(node=>({attrs:attrs(node),text:text(node)}));
 export function normalizeReviewedBorrowFrReaderSource(source,file){
+ source=normalizeReviewedFrTop10Source(source,file);
   if(file!==borrowFrReview.file||hash(source)!==borrowFrReview.after)return source;
   const buffer=Buffer.isBuffer(source);let result=buffer?source.toString('utf8'):source;
   for(const[current,prior]of borrowFrFragments){

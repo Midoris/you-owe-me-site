@@ -1,3 +1,4 @@
+import {normalizeReviewedJaTop10Source} from "./reviewed-ja-top10.mjs";
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import {parseStaticPage} from './static-dom.mjs';
@@ -159,6 +160,7 @@ export const borrowJaFragments=Object.freeze([
 ]);
 const digest=bytes=>createHash('sha256').update(bytes).digest('hex');
 export function normalizeReviewedBorrowJaReaderSource(source,file){
+ source=normalizeReviewedJaTop10Source(source,file);
  if(file!==borrowJaReview.file)return source;
  const value=Buffer.isBuffer(source)?source.toString('utf8'):source;
  if(typeof value!=='string'||digest(value)!==borrowJaReview.after)return source;

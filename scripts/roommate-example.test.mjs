@@ -1,3 +1,4 @@
+import {inverse as restoreRoommatesTop10Source} from "../tests/helpers/reviewed-roommates-top10.mjs";
 import {normalizeReviewedRoommateTemplateReaderSource} from '../tests/helpers/reviewed-roommate-template-reader.mjs';
 import {normalizeReviewedFrenchBorrowSmsSource} from '../tests/helpers/reviewed-language-copy.mjs';
 import test from 'node:test';
@@ -54,7 +55,9 @@ test('three official local badges, scoped CSS and owning date/cache retain ordin
 
 // Real active034 markup is checked independently of the historical inverse.
 import {assertActiveRoommateTemplateReader,roommateTemplateReaderReview,roommateTemplateReaderFragments} from '../tests/helpers/reviewed-roommate-template-reader.mjs';
-const reader034Raw=readFileSync(new URL('../'+file,import.meta.url),'utf8');
+// Exercise the historical034 layer after the exact signed top10 inverse;
+// roommates-top10-editorial.test.mjs checks present raw markup and calculation.
+const reader034Raw=restoreRoommatesTop10Source(readFileSync(new URL('../'+file,import.meta.url),'utf8'),file);
 const reader034Base=execFileSync('git',['show','9f9ffa29:'+file],{encoding:'utf8'});
 const reader034Css=readFileSync(new URL('../'+roommateTemplateReaderReview.cssFile,import.meta.url),'utf8');
 const reader034Controller=readFileSync(new URL('../'+roommateTemplateReaderReview.controllerFile,import.meta.url),'utf8');

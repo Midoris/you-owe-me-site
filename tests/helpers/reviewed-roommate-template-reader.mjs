@@ -1,3 +1,4 @@
+import {inverse as restoreRoommatesTop10Source} from "./reviewed-roommates-top10.mjs";
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import {parseStaticPage} from './static-dom.mjs';
@@ -55,6 +56,7 @@ export const roommateTemplateReaderFragments=Object.freeze([
 const sha=value=>createHash('sha256').update(value).digest('hex');
 const asText=value=>Buffer.isBuffer(value)?value.toString('utf8'):String(value);
 export function normalizeReviewedRoommateTemplateReaderSource(source,file){
+ source=restoreRoommatesTop10Source(source,file);
  if(file!==roommateTemplateReaderReview.file||sha(source)!==roommateTemplateReaderReview.after)return source;
  let restored=asText(source);
  for(let n=1;n<=5;n++){
