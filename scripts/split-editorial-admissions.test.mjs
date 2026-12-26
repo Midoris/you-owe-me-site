@@ -1,3 +1,5 @@
+import {createContinuationHistoricalProjection} from '../tests/helpers/reviewed-seo-continuation-20261226.mjs';
+const projectContinuation=createContinuationHistoricalProjection(["de/tools/ausgaben-aufteilen/index.html", "ar/tools/split-expense-calculator/index.html"]);
 import {normalizeReviewedSplitJaReaderSource} from '../tests/helpers/reviewed-split-ja-reader.mjs';
 import {normalizeReviewedSplitFrReaderSource} from '../tests/helpers/reviewed-split-fr-reader.mjs';
 import {normalizeReviewedSplitArReaderSource} from '../tests/helpers/reviewed-split-ar-reader.mjs';
@@ -7,7 +9,7 @@ import {readFileSync} from 'node:fs';
 import {execFileSync} from 'node:child_process';
 import {normalizeReviewedRoommateCalcAcquisitionSource, normalizeReviewedSplitAcquisitionSource, normalizeReviewedSeoSource, normalizeReviewedSplitEditorialSource, normalizeReviewedBorrowEditorialSource, normalizeReviewedAssetHash} from '../tests/helpers/reviewed-language-copy.mjs';
 
-const read = file => readFileSync(new URL('../' + file, import.meta.url), 'utf8');
+const read = file => projectContinuation(readFileSync(new URL('../' + file, import.meta.url), 'utf8'),file);
 const base = '2a639ab6a51b2d8f587acbbdc15eb939eaee3073';
 const admissions = JSON.parse(read('tests/fixtures/split-editorial-reviewed-admissions.json'));
 const allowed = new Set(['tools/split-expense-calculator/index.html', 'scripts/split-expense-calculator.js', 'content/site-locales.mjs']);

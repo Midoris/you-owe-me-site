@@ -1,3 +1,5 @@
+import {createContinuationHistoricalProjection} from '../tests/helpers/reviewed-seo-continuation-20261226.mjs';
+const projectContinuation=createContinuationHistoricalProjection(["de/tools/ausgaben-aufteilen/index.html"]);
 import {normalizeReviewedRoommateEsReaderSource} from '../tests/helpers/reviewed-roommate-es-reader.mjs';
 import {normalizeReviewedSplitDeReaderSource} from '../tests/helpers/reviewed-split-de-reader.mjs';
 import {normalizeReviewedOwedRecordDeReaderSource,assertOwedRecordDeReaderCurrent,owedRecordDeReview,owedRecordDeFragments} from '../tests/helpers/reviewed-owed-record-de-reader.mjs';
@@ -14,7 +16,7 @@ import { localizedSourceRoute, sharedAssetVersions } from '../content/site-local
 import { renderLocaleHtml } from './sync-site-locales.mjs';
 import { bindIphoneHandoffAnalytics } from './iphone-handoff-analytics-bridge.mjs';
 const route='/de/tools/wg-kasse-vorlage/';
-const read=path=>normalizeReviewedRoommateTemplateReaderSource(readHistorical(new URL('../'+path,import.meta.url),'utf8'),path);
+const read=path=>normalizeReviewedRoommateTemplateReaderSource(projectContinuation(readHistorical(new URL('../'+path,import.meta.url),'utf8'),path),path);
 const page=read(route.slice(1)+'index.html');
 const controller=read('scripts/roommate-expense-tracker-template-de.js');
 const expected=JSON.parse(read('tests/fixtures/german-roommate-template-copy.json'));
@@ -94,7 +96,7 @@ test('German template handoff forwards only the existing allowlisted location',(
 test('English workbook,CSV,hero,builder,story and German Store assets remain byte-identical to approved production',()=>{
  for(const file of ['downloads/roommate-expense-tracker-template.xlsx','downloads/roommate-expense-tracker-template.csv','images/tools/roommate-expense-tracker-template/roommate-expense-tracker-spreadsheet-hero.webp','scripts/build-roommate-expense-tracker-workbook.mjs','scripts/generate-roommate-expense-tracker-assets.py','assets/js/money-story.mjs','styles/money-story.css','images/es/app-store/download-on-the-app-store-black.svg','images/es/iphone-handoff/app-store.png','downloads/es/plantilla-gastos-piso-compartido.xlsx','downloads/es/plantilla-gastos-piso-compartido.csv','images/es/tools/plantilla-gastos-piso-compartido/plantilla-gastos-piso-compartido-hero.webp','images/de/app-store/download-on-the-app-store-black.svg','images/de/iphone-handoff/app-store.png']){
   const hash=value=>createHash('sha256').update(value).digest('hex');
-  assert.equal(normalizeReviewedAssetHash(file,hash(fs.readFileSync(new URL('../'+file,import.meta.url)))),hash(execFileSync('git',['show','1c7462e:'+file])),file);
+  assert.equal(normalizeReviewedAssetHash(file,hash(projectContinuation(fs.readFileSync(new URL('../'+file,import.meta.url)),file))),hash(execFileSync('git',['show','1c7462e:'+file])),file);
  }
  const normalize=html=>normalizeReviewedGermanRoommateCopy(html)
   .replace(/\s*<!-- locale-alternates:start -->[\s\S]*?<!-- locale-alternates:end -->/g,'')
@@ -106,7 +108,7 @@ test('English workbook,CSV,hero,builder,story and German Store assets remain byt
  for(const file of ['tools/roommate-expense-tracker-template/index.html','es/herramientas/plantilla-gastos-piso-compartido/index.html','de/tools/ausgaben-aufteilen/index.html','de/blog/wer-schuldet-mir-geld/index.html'])assert.equal(normalize(normalizeReviewedRoommateEsReaderSource(normalizeReviewedSplitDeReaderSource(normalizeReviewedOwedRecordDeReaderSource(read(file),file),file),file)),normalize(execFileSync('git',['show','1c7462e:'+file],{encoding:'utf8'})),file);
 });
 
-const recordDeBytes=f=>readHistorical(new URL('../'+f,import.meta.url));
+const recordDeBytes=f=>projectContinuation(readHistorical(new URL('../'+f,import.meta.url)),f);
 const recordDeRaw=f=>recordDeBytes(f).toString('utf8');
 test('083 exact route/HTML/CSS/assets, immutable1c/9f parents, buffers and literal unique inverse fragments',()=>{
  const review=owedRecordDeReview,source=recordDeRaw(review.file),old=execFileSync('git',['show','9f9ffa29:'+review.file],{encoding:'utf8'}),hash=v=>createHash('sha256').update(v).digest('hex');

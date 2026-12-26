@@ -1,0 +1,43 @@
+{
+  "rank": 32,
+  "base": "59227b8732c101e8137402d7c1cd17dbb9bf1e39",
+  "route": "/de/tools/ausgaben-aufteilen/",
+  "visible": false,
+  "substantive": false,
+  "date_review_required": false,
+  "files": {
+    "de/tools/ausgaben-aufteilen/index.html": {
+      "before": "a56dd2bf1b5fbf8e1ee5b180c12553d13f677762de20c85e0ac6e303eb2dd824",
+      "after": "f32e1f57d0e655c933ea69537f20940ee432a8c3c46a5086c386f3203a222384",
+      "fragments": [
+        [
+          "    <meta\n      name=\"description\"\n      content=\"Teile eine Rechnung unter mehreren Personen auf. Haben mehrere etwas bezahlt? Trage jede Ausgabe einzeln ein und sieh, wer wem wie viel schuldet.\"\n    />\n    <meta property=\"og:title\" content=\"Ausgaben aufteilen: Kostenloser Rechner für gemeinsame Kosten\" />\n    <meta\n      property=\"og:description\"\n      content=\"Teile eine Rechnung unter mehreren Personen auf. Haben mehrere etwas bezahlt? Trage jede Ausgabe einzeln ein und sieh, wer wem wie viel schuldet.\"\n    />\n    <meta property=\"og:type\" content=\"website\" />\n",
+          "    <meta\n      name=\"description\"\n      content=\"Teile einen Betrag gleichmäßig auf oder gleiche mehrere gemeinsame Ausgaben aus. Gib an, wer bezahlt hat und wer beteiligt war. Kostenloser Rechner im Browser.\"\n    />\n    <meta property=\"og:title\" content=\"Ausgaben aufteilen: Kostenloser Rechner für gemeinsame Kosten\" />\n    <meta\n      property=\"og:description\"\n      content=\"Teile einen Betrag gleichmäßig auf oder gleiche mehrere gemeinsame Ausgaben aus. Gib an, wer bezahlt hat und wer beteiligt war. Kostenloser Rechner im Browser.\"\n    />\n    <meta property=\"og:type\" content=\"website\" />\n"
+        ],
+        [
+          "    <meta\n      name=\"twitter:description\"\n      content=\"Teile eine Rechnung unter mehreren Personen auf. Haben mehrere etwas bezahlt? Trage jede Ausgabe einzeln ein und sieh, wer wem wie viel schuldet.\"\n    />\n    <meta name=\"twitter:image\" content=\"https://you-owe-me.com/images/shared/brand/icon_3_0.png\" />\n",
+          "    <meta\n      name=\"twitter:description\"\n      content=\"Teile einen Betrag gleichmäßig auf oder gleiche mehrere gemeinsame Ausgaben aus. Gib an, wer bezahlt hat und wer beteiligt war. Kostenloser Rechner im Browser.\"\n    />\n    <meta name=\"twitter:image\" content=\"https://you-owe-me.com/images/shared/brand/icon_3_0.png\" />\n"
+        ],
+        [
+          "      \"@type\": \"WebPage\",\n      \"name\": \"Ausgaben aufteilen: Kostenloser Rechner für gemeinsame Kosten\",\n      \"description\": \"Teile eine Rechnung unter mehreren Personen auf. Haben mehrere etwas bezahlt? Trage jede Ausgabe einzeln ein und sieh, wer wem wie viel schuldet.\",\n      \"url\": \"https://you-owe-me.com/de/tools/ausgaben-aufteilen/\",\n      \"image\": {\n",
+          "      \"@type\": \"WebPage\",\n      \"name\": \"Ausgaben aufteilen: Kostenloser Rechner für gemeinsame Kosten\",\n      \"description\": \"Teile einen Betrag gleichmäßig auf oder gleiche mehrere gemeinsame Ausgaben aus. Gib an, wer bezahlt hat und wer beteiligt war. Kostenloser Rechner im Browser.\",\n      \"url\": \"https://you-owe-me.com/de/tools/ausgaben-aufteilen/\",\n      \"image\": {\n"
+        ]
+      ],
+      "expected_title": "Ausgaben aufteilen: Kostenloser Rechner für gemeinsame Kosten",
+      "expected_meta": {
+        "og:title": "Ausgaben aufteilen: Kostenloser Rechner für gemeinsame Kosten",
+        "twitter:title": "Ausgaben aufteilen: Kostenloser Rechner für gemeinsame Kosten",
+        "description": "Teile eine Rechnung unter mehreren Personen auf. Haben mehrere etwas bezahlt? Trage jede Ausgabe einzeln ein und sieh, wer wem wie viel schuldet.",
+        "og:description": "Teile eine Rechnung unter mehreren Personen auf. Haben mehrere etwas bezahlt? Trage jede Ausgabe einzeln ein und sieh, wer wem wie viel schuldet.",
+        "twitter:description": "Teile eine Rechnung unter mehreren Personen auf. Haben mehrere etwas bezahlt? Trage jede Ausgabe einzeln ein und sieh, wer wem wie viel schuldet."
+      },
+      "jsonld_checks": [
+        {
+          "type": "WebPage",
+          "property": "description",
+          "value": "Teile eine Rechnung unter mehreren Personen auf. Haben mehrere etwas bezahlt? Trage jede Ausgabe einzeln ein und sieh, wer wem wie viel schuldet."
+        }
+      ]
+    }
+  }
+}
