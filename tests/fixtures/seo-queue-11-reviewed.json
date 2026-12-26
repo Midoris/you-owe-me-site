@@ -1,0 +1,43 @@
+{
+  "rank": 11,
+  "base": "9f3001f593456935384e05c8e1f0402a2661f588",
+  "files": {
+    "pt/ferramentas/calculadora-dividir-despesas/index.html": {
+      "before": "01570b20b8bcc3a07e71c4ef663edb39d9abd021d845a65508bf593e7b59cd1b",
+      "after": "9959dea0be0ad6a80782b5d4fa025cc25b5110950202f1d362355b8a675c9e06",
+      "fragments": [
+        [
+          "        \"caption\": \"Calculadora em português com despesas compartilhadas e os valores que cada pessoa precisa pagar\"\n      },\n      \"dateModified\": \"2026-12-26\",\n      \"isPartOf\": {\n        \"@type\": \"CollectionPage\",\n",
+          "        \"caption\": \"Calculadora em português com despesas compartilhadas e os valores que cada pessoa precisa pagar\"\n      },\n      \"dateModified\": \"2026-12-12\",\n      \"isPartOf\": {\n        \"@type\": \"CollectionPage\",\n"
+        ],
+        [
+          "                <h1>Calculadora para <em>dividir despesas</em> entre amigos</h1>\n              </header>\n              <p class=\"pt-split-intro\">Para cada gasto, informe quem pagou e quem participou. A calculadora divide o valor igualmente entre os participantes e mostra quem deve pagar a quem.</p>\n\n            </div>\n",
+          "                <h1>Calculadora para <em>dividir despesas</em> entre amigos</h1>\n              </header>\n              <p class=\"pt-split-intro\">Inclua um gasto por vez e marque quem participou. O resultado aparece na hora.</p>\n\n            </div>\n"
+        ],
+        [
+          "          </section>\n\n          <p class=\"lt-pageMeta\">Atualizado em <time datetime=\"2026-12-26\">26 de dezembro de 2026</time></p>\n        </article>\n      </div>\n",
+          "          </section>\n\n          <p class=\"lt-pageMeta\">Atualizado em <time datetime=\"2026-12-12\">12 de dezembro de 2026</time></p>\n        </article>\n      </div>\n"
+        ]
+      ],
+      "expected_title": "Calculadora para dividir despesas entre amigos",
+      "expected_titles": {
+        "og": "Calculadora para dividir despesas entre amigos",
+        "twitter": "Calculadora para dividir despesas entre amigos"
+      },
+      "expected_description": "Divida contas entre amigos, mesmo quando várias pessoas pagaram. Escolha quem participou de cada gasto e veja quanto cada um deve e a quem pagar.",
+      "jsonld_checks": [
+        {
+          "type": "WebPage",
+          "property": "dateModified",
+          "value": "2026-12-26"
+        }
+      ],
+      "text_checks": [
+        {
+          "selector": ".pt-split-intro",
+          "text": "Para cada gasto, informe quem pagou e quem participou. A calculadora divide o valor igualmente entre os participantes e mostra quem deve pagar a quem."
+        }
+      ]
+    }
+  }
+}

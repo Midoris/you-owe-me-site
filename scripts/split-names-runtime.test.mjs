@@ -1,3 +1,5 @@
+import {createSeoQueueHistoricalProjection} from '../tests/helpers/reviewed-seo-queue-20261226.mjs';
+const projectSeoQueue=createSeoQueueHistoricalProjection(["pt/ferramentas/calculadora-dividir-despesas/index.html"]);
 import {normalizeReviewedSplitPlReaderSource} from '../tests/helpers/reviewed-split-pl-reader.mjs';
 import {normalizeReviewedSplitItReaderSource} from '../tests/helpers/reviewed-split-it-reader.mjs';
 import {normalizeReviewedSplitPtReaderSource} from '../tests/helpers/reviewed-split-pt-reader.mjs';
@@ -17,14 +19,14 @@ import {webcrypto} from 'node:crypto';
 import {parseStaticPage} from '../tests/helpers/static-dom.mjs';
 import {createIphoneHandoff} from './iphone-handoff.mjs';
 const base='f357375b3e175131a8cf9b145e9fa28476da4356';
-const read=file=>readHistorical(new URL('../'+file,import.meta.url),'utf8');
+const read=file=>projectSeoQueue(readHistorical(new URL('../'+file,import.meta.url),'utf8'),file);
 const previous=file=>execFileSync('git',['show',base+':'+file],{encoding:'utf8'});
 const source=read('scripts/split-expense-calculator.js');
 const paths={en:'tools/split-expense-calculator/index.html',es:'es/herramientas/calculadora-de-gastos-compartidos/index.html',de:'de/tools/ausgaben-aufteilen/index.html',ar:'ar/tools/split-expense-calculator/index.html',fr:'fr/outils/calculateur-partage-depenses/index.html',ja:'ja/tools/split-expense-calculator/index.html','pt-BR':'pt/ferramentas/calculadora-dividir-despesas/index.html',it:'it/strumenti/calcolatore-spese-condivise/index.html',pl:'pl/narzedzia/kalkulator-podzialu-wydatkow/index.html'};
 const dependencies=['arabic-number-input','french-number-input','portuguese-number-input','italian-number-input','polish-number-input','split-expense-locale','tool-transfer'].map(name=>read('scripts/'+name+'.js'));
 const plain=x=>JSON.parse(JSON.stringify(x));
 function runtime(lang='en',options={}) {
-  const raw=options.parent?previous(paths[lang]):readCurrentSource(paths[lang]);const doc=parseStaticPage(options.legacyPortuguese?normalizeReviewedPortugueseSplitOpeningSource(lang==='pt-BR'?normalizeReviewedSplitPtReaderSource(raw,paths[lang]):raw,paths[lang]):raw);doc.documentElement={lang};
+  const raw=options.parent?previous(paths[lang]):readCurrentSource(paths[lang]);const doc=parseStaticPage(options.legacyPortuguese?normalizeReviewedPortugueseSplitOpeningSource(lang==='pt-BR'?normalizeReviewedSplitPtReaderSource(projectSeoQueue(raw,paths[lang]),paths[lang]):raw,paths[lang]):raw);doc.documentElement={lang};
   const decorate=node=>{node.focus=()=>{doc.activeElement=node;};node.removeEventListener=(type,callback)=>node.listeners.set(type,(node.listeners.get(type)||[]).filter(item=>item.callback!==callback));Object.defineProperty(node,'dataset',{get:()=>Object.fromEntries([...node.attributes].filter(([key])=>key.startsWith('data-')).map(([key,value])=>[key.slice(5).replace(/-([a-z])/g,(_,c)=>c.toUpperCase()),value]))});};
   [doc,...doc.querySelectorAll('*')].forEach(decorate);const make=doc.createElement;doc.createElement=tag=>{const node=make(tag);decorate(node);return node;};doc.getElementById=id=>doc.querySelector('#'+id);doc.visibilityState='visible';
   const storage=new Map(options.storage||[]),writes=[],requests=[],events=[],copied=[],shared=[],confirmations=[],controls={confirm:true};

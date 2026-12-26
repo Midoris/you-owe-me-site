@@ -1,3 +1,5 @@
+import {createSeoQueueHistoricalProjection} from '../tests/helpers/reviewed-seo-queue-20261226.mjs';
+const projectSeoQueue=createSeoQueueHistoricalProjection(["content/content-registry.mjs", "content/site-locales.mjs"]);
 import { normalizeReviewedReminderJaReaderSource as restoreReminderReader } from '../tests/helpers/reviewed-reminder-ja-reader.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';

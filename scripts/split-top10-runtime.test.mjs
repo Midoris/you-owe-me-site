@@ -1,5 +1,5 @@
 import {createSeoQueueHistoricalProjection} from '../tests/helpers/reviewed-seo-queue-20261226.mjs';
-const projectSeoQueue=createSeoQueueHistoricalProjection(['tools/split-expense-calculator/index.html']);
+const projectSeoQueue=createSeoQueueHistoricalProjection(["tools/split-expense-calculator/index.html", "pt/ferramentas/calculadora-dividir-despesas/index.html", "content/content-registry.mjs", "content/site-locales.mjs"]);
 import {restoreReviewedTop10LocaleCache} from "../tests/helpers/reviewed-top10-locale-cache.mjs";
 import test from 'node:test';
 import assert from 'node:assert/strict';

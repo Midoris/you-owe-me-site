@@ -3,6 +3,7 @@ import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import assert from 'node:assert/strict';
 import {normalizeReviewedSevenLocaleSource,sevenLocaleReview} from './reviewed-ja-es-localizations-20261226.mjs';
+import {restoreReviewedSeoQueueSource} from './reviewed-seo-queue-20261226.mjs';
 
 const root=path.resolve(fileURLToPath(new URL('../../',import.meta.url)));
 function sourcePath(file){
@@ -13,6 +14,9 @@ function sourcePath(file){
 }
 export function projectHistoricalRead(source,file,allowedPaths){
  const relative=sourcePath(file);
+ // The already explicit configuration opt-in keeps its immutable pre-seven
+ // frame after the separately signed PT date-only infrastructure commit.
+ if(relative==='content/site-locales.mjs'&&allowedPaths.has(relative))source=restoreReviewedSeoQueueSource(source,relative);
  return relative&&allowedPaths.has(relative)?normalizeReviewedSevenLocaleSource(source,relative):source;
 }
 // Explicit per-suite opt-in. Native fs stays imported in every historical suite;

@@ -1,5 +1,5 @@
 import {createSeoQueueHistoricalProjection} from '../tests/helpers/reviewed-seo-queue-20261226.mjs';
-const projectSeoQueue=createSeoQueueHistoricalProjection(['tools/split-expense-calculator/index.html']);
+const projectSeoQueue=createSeoQueueHistoricalProjection(["tools/split-expense-calculator/index.html", "fr/blog/comment-demander-de-l-argent-a-un-ami/index.html", "pt/ferramentas/calculadora-dividir-despesas/index.html", "content/content-registry.mjs", "content/site-locales.mjs"]);
 import {restoreReviewedSplitTop10Source,splitTop10Review} from '../tests/helpers/reviewed-split-top10.mjs';
 import {createHash} from 'node:crypto';
 import {normalizeReviewedSplitPtReaderSource,splitPtReview} from '../tests/helpers/reviewed-split-pt-reader.mjs';

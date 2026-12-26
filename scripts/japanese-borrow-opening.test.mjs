@@ -1,3 +1,5 @@
+import {createSeoQueueHistoricalProjection} from '../tests/helpers/reviewed-seo-queue-20261226.mjs';
+const projectSeoQueue=createSeoQueueHistoricalProjection(["content/content-registry.mjs", "content/site-locales.mjs"]);
 import {normalizeReviewedJaTop10Source} from '../tests/helpers/reviewed-ja-top10.mjs';
 // Historical assertions use only the exact top10 inverse; ja-top10.test.mjs checks the actual raw page and controller.
 import { normalizeReviewedBorrowJaReaderSource as restoreBorrowReader } from '../tests/helpers/reviewed-borrow-ja-reader.mjs';

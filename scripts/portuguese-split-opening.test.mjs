@@ -1,3 +1,5 @@
+import {createSeoQueueHistoricalProjection} from '../tests/helpers/reviewed-seo-queue-20261226.mjs';
+const projectSeoQueue=createSeoQueueHistoricalProjection(["pt/ferramentas/calculadora-dividir-despesas/index.html"]);
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
@@ -10,12 +12,12 @@ import {normalizeReviewedSolutionsHubOpeningSource,normalizeReviewedPortugueseSp
 import {renderLocaleHtml} from './sync-site-locales.mjs';
 import {siteLocales,portuguesePages} from '../content/site-locales.mjs';
 const base='1c3fed939d6db60e6e0791868305ecaea5d42426',file='pt/ferramentas/calculadora-dividir-despesas/index.html',jsFile='scripts/split-expense-calculator.js',cssFile='styles/split-expense-pt.css';
-const read=f=>readFileSync(new URL('../'+f,import.meta.url),'utf8'),old=f=>execFileSync('git',['show',base+':'+f],{encoding:'utf8',maxBuffer:12*1024*1024}),plain=x=>JSON.parse(JSON.stringify(x)),tick=()=>new Promise(r=>setImmediate(r));
+const read=f=>projectSeoQueue(readFileSync(new URL('../'+f,import.meta.url),'utf8'),f),old=f=>execFileSync('git',['show',base+':'+f],{encoding:'utf8',maxBuffer:12*1024*1024}),plain=x=>JSON.parse(JSON.stringify(x)),tick=()=>new Promise(r=>setImmediate(r));
 const html=read(file),prior=old(file),doc=parseStaticPage(html),before=parseStaticPage(prior),text=n=>{assert.ok(n);return n.textContent.replace(/\s+/g,' ').trim();},attrs=n=>{assert.ok(n);return Object.fromEntries(n.attributes);};
 const paths={en:'tools/split-expense-calculator/index.html',es:'es/herramientas/calculadora-de-gastos-compartidos/index.html',de:'de/tools/ausgaben-aufteilen/index.html',ar:'ar/tools/split-expense-calculator/index.html',fr:'fr/outils/calculateur-partage-depenses/index.html',ja:'ja/tools/split-expense-calculator/index.html','pt-BR':file,it:'it/strumenti/calcolatore-spese-condivise/index.html',pl:'pl/narzedzia/kalkulator-podzialu-wydatkow/index.html'};
 const dependencies=['arabic-number-input','french-number-input','portuguese-number-input','italian-number-input','polish-number-input','split-expense-locale','tool-transfer'];
 function runtime(options={}) {
- const lang=options.lang||'pt-BR',source=options.legacy||options.withoutFlag?old(paths[lang]):read(paths[lang]);const e=pageRuntime(source,options);e.document.documentElement={lang};const confirmations=[],requests=[],navigations=[],shared=[],storage=new Map(options.storage||[]),controls={width:options.width||390};
+ const lang=options.lang||'pt-BR',source=options.legacy||options.withoutFlag?old(paths[lang]):readFileSync(new URL('../'+paths[lang],import.meta.url),'utf8');const e=pageRuntime(source,options);e.document.documentElement={lang};const confirmations=[],requests=[],navigations=[],shared=[],storage=new Map(options.storage||[]),controls={width:options.width||390};
  for(const node of e.document.querySelectorAll('[data-action="copy-summary"], [data-action="share-summary"]'))Object.defineProperty(node,'disabled',{get(){return this._disabled??this.hasAttribute('disabled');},set(value){this._disabled=!!value;if(value&&e.document.activeElement===this)e.document.activeElement=e.document.body;}});
  e.window.document=e.document;e.window.matchMedia=q=>({matches:q.includes('min-width')?controls.width>=768:!!options.desktop,addEventListener(){}});e.window.confirm=message=>{confirmations.push(message);return options.confirm!==false;};Object.assign(e.context.navigator,{userAgent:options.desktop?'Mozilla/5.0 Macintosh':'iPhone',platform:options.desktop?'MacIntel':'iPhone',maxTouchPoints:options.desktop?0:1,share:async payload=>{shared.push(plain(payload));if(options.share)await options.share(payload);}});if(options.clipboard)e.context.navigator.clipboard={writeText:options.clipboard};if(options.getter)Object.defineProperty(e.context.navigator,'clipboard',{get(){throw Error('getter unavailable');}});
  Object.assign(e.context,{crypto:webcrypto,AbortController,sessionStorage:{getItem:k=>storage.get(k),setItem:(k,v)=>storage.set(k,v),removeItem:k=>storage.delete(k)},location:{assign:url=>navigations.push(url)},fetch:async(...args)=>{requests.push(args);throw Error('No network in this test');}});
