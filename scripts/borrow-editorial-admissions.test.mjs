@@ -1,3 +1,4 @@
+import {inverse} from '../tests/helpers/reviewed-borrow-top10.mjs';
 import {normalizeReviewedFriendRequestReaderSource} from '../tests/helpers/reviewed-friend-request-reader.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -5,7 +6,7 @@ import {readFileSync} from 'node:fs';
 import {execFileSync} from 'node:child_process';
 import {normalizeReviewedLoanTrackerAcquisitionSource, normalizeReviewedBorrowAcquisitionSource, normalizeReviewedPaybackEditorialSource, normalizeReviewedSeoSource, normalizeReviewedBorrowEditorialSource, normalizeReviewedAssetHash} from '../tests/helpers/reviewed-language-copy.mjs';
 
-const read = file => readFileSync(new URL('../' + file, import.meta.url), 'utf8');
+const read = file => inverse(readFileSync(new URL('../'+file,import.meta.url),'utf8'),file);
 const base = '5e1c53985065f49bc7b8a9070a5415cbf493ad46';
 const admissions = JSON.parse(read('tests/fixtures/borrow-editorial-reviewed-admissions.json'));
 const allowed = new Set(['blog/how-to-ask-to-borrow-money-from-a-friend-without-making-it-awkward/index.html', 'scripts/friend-borrow-money-answer.js', 'scripts/friend-borrow-post-copy.js', 'styles/how-to-ask-to-borrow-money-from-a-friend-without-making-it-awkward.css', 'scripts/iphone-handoff-analytics-bridge.mjs', 'scripts/analytics.js', 'content/site-locales.mjs']);

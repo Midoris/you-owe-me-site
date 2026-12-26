@@ -14,37 +14,34 @@
     if (!prompt || prompt.__friendBorrowTrackingInitialized) return;
 
     var home = document.querySelector("[data-friend-borrow-tracking-home]");
-    var eyebrow = prompt.querySelector("[data-friend-borrow-post-copy-eyebrow]");
     var heading = prompt.querySelector("#friend-borrow-post-copy-title");
     var message = prompt.querySelector(".friend-borrow-post-copy__message");
     var boundary = prompt.querySelector(".friend-borrow-post-copy__boundary");
-    if (!home || !eyebrow || !heading || !message || !boundary) return;
+    if (!home || !heading || !message || !boundary) return;
 
     var buttons = Array.prototype.slice.call(
       document.querySelectorAll("[data-copy-template], [data-copy-text-target]")
     );
     var defaultCopy = {
-      eyebrow: "After they agree",
-      heading: "Keep your repayments clear",
-      message: "Once you receive the money or your friend covers the expense, record what you borrowed. Add each repayment and a reminder for your next check-in in You Owe Me."
+      heading: "How much did you actually borrow?",
+      message: "If you ask for $60 and Maya lends you $40, enter $40 in You Owe Me once you receive it. Set a reminder for the day you agreed on."
     };
     var copyVariants = {
       "template:reply-after-yes": {
-        eyebrow: "Reply copied",
-        heading: "Keep your repayments clear",
-        message: "Once you receive the money or your friend covers the expense, add the amount and any repayment date you agreed on. Record each payment as you make it."
+          heading: "Remember the date you agreed on",
+        message: "Once you receive the money or your friend pays the bill, enter the amount in You Owe Me. Set a reminder to repay or check in."
       },
       "record:friend-borrow-example-record": {
-        eyebrow: "Record copied",
-        heading: "See what you have left to repay",
-        message: "If you borrow $120 and pay back $30, record both in You Owe Me to see the $90 left and when you made the payment."
+          heading: "How much is left?",
+        message: "Borrowed $120 and paid back $30? Record both in You Owe Me to see the $90 left and when you made the payment."
       },
       "template:need-more-time-update": {
-        eyebrow: "Update copied",
-        heading: "Prepare your next repayment update",
-        message: "Keep the borrowed amount and actual repayments in You Owe Me. Money Conversations can draft an update from the balance and history; review it and decide what to send."
+          heading: "Check the balance before you send an update",
+        message: "Record what you’ve repaid in You Owe Me. Money Conversations can draft an update from that history. You decide what to send."
       }
     };
+
+    buttons.forEach(function(button){button.addEventListener("click",function(){var card=button.closest(".template-card, .friend-borrow-card");if(card)card.classList.remove("is-copy-success");});});
 
     function matchingButton(detail) {
       if (!detail || typeof detail.id !== "string") return null;
@@ -58,7 +55,6 @@
     }
 
     function applyCopy(copy) {
-      eyebrow.textContent = copy.eyebrow;
       heading.textContent = copy.heading;
       message.textContent = copy.message;
     }
@@ -67,6 +63,7 @@
       var detail = event && event.detail;
       var button = matchingButton(detail);
       if (!button) return;
+      button.closest(".template-card, .friend-borrow-card").classList.add("is-copy-success");
 
       var variant = button.hasAttribute("data-friend-borrow-post-copy-eligible")
         ? copyVariants[detail.copy_type + ":" + detail.id] : null;

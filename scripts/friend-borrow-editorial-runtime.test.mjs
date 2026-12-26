@@ -223,3 +223,26 @@ test('rapid repeated copies restore the original label after successful, failed 
     assert.equal(env.copied.length, outcomes.filter(Boolean).length);
   }
 });
+
+const top10=await import('../tests/helpers/reviewed-borrow-top10.mjs');
+const {createHash}=await import('node:crypto');
+const sha=v=>createHash('sha256').update(v).digest('hex');
+test('borrow top10 exact review is path/hash/Buffer bound and rejects mutations and duplicates',async()=>{
+ assert.equal(top10.base,'71a0e647b0ff71b39dab8b91c5146c8e32e89b8d');
+ for(const review of top10.routeReviews){
+  const current=await readFile(new URL('../'+review.file,import.meta.url),'utf8'),before=top10.inverse(current,review.file);
+  assert.equal(sha(current),review.after);assert.equal(sha(before),review.before);assert.notEqual(current,before);assert.equal(top10.inverse(before,review.file),before);assert.equal(top10.inverse(current,'unknown/'+review.file),current);assert.deepEqual(top10.inverse(Buffer.from(current),review.file),Buffer.from(before));
+  for(const[now]of review.pairs){assert.ok(now);assert.notEqual(now,current);assert.equal(current.split(now).length,2);for(const pos of [0,Math.floor(now.length/2),now.length]){const changed=current.replace(now,()=>now.slice(0,pos)+'UNREVIEWED'+now.slice(pos));assert.equal(top10.inverse(changed,review.file),changed);}const duplicate=current+now;assert.equal(top10.inverse(duplicate,review.file),duplicate);}
+ }
+});
+test('borrow raw current metadata, FAQ, destinations and visible payloads stay protected independently',async()=>{
+ const review=top10.routeReviews.find(r=>r.file.endsWith('index.html')),current=await readFile(new URL('../'+review.file,import.meta.url),'utf8'),before=top10.inverse(current,review.file),original=pageRuntime(before);
+ const attrs=n=>Object.fromEntries(n.attributes);
+ function verify(source){const jsonBlocks=s=>[...s.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map(m=>m[1]);assert.deepEqual(jsonBlocks(source),jsonBlocks(before),"raw JSON-LD remains exact");const env=pageRuntime(source);
+  for(const selector of ['title','h1','meta','link[rel="canonical"]','link[rel="alternate"]','script[type="application/ld+json"]','time','[data-iphone-handoff]','[data-iphone-handoff-qr]','[data-copy-page]','[data-copy-feedback]','[data-copy-status]','[data-copy-template]','[data-copy-text-target]']){const facts=doc=>doc.querySelectorAll(selector).map(n=>({attrs:attrs(n),text:selector.startsWith('[data-')?'':n.textContent}));assert.deepEqual(facts(env.document),facts(original.document),selector);}
+  const links=doc=>doc.querySelectorAll('a[href]').map(n=>n.getAttribute('href')).sort();assert.deepEqual(links(env.document),links(original.document));
+  for(const node of env.document.querySelectorAll('[data-template]'))assert.equal(node.textContent.replace(/[‘’]/g,"'"),node.getAttribute('data-template').replace(/[‘’]/g,"'"));
+ }
+ verify(current);
+ for(const[from,to]of [['ct=website_cta','ct=wrong'],['aria-live="polite"','aria-live="off"'],['data-copy-template="','data-copy-template="wrong-'],['datetime="2026-12-12"','datetime="2026-12-13"']]){assert.ok(current.includes(from));assert.throws(()=>verify(current.replace(from,to)));}
+});

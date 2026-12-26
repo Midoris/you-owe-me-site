@@ -8,9 +8,9 @@ const controller = await readFile(new URL('./friend-borrow-post-copy.js', import
 const engine = await readFile(new URL('./friend-borrow-money-answer.js', import.meta.url), 'utf8');
 const eventName = 'youoweme:friend-borrow-money-copy';
 const variants = [
-  ['template', 'reply-after-yes', 'Reply copied', 'Keep your repayments clear'],
-  ['record', 'friend-borrow-example-record', 'Record copied', 'See what you have left to repay'],
-  ['template', 'need-more-time-update', 'Update copied', 'Prepare your next repayment update'],
+  ['template', 'reply-after-yes', null, 'Remember the date you agreed on'],
+  ['record', 'friend-borrow-example-record', null, 'How much is left?'],
+  ['template', 'need-more-time-update', null, 'Check the balance before you send an update'],
 ];
 function fixture(options) {
   const env = pageRuntime(page, options);
@@ -20,7 +20,7 @@ function fixture(options) {
   return env;
 }
 function state(env) {
-  return [env.prompt.parentNode, env.query('[data-friend-borrow-post-copy-eyebrow]').textContent,
+  return [env.prompt.parentNode, env.document.querySelector('[data-friend-borrow-post-copy-eyebrow]'),
     env.query('#friend-borrow-post-copy-title').textContent, env.query('.friend-borrow-post-copy__message').textContent];
 }
 function invariant(env) {
@@ -28,7 +28,7 @@ function invariant(env) {
   assert.equal(env.document.querySelectorAll('[data-app-language-support-anchor]').length, 1);
   assert.ok(env.prompt.contains(env.anchor));
   assert.equal(env.prompt.hidden, false);
-  assert.equal(env.query('.friend-borrow-post-copy__boundary').textContent.trim(), 'Start a new record in the app; copied text is not imported.');
+  assert.equal(env.query('.friend-borrow-post-copy__boundary').textContent.trim(), 'Enter the details yourself. Your text isn’t imported.');
 }
 function eligible(env, variant) {
   const [copy_type, id, eyebrow, heading] = variant;
@@ -40,9 +40,9 @@ function eligible(env, variant) {
   assert.equal(state(env)[1], eyebrow);
   assert.equal(state(env)[2], heading);
   assert.equal(state(env)[3], {
-    'reply-after-yes': 'Once you receive the money or your friend covers the expense, add the amount and any repayment date you agreed on. Record each payment as you make it.',
-    'friend-borrow-example-record': 'If you borrow $120 and pay back $30, record both in You Owe Me to see the $90 left and when you made the payment.',
-    'need-more-time-update': 'Keep the borrowed amount and actual repayments in You Owe Me. Money Conversations can draft an update from the balance and history; review it and decide what to send.',
+    'reply-after-yes': 'Once you receive the money or your friend pays the bill, enter the amount in You Owe Me. Set a reminder to repay or check in.',
+    'friend-borrow-example-record': 'Borrowed $120 and paid back $30? Record both in You Owe Me to see the $90 left and when you made the payment.',
+    'need-more-time-update': 'Record what you’ve repaid in You Owe Me. Money Conversations can draft an update from that history. You decide what to send.',
   }[id]);
   invariant(env);
 }
@@ -52,18 +52,18 @@ test('authored prompt is visible after the whole grid with ordinary attributed a
   assert.equal(env.prompt.parentNode, env.home);
   assert.ok(page.indexOf('data-friend-borrow-tracking-home') > page.indexOf('data-copy-template="reply-after-yes"'));
   assert.ok(page.indexOf('data-friend-borrow-tracking-home') < page.indexOf('id="borrow-or-repayment-title"'));
-  assert.equal(state(env)[1], 'After they agree');
-  assert.equal(state(env)[2], 'Keep your repayments clear');
-  assert.equal(state(env)[3], "Once you receive the money or your friend covers the expense, record what you borrowed. Add each repayment and a reminder for your next check-in in You Owe Me.");
+  assert.equal(state(env)[1], null);
+  assert.equal(state(env)[2], 'How much did you actually borrow?');
+  assert.equal(state(env)[3], "If you ask for $60 and Maya lends you $40, enter $40 in You Owe Me once you receive it. Set a reminder for the day you agreed on.");
   const app = env.prompt.querySelector('[data-track-location="friend_borrow_post_copy_app_store_cta"]');
   assert.equal(app.getAttribute('href'), 'https://apps.apple.com/us/app/loan-tracker-you-owe-me/id1147058670?ppid=d845bed2-b88d-47a2-854a-9aa0c35eb049&pt=117888502&ct=website_cta&mt=8');
   assert.equal(app.getAttribute('data-source-cluster'), 'temporary-support');
-  assert.equal(app.getAttribute('aria-label'), 'Download You Owe Me on the App Store for keeping a friend loan and repayment updates clear');
+  assert.equal(app.getAttribute('aria-label'), 'Download You Owe Me on the App Store to track what you borrow');
   assert.equal(app.hasAttribute('data-iphone-handoff'), false);
   assert.ok(env.prompt.querySelector('[data-track-location="friend_borrow_post_copy_solution_cta"]'));
   assert.equal(env.anchor.hidden, true);
   invariant(env);
-  assert.ok(page.indexOf('/scripts/friend-borrow-post-copy.js?v=borrow20261212-1') > page.indexOf('/scripts/friend-borrow-money-answer.js'));
+  assert.ok(page.indexOf('/scripts/friend-borrow-post-copy.js?v=top10-20261226-1') > page.indexOf('/scripts/friend-borrow-money-answer.js'));
   assert.match(page, /dateModified": "2026-12-12"/);
   assert.match(page, /Updated <time datetime="2026-12-12">December 12, 2026/);
   assert.doesNotMatch(controller, /innerHTML|cloneNode|scrollIntoView|\.focus\(|navigator|localStorage|CustomEvent/);
@@ -120,7 +120,7 @@ test('unknown, malformed, mismatched and cardless events preserve the current st
 });
 
 test('missing required nodes fail open without partially binding the controller', () => {
-  for (const selector of ['[data-friend-borrow-tracking-home]', '[data-friend-borrow-post-copy-eyebrow]', '#friend-borrow-post-copy-title', '.friend-borrow-post-copy__message', '.friend-borrow-post-copy__boundary']) {
+  for (const selector of ['[data-friend-borrow-tracking-home]', '#friend-borrow-post-copy-title', '.friend-borrow-post-copy__message', '.friend-borrow-post-copy__boundary']) {
     const env = fixture();
     const node = env.query(selector);
     if (node === env.home) env.document.body.appendChild(env.prompt);
