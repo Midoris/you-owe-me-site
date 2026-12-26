@@ -1,0 +1,47 @@
+{
+  "rank": 39,
+  "base": "59227b8732c101e8137402d7c1cd17dbb9bf1e39",
+  "route": "/pl/blog/jak-poprosic-o-zwrot-pieniedzy/",
+  "visible": false,
+  "substantive": false,
+  "date_review_required": false,
+  "files": {
+    "pl/blog/jak-poprosic-o-zwrot-pieniedzy/index.html": {
+      "before": "0269bd9258d42681286da8b99f6c2a0a428e69f107f44cec35af0c083f6b1d70",
+      "after": "e1ae0ad903cde538a09c9232eda81049455e76540696ea655815537e280f69ae",
+      "fragments": [
+        [
+          "<html lang=\"pl\">\n  <head>\n    <title>Jak grzecznie poprosić o zwrot pieniędzy? 10 wiadomości</title>\n    <meta charset=\"utf-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n",
+          "<html lang=\"pl\">\n  <head>\n    <title>Jak poprosić o zwrot pieniędzy: 10 gotowych wiadomości</title>\n    <meta charset=\"utf-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n"
+        ],
+        [
+          "    <link rel=\"alternate\" hreflang=\"x-default\" href=\"https://you-owe-me.com/blog/how-to-remind-someone-they-owe-you-money-politely/\" />\n    <!-- locale-alternates:end -->\n    <meta name=\"description\" content=\"Wybierz wiadomość do znajomego, który pożyczył od Ciebie pieniądze. Zapytaj o termin zwrotu lub przypomnij, ile zostało do oddania po częściowej spłacie.\">\n    <meta property=\"og:title\" content=\"Jak grzecznie poprosić o zwrot pieniędzy? 10 wiadomości\">\n    <meta property=\"og:description\" content=\"Wybierz wiadomość do znajomego, który pożyczył od Ciebie pieniądze. Zapytaj o termin zwrotu lub przypomnij, ile zostało do oddania po częściowej spłacie.\">\n    <meta property=\"og:site_name\" content=\"You Owe Me\">\n    <meta property=\"og:type\" content=\"article\">\n",
+          "    <link rel=\"alternate\" hreflang=\"x-default\" href=\"https://you-owe-me.com/blog/how-to-remind-someone-they-owe-you-money-politely/\" />\n    <!-- locale-alternates:end -->\n    <meta name=\"description\" content=\"Dziesięć wiadomości z prośbą o zwrot pieniędzy, potwierdzenie terminu lub spłatę reszty. Przykład częściowych spłat w złotych i zapis pożyczki do skopiowania.\">\n    <meta property=\"og:title\" content=\"Jak poprosić o zwrot pieniędzy: 10 gotowych wiadomości\">\n    <meta property=\"og:description\" content=\"Dziesięć wiadomości z prośbą o zwrot pieniędzy, potwierdzenie terminu lub spłatę reszty. Przykład częściowych spłat w złotych i zapis pożyczki do skopiowania.\">\n    <meta property=\"og:site_name\" content=\"You Owe Me\">\n    <meta property=\"og:type\" content=\"article\">\n"
+        ],
+        [
+          "    <meta property=\"article:author\" content=\"Ievgenii Iablonskyi\">\n    <meta name=\"twitter:card\" content=\"summary\">\n    <meta name=\"twitter:title\" content=\"Jak grzecznie poprosić o zwrot pieniędzy? 10 wiadomości\">\n    <meta name=\"twitter:description\" content=\"Wybierz wiadomość do znajomego, który pożyczył od Ciebie pieniądze. Zapytaj o termin zwrotu lub przypomnij, ile zostało do oddania po częściowej spłacie.\">\n    <meta name=\"twitter:image:alt\" content=\"You Owe Me\">\n    <meta name=\"twitter:image\" content=\"https://you-owe-me.com/images/shared/brand/icon_3_0.png\">\n",
+          "    <meta property=\"article:author\" content=\"Ievgenii Iablonskyi\">\n    <meta name=\"twitter:card\" content=\"summary\">\n    <meta name=\"twitter:title\" content=\"Jak poprosić o zwrot pieniędzy: 10 gotowych wiadomości\">\n    <meta name=\"twitter:description\" content=\"Dziesięć wiadomości z prośbą o zwrot pieniędzy, potwierdzenie terminu lub spłatę reszty. Przykład częściowych spłat w złotych i zapis pożyczki do skopiowania.\">\n    <meta name=\"twitter:image:alt\" content=\"You Owe Me\">\n    <meta name=\"twitter:image\" content=\"https://you-owe-me.com/images/shared/brand/icon_3_0.png\">\n"
+        ],
+        [
+          "      \"@type\": \"Article\",\n      \"headline\": \"Jak poprosić znajomego o zwrot pieniędzy\",\n      \"description\": \"Wybierz wiadomość do znajomego, który pożyczył od Ciebie pieniądze. Zapytaj o termin zwrotu lub przypomnij, ile zostało do oddania po częściowej spłacie.\",\n      \"url\": \"https://you-owe-me.com/pl/blog/jak-poprosic-o-zwrot-pieniedzy/\",\n      \"inLanguage\": \"pl\",\n",
+          "      \"@type\": \"Article\",\n      \"headline\": \"Jak poprosić znajomego o zwrot pieniędzy\",\n      \"description\": \"Dziesięć wiadomości z prośbą o zwrot pieniędzy, potwierdzenie terminu lub spłatę reszty. Przykład częściowych spłat w złotych i zapis pożyczki do skopiowania.\",\n      \"url\": \"https://you-owe-me.com/pl/blog/jak-poprosic-o-zwrot-pieniedzy/\",\n      \"inLanguage\": \"pl\",\n"
+        ]
+      ],
+      "expected_title": "Jak grzecznie poprosić o zwrot pieniędzy? 10 wiadomości",
+      "expected_meta": {
+        "og:title": "Jak grzecznie poprosić o zwrot pieniędzy? 10 wiadomości",
+        "twitter:title": "Jak grzecznie poprosić o zwrot pieniędzy? 10 wiadomości",
+        "description": "Wybierz wiadomość do znajomego, który pożyczył od Ciebie pieniądze. Zapytaj o termin zwrotu lub przypomnij, ile zostało do oddania po częściowej spłacie.",
+        "og:description": "Wybierz wiadomość do znajomego, który pożyczył od Ciebie pieniądze. Zapytaj o termin zwrotu lub przypomnij, ile zostało do oddania po częściowej spłacie.",
+        "twitter:description": "Wybierz wiadomość do znajomego, który pożyczył od Ciebie pieniądze. Zapytaj o termin zwrotu lub przypomnij, ile zostało do oddania po częściowej spłacie."
+      },
+      "jsonld_checks": [
+        {
+          "type": "Article",
+          "property": "description",
+          "value": "Wybierz wiadomość do znajomego, który pożyczył od Ciebie pieniądze. Zapytaj o termin zwrotu lub przypomnij, ile zostało do oddania po częściowej spłacie."
+        }
+      ]
+    }
+  }
+}
