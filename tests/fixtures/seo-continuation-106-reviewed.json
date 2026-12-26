@@ -1,0 +1,49 @@
+{
+  "rank": 106,
+  "base": "59227b8732c101e8137402d7c1cd17dbb9bf1e39",
+  "route": "/blog/can-one-person-track-shared-money-without-everyone-installing-an-app/",
+  "visible": false,
+  "substantive": false,
+  "date_review_required": false,
+  "files": {
+    "blog/can-one-person-track-shared-money-without-everyone-installing-an-app/index.html": {
+      "before": "b36981ca5aa245a6fcdd471f84945c2fc40f741dafa037823acb1a6981596064",
+      "after": "c0eb104820c73612528a384d9aff6dfe1a97f6ac4b2172b5d0c3faf0dc4e05fc",
+      "fragments": [
+        [
+          "<html lang=\"en\">\n  <head>\n    <title>Can One Person Track Shared Expenses for Everyone?</title>\n    <meta charset=\"utf-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n",
+          "<html lang=\"en\">\n  <head>\n    <title>Can One Person Track Shared Money Without Everyone Installing an App?</title>\n    <meta charset=\"utf-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n"
+        ],
+        [
+          "    <meta\n      name=\"description\"\n      content=\"Yes. Record each friend’s share and what they’ve paid back. Send a summary, a receipt or a Live Link so they can check the balance without installing the app.\"\n    />\n    <meta property=\"og:title\" content=\"Can One Person Track Shared Expenses for Everyone?\" />\n    <meta\n      property=\"og:description\"\n      content=\"Yes. Record each friend’s share and what they’ve paid back. Send a summary, a receipt or a Live Link so they can check the balance without installing the app.\"\n    />\n    <meta property=\"og:site_name\" content=\"You Owe Me\" />\n",
+          "    <meta\n      name=\"description\"\n      content=\"One person can track shared money, IOUs, repayments, group paybacks, and running balances, then share a message, statement, receipt, or Live Link—no forced app install.\"\n    />\n    <meta property=\"og:title\" content=\"Can One Person Track Shared Money Without Everyone Installing an App?\" />\n    <meta\n      property=\"og:description\"\n      content=\"One person can track shared money, IOUs, repayments, group paybacks, and running balances, then share a message, statement, receipt, or Live Link—no forced app install.\"\n    />\n    <meta property=\"og:site_name\" content=\"You Owe Me\" />\n"
+        ],
+        [
+          "    <meta property=\"article:author\" content=\"Ievgenii Iablonskyi\" />\n    <meta name=\"twitter:card\" content=\"summary_large_image\" />\n    <meta name=\"twitter:title\" content=\"Can One Person Track Shared Expenses for Everyone?\" />\n    <meta\n      name=\"twitter:description\"\n      content=\"Yes. Record each friend’s share and what they’ve paid back. Send a summary, a receipt or a Live Link so they can check the balance without installing the app.\"\n    />\n    <meta name=\"twitter:image\" content=\"https://you-owe-me.com/images/blog/can-one-person-track-shared-money-without-everyone-installing-an-app/one-person-track-shared-money-hero.webp\" />\n",
+          "    <meta property=\"article:author\" content=\"Ievgenii Iablonskyi\" />\n    <meta name=\"twitter:card\" content=\"summary_large_image\" />\n    <meta name=\"twitter:title\" content=\"Can One Person Track Shared Money Without Everyone Installing an App?\" />\n    <meta\n      name=\"twitter:description\"\n      content=\"One person can track shared money, IOUs, repayments, group paybacks, and running balances, then share a message, statement, receipt, or Live Link—no forced app install.\"\n    />\n    <meta name=\"twitter:image\" content=\"https://you-owe-me.com/images/blog/can-one-person-track-shared-money-without-everyone-installing-an-app/one-person-track-shared-money-hero.webp\" />\n"
+        ],
+        [
+          "          \"@type\": \"Article\",\n          \"headline\": \"Can One Person Track Shared Money Without Everyone Installing an App?\",\n          \"description\": \"Yes. Record each friend’s share and what they’ve paid back. Send a summary, a receipt or a Live Link so they can check the balance without installing the app.\",\n          \"url\": \"https://you-owe-me.com/blog/can-one-person-track-shared-money-without-everyone-installing-an-app/\",\n          \"inLanguage\": \"en\",\n",
+          "          \"@type\": \"Article\",\n          \"headline\": \"Can One Person Track Shared Money Without Everyone Installing an App?\",\n          \"description\": \"One person can track shared money, IOUs, repayments, group paybacks, and running balances, then share a message, statement, receipt, or Live Link—no forced app install.\",\n          \"url\": \"https://you-owe-me.com/blog/can-one-person-track-shared-money-without-everyone-installing-an-app/\",\n          \"inLanguage\": \"en\",\n"
+        ]
+      ],
+      "expected_title": "Can One Person Track Shared Expenses for Everyone?",
+      "expected_meta": {
+        "og:title": "Can One Person Track Shared Expenses for Everyone?",
+        "twitter:title": "Can One Person Track Shared Expenses for Everyone?",
+        "description": "Yes. Record each friend’s share and what they’ve paid back. Send a summary, a receipt or a Live Link so they can check the balance without installing the app.",
+        "og:description": "Yes. Record each friend’s share and what they’ve paid back. Send a summary, a receipt or a Live Link so they can check the balance without installing the app.",
+        "twitter:description": "Yes. Record each friend’s share and what they’ve paid back. Send a summary, a receipt or a Live Link so they can check the balance without installing the app."
+      },
+      "jsonld_checks": [
+        {
+          "type": "Article",
+          "property": "description",
+          "value": "Yes. Record each friend’s share and what they’ve paid back. Send a summary, a receipt or a Live Link so they can check the balance without installing the app."
+        }
+      ],
+      "jsonld_software_removed": [],
+      "expected_h1": null
+    }
+  }
+}
