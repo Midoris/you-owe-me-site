@@ -1,0 +1,52 @@
+{
+  "rank": 19,
+  "base": "9f3001f593456935384e05c8e1f0402a2661f588",
+  "files": {
+    "tools/couple-expense-split-method-calculator/index.html": {
+      "before": "82f6115928ccc8e10bb9353e1ac82f7772a80c5ad122e6d023bdfa6eff7f673c",
+      "after": "e09af5df7b1d2963ab82dbacf06e16e81265bbdc248e05bbc2599c4d77d607b3",
+      "fragments": [
+        [
+          "<html lang=\"en\" class=\"couple-expense-split-document\">\n  <head>\n    <title>Bill Split Calculator for Couples | 50/50 or by Income</title>\n    <meta charset=\"utf-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1, user-scalable=no\" />\n    <meta name=\"apple-itunes-app\" content=\"app-id=1147058670, affiliate-data=pt=117888502&amp;ct=website_smart_banner\" />\n    <meta name=\"robots\" content=\"index, follow\" />\n    <meta name=\"description\" content=\"Compare four ways to split bills, including 50/50 and by income. See what each partner pays and how much each has left after shared monthly expenses.\" />\n    <link rel=\"icon\" href=\"../../favicon.ico\" sizes=\"any\" />\n    <link rel=\"icon\" type=\"image/png\" sizes=\"32x32\" href=\"/images/shared/brand/icon_3_0.png\" />\n",
+          "<html lang=\"en\" class=\"couple-expense-split-document\">\n  <head>\n    <title>Couple Expense Split Calculator: 50/50, Income, or Equal Leftover</title>\n    <meta charset=\"utf-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1, user-scalable=no\" />\n    <meta name=\"apple-itunes-app\" content=\"app-id=1147058670, affiliate-data=pt=117888502&amp;ct=website_smart_banner\" />\n    <meta name=\"robots\" content=\"index, follow\" />\n    <meta name=\"description\" content=\"Compare 50/50, income-proportional, equal-leftover, and custom splits. See each partner’s contribution, income burden, and money left.\" />\n    <link rel=\"icon\" href=\"../../favicon.ico\" sizes=\"any\" />\n    <link rel=\"icon\" type=\"image/png\" sizes=\"32x32\" href=\"/images/shared/brand/icon_3_0.png\" />\n"
+        ],
+        [
+          "    <link rel=\"apple-touch-icon\" sizes=\"180x180\" href=\"/images/shared/brand/icon_3_0.png\" />\n    <link rel=\"canonical\" href=\"https://you-owe-me.com/tools/couple-expense-split-method-calculator/\" />\n    <meta property=\"og:title\" content=\"Bill Split Calculator for Couples | 50/50 or by Income\" />\n    <meta property=\"og:description\" content=\"Compare four ways to split bills, including 50/50 and by income. See what each partner pays and how much each has left after shared monthly expenses.\" />\n    <meta property=\"og:type\" content=\"website\" />\n    <meta property=\"og:url\" content=\"https://you-owe-me.com/tools/couple-expense-split-method-calculator/\" />\n    <meta property=\"og:image\" content=\"https://you-owe-me.com/images/tools/couple-expense-split-method-calculator/couple-expense-split-method-calculator-og.webp\" />\n    <meta name=\"twitter:card\" content=\"summary_large_image\" />\n    <meta name=\"twitter:title\" content=\"Bill Split Calculator for Couples | 50/50 or by Income\" />\n    <meta name=\"twitter:description\" content=\"Compare four ways to split bills, including 50/50 and by income. See what each partner pays and how much each has left after shared monthly expenses.\" />\n    <meta name=\"twitter:image\" content=\"https://you-owe-me.com/images/tools/couple-expense-split-method-calculator/couple-expense-split-method-calculator-og.webp\" />\n\n",
+          "    <link rel=\"apple-touch-icon\" sizes=\"180x180\" href=\"/images/shared/brand/icon_3_0.png\" />\n    <link rel=\"canonical\" href=\"https://you-owe-me.com/tools/couple-expense-split-method-calculator/\" />\n    <meta property=\"og:title\" content=\"Couple Expense Split Calculator: 50/50, Income, or Equal Leftover\" />\n    <meta property=\"og:description\" content=\"Compare 50/50, income-proportional, equal-leftover, and custom splits. See each partner’s contribution, income burden, and money left.\" />\n    <meta property=\"og:type\" content=\"website\" />\n    <meta property=\"og:url\" content=\"https://you-owe-me.com/tools/couple-expense-split-method-calculator/\" />\n    <meta property=\"og:image\" content=\"https://you-owe-me.com/images/tools/couple-expense-split-method-calculator/couple-expense-split-method-calculator-og.webp\" />\n    <meta name=\"twitter:card\" content=\"summary_large_image\" />\n    <meta name=\"twitter:title\" content=\"Couple Expense Split Calculator: 50/50, Income, or Equal Leftover\" />\n    <meta name=\"twitter:description\" content=\"Compare 50/50, income-proportional, equal-leftover, and custom splits. See each partner’s contribution, income burden, and money left.\" />\n    <meta name=\"twitter:image\" content=\"https://you-owe-me.com/images/tools/couple-expense-split-method-calculator/couple-expense-split-method-calculator-og.webp\" />\n\n"
+        ],
+        [
+          "        {\n          \"@type\": \"WebPage\",\n          \"name\": \"Bill Split Calculator for Couples | 50/50 or by Income\",\n          \"description\": \"Compare four ways to split bills, including 50/50 and by income. See what each partner pays and how much each has left after shared monthly expenses.\",\n          \"url\": \"https://you-owe-me.com/tools/couple-expense-split-method-calculator/\",\n          \"dateModified\": \"2026-07-26\",\n",
+          "        {\n          \"@type\": \"WebPage\",\n          \"name\": \"Couple Expense Split Calculator: 50/50, Income, or Equal Leftover\",\n          \"description\": \"Compare 50/50, income-proportional, equal-leftover, and custom splits. See each partner’s contribution, income burden, and money left.\",\n          \"url\": \"https://you-owe-me.com/tools/couple-expense-split-method-calculator/\",\n          \"dateModified\": \"2026-07-26\",\n"
+        ],
+        [
+          "                <div class=\"cm-mini-row\"><span class=\"cm-mini-method\">Income-based</span><div class=\"cm-mini-values\"><span>Alex <strong>$1,050</strong></span><span>Sam <strong>$950</strong></span></div><div class=\"cm-mini-band\" style=\"grid-template-columns:52.5% 47.5%\"><span></span><span></span></div></div>\n              </div></div><div class=\"cm-hero-details\">\n              <p class=\"lt-heroBody\">Enter each partner’s monthly take-home pay and the total for shared bills. Compare a 50/50 split, a split by income, equal amounts left over and custom percentages.</p>\n              <div class=\"lt-ctaRow\">\n                <a href=\"#calculator\" class=\"lt-primaryCta ces-primary-button\" data-action=\"scroll-calculator\">Compare the methods</a>\n",
+          "                <div class=\"cm-mini-row\"><span class=\"cm-mini-method\">Income-based</span><div class=\"cm-mini-values\"><span>Alex <strong>$1,050</strong></span><span>Sam <strong>$950</strong></span></div><div class=\"cm-mini-band\" style=\"grid-template-columns:52.5% 47.5%\"><span></span><span></span></div></div>\n              </div></div><div class=\"cm-hero-details\">\n              <p class=\"lt-heroBody\">Compare 50/50, income-based, equal-leftover, and custom splits for your shared bills. Enter three monthly amounts to see what each partner would pay and have left.</p>\n              <div class=\"lt-ctaRow\">\n                <a href=\"#calculator\" class=\"lt-primaryCta ces-primary-button\" data-action=\"scroll-calculator\">Compare the methods</a>\n"
+        ]
+      ],
+      "expected_title": "Bill Split Calculator for Couples | 50/50 or by Income",
+      "expected_titles": {
+        "og": "Bill Split Calculator for Couples | 50/50 or by Income",
+        "twitter": "Bill Split Calculator for Couples | 50/50 or by Income"
+      },
+      "expected_description": "Compare four ways to split bills, including 50/50 and by income. See what each partner pays and how much each has left after shared monthly expenses.",
+      "jsonld_checks": [
+        {
+          "type": "WebPage",
+          "property": "description",
+          "value": "Compare four ways to split bills, including 50/50 and by income. See what each partner pays and how much each has left after shared monthly expenses."
+        },
+        {
+          "type": "WebPage",
+          "property": "name",
+          "value": "Bill Split Calculator for Couples | 50/50 or by Income"
+        }
+      ],
+      "text_checks": [
+        {
+          "selector": "p.lt-heroBody",
+          "text": "Enter each partner’s monthly take-home pay and the total for shared bills. Compare a 50/50 split, a split by income, equal amounts left over and custom percentages."
+        }
+      ]
+    }
+  }
+}
