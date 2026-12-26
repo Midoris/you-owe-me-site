@@ -1,0 +1,47 @@
+{
+  "rank": 13,
+  "base": "9f3001f593456935384e05c8e1f0402a2661f588",
+  "files": {
+    "tools/roommate-bill-split-calculator/index.html": {
+      "before": "e2eab706ff416d1d5172e1c2935700f682df5a0521f3ae5354aa95e53664d109",
+      "after": "6c53dc9179c28c48d6e3448940d462627b544ae14e161a375892aec6aa1353a6",
+      "fragments": [
+        [
+          "          \"description\": \"Split bills for 2–8 roommates. Divide fixed charges equally, estimate usage by days at home and see who owes whom after repayments.\",\n          \"url\": \"https://you-owe-me.com/tools/roommate-bill-split-calculator/\",\n          \"dateModified\": \"2026-12-26\",\n          \"isPartOf\": {\n            \"@type\": \"CollectionPage\",\n",
+          "          \"description\": \"Split bills for 2–8 roommates. Divide fixed charges equally, estimate usage by days at home and see who owes whom after repayments.\",\n          \"url\": \"https://you-owe-me.com/tools/roommate-bill-split-calculator/\",\n          \"dateModified\": \"2026-12-12\",\n          \"isPartOf\": {\n            \"@type\": \"CollectionPage\",\n"
+        ],
+        [
+          "              <div class=\"lt-ctaRow\">\n                <a href=\"#calculator\" class=\"lt-primaryCta\">Start calculating</a>\n                <a href=\"#electricity-example\" class=\"lt-textCta\">See the $120 electricity example</a>\n              </div>\n              <p class=\"lt-heroSupport\">Split bills equally or enter agreed amounts. If a roommate was away, you can divide the fixed charge equally and split the usage charge by days at home.</p>\n            </div>\n            <div class=\"rb-month-scene motion-paused\" data-motion aria-hidden=\"true\">\n",
+          "              <div class=\"lt-ctaRow\">\n                <a href=\"#calculator\" class=\"lt-primaryCta\">Start calculating</a>\n                <a href=\"#electricity-example\" class=\"lt-textCta\">View electricity split example</a>\n              </div>\n              <p class=\"lt-heroSupport\">Split a bill equally, enter agreed amounts or use days at home for utilities.</p>\n            </div>\n            <div class=\"rb-month-scene motion-paused\" data-motion aria-hidden=\"true\">\n"
+        ],
+        [
+          "          </section>\n\n          <p class=\"lt-pageMeta\">Updated <time datetime=\"2026-12-26\">December 26, 2026</time></p>\n        </article>\n      </div>\n",
+          "          </section>\n\n          <p class=\"lt-pageMeta\">Updated <time datetime=\"2026-12-12\">December 12, 2026</time></p>\n        </article>\n      </div>\n"
+        ]
+      ],
+      "expected_title": "Roommate Bill Split Calculator | Rent, Utilities & Groceries",
+      "expected_titles": {
+        "og": "Roommate Bill Split Calculator | Rent, Utilities & Groceries",
+        "twitter": "Roommate Bill Split Calculator | Rent, Utilities & Groceries"
+      },
+      "expected_description": "Split bills for 2–8 roommates. Divide fixed charges equally, estimate usage by days at home and see who owes whom after repayments.",
+      "jsonld_checks": [
+        {
+          "type": "WebPage",
+          "property": "dateModified",
+          "value": "2026-12-26"
+        }
+      ],
+      "text_checks": [
+        {
+          "selector": "a[href=\"#electricity-example\"]",
+          "text": "See the $120 electricity example"
+        },
+        {
+          "selector": ".lt-heroSupport",
+          "text": "Split bills equally or enter agreed amounts. If a roommate was away, you can divide the fixed charge equally and split the usage charge by days at home."
+        }
+      ]
+    }
+  }
+}

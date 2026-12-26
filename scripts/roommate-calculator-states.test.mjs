@@ -1,3 +1,5 @@
+import {createSeoQueueHistoricalProjection} from '../tests/helpers/reviewed-seo-queue-20261226.mjs';
+const projectSeoQueue=createSeoQueueHistoricalProjection(["tools/roommate-bill-split-calculator/index.html", "content/content-registry.mjs", "content/site-locales.mjs"]);
 import {normalizeReviewedFrenchBorrowSmsSource} from '../tests/helpers/reviewed-language-copy.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -8,8 +10,9 @@ import {createHash} from 'node:crypto';
 import {pageRuntime} from '../tests/helpers/additional-page-runtime.mjs';
 import {parseStaticPage} from '../tests/helpers/static-dom.mjs';
 import {normalizeReviewedLoanTrackerSnapshotSource,normalizeReviewedRoommateCalculatorStatesSource,normalizeReviewedSeoSource} from '../tests/helpers/reviewed-language-copy.mjs';
-import {contentRegistry} from '../content/content-registry.mjs';
-const read=f=>readFileSync(new URL('../'+f,import.meta.url),'utf8'),base='6fbe197c652bf1d76d15cdfb4a2e1b613e60e11f',old=f=>execFileSync('git',['show',base+':'+f],{encoding:'utf8'});
+import {readSeoDateHistoricalRegistry} from '../tests/helpers/reviewed-seo-queue-20261226.mjs';
+const {contentRegistry}=await readSeoDateHistoricalRegistry();
+const read=f=>projectSeoQueue(readFileSync(new URL('../'+f,import.meta.url),'utf8'),f),base='6fbe197c652bf1d76d15cdfb4a2e1b613e60e11f',old=f=>execFileSync('git',['show',base+':'+f],{encoding:'utf8'});
 const file='tools/roommate-bill-split-calculator/index.html',html=read(file),source=read('scripts/roommate-bill-split-calculator.js'),model=createRequire(import.meta.url)('./roommate-bill-split-model.js');
 const action=name=>`[data-action="${name}"]`,controls=(e,prefix)=>e.document.querySelectorAll('input,select').filter(n=>n.id.startsWith(prefix)),edit=(e,node,value,type='input')=>e.edit('#'+node.id,value,type),flush=async()=>{for(let i=0;i<12;i++)await Promise.resolve();};
 function fixture(options={}){

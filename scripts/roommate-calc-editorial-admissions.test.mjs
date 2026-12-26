@@ -1,10 +1,12 @@
+import {createSeoQueueHistoricalProjection} from '../tests/helpers/reviewed-seo-queue-20261226.mjs';
+const projectSeoQueue=createSeoQueueHistoricalProjection(["content/content-registry.mjs", "content/site-locales.mjs"]);
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {execFileSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
 import {normalizeReviewedMoneyOwedAcquisitionSource,normalizeReviewedRoommateCalcAcquisitionSource,normalizeReviewedRunningBalanceEditorialSource,normalizeReviewedRoommateCalcEditorialSource,normalizeReviewedSeoSource,normalizeReviewedKoreanMoneyOwedIntegration,normalizeReviewedAssetHash} from '../tests/helpers/reviewed-language-copy.mjs';
-const read=file=>readFileSync(new URL('../'+file,import.meta.url),'utf8');
+const read=file=>projectSeoQueue(readFileSync(new URL('../'+file,import.meta.url),'utf8'),file);
 const base='745deaf88aec297d9cb5f5e8903d756d88ef48a1';
 const old=file=>execFileSync('git',['show',base+':'+file],{encoding:'utf8'});
 const admissions=JSON.parse(read('tests/fixtures/roommate-calc-editorial-reviewed-admissions.json'));

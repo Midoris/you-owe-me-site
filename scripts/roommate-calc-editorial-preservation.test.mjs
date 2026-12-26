@@ -1,3 +1,5 @@
+import {createSeoQueueHistoricalProjection} from '../tests/helpers/reviewed-seo-queue-20261226.mjs';
+const projectSeoQueue=createSeoQueueHistoricalProjection(["tools/roommate-bill-split-calculator/index.html", "sitemap.xml", "content/content-registry.mjs", "content/site-locales.mjs"]);
 import {normalizeReviewedRoommateBillsReaderSource,roommateBillsReaderReview,roommateBillsReaderFragments,assertActiveRoommateBillsReader,assertRoommateBillsReaderSemantics} from '../tests/helpers/reviewed-roommate-bills-reader.mjs';
 import {createHash} from 'node:crypto';
 import test from 'node:test';
@@ -5,11 +7,12 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {execFileSync} from 'node:child_process';
 import {parseStaticPage} from '../tests/helpers/static-dom.mjs';
-import {contentRegistry} from '../content/content-registry.mjs';
+import {readSeoDateHistoricalRegistry} from '../tests/helpers/reviewed-seo-queue-20261226.mjs';
+const {contentRegistry}=await readSeoDateHistoricalRegistry();
 import {renderBestNextStep} from './best-next-step-component.mjs';
 import {normalizeReviewedRoommateCalcAcquisitionSource,normalizeReviewedRunningBalanceEditorialSource} from '../tests/helpers/reviewed-language-copy.mjs';
 const base='745deaf88aec297d9cb5f5e8903d756d88ef48a1',file='tools/roommate-bill-split-calculator/index.html',route='/tools/roommate-bill-split-calculator/';
-const read=f=>readFileSync(new URL('../'+f,import.meta.url),'utf8'),old=f=>execFileSync('git',['show',base+':'+f],{encoding:'utf8'}),previous=old(file),current=normalizeReviewedRoommateCalcAcquisitionSource(normalizeReviewedRoommateBillsReaderSource(read(file),file),file),before=parseStaticPage(previous),after=parseStaticPage(current),attrs=n=>Object.fromEntries([...n.attributes]);
+const read=f=>projectSeoQueue(readFileSync(new URL('../'+f,import.meta.url),'utf8'),f),old=f=>execFileSync('git',['show',base+':'+f],{encoding:'utf8'}),previous=old(file),current=normalizeReviewedRoommateCalcAcquisitionSource(normalizeReviewedRoommateBillsReaderSource(read(file),file),file),before=parseStaticPage(previous),after=parseStaticPage(current),attrs=n=>Object.fromEntries([...n.attributes]);
 const scripts=h=>[...h.matchAll(/<script\b[^>]*\bsrc="[^"]+"[^>]*><\/script>/g)].map(m=>m[0]);
 test('roommate tool keeps search identity and exact head apart from approved date zoom and target CSS cache',()=>{
  for(const selector of ['title','h1'])assert.equal(after.querySelector(selector).textContent,before.querySelector(selector).textContent);
