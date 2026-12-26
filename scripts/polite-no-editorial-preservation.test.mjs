@@ -1,3 +1,5 @@
+import {createSeoQueueHistoricalProjection} from '../tests/helpers/reviewed-seo-queue-20261226.mjs';
+const projectSeoQueue=createSeoQueueHistoricalProjection(["blog/how-to-politely-say-no-when-people-ask-for-money/index.html"]);
 import {inverse} from '../tests/helpers/reviewed-decline-top10.mjs';
 import {normalizeReviewedShortRefusalReaderSource} from '../tests/helpers/reviewed-short-refusal-reader.mjs';
 import {normalizeReviewedPoliteNoAcquisitionSource,normalizeReviewedConfrontEditorialSource} from '../tests/helpers/reviewed-language-copy.mjs';
@@ -10,7 +12,7 @@ import {parseStaticPage} from '../tests/helpers/static-dom.mjs';
 import {contentRegistry} from '../content/content-registry.mjs';
 import {renderBestNextStep} from './best-next-step-component.mjs';
 const base='2b00149fbccc6698d99cba7993043fbce0557e96',file='blog/how-to-politely-say-no-when-people-ask-for-money/index.html';
-const read=f=>inverse(readFileSync(new URL('../'+f,import.meta.url),'utf8'),f);
+const read=f=>inverse(projectSeoQueue(readFileSync(new URL('../'+f,import.meta.url),'utf8'),f),f);
 const old=f=>execFileSync('git',['show',base+':'+f],{encoding:'utf8'});
 const previous=old(file),current=normalizeReviewedPoliteNoAcquisitionSource(normalizeReviewedShortRefusalReaderSource(read(file),file),file),before=parseStaticPage(previous),after=parseStaticPage(current);
 const attrs=n=>Object.fromEntries([...n.attributes]);

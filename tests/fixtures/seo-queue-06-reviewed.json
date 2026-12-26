@@ -1,0 +1,33 @@
+{
+  "rank": 6,
+  "base": "9f3001f593456935384e05c8e1f0402a2661f588",
+  "files": {
+    "blog/how-to-politely-say-no-when-people-ask-for-money/index.html": {
+      "before": "5fe51aa2568810b11fbce07e3206b1d2d548c6dfa9e20466f14589ebf136df03",
+      "after": "0c0bb0ea70cca00f98824796e96e5da762359fe2bd3393ffce7bc13d1a046a89",
+      "fragments": [
+        [
+          "    <meta\n      name=\"description\"\n      content=\"Turn down a request for money without explaining your budget. Copy a short, polite reply for a friend or family member, even if they ask again.\"\n    />\n    <meta property=\"og:title\" content=\"How to Say No When Someone Asks for Money | Polite Texts\" />\n    <meta\n      property=\"og:description\"\n      content=\"Turn down a request for money without explaining your budget. Copy a short, polite reply for a friend or family member, even if they ask again.\"\n    />\n    <meta property=\"og:type\" content=\"article\" />\n",
+          "    <meta\n      name=\"description\"\n      content=\"Copy a polite text for a friend or family member asking for money. Choose from 8 replies, 6 answers to pushback and a separate message about an earlier loan.\"\n    />\n    <meta property=\"og:title\" content=\"How to Say No When Someone Asks for Money | Polite Texts\" />\n    <meta\n      property=\"og:description\"\n      content=\"Copy a polite text for a friend or family member asking for money. Choose from 8 replies, 6 answers to pushback and a separate message about an earlier loan.\"\n    />\n    <meta property=\"og:type\" content=\"article\" />\n"
+        ],
+        [
+          "    <meta\n      name=\"twitter:description\"\n      content=\"Turn down a request for money without explaining your budget. Copy a short, polite reply for a friend or family member, even if they ask again.\"\n    />\n    <meta name=\"twitter:image\" content=\"https://you-owe-me.com/images/blog/how-to-politely-say-no-when-people-ask-for-money/politely-say-no-money-request-hero.webp\" />\n",
+          "    <meta\n      name=\"twitter:description\"\n      content=\"Copy a polite text for a friend or family member asking for money. Choose from 8 replies, 6 answers to pushback and a separate message about an earlier loan.\"\n    />\n    <meta name=\"twitter:image\" content=\"https://you-owe-me.com/images/blog/how-to-politely-say-no-when-people-ask-for-money/politely-say-no-money-request-hero.webp\" />\n"
+        ],
+        [
+          "          \"@type\": \"BlogPosting\",\n          \"headline\": \"How to Say No When Someone Asks for Money | Polite Texts\",\n          \"description\": \"Turn down a request for money without explaining your budget. Copy a short, polite reply for a friend or family member, even if they ask again.\",\n          \"articleSection\": \"Money boundaries\",\n          \"keywords\": [\n",
+          "          \"@type\": \"BlogPosting\",\n          \"headline\": \"How to Say No When Someone Asks for Money | Polite Texts\",\n          \"description\": \"Copy a polite text for a friend or family member asking for money. Choose from 8 replies, 6 answers to pushback and a separate message about an earlier loan.\",\n          \"articleSection\": \"Money boundaries\",\n          \"keywords\": [\n"
+        ]
+      ],
+      "expected_title": "How to Say No When Someone Asks for Money | Polite Texts",
+      "expected_description": "Turn down a request for money without explaining your budget. Copy a short, polite reply for a friend or family member, even if they ask again.",
+      "jsonld_checks": [
+        {
+          "type": "BlogPosting",
+          "property": "description",
+          "value": "Turn down a request for money without explaining your budget. Copy a short, polite reply for a friend or family member, even if they ask again."
+        }
+      ]
+    }
+  }
+}

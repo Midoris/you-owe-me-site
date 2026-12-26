@@ -1,3 +1,5 @@
+import {createSeoQueueHistoricalProjection} from '../tests/helpers/reviewed-seo-queue-20261226.mjs';
+const projectSeoQueue=createSeoQueueHistoricalProjection(["blog/how-to-politely-say-no-when-people-ask-for-money/index.html"]);
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import test from 'node:test';
@@ -110,7 +112,7 @@ const sha=v=>createHash('sha256').update(v).digest('hex');
 test('decline top10 exact review is path/hash/Buffer bound and rejects mutations and duplicates',async()=>{
  assert.equal(top10.base,'71a0e647b0ff71b39dab8b91c5146c8e32e89b8d');
  for(const review of top10.routeReviews){
-  const current=await readFile(new URL('../'+review.file,import.meta.url),'utf8'),before=top10.inverse(current,review.file);
+  const current=projectSeoQueue(await readFile(new URL('../'+review.file,import.meta.url),'utf8'),review.file),before=top10.inverse(current,review.file);
   assert.equal(sha(current),review.after);assert.equal(sha(before),review.before);assert.notEqual(current,before);assert.equal(top10.inverse(before,review.file),before);assert.equal(top10.inverse(current,'unknown/'+review.file),current);assert.deepEqual(top10.inverse(Buffer.from(current),review.file),Buffer.from(before));
   for(const[now]of review.pairs){assert.ok(now);assert.notEqual(now,current);assert.equal(current.split(now).length,2);for(const pos of [0,Math.floor(now.length/2),now.length]){const changed=current.replace(now,()=>now.slice(0,pos)+'UNREVIEWED'+now.slice(pos));assert.equal(top10.inverse(changed,review.file),changed);}const duplicate=current+now;assert.equal(top10.inverse(duplicate,review.file),duplicate);}
  }

@@ -1,3 +1,5 @@
+import {createSeoQueueHistoricalProjection} from '../tests/helpers/reviewed-seo-queue-20261226.mjs';
+const projectSeoQueue=createSeoQueueHistoricalProjection(["blog/how-to-politely-say-no-when-people-ask-for-money/index.html"]);
 import {inverse} from '../tests/helpers/reviewed-decline-top10.mjs';
 import {normalizeReviewedShortRefusalReaderSource,shortRefusalReaderReview,shortRefusalReaderFragments,assertShortRefusalReaderPins,assertShortRefusalReaderSemantics} from '../tests/helpers/reviewed-short-refusal-reader.mjs';
 import test from 'node:test';
@@ -10,7 +12,7 @@ import {parseStaticPage} from '../tests/helpers/static-dom.mjs';
 import {execFileSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
 import {normalizeReviewedReminderHeroSource,normalizeReviewedPoliteNoAcquisitionSource,normalizeReviewedRoommateWorkflowSource,normalizeReviewedPoliteNoFinancialHelpSource,normalizeReviewedPaybackEditorialSource,normalizeReviewedPoliteNoEditorialSource,normalizeReviewedSeoSource,normalizeReviewedAssetHash} from '../tests/helpers/reviewed-language-copy.mjs';
-const read=file=>inverse(readFileSync(new URL('../'+file,import.meta.url),'utf8'),file);
+const read=file=>inverse(projectSeoQueue(readFileSync(new URL('../'+file,import.meta.url),'utf8'),file),file);
 const base='2b00149fbccc6698d99cba7993043fbce0557e96';
 const old=file=>execFileSync('git',['show',base+':'+file],{encoding:'utf8'});
 const admissions=JSON.parse(read('tests/fixtures/polite-no-editorial-reviewed-admissions.json'));
@@ -81,7 +83,7 @@ test('mutations within polite refusal fragments and duplicate fragments remain o
 
 // Historical 073 guards consume only the exact accepted top10 inverse; raw current guards run separately.
 const readerFile=shortRefusalReaderReview.file;
-const actualReader=()=>inverse(readFileSync(new URL('../'+readerFile,import.meta.url),'utf8'),readerFile);
+const actualReader=()=>inverse(projectSeoQueue(readFileSync(new URL('../'+readerFile,import.meta.url),'utf8'),readerFile),readerFile);
 const originalReader=()=>execFileSync('git',['show','9f9ffa29:'+readerFile],{encoding:'utf8'});
 const readerCSS=()=>inverse(readFileSync(new URL('../'+shortRefusalReaderReview.cssFile,import.meta.url),'utf8'),shortRefusalReaderReview.cssFile);
 const readerAssets=()=>Object.fromEntries(Object.keys(shortRefusalReaderReview.assets).map(f=>[f,inverse(readFileSync(new URL('../'+f,import.meta.url)),f)]));
