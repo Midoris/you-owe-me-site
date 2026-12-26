@@ -1,0 +1,43 @@
+{
+  "rank": 71,
+  "base": "59227b8732c101e8137402d7c1cd17dbb9bf1e39",
+  "route": "/blog/how-to-follow-up-after-a-partial-repayment/",
+  "visible": false,
+  "substantive": false,
+  "date_review_required": false,
+  "files": {
+    "blog/how-to-follow-up-after-a-partial-repayment/index.html": {
+      "before": "67de35c68ecf35d4d2d626fec2699acdb53b1a5c4017897f6ce84ddcbf55b0ab",
+      "after": "b00dc876f8c417a2ab1d4955c33561b10858d0b80de6a028baddda54d56dce2f",
+      "fragments": [
+        [
+          "    <meta\n      name=\"description\"\n      content=\"“Thanks for the $40. That leaves $35 for dinner and parking. When could you send the rest?” Adapt this text or check which expense a partial payment covered.\"\n    />\n    <meta property=\"og:title\" content=\"How to Follow Up After a Partial Repayment\" />\n    <meta\n      property=\"og:description\"\n      content=\"“Thanks for the $40. That leaves $35 for dinner and parking. When could you send the rest?” Adapt this text or check which expense a partial payment covered.\"\n    />\n    <meta property=\"og:site_name\" content=\"You Owe Me\" />\n",
+          "    <meta\n      name=\"description\"\n      content=\"Someone paid back part of what they owe? Learn how to thank them, name the remaining balance, and send a clear follow-up without sounding rude.\"\n    />\n    <meta property=\"og:title\" content=\"How to Follow Up After a Partial Repayment\" />\n    <meta\n      property=\"og:description\"\n      content=\"Copy polite partial repayment follow-up texts, calculate the remaining balance, and learn how to keep money owed clear after someone pays only part.\"\n    />\n    <meta property=\"og:site_name\" content=\"You Owe Me\" />\n"
+        ],
+        [
+          "    <meta\n      name=\"twitter:description\"\n      content=\"“Thanks for the $40. That leaves $35 for dinner and parking. When could you send the rest?” Adapt this text or check which expense a partial payment covered.\"\n    />\n    <meta name=\"twitter:image\" content=\"https://you-owe-me.com/images/blog/how-to-follow-up-after-a-partial-repayment/partial-repayment-hero.webp\" />\n",
+          "    <meta\n      name=\"twitter:description\"\n      content=\"Copy polite partial repayment follow-up texts, calculate the remaining balance, and learn how to keep money owed clear after someone pays only part.\"\n    />\n    <meta name=\"twitter:image\" content=\"https://you-owe-me.com/images/blog/how-to-follow-up-after-a-partial-repayment/partial-repayment-hero.webp\" />\n"
+        ],
+        [
+          "          \"@type\": \"Article\",\n          \"headline\": \"How to Follow Up After a Partial Repayment\",\n          \"description\": \"“Thanks for the $40. That leaves $35 for dinner and parking. When could you send the rest?” Adapt this text or check which expense a partial payment covered.\",\n          \"inLanguage\": \"en\",\n          \"image\": {\n",
+          "          \"@type\": \"Article\",\n          \"headline\": \"How to Follow Up After a Partial Repayment\",\n          \"description\": \"Someone paid back part of what they owe? Learn how to thank them, name the remaining balance, and send a clear follow-up without sounding rude.\",\n          \"inLanguage\": \"en\",\n          \"image\": {\n"
+        ]
+      ],
+      "expected_title": "How to Follow Up After a Partial Repayment",
+      "expected_meta": {
+        "og:title": "How to Follow Up After a Partial Repayment",
+        "twitter:title": "How to Follow Up After a Partial Repayment",
+        "description": "“Thanks for the $40. That leaves $35 for dinner and parking. When could you send the rest?” Adapt this text or check which expense a partial payment covered.",
+        "og:description": "“Thanks for the $40. That leaves $35 for dinner and parking. When could you send the rest?” Adapt this text or check which expense a partial payment covered.",
+        "twitter:description": "“Thanks for the $40. That leaves $35 for dinner and parking. When could you send the rest?” Adapt this text or check which expense a partial payment covered."
+      },
+      "jsonld_checks": [
+        {
+          "type": "Article",
+          "property": "description",
+          "value": "“Thanks for the $40. That leaves $35 for dinner and parking. When could you send the rest?” Adapt this text or check which expense a partial payment covered."
+        }
+      ]
+    }
+  }
+}
