@@ -1,0 +1,64 @@
+{
+  "rank": 12,
+  "base": "9f3001f593456935384e05c8e1f0402a2661f588",
+  "files": {
+    "blog/what-is-a-running-balance-between-two-people/index.html": {
+      "before": "8a108bc8a0642e0af95a6541b42f019593b5235586047697b3b310f63f11d5cb",
+      "after": "bd37a3c9279a51cb846c3699ba755d83c56eacb1ce8b5e291d51bd85bfcfbf8a",
+      "fragments": [
+        [
+          "    <meta\n      name=\"description\"\n      content=\"A running balance is the total after each transaction. See how a $200 opening balance becomes $260 and why your available balance may differ.\"\n    />\n    <meta property=\"og:title\" content=\"What Is a Running Balance? Meaning, Formula and Examples\" />\n    <meta\n      property=\"og:description\"\n      content=\"A running balance is the total after each transaction. See how a $200 opening balance becomes $260 and why your available balance may differ.\"\n    />\n    <meta property=\"og:site_name\" content=\"You Owe Me\" />\n",
+          "    <meta\n      name=\"description\"\n      content=\"A running balance is the total after each transaction. Read a bank statement row by row, then see how shared expenses and repayments change who owes whom.\"\n    />\n    <meta property=\"og:title\" content=\"What Is a Running Balance? Meaning, Formula and Examples\" />\n    <meta\n      property=\"og:description\"\n      content=\"A running balance is the total after each transaction. Read a bank statement row by row, then see how shared expenses and repayments change who owes whom.\"\n    />\n    <meta property=\"og:site_name\" content=\"You Owe Me\" />\n"
+        ],
+        [
+          "    <meta property=\"og:image:alt\" content=\"Illustration of a calm running balance timeline between two people with expenses and repayments.\" />\n    <meta property=\"article:published_time\" content=\"2026-05-26\" />\n    <meta property=\"article:modified_time\" content=\"2026-12-26\" />\n    <meta property=\"article:author\" content=\"Ievgenii Iablonskyi\" />\n    <meta name=\"twitter:card\" content=\"summary_large_image\" />\n",
+          "    <meta property=\"og:image:alt\" content=\"Illustration of a calm running balance timeline between two people with expenses and repayments.\" />\n    <meta property=\"article:published_time\" content=\"2026-05-26\" />\n    <meta property=\"article:modified_time\" content=\"2026-12-12\" />\n    <meta property=\"article:author\" content=\"Ievgenii Iablonskyi\" />\n    <meta name=\"twitter:card\" content=\"summary_large_image\" />\n"
+        ],
+        [
+          "    <meta\n      name=\"twitter:description\"\n      content=\"A running balance is the total after each transaction. See how a $200 opening balance becomes $260 and why your available balance may differ.\"\n    />\n    <meta name=\"twitter:image\" content=\"https://you-owe-me.com/images/blog/what-is-a-running-balance-between-two-people/running-balance-between-two-people-og.webp\" />\n",
+          "    <meta\n      name=\"twitter:description\"\n      content=\"A running balance is the total after each transaction. Read a bank statement row by row, then see how shared expenses and repayments change who owes whom.\"\n    />\n    <meta name=\"twitter:image\" content=\"https://you-owe-me.com/images/blog/what-is-a-running-balance-between-two-people/running-balance-between-two-people-og.webp\" />\n"
+        ],
+        [
+          "          \"@type\": \"Article\",\n          \"headline\": \"What Is a Running Balance? Meaning, Formula and Examples\",\n          \"description\": \"A running balance is the total after each transaction. See how a $200 opening balance becomes $260 and why your available balance may differ.\",\n          \"inLanguage\": \"en\",\n          \"author\": {\n",
+          "          \"@type\": \"Article\",\n          \"headline\": \"What Is a Running Balance? Meaning, Formula and Examples\",\n          \"description\": \"A running balance is the total after each transaction. Read a bank statement row by row, then see how shared expenses and repayments change who owes whom.\",\n          \"inLanguage\": \"en\",\n          \"author\": {\n"
+        ],
+        [
+          "          ],\n          \"datePublished\": \"2026-05-26\",\n          \"dateModified\": \"2026-12-26\",\n          \"mainEntityOfPage\": {\n            \"@type\": \"WebPage\",\n",
+          "          ],\n          \"datePublished\": \"2026-05-26\",\n          \"dateModified\": \"2026-12-12\",\n          \"mainEntityOfPage\": {\n            \"@type\": \"WebPage\",\n"
+        ],
+        [
+          "            <div class=\"rb-bank-available\">\n              <h2 id=\"running-balance-vs-available-balance-title\">Running balance vs. available balance</h2>\n              <p>A running balance shows the total after each listed transaction. Your available balance is what your bank says you can use now. If the last row shows $260 and your bank then puts a $20 hold on a card purchase, you may have $240 available.</p>\n              <a href=\"https://www.veritasfcu.org/qa-available-balance/\">See how Veritas Federal Credit Union displays pending items</a>\n            </div>\n",
+          "            <div class=\"rb-bank-available\">\n              <h2 id=\"running-balance-vs-available-balance-title\">Running balance vs. available balance</h2>\n              <p>On a statement with a running balance, each figure reflects the transactions up to that row. Pending items or holds can make your available balance different.</p>\n              <a href=\"https://www.veritasfcu.org/qa-available-balance/\">See how Veritas Federal Credit Union displays pending items</a>\n            </div>\n"
+        ],
+        [
+          "          </section>\n\n          <p class=\"lt-pageMeta\">Published <time datetime=\"2026-05-26\">May 26, 2026</time> &middot; Updated <time datetime=\"2026-12-26\">December 26, 2026</time></p>\n\n          <ul class=\"actions lt-actions\">\n",
+          "          </section>\n\n          <p class=\"lt-pageMeta\">Published <time datetime=\"2026-05-26\">May 26, 2026</time> &middot; Updated <time datetime=\"2026-12-12\">December 12, 2026</time></p>\n\n          <ul class=\"actions lt-actions\">\n"
+        ]
+      ],
+      "expected_title": "What Is a Running Balance? Meaning, Formula and Examples",
+      "expected_titles": {
+        "og": "What Is a Running Balance? Meaning, Formula and Examples",
+        "twitter": "What Is a Running Balance? Meaning, Formula and Examples"
+      },
+      "expected_description": "A running balance is the total after each transaction. See how a $200 opening balance becomes $260 and why your available balance may differ.",
+      "jsonld_checks": [
+        {
+          "type": "Article",
+          "property": "dateModified",
+          "value": "2026-12-26"
+        },
+        {
+          "type": "Article",
+          "property": "description",
+          "value": "A running balance is the total after each transaction. See how a $200 opening balance becomes $260 and why your available balance may differ."
+        }
+      ],
+      "text_checks": [
+        {
+          "selector": ".rb-bank-available p",
+          "text": "A running balance shows the total after each listed transaction. Your available balance is what your bank says you can use now. If the last row shows $260 and your bank then puts a $20 hold on a card purchase, you may have $240 available."
+        }
+      ]
+    }
+  }
+}

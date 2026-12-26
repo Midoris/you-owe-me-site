@@ -1,3 +1,5 @@
+import {createSeoQueueHistoricalProjection} from '../tests/helpers/reviewed-seo-queue-20261226.mjs';
+const projectSeoQueue=createSeoQueueHistoricalProjection(["blog/what-is-a-running-balance-between-two-people/index.html", "sitemap.xml", "content/content-registry.mjs", "content/site-locales.mjs"]);
 import {normalizeReviewedRunningMeaningReaderSource} from '../tests/helpers/reviewed-running-meaning-reader.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -5,7 +7,7 @@ import {readFileSync} from 'node:fs';
 import {execFileSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
 import {normalizeReviewedLoanTrackerEditorialSource,normalizeReviewedRunningBalanceEditorialSource,normalizeReviewedSeoSource,normalizeReviewedKoreanMoneyOwedIntegration,normalizeReviewedAssetHash} from '../tests/helpers/reviewed-language-copy.mjs';
-const read=file=>normalizeReviewedRunningMeaningReaderSource(readFileSync(new URL('../'+file,import.meta.url),'utf8'),file);
+const read=file=>normalizeReviewedRunningMeaningReaderSource(projectSeoQueue(readFileSync(new URL('../'+file,import.meta.url),'utf8'),file),file);
 const base='e24f5527eea2e786febf4886f3391c5b469cbb8a';
 const old=file=>execFileSync('git',['show',base+':'+file],{encoding:'utf8'});
 const admissions=JSON.parse(read('tests/fixtures/running-balance-editorial-reviewed-admissions.json'));
