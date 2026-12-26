@@ -1,0 +1,37 @@
+{
+  "rank": 37,
+  "base": "59227b8732c101e8137402d7c1cd17dbb9bf1e39",
+  "route": "/tools/",
+  "visible": false,
+  "substantive": false,
+  "date_review_required": false,
+  "files": {
+    "tools/index.html": {
+      "before": "20d2842885b4e79812105588a0daf7af458b3344ff0513568b54342888a97a41",
+      "after": "8bd4dcd369b05ee73abd22f1653fa967eca6139e87b37c7093ab9ebd5e864096",
+      "fragments": [
+        [
+          "<html lang=\"en\" class=\"tools-hub-editorial-document\">\n  <head>\n    <title>Free Calculators and Templates for Shared Expenses and IOUs</title>\n    <meta charset=\"utf-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n",
+          "<html lang=\"en\" class=\"tools-hub-editorial-document\">\n  <head>\n    <title>Money Tools and Templates | You Owe Me</title>\n    <meta charset=\"utf-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n"
+        ],
+        [
+          "    <meta\n      name=\"description\"\n      content=\"Split a bill, check who still owes money or plan repayments. Choose a free calculator, find a spreadsheet template or write a payment reminder.\"\n    />\n    <meta property=\"og:title\" content=\"Free Calculators and Templates for Shared Expenses and IOUs\" />\n    <meta\n      property=\"og:description\"\n      content=\"Split a bill, check who still owes money or plan repayments. Choose a free calculator, find a spreadsheet template or write a payment reminder.\"\n    />\n    <meta property=\"og:type\" content=\"website\" />\n",
+          "    <meta\n      name=\"description\"\n      content=\"Free tools and templates for splitting expenses, figuring out who owes whom, writing repayment reminders, and keeping shared money clear.\"\n    />\n    <meta property=\"og:title\" content=\"Money Tools and Templates | You Owe Me\" />\n    <meta\n      property=\"og:description\"\n      content=\"Free tools and templates for splitting expenses, figuring out who owes whom, writing repayment reminders, and keeping shared money clear.\"\n    />\n    <meta property=\"og:type\" content=\"website\" />\n"
+        ],
+        [
+          "    <meta property=\"og:image\" content=\"https://you-owe-me.com/images/shared/brand/icon_3_0.png\" />\n    <meta name=\"twitter:card\" content=\"summary_large_image\" />\n    <meta name=\"twitter:title\" content=\"Free Calculators and Templates for Shared Expenses and IOUs\" />\n    <meta\n      name=\"twitter:description\"\n      content=\"Split a bill, check who still owes money or plan repayments. Choose a free calculator, find a spreadsheet template or write a payment reminder.\"\n    />\n    <meta name=\"twitter:image\" content=\"https://you-owe-me.com/images/shared/brand/icon_3_0.png\" />\n",
+          "    <meta property=\"og:image\" content=\"https://you-owe-me.com/images/shared/brand/icon_3_0.png\" />\n    <meta name=\"twitter:card\" content=\"summary_large_image\" />\n    <meta name=\"twitter:title\" content=\"Money Tools and Templates | You Owe Me\" />\n    <meta\n      name=\"twitter:description\"\n      content=\"Free tools and templates for splitting expenses, figuring out who owes whom, writing repayment reminders, and keeping shared money clear.\"\n    />\n    <meta name=\"twitter:image\" content=\"https://you-owe-me.com/images/shared/brand/icon_3_0.png\" />\n"
+        ]
+      ],
+      "expected_title": "Free Calculators and Templates for Shared Expenses and IOUs",
+      "expected_meta": {
+        "og:title": "Free Calculators and Templates for Shared Expenses and IOUs",
+        "twitter:title": "Free Calculators and Templates for Shared Expenses and IOUs",
+        "description": "Split a bill, check who still owes money or plan repayments. Choose a free calculator, find a spreadsheet template or write a payment reminder.",
+        "og:description": "Split a bill, check who still owes money or plan repayments. Choose a free calculator, find a spreadsheet template or write a payment reminder.",
+        "twitter:description": "Split a bill, check who still owes money or plan repayments. Choose a free calculator, find a spreadsheet template or write a payment reminder."
+      },
+      "jsonld_checks": []
+    }
+  }
+}

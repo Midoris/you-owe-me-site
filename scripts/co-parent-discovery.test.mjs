@@ -1,3 +1,5 @@
+import { createContinuationHistoricalProjection } from "../tests/helpers/reviewed-seo-continuation-20261226.mjs";
+const projectContinuation = createContinuationHistoricalProjection(["tools/index.html"]);
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -13,7 +15,7 @@ test('only the two approved incoming links are admitted by immutable HTML guards
   assert.deepEqual(Object.keys(admissions).sort(), ['tools/family-reimbursement-tracker-template/index.html', 'tools/index.html']);
   for (const [file, edits] of Object.entries(admissions)) {
     const rawSource = read(file);
-    const source = normalizeReviewedToolsHubEditorialSource(rawSource, file);
+    const source = normalizeReviewedToolsHubEditorialSource(projectContinuation(rawSource, file), file);
     const previous = execFileSync('git', ['show', '1e627667384bb90c1b3b1c05863c7e0ce007470e:' + file], { encoding: 'utf8' });
     assert.equal(edits.length, 1);
     const [[current, old]] = edits;
