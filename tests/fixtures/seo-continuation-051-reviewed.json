@@ -1,0 +1,52 @@
+{
+  "rank": 51,
+  "base": "59227b8732c101e8137402d7c1cd17dbb9bf1e39",
+  "route": "/tools/repayment-receipt-generator/",
+  "visible": false,
+  "substantive": false,
+  "date_review_required": false,
+  "files": {
+    "tools/repayment-receipt-generator/index.html": {
+      "before": "96af32a1cef5ee71a8fa73bde85c3e55e6a4c389b1ed87e3d4c16c8977eb4b5d",
+      "after": "168fbf6f24c28df45c323bcf54a4401140d29e56165041de3835f73da6982946",
+      "fragments": [
+        [
+          "<html lang=\"en\" class=\"receipt-editorial-document\">\n  <head>\n    <title>Repayment Receipt Generator for Loans and Shared Bills</title>\n    <meta charset=\"utf-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n",
+          "<html lang=\"en\" class=\"receipt-editorial-document\">\n  <head>\n    <title>Repayment Receipt Generator | Confirm Money Paid Back</title>\n    <meta charset=\"utf-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n"
+        ],
+        [
+          "    <meta\n      name=\"description\"\n      content=\"Enter the amount you received to create a receipt for a loan payment or shared bill. Add the previous balance to show what’s left, then copy the receipt.\"\n    />\n    <meta property=\"og:title\" content=\"Repayment Receipt Generator for Loans and Shared Bills\" />\n    <meta\n      property=\"og:description\"\n      content=\"Enter the amount you received to create a receipt for a loan payment or shared bill. Add the previous balance to show what’s left, then copy the receipt.\"\n    />\n    <meta property=\"og:type\" content=\"website\" />\n",
+          "    <meta\n      name=\"description\"\n      content=\"Create a simple repayment receipt or confirmation message for money paid back between friends, family, roommates, partners, or clients. See what was paid, what it covered, and what remains.\"\n    />\n    <meta property=\"og:title\" content=\"Repayment Receipt Generator\" />\n    <meta\n      property=\"og:description\"\n      content=\"Create a simple repayment confirmation for money between people &mdash; what was paid, what it covered, and whether anything is still open.\"\n    />\n    <meta property=\"og:type\" content=\"website\" />\n"
+        ],
+        [
+          "    <meta property=\"og:image:alt\" content=\"Illustration of a repayment confirmation card showing money received, what it covered, and the remaining balance.\" />\n    <meta name=\"twitter:card\" content=\"summary_large_image\" />\n    <meta name=\"twitter:title\" content=\"Repayment Receipt Generator for Loans and Shared Bills\" />\n    <meta\n      name=\"twitter:description\"\n      content=\"Enter the amount you received to create a receipt for a loan payment or shared bill. Add the previous balance to show what’s left, then copy the receipt.\"\n    />\n    <meta name=\"twitter:image\" content=\"https://you-owe-me.com/images/tools/repayment-receipt-generator/repayment-receipt-generator-hero.webp\" />\n",
+          "    <meta property=\"og:image:alt\" content=\"Illustration of a repayment confirmation card showing money received, what it covered, and the remaining balance.\" />\n    <meta name=\"twitter:card\" content=\"summary_large_image\" />\n    <meta name=\"twitter:title\" content=\"Repayment Receipt Generator\" />\n    <meta\n      name=\"twitter:description\"\n      content=\"Create a simple repayment receipt or confirmation message for money paid back between friends, family, roommates, partners, or clients.\"\n    />\n    <meta name=\"twitter:image\" content=\"https://you-owe-me.com/images/tools/repayment-receipt-generator/repayment-receipt-generator-hero.webp\" />\n"
+        ],
+        [
+          "        {\n          \"@type\": \"WebPage\",\n          \"name\": \"Repayment Receipt Generator for Loans and Shared Bills\",\n          \"description\": \"Enter the amount you received to create a receipt for a loan payment or shared bill. Add the previous balance to show what’s left, then copy the receipt.\",\n          \"url\": \"https://you-owe-me.com/tools/repayment-receipt-generator/\",\n          \"dateModified\": \"2026-12-03\",\n",
+          "        {\n          \"@type\": \"WebPage\",\n          \"name\": \"Repayment Receipt Generator\",\n          \"description\": \"Create a simple repayment receipt or confirmation message for money paid back between friends, family, roommates, partners, or clients.\",\n          \"url\": \"https://you-owe-me.com/tools/repayment-receipt-generator/\",\n          \"dateModified\": \"2026-12-03\",\n"
+        ]
+      ],
+      "expected_title": "Repayment Receipt Generator for Loans and Shared Bills",
+      "expected_meta": {
+        "og:title": "Repayment Receipt Generator for Loans and Shared Bills",
+        "twitter:title": "Repayment Receipt Generator for Loans and Shared Bills",
+        "description": "Enter the amount you received to create a receipt for a loan payment or shared bill. Add the previous balance to show what’s left, then copy the receipt.",
+        "og:description": "Enter the amount you received to create a receipt for a loan payment or shared bill. Add the previous balance to show what’s left, then copy the receipt.",
+        "twitter:description": "Enter the amount you received to create a receipt for a loan payment or shared bill. Add the previous balance to show what’s left, then copy the receipt."
+      },
+      "jsonld_checks": [
+        {
+          "type": "WebPage",
+          "property": "name",
+          "value": "Repayment Receipt Generator for Loans and Shared Bills"
+        },
+        {
+          "type": "WebPage",
+          "property": "description",
+          "value": "Enter the amount you received to create a receipt for a loan payment or shared bill. Add the previous balance to show what’s left, then copy the receipt."
+        }
+      ]
+    }
+  }
+}
