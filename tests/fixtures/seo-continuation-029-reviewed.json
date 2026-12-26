@@ -1,0 +1,43 @@
+{
+  "rank": 29,
+  "base": "59227b8732c101e8137402d7c1cd17dbb9bf1e39",
+  "route": "/fr/outils/calculateur-partage-depenses/",
+  "visible": false,
+  "substantive": false,
+  "date_review_required": false,
+  "files": {
+    "fr/outils/calculateur-partage-depenses/index.html": {
+      "before": "493a57261d7f5a59a7b94ee2383d55a2a1ccc154c6673c591d738c4e2599d3b2",
+      "after": "6e1f8e427787bd84772c8a3cf56bf17fb4106f046c5515083cf7d95a665ef719",
+      "fragments": [
+        [
+          "    <meta\n      name=\"description\"\n      content=\"Partagez les frais entre amis. Indiquez qui a payé et qui a participé à chaque dépense pour voir la part de chacun et les montants à rembourser.\"\n    />\n    <meta property=\"og:title\" content=\"Calculateur gratuit de partage des dépenses : qui doit combien à qui\" />\n    <meta\n      property=\"og:description\"\n      content=\"Partagez les frais entre amis. Indiquez qui a payé et qui a participé à chaque dépense pour voir la part de chacun et les montants à rembourser.\"\n    />\n    <meta property=\"og:type\" content=\"website\" />\n",
+          "    <meta\n      name=\"description\"\n      content=\"Partagez un montant à parts égales ou réglez les comptes de plusieurs dépenses communes. Indiquez qui a payé et qui participe à chaque dépense pour connaître les parts et les sommes dues. Calculateur gratuit dans le navigateur.\"\n    />\n    <meta property=\"og:title\" content=\"Calculateur gratuit de partage des dépenses : qui doit combien à qui\" />\n    <meta\n      property=\"og:description\"\n      content=\"Partagez un montant à parts égales ou réglez les comptes de plusieurs dépenses communes. Indiquez qui a payé et qui participe à chaque dépense pour connaître les parts et les sommes dues. Calculateur gratuit dans le navigateur.\"\n    />\n    <meta property=\"og:type\" content=\"website\" />\n"
+        ],
+        [
+          "    <meta\n      name=\"twitter:description\"\n      content=\"Partagez les frais entre amis. Indiquez qui a payé et qui a participé à chaque dépense pour voir la part de chacun et les montants à rembourser.\"\n    />\n    <meta name=\"twitter:image\" content=\"https://you-owe-me.com/images/shared/brand/icon_3_0.png\" />\n",
+          "    <meta\n      name=\"twitter:description\"\n      content=\"Partagez un montant à parts égales ou réglez les comptes de plusieurs dépenses communes. Indiquez qui a payé et qui participe à chaque dépense pour connaître les parts et les sommes dues. Calculateur gratuit dans le navigateur.\"\n    />\n    <meta name=\"twitter:image\" content=\"https://you-owe-me.com/images/shared/brand/icon_3_0.png\" />\n"
+        ],
+        [
+          "      \"@type\": \"WebPage\",\n      \"name\": \"Calculateur gratuit de partage des dépenses : qui doit combien à qui\",\n      \"description\": \"Partagez les frais entre amis. Indiquez qui a payé et qui a participé à chaque dépense pour voir la part de chacun et les montants à rembourser.\",\n      \"url\": \"https://you-owe-me.com/fr/outils/calculateur-partage-depenses/\",\n      \"image\": {\n",
+          "      \"@type\": \"WebPage\",\n      \"name\": \"Calculateur gratuit de partage des dépenses : qui doit combien à qui\",\n      \"description\": \"Partagez un montant à parts égales ou réglez les comptes de plusieurs dépenses communes. Indiquez qui a payé et qui participe à chaque dépense pour connaître les parts et les sommes dues. Calculateur gratuit dans le navigateur.\",\n      \"url\": \"https://you-owe-me.com/fr/outils/calculateur-partage-depenses/\",\n      \"image\": {\n"
+        ]
+      ],
+      "expected_title": "Calculateur gratuit de partage des dépenses : qui doit combien à qui",
+      "expected_meta": {
+        "og:title": "Calculateur gratuit de partage des dépenses : qui doit combien à qui",
+        "twitter:title": "Calculateur gratuit de partage des dépenses : qui doit combien à qui",
+        "description": "Partagez les frais entre amis. Indiquez qui a payé et qui a participé à chaque dépense pour voir la part de chacun et les montants à rembourser.",
+        "og:description": "Partagez les frais entre amis. Indiquez qui a payé et qui a participé à chaque dépense pour voir la part de chacun et les montants à rembourser.",
+        "twitter:description": "Partagez les frais entre amis. Indiquez qui a payé et qui a participé à chaque dépense pour voir la part de chacun et les montants à rembourser."
+      },
+      "jsonld_checks": [
+        {
+          "type": "WebPage",
+          "property": "description",
+          "value": "Partagez les frais entre amis. Indiquez qui a payé et qui a participé à chaque dépense pour voir la part de chacun et les montants à rembourser."
+        }
+      ]
+    }
+  }
+}

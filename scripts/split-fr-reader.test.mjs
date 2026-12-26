@@ -1,3 +1,5 @@
+import {createContinuationHistoricalProjection} from '../tests/helpers/reviewed-seo-continuation-20261226.mjs';
+const projectContinuation=createContinuationHistoricalProjection(["fr/outils/calculateur-partage-depenses/index.html"]);
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
@@ -6,8 +8,8 @@ import vm from 'node:vm';
 import {webcrypto} from 'node:crypto';
 import {parseStaticPage} from '../tests/helpers/static-dom.mjs';
 import {normalizeReviewedSplitFrReaderSource,assertReviewedSplitFrReader,assertSplitFrActiveSemantics,splitFrReview,splitFrFragments} from '../tests/helpers/reviewed-split-fr-reader.mjs';
-const read=f=>readFileSync(new URL('../'+f,import.meta.url),'utf8');
-const bytes=f=>readFileSync(new URL('../'+f,import.meta.url));
+const read=f=>projectContinuation(readFileSync(new URL('../'+f,import.meta.url),'utf8'),f);
+const bytes=f=>projectContinuation(readFileSync(new URL('../'+f,import.meta.url)),f);
 const previous=f=>execFileSync('git',['show','9f9ffa29:'+f],{encoding:'utf8'});
 const file=splitFrReview.file,active=read(file),original=previous(file);
 const paths={fr:file};

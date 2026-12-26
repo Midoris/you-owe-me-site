@@ -1,3 +1,5 @@
+import {createContinuationHistoricalProjection} from '../tests/helpers/reviewed-seo-continuation-20261226.mjs';
+const projectContinuation=createContinuationHistoricalProjection(["fr/outils/calculateur-partage-depenses/index.html"]);
 import {normalizeReviewedSplitNamesSource} from "../tests/helpers/reviewed-language-copy.mjs";
 import test from "node:test";
 import assert from "node:assert/strict";
@@ -6,7 +8,7 @@ import {execFileSync} from "node:child_process";
 import vm from "node:vm";
 import {webcrypto} from "node:crypto";
 import {parseStaticPage} from "../tests/helpers/static-dom.mjs";
-const read = file => fs.readFileSync(new URL("../"+file,import.meta.url),"utf8");
+const read = file => projectContinuation(fs.readFileSync(new URL("../"+file,import.meta.url),"utf8"),file);
 const page=read("tools/split-expense-calculator/index.html");
 const calculator=read("scripts/split-expense-calculator.js"),spanishLocale=read("scripts/split-expense-locale.js"),transferScript=read("scripts/tool-transfer.js"),arabicInput=read("scripts/arabic-number-input.js"),frenchInput=read("scripts/french-number-input.js");
 const frenchCanonical="https://you-owe-me.com/fr/outils/calculateur-partage-depenses/";

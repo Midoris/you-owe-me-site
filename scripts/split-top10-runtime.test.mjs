@@ -1,3 +1,5 @@
+import {createContinuationHistoricalProjection} from '../tests/helpers/reviewed-seo-continuation-20261226.mjs';
+const projectContinuation=createContinuationHistoricalProjection(["fr/outils/calculateur-partage-depenses/index.html"]);
 import {createSeoQueueHistoricalProjection} from '../tests/helpers/reviewed-seo-queue-20261226.mjs';
 const projectSeoQueue=createSeoQueueHistoricalProjection(["tools/split-expense-calculator/index.html", "pt/ferramentas/calculadora-dividir-despesas/index.html", "content/content-registry.mjs", "content/site-locales.mjs"]);
 import {restoreReviewedTop10LocaleCache} from "../tests/helpers/reviewed-top10-locale-cache.mjs";
@@ -12,7 +14,7 @@ import {parseStaticPage} from '../tests/helpers/static-dom.mjs';
 import {restoreReviewedSplitTop10Source,splitTop10Review} from '../tests/helpers/reviewed-split-top10.mjs';
 
 const root=fileURLToPath(new URL('../',import.meta.url));
-const read=file=>projectSeoQueue(readHistorical(new URL('../'+file,import.meta.url),'utf8'),file);
+const read=file=>projectSeoQueue(projectContinuation(readHistorical(new URL('../'+file,import.meta.url),'utf8'),file),file);
 const priorCache=new Map();
 function prior(file){if(!priorCache.has(file))priorCache.set(file,execFileSync('git',['show',splitTop10Review.base+':'+file],{cwd:root,encoding:'utf8'}));return priorCache.get(file);}
 const paths={en:'tools/split-expense-calculator/index.html',es:'es/herramientas/calculadora-de-gastos-compartidos/index.html',de:'de/tools/ausgaben-aufteilen/index.html',ar:'ar/tools/split-expense-calculator/index.html',fr:'fr/outils/calculateur-partage-depenses/index.html',ja:'ja/tools/split-expense-calculator/index.html','pt-BR':'pt/ferramentas/calculadora-dividir-despesas/',it:'it/strumenti/calcolatore-spese-condivise/index.html',pl:'pl/narzedzia/kalkulator-podzialu-wydatkow/index.html'};

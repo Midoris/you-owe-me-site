@@ -1,3 +1,5 @@
+import {createContinuationHistoricalProjection} from '../tests/helpers/reviewed-seo-continuation-20261226.mjs';
+const projectContinuation=createContinuationHistoricalProjection(["fr/outils/calculateur-partage-depenses/index.html"]);
 import {createSeoQueueHistoricalProjection} from '../tests/helpers/reviewed-seo-queue-20261226.mjs';
 const projectSeoQueue=createSeoQueueHistoricalProjection(["pt/ferramentas/calculadora-dividir-despesas/index.html"]);
 import {normalizeReviewedSplitPlReaderSource} from '../tests/helpers/reviewed-split-pl-reader.mjs';
@@ -19,7 +21,7 @@ import {webcrypto} from 'node:crypto';
 import {parseStaticPage} from '../tests/helpers/static-dom.mjs';
 import {createIphoneHandoff} from './iphone-handoff.mjs';
 const base='f357375b3e175131a8cf9b145e9fa28476da4356';
-const read=file=>projectSeoQueue(readHistorical(new URL('../'+file,import.meta.url),'utf8'),file);
+const read=file=>projectSeoQueue(projectContinuation(readHistorical(new URL('../'+file,import.meta.url),'utf8'),file),file);
 const previous=file=>execFileSync('git',['show',base+':'+file],{encoding:'utf8'});
 const source=read('scripts/split-expense-calculator.js');
 const paths={en:'tools/split-expense-calculator/index.html',es:'es/herramientas/calculadora-de-gastos-compartidos/index.html',de:'de/tools/ausgaben-aufteilen/index.html',ar:'ar/tools/split-expense-calculator/index.html',fr:'fr/outils/calculateur-partage-depenses/index.html',ja:'ja/tools/split-expense-calculator/index.html','pt-BR':'pt/ferramentas/calculadora-dividir-despesas/index.html',it:'it/strumenti/calcolatore-spese-condivise/index.html',pl:'pl/narzedzia/kalkulator-podzialu-wydatkow/index.html'};
@@ -118,7 +120,7 @@ test('literal numbered-name collisions trigger a unique suffix for every display
 
 // 080 reader checks operate on the active Spanish page independently of the
 // exact inverse used solely by the historical markup assertion above.
-const splitEsBytes=file=>readHistorical(new URL('../'+file,import.meta.url));
+const splitEsBytes=file=>projectContinuation(readHistorical(new URL('../'+file,import.meta.url)),file);
 const splitEsBaseline=execFileSync('git',['show','9f9ffa29:'+splitEsReview.file],{encoding:'utf8'});
 test('080 active Spanish reader preserves all source content, controllers, table associations and reversible fragments',()=>{
  const current=read(splitEsReview.file);assertReviewedSplitEsReader(current,splitEsBaseline,splitEsBytes);
@@ -203,7 +205,7 @@ test('080 local copy presentation owns only completed current replies including 
 
 // 085 reader checks operate on the active German page independently of the
 // exact inverse used solely by the historical markup assertion above.
-const splitDeBytes=file=>readHistorical(new URL('../'+file,import.meta.url));
+const splitDeBytes=file=>projectContinuation(readHistorical(new URL('../'+file,import.meta.url)),file);
 const splitDeBaseline=execFileSync('git',['show','9f9ffa29:'+splitDeReview.file],{encoding:'utf8'});
 test('085 active German reader preserves all source content, controllers, table associations and reversible fragments',()=>{
  const current=read(splitDeReview.file);assertReviewedSplitDeReader(current,splitDeBaseline,splitDeBytes);
@@ -290,7 +292,7 @@ test('085 local copy presentation owns only completed current replies including 
 
 // 092 inverse is confined to the historical markup assertion. These checks
 // inspect the actual Arabic document and execute its unchanged controller.
-const splitArBytes=file=>readHistorical(new URL('../'+file,import.meta.url));
+const splitArBytes=file=>projectContinuation(readHistorical(new URL('../'+file,import.meta.url)),file);
 const splitArBaseline=execFileSync('git',['show','9f9ffa29:'+splitArReview.file],{encoding:'utf8'});
 test('092 Arabic reader preserves original content, isolated numbers, assets and reversible fragments',()=>{
  const current=read(splitArReview.file);
