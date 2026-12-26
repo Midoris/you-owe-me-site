@@ -1,0 +1,43 @@
+{
+  "rank": 21,
+  "base": "59227b8732c101e8137402d7c1cd17dbb9bf1e39",
+  "route": "/es/herramientas/calculadora-de-gastos-compartidos/",
+  "visible": false,
+  "substantive": false,
+  "date_review_required": false,
+  "files": {
+    "es/herramientas/calculadora-de-gastos-compartidos/index.html": {
+      "before": "e0eef59f2d5c45ea22633c26886cb551e86176e6d262d77b7890c91d86897561",
+      "after": "de71de3ac12ae79d09f7ba186e6a0ef9f6a9a752604b42af20aac8f14d197127",
+      "fragments": [
+        [
+          "    <meta\n      name=\"description\"\n      content=\"Divide una cuenta entre amigos o añade varios gastos. Indica quién pagó y quién participó en cada uno para ver cuánto debe pagar cada persona y a quién.\"\n    />\n    <meta property=\"og:title\" content=\"Calculadora gratuita de gastos compartidos: quién debe a quién\" />\n    <meta\n      property=\"og:description\"\n      content=\"Divide una cuenta entre amigos o añade varios gastos. Indica quién pagó y quién participó en cada uno para ver cuánto debe pagar cada persona y a quién.\"\n    />\n    <meta property=\"og:type\" content=\"website\" />\n",
+          "    <meta\n      name=\"description\"\n      content=\"Reparte un importe por igual o calcula cómo saldar varios gastos compartidos. Añade quién pagó y quién participó en cada gasto para ver las partes y quién debe a quién. Calculadora web gratuita.\"\n    />\n    <meta property=\"og:title\" content=\"Calculadora gratuita de gastos compartidos: quién debe a quién\" />\n    <meta\n      property=\"og:description\"\n      content=\"Reparte un importe por igual o calcula cómo saldar varios gastos compartidos. Añade quién pagó y quién participó en cada gasto para ver las partes y quién debe a quién. Calculadora web gratuita.\"\n    />\n    <meta property=\"og:type\" content=\"website\" />\n"
+        ],
+        [
+          "    <meta\n      name=\"twitter:description\"\n      content=\"Divide una cuenta entre amigos o añade varios gastos. Indica quién pagó y quién participó en cada uno para ver cuánto debe pagar cada persona y a quién.\"\n    />\n    <meta name=\"twitter:image\" content=\"https://you-owe-me.com/images/shared/brand/icon_3_0.png\" />\n",
+          "    <meta\n      name=\"twitter:description\"\n      content=\"Reparte un importe por igual o calcula cómo saldar varios gastos compartidos. Añade quién pagó y quién participó en cada gasto para ver las partes y quién debe a quién. Calculadora web gratuita.\"\n    />\n    <meta name=\"twitter:image\" content=\"https://you-owe-me.com/images/shared/brand/icon_3_0.png\" />\n"
+        ],
+        [
+          "      \"@type\": \"WebPage\",\n      \"name\": \"Calculadora gratuita de gastos compartidos: quién debe a quién\",\n      \"description\": \"Divide una cuenta entre amigos o añade varios gastos. Indica quién pagó y quién participó en cada uno para ver cuánto debe pagar cada persona y a quién.\",\n      \"url\": \"https://you-owe-me.com/es/herramientas/calculadora-de-gastos-compartidos/\",\n      \"image\": {\n",
+          "      \"@type\": \"WebPage\",\n      \"name\": \"Calculadora gratuita de gastos compartidos: quién debe a quién\",\n      \"description\": \"Reparte un importe por igual o calcula cómo saldar varios gastos compartidos. Añade quién pagó y quién participó en cada gasto para ver las partes y quién debe a quién. Calculadora web gratuita.\",\n      \"url\": \"https://you-owe-me.com/es/herramientas/calculadora-de-gastos-compartidos/\",\n      \"image\": {\n"
+        ]
+      ],
+      "expected_title": "Calculadora gratuita de gastos compartidos: quién debe a quién",
+      "expected_meta": {
+        "og:title": "Calculadora gratuita de gastos compartidos: quién debe a quién",
+        "twitter:title": "Calculadora gratuita de gastos compartidos: quién debe a quién",
+        "description": "Divide una cuenta entre amigos o añade varios gastos. Indica quién pagó y quién participó en cada uno para ver cuánto debe pagar cada persona y a quién.",
+        "og:description": "Divide una cuenta entre amigos o añade varios gastos. Indica quién pagó y quién participó en cada uno para ver cuánto debe pagar cada persona y a quién.",
+        "twitter:description": "Divide una cuenta entre amigos o añade varios gastos. Indica quién pagó y quién participó en cada uno para ver cuánto debe pagar cada persona y a quién."
+      },
+      "jsonld_checks": [
+        {
+          "type": "WebPage",
+          "property": "description",
+          "value": "Divide una cuenta entre amigos o añade varios gastos. Indica quién pagó y quién participó en cada uno para ver cuánto debe pagar cada persona y a quién."
+        }
+      ]
+    }
+  }
+}

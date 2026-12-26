@@ -4,6 +4,8 @@ import {fileURLToPath} from 'node:url';
 import assert from 'node:assert/strict';
 import {normalizeReviewedSevenLocaleSource,sevenLocaleReview} from './reviewed-ja-es-localizations-20261226.mjs';
 import {restoreReviewedSeoQueueSource} from './reviewed-seo-queue-20261226.mjs';
+import {restoreReviewedContinuationSource} from './reviewed-seo-continuation-20261226.mjs';
+const continuationLegacyPaths=new Set(["es/herramientas/calculadora-de-gastos-compartidos/index.html", "es/blog/como-pedir-que-te-devuelvan-dinero/index.html"]);
 
 const root=path.resolve(fileURLToPath(new URL('../../',import.meta.url)));
 function sourcePath(file){
@@ -14,6 +16,7 @@ function sourcePath(file){
 }
 export function projectHistoricalRead(source,file,allowedPaths){
  const relative=sourcePath(file);
+ if(relative&&allowedPaths.has(relative)&&continuationLegacyPaths.has(relative))source=restoreReviewedContinuationSource(source,relative);
  // The already explicit configuration opt-in keeps its immutable pre-seven
  // frame after the separately signed PT date-only infrastructure commit.
  if(relative==='content/site-locales.mjs'&&allowedPaths.has(relative))source=restoreReviewedSeoQueueSource(source,relative);

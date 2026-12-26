@@ -1,3 +1,5 @@
+import {createContinuationHistoricalProjection} from '../tests/helpers/reviewed-seo-continuation-20261226.mjs';
+const projectContinuation=createContinuationHistoricalProjection(["es/herramientas/calculadora-de-gastos-compartidos/index.html", "es/blog/como-pedir-que-te-devuelvan-dinero/index.html"]);
 import {readSeoDateHistoricalConfiguration} from '../tests/helpers/reviewed-seo-queue-20261226.mjs';
 import {createSeoQueueHistoricalProjection} from '../tests/helpers/reviewed-seo-queue-20261226.mjs';
 const projectSeoQueue=createSeoQueueHistoricalProjection(["sitemap.xml", "content/content-registry.mjs", "content/site-locales.mjs", "tools/personal-loan-payment-tracker/index.html"]);
@@ -99,7 +101,7 @@ const oldRoutes={
  ja:['/ja/','/ja/solutions/app-to-track-money-owed/','/ja/blog/how-to-keep-track-of-who-owes-you-money/','/ja/solutions/personal-loan-repayment-tracker/','/ja/tools/split-expense-calculator/','/ja/blog/how-to-remind-someone-they-owe-you-money-politely/','/ja/blog/how-to-ask-to-borrow-money-from-a-friend-without-making-it-awkward/','/ja/tools/roommate-expense-tracker-template/'],
  es:['/es/','/es/soluciones/app-para-registrar-dinero-adeudado/','/es/blog/como-llevar-el-control-de-quien-te-debe-dinero/','/es/blog/como-pedir-dinero-prestado-a-un-amigo/','/es/blog/como-pedir-que-te-devuelvan-dinero/','/es/soluciones/seguimiento-de-prestamos-personales/','/es/herramientas/calculadora-de-gastos-compartidos/','/es/herramientas/plantilla-gastos-piso-compartido/'],
 };
-const read=file=>projectSeoQueue(fs.readFileSync(new URL('../'+file,import.meta.url),'utf8'),file);
+const read=file=>projectContinuation(projectSeoQueue(fs.readFileSync(new URL('../'+file,import.meta.url),'utf8'),file),file);
 const fileFor=route=>route==='/'?'index.html':route.slice(1)+'index.html';
 const normalize=text=>String(text).replace(/\s+/g,' ').trim();
 const graph=html=>[...html.matchAll(/<script\b[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)].flatMap(match=>{const value=JSON.parse(match[1]);return value['@graph']||[value];});
@@ -112,9 +114,9 @@ test('native gate pins exactly the 29 reviewed existing files and every opt-in p
  const hash=value=>createHash('sha256').update(value).digest('hex');
  assert.equal(expectedPriorFiles.length,29);assert.deepEqual(Object.keys(sevenLocaleReview).sort(),[...expectedPriorFiles].sort());
  for(const file of expectedPriorFiles){
-  const url=new URL('../'+file,import.meta.url),rawCurrent=fs.readFileSync(url,'utf8'),raw=projectSeoQueue(rawCurrent,file),review=sevenLocaleReview[file];
+  const url=new URL('../'+file,import.meta.url),rawCurrent=fs.readFileSync(url,'utf8'),raw=projectContinuation(projectSeoQueue(rawCurrent,file),file),review=sevenLocaleReview[file];
   assert.equal(hash(raw),review.after,file+' native current byte gate');
-  const opted=createHistoricalReader([file]),none=createHistoricalReader([]),prior=['sitemap.xml','content/site-locales.mjs','tools/personal-loan-payment-tracker/index.html'].includes(file)?projectHistoricalRead(raw,url,new Set([file])):opted(url,'utf8');
+  const opted=createHistoricalReader([file]),none=createHistoricalReader([]),prior=['sitemap.xml','content/site-locales.mjs','tools/personal-loan-payment-tracker/index.html',"es/herramientas/calculadora-de-gastos-compartidos/index.html","es/blog/como-pedir-que-te-devuelvan-dinero/index.html"].includes(file)?projectHistoricalRead(raw,url,new Set([file])):opted(url,'utf8');
   assert.equal(hash(prior),review.before);assert.equal(none(url,'utf8'),rawCurrent,'fixed empty opt-in cannot expand with new admissions');
   assert.equal(opted(new URL('../robots.txt',import.meta.url),'utf8'),fs.readFileSync(new URL('../robots.txt',import.meta.url),'utf8'),'adjacent source stays native');
   if(file.endsWith('.html'))assert.equal(readCurrentSource(file),rawCurrent,'functional source is the native current file');
