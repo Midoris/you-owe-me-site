@@ -11,11 +11,12 @@ for(const[file,review]of Object.entries(seoQueueReviews)){
  test(file+': current raw SEO fields match the approved text and exact reviewed page',()=>{
   const current=read(file),dom=parseStaticPage(current);assert.equal(hash(current),review.after);
   assert.equal(dom.querySelector('title').textContent,review.expected_title);
-  for(const selector of ['meta[property="og:title"]','meta[name="twitter:title"]'])assert.equal(dom.querySelector(selector).getAttribute('content'),review.expected_title,selector);
+  for(const[selector,key]of [['meta[property="og:title"]','og'],['meta[name="twitter:title"]','twitter']])assert.equal(dom.querySelector(selector).getAttribute('content'),review.expected_titles?.[key]||review.expected_title,selector);
   for(const selector of ['meta[name="description"]','meta[property="og:description"]','meta[name="twitter:description"]'])assert.equal(dom.querySelector(selector).getAttribute('content'),review.expected_description,selector);
   const graph=JSON.parse(current.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1])['@graph'];
   const checks=review.jsonld_checks||[{type:'WebPage',property:'name',value:review.expected_title},{type:'WebPage',property:'description',value:review.expected_description}];
   for(const check of checks)assert.equal(graph.find(x=>x['@type']===check.type)[check.property],check.value);
+  for(const check of review.text_checks||[]){const href=check.selector.match(/^a\[href="(.*?)"\]$/)?.[1];const node=href?dom.querySelectorAll("a[href]").find(n=>n.getAttribute("href")===href):dom.querySelector(check.selector);assert.ok(node,check.selector);assert.equal(node.textContent,check.text,check.selector);}
  });
  test(file+': exact inverse restores only the approved metadata changes',()=>{
   const current=read(file),parent=execFileSync('git',['show','9f3001f593456935384e05c8e1f0402a2661f588:'+file],{cwd:root,encoding:'utf8'});assert.equal(hash(parent),review.before);assert.equal(restoreReviewedSeoQueueSource(current,file),parent);assert.equal(restoreReviewedSeoQueueSource(parent,file),parent);assert.equal(restoreReviewedSeoQueueSource(Buffer.from(current),file).toString(),parent);assert.equal(restoreReviewedSeoQueueSource(restoreReviewedSeoQueueSource(current,file),file),parent);

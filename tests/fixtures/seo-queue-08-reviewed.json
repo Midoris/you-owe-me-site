@@ -1,0 +1,32 @@
+{
+  "rank": 8,
+  "base": "9f3001f593456935384e05c8e1f0402a2661f588",
+  "files": {
+    "fr/blog/comment-demander-de-l-argent-a-un-ami/index.html": {
+      "before": "962cfb7ad3598a28371b81bbb2b0e04186ebac1ebd991ddf1d5f09f96dbd0264",
+      "after": "73171a6ff5525c324088939fc483ccbd4688cb25f7917de2b0b01a2899ad42ca",
+      "fragments": [
+        [
+          "<html lang=\"fr\">\n  <head>\n    <title>Demander de l’argent à un ami | 8 messages pour un prêt</title>\n    <meta charset=\"utf-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n",
+          "<html lang=\"fr\">\n  <head>\n    <title>Demander de l’argent à un ami : 8 messages à adapter | You Owe Me</title>\n    <meta charset=\"utf-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n"
+        ],
+        [
+          "    <!-- locale-alternates:end -->\n    <meta name=\"description\" content=\"Comment demander à un ami de te prêter de l’argent ? 8 messages à adapter, un accord clair et un modèle pour suivre les remboursements.\" />\n    <meta property=\"og:title\" content=\"Demander de l’argent à un ami | 8 messages pour un prêt\" />\n    <meta property=\"og:description\" content=\"Comment demander à un ami de te prêter de l’argent ? 8 messages à adapter, un accord clair et un modèle pour suivre les remboursements.\" />\n    <meta property=\"og:site_name\" content=\"You Owe Me\" />\n",
+          "    <!-- locale-alternates:end -->\n    <meta name=\"description\" content=\"Comment demander à un ami de te prêter de l’argent ? 8 messages à adapter, un accord clair et un modèle pour suivre les remboursements.\" />\n    <meta property=\"og:title\" content=\"Demander de l’argent à un ami : 8 messages à adapter | You Owe Me\" />\n    <meta property=\"og:description\" content=\"Comment demander à un ami de te prêter de l’argent ? 8 messages à adapter, un accord clair et un modèle pour suivre les remboursements.\" />\n    <meta property=\"og:site_name\" content=\"You Owe Me\" />\n"
+        ],
+        [
+          "    <meta property=\"article:author\" content=\"Ievgenii Iablonskyi\" />\n    <meta name=\"twitter:card\" content=\"summary\" />\n    <meta name=\"twitter:title\" content=\"Demander de l’argent à un ami | 8 messages pour un prêt\" />\n    <meta name=\"twitter:description\" content=\"Comment demander à un ami de te prêter de l’argent ? 8 messages à adapter, un accord clair et un modèle pour suivre les remboursements.\" />\n    <meta name=\"twitter:image\" content=\"https://you-owe-me.com/images/shared/brand/icon_3_0.png\" />\n",
+          "    <meta property=\"article:author\" content=\"Ievgenii Iablonskyi\" />\n    <meta name=\"twitter:card\" content=\"summary\" />\n    <meta name=\"twitter:title\" content=\"Demander de l’argent à un ami : 8 messages à adapter | You Owe Me\" />\n    <meta name=\"twitter:description\" content=\"Comment demander à un ami de te prêter de l’argent ? 8 messages à adapter, un accord clair et un modèle pour suivre les remboursements.\" />\n    <meta name=\"twitter:image\" content=\"https://you-owe-me.com/images/shared/brand/icon_3_0.png\" />\n"
+        ]
+      ],
+      "expected_title": "Demander de l’argent à un ami | 8 messages pour un prêt",
+      "expected_titles": {
+        "og": "Demander de l’argent à un ami | 8 messages pour un prêt",
+        "twitter": "Demander de l’argent à un ami | 8 messages pour un prêt"
+      },
+      "expected_description": "Comment demander à un ami de te prêter de l’argent ? 8 messages à adapter, un accord clair et un modèle pour suivre les remboursements.",
+      "jsonld_checks": [],
+      "text_checks": []
+    }
+  }
+}

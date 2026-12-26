@@ -1,3 +1,5 @@
+import {createSeoQueueHistoricalProjection} from '../tests/helpers/reviewed-seo-queue-20261226.mjs';
+const projectSeoQueue=createSeoQueueHistoricalProjection(["fr/blog/comment-demander-de-l-argent-a-un-ami/index.html", "content/content-registry.mjs", "content/site-locales.mjs"]);
 import {siteLocalesBeforeTop10Cache} from "../tests/helpers/reviewed-top10-locale-cache.mjs";
 import {normalizeReviewedFrTop10Source} from '../tests/helpers/reviewed-fr-top10.mjs';
 import { normalizeReviewedBorrowFrReaderSource } from '../tests/helpers/reviewed-borrow-fr-reader.mjs';
@@ -15,7 +17,7 @@ import {renderLocaleHtml} from './sync-site-locales.mjs';
 const base='5e6b8b86e4fea0be9e050dbfc0fafe0e02f4c51a',file='fr/blog/comment-demander-de-l-argent-a-un-ami/index.html',route='/fr/blog/comment-demander-de-l-argent-a-un-ami/',english='/blog/how-to-ask-to-borrow-money-from-a-friend-without-making-it-awkward/';
 const rawRead=f=>readHistorical(new URL('../'+f,import.meta.url),'utf8');
 // Historical assertions receive only the exact top10 then reviewed101 inverses. Runtime uses the real current page.
-const read=f=>normalizeReviewedBorrowFrReaderSource(normalizeReviewedFrTop10Source(rawRead(f),f),f);
+const read=f=>normalizeReviewedBorrowFrReaderSource(normalizeReviewedFrTop10Source(projectSeoQueue(rawRead(f),f),f),f);
 const old=f=>execFileSync('git',['show',base+':'+f],{encoding:'utf8'}),html=read(file),actualHtml=rawRead(file),source=rawRead('scripts/borrow-fr.js'),doc=parseStaticPage(html),parent=parseStaticPage(old(file)),attrs=n=>Object.fromEntries([...n.attributes]);
 const sms='Salut Hugo, est-ce que tu pourrais me prêter 120 € pour réparer mon vélo ? Je te propose de te rembourser 40 € le 15 de chacun des trois prochains mois. Si ce n’est pas possible pour toi, je comprends.';
 const actualSms='Salut Hugo, tu pourrais me prêter 120 € pour réparer mon vélo ? Je peux te rendre 40 € par mois, le 15, pendant trois mois. Je comprends si tu ne peux pas.';

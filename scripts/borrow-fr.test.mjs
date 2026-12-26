@@ -1,5 +1,5 @@
 import {createSeoQueueHistoricalProjection} from '../tests/helpers/reviewed-seo-queue-20261226.mjs';
-const projectSeoQueue=createSeoQueueHistoricalProjection(["blog/how-to-ask-to-borrow-money-from-a-friend-without-making-it-awkward/index.html"]);
+const projectSeoQueue=createSeoQueueHistoricalProjection(["blog/how-to-ask-to-borrow-money-from-a-friend-without-making-it-awkward/index.html", "fr/blog/comment-demander-de-l-argent-a-un-ami/index.html", "content/content-registry.mjs", "content/site-locales.mjs"]);
 import {normalizeReviewedFrTop10Source} from '../tests/helpers/reviewed-fr-top10.mjs';
 import {normalizeReviewedRepaymentFrReaderSource,repaymentFrReview} from '../tests/helpers/reviewed-repayment-fr-reader.mjs';
 import {normalizeReviewedBorrowArReaderSource,assertReviewedBorrowArReader,assertBorrowArReaderSemantics,borrowArReview,borrowArFragments} from '../tests/helpers/reviewed-borrow-ar-reader.mjs';

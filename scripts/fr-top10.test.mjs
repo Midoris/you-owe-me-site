@@ -1,3 +1,5 @@
+import {createSeoQueueHistoricalProjection} from '../tests/helpers/reviewed-seo-queue-20261226.mjs';
+const projectSeoQueue=createSeoQueueHistoricalProjection(["fr/blog/comment-demander-de-l-argent-a-un-ami/index.html"]);
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
@@ -6,7 +8,7 @@ import {parseStaticPage} from '../tests/helpers/static-dom.mjs';
 import {pageRuntime} from '../tests/helpers/additional-page-runtime.mjs';
 import {frTop10Review,normalizeReviewedFrTop10Source as inverse} from '../tests/helpers/reviewed-fr-top10.mjs';
 const file='fr/blog/comment-demander-de-l-argent-a-un-ami/index.html',cssFile='styles/reader-borrow-message-fr.css',jsFile='scripts/borrow-fr.js';
-const read=f=>readFileSync(new URL('../'+f,import.meta.url),'utf8'),source=read(file),controller=read(jsFile),css=read(cssFile);
+const read=f=>readFileSync(new URL('../'+f,import.meta.url),'utf8'),rawCurrent=read(file),source=projectSeoQueue(rawCurrent,file),controller=read(jsFile),css=read(cssFile);
 const prior=inverse(source,file),p=parseStaticPage(prior),hash=s=>createHash('sha256').update(s).digest('hex');
 const fixture=JSON.parse(read('tests/fixtures/french-borrow-copy.json'));
 const sms='Salut Hugo, tu pourrais me prêter 120 € pour réparer mon vélo ? Je peux te rendre 40 € par mois, le 15, pendant trois mois. Je comprends si tu ne peux pas.';
@@ -56,11 +58,11 @@ function assertCurrent(html){
  for(const record of records){const button=d.querySelector(select(record.template)),card=button.closest('.borrow-fr-card');assert.equal(card.querySelector('.template-card__message').textContent.trim(),record.payload);assert.equal(button.getAttribute('data-tone'),record.tone);assert.equal(button.getAttribute('data-category'),record.category);assert.equal(card.querySelector('[data-copy-status]').getAttribute('aria-live'),'polite');assert.ok(button.hasAttribute('hidden'));assert.deepEqual(attrs(button),attrs(p.querySelector(select(record.template))));assert.equal(card.querySelector('[data-copy-hint]').textContent,p.querySelector(select(record.template)).closest('.borrow-fr-card').querySelector('[data-copy-hint]').textContent)}
  return d;
 }
-function runtime(options={}){const e=pageRuntime(source,options);e.window.getSelection=()=>({removeAllRanges(){},addRange(){},toString:()=>e.selections.at(-1)?.textContent.trim()||''});e.run(controller);return e;}
+function runtime(options={}){const e=pageRuntime(rawCurrent,options);e.window.getSelection=()=>({removeAllRanges(){},addRange(){},toString:()=>e.selections.at(-1)?.textContent.trim()||''});e.run(controller);return e;}
 
 test('FR top10 exact route and two asset inverses are bounded, unique, Buffer safe, idempotent and fail closed',()=>{
  assert.equal(hash(prior),frTop10Review[file].before);
- for(const[f,r]of Object.entries(frTop10Review)){const raw=read(f),before=inverse(raw,f);assert.equal(hash(raw),r.after);assert.equal(hash(before),r.before);assert.equal(inverse(Buffer.from(raw),f).toString(),before);assert.equal(inverse(before,f),before);assert.equal(inverse(inverse(raw,f),f),before);assert.equal(inverse(raw,'unknown/'+f),raw);
+ for(const[f,r]of Object.entries(frTop10Review)){const raw=projectSeoQueue(read(f),f),before=inverse(raw,f);assert.equal(hash(raw),r.after);assert.equal(hash(before),r.before);assert.equal(inverse(Buffer.from(raw),f).toString(),before);assert.equal(inverse(before,f),before);assert.equal(inverse(inverse(raw,f),f),before);assert.equal(inverse(raw,'unknown/'+f),raw);
   let restored=raw;for(const[now,was]of r.pairs){assert(now&&now.length<6500);assert.notEqual(now,was);assert.equal(restored.split(now).length,2);restored=restored.replace(now,()=>was);for(const i of[0,Math.floor(now.length/2),now.length]){const changed=raw.replace(now,()=>now.slice(0,i)+'UNREVIEWED'+now.slice(i));assert.equal(inverse(changed,f),changed)}const duplicate=raw+now;assert.equal(inverse(duplicate,f),duplicate)}assert.equal(restored,before);
  }
 });
