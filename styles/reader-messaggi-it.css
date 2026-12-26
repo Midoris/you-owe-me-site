@@ -1,0 +1,202 @@
+/* Home/reader exception: white/mint, Manrope/DM Sans and forest actions.
+   Original Italian sections, eleven cards and controller remain authored.
+   The timeline is the existing fictional loan, not an app interface. */
+body.reader-page.article.reader-messaggi-it #main>article.post.featured{padding:0;width:100%;max-width:none}
+.reader-messaggi-it .repayment-it-breadcrumb{container:mi-crumb / inline-size;display:flex;flex-wrap:wrap;gap:7px 10px;margin:25px var(--side) 30px;font-size:13px;line-height:1.6;color:var(--sub)}
+.reader-messaggi-it .repayment-it-breadcrumb a{text-decoration:none}
+.reader-messaggi-it #main>article>.repayment-it-hero{width:100%;max-width:none;display:grid;grid-template-columns:minmax(0,1.13fr) minmax(0,.87fr);gap:45px 8%;align-items:center;padding:30px var(--side) 48px;margin:0;background:radial-gradient(ellipse at 77% 26%,#d4f3e4,transparent 48%),linear-gradient(#fff,#edf9f3);border-radius:0 0 44px 44px}
+.reader-messaggi-it .repayment-it-eyebrow{font-size:13px;color:var(--green);font-weight:750;letter-spacing:.04em;margin-bottom:22px}
+.reader-messaggi-it h1{font:770 clamp(42px,4.1vw,60px)/1.09 var(--display);letter-spacing:-.05em;max-width:18ch}
+.reader-messaggi-it h1 em{display:inline;color:var(--green);font-style:normal}
+.reader-messaggi-it .repayment-it-actions{display:flex;flex-wrap:wrap;align-items:center;gap:15px 23px;margin-top:29px}
+.reader-messaggi-it .repayment-it-primary{display:inline-flex;align-items:center;justify-content:center;min-height:48px;max-width:100%;padding:12px 23px;background:var(--hot);color:#fff;border-radius:99px;font:720 15px/1.5 DM,system-ui,sans-serif;text-align:center;text-wrap:balance;text-decoration:none}
+.reader-messaggi-it .repayment-it-primary:hover{background:#1b5945}
+.reader-messaggi-it .repayment-it-secondary{display:inline-block;min-height:44px;padding-block:10px;font-size:15px;line-height:1.5}
+.reader-messaggi-it .repayment-it-app-jump{font-size:15px;line-height:1.6;color:var(--sub);margin:23px 0 0;max-width:46ch}
+.reader-messaggi-it .repayment-it-visual{position:relative;padding:31px 30px 78px;background:#fff;border:1px solid var(--line);border-radius:29px;box-shadow:0 18px 42px #123e3210;margin:0 0 10px}
+body.reader-page.article.reader-messaggi-it .copy .repayment-it-visual h2{font:740 18px/1.45 var(--display);letter-spacing:-.025em;margin:0 0 22px;max-width:26ch}
+body.reader-page.article.reader-messaggi-it .copy .repayment-it-visual blockquote{font:550 25px/1.5 var(--display);letter-spacing:-.035em;color:var(--hot);background:none;padding:0;margin:0;border:0;white-space:normal;overflow-wrap:break-word}
+.reader-messaggi-it .repayment-it-visual .repayment-it-note{font-size:14px;line-height:1.6;color:var(--sub);margin:22px 0 0}
+.reader-messaggi-it .mi-reply{position:absolute;right:19px;bottom:-22px;width:91px;height:91px;object-fit:contain;transform:translateY(0);filter:drop-shadow(0 8px 10px #183d3315)}
+.reader-messaggi-it .mi-intro{grid-column:1/-1;border-top:1px solid var(--line);padding-top:35px;max-width:100%;font-size:19px;line-height:1.7}
+.reader-messaggi-it .mi-intro p{max-width:77ch}
+.reader-messaggi-it .mi-intro p+p{margin-top:22px;color:var(--sub)}
+.reader-messaggi-it #main>article>:is(.repayment-it-section,.repayment-it-contents,.repayment-it-byline){width:calc(100% - var(--side)*2);max-width:900px;margin:62px 0 0 var(--side)}
+.reader-messaggi-it #main>article>.repayment-it-section{container:mi-titles / inline-size;scroll-margin-block:32px}
+.reader-messaggi-it .copy h2{font-size:clamp(28px,2.7vw,38px);line-height:1.23;letter-spacing:-.04em;margin:0 0 24px;text-wrap:wrap;hyphens:manual;-webkit-hyphens:manual;overflow-wrap:anywhere;hyphenate-limit-chars:7 3 3}
+.reader-messaggi-it .copy h3{font-size:25px;line-height:1.3;letter-spacing:-.035em;margin:0 0 20px;text-wrap:wrap;hyphens:manual;-webkit-hyphens:manual;overflow-wrap:anywhere;hyphenate-limit-chars:7 3 3}
+.reader-messaggi-it .copy p+p{margin-top:21px}
+.reader-messaggi-it .copy .repayment-it-contents{padding-block:25px;border-block:1px solid var(--line)}
+.reader-messaggi-it .repayment-it-contents>strong{display:block;font:740 15px/1.5 var(--display);color:var(--green);margin-bottom:12px}
+.reader-messaggi-it .copy .repayment-it-contents ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px 25px;list-style:none;padding:0;margin:0;font-size:15px;line-height:1.5}
+.reader-messaggi-it .copy .repayment-it-contents li{margin:0}
+.reader-messaggi-it .repayment-it-contents a{display:block;min-height:44px;padding-block:10px;text-decoration:none}
+.reader-messaggi-it .repayment-it-situations{margin-block:30px;border-block:1px solid var(--line);padding:20px 0}
+.reader-messaggi-it .repayment-it-situations summary{font-size:17px;line-height:1.5;min-height:44px;padding-inline-end:8px}
+.reader-messaggi-it .mi-question{flex:1;min-width:0;overflow-wrap:anywhere}
+.reader-messaggi-it .copy .repayment-it-situations ul{list-style:none;padding:10px 0 0;margin:0;display:grid;grid-template-columns:1fr 1fr;gap:8px 25px}
+.reader-messaggi-it .copy .repayment-it-situations li{margin:0}
+.reader-messaggi-it .repayment-it-situations a{display:block;min-height:44px;padding-block:10px;font-size:15px;line-height:1.5}
+.reader-messaggi-it .repayment-it-message-grid{display:block}
+.reader-messaggi-it .copy .repayment-it-card.template-card{padding:32px;margin:35px 0;border:1px solid var(--line);border-radius:27px;background:#fff;container:mi-card / inline-size}
+.reader-messaggi-it .repayment-it-number{display:block;font:750 14px/1.5 DM,system-ui,sans-serif;color:var(--green);letter-spacing:.03em;margin-bottom:12px}
+.reader-messaggi-it .repayment-it-guidance{font-size:16px;line-height:1.65;color:var(--sub);margin:0 0 24px}
+body.reader-page.article.reader-messaggi-it .copy .template-card__message{font:540 21px/1.65 var(--display);letter-spacing:-.025em;padding:25px;background:#e7f7ee;color:var(--hot);border:0;border-radius:24px 24px 24px 5px;white-space:pre-wrap;overflow-wrap:break-word;margin:24px 0 0;user-select:text;-webkit-user-select:text}
+.reader-messaggi-it .repayment-it-copy-hint{font-size:14px;line-height:1.6;color:var(--sub);margin:18px 0}
+.reader-messaggi-it .mi-copy-action{display:grid;grid-template-columns:1fr;gap:12px 21px;align-items:start;margin-top:24px;font:500 14px/1.6 DM,system-ui,sans-serif;color:var(--green)}
+.reader-messaggi-it .mi-button-reserve{display:grid;justify-self:start;max-width:100%;font:720 15px/1.5 DM,system-ui,sans-serif}
+.reader-messaggi-it .mi-button-reserve:before{content:attr(data-reader-button-label)}
+.reader-messaggi-it .mi-button-reserve:after{content:"Copia in corso…"}
+.reader-messaggi-it .mi-button-reserve:before,.reader-messaggi-it .mi-button-reserve:after,.reader-messaggi-it .copy .mi-button-reserve button{grid-area:1/1;padding:12px 22px;min-height:48px;border:1px solid var(--hot);border-radius:99px;box-sizing:border-box;font:inherit;line-height:inherit;text-align:center;white-space:normal}
+.reader-messaggi-it .mi-button-reserve:before,.reader-messaggi-it .mi-button-reserve:after{visibility:hidden;pointer-events:none}
+.reader-messaggi-it .copy .mi-button-reserve button{align-self:stretch;justify-self:stretch;background:var(--hot);color:#fff;display:flex;align-items:center;justify-content:center}
+.reader-messaggi-it .copy .mi-button-reserve button:hover{background:#1b5945}
+.reader-messaggi-it .mi-feedback-reserve{display:grid;min-width:0;align-self:center;scroll-margin-block:18px}
+.reader-messaggi-it .mi-feedback-reserve:before{content:"Non è stato possibile copiare automaticamente. Il testo è selezionato: usa il comando di copia del dispositivo.";visibility:hidden;pointer-events:none;grid-area:1/1}
+.reader-messaggi-it .copy .mi-feedback-reserve>[data-copy-status]{grid-area:1/1;margin:0;font:inherit;color:inherit;line-height:inherit;white-space:normal;overflow-wrap:break-word;scroll-margin-block:18px}
+.reader-messaggi-it .mi-copy-action:has(button[hidden]){display:none}
+.reader-messaggi-it .repayment-it-check-grid,.reader-messaggi-it .repayment-it-feature-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 35px;margin-top:28px}
+.reader-messaggi-it .copy .repayment-it-check-grid>.repayment-it-card,.reader-messaggi-it .copy .repayment-it-feature-grid>.repayment-it-card{padding:25px 0;margin:0;border:0;border-top:1px solid var(--line);border-radius:0;background:none}
+.reader-messaggi-it .repayment-it-feature-grid p,.reader-messaggi-it .repayment-it-check-grid p{font-size:17px;line-height:1.65;color:var(--sub)}
+.reader-messaggi-it .mi-history{padding:26px;border-radius:25px;border:1px solid var(--line);background:#edf9f3;margin-block:29px}
+.reader-messaggi-it .copy .mi-history ol{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.reader-messaggi-it .copy .mi-history li{container:mi-step / inline-size;display:flex;flex-direction:column;gap:12px;padding-inline-start:17px;border-inline-start:2px solid #add7c0;font-size:26px;margin:0}
+.reader-messaggi-it .mi-history li span{font-size:14px;line-height:1.5;color:var(--sub)}
+.reader-messaggi-it .mi-history li b{font:740 1em/1.35 var(--display);font-size:min(1em,22cqi)!important;color:var(--hot);white-space:nowrap}
+.reader-messaggi-it .mi-history li small{font-size:14px;line-height:1.6;color:var(--sub)}
+.reader-messaggi-it .mi-current{container:mi-total / inline-size;display:flex;flex-wrap:wrap;gap:13px 25px;align-items:center;justify-content:space-between;padding-top:25px;margin-top:25px;border-top:1px solid var(--line);font-size:42px}
+.reader-messaggi-it .mi-current>span{font-size:17px;line-height:1.5;color:var(--sub)}
+.reader-messaggi-it .mi-result{position:relative;font:740 1em/1.3 var(--display);font-size:min(1em,28cqi)!important;letter-spacing:-.04em;color:var(--hot);white-space:nowrap}
+.reader-messaggi-it .mi-result:after{content:"";position:absolute;inset:auto 0 -5px;height:4px;border-radius:9px;background:#8fc7a8;transform-origin:left}
+.reader-messaggi-it .repayment-it-token{font:inherit;white-space:nowrap}
+.reader-messaggi-it .repayment-it-table-wrap{container:mi-table / inline-size;position:relative;border:1px solid var(--line);border-radius:24px;margin-top:28px;max-width:100%}
+body.reader-page.article.reader-messaggi-it .copy table{width:100%;min-width:0;margin:0;border-collapse:collapse;font-size:15px;line-height:1.55}
+.reader-messaggi-it .copy table caption{font:720 18px/1.5 var(--display);padding:23px;text-align:start;color:var(--ink)}
+.reader-messaggi-it .copy table :is(th,td){padding:18px 15px;text-align:start;overflow-wrap:normal}
+.reader-messaggi-it .repayment-it-table-hint{display:none}
+.reader-messaggi-it .copy .repayment-it-callout{padding:26px;margin-block:28px;background:#f2faf6;border:1px solid var(--line);border-radius:24px}
+.reader-messaggi-it .copy .repayment-it-callout blockquote{font-size:21px;line-height:1.65;margin:0;padding:0;background:none}
+.reader-messaggi-it .repayment-it-related{display:block;text-decoration:none;color:inherit}
+.reader-messaggi-it .repayment-it-related h3{color:var(--green)}
+.reader-messaggi-it .repayment-it-faq details{padding:24px 0;border-bottom:1px solid var(--line)}
+.reader-messaggi-it .repayment-it-faq summary{font:730 21px/1.45 var(--display);letter-spacing:-.025em;padding-inline-end:23px}
+.reader-messaggi-it .repayment-it-faq p{margin-top:20px}
+.reader-messaggi-it .repayment-it-handoff{background:#edf9f3;border:1px solid var(--line);border-radius:28px;padding:30px;margin-top:30px}
+.reader-messaggi-it .mi-handoff-group{display:flex;flex-direction:column;align-items:stretch;margin-top:25px}
+.reader-messaggi-it .mi-handoff-group>.repayment-it-store:not([hidden]){display:inline-flex;width:fit-content;align-self:flex-start;line-height:0;margin:0 0 20px}
+.reader-messaggi-it .repayment-it-store img{width:174px;height:auto}
+.reader-messaggi-it .mi-handoff-group>.iphone-handoff:not([hidden]){display:block;margin:0;border:0;padding:0;background:none;box-shadow:none}
+.reader-messaggi-it .iphone-handoff__visible-layout{display:grid;grid-template-columns:minmax(0,1fr) 200px;gap:25px;align-items:center;min-block-size:200px}
+.reader-messaggi-it .iphone-handoff__qr{width:200px;height:200px;max-width:100%;object-fit:contain}
+.reader-messaggi-it .iphone-handoff__visible-copy{min-width:0}
+.reader-messaggi-it .iphone-handoff__instruction{font-size:16px;line-height:1.6;margin:0}
+.reader-messaggi-it .iphone-handoff__fallback{display:inline-block;min-height:44px;font-size:15px;line-height:1.5;padding-block:10px}
+.reader-messaggi-it #main>article>.repayment-it-byline{font-size:14px;line-height:1.7;color:var(--sub);border-top:1px solid var(--line);padding-block:25px 70px}
+html:has(.reader-messaggi-it .reader-feedback-visible){scroll-behavior:auto}
+@container mi-crumb (max-width:14em){.reader-messaggi-it .repayment-it-breadcrumb>[aria-hidden]{display:none}.reader-messaggi-it .repayment-it-breadcrumb>*{flex-basis:100%}}
+@container mi-card (min-width:29em){.reader-messaggi-it .mi-copy-action{grid-template-columns:max-content minmax(0,1fr)}}
+@container mi-table (max-width:43em){
+ body.reader-page.article.reader-messaggi-it .copy table{display:block}
+ .reader-messaggi-it .copy table caption{display:block;width:100%}
+ .reader-messaggi-it table thead{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}
+ .reader-messaggi-it table thead tr{display:flex;width:max-content;max-width:none}
+ .reader-messaggi-it table thead th{flex:none;width:auto;max-width:none;white-space:nowrap}
+ .reader-messaggi-it table tbody{display:block}
+ .reader-messaggi-it .copy table tbody tr{display:block;padding:22px;border-top:1px solid var(--line)}
+ .reader-messaggi-it .copy table tbody td{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:16px;padding:10px 0;width:100%;border:0;background:none;font-weight:470;overflow-wrap:break-word}
+ .reader-messaggi-it table tbody td:before{content:attr(data-label) / "";font-size:.87em;font-weight:650;color:var(--sub);line-height:1.6}
+ .reader-messaggi-it table tbody td[role=rowheader]{font-weight:720;color:var(--hot)}
+}
+@container mi-table (max-width:18em){.reader-messaggi-it .copy table tbody td{display:block}.reader-messaggi-it table tbody td:before{display:block;margin-bottom:6px}}
+@container mi-titles (max-width:13em){.reader-messaggi-it .copy :is(h2,h3){hyphens:auto;-webkit-hyphens:auto}.reader-messaggi-it .repayment-it-faq summary{display:block;padding-inline-end:0}.reader-messaggi-it .repayment-it-faq summary:after{display:block;margin:14px 5px 2px auto}}
+@media(max-width:960px){.reader-messaggi-it #main>article>.repayment-it-hero{gap:33px 5%;padding-top:23px}.reader-messaggi-it h1{font-size:43px}.reader-messaggi-it .repayment-it-visual{padding:27px 25px 73px}.reader-messaggi-it .copy .repayment-it-contents ul{grid-template-columns:1fr 1fr}.reader-messaggi-it .mi-history li{font-size:24px}}
+@media(max-width:760px){
+ .reader-messaggi-it .repayment-it-breadcrumb{font-size:12px;margin-block:21px 27px}
+ .reader-messaggi-it #main>article>.repayment-it-hero{grid-template-columns:1fr;gap:31px;padding-top:15px;padding-bottom:36px;border-radius:0 0 32px 32px}
+ .reader-messaggi-it h1{font-size:clamp(34px,9.1vw,45px);line-height:1.1;max-width:21ch}
+ .reader-messaggi-it .repayment-it-eyebrow{font-size:12px;margin-bottom:17px}
+ .reader-messaggi-it .repayment-it-actions{gap:12px 20px;margin-top:23px}
+ .reader-messaggi-it .repayment-it-app-jump{font-size:14px;margin-top:18px}
+ .reader-messaggi-it .repayment-it-visual{padding:26px 24px 73px;margin:8px 0 10px}
+ body.reader-page.article.reader-messaggi-it .copy .repayment-it-visual blockquote{font-size:22px;line-height:1.55}
+ .reader-messaggi-it .mi-intro{font-size:18px;line-height:1.65;padding-top:29px}
+ .reader-messaggi-it #main>article>:is(.repayment-it-section,.repayment-it-contents,.repayment-it-byline){margin-top:49px}
+ .reader-messaggi-it .copy h2{font-size:29px;line-height:1.23}
+ .reader-messaggi-it .copy h3{font-size:24px}
+ .reader-messaggi-it .copy .repayment-it-card.template-card{padding:25px 22px;margin-block:30px;border-radius:24px}
+ body.reader-page.article.reader-messaggi-it .copy .template-card__message{font-size:19px;padding:22px 20px}
+ .reader-messaggi-it .copy .repayment-it-situations ul,.reader-messaggi-it .repayment-it-check-grid,.reader-messaggi-it .repayment-it-feature-grid{grid-template-columns:1fr}
+ .reader-messaggi-it .copy .repayment-it-contents ul{grid-template-columns:1fr;gap:0}
+ .reader-messaggi-it .copy .mi-history ol{grid-template-columns:1fr;gap:22px}
+ .reader-messaggi-it .mi-history{padding:24px 22px}
+ .reader-messaggi-it .mi-history li{font-size:29px}
+ .reader-messaggi-it .mi-current{font-size:40px}
+ .reader-messaggi-it .repayment-it-faq summary{font-size:20px}
+ .reader-messaggi-it .repayment-it-handoff{padding:26px 22px}
+}
+@media(prefers-reduced-motion:no-preference){.reader-messaggi-it.reader-ready .mi-reply{animation:mi-reply-in .5s ease-out both}.reader-messaggi-it.reader-ready .mi-reply.motion-paused{animation-play-state:paused}.reader-messaggi-it.reader-ready .mi-result:after{animation:mi-total-in .6s ease-out both}.reader-messaggi-it.reader-ready .mi-result.motion-paused:after{animation-play-state:paused}}
+@keyframes mi-reply-in{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+@keyframes mi-total-in{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.reader-messaggi-it .mi-friend,.reader-messaggi-it .mi-brand{display:inline;white-space:nowrap;font:inherit;letter-spacing:inherit}
+.reader-messaggi-it .repayment-it-app-jump{text-wrap:balance}
+/* Attach the decorative slash to the current crumb, with empty AX alt text. */
+.reader-messaggi-it .repayment-it-breadcrumb>[aria-hidden]{display:none}
+.reader-messaggi-it .repayment-it-breadcrumb>[aria-current]:before{content:"/ " / "";color:var(--sub)}
+.reader-messaggi-it .repayment-it-hero-copy{container:mi-title / inline-size}
+@container mi-title (max-width:11em){.reader-messaggi-it h1{hyphens:auto;-webkit-hyphens:auto;hyphenate-limit-chars:7 3 3;text-wrap:wrap}.reader-messaggi-it .mi-friend{white-space:normal}}
+@container mi-titles (max-width:13em){.reader-messaggi-it .repayment-it-faq details:nth-child(6) .mi-question{max-inline-size:min(100%,11ch)}}
+@container mi-titles (max-width:13em){.reader-messaggi-it .repayment-it-faq .mi-question{display:block}}
+/* A failed QR hides the original instruction. Its inert grid measure retains
+   the same width and line box, so the following record keeps its position. */
+body.reader-messaggi-it #app .iphone-handoff__visible-copy{display:grid;grid-template-areas:"instruction" "fallback";font:500 16px/1.6 DM,system-ui,sans-serif}
+body.reader-messaggi-it #app .iphone-handoff__visible-copy:before{content:attr(data-reader-instruction);visibility:hidden;pointer-events:none;grid-area:instruction;font:inherit;white-space:normal}
+body.reader-messaggi-it #app .iphone-handoff__visible-copy>[data-iphone-handoff-instruction]{grid-area:instruction;font:inherit;line-height:inherit}
+body.reader-messaggi-it #app .iphone-handoff__visible-copy>.iphone-handoff__fallback{grid-area:fallback}
+
+.reader-messaggi-it .repayment-it-table-container+p{margin-top:24px}
+
+.reader-messaggi-it .repayment-it-handoff{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,20em),1fr));gap:25px 32px;align-items:center}
+.reader-messaggi-it .repayment-it-handoff+p{margin-top:24px}
+.reader-messaggi-it .mi-handoff-group{margin-top:0;--mi-qr-size:200px}
+.reader-messaggi-it .mi-handoff-group:has(>.repayment-it-store[hidden]){--mi-qr-size:calc(200px + 174px*40/119.66407 + 20px)}
+/* The original QR itself fills the vacated badge height. The hidden measure
+   retains that row on an image error; no controller-hidden node is displayed. */
+body.reader-messaggi-it #app .iphone-handoff__visible-layout{grid-template-columns:minmax(0,1fr);grid-template-areas:"copy" "qr";gap:16px;min-block-size:0;padding-block:0}
+body.reader-messaggi-it #app .iphone-handoff__visible-copy{grid-area:copy}
+body.reader-messaggi-it #app .iphone-handoff__qr{grid-area:qr;width:var(--mi-qr-size);height:var(--mi-qr-size);max-width:100%;padding:0}
+body.reader-messaggi-it #app .iphone-handoff__visible-layout:after{content:"";grid-area:qr;justify-self:center;width:var(--mi-qr-size);height:var(--mi-qr-size);max-width:100%;visibility:hidden;pointer-events:none}
+.reader-messaggi-it .mi-cell-value{display:block;min-width:0;overflow-wrap:break-word}
+/* Italian source question, with an inert, one-time reply indicator. */
+body.reader-messaggi-it #main{container:mi-main / inline-size}
+body.reader-messaggi-it .repayment-it-visual{padding-bottom:39px}
+body.reader-messaggi-it .mi-reply{display:flex;align-items:center;justify-content:center;gap:6px;position:absolute;inset-inline-end:22px;bottom:-17px;width:70px;height:35px;border-radius:99px;background:var(--hot);box-shadow:0 8px 14px #123e3210;filter:none}
+body.reader-messaggi-it .mi-reply i{display:block;width:5px;height:5px;border-radius:50%;background:#d8efe1}
+body.reader-messaggi-it h1{hyphens:manual;-webkit-hyphens:manual;text-wrap:balance;overflow-wrap:anywhere}
+body.reader-messaggi-it h1 em{display:inline;white-space:normal}
+body.reader-messaggi-it .mi-friend{display:inline;white-space:nowrap}
+body.reader-messaggi-it .repayment-it-hero-copy{display:block;container:mi-title / inline-size}
+body.reader-messaggi-it .repayment-it-hero-copy>p:only-of-type{margin-bottom:0}
+body.reader-messaggi-it .repayment-it-card.repayment-it-record{container:mi-card / inline-size;padding:30px;border:1px solid var(--line);border-radius:26px;margin-block:30px;background:#fff}
+body.reader-messaggi-it .repayment-it-copy-status{font:inherit;line-height:inherit}
+body.reader-messaggi-it .mi-button-reserve button{transform:none!important}
+body.reader-messaggi-it .copy :is(.repayment-it-faq,.repayment-it-situations) summary{display:block;position:relative;list-style:none;padding-inline-end:34px;line-height:1.5;min-height:44px;letter-spacing:-.015em}
+body.reader-messaggi-it summary::-webkit-details-marker{display:none}
+body.reader-messaggi-it .copy :is(.repayment-it-faq,.repayment-it-situations) summary:after{content:'+' / '';position:absolute;inset-inline-end:2px;inset-block-start:.1em;width:1em;height:1em;border:0;margin:0;transform:none;text-align:center;font:500 1.1em/1.2 DM,system-ui,sans-serif}
+body.reader-messaggi-it .copy :is(.repayment-it-faq,.repayment-it-situations) details[open]>summary:after,body.reader-messaggi-it .copy details.repayment-it-situations[open]>summary:after{content:'−' / '';transform:none}
+body.reader-messaggi-it .repayment-it-token{white-space:nowrap;font:inherit;letter-spacing:inherit}
+body.reader-messaggi-it .mi-history li b{font-size:min(1em,28cqi)!important}
+body.reader-messaggi-it .mi-result{isolation:isolate;margin-inline-start:auto}
+body.reader-messaggi-it .mi-result:after{z-index:-1;height:.32em;bottom:.08em;background:#a7d7bd;border-radius:.2em}
+body.reader-messaggi-it .repayment-it-byline time{white-space:normal}
+body.reader-messaggi-it .repayment-it-store img{width:174px;height:calc(174px * 40 / 119.66407);aspect-ratio:119.66407 / 40;object-fit:contain}
+body.reader-messaggi-it .copy .mi-cell-value{min-width:0;max-width:100%;overflow-wrap:anywhere}
+body.reader-messaggi-it table thead th{width:auto!important}
+@container mi-table (max-width:43em){body.reader-messaggi-it table thead th{padding:0;flex:none;width:auto!important;max-width:none;white-space:nowrap}body.reader-messaggi-it.article .copy table tbody td{background:transparent;border:0}body.reader-messaggi-it .copy table .repayment-it-token{display:inline-block;max-inline-size:100%}}
+@container mi-main (max-width:17em){body.reader-messaggi-it #main :is(h1,h2,h3,summary){hyphens:auto;-webkit-hyphens:auto;hyphenate-limit-chars:7 3 3;-webkit-hyphenate-limit-before:3;-webkit-hyphenate-limit-after:3;text-wrap:pretty}body.reader-messaggi-it .mi-friend{white-space:normal}}
+@container mi-main (max-width:42em){body.reader-messaggi-it #main>article>.repayment-it-hero{grid-template-columns:minmax(0,1fr)}body.reader-messaggi-it .repayment-it-visual{width:100%;max-width:650px}body.reader-messaggi-it .repayment-it-check-grid,body.reader-messaggi-it .repayment-it-feature-grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){body.reader-messaggi-it .repayment-it-visual{padding-bottom:38px}body.reader-messaggi-it h1{font-size:clamp(34px,9vw,41px);line-height:1.12}body.reader-messaggi-it .repayment-it-actions{gap:12px 20px}body.reader-messaggi-it .repayment-it-card.repayment-it-record{padding:25px 22px}}
+@media(prefers-reduced-motion:reduce),print{body.reader-messaggi-it .mi-reply,body.reader-messaggi-it .mi-result:after{animation:none!important}}
+body.reader-messaggi-it h1 em{display:inline;white-space:nowrap}
+body.reader-messaggi-it h1 .mi-money-word{display:inline;white-space:nowrap;font:inherit;letter-spacing:inherit;color:inherit}
+@container mi-title (max-width:11em){body.reader-messaggi-it h1 em{white-space:normal}}
+body.reader-messaggi-it #copyright a{scroll-margin-block:12px}
