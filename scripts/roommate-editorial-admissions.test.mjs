@@ -1,3 +1,4 @@
+import {inverse as top10Inverse} from '../tests/helpers/reviewed-roommates-top10.mjs';
 import {normalizeReviewedRoommateTemplateReaderSource} from '../tests/helpers/reviewed-roommate-template-reader.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -5,7 +6,7 @@ import {readFileSync} from 'node:fs';
 import {execFileSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
 import {normalizeReviewedRoommateExampleSource,normalizeReviewedRoommateAcquisitionSource,normalizeReviewedHomeSeoMenuSource,normalizeReviewedRoommateWorkflowSource,normalizeReviewedPoliteNoEditorialSource,normalizeReviewedRoommateEditorialSource,normalizeReviewedSeoSource,normalizeReviewedAssetHash} from '../tests/helpers/reviewed-language-copy.mjs';
-const read=file=>normalizeReviewedRoommateTemplateReaderSource(readFileSync(new URL('../'+file,import.meta.url),'utf8'),file);
+const read=file=>normalizeReviewedRoommateTemplateReaderSource(top10Inverse(readFileSync(new URL('../'+file,import.meta.url),'utf8'),file),file);
 const base='cb3fa6404b90d1445d5d32fc406457a2c75a52ac';
 const old=file=>execFileSync('git',['show',base+':'+file],{encoding:'utf8'});
 const admissions=JSON.parse(read('tests/fixtures/roommate-editorial-reviewed-admissions.json'));

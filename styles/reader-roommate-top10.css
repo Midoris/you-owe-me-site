@@ -1,0 +1,23 @@
+/* English route only; the shared reader stylesheet and stories stay intact. */
+html[lang="en"] .reader-roommate-template .roommate-top10-links{display:flex;flex-wrap:wrap;gap:4px 24px;margin-top:8px}
+html[lang="en"] .reader-roommate-template .roommate-top10-links .roommate-template-tertiary{margin:0;max-width:100%}
+html[lang="en"] .reader-roommate-template .roommate-template-product{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:0 40px}
+html[lang="en"] .reader-roommate-template .roommate-top10-copy{min-width:0}
+html[lang="en"] .reader-roommate-template .roommate-top10-copy>p{font-size:17px;line-height:1.75;color:var(--sub);max-width:70ch;margin:17px 0 0}
+html[lang="en"] .reader-roommate-template .roommate-top10-copy .roommate-template-app-note{margin-top:20px;font-size:14px}
+html[lang="en"] .reader-roommate-template .roommate-top10-store{min-width:0;align-self:center}
+html[lang="en"] .reader-roommate-template .roommate-top10-store .roommate-template-product-actions{margin:0}
+html[lang="en"] .reader-roommate-template .roommate-template-iphone-handoff{margin:0;padding:18px;background:#fff;max-width:none;width:238px}
+html[lang="en"] .reader-roommate-template .roommate-template-iphone-handoff .iphone-handoff__visible-layout{display:flex;flex-direction:column;gap:12px;align-items:center}
+html[lang="en"] .reader-roommate-template .roommate-template-iphone-handoff .iphone-handoff__visible-copy{text-align:center;order:1}
+html[lang="en"] .reader-roommate-template .roommate-template-iphone-handoff .iphone-handoff__instruction{font-size:15px;line-height:1.5}
+html[lang="en"] .reader-roommate-template .roommate-template-iphone-handoff .iphone-handoff__fallback{font-size:14px;min-height:44px;margin-top:4px}
+html[lang="en"] .reader-roommate-template .roommate-template-iphone-handoff .iphone-handoff__qr{width:148px;height:148px;max-width:none;border-radius:0;background:#fff;order:0}
+html[lang="en"] .reader-roommate-template .roommate-template-product>.roommate-template-boundary{grid-column:1/-1;margin:25px 0 0}
+html[lang="en"] .reader-roommate-template .roommate-top10-product-links{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:4px 28px;margin-top:14px}
+@media(max-width:960px){
+ html[lang="en"] .reader-roommate-template .roommate-template-product{grid-template-columns:minmax(0,1fr);gap:20px}
+ html[lang="en"] .reader-roommate-template .roommate-top10-store{justify-self:start}
+ html[lang="en"] .reader-roommate-template .roommate-template-product>.roommate-template-boundary{margin-top:0}
+ html[lang="en"] .reader-roommate-template .roommate-top10-product-links{margin-top:0}
+}
