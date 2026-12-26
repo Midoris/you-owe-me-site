@@ -1,0 +1,47 @@
+{
+  "rank": 65,
+  "base": "59227b8732c101e8137402d7c1cd17dbb9bf1e39",
+  "route": "/blog/when-to-ask-for-money-back-or-send-a-repayment-update/",
+  "visible": false,
+  "substantive": false,
+  "date_review_required": false,
+  "files": {
+    "blog/when-to-ask-for-money-back-or-send-a-repayment-update/index.html": {
+      "before": "6a5565e6cd0164a8084489cb9075228cd7abd3fc8007ffa298fc53521f895c0c",
+      "after": "caca9ff3b05455f43ba7a6a3b66013ba75556a6185e229552ba4fe99302f50dc",
+      "fragments": [
+        [
+          "<html lang=\"en\">\n  <head>\n    <title>When to Ask for Money Back or Send a Repayment Update</title>\n    <meta charset=\"utf-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n",
+          "<html lang=\"en\">\n  <head>\n    <title>How to Know When to Ask for Money Back or Send a Repayment Update</title>\n    <meta charset=\"utf-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n"
+        ],
+        [
+          "    <meta\n      name=\"description\"\n      content=\"If you owe money, speak up as soon as you know you’ll be late. If you’re waiting for payment, see when to follow up and what to ask if you never set a date.\"\n    />\n    <meta\n      property=\"og:title\"\n      content=\"When to Ask for Money Back or Send a Repayment Update\"\n    />\n    <meta\n      property=\"og:description\"\n      content=\"If you owe money, speak up as soon as you know you’ll be late. If you’re waiting for payment, see when to follow up and what to ask if you never set a date.\"\n    />\n    <meta property=\"og:type\" content=\"article\" />\n",
+          "    <meta\n      name=\"description\"\n      content=\"Choose when to send a money reminder or repayment update: before a missed date, after an agreed date, or when no payment date was set.\"\n    />\n    <meta\n      property=\"og:title\"\n      content=\"How to Know When to Ask for Money Back or Send a Repayment Update\"\n    />\n    <meta\n      property=\"og:description\"\n      content=\"Choose when to send a money reminder or repayment update: before a missed date, after an agreed date, or when no payment date was set.\"\n    />\n    <meta property=\"og:type\" content=\"article\" />\n"
+        ],
+        [
+          "    <meta\n      name=\"twitter:title\"\n      content=\"When to Ask for Money Back or Send a Repayment Update\"\n    />\n    <meta\n      name=\"twitter:description\"\n      content=\"If you owe money, speak up as soon as you know you’ll be late. If you’re waiting for payment, see when to follow up and what to ask if you never set a date.\"\n    />\n    <meta name=\"twitter:image\" content=\"https://you-owe-me.com/images/blog/when-to-ask-for-money-back-or-send-a-repayment-update/when-to-ask-for-money-back-or-send-a-repayment-update_image1.png\" />\n",
+          "    <meta\n      name=\"twitter:title\"\n      content=\"How to Know When to Ask for Money Back or Send a Repayment Update\"\n    />\n    <meta\n      name=\"twitter:description\"\n      content=\"Choose when to send a money reminder or repayment update: before a missed date, after an agreed date, or when no payment date was set.\"\n    />\n    <meta name=\"twitter:image\" content=\"https://you-owe-me.com/images/blog/when-to-ask-for-money-back-or-send-a-repayment-update/when-to-ask-for-money-back-or-send-a-repayment-update_image1.png\" />\n"
+        ],
+        [
+          "      \"@type\": \"BlogPosting\",\n      \"headline\": \"How to Know When to Ask for Money Back or Send a Repayment Update\",\n      \"description\": \"If you owe money, speak up as soon as you know you’ll be late. If you’re waiting for payment, see when to follow up and what to ask if you never set a date.\",\n      \"image\": \"https://you-owe-me.com/images/blog/when-to-ask-for-money-back-or-send-a-repayment-update/when-to-ask-for-money-back-or-send-a-repayment-update_image1.png\",\n      \"author\": {\n",
+          "      \"@type\": \"BlogPosting\",\n      \"headline\": \"How to Know When to Ask for Money Back or Send a Repayment Update\",\n      \"description\": \"Choose when to send a money reminder or repayment update: before a missed date, after an agreed date, or when no payment date was set.\",\n      \"image\": \"https://you-owe-me.com/images/blog/when-to-ask-for-money-back-or-send-a-repayment-update/when-to-ask-for-money-back-or-send-a-repayment-update_image1.png\",\n      \"author\": {\n"
+        ]
+      ],
+      "expected_title": "When to Ask for Money Back or Send a Repayment Update",
+      "expected_meta": {
+        "og:title": "When to Ask for Money Back or Send a Repayment Update",
+        "twitter:title": "When to Ask for Money Back or Send a Repayment Update",
+        "description": "If you owe money, speak up as soon as you know you’ll be late. If you’re waiting for payment, see when to follow up and what to ask if you never set a date.",
+        "og:description": "If you owe money, speak up as soon as you know you’ll be late. If you’re waiting for payment, see when to follow up and what to ask if you never set a date.",
+        "twitter:description": "If you owe money, speak up as soon as you know you’ll be late. If you’re waiting for payment, see when to follow up and what to ask if you never set a date."
+      },
+      "jsonld_checks": [
+        {
+          "type": "BlogPosting",
+          "property": "description",
+          "value": "If you owe money, speak up as soon as you know you’ll be late. If you’re waiting for payment, see when to follow up and what to ask if you never set a date."
+        }
+      ]
+    }
+  }
+}
