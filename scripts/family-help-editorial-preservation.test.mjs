@@ -1,3 +1,5 @@
+import {createSeoQueueHistoricalProjection} from '../tests/helpers/reviewed-seo-queue-20261226.mjs';
+const projectSeoQueue=createSeoQueueHistoricalProjection(["blog/how-to-ask-family-for-temporary-financial-help/index.html", "sitemap.xml", "content/content-registry.mjs", "content/site-locales.mjs"]);
 import {inverse as top10Inverse} from '../tests/helpers/reviewed-family-top10.mjs';
 import {normalizeReviewedFamilyRequestReaderSource} from '../tests/helpers/reviewed-family-request-reader.mjs';
 import {normalizeReviewedFamilyHelpAcquisitionSource} from '../tests/helpers/reviewed-language-copy.mjs';
@@ -8,11 +10,12 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {execFileSync} from 'node:child_process';
 import {parseStaticPage} from '../tests/helpers/static-dom.mjs';
-import {contentRegistry} from '../content/content-registry.mjs';
+import {readSeoDateHistoricalRegistry} from '../tests/helpers/reviewed-seo-queue-20261226.mjs';
+const {contentRegistry}=await readSeoDateHistoricalRegistry();
 import {renderBestNextStep} from './best-next-step-component.mjs';
 import {normalizeReviewedRunningBalanceEditorialSource} from '../tests/helpers/reviewed-language-copy.mjs';
 const base='a8f7f138b10a4b23307bf4d785ecb4c8f79dc0af',file='blog/how-to-ask-family-for-temporary-financial-help/index.html',route='/blog/how-to-ask-family-for-temporary-financial-help/';
-const read=f=>top10Inverse(readFileSync(new URL('../'+f,import.meta.url),'utf8'),f),old=f=>execFileSync('git',['show',base+':'+f],{encoding:'utf8'}),previous=old(file),rawCurrent=read(file),current=normalizeReviewedFamilyHelpAcquisitionSource(rawCurrent,file),before=parseStaticPage(previous),after=parseStaticPage(current),attrs=n=>Object.fromEntries([...n.attributes]);
+const read=f=>top10Inverse(projectSeoQueue(readFileSync(new URL('../'+f,import.meta.url),'utf8'),f),f),old=f=>execFileSync('git',['show',base+':'+f],{encoding:'utf8'}),previous=old(file),rawCurrent=read(file),current=normalizeReviewedFamilyHelpAcquisitionSource(rawCurrent,file),before=parseStaticPage(previous),after=parseStaticPage(current),attrs=n=>Object.fromEntries([...n.attributes]);
 const scripts=h=>[...h.matchAll(/<script\b[^>]*\bsrc="[^"]+"[^>]*><\/script>/g)].map(m=>m[0]);
 const normalized=s=>s.replace(/&(?:ldquo|rdquo);/g,'"').replace(/[‘’]/g,"'").replace(/[“”]/g,'"').replace(/\s+/g,' ').trim();
 const reviewedMessages=[

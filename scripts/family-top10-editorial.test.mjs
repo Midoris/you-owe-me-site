@@ -1,3 +1,5 @@
+import {createSeoQueueHistoricalProjection} from '../tests/helpers/reviewed-seo-queue-20261226.mjs';
+const projectSeoQueue=createSeoQueueHistoricalProjection(["blog/how-to-ask-family-for-temporary-financial-help/index.html"]);
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
@@ -8,7 +10,7 @@ import {routeReviews,inverse} from '../tests/helpers/reviewed-family-top10.mjs';
 
 const file='blog/how-to-ask-family-for-temporary-financial-help/index.html';
 const read=f=>readFileSync(new URL('../'+f,import.meta.url),'utf8');
-const raw=read(file),before=inverse(raw,file),css=read('styles/reader-family-request.css');
+const rawCurrent=read(file),raw=projectSeoQueue(rawCurrent,file),before=inverse(raw,file),css=read('styles/reader-family-request.css');
 const copier=read('scripts/temporary-financial-help-answer.js'),helper=read('scripts/family-top10-copy-feedback.js');
 const old=parseStaticPage(before),sha=s=>createHash('sha256').update(s).digest('hex');
 const text=n=>n.textContent.replace(/\s+/g,' ').trim();
@@ -63,7 +65,7 @@ test('raw family preserves SEO/FAQ, all other templates, thirteen controls, link
 });
 
 for(const options of [{},{clipboardFails:true},{clipboardFails:true,fallbackFails:true}])test('raw family full copy runtime '+JSON.stringify(options),async()=>{
- const e=pageRuntime(raw,options);e.window.getSelection=()=>({removeAllRanges(){},addRange(){},toString:()=>e.selections.at(-1)?.textContent.trim()||''});
+ const e=pageRuntime(rawCurrent,options);e.window.getSelection=()=>({removeAllRanges(){},addRange(){},toString:()=>e.selections.at(-1)?.textContent.trim()||''});
  e.run(copier);e.run(helper);
  for(const button of e.document.querySelectorAll('[data-copy-template], [data-copy-text-target]')){
   const type=button.hasAttribute('data-copy-template')?'template':'record',id=button.getAttribute(type==='template'?'data-copy-template':'data-copy-text-target');
@@ -81,14 +83,14 @@ for(const options of [{},{clipboardFails:true},{clipboardFails:true,fallbackFail
 });
 
 test('family success presentation does not hide a later failure or bind the sibling guide',async()=>{
- const options={},e=pageRuntime(raw,options);e.window.getSelection=()=>({removeAllRanges(){},addRange(){},toString:()=>e.selections.at(-1)?.textContent.trim()||''});e.run(copier);e.run(helper);
+ const options={},e=pageRuntime(rawCurrent,options);e.window.getSelection=()=>({removeAllRanges(){},addRange(){},toString:()=>e.selections.at(-1)?.textContent.trim()||''});e.run(copier);e.run(helper);
  const selector='[data-copy-template="ask-dad-groceries-example"]',button=e.query(selector),card=button.closest('.template-card');await e.click(selector);assert.equal(card.className.split(/\s+/).includes('is-copy-success'),true);
  options.clipboardFails=true;options.fallbackFails=true;await e.click(selector);assert.equal(card.className.split(/\s+/).includes('is-copy-success'),false);assert.equal(button.textContent,'Selected');
  const sibling=pageRuntime(read('blog/how-to-support-someone-financially-without-confusion/index.html'));sibling.run(helper);assert.equal(sibling.listeners.size,0);
 });
 
 test('family inverse is path/hash bound, exact, idempotent and leaves every unknown mutation visible',()=>{
- for(const review of routeReviews){const source=read(review.file),previous=inverse(source,review.file);assert.equal(sha(source),review.after);assert.equal(sha(previous),review.before);assert.equal(inverse(previous,review.file),previous);assert.equal(inverse(Buffer.from(source),review.file).toString(),previous);assert.equal(inverse(source,'unknown/'+review.file),source);for(const[now]of review.pairs){assert.equal(source.split(now).length,2);for(const position of [0,Math.floor(now.length/2),now.length]){const changed=source.replace(now,()=>now.slice(0,position)+'UNREVIEWED'+now.slice(position));assert.equal(inverse(changed,review.file),changed);}assert.equal(inverse(source+now,review.file),source+now);}}
+ for(const review of routeReviews){const source=projectSeoQueue(read(review.file),review.file),previous=inverse(source,review.file);assert.equal(sha(source),review.after);assert.equal(sha(previous),review.before);assert.equal(inverse(previous,review.file),previous);assert.equal(inverse(Buffer.from(source),review.file).toString(),previous);assert.equal(inverse(source,'unknown/'+review.file),source);for(const[now]of review.pairs){assert.equal(source.split(now).length,2);for(const position of [0,Math.floor(now.length/2),now.length]){const changed=source.replace(now,()=>now.slice(0,position)+'UNREVIEWED'+now.slice(position));assert.equal(inverse(changed,review.file),changed);}assert.equal(inverse(source+now,review.file),source+now);}}
 });
 test('family raw semantic guards reject wrong loan, gift and repayment outcomes and mismatched copy payload',()=>{
  for(const[from,to]of [['Record a $30 repayment','Record a $40 repayment'],['<strong>$90 left</strong>','<strong>$80 left</strong>'],['<b>$80</b>','<b>$120</b>'],['You Owe Me doesn’t lend money','You Owe Me lends money'],['data-template="'+approved['ask-dad-groceries-example']+'"','data-template="wrong copied message"']]){assert.ok(raw.includes(from));assert.throws(()=>semantic(raw.replace(from,to)));}

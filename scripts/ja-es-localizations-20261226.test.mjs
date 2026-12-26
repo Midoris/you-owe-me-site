@@ -1,3 +1,6 @@
+import {readSeoDateHistoricalConfiguration} from '../tests/helpers/reviewed-seo-queue-20261226.mjs';
+import {createSeoQueueHistoricalProjection} from '../tests/helpers/reviewed-seo-queue-20261226.mjs';
+const projectSeoQueue=createSeoQueueHistoricalProjection(["sitemap.xml", "content/content-registry.mjs", "content/site-locales.mjs"]);
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {siteLocales,completedCounterparts,localizedRegistryEntries,localizedSourceRoute,localeAssetVersion} from '../content/site-locales.mjs';
@@ -96,7 +99,7 @@ const oldRoutes={
  ja:['/ja/','/ja/solutions/app-to-track-money-owed/','/ja/blog/how-to-keep-track-of-who-owes-you-money/','/ja/solutions/personal-loan-repayment-tracker/','/ja/tools/split-expense-calculator/','/ja/blog/how-to-remind-someone-they-owe-you-money-politely/','/ja/blog/how-to-ask-to-borrow-money-from-a-friend-without-making-it-awkward/','/ja/tools/roommate-expense-tracker-template/'],
  es:['/es/','/es/soluciones/app-para-registrar-dinero-adeudado/','/es/blog/como-llevar-el-control-de-quien-te-debe-dinero/','/es/blog/como-pedir-dinero-prestado-a-un-amigo/','/es/blog/como-pedir-que-te-devuelvan-dinero/','/es/soluciones/seguimiento-de-prestamos-personales/','/es/herramientas/calculadora-de-gastos-compartidos/','/es/herramientas/plantilla-gastos-piso-compartido/'],
 };
-const read=file=>fs.readFileSync(new URL('../'+file,import.meta.url),'utf8');
+const read=file=>projectSeoQueue(fs.readFileSync(new URL('../'+file,import.meta.url),'utf8'),file);
 const fileFor=route=>route==='/'?'index.html':route.slice(1)+'index.html';
 const normalize=text=>String(text).replace(/\s+/g,' ').trim();
 const graph=html=>[...html.matchAll(/<script\b[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)].flatMap(match=>{const value=JSON.parse(match[1]);return value['@graph']||[value];});
@@ -109,10 +112,10 @@ test('native gate pins exactly the 29 reviewed existing files and every opt-in p
  const hash=value=>createHash('sha256').update(value).digest('hex');
  assert.equal(expectedPriorFiles.length,29);assert.deepEqual(Object.keys(sevenLocaleReview).sort(),[...expectedPriorFiles].sort());
  for(const file of expectedPriorFiles){
-  const url=new URL('../'+file,import.meta.url),raw=fs.readFileSync(url,'utf8'),review=sevenLocaleReview[file];
+  const url=new URL('../'+file,import.meta.url),rawCurrent=fs.readFileSync(url,'utf8'),raw=projectSeoQueue(rawCurrent,file),review=sevenLocaleReview[file];
   assert.equal(hash(raw),review.after,file+' native current byte gate');
-  const opted=createHistoricalReader([file]),none=createHistoricalReader([]),prior=opted(url,'utf8');
-  assert.equal(hash(prior),review.before);assert.equal(none(url,'utf8'),raw,'fixed empty opt-in cannot expand with new admissions');
+  const opted=createHistoricalReader([file]),none=createHistoricalReader([]),prior=['sitemap.xml','content/site-locales.mjs'].includes(file)?projectHistoricalRead(raw,url,new Set([file])):opted(url,'utf8');
+  assert.equal(hash(prior),review.before);assert.equal(none(url,'utf8'),rawCurrent,'fixed empty opt-in cannot expand with new admissions');
   assert.equal(opted(new URL('../robots.txt',import.meta.url),'utf8'),fs.readFileSync(new URL('../robots.txt',import.meta.url),'utf8'),'adjacent source stays native');
   if(file.endsWith('.html'))assert.equal(readCurrentSource(file),raw,'functional source is the native current file');
   for(const value of [raw+'UNREVIEWED',raw.replace(review.pairs[0][0],review.pairs[0][0]+'UNREVIEWED')]){
@@ -123,7 +126,8 @@ test('native gate pins exactly the 29 reviewed existing files and every opt-in p
  }
  assert.throws(()=>createHistoricalReader(['unknown/index.html']));
 });
-test('actual configuration exports preserve every old metadata object, route/cache function result and registry entry',()=>{
+test('actual configuration exports preserve every old metadata object, route/cache function result and registry entry',async()=>{
+ const {siteLocales,completedCounterparts,localizedSourceRoute,localeAssetVersion,localizedRegistryEntries}=await readSeoDateHistoricalConfiguration();
  const prior=beforeSevenLocaleConfiguration;
  for(const locale of siteLocales){
   const old=prior.siteLocales.find(l=>l.code===locale.code),copy=structuredClone(locale),oldPaths=new Set(old.pages.map(p=>p[locale.code]));

@@ -4461,7 +4461,7 @@ export const contentRegistry = [
     relatedSolutions: ["/solutions/temporary-financial-support-tracker/", "/solutions/family-reimbursement-tracker/"],
     appStoreCpp: "temporary-financial-support",
     tags: ["guide", "temporary-support", "family-help", "message-templates"],
-    updated: "2026-12-12",
+    updated: "2026-12-26",
     status: "live",
     priority: "core",
     primaryCta: "Use the support record template",
