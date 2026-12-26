@@ -1,3 +1,5 @@
+import {createContinuationHistoricalProjection} from '../tests/helpers/reviewed-seo-continuation-20261226.mjs';
+const projectContinuation=createContinuationHistoricalProjection(["blog/how-do-you-confront-someone-who-owes-you-money-without-ruining-the-relationship/index.html"]);
 import {normalizeReviewedConfrontReaderSource,assertConfrontReaderPins,assertConfrontReaderSemantics,confrontReaderReview,confrontReaderFragments} from '../tests/helpers/reviewed-confront-reader.mjs';
 import {pageRuntime} from '../tests/helpers/additional-page-runtime.mjs';
 import {normalizeReviewedPoliteNoAcquisitionSource} from '../tests/helpers/reviewed-language-copy.mjs';
@@ -10,7 +12,7 @@ import {contentRegistry} from '../content/content-registry.mjs';
 import {renderBestNextStep} from './best-next-step-component.mjs';
 import {normalizeReviewedRepeatBorrowEditorialSource,normalizeReviewedPaymentPlanEditorialSource} from '../tests/helpers/reviewed-language-copy.mjs';
 const base='ddbecc88bd23a94ec2690a7c75b14664fccc70a7',file='blog/how-do-you-confront-someone-who-owes-you-money-without-ruining-the-relationship/index.html',route='/blog/how-do-you-confront-someone-who-owes-you-money-without-ruining-the-relationship/';
-const read=f=>readFileSync(new URL('../'+f,import.meta.url),'utf8'),old=f=>execFileSync('git',['show',base+':'+f],{encoding:'utf8'}),previous=old(file),current=read(file),before=parseStaticPage(previous),after=parseStaticPage(current),attrs=n=>Object.fromEntries([...n.attributes]);
+const read=f=>projectContinuation(readFileSync(new URL('../'+f,import.meta.url),'utf8'),f),old=f=>execFileSync('git',['show',base+':'+f],{encoding:'utf8'}),previous=old(file),current=read(file),before=parseStaticPage(previous),after=parseStaticPage(current),attrs=n=>Object.fromEntries([...n.attributes]);
 const scripts=h=>[...h.matchAll(/<script\b[^>]*\bsrc="[^"]+"[^>]*><\/script>/g)].map(m=>m[0]);
 const normalized=s=>s.replace(/&(?:ldquo|rdquo);/g,'"').replace(/[‘’]/g,"'").replace(/[“”]/g,'"').replace(/[—–]/g,'-').replace(/\s+/g,' ').trim();
 const newPrivate="Hey [Name], I'd like to sort out the [amount] from [what it was for]. Could you let me know by [date] when you can send it or what plan works?";

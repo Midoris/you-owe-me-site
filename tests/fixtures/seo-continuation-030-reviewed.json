@@ -1,0 +1,43 @@
+{
+  "rank": 30,
+  "base": "59227b8732c101e8137402d7c1cd17dbb9bf1e39",
+  "route": "/blog/how-do-you-confront-someone-who-owes-you-money-without-ruining-the-relationship/",
+  "visible": false,
+  "substantive": false,
+  "date_review_required": false,
+  "files": {
+    "blog/how-do-you-confront-someone-who-owes-you-money-without-ruining-the-relationship/index.html": {
+      "before": "9c01affca3a8fae0907c3bded9df76a9469645a0ad683bb83e85f00438133055",
+      "after": "069f8e8017304cdd46abe2dcc2585e5573f3c8d0d941ab313d0033a158df27f8",
+      "fragments": [
+        [
+          "    <meta\n      name=\"description\"\n      content=\"Keep the request private. Choose from 8 messages to confirm what’s owed, ask for a payment date or follow up when someone stops replying.\"\n    />\n    <meta property=\"og:title\" content=\"Should You Shame Someone Who Owes You Money? Try This Instead\" />\n    <meta\n      property=\"og:description\"\n      content=\"Keep the request private. Choose from 8 messages to confirm what’s owed, ask for a payment date or follow up when someone stops replying.\"\n    />\n    <meta property=\"og:type\" content=\"article\" />\n",
+          "    <meta\n      name=\"description\"\n      content=\"Thinking about shaming someone who owes you money? Use a private, firm message instead—copy calm scripts that ask for a date and protect the relationship.\"\n    />\n    <meta property=\"og:title\" content=\"Should You Shame Someone Who Owes You Money? Try This Instead\" />\n    <meta\n      property=\"og:description\"\n      content=\"Thinking about shaming someone who owes you money? Use a private, firm message instead—copy calm scripts that ask for a date and protect the relationship.\"\n    />\n    <meta property=\"og:type\" content=\"article\" />\n"
+        ],
+        [
+          "    <meta\n      name=\"twitter:description\"\n      content=\"Keep the request private. Choose from 8 messages to confirm what’s owed, ask for a payment date or follow up when someone stops replying.\"\n    />\n    <meta name=\"twitter:image\" content=\"https://you-owe-me.com/images/blog/how-do-you-confront-someone-who-owes-you-money-without-ruining-the-relationship/confront-money-calm-hero.webp\" />\n",
+          "    <meta\n      name=\"twitter:description\"\n      content=\"Thinking about shaming someone who owes you money? Use a private, firm message instead—copy calm scripts that ask for a date and protect the relationship.\"\n    />\n    <meta name=\"twitter:image\" content=\"https://you-owe-me.com/images/blog/how-do-you-confront-someone-who-owes-you-money-without-ruining-the-relationship/confront-money-calm-hero.webp\" />\n"
+        ],
+        [
+          "          \"@type\": \"Article\",\n          \"headline\": \"Should You Shame Someone Who Owes You Money? Try This Instead\",\n          \"description\": \"Keep the request private. Choose from 8 messages to confirm what’s owed, ask for a payment date or follow up when someone stops replying.\",\n          \"image\": {\n            \"@type\": \"ImageObject\",\n",
+          "          \"@type\": \"Article\",\n          \"headline\": \"Should You Shame Someone Who Owes You Money? Try This Instead\",\n          \"description\": \"Thinking about shaming someone who owes you money? Use a private, firm message instead—copy calm scripts that ask for a date and protect the relationship.\",\n          \"image\": {\n            \"@type\": \"ImageObject\",\n"
+        ]
+      ],
+      "expected_title": "Should You Shame Someone Who Owes You Money? Try This Instead",
+      "expected_meta": {
+        "og:title": "Should You Shame Someone Who Owes You Money? Try This Instead",
+        "twitter:title": "Should You Shame Someone Who Owes You Money? Try This Instead",
+        "description": "Keep the request private. Choose from 8 messages to confirm what’s owed, ask for a payment date or follow up when someone stops replying.",
+        "og:description": "Keep the request private. Choose from 8 messages to confirm what’s owed, ask for a payment date or follow up when someone stops replying.",
+        "twitter:description": "Keep the request private. Choose from 8 messages to confirm what’s owed, ask for a payment date or follow up when someone stops replying."
+      },
+      "jsonld_checks": [
+        {
+          "type": "Article",
+          "property": "description",
+          "value": "Keep the request private. Choose from 8 messages to confirm what’s owed, ask for a payment date or follow up when someone stops replying."
+        }
+      ]
+    }
+  }
+}

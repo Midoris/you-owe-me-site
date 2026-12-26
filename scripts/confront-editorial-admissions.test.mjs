@@ -1,3 +1,5 @@
+import {createContinuationHistoricalProjection} from '../tests/helpers/reviewed-seo-continuation-20261226.mjs';
+const projectContinuation=createContinuationHistoricalProjection(["blog/how-do-you-confront-someone-who-owes-you-money-without-ruining-the-relationship/index.html"]);
 import {normalizeReviewedConfrontReaderSource} from '../tests/helpers/reviewed-confront-reader.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -5,7 +7,7 @@ import {readFileSync} from 'node:fs';
 import {execFileSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
 import {normalizeReviewedPaymentPlanEditorialSource,normalizeReviewedConfrontEditorialSource,normalizeReviewedSeoSource,normalizeReviewedKoreanMoneyOwedIntegration,normalizeReviewedAssetHash} from '../tests/helpers/reviewed-language-copy.mjs';
-const read=file=>readFileSync(new URL('../'+file,import.meta.url),'utf8');
+const read=file=>projectContinuation(readFileSync(new URL('../'+file,import.meta.url),'utf8'),file);
 const base='ddbecc88bd23a94ec2690a7c75b14664fccc70a7';
 const old=file=>execFileSync('git',['show',base+':'+file],{encoding:'utf8'});
 const admissions=JSON.parse(read('tests/fixtures/confront-editorial-reviewed-admissions.json'));
