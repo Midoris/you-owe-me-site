@@ -1,0 +1,27 @@
+{
+  "rank": 3,
+  "base": "9f3001f593456935384e05c8e1f0402a2661f588",
+  "files": {
+    "index.html": {
+      "before": "79a9e7b470caa2f29e33135df8bef8396c249c3521af300af64b18d285df62d9",
+      "after": "d83ab5344525256f21d2365f0e78df639c19491f87af15110f6d6d42c7fefc0d",
+      "fragments": [
+        [
+          "    <meta\n      name=\"description\"\n      content=\"You Owe Me is an IOU app for iPhone and iPad. Track money you lend or borrow, shared bills and partial repayments. Only you need the app.\"\n    />\n    <meta name=\"article:author\" content=\"Ievgenii Iablonskyi\" />\n",
+          "    <meta\n      name=\"description\"\n      content=\"You Owe Me tracks IOUs, shared costs and personal loans on iPhone and iPad. Record repayments as they happen and see the balance with each person.\"\n    />\n    <meta name=\"article:author\" content=\"Ievgenii Iablonskyi\" />\n"
+        ],
+        [
+          "    <meta\n      property=\"og:description\"\n      content=\"You Owe Me is an IOU app for iPhone and iPad. Track money you lend or borrow, shared bills and partial repayments. Only you need the app.\"\n    />\n    <meta property=\"og:type\" content=\"website\" />\n",
+          "    <meta\n      property=\"og:description\"\n      content=\"You Owe Me tracks IOUs, shared costs and personal loans on iPhone and iPad. Record repayments as they happen and see the balance with each person.\"\n    />\n    <meta property=\"og:type\" content=\"website\" />\n"
+        ],
+        [
+          "    <meta\n      name=\"twitter:description\"\n      content=\"You Owe Me is an IOU app for iPhone and iPad. Track money you lend or borrow, shared bills and partial repayments. Only you need the app.\"\n    />\n    <meta name=\"twitter:image\" content=\"https://you-owe-me.com/images/shared/brand/icon_3_0.png\" />\n",
+          "    <meta\n      name=\"twitter:description\"\n      content=\"You Owe Me tracks IOUs, shared costs and personal loans on iPhone and iPad. Record repayments as they happen and see the balance with each person.\"\n    />\n    <meta name=\"twitter:image\" content=\"https://you-owe-me.com/images/shared/brand/icon_3_0.png\" />\n"
+        ]
+      ],
+      "expected_title": "You Owe Me | IOU & Loan Tracker for iPhone and iPad",
+      "expected_description": "You Owe Me is an IOU app for iPhone and iPad. Track money you lend or borrow, shared bills and partial repayments. Only you need the app.",
+      "jsonld_checks": []
+    }
+  }
+}
