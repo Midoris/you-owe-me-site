@@ -1,3 +1,5 @@
+import {createContinuationHistoricalProjection} from '../tests/helpers/reviewed-seo-continuation-20261226.mjs';
+const projectContinuation=createContinuationHistoricalProjection(['solutions/personal-loan-repayment-tracker/index.html']);
 import {normalizeReviewedGroupPaybackOpeningSource} from '../tests/helpers/reviewed-language-copy.mjs';
 import {normalizeReviewedCoupleCalculatorOpeningSource,normalizeReviewedPaymentPlanOpeningSource} from '../tests/helpers/reviewed-language-copy.mjs';
 import {normalizeReviewedPersonalLoanOpeningSource,normalizeReviewedPoliteNoRepliesSource} from '../tests/helpers/reviewed-language-copy.mjs';
@@ -49,7 +51,7 @@ const readerLayoutInverse=[
 const readerCssHash='14a8809700644c384c12f5b7efabe170f7df881a1e2e6596e4e1f7d41f4ba7d5';
 function reverseReaderLayout(source){
  if(!source.includes('class="reader-page reader-personal-loan '))return source;
- let restored=source;
+ let restored=projectContinuation(source,file);
  for(const pair of readerLayoutInverse){assert.equal(restored.split(pair.current).length,2,'exact unique reader inverse');restored=restored.replace(pair.current,()=>pair.previous);}
  assert.equal(restored,readerSnapshot,'all other original page bytes remain unchanged');
  return restored;

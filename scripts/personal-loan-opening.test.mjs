@@ -1,3 +1,5 @@
+import {createContinuationHistoricalProjection} from '../tests/helpers/reviewed-seo-continuation-20261226.mjs';
+const projectContinuation=createContinuationHistoricalProjection(['solutions/personal-loan-repayment-tracker/index.html']);
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
@@ -59,12 +61,12 @@ const canonicalRecord = node => JSON.stringify(Object.entries(attributeRecord(no
 const normalizedText = node => node.textContent.replace(/\s+/g,' ').trim();
 const expectedReaderCssHash = '14a8809700644c384c12f5b7efabe170f7df881a1e2e6596e4e1f7d41f4ba7d5';
 function assertCurrentReaderLoan(raw, css) {
- const current=parseStaticPage(raw), original=parseStaticPage(readerBaselineHtml);
+ const current=parseStaticPage(raw), historicalMetadata=parseStaticPage(projectContinuation(raw,file)), original=parseStaticPage(readerBaselineHtml);
  const article=current.querySelector('.post'), originalArticle=original.querySelector('.post');
  assert.ok(article);assert.ok(originalArticle);assert.ok(article.className.split(/\s+/).includes("featured"));assert.ok(originalArticle.querySelectorAll("a[href]").length>30);
  assert.equal(normalizedText(current.querySelector('title')),normalizedText(original.querySelector('title')));
- for(const selector of ['head meta','head link[rel="canonical"]','head link[rel="alternate"]','time'])assert.deepEqual(current.querySelectorAll(selector).map(canonicalRecord),original.querySelectorAll(selector).map(canonicalRecord),selector);
- const schemas=value=>[...value.matchAll(/<script[^>]+type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)].map(m=>JSON.parse(m[1]));assert.deepEqual(schemas(raw),schemas(readerBaselineHtml));
+ for(const selector of ['head meta','head link[rel="canonical"]','head link[rel="alternate"]','time'])assert.deepEqual((selector==='head meta'?historicalMetadata:current).querySelectorAll(selector).map(canonicalRecord),original.querySelectorAll(selector).map(canonicalRecord),selector);
+ const schemas=value=>[...value.matchAll(/<script[^>]+type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)].map(m=>JSON.parse(m[1]));assert.deepEqual(schemas(projectContinuation(raw,file)),schemas(readerBaselineHtml));
  const exact=(value,name)=>{const block=value.match(new RegExp('<!-- '+name+':start -->[\\s\\S]*?<!-- '+name+':end -->'));assert.ok(block);return block[0];};
  for(const name of ['best-next-step','loan-import-offer'])assert.equal(exact(raw,name),exact(readerBaselineHtml,name),name);
  for(const selector of ['a[href]','button','img','[data-module]','[data-track-location]','[data-iphone-handoff]','[data-loan-offer]'])assert.deepEqual(article.querySelectorAll(selector).map(canonicalRecord),originalArticle.querySelectorAll(selector).map(canonicalRecord),selector+' attributes');
