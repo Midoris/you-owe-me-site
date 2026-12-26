@@ -1,0 +1,28 @@
+{
+  "rank": 20,
+  "base": "9f3001f593456935384e05c8e1f0402a2661f588",
+  "files": {
+    "tools/payment-plan-calculator/index.html": {
+      "before": "05607f1260880724e9c7bde8d4552e28e222d10f10e0c7a6b68cc3c1ce497ef4",
+      "after": "e0f3b3f9361861d04f1c5006f9b2d05acee9e7ae5e0faa2b7822dd3c83063094",
+      "fragments": [
+        [
+          "    <meta\n      name=\"description\"\n      content=\"Enter a payment amount to find your payoff date, or set a date to calculate payments. Plan weekly, every two weeks or monthly, with no interest.\"\n    />\n    <meta property=\"og:title\" content=\"Free Payment Plan Calculator | No-Interest Repayment Schedule\" />\n    <meta\n      property=\"og:description\"\n      content=\"Enter a payment amount to find your payoff date, or set a date to calculate payments. Plan weekly, every two weeks or monthly, with no interest.\"\n    />\n    <meta property=\"og:type\" content=\"website\" />\n",
+          "    <meta\n      name=\"description\"\n      content=\"Create a free weekly, biweekly or monthly repayment schedule. See payment amounts and the payoff date, then copy your plan. No interest, fees or sign-up.\"\n    />\n    <meta property=\"og:title\" content=\"Free Payment Plan Calculator | No-Interest Repayment Schedule\" />\n    <meta\n      property=\"og:description\"\n      content=\"Create a free weekly, biweekly or monthly repayment schedule. See payment amounts and the payoff date, then copy your plan. No interest, fees or sign-up.\"\n    />\n    <meta property=\"og:type\" content=\"website\" />\n"
+        ],
+        [
+          "    <meta\n      name=\"twitter:description\"\n      content=\"Enter a payment amount to find your payoff date, or set a date to calculate payments. Plan weekly, every two weeks or monthly, with no interest.\"\n    />\n    <meta name=\"twitter:image\" content=\"https://you-owe-me.com/images/tools/payment-plan-calculator/payment-plan-calculator-hero.webp\" />\n",
+          "    <meta\n      name=\"twitter:description\"\n      content=\"Create a free weekly, biweekly or monthly repayment schedule. See payment amounts and the payoff date, then copy your plan. No interest, fees or sign-up.\"\n    />\n    <meta name=\"twitter:image\" content=\"https://you-owe-me.com/images/tools/payment-plan-calculator/payment-plan-calculator-hero.webp\" />\n"
+        ]
+      ],
+      "expected_title": "Free Payment Plan Calculator | No-Interest Repayment Schedule",
+      "expected_titles": {
+        "og": "Free Payment Plan Calculator | No-Interest Repayment Schedule",
+        "twitter": "Free Payment Plan Calculator | No-Interest Repayment Schedule"
+      },
+      "expected_description": "Enter a payment amount to find your payoff date, or set a date to calculate payments. Plan weekly, every two weeks or monthly, with no interest.",
+      "jsonld_checks": [],
+      "text_checks": []
+    }
+  }
+}

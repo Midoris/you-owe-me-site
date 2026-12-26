@@ -1,5 +1,5 @@
 import {createSeoQueueHistoricalProjection} from '../tests/helpers/reviewed-seo-queue-20261226.mjs';
-const projectSeoQueue=createSeoQueueHistoricalProjection(["blog/how-to-remind-someone-they-owe-you-money-politely/index.html"]);
+const projectSeoQueue=createSeoQueueHistoricalProjection(["blog/how-to-remind-someone-they-owe-you-money-politely/index.html", "tools/payment-plan-calculator/index.html"]);
 import {normalizeReviewedPaymentPlanReaderSource} from '../tests/helpers/reviewed-payment-plan-reader.mjs';
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
@@ -26,7 +26,7 @@ const [
 ] = await Promise.all([
   readFile(new URL("solutions/app-to-track-money-owed/index.html", root), "utf8").then(source => normalizeReviewedStoreNotesSource(source, "solutions/app-to-track-money-owed/index.html")),
   readFile(new URL("tools/roommate-bill-split-calculator/index.html", root), "utf8").then(source => normalizeReviewedRoommateCalculatorStatesSource(source, "tools/roommate-bill-split-calculator/index.html")),
-  readFile(new URL("tools/payment-plan-calculator/index.html", root), "utf8").then(source => normalizeReviewedPaymentPlanEditorialSource(normalizeReviewedPaymentPlanReaderSource(source, "tools/payment-plan-calculator/index.html"), "tools/payment-plan-calculator/index.html")),
+  readFile(new URL("tools/payment-plan-calculator/index.html", root), "utf8").then(source => normalizeReviewedPaymentPlanEditorialSource(normalizeReviewedPaymentPlanReaderSource(projectSeoQueue(source, "tools/payment-plan-calculator/index.html"), "tools/payment-plan-calculator/index.html"), "tools/payment-plan-calculator/index.html")),
   readFile(new URL("blog/how-to-remind-someone-they-owe-you-money-politely/index.html", root), "utf8").then(source => normalizeReviewedReminderEditorialSource(projectSeoQueue(source, "blog/how-to-remind-someone-they-owe-you-money-politely/index.html"), "blog/how-to-remind-someone-they-owe-you-money-politely/index.html")),
   readFile(new URL("styles/iphone-handoff.css", root), "utf8"),
   readFile(new URL("images/shared/iphone-handoff/manifest.json", root), "utf8").then(source => normalizeReviewedGroupPaybackEditorialSource(source, "images/shared/iphone-handoff/manifest.json")),
