@@ -1,0 +1,38 @@
+{
+  "rank": 73,
+  "base": "59227b8732c101e8137402d7c1cd17dbb9bf1e39",
+  "route": "/blog/how-to-track-who-paid-you-back-for-a-group-expense/",
+  "visible": false,
+  "substantive": false,
+  "date_review_required": false,
+  "files": {
+    "blog/how-to-track-who-paid-you-back-for-a-group-expense/index.html": {
+      "before": "aabe6c267606d651e0eb74c492d1e6ba480daae2a048e1bff34dfb1fa45a8aa4",
+      "after": "c4c52272258cedeba8b85ca81b9abfa46b334269b765b31a9bc8c85e7f4fd3f5",
+      "fragments": [
+        [
+          "<html lang=\"en\">\n  <head>\n    <title>Group Expenses | Who Paid You Back and Who Still Owes?</title>\n    <meta charset=\"utf-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n",
+          "<html lang=\"en\">\n  <head>\n    <title>How to Track Who Paid You Back for a Group Expense</title>\n    <meta charset=\"utf-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n"
+        ],
+        [
+          "    <meta\n      name=\"description\"\n      content=\"Track each person’s share in a group payback table. See who paid in full, who sent $30 of their $60 share and who still owes the full amount.\"\n    />\n    <meta property=\"og:title\" content=\"Group Expenses | Who Paid You Back and Who Still Owes?\" />\n    <meta\n      property=\"og:description\"\n      content=\"Track each person’s share in a group payback table. See who paid in full, who sent $30 of their $60 share and who still owes the full amount.\"\n    />\n    <meta property=\"og:site_name\" content=\"You Owe Me\" />\n",
+          "    <meta\n      name=\"description\"\n      content=\"Use a simple group payback table to track each person&rsquo;s share, who paid, who partly paid, who still owes, and what to say next.\"\n    />\n    <meta property=\"og:title\" content=\"How to Track Who Paid You Back for a Group Expense\" />\n    <meta\n      property=\"og:description\"\n      content=\"A practical guide for tracking group gifts, tickets, dinners, deposits, bookings, and shared purchases when one person paid first.\"\n    />\n    <meta property=\"og:site_name\" content=\"You Owe Me\" />\n"
+        ],
+        [
+          "    <meta property=\"article:author\" content=\"Ievgenii Iablonskyi\" />\n    <meta name=\"twitter:card\" content=\"summary_large_image\" />\n    <meta name=\"twitter:title\" content=\"Group Expenses | Who Paid You Back and Who Still Owes?\" />\n    <meta\n      name=\"twitter:description\"\n      content=\"Track each person’s share in a group payback table. See who paid in full, who sent $30 of their $60 share and who still owes the full amount.\"\n    />\n    <meta name=\"twitter:image\" content=\"https://you-owe-me.com/images/blog/group-payback-guide-hero.webp\" />\n",
+          "    <meta property=\"article:author\" content=\"Ievgenii Iablonskyi\" />\n    <meta name=\"twitter:card\" content=\"summary_large_image\" />\n    <meta name=\"twitter:title\" content=\"How to Track Who Paid You Back for a Group Expense\" />\n    <meta\n      name=\"twitter:description\"\n      content=\"Track each person&rsquo;s share, paid-back amount, partial paybacks, and what is still open after a group expense.\"\n    />\n    <meta name=\"twitter:image\" content=\"https://you-owe-me.com/images/blog/group-payback-guide-hero.webp\" />\n"
+        ]
+      ],
+      "expected_title": "Group Expenses | Who Paid You Back and Who Still Owes?",
+      "expected_meta": {
+        "og:title": "Group Expenses | Who Paid You Back and Who Still Owes?",
+        "twitter:title": "Group Expenses | Who Paid You Back and Who Still Owes?",
+        "description": "Track each person’s share in a group payback table. See who paid in full, who sent $30 of their $60 share and who still owes the full amount.",
+        "og:description": "Track each person’s share in a group payback table. See who paid in full, who sent $30 of their $60 share and who still owes the full amount.",
+        "twitter:description": "Track each person’s share in a group payback table. See who paid in full, who sent $30 of their $60 share and who still owes the full amount."
+      },
+      "jsonld_checks": [],
+      "jsonld_software_removed": []
+    }
+  }
+}

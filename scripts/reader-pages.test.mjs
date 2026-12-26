@@ -1,5 +1,5 @@
 import {createContinuationHistoricalProjection} from '../tests/helpers/reviewed-seo-continuation-20261226.mjs';
-const projectContinuation=createContinuationHistoricalProjection(["quick-start/index.html","solutions/elderly-parent-expense-tracker/index.html","blog/how-to-handle-awkward-money-conversations/index.html","solutions/client-payment-records/index.html"]);
+const projectContinuation=createContinuationHistoricalProjection(["quick-start/index.html","solutions/elderly-parent-expense-tracker/index.html","blog/how-to-handle-awkward-money-conversations/index.html","solutions/client-payment-records/index.html","blog/how-to-track-who-paid-you-back-for-a-group-expense/index.html","reviews/index.html"]);
 import assert from 'node:assert/strict';
 import {execFileSync} from 'node:child_process';
 import {readFileSync} from 'node:fs';
