@@ -1,0 +1,39 @@
+{
+  "rank": 103,
+  "base": "59227b8732c101e8137402d7c1cd17dbb9bf1e39",
+  "route": "/blog/how-to-import-loan-history/",
+  "visible": false,
+  "substantive": false,
+  "date_review_required": false,
+  "files": {
+    "blog/how-to-import-loan-history/index.html": {
+      "before": "9291b3f2c6d6260475de156db66e1ee6380e1c452e94a5b60734e0308d7c21d4",
+      "after": "22cad186493e473bc0b7fb56b7ffd6d79f2a5bbd963f904471e82e5b3329d7e7",
+      "fragments": [
+        [
+          "<head>\n<meta charset=\"utf-8\" />\n<title>How to Import Loan History from Excel, CSV, Notes or Photos</title>\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n<meta name=\"apple-itunes-app\" content=\"app-id=1147058670, affiliate-data=pt=117888502&amp;ct=website_smart_banner\" />\n",
+          "<head>\n<meta charset=\"utf-8\" />\n<title>Import Loan History from Excel, CSV, Notes or Photos | You Owe Me</title>\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n<meta name=\"apple-itunes-app\" content=\"app-id=1147058670, affiliate-data=pt=117888502&amp;ct=website_smart_banner\" />\n"
+        ],
+        [
+          "<link rel=\"icon\" href=\"/favicon.ico\" sizes=\"any\" />\n<link rel=\"apple-touch-icon\" href=\"/images/shared/brand/icon_3_0.png\" />\n<meta property=\"og:title\" content=\"How to Import Loan History from Excel, CSV, Notes or Photos\" />\n<meta property=\"og:description\" content=\"Move one loan history from Excel, CSV, notes or a photo into You Owe Me. Try example files, check repayments and balances, and continue on your iPhone.\" />\n<meta property=\"og:type\" content=\"article\" />\n",
+          "<link rel=\"icon\" href=\"/favicon.ico\" sizes=\"any\" />\n<link rel=\"apple-touch-icon\" href=\"/images/shared/brand/icon_3_0.png\" />\n<meta property=\"og:title\" content=\"Import Loan History from Excel, CSV, Notes or Photos | You Owe Me\" />\n<meta property=\"og:description\" content=\"Move one loan history from Excel, CSV, notes or a photo into You Owe Me. Try example files, check repayments and balances, and continue on your iPhone.\" />\n<meta property=\"og:type\" content=\"article\" />\n"
+        ],
+        [
+          "<meta property=\"article:modified_time\" content=\"2026-10-27\" />\n<meta name=\"twitter:card\" content=\"summary\" />\n<meta name=\"twitter:title\" content=\"How to Import Loan History from Excel, CSV, Notes or Photos\" />\n<meta name=\"twitter:description\" content=\"Move one loan history from Excel, CSV, notes or a photo into You Owe Me. Try example files, check repayments and balances, and continue on your iPhone.\" />\n<meta name=\"twitter:image\" content=\"https://you-owe-me.com/images/shared/brand/icon_3_0.png\" />\n",
+          "<meta property=\"article:modified_time\" content=\"2026-10-27\" />\n<meta name=\"twitter:card\" content=\"summary\" />\n<meta name=\"twitter:title\" content=\"Import Loan History from Excel, CSV, Notes or Photos | You Owe Me\" />\n<meta name=\"twitter:description\" content=\"Move one loan history from Excel, CSV, notes or a photo into You Owe Me. Try example files, check repayments and balances, and continue on your iPhone.\" />\n<meta name=\"twitter:image\" content=\"https://you-owe-me.com/images/shared/brand/icon_3_0.png\" />\n"
+        ]
+      ],
+      "expected_title": "How to Import Loan History from Excel, CSV, Notes or Photos",
+      "expected_meta": {
+        "og:title": "How to Import Loan History from Excel, CSV, Notes or Photos",
+        "twitter:title": "How to Import Loan History from Excel, CSV, Notes or Photos",
+        "description": "Move one loan history from Excel, CSV, notes or a photo into You Owe Me. Try example files, check repayments and balances, and continue on your iPhone.",
+        "og:description": "Move one loan history from Excel, CSV, notes or a photo into You Owe Me. Try example files, check repayments and balances, and continue on your iPhone.",
+        "twitter:description": "Move one loan history from Excel, CSV, notes or a photo into You Owe Me. Try example files, check repayments and balances, and continue on your iPhone."
+      },
+      "jsonld_checks": [],
+      "jsonld_software_removed": [],
+      "expected_h1": null
+    }
+  }
+}
