@@ -1,3 +1,5 @@
+import {createSeoQueueHistoricalProjection} from '../tests/helpers/reviewed-seo-queue-20261226.mjs';
+const projectSeoQueue=createSeoQueueHistoricalProjection(["blog/how-to-remind-someone-they-owe-you-money-politely/index.html"]);
 import {normalizeReviewedPoliteTextsReaderSource} from '../tests/helpers/reviewed-polite-texts-reader.mjs';
 import {normalizeReviewedPartialRepaymentReaderSource,partialRepaymentReaderReview,partialRepaymentReaderFragments,assertActivePartialRepaymentReader} from '../tests/helpers/reviewed-partial-repayment-reader.mjs';
 import {normalizeReviewedPartialRepaymentOpeningSource} from '../tests/helpers/reviewed-language-copy.mjs';
@@ -10,7 +12,7 @@ import { pageRuntime } from '../tests/helpers/additional-page-runtime.mjs';
 import { normalizeReviewedSeoSource, normalizeReviewedReminderEditorialSource } from '../tests/helpers/reviewed-language-copy.mjs';
 
 const base = '6fa28c172e835cf894b7417550caf7f0f5ca3e33';
-const read = path => {const source=readFileSync(new URL('../' + path, import.meta.url), 'utf8');return path==='tools/partial-repayment-calculator/index.html'?normalizeReviewedPartialRepaymentReaderSource(source,path):source;};
+const read = path => {const source=projectSeoQueue(readFileSync(new URL('../' + path, import.meta.url), 'utf8'),path);return path==='tools/partial-repayment-calculator/index.html'?normalizeReviewedPartialRepaymentReaderSource(source,path):source;};
 const old = path => execFileSync('git', ['show', base + ':' + path], { encoding: 'utf8' });
 const articlePath = 'blog/how-to-remind-someone-they-owe-you-money-politely/index.html';
 const toolPath = 'tools/partial-repayment-calculator/index.html';

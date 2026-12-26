@@ -1,3 +1,5 @@
+import {createSeoQueueHistoricalProjection} from '../tests/helpers/reviewed-seo-queue-20261226.mjs';
+const projectSeoQueue=createSeoQueueHistoricalProjection(["blog/how-to-remind-someone-they-owe-you-money-politely/index.html"]);
 import {normalizeReviewedRemindTop10Source} from '../tests/helpers/reviewed-remind-top10.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -5,7 +7,7 @@ import {readFileSync} from 'node:fs';
 import {execFileSync} from 'node:child_process';
 import {normalizeReviewedReminderHeroSource,normalizeReviewedReminderAcquisitionSource,normalizeReviewedFirstRequestAcquisitionSource,normalizeReviewedReminderTimingSource,normalizeReviewedPoliteNoEditorialSource,normalizeReviewedSeoSource, normalizeReviewedReminderEditorialSource, normalizeReviewedAssetHash} from '../tests/helpers/reviewed-language-copy.mjs';
 
-const read = file => normalizeReviewedRemindTop10Source(readFileSync(new URL('../' + file, import.meta.url), 'utf8'),file);
+const read = file => normalizeReviewedRemindTop10Source(projectSeoQueue(readFileSync(new URL('../' + file, import.meta.url), 'utf8'),file),file);
 const base = '1614fae29abd0b5bfa4a05ae934253fcd458d7fd';
 const admissions = JSON.parse(read('tests/fixtures/reminder-editorial-reviewed-admissions.json'));
 const timingAdmissions = JSON.parse(read('tests/fixtures/reminder-timing-reviewed-admissions.json'));

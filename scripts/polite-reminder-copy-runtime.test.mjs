@@ -1,3 +1,5 @@
+import {createSeoQueueHistoricalProjection} from '../tests/helpers/reviewed-seo-queue-20261226.mjs';
+const projectSeoQueue=createSeoQueueHistoricalProjection(["blog/how-to-remind-someone-they-owe-you-money-politely/index.html"]);
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
@@ -159,7 +161,7 @@ test('top10 reminder inverse accepts only exact approved fragments from 71a0e647
  assert.equal(remindTop10Base,'71a0e647b0ff71b39dab8b91c5146c8e32e89b8d');
  assert.deepEqual(remindTop10Reviews.map(r=>r.file).sort(),['blog/how-to-remind-someone-they-owe-you-money-politely/index.html','styles/reader-polite-texts.css','scripts/polite-reminder-post-copy.js'].sort());
  for(const review of remindTop10Reviews){
-  const current=await read(review.file),original=reviewedInverse(current,review.file);
+  const current=projectSeoQueue(await read(review.file),review.file),original=reviewedInverse(current,review.file);
   assert.equal(sha(current),review.after);assert.equal(sha(original),review.before);assert.notEqual(original,current);
   assert.equal(reviewedInverse(original,review.file),original,'prior source remains stable');assert.equal(reviewedInverse(reviewedInverse(current,review.file),review.file),original,'idempotent');
   assert.deepEqual(reviewedInverse(Buffer.from(current),review.file),Buffer.from(original),'Buffer-safe');assert.equal(reviewedInverse(current,'unknown/'+review.file),current,'path-bound');

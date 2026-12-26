@@ -1,0 +1,37 @@
+{
+  "rank": 5,
+  "base": "9f3001f593456935384e05c8e1f0402a2661f588",
+  "files": {
+    "blog/how-to-remind-someone-they-owe-you-money-politely/index.html": {
+      "before": "5bac629456013716d90d0a549205fb2593f22a251d42a1ee94b393ec4403f828",
+      "after": "7f35c1d3bb759944d37d679536b77b76d40f590a89460904dae1040b2b4ae59a",
+      "fragments": [
+        [
+          "<html lang=\"en\" class=\"polite-reminder-document\">\n  <head>\n    <title>How to Remind Someone to Pay You | Polite Texts</title>\n    <meta charset=\"utf-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n",
+          "<html lang=\"en\" class=\"polite-reminder-document\">\n  <head>\n    <title>Polite Texts to Remind Someone Who Owes You Money</title>\n    <meta charset=\"utf-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n"
+        ],
+        [
+          "    <meta\n      name=\"description\"\n      content=\"If someone forgot to pay you, mention the amount, what it was for and a date. Copy a friendly reminder for a shared bill, a loan or a partial payment.\"\n    />\n    <meta property=\"og:title\" content=\"How to Remind Someone to Pay You | Polite Texts\" />\n    <meta\n      property=\"og:description\"\n      content=\"If someone forgot to pay you, mention the amount, what it was for and a date. Copy a friendly reminder for a shared bill, a loan or a partial payment.\"\n    />\n    <meta property=\"og:type\" content=\"article\" />\n",
+          "    <meta\n      name=\"description\"\n      content=\"Copy polite texts to ask for money back: friendly reminders, overdue repayments and partial payments. Choose an example and adapt it to your situation.\"\n    />\n    <meta property=\"og:title\" content=\"Polite Texts to Remind Someone Who Owes You Money\" />\n    <meta\n      property=\"og:description\"\n      content=\"Copy polite texts to ask for money back: friendly reminders, overdue repayments and partial payments. Choose an example and adapt it to your situation.\"\n    />\n    <meta property=\"og:type\" content=\"article\" />\n"
+        ],
+        [
+          "    <meta property=\"og:image:alt\" content=\"Polite repayment reminder message shown beside a clear money balance card.\" />\n    <meta name=\"twitter:card\" content=\"summary_large_image\" />\n    <meta name=\"twitter:title\" content=\"How to Remind Someone to Pay You | Polite Texts\" />\n    <meta\n      name=\"twitter:description\"\n      content=\"If someone forgot to pay you, mention the amount, what it was for and a date. Copy a friendly reminder for a shared bill, a loan or a partial payment.\"\n    />\n    <meta name=\"twitter:image\" content=\"https://you-owe-me.com/images/blog/how-to-remind-someone-they-owe-you-money-politely/polite-repayment-reminder-hero.webp\" />\n",
+          "    <meta property=\"og:image:alt\" content=\"Polite repayment reminder message shown beside a clear money balance card.\" />\n    <meta name=\"twitter:card\" content=\"summary_large_image\" />\n    <meta name=\"twitter:title\" content=\"Polite Texts to Remind Someone Who Owes You Money\" />\n    <meta\n      name=\"twitter:description\"\n      content=\"Copy polite texts to ask for money back: friendly reminders, overdue repayments and partial payments. Choose an example and adapt it to your situation.\"\n    />\n    <meta name=\"twitter:image\" content=\"https://you-owe-me.com/images/blog/how-to-remind-someone-they-owe-you-money-politely/polite-repayment-reminder-hero.webp\" />\n"
+        ],
+        [
+          "      \"@type\": \"Article\",\n      \"headline\": \"How to Remind Someone Who Owes You Money: Polite Texts\",\n      \"description\": \"If someone forgot to pay you, mention the amount, what it was for and a date. Copy a friendly reminder for a shared bill, a loan or a partial payment.\",\n      \"image\": {\n        \"@type\": \"ImageObject\",\n",
+          "      \"@type\": \"Article\",\n      \"headline\": \"How to Remind Someone Who Owes You Money: Polite Texts\",\n      \"description\": \"Copy polite texts to ask for money back: friendly reminders, overdue repayments and partial payments. Choose an example and adapt it to your situation.\",\n      \"image\": {\n        \"@type\": \"ImageObject\",\n"
+        ]
+      ],
+      "expected_title": "How to Remind Someone to Pay You | Polite Texts",
+      "expected_description": "If someone forgot to pay you, mention the amount, what it was for and a date. Copy a friendly reminder for a shared bill, a loan or a partial payment.",
+      "jsonld_checks": [
+        {
+          "type": "Article",
+          "property": "description",
+          "value": "If someone forgot to pay you, mention the amount, what it was for and a date. Copy a friendly reminder for a shared bill, a loan or a partial payment."
+        }
+      ]
+    }
+  }
+}

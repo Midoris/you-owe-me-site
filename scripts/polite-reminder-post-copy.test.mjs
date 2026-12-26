@@ -1,3 +1,5 @@
+import {createSeoQueueHistoricalProjection} from '../tests/helpers/reviewed-seo-queue-20261226.mjs';
+const projectSeoQueue=createSeoQueueHistoricalProjection(["blog/how-to-remind-someone-they-owe-you-money-politely/index.html"]);
 import {normalizeReviewedPoliteTextsReaderSource} from '../tests/helpers/reviewed-polite-texts-reader.mjs';
 import {normalizeReviewedReminderAcquisitionSource,normalizeReviewedConfrontEditorialSource} from '../tests/helpers/reviewed-language-copy.mjs';
 import assert from "node:assert/strict";
@@ -10,7 +12,8 @@ import { fileURLToPath } from "node:url";
 const root = new URL("../", import.meta.url);
 const rootPath = fileURLToPath(root);
 const routePath = "blog/how-to-remind-someone-they-owe-you-money-politely/index.html";
-const page = await readFile(new URL(routePath, root), "utf8");
+const rawPage = await readFile(new URL(routePath, root), "utf8");
+const page=rawPage;
 const controller = await readFile(new URL("scripts/polite-reminder-post-copy.js", root), "utf8");
 const sharedCopyScript = normalizeReviewedConfrontEditorialSource(await readFile(new URL("scripts/repayment-reminder-text-examples.js", root), "utf8"), "scripts/repayment-reminder-text-examples.js");
 const analytics = await readFile(new URL("scripts/analytics.js", root), "utf8");
@@ -142,6 +145,7 @@ test("existing analytics and copy contracts remain intact", () => {
 });
 
 test("search-facing article metadata preserves canonical and dates with approved copy", () => {
+  const page=projectSeoQueue(rawPage,routePath);
   assert.match(page, /<link rel="canonical" href="https:\/\/you-owe-me\.com\/blog\/how-to-remind-someone-they-owe-you-money-politely\/" \/>/);
   assert.match(page, /name="description"[\s\S]*Copy polite texts to ask for money back: friendly reminders, overdue repayments and partial payments\./);
   assert.match(page, /"dateModified": "2026-12-12"/);

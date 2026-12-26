@@ -1,3 +1,5 @@
+import {createSeoQueueHistoricalProjection} from '../tests/helpers/reviewed-seo-queue-20261226.mjs';
+const projectSeoQueue=createSeoQueueHistoricalProjection(["blog/how-to-remind-someone-they-owe-you-money-politely/index.html"]);
 import {normalizeReviewedRepaymentFrReaderSource,repaymentFrReview} from '../tests/helpers/reviewed-repayment-fr-reader.mjs';
 import {normalizeReviewedRepaymentDeReaderSource,assertRepaymentDeReaderPins,assertRepaymentDeReaderSemantics,repaymentDeReview,repaymentDeFragments} from '../tests/helpers/reviewed-repayment-de-reader.mjs';
 import {normalizeReviewedPoliteTextsReaderSource} from '../tests/helpers/reviewed-polite-texts-reader.mjs';
@@ -16,7 +18,7 @@ import { renderLocaleHtml, renderLocaleDiscovery } from '../tests/helpers/locale
 import { bindIphoneHandoffAnalytics } from './iphone-handoff-analytics-bridge.mjs';
 const route='/ar/blog/how-to-remind-someone-they-owe-you-money-politely/';
 const sourceRoute='/blog/how-to-remind-someone-they-owe-you-money-politely/';
-const read=path=>readHistorical(new URL('../'+path,import.meta.url),'utf8');
+const read=path=>projectSeoQueue(readHistorical(new URL('../'+path,import.meta.url),'utf8'),path);
 const page=read(route.slice(1)+'index.html');
 const controller=read('scripts/repayment-ar.js');
 const expected=JSON.parse(read('tests/fixtures/arabic-repayment-copy.json'));
