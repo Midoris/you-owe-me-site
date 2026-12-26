@@ -1,3 +1,5 @@
+import {createContinuationHistoricalProjection} from '../tests/helpers/reviewed-seo-continuation-20261226.mjs';
+const projectContinuation=createContinuationHistoricalProjection(["fr/blog/comment-reclamer-son-argent-poliment/index.html"]);
 import {createSeoQueueHistoricalProjection} from '../tests/helpers/reviewed-seo-queue-20261226.mjs';
 const projectSeoQueue=createSeoQueueHistoricalProjection(["blog/how-to-remind-someone-they-owe-you-money-politely/index.html"]);
 import {normalizeReviewedRepaymentFrReaderSource,repaymentFrReview} from '../tests/helpers/reviewed-repayment-fr-reader.mjs';
@@ -18,7 +20,7 @@ import { renderLocaleHtml, renderLocaleDiscovery } from '../tests/helpers/locale
 import { bindIphoneHandoffAnalytics } from './iphone-handoff-analytics-bridge.mjs';
 const route='/ar/blog/how-to-remind-someone-they-owe-you-money-politely/';
 const sourceRoute='/blog/how-to-remind-someone-they-owe-you-money-politely/';
-const read=path=>projectSeoQueue(readHistorical(new URL('../'+path,import.meta.url),'utf8'),path);
+const read=path=>projectSeoQueue(projectContinuation(readHistorical(new URL('../'+path,import.meta.url),'utf8'),path),path);
 const page=read(route.slice(1)+'index.html');
 const controller=read('scripts/repayment-ar.js');
 const expected=JSON.parse(read('tests/fixtures/arabic-repayment-copy.json'));
@@ -149,7 +151,7 @@ test('078 QR preserves the exact replaced badge space only in the eligible visib
 const deReaderFile=repaymentDeReview.file;
 const deReaderRaw=read(deReaderFile);
 const deReaderOriginal=execFileSync('git',['show','9f9ffa29:'+deReaderFile],{encoding:'utf8',maxBuffer:10*1024*1024});
-const deReaderRead=file=>readHistorical(new URL('../'+file,import.meta.url));
+const deReaderRead=file=>projectContinuation(readHistorical(new URL('../'+file,import.meta.url)),file);
 const deReaderAssert=raw=>assertRepaymentDeReaderSemantics(raw,deReaderOriginal,deReaderRead);
 
 test('086 exact reviewed inverse is route-bound, byte-bound, idempotent and rejects every changed fragment',()=>{

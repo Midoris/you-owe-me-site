@@ -1,0 +1,43 @@
+{
+  "rank": 23,
+  "base": "59227b8732c101e8137402d7c1cd17dbb9bf1e39",
+  "route": "/fr/blog/comment-reclamer-son-argent-poliment/",
+  "visible": false,
+  "substantive": false,
+  "date_review_required": false,
+  "files": {
+    "fr/blog/comment-reclamer-son-argent-poliment/index.html": {
+      "before": "ddcf739c59deec5f70aa625b65d2bd4199a112f49148188b445e04aa418850bf",
+      "after": "43450c4a6120bfd7e06dd3f86c1f63363fa8ba973b643dc682e27211df9d423d",
+      "fragments": [
+        [
+          "    <link rel=\"alternate\" hreflang=\"x-default\" href=\"https://you-owe-me.com/blog/how-to-remind-someone-they-owe-you-money-politely/\" />\n    <!-- locale-alternates:end -->\n    <meta name=\"description\" content=\"Vous avez prêté de l’argent à un proche ? Adaptez l’un des 10 SMS pour demander une date de remboursement ou rappeler la somme qui reste à payer.\" />\n    <meta property=\"og:title\" content=\"Comment réclamer son argent poliment par SMS | You Owe Me\" />\n    <meta property=\"og:description\" content=\"Vous avez prêté de l’argent à un proche ? Adaptez l’un des 10 SMS pour demander une date de remboursement ou rappeler la somme qui reste à payer.\" />\n    <meta property=\"og:site_name\" content=\"You Owe Me\" />\n    <meta property=\"og:type\" content=\"article\" />\n",
+          "    <link rel=\"alternate\" hreflang=\"x-default\" href=\"https://you-owe-me.com/blog/how-to-remind-someone-they-owe-you-money-politely/\" />\n    <!-- locale-alternates:end -->\n    <meta name=\"description\" content=\"10 messages à adapter pour demander un remboursement, suivre un paiement partiel et garder un solde clair avec You Owe Me sur iPhone et iPad.\" />\n    <meta property=\"og:title\" content=\"Comment réclamer son argent poliment par SMS | You Owe Me\" />\n    <meta property=\"og:description\" content=\"10 messages à adapter pour demander un remboursement, suivre un paiement partiel et garder un solde clair avec You Owe Me sur iPhone et iPad.\" />\n    <meta property=\"og:site_name\" content=\"You Owe Me\" />\n    <meta property=\"og:type\" content=\"article\" />\n"
+        ],
+        [
+          "    <meta name=\"twitter:card\" content=\"summary\" />\n    <meta name=\"twitter:title\" content=\"Comment réclamer son argent poliment par SMS | You Owe Me\" />\n    <meta name=\"twitter:description\" content=\"Vous avez prêté de l’argent à un proche ? Adaptez l’un des 10 SMS pour demander une date de remboursement ou rappeler la somme qui reste à payer.\" />\n    <meta name=\"twitter:image\" content=\"https://you-owe-me.com/images/shared/brand/icon_3_0.png\" />\n    <script type=\"application/ld+json\">\n",
+          "    <meta name=\"twitter:card\" content=\"summary\" />\n    <meta name=\"twitter:title\" content=\"Comment réclamer son argent poliment par SMS | You Owe Me\" />\n    <meta name=\"twitter:description\" content=\"10 messages à adapter pour demander un remboursement, suivre un paiement partiel et garder un solde clair avec You Owe Me sur iPhone et iPad.\" />\n    <meta name=\"twitter:image\" content=\"https://you-owe-me.com/images/shared/brand/icon_3_0.png\" />\n    <script type=\"application/ld+json\">\n"
+        ],
+        [
+          "      \"@type\": \"Article\",\n      \"headline\": \"Comment réclamer son argent poliment par SMS\",\n      \"description\": \"Vous avez prêté de l’argent à un proche ? Adaptez l’un des 10 SMS pour demander une date de remboursement ou rappeler la somme qui reste à payer.\",\n      \"url\": \"https://you-owe-me.com/fr/blog/comment-reclamer-son-argent-poliment/\",\n      \"inLanguage\": \"fr\",\n",
+          "      \"@type\": \"Article\",\n      \"headline\": \"Comment réclamer son argent poliment par SMS\",\n      \"description\": \"10 messages à adapter pour demander un remboursement, suivre un paiement partiel et garder un solde clair avec You Owe Me sur iPhone et iPad.\",\n      \"url\": \"https://you-owe-me.com/fr/blog/comment-reclamer-son-argent-poliment/\",\n      \"inLanguage\": \"fr\",\n"
+        ]
+      ],
+      "expected_title": "Comment réclamer son argent poliment par SMS | You Owe Me",
+      "expected_meta": {
+        "og:title": "Comment réclamer son argent poliment par SMS | You Owe Me",
+        "twitter:title": "Comment réclamer son argent poliment par SMS | You Owe Me",
+        "description": "Vous avez prêté de l’argent à un proche ? Adaptez l’un des 10 SMS pour demander une date de remboursement ou rappeler la somme qui reste à payer.",
+        "og:description": "Vous avez prêté de l’argent à un proche ? Adaptez l’un des 10 SMS pour demander une date de remboursement ou rappeler la somme qui reste à payer.",
+        "twitter:description": "Vous avez prêté de l’argent à un proche ? Adaptez l’un des 10 SMS pour demander une date de remboursement ou rappeler la somme qui reste à payer."
+      },
+      "jsonld_checks": [
+        {
+          "type": "Article",
+          "property": "description",
+          "value": "Vous avez prêté de l’argent à un proche ? Adaptez l’un des 10 SMS pour demander une date de remboursement ou rappeler la somme qui reste à payer."
+        }
+      ]
+    }
+  }
+}

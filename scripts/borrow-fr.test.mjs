@@ -1,3 +1,5 @@
+import {createContinuationHistoricalProjection} from '../tests/helpers/reviewed-seo-continuation-20261226.mjs';
+const projectContinuation=createContinuationHistoricalProjection(["fr/blog/comment-reclamer-son-argent-poliment/index.html"]);
 import {createSeoQueueHistoricalProjection} from '../tests/helpers/reviewed-seo-queue-20261226.mjs';
 const projectSeoQueue=createSeoQueueHistoricalProjection(["blog/how-to-ask-to-borrow-money-from-a-friend-without-making-it-awkward/index.html", "fr/blog/comment-demander-de-l-argent-a-un-ami/index.html", "content/content-registry.mjs", "content/site-locales.mjs"]);
 import {normalizeReviewedFrTop10Source} from '../tests/helpers/reviewed-fr-top10.mjs';
@@ -22,7 +24,7 @@ import { bindIphoneHandoffAnalytics } from './iphone-handoff-analytics-bridge.mj
 const route='/fr/blog/comment-demander-de-l-argent-a-un-ami/';
 const sourceRoute='/blog/how-to-ask-to-borrow-money-from-a-friend-without-making-it-awkward/';
 // Existing route/history guards assess the exact reviewed inverse; current raw behavior is covered in fr-top10.test.mjs.
-const read=path=>normalizeReviewedFrTop10Source(projectSeoQueue(readHistorical(new URL('../'+path,import.meta.url),'utf8'),path),path);
+const read=path=>normalizeReviewedFrTop10Source(projectSeoQueue(projectContinuation(readHistorical(new URL('../'+path,import.meta.url),'utf8'),path),path),path);
 const page=read(route.slice(1)+'index.html');
 const controller=read('scripts/borrow-fr.js');
 const expected=JSON.parse(read('tests/fixtures/french-borrow-copy.json'));
@@ -143,7 +145,7 @@ test('French borrowing acquisition mutations and duplicates stay visible against
 
 //094 historical restoration above applies only to its explicit Arabic filename.
 //All runtime and new semantic assertions below use the actual raw document.
-const ar94Read=f=>readHistorical(new URL('../'+f,import.meta.url)),ar94Raw=ar94Read(borrowArReview.file).toString(),ar94Old=execFileSync('git',['show','9f9ffa29:'+borrowArReview.file],{encoding:'utf8'}),ar94Controller=ar94Read('scripts/borrow-ar.js').toString(),ar94Css=ar94Read(borrowArReview.cssFile).toString(),ar94Expected=JSON.parse(ar94Read('tests/fixtures/arabic-borrow-copy.json'));
+const ar94Read=f=>projectContinuation(readHistorical(new URL('../'+f,import.meta.url)),f),ar94Raw=ar94Read(borrowArReview.file).toString(),ar94Old=execFileSync('git',['show','9f9ffa29:'+borrowArReview.file],{encoding:'utf8'}),ar94Controller=ar94Read('scripts/borrow-ar.js').toString(),ar94Css=ar94Read(borrowArReview.cssFile).toString(),ar94Expected=JSON.parse(ar94Read('tests/fixtures/arabic-borrow-copy.json'));
 const ar94Records=[...ar94Expected.messages,{template:'ar_friend_borrow_record',tone:'clear',category:'record',payload:ar94Expected.record}],ar94Hash=x=>createHash('sha256').update(x).digest('hex');
 test('094 exact reviewed route,dependencies and unique reversible fragments restore9f with path,Buffer,parent and mutation boundaries',()=>{
  const r=borrowArReview;assertReviewedBorrowArReader(ar94Raw,ar94Old,ar94Read);assert.equal(normalizeReviewedBorrowArReaderSource(ar94Raw,r.file),ar94Old);assert.equal(normalizeReviewedBorrowArReaderSource(Buffer.from(ar94Raw),r.file).toString(),ar94Old);assert.equal(normalizeReviewedBorrowArReaderSource(ar94Old,r.file),ar94Old);assert.equal(normalizeReviewedBorrowArReaderSource(normalizeReviewedBorrowArReaderSource(ar94Raw,r.file),r.file),ar94Old);
