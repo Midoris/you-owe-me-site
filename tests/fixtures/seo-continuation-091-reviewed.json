@@ -1,0 +1,44 @@
+{
+  "rank": 91,
+  "base": "59227b8732c101e8137402d7c1cd17dbb9bf1e39",
+  "route": "/compare/splitwise-alternative/",
+  "visible": false,
+  "substantive": false,
+  "date_review_required": false,
+  "files": {
+    "compare/splitwise-alternative/index.html": {
+      "before": "90b9f9eac57d84ccbae8e136bc29a0b0d39c3c702fcea7362ed4e9fcabd4bf9c",
+      "after": "9355a3975741f8b27128cafe7883c05d75db9b8b2ceac23949d7d93769e12045",
+      "fragments": [
+        [
+          "    <meta\n      name=\"description\"\n      content=\"Compare Splitwise with You Owe Me for iPhone and iPad. See who can add expenses, how to record partial repayments and what a shared link shows.\"\n    />\n    <meta property=\"og:title\" content=\"Splitwise Alternative for Ongoing Expenses | You Owe Me\" />\n    <meta\n      property=\"og:description\"\n      content=\"Compare Splitwise with You Owe Me for iPhone and iPad. See who can add expenses, how to record partial repayments and what a shared link shows.\"\n    />\n    <meta property=\"og:type\" content=\"website\" />\n",
+          "    <meta\n      name=\"description\"\n      content=\"Compare Splitwise and You Owe Me by who adds expenses, how repayments are recorded, and how you share a balance or track a paid-first group cost.\"\n    />\n    <meta property=\"og:title\" content=\"Splitwise Alternative for Ongoing Expenses | You Owe Me\" />\n    <meta\n      property=\"og:description\"\n      content=\"Compare Splitwise and You Owe Me by who adds expenses, how repayments are recorded, and how you share a balance or track a paid-first group cost.\"\n    />\n    <meta property=\"og:type\" content=\"website\" />\n"
+        ],
+        [
+          "    <meta\n      name=\"twitter:description\"\n      content=\"Compare Splitwise with You Owe Me for iPhone and iPad. See who can add expenses, how to record partial repayments and what a shared link shows.\"\n    />\n    <meta name=\"twitter:image\" content=\"https://you-owe-me.com/images/compare/splitwise-alternative/splitwise-alternative-hero.webp\" />\n",
+          "    <meta\n      name=\"twitter:description\"\n      content=\"Compare Splitwise and You Owe Me by who adds expenses, how repayments are recorded, and how you share a balance or track a paid-first group cost.\"\n    />\n    <meta name=\"twitter:image\" content=\"https://you-owe-me.com/images/compare/splitwise-alternative/splitwise-alternative-hero.webp\" />\n"
+        ],
+        [
+          "      \"@type\": \"WebPage\",\n      \"name\": \"Splitwise Alternative for Ongoing Expenses | You Owe Me\",\n      \"description\": \"Compare Splitwise with You Owe Me for iPhone and iPad. See who can add expenses, how to record partial repayments and what a shared link shows.\",\n      \"url\": \"https://you-owe-me.com/compare/splitwise-alternative/\",\n      \"isPartOf\": \"https://you-owe-me.com/compare/\",\n",
+          "      \"@type\": \"WebPage\",\n      \"name\": \"Splitwise Alternative for Ongoing Expenses | You Owe Me\",\n      \"description\": \"Compare Splitwise and You Owe Me by who adds expenses, how repayments are recorded, and how you share a balance or track a paid-first group cost.\",\n      \"url\": \"https://you-owe-me.com/compare/splitwise-alternative/\",\n      \"isPartOf\": \"https://you-owe-me.com/compare/\",\n"
+        ]
+      ],
+      "expected_title": "Splitwise Alternative for Ongoing Expenses | You Owe Me",
+      "expected_meta": {
+        "og:title": "Splitwise Alternative for Ongoing Expenses | You Owe Me",
+        "twitter:title": "Splitwise Alternative for Ongoing Expenses | You Owe Me",
+        "description": "Compare Splitwise with You Owe Me for iPhone and iPad. See who can add expenses, how to record partial repayments and what a shared link shows.",
+        "og:description": "Compare Splitwise with You Owe Me for iPhone and iPad. See who can add expenses, how to record partial repayments and what a shared link shows.",
+        "twitter:description": "Compare Splitwise with You Owe Me for iPhone and iPad. See who can add expenses, how to record partial repayments and what a shared link shows."
+      },
+      "jsonld_checks": [
+        {
+          "type": "WebPage",
+          "property": "description",
+          "value": "Compare Splitwise with You Owe Me for iPhone and iPad. See who can add expenses, how to record partial repayments and what a shared link shows."
+        }
+      ],
+      "jsonld_software_removed": []
+    }
+  }
+}
