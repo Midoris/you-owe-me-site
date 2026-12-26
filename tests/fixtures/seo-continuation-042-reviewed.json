@@ -1,0 +1,37 @@
+{
+  "rank": 42,
+  "base": "59227b8732c101e8137402d7c1cd17dbb9bf1e39",
+  "route": "/tools/polite-payback-reminder-generator/",
+  "visible": false,
+  "substantive": false,
+  "date_review_required": false,
+  "files": {
+    "tools/polite-payback-reminder-generator/index.html": {
+      "before": "ec9e423a279c5a52922e095d9f43da6b5ea9aeab587847d425703021ced0c879",
+      "after": "cba60e36f74467884fb565368a4f74fe9a41a73c12a30cc45f49ad346697a68b",
+      "fragments": [
+        [
+          "<html lang=\"en\" class=\"payback-editorial-document\">\n  <head>\n    <title>Polite Payback Reminder Generator | You Owe Me</title>\n    <meta charset=\"utf-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n",
+          "<html lang=\"en\" class=\"payback-editorial-document\">\n  <head>\n    <title>Polite Payback Reminder Generator | Ask to Be Paid Back | You Owe Me</title>\n    <meta charset=\"utf-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n"
+        ],
+        [
+          "    <meta\n      name=\"description\"\n      content=\"Write a short text to remind someone to pay you back or explain when you can repay them. Choose a tone and copy the draft. The tool never sends it.\"\n    />\n    <meta property=\"og:title\" content=\"Polite Payback Reminder Generator | You Owe Me\" />\n    <meta\n      property=\"og:description\"\n      content=\"Write a short text to remind someone to pay you back or explain when you can repay them. Choose a tone and copy the draft. The tool never sends it.\"\n    />\n    <meta property=\"og:type\" content=\"website\" />\n",
+          "    <meta\n      name=\"description\"\n      content=\"Generate friendly, polite, direct, or firm repayment reminder texts for friends, family, roommates, partners, and clients. Browser-only tool. No data sent.\"\n    />\n    <meta property=\"og:title\" content=\"Polite Payback Reminder Generator | You Owe Me\" />\n    <meta\n      property=\"og:description\"\n      content=\"Generate a clear repayment reminder message based on the relationship, tone, amount, and situation.\"\n    />\n    <meta property=\"og:type\" content=\"website\" />\n"
+        ],
+        [
+          "    <meta\n      name=\"twitter:description\"\n      content=\"Write a short text to remind someone to pay you back or explain when you can repay them. Choose a tone and copy the draft. The tool never sends it.\"\n    />\n    <meta name=\"twitter:image\" content=\"https://you-owe-me.com/images/tools/polite-payback-reminder-generator/polite-payback-reminder-generator-og.webp\" />\n",
+          "    <meta\n      name=\"twitter:description\"\n      content=\"Generate a friendly, polite, direct, or firm payback reminder message in your browser.\"\n    />\n    <meta name=\"twitter:image\" content=\"https://you-owe-me.com/images/tools/polite-payback-reminder-generator/polite-payback-reminder-generator-og.webp\" />\n"
+        ]
+      ],
+      "expected_title": "Polite Payback Reminder Generator | You Owe Me",
+      "expected_meta": {
+        "og:title": "Polite Payback Reminder Generator | You Owe Me",
+        "twitter:title": "Polite Payback Reminder Generator | You Owe Me",
+        "description": "Write a short text to remind someone to pay you back or explain when you can repay them. Choose a tone and copy the draft. The tool never sends it.",
+        "og:description": "Write a short text to remind someone to pay you back or explain when you can repay them. Choose a tone and copy the draft. The tool never sends it.",
+        "twitter:description": "Write a short text to remind someone to pay you back or explain when you can repay them. Choose a tone and copy the draft. The tool never sends it."
+      },
+      "jsonld_checks": []
+    }
+  }
+}
