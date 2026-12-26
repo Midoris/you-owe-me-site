@@ -1,0 +1,37 @@
+{
+  "rank": 45,
+  "base": "59227b8732c101e8137402d7c1cd17dbb9bf1e39",
+  "route": "/find/",
+  "visible": false,
+  "substantive": false,
+  "date_review_required": false,
+  "files": {
+    "find/index.html": {
+      "before": "1458f79ca43a84919872b54da801e523c3357c67be5ca5c085571281de617880",
+      "after": "36bd85c872af5a66055dba9f8d4560532e2ab7a82c8bf634efddaffdbb8d006b",
+      "fragments": [
+        [
+          "<html lang=\"en\" class=\"find-editorial-document\">\n  <head>\n    <title>Who Owes What? Find a Guide or Calculator | You Owe Me</title>\n    <meta charset=\"utf-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n",
+          "<html lang=\"en\" class=\"find-editorial-document\">\n  <head>\n    <title>Find Your Money Situation | You Owe Me</title>\n    <meta charset=\"utf-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n"
+        ],
+        [
+          "    <meta\n      name=\"description\"\n      content=\"Choose a task to find the right calculator, guide or template. Split a bill, check how much you still owe after a payment or write a reminder.\"\n    />\n    <meta property=\"og:title\" content=\"Who Owes What? Find a Guide or Calculator | You Owe Me\" />\n    <meta\n      property=\"og:description\"\n      content=\"Choose a task to find the right calculator, guide or template. Split a bill, check how much you still owe after a payment or write a reminder.\"\n    />\n    <meta property=\"og:type\" content=\"website\" />\n",
+          "    <meta\n      name=\"description\"\n      content=\"Find the right guide, tool, calculator, or tracker for money owed, formal debt repayments, family reimbursements, roommate bills, temporary support, and shared expenses.\"\n    />\n    <meta property=\"og:title\" content=\"Find Your Money Situation | You Owe Me\" />\n    <meta\n      property=\"og:description\"\n      content=\"Find the right guide, tool, calculator, or tracker for money owed, formal debt repayments, family reimbursements, roommate bills, temporary support, and shared expenses.\"\n    />\n    <meta property=\"og:type\" content=\"website\" />\n"
+        ],
+        [
+          "    <meta property=\"og:image\" content=\"https://you-owe-me.com/images/shared/brand/icon_3_0.png\" />\n    <meta name=\"twitter:card\" content=\"summary_large_image\" />\n    <meta name=\"twitter:title\" content=\"Who Owes What? Find a Guide or Calculator | You Owe Me\" />\n    <meta\n      name=\"twitter:description\"\n      content=\"Choose a task to find the right calculator, guide or template. Split a bill, check how much you still owe after a payment or write a reminder.\"\n    />\n    <meta name=\"twitter:image\" content=\"https://you-owe-me.com/images/shared/brand/icon_3_0.png\" />\n",
+          "    <meta property=\"og:image\" content=\"https://you-owe-me.com/images/shared/brand/icon_3_0.png\" />\n    <meta name=\"twitter:card\" content=\"summary_large_image\" />\n    <meta name=\"twitter:title\" content=\"Find Your Money Situation | You Owe Me\" />\n    <meta\n      name=\"twitter:description\"\n      content=\"Find the right guide, tool, calculator, or tracker for money owed, formal debt repayments, family reimbursements, roommate bills, temporary support, and shared expenses.\"\n    />\n    <meta name=\"twitter:image\" content=\"https://you-owe-me.com/images/shared/brand/icon_3_0.png\" />\n"
+        ]
+      ],
+      "expected_title": "Who Owes What? Find a Guide or Calculator | You Owe Me",
+      "expected_meta": {
+        "og:title": "Who Owes What? Find a Guide or Calculator | You Owe Me",
+        "twitter:title": "Who Owes What? Find a Guide or Calculator | You Owe Me",
+        "description": "Choose a task to find the right calculator, guide or template. Split a bill, check how much you still owe after a payment or write a reminder.",
+        "og:description": "Choose a task to find the right calculator, guide or template. Split a bill, check how much you still owe after a payment or write a reminder.",
+        "twitter:description": "Choose a task to find the right calculator, guide or template. Split a bill, check how much you still owe after a payment or write a reminder."
+      },
+      "jsonld_checks": []
+    }
+  }
+}
