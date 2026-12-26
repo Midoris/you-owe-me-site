@@ -1,0 +1,47 @@
+{
+  "rank": 36,
+  "base": "59227b8732c101e8137402d7c1cd17dbb9bf1e39",
+  "route": "/quick-start/",
+  "visible": false,
+  "substantive": false,
+  "date_review_required": false,
+  "files": {
+    "quick-start/index.html": {
+      "before": "3b25b60bdb03d6184cd6f0aceab493aa01426eabf252ad17438a61f99487f5d1",
+      "after": "5d004c3c2da8224b08b9dceac82d051d6353519f4ebc721441a1dd4dc9f53bc1",
+      "fragments": [
+        [
+          "<html lang=\"en\" class=\"quick-start-editorial-document\">\n  <head>\n    <title>You Owe Me Quick Start | Record Your First Repayment</title>\n    <meta charset=\"utf-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n",
+          "<html lang=\"en\" class=\"quick-start-editorial-document\">\n  <head>\n    <title>Get started with You Owe Me</title>\n    <meta charset=\"utf-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n"
+        ],
+        [
+          "    <meta\n      name=\"description\"\n      content=\"Lent $60 and got $20 back? Learn how to record both entries in You Owe Me, check the $40 balance and add your next entry by voice or by hand.\"\n    />\n    <meta property=\"og:title\" content=\"You Owe Me Quick Start | Record Your First Repayment\" />\n    <meta\n      property=\"og:description\"\n      content=\"Lent $60 and got $20 back? Learn how to record both entries in You Owe Me, check the $40 balance and add your next entry by voice or by hand.\"\n    />\n    <meta property=\"og:type\" content=\"website\" />\n",
+          "    <meta\n      name=\"description\"\n      content=\"Record money and track the balance in You Owe Me. Speak or type entries, split bills and confirm new people, then explore reminders, loans and sharing.\"\n    />\n    <meta property=\"og:title\" content=\"Get started with You Owe Me\" />\n    <meta\n      property=\"og:description\"\n      content=\"Record money and track the balance in You Owe Me. Speak or type entries, split bills and confirm new people, then explore reminders, loans and sharing.\"\n    />\n    <meta property=\"og:type\" content=\"website\" />\n"
+        ],
+        [
+          "    <meta property=\"og:image\" content=\"https://you-owe-me.com/images/shared/screens-734/en/guide/first-record.webp\" />\n    <meta name=\"twitter:card\" content=\"summary_large_image\" />\n    <meta name=\"twitter:title\" content=\"You Owe Me Quick Start | Record Your First Repayment\" />\n    <meta\n      name=\"twitter:description\"\n      content=\"Lent $60 and got $20 back? Learn how to record both entries in You Owe Me, check the $40 balance and add your next entry by voice or by hand.\"\n    />\n    <meta name=\"twitter:image\" content=\"https://you-owe-me.com/images/shared/screens-734/en/guide/first-record.webp\" />\n",
+          "    <meta property=\"og:image\" content=\"https://you-owe-me.com/images/shared/screens-734/en/guide/first-record.webp\" />\n    <meta name=\"twitter:card\" content=\"summary_large_image\" />\n    <meta name=\"twitter:title\" content=\"Get started with You Owe Me\" />\n    <meta\n      name=\"twitter:description\"\n      content=\"Record money and track the balance in You Owe Me. Speak or type entries, split bills and confirm new people, then explore reminders, loans and sharing.\"\n    />\n    <meta name=\"twitter:image\" content=\"https://you-owe-me.com/images/shared/screens-734/en/guide/first-record.webp\" />\n"
+        ],
+        [
+          "        {\n          \"@type\": \"WebPage\",\n          \"name\": \"You Owe Me Quick Start | Record Your First Repayment\",\n          \"description\": \"A quick start guide to You Owe Me: optional person setup, voice or typed text to regular entries, bill splits and confirmed new people, Spaces, one running balance per person, Split Entry, Group Paybacks, recurring entries, Loan Records, Loan Outlook, repayment plans, reminders, Money Conversations, sharing, Relationship Timeline, Balance Replay, and tracking modes.\",\n          \"url\": \"https://you-owe-me.com/quick-start/\",\n",
+          "        {\n          \"@type\": \"WebPage\",\n          \"name\": \"Get started with You Owe Me\",\n          \"description\": \"A quick start guide to You Owe Me: optional person setup, voice or typed text to regular entries, bill splits and confirmed new people, Spaces, one running balance per person, Split Entry, Group Paybacks, recurring entries, Loan Records, Loan Outlook, repayment plans, reminders, Money Conversations, sharing, Relationship Timeline, Balance Replay, and tracking modes.\",\n          \"url\": \"https://you-owe-me.com/quick-start/\",\n"
+        ]
+      ],
+      "expected_title": "You Owe Me Quick Start | Record Your First Repayment",
+      "expected_meta": {
+        "og:title": "You Owe Me Quick Start | Record Your First Repayment",
+        "twitter:title": "You Owe Me Quick Start | Record Your First Repayment",
+        "description": "Lent $60 and got $20 back? Learn how to record both entries in You Owe Me, check the $40 balance and add your next entry by voice or by hand.",
+        "og:description": "Lent $60 and got $20 back? Learn how to record both entries in You Owe Me, check the $40 balance and add your next entry by voice or by hand.",
+        "twitter:description": "Lent $60 and got $20 back? Learn how to record both entries in You Owe Me, check the $40 balance and add your next entry by voice or by hand."
+      },
+      "jsonld_checks": [
+        {
+          "type": "WebPage",
+          "property": "name",
+          "value": "You Owe Me Quick Start | Record Your First Repayment"
+        }
+      ]
+    }
+  }
+}

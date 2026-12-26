@@ -1,3 +1,5 @@
+import {createContinuationHistoricalProjection} from '../tests/helpers/reviewed-seo-continuation-20261226.mjs';
+const projectContinuation=createContinuationHistoricalProjection(["quick-start/index.html"]);
 import assert from 'node:assert/strict';
 import {execFileSync} from 'node:child_process';
 import {readFileSync} from 'node:fs';
@@ -65,7 +67,7 @@ for (const route of routes) {
     assert.ok(scripts(raw).includes('/scripts/reader.js'));
     assert.ok(attr(doc, 'link[href]', 'href').includes('/styles/reader.css'));
     assert.doesNotMatch(raw, /user-scalable=no|scripts\/preview\.js/);
-    assert.deepEqual(schema(raw), schema(baseHtml));
+    assert.deepEqual(schema(projectContinuation(raw,file)), schema(baseHtml));
     assert.deepEqual(nextSteps(raw), nextSteps(baseHtml));
     assert.deepEqual(measured(doc), measured(prior));
     assert.deepEqual(attr(doc, 'link[rel="canonical"]', 'href'), attr(prior, 'link[rel="canonical"]', 'href'));
