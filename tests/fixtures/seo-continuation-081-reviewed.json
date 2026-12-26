@@ -1,0 +1,53 @@
+{
+  "rank": 81,
+  "base": "59227b8732c101e8137402d7c1cd17dbb9bf1e39",
+  "route": "/fr/solutions/application-suivi-argent-du/",
+  "visible": false,
+  "substantive": false,
+  "date_review_required": false,
+  "files": {
+    "fr/solutions/application-suivi-argent-du/index.html": {
+      "before": "ac37a1921b6587c38ad8e5b08c8d5835b582ebb0f1ab8123a3b162552b523da4",
+      "after": "0f30216e94397aa392ad11af8c49f5eaa50cb94f9d203b3355059008f75a62f3",
+      "fragments": [
+        [
+          "<html lang=\"fr\" dir=\"ltr\">\n  <head>\n    <title>Qui vous doit de l’argent ? | You Owe Me sur iPhone</title>\n    <meta charset=\"utf-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n",
+          "<html lang=\"fr\" dir=\"ltr\">\n  <head>\n    <title>Une application simple pour suivre qui vous doit de l’argent | You Owe Me</title>\n    <meta charset=\"utf-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n"
+        ],
+        [
+          "    <meta\n      name=\"description\"\n      content=\"Notez à qui vous avez prêté de l’argent et combien. À chaque remboursement, vérifiez ce qu’il reste à recevoir par personne sur iPhone ou iPad.\"\n    />\n    <meta\n      property=\"og:title\"\n      content=\"Qui vous doit de l’argent ? | You Owe Me sur iPhone\"\n    />\n    <meta\n      property=\"og:description\"\n      content=\"Notez à qui vous avez prêté de l’argent et combien. À chaque remboursement, vérifiez ce qu’il reste à recevoir par personne sur iPhone ou iPad.\"\n    />\n    <meta property=\"og:type\" content=\"website\" />\n",
+          "    <meta\n      name=\"description\"\n      content=\"Avec You Owe Me sur iPhone, suivez simplement qui vous doit de l’argent, les remboursements reçus et le solde restant, sans dépendre d’un tableur ni d’anciens messages.\"\n    />\n    <meta\n      property=\"og:title\"\n      content=\"Une application simple pour suivre qui vous doit de l’argent\"\n    />\n    <meta\n      property=\"og:description\"\n      content=\"Suivez l’argent dû entre amis, proches, partenaires, colocataires ou clients, avec des soldes évolutifs, des remboursements, des rappels et un historique clair.\"\n    />\n    <meta property=\"og:type\" content=\"website\" />\n"
+        ],
+        [
+          "    <meta\n      name=\"twitter:title\"\n      content=\"Qui vous doit de l’argent ? | You Owe Me sur iPhone\"\n    />\n    <meta\n      name=\"twitter:description\"\n      content=\"Notez à qui vous avez prêté de l’argent et combien. À chaque remboursement, vérifiez ce qu’il reste à recevoir par personne sur iPhone ou iPad.\"\n    />\n    <meta name=\"twitter:image\" content=\"https://you-owe-me.com/images/shared/brand/icon_3_0.png\" />\n",
+          "    <meta\n      name=\"twitter:title\"\n      content=\"Une application simple pour suivre qui vous doit de l’argent\"\n    />\n    <meta\n      name=\"twitter:description\"\n      content=\"Suivez l’argent dû entre amis, proches, partenaires, colocataires ou clients, avec des soldes évolutifs, des remboursements, des rappels et un historique clair.\"\n    />\n    <meta name=\"twitter:image\" content=\"https://you-owe-me.com/images/shared/brand/icon_3_0.png\" />\n"
+        ],
+        [
+          "  \"@context\": \"https://schema.org\",\n  \"@type\": \"WebPage\",\n  \"name\": \"Qui vous doit de l’argent ? | You Owe Me sur iPhone\",\n  \"description\": \"Notez à qui vous avez prêté de l’argent et combien. À chaque remboursement, vérifiez ce qu’il reste à recevoir par personne sur iPhone ou iPad.\",\n  \"url\": \"https://you-owe-me.com/fr/solutions/application-suivi-argent-du/\",\n  \"isPartOf\": \"https://you-owe-me.com/solutions/\",\n",
+          "  \"@context\": \"https://schema.org\",\n  \"@type\": \"WebPage\",\n  \"name\": \"Une application simple pour suivre qui vous doit de l’argent\",\n  \"description\": \"Avec You Owe Me sur iPhone, suivez simplement qui vous doit de l’argent, les remboursements reçus et le solde restant, sans dépendre d’un tableur ni d’anciens messages.\",\n  \"url\": \"https://you-owe-me.com/fr/solutions/application-suivi-argent-du/\",\n  \"isPartOf\": \"https://you-owe-me.com/solutions/\",\n"
+        ]
+      ],
+      "expected_title": "Qui vous doit de l’argent ? | You Owe Me sur iPhone",
+      "expected_meta": {
+        "og:title": "Qui vous doit de l’argent ? | You Owe Me sur iPhone",
+        "twitter:title": "Qui vous doit de l’argent ? | You Owe Me sur iPhone",
+        "description": "Notez à qui vous avez prêté de l’argent et combien. À chaque remboursement, vérifiez ce qu’il reste à recevoir par personne sur iPhone ou iPad.",
+        "og:description": "Notez à qui vous avez prêté de l’argent et combien. À chaque remboursement, vérifiez ce qu’il reste à recevoir par personne sur iPhone ou iPad.",
+        "twitter:description": "Notez à qui vous avez prêté de l’argent et combien. À chaque remboursement, vérifiez ce qu’il reste à recevoir par personne sur iPhone ou iPad."
+      },
+      "jsonld_checks": [
+        {
+          "type": "WebPage",
+          "property": "name",
+          "value": "Qui vous doit de l’argent ? | You Owe Me sur iPhone"
+        },
+        {
+          "type": "WebPage",
+          "property": "description",
+          "value": "Notez à qui vous avez prêté de l’argent et combien. À chaque remboursement, vérifiez ce qu’il reste à recevoir par personne sur iPhone ou iPad."
+        }
+      ],
+      "jsonld_software_removed": []
+    }
+  }
+}
