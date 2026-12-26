@@ -1,0 +1,48 @@
+{
+  "rank": 98,
+  "base": "59227b8732c101e8137402d7c1cd17dbb9bf1e39",
+  "route": "/tools/family-reimbursement-tracker-template/",
+  "visible": false,
+  "substantive": false,
+  "date_review_required": false,
+  "files": {
+    "tools/family-reimbursement-tracker-template/index.html": {
+      "before": "bc1db2431656bdea23c251bedbbbb4c563fa2e595da6627caf16552579acba44",
+      "after": "06bcf1ca294c42b086796c76665a418ef246e36d07c7e4f26806301ef9f6f8f4",
+      "fragments": [
+        [
+          "<html lang=\"en\" class=\"family-template-editorial-document\">\n  <head>\n    <title>Family Reimbursement Tracker Template | Excel, CSV and PDF</title>\n    <meta charset=\"utf-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1, user-scalable=no\" />\n",
+          "<html lang=\"en\" class=\"family-template-editorial-document\">\n  <head>\n    <title>Family Reimbursement Tracker Template | Track Money Paid for Family</title>\n    <meta charset=\"utf-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1, user-scalable=no\" />\n"
+        ],
+        [
+          "    <meta\n      name=\"description\"\n      content=\"Track what you paid for family and what each person has paid back. Get the free Excel workbook with formulas, import CSV headers or print a PDF log.\"\n    />\n    <meta property=\"og:title\" content=\"Family Reimbursement Tracker Template | Excel, CSV and PDF\" />\n    <meta\n      property=\"og:description\"\n      content=\"Track what you paid for family and what each person has paid back. Get the free Excel workbook with formulas, import CSV headers or print a PDF log.\"\n    />\n    <meta property=\"og:type\" content=\"website\" />\n",
+          "    <meta\n      name=\"description\"\n      content=\"Download a free family reimbursement tracker template for money paid for parents, siblings, relatives, bills, subscriptions, purchases, repayments, and remaining balances.\"\n    />\n    <meta property=\"og:title\" content=\"Family Reimbursement Tracker Template\" />\n    <meta\n      property=\"og:description\"\n      content=\"Download a free Excel, CSV, and printable PDF tracker for family reimbursements, parent bills, subscriptions, repayments, and remaining balances.\"\n    />\n    <meta property=\"og:type\" content=\"website\" />\n"
+        ],
+        [
+          "    <meta property=\"og:image:alt\" content=\"Family reimbursement tracker template shown as a calm spreadsheet workspace.\" />\n    <meta name=\"twitter:card\" content=\"summary_large_image\" />\n    <meta name=\"twitter:title\" content=\"Family Reimbursement Tracker Template | Excel, CSV and PDF\" />\n    <meta\n      name=\"twitter:description\"\n      content=\"Track what you paid for family and what each person has paid back. Get the free Excel workbook with formulas, import CSV headers or print a PDF log.\"\n    />\n    <meta name=\"twitter:image\" content=\"https://you-owe-me.com/images/tools/family-reimbursement-tracker-template/family-reimbursement-tracker-hero.webp\" />\n",
+          "    <meta property=\"og:image:alt\" content=\"Family reimbursement tracker template shown as a calm spreadsheet workspace.\" />\n    <meta name=\"twitter:card\" content=\"summary_large_image\" />\n    <meta name=\"twitter:title\" content=\"Family Reimbursement Tracker Template\" />\n    <meta\n      name=\"twitter:description\"\n      content=\"Download a free Excel, CSV, and printable PDF tracker for family reimbursements, parent bills, subscriptions, repayments, and remaining balances.\"\n    />\n    <meta name=\"twitter:image\" content=\"https://you-owe-me.com/images/tools/family-reimbursement-tracker-template/family-reimbursement-tracker-hero.webp\" />\n"
+        ],
+        [
+          "        {\n          \"@type\": \"WebPage\",\n          \"name\": \"Family Reimbursement Tracker Template | Excel, CSV and PDF\",\n          \"description\": \"A free family reimbursement tracker template for money paid for parents, siblings, relatives, bills, subscriptions, purchases, repayments, and remaining balances.\",\n          \"url\": \"https://you-owe-me.com/tools/family-reimbursement-tracker-template/\",\n",
+          "        {\n          \"@type\": \"WebPage\",\n          \"name\": \"Family Reimbursement Tracker Template\",\n          \"description\": \"A free family reimbursement tracker template for money paid for parents, siblings, relatives, bills, subscriptions, purchases, repayments, and remaining balances.\",\n          \"url\": \"https://you-owe-me.com/tools/family-reimbursement-tracker-template/\",\n"
+        ]
+      ],
+      "expected_title": "Family Reimbursement Tracker Template | Excel, CSV and PDF",
+      "expected_meta": {
+        "og:title": "Family Reimbursement Tracker Template | Excel, CSV and PDF",
+        "twitter:title": "Family Reimbursement Tracker Template | Excel, CSV and PDF",
+        "description": "Track what you paid for family and what each person has paid back. Get the free Excel workbook with formulas, import CSV headers or print a PDF log.",
+        "og:description": "Track what you paid for family and what each person has paid back. Get the free Excel workbook with formulas, import CSV headers or print a PDF log.",
+        "twitter:description": "Track what you paid for family and what each person has paid back. Get the free Excel workbook with formulas, import CSV headers or print a PDF log."
+      },
+      "jsonld_checks": [
+        {
+          "type": "WebPage",
+          "property": "name",
+          "value": "Family Reimbursement Tracker Template | Excel, CSV and PDF"
+        }
+      ],
+      "jsonld_software_removed": []
+    }
+  }
+}
