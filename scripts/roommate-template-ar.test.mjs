@@ -1,3 +1,5 @@
+import {createContinuationHistoricalProjection} from '../tests/helpers/reviewed-seo-continuation-20261226.mjs';
+const projectContinuation=createContinuationHistoricalProjection(["ar/tools/split-expense-calculator/index.html"]);
 import {normalizeReviewedSplitArReaderSource} from '../tests/helpers/reviewed-split-ar-reader.mjs';
 import {normalizeReviewedOwedRecordArReaderSource} from '../tests/helpers/reviewed-owed-record-ar-reader.mjs';
 import {normalizeReviewedRoommateDeReaderSource,roommateDeReaderReview,roommateDeReaderFragments,assertRoommateDeReaderCurrent,assertRoommateDeReaderSemantics} from '../tests/helpers/reviewed-roommate-de-reader.mjs';
@@ -15,7 +17,7 @@ import { localizedSourceRoute, sharedAssetVersions } from '../content/site-local
 import { renderLocaleHtml } from './sync-site-locales.mjs';
 import { bindIphoneHandoffAnalytics } from './iphone-handoff-analytics-bridge.mjs';
 const route='/ar/tools/roommate-expense-tracker-template/';
-const read=path=>normalizeReviewedRoommateTemplateReaderSource(readHistorical(new URL('../'+path,import.meta.url),'utf8'),path);
+const read=path=>normalizeReviewedRoommateTemplateReaderSource(projectContinuation(readHistorical(new URL('../'+path,import.meta.url),'utf8'),path),path);
 const page=read(route.slice(1)+'index.html');
 const controller=read('scripts/roommate-expense-tracker-template-ar.js');
 const expected=JSON.parse(read('tests/fixtures/arabic-roommate-template-copy.json'));
@@ -99,7 +101,7 @@ test('Arabic template handoff forwards only the existing allowlisted location',(
 test('English workbook,CSV,hero,builder,story and Arabic Store assets remain byte-identical to approved production',()=>{
  for(const file of ['downloads/roommate-expense-tracker-template.xlsx','downloads/roommate-expense-tracker-template.csv','images/tools/roommate-expense-tracker-template/roommate-expense-tracker-spreadsheet-hero.webp','scripts/build-roommate-expense-tracker-workbook.mjs','scripts/generate-roommate-expense-tracker-assets.py','assets/js/money-story.mjs','styles/money-story.css','images/es/app-store/download-on-the-app-store-black.svg','images/es/iphone-handoff/app-store.png','downloads/es/plantilla-gastos-piso-compartido.xlsx','downloads/es/plantilla-gastos-piso-compartido.csv','images/es/tools/plantilla-gastos-piso-compartido/plantilla-gastos-piso-compartido-hero.webp','images/de/app-store/download-on-the-app-store-black.svg','images/de/iphone-handoff/app-store.png','downloads/de/wg-kasse-vorlage.xlsx','downloads/de/wg-kasse-vorlage.csv','images/de/tools/wg-kasse-vorlage/wg-kasse-vorlage-hero.webp','images/ar/app-store/download-on-the-app-store-black.svg','images/ar/iphone-handoff/app-store.png']){
   const hash=value=>createHash('sha256').update(value).digest('hex');
-  assert.equal(normalizeReviewedAssetHash(file,hash(readHistorical(new URL('../'+file,import.meta.url)))),hash(execFileSync('git',['show','5d543c6:'+file])),file);
+  assert.equal(normalizeReviewedAssetHash(file,hash(projectContinuation(readHistorical(new URL('../'+file,import.meta.url)),file))),hash(execFileSync('git',['show','5d543c6:'+file])),file);
  }
  const normalize=html=>normalizeReviewedArabicRoommateCopy(html)
   .replace(/\s*<!-- locale-alternates:start -->[\s\S]*?<!-- locale-alternates:end -->/g,'')
@@ -124,7 +126,7 @@ test('English workbook,CSV,hero,builder,story and Arabic Store assets remain byt
 
 //081: historical restoration above is restricted to the one Spanish filename.
 //All admission, controller and presentation checks below use current rawHTML.
-const roommateEsBytes=f=>readHistorical(new URL('../'+f,import.meta.url));
+const roommateEsBytes=f=>projectContinuation(readHistorical(new URL('../'+f,import.meta.url)),f);
 const roommateEsRaw=roommateEsBytes(roommateEsReaderReview.file).toString('utf8');
 const roommateEsOriginal=execFileSync('git',['show','9f9ffa29:'+roommateEsReaderReview.file],{encoding:'utf8'});
 const roommateEsCss=roommateEsBytes(roommateEsReaderReview.cssFile).toString('utf8');
@@ -155,7 +157,7 @@ test('081 optional UI cancels navigation,foreign selection/focus,hash and resize
 test('081 optional UI ignores busy repeated activation and obsolete frames cannot interfere with latest operation',()=>{let f=workbookFeedbackFixture();f.click();f.button.setAttribute('aria-busy','true');f.button.dispatchEvent({type:'pointerdown'});f.click();f.message('First real operation');f.flush();assert.equal(f.calls.length,1);assert.equal(f.button.getAttribute('aria-busy'),'true');f=workbookFeedbackFixture();f.click();f.message('Old queued');f.click();f.message('Latest actual response');f.flush();assert.equal(f.calls.length,1);assert.equal(f.status.textContent,'Latest actual response')});
 
 //088 active checks always consume raw current source, never historical restoration.
-const roommateDeBytes=f=>readHistorical(new URL('../'+f,import.meta.url));
+const roommateDeBytes=f=>projectContinuation(readHistorical(new URL('../'+f,import.meta.url)),f);
 const roommateDeRaw=roommateDeBytes(roommateDeReaderReview.file).toString('utf8');
 const roommateDeOriginal=execFileSync('git',['show','9f9ffa29:'+roommateDeReaderReview.file],{encoding:'utf8'});
 const roommateDeCss=roommateDeBytes(roommateDeReaderReview.cssFile).toString('utf8');

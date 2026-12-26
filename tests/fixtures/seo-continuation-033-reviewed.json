@@ -1,0 +1,52 @@
+{
+  "rank": 33,
+  "base": "59227b8732c101e8137402d7c1cd17dbb9bf1e39",
+  "route": "/ar/tools/split-expense-calculator/",
+  "visible": false,
+  "substantive": false,
+  "date_review_required": false,
+  "files": {
+    "ar/tools/split-expense-calculator/index.html": {
+      "before": "8a1623714cae9863d7b6d541b6920d622bd5a1431df60da95d3d3ab6076784d7",
+      "after": "ca8884a933df72491331a1d3ad1391c3d1d9fd2b54db0e260c1657c1f3309669",
+      "fragments": [
+        [
+          "<html lang=\"ar\" dir=\"rtl\">\n  <head>\n    <title>حاسبة تقسيم المصروفات بين الأصدقاء | من يدفع لمن؟</title>\n    <meta charset=\"utf-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n",
+          "<html lang=\"ar\" dir=\"rtl\">\n  <head>\n    <title>حاسبة مجانية لتقسيم المصروفات: من يدين لمن؟</title>\n    <meta charset=\"utf-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n"
+        ],
+        [
+          "    <meta\n      name=\"description\"\n      content=\"قسّم فاتورة واحدة أو احسب مصاريف رحلة مع الأصدقاء. حدّد من دفع ومن شارك في كل مصروف لتعرف نصيب كل شخص وكم عليه أن يدفع ولمن.\"\n    />\n    <meta property=\"og:title\" content=\"حاسبة تقسيم المصروفات بين الأصدقاء | من يدفع لمن؟\" />\n    <meta\n      property=\"og:description\"\n      content=\"قسّم فاتورة واحدة أو احسب مصاريف رحلة مع الأصدقاء. حدّد من دفع ومن شارك في كل مصروف لتعرف نصيب كل شخص وكم عليه أن يدفع ولمن.\"\n    />\n    <meta property=\"og:type\" content=\"website\" />\n",
+          "    <meta\n      name=\"description\"\n      content=\"قسّم مبلغًا بالتساوي أو سوِّ عدة مصروفات مشتركة. أدخل من دفع ومن شارك لمعرفة من يدين لمن. حاسبة مجانية تعمل في المتصفح.\"\n    />\n    <meta property=\"og:title\" content=\"حاسبة مجانية لتقسيم المصروفات: من يدين لمن؟\" />\n    <meta\n      property=\"og:description\"\n      content=\"قسّم مبلغًا بالتساوي أو سوِّ عدة مصروفات مشتركة. أدخل من دفع ومن شارك لمعرفة من يدين لمن. حاسبة مجانية تعمل في المتصفح.\"\n    />\n    <meta property=\"og:type\" content=\"website\" />\n"
+        ],
+        [
+          "    <meta property=\"og:image:alt\" content=\"أيقونة تطبيق You Owe Me\" />\n    <meta name=\"twitter:card\" content=\"summary_large_image\" />\n    <meta name=\"twitter:title\" content=\"حاسبة تقسيم المصروفات بين الأصدقاء | من يدفع لمن؟\" />\n    <meta\n      name=\"twitter:description\"\n      content=\"قسّم فاتورة واحدة أو احسب مصاريف رحلة مع الأصدقاء. حدّد من دفع ومن شارك في كل مصروف لتعرف نصيب كل شخص وكم عليه أن يدفع ولمن.\"\n    />\n    <meta name=\"twitter:image\" content=\"https://you-owe-me.com/images/shared/brand/icon_3_0.png\" />\n",
+          "    <meta property=\"og:image:alt\" content=\"أيقونة تطبيق You Owe Me\" />\n    <meta name=\"twitter:card\" content=\"summary_large_image\" />\n    <meta name=\"twitter:title\" content=\"حاسبة مجانية لتقسيم المصروفات: من يدين لمن؟\" />\n    <meta\n      name=\"twitter:description\"\n      content=\"قسّم مبلغًا بالتساوي أو سوِّ عدة مصروفات مشتركة. أدخل من دفع ومن شارك لمعرفة من يدين لمن. حاسبة مجانية تعمل في المتصفح.\"\n    />\n    <meta name=\"twitter:image\" content=\"https://you-owe-me.com/images/shared/brand/icon_3_0.png\" />\n"
+        ],
+        [
+          "    {\n      \"@type\": \"WebPage\",\n      \"name\": \"حاسبة تقسيم المصروفات بين الأصدقاء | من يدفع لمن؟\",\n      \"description\": \"قسّم فاتورة واحدة أو احسب مصاريف رحلة مع الأصدقاء. حدّد من دفع ومن شارك في كل مصروف لتعرف نصيب كل شخص وكم عليه أن يدفع ولمن.\",\n      \"url\": \"https://you-owe-me.com/ar/tools/split-expense-calculator/\",\n      \"image\": {\n",
+          "    {\n      \"@type\": \"WebPage\",\n      \"name\": \"حاسبة مجانية لتقسيم المصروفات: من يدين لمن؟\",\n      \"description\": \"قسّم مبلغًا بالتساوي أو سوِّ عدة مصروفات مشتركة. أدخل من دفع ومن شارك لمعرفة من يدين لمن. حاسبة مجانية تعمل في المتصفح.\",\n      \"url\": \"https://you-owe-me.com/ar/tools/split-expense-calculator/\",\n      \"image\": {\n"
+        ]
+      ],
+      "expected_title": "حاسبة تقسيم المصروفات بين الأصدقاء | من يدفع لمن؟",
+      "expected_meta": {
+        "og:title": "حاسبة تقسيم المصروفات بين الأصدقاء | من يدفع لمن؟",
+        "twitter:title": "حاسبة تقسيم المصروفات بين الأصدقاء | من يدفع لمن؟",
+        "description": "قسّم فاتورة واحدة أو احسب مصاريف رحلة مع الأصدقاء. حدّد من دفع ومن شارك في كل مصروف لتعرف نصيب كل شخص وكم عليه أن يدفع ولمن.",
+        "og:description": "قسّم فاتورة واحدة أو احسب مصاريف رحلة مع الأصدقاء. حدّد من دفع ومن شارك في كل مصروف لتعرف نصيب كل شخص وكم عليه أن يدفع ولمن.",
+        "twitter:description": "قسّم فاتورة واحدة أو احسب مصاريف رحلة مع الأصدقاء. حدّد من دفع ومن شارك في كل مصروف لتعرف نصيب كل شخص وكم عليه أن يدفع ولمن."
+      },
+      "jsonld_checks": [
+        {
+          "type": "WebPage",
+          "property": "name",
+          "value": "حاسبة تقسيم المصروفات بين الأصدقاء | من يدفع لمن؟"
+        },
+        {
+          "type": "WebPage",
+          "property": "description",
+          "value": "قسّم فاتورة واحدة أو احسب مصاريف رحلة مع الأصدقاء. حدّد من دفع ومن شارك في كل مصروف لتعرف نصيب كل شخص وكم عليه أن يدفع ولمن."
+        }
+      ]
+    }
+  }
+}
