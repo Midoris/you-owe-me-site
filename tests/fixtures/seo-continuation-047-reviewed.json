@@ -1,0 +1,37 @@
+{
+  "rank": 47,
+  "base": "59227b8732c101e8137402d7c1cd17dbb9bf1e39",
+  "route": "/de/",
+  "visible": false,
+  "substantive": false,
+  "date_review_required": false,
+  "files": {
+    "de/index.html": {
+      "before": "95b7f46fc976cfdadf73dbca937a90fc376f7b7073743a31bfcdaf034f85496c",
+      "after": "ed7f6add99815d8a8f8917f646fb899e29062de1625f1a9f5b27dcd462005382",
+      "fragments": [
+        [
+          "<html lang=\"de\">\n  <head>\n    <title>You Owe Me | App für geliehenes Geld und gemeinsame Ausgaben</title>\n    <meta charset=\"utf-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1, viewport-fit=cover\" />\n",
+          "<html lang=\"de\">\n  <head>\n    <title>Geld zwischen Menschen im Blick | Darlehen und Rückzahlungen | YouOweMe</title>\n    <meta charset=\"utf-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1, viewport-fit=cover\" />\n"
+        ],
+        [
+          "    <meta\n      name=\"description\"\n      content=\"Sieh, wer dir noch Geld schuldet und wie viel du selbst zurückzahlen musst. Jede eingetragene Zahlung aktualisiert den Saldo. Für iPhone und iPad.\"\n    />\n    <meta name=\"article:author\" content=\"Ievgenii Iablonskyi\" />\n    <meta property=\"og:title\" content=\"You Owe Me | App für geliehenes Geld und gemeinsame Ausgaben\" />\n    <meta\n      property=\"og:description\"\n      content=\"Sieh, wer dir noch Geld schuldet und wie viel du selbst zurückzahlen musst. Jede eingetragene Zahlung aktualisiert den Saldo. Für iPhone und iPad.\"\n    />\n    <meta property=\"og:type\" content=\"website\" />\n",
+          "    <meta\n      name=\"description\"\n      content=\"Behalte offene Beträge, private Darlehen und Rückzahlungen im Blick. Mit anpassbaren Rückzahlungsplänen, Erinnerungen, Verlauf und geteilten Salden.\"\n    />\n    <meta name=\"article:author\" content=\"Ievgenii Iablonskyi\" />\n    <meta property=\"og:title\" content=\"Geld zwischen Menschen im Blick | Darlehen und Rückzahlungen | YouOweMe\" />\n    <meta\n      property=\"og:description\"\n      content=\"Behalte offene Beträge, private Darlehen und Rückzahlungen im Blick. Mit anpassbaren Rückzahlungsplänen, Erinnerungen, Verlauf und geteilten Salden.\"\n    />\n    <meta property=\"og:type\" content=\"website\" />\n"
+        ],
+        [
+          "    <meta property=\"og:image\" content=\"https://you-owe-me.com/images/shared/brand/icon_3_0.png\" />\n    <meta name=\"twitter:card\" content=\"summary_large_image\" />\n    <meta name=\"twitter:title\" content=\"You Owe Me | App für geliehenes Geld und gemeinsame Ausgaben\" />\n    <meta\n      name=\"twitter:description\"\n      content=\"Sieh, wer dir noch Geld schuldet und wie viel du selbst zurückzahlen musst. Jede eingetragene Zahlung aktualisiert den Saldo. Für iPhone und iPad.\"\n    />\n    <meta name=\"twitter:image\" content=\"https://you-owe-me.com/images/shared/brand/icon_3_0.png\" />\n",
+          "    <meta property=\"og:image\" content=\"https://you-owe-me.com/images/shared/brand/icon_3_0.png\" />\n    <meta name=\"twitter:card\" content=\"summary_large_image\" />\n    <meta name=\"twitter:title\" content=\"Geld zwischen Menschen im Blick | Darlehen und Rückzahlungen | YouOweMe\" />\n    <meta\n      name=\"twitter:description\"\n      content=\"Behalte offene Beträge, private Darlehen und Rückzahlungen im Blick. Mit anpassbaren Rückzahlungsplänen, Erinnerungen, Verlauf und geteilten Salden.\"\n    />\n    <meta name=\"twitter:image\" content=\"https://you-owe-me.com/images/shared/brand/icon_3_0.png\" />\n"
+        ]
+      ],
+      "expected_title": "You Owe Me | App für geliehenes Geld und gemeinsame Ausgaben",
+      "expected_meta": {
+        "og:title": "You Owe Me | App für geliehenes Geld und gemeinsame Ausgaben",
+        "twitter:title": "You Owe Me | App für geliehenes Geld und gemeinsame Ausgaben",
+        "description": "Sieh, wer dir noch Geld schuldet und wie viel du selbst zurückzahlen musst. Jede eingetragene Zahlung aktualisiert den Saldo. Für iPhone und iPad.",
+        "og:description": "Sieh, wer dir noch Geld schuldet und wie viel du selbst zurückzahlen musst. Jede eingetragene Zahlung aktualisiert den Saldo. Für iPhone und iPad.",
+        "twitter:description": "Sieh, wer dir noch Geld schuldet und wie viel du selbst zurückzahlen musst. Jede eingetragene Zahlung aktualisiert den Saldo. Für iPhone und iPad."
+      },
+      "jsonld_checks": []
+    }
+  }
+}

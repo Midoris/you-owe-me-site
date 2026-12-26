@@ -1,3 +1,5 @@
+import { createContinuationHistoricalProjection } from "../tests/helpers/reviewed-seo-continuation-20261226.mjs";
+const projectContinuation = createContinuationHistoricalProjection(["de/index.html"]);
 import { normalizeReviewedLanguageCopy } from "../tests/helpers/reviewed-language-copy.mjs";
 import test from "node:test";
 import assert from "node:assert/strict";
@@ -51,7 +53,7 @@ test("German authored pages remain identical to their finalized release outside 
   for (const page of germanPages.filter(page => page.de !== "/de/blog/geld-freundlich-zurueckfordern/" && page.de !== "/de/blog/freunde-um-geld-bitten/" && page.de !== "/de/tools/wg-kasse-vorlage/")) {
     const file = `${page.de.slice(1)}index.html`;
     const baseline = execFileSync("git", ["show", `f3aee78:${file}`], { encoding: "utf8" });
-    assert.equal(normalize(fs.readFileSync(new URL(`../${file}`, import.meta.url), "utf8")), normalize(baseline), page.de);
+    assert.equal(normalize(projectContinuation(fs.readFileSync(new URL(`../${file}`, import.meta.url), "utf8"), file)), normalize(baseline), page.de);
   }
 });
 
