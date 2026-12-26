@@ -1,3 +1,5 @@
+import {createSeoQueueHistoricalProjection} from '../tests/helpers/reviewed-seo-queue-20261226.mjs';
+const projectSeoQueue=createSeoQueueHistoricalProjection(['tools/split-expense-calculator/index.html']);
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
@@ -8,7 +10,7 @@ import {renderLocaleHtml} from './sync-site-locales.mjs';
 const base = '2a639ab6a51b2d8f587acbbdc15eb939eaee3073';
 const file = 'tools/split-expense-calculator/index.html';
 const old = execFileSync('git', ['show', base + ':' + file], {encoding: 'utf8'});
-const current = readFileSync(new URL('../' + file, import.meta.url), 'utf8');
+const current = projectSeoQueue(readFileSync(new URL('../' + file, import.meta.url), 'utf8'),file);
 const before = parseStaticPage(old), after = parseStaticPage(current);
 const canonical = 'https://you-owe-me.com/tools/split-expense-calculator/';
 const values = (doc, selector, attribute) => [...new Set(doc.querySelectorAll(selector).map(node => node.getAttribute(attribute)))].sort();

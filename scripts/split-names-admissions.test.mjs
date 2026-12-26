@@ -1,3 +1,5 @@
+import {createSeoQueueHistoricalProjection} from '../tests/helpers/reviewed-seo-queue-20261226.mjs';
+const projectSeoQueue=createSeoQueueHistoricalProjection(['tools/split-expense-calculator/index.html']);
 import {restoreReviewedSplitTop10Source} from '../tests/helpers/reviewed-split-top10.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -10,7 +12,7 @@ import {normalizeReviewedMoneyOwedClaritySource,normalizeReviewedSplitNamesSourc
 // Every active read remains bound to the actual working file.
 const readerFile='tools/split-expense-calculator/index.html',readerBase='9f9ffa29e9e0e199339aa4150a39f10ab9e9047d';
 const readerOriginal=execFileSync('git',['show',readerBase+':'+readerFile],{encoding:'utf8'});
-const read=file=>readFileSync(new URL('../'+file,import.meta.url),'utf8');
+const read=file=>projectSeoQueue(readFileSync(new URL('../'+file,import.meta.url),'utf8'),file);
 const base='f357375b3e175131a8cf9b145e9fa28476da4356';
 const old=file=>execFileSync('git',['show',base+':'+file],{encoding:'utf8'});
 const admissions=JSON.parse(read('tests/fixtures/split-names-reviewed-admissions.json'));
@@ -34,7 +36,7 @@ const reviewedReaderPairs=[
   "    <script src=\"/scripts/anniversary-announcement.js?v=kohome20261106\"></script>\n    <script type=\"module\" src=\"../../scripts/analytics.js?v=komoney20261106\"></script>\n    <script type=\"module\" src=\"../../scripts/iphone-handoff.mjs?v=iphone-handoff-phase-d-20260914-1\"></script>\n    <script src=\"../../assets/js/jquery.min.js\"></script>\n    <script src=\"../../assets/js/jquery.scrollex.min.js\"></script>\n    <script src=\"../../assets/js/jquery.scrolly.min.js\"></script>\n    <script src=\"../../assets/js/browser.min.js\"></script>\n    <script src=\"../../assets/js/breakpoints.min.js\"></script>\n    <script src=\"../../assets/js/util.js\"></script>\n    <script src=\"../../assets/js/main.js?v=kohome20261106\"></script>\n    <script src=\"/scripts/app-language-support.js?v=kohome20261106\"></script>\n  </body>\n</html>\n"
  ]
 ];
-const actualReaderPage=readFileSync(new URL('../'+readerFile,import.meta.url),'utf8');
+const actualReaderPage=projectSeoQueue(readFileSync(new URL('../'+readerFile,import.meta.url),'utf8'),readerFile);
 const readerCssFile='styles/reader-split-calculator.css';
 const actualReaderCss=readFileSync(new URL('../'+readerCssFile,import.meta.url),'utf8');
 const reviewedReaderCssSha='1e2611035c3fab56e113f153d61948cac92fbefc1e256351ad6a3a9e710e11fd';

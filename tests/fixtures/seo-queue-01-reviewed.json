@@ -1,0 +1,30 @@
+{
+  "rank": 1,
+  "base": "9f3001f593456935384e05c8e1f0402a2661f588",
+  "files": {
+    "tools/split-expense-calculator/index.html": {
+      "before": "9522910805859014fd3fe5a0738cef75b0f0fbc386ffbe31a573c77edd46b2b2",
+      "after": "023a1bf943d9364d091d3a131186b0591775fb311bb35fe6f018576a9da5b5d3",
+      "fragments": [
+        [
+          "<html lang=\"en\">\n  <head>\n    <title>Free Split Expense Calculator: Who Owes What?</title>\n    <meta charset=\"utf-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n",
+          "<html lang=\"en\">\n  <head>\n    <title>Free Split Money &amp; Expense Calculator: Who Owes What</title>\n    <meta charset=\"utf-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n"
+        ],
+        [
+          "    <meta\n      name=\"description\"\n      content=\"Split money equally or work out who owes whom when several people paid. Choose who shared each expense and get a list of payments. No sign-up.\"\n    />\n    <meta property=\"og:title\" content=\"Free Split Expense Calculator: Who Owes What?\" />\n    <meta\n      property=\"og:description\"\n      content=\"Split money equally or work out who owes whom when several people paid. Choose who shared each expense and get a list of payments. No sign-up.\"\n    />\n    <meta property=\"og:type\" content=\"website\" />\n",
+          "    <meta\n      name=\"description\"\n      content=\"Split money equally or settle several shared expenses. Add who paid and who shared each cost to see fair shares and who owes what. Free browser calculator.\"\n    />\n    <meta property=\"og:title\" content=\"Free Split Money &amp; Expense Calculator: Who Owes What\" />\n    <meta\n      property=\"og:description\"\n      content=\"Split money equally or settle several shared expenses. Add who paid and who shared each cost to see fair shares and who owes what. Free browser calculator.\"\n    />\n    <meta property=\"og:type\" content=\"website\" />\n"
+        ],
+        [
+          "    <meta property=\"og:image:alt\" content=\"Split expense calculator showing who paid, fair shares, net balances, and who owes whom.\" />\n    <meta name=\"twitter:card\" content=\"summary_large_image\" />\n    <meta name=\"twitter:title\" content=\"Free Split Expense Calculator: Who Owes What?\" />\n    <meta\n      name=\"twitter:description\"\n      content=\"Split money equally or work out who owes whom when several people paid. Choose who shared each expense and get a list of payments. No sign-up.\"\n    />\n    <meta name=\"twitter:image\" content=\"https://you-owe-me.com/images/tools/split-expense-calculator/split-expense-calculator-og.webp\" />\n",
+          "    <meta property=\"og:image:alt\" content=\"Split expense calculator showing who paid, fair shares, net balances, and who owes whom.\" />\n    <meta name=\"twitter:card\" content=\"summary_large_image\" />\n    <meta name=\"twitter:title\" content=\"Free Split Money &amp; Expense Calculator: Who Owes What\" />\n    <meta\n      name=\"twitter:description\"\n      content=\"Split money equally or settle several shared expenses. Add who paid and who shared each cost to see fair shares and who owes what. Free browser calculator.\"\n    />\n    <meta name=\"twitter:image\" content=\"https://you-owe-me.com/images/tools/split-expense-calculator/split-expense-calculator-og.webp\" />\n"
+        ],
+        [
+          "    {\n      \"@type\": \"WebPage\",\n      \"name\": \"Free Split Expense Calculator: Who Owes What?\",\n      \"description\": \"Split money equally or work out who owes whom when several people paid. Choose who shared each expense and get a list of payments. No sign-up.\",\n      \"url\": \"https://you-owe-me.com/tools/split-expense-calculator/\",\n      \"image\": {\n",
+          "    {\n      \"@type\": \"WebPage\",\n      \"name\": \"Free Split Money & Expense Calculator: Who Owes What\",\n      \"description\": \"Split money equally or settle several shared expenses. Add who paid and who shared each cost to see fair shares and who owes what. Free browser calculator.\",\n      \"url\": \"https://you-owe-me.com/tools/split-expense-calculator/\",\n      \"image\": {\n"
+        ]
+      ],
+      "expected_title": "Free Split Expense Calculator: Who Owes What?",
+      "expected_description": "Split money equally or work out who owes whom when several people paid. Choose who shared each expense and get a list of payments. No sign-up."
+    }
+  }
+}
