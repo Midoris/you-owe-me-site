@@ -1,10 +1,11 @@
+import {inverse as top10Inverse,routeReviews} from '../tests/helpers/reviewed-payback-top10.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {execFileSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
 import {normalizeReviewedSplitAcquisitionSource,normalizeReviewedFirstRequestAcquisitionSource,normalizeReviewedMoneyOwedEditorialSource,normalizeReviewedPaybackEditorialSource,normalizeReviewedSeoSource,normalizeReviewedKoreanMoneyOwedIntegration,normalizeReviewedAssetHash} from '../tests/helpers/reviewed-language-copy.mjs';
-const read=file=>readFileSync(new URL('../'+file,import.meta.url),'utf8');
+const read=file=>top10Inverse(readFileSync(new URL('../'+file,import.meta.url),'utf8'),file);
 const base='cedbd217ccbbb4df5a54bb054d2b4fdc00483b4a';
 const old=file=>execFileSync('git',['show',base+':'+file],{encoding:'utf8'});
 const admissions=JSON.parse(read('tests/fixtures/payback-editorial-reviewed-admissions.json'));
