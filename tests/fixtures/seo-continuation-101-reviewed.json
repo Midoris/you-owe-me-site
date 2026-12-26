@@ -1,0 +1,35 @@
+{
+  "rank": 101,
+  "base": "59227b8732c101e8137402d7c1cd17dbb9bf1e39",
+  "route": "/solutions/temporary-financial-support-tracker/",
+  "visible": false,
+  "substantive": false,
+  "date_review_required": false,
+  "files": {
+    "solutions/temporary-financial-support-tracker/index.html": {
+      "before": "d2a58f2b5e381d48b08617191119150a217157076dad995de079bdc65ca1b3a4",
+      "after": "db455e2b2c93271dc7f77a1a672f8bc62333f215d8eac89f9bc5d7fe787f4ee6",
+      "fragments": [
+        [
+          "    <meta\n      name=\"description\"\n      content=\"Track rent or bills you covered for a friend or relative. Record what they agreed to repay and see what’s left after each payment. You Owe Me doesn’t lend money.\"\n    />\n    <meta property=\"og:title\" content=\"Temporary Financial Support Tracker\" />\n    <meta\n      property=\"og:description\"\n      content=\"Track rent or bills you covered for a friend or relative. Record what they agreed to repay and see what’s left after each payment. You Owe Me doesn’t lend money.\"\n    />\n    <meta property=\"og:type\" content=\"website\" />\n",
+          "    <meta\n      name=\"description\"\n      content=\"Track temporary help, bills covered, partial repayments, and repayment updates between people. You Owe Me does not provide loans &mdash; it helps keep personal money support clear.\"\n    />\n    <meta property=\"og:title\" content=\"Temporary Financial Support Tracker\" />\n    <meta\n      property=\"og:description\"\n      content=\"Keep temporary support, repayments, and updates clear between people you trust. You Owe Me does not provide loans &mdash; it helps you track what already happened.\"\n    />\n    <meta property=\"og:type\" content=\"website\" />\n"
+        ],
+        [
+          "    <meta\n      name=\"twitter:description\"\n      content=\"Track rent or bills you covered for a friend or relative. Record what they agreed to repay and see what’s left after each payment. You Owe Me doesn’t lend money.\"\n    />\n    <meta name=\"twitter:image\" content=\"https://you-owe-me.com/images/shared/screens-734/en/support-card.webp\" />\n",
+          "    <meta\n      name=\"twitter:description\"\n      content=\"Keep temporary support, repayments, and updates clear between people you trust. You Owe Me does not provide loans &mdash; it helps you track what already happened.\"\n    />\n    <meta name=\"twitter:image\" content=\"https://you-owe-me.com/images/shared/screens-734/en/support-card.webp\" />\n"
+        ]
+      ],
+      "expected_title": "Temporary Financial Support Tracker for Friends and Family | You Owe Me",
+      "expected_meta": {
+        "og:title": "Temporary Financial Support Tracker",
+        "twitter:title": "Temporary Financial Support Tracker",
+        "description": "Track rent or bills you covered for a friend or relative. Record what they agreed to repay and see what’s left after each payment. You Owe Me doesn’t lend money.",
+        "og:description": "Track rent or bills you covered for a friend or relative. Record what they agreed to repay and see what’s left after each payment. You Owe Me doesn’t lend money.",
+        "twitter:description": "Track rent or bills you covered for a friend or relative. Record what they agreed to repay and see what’s left after each payment. You Owe Me doesn’t lend money."
+      },
+      "jsonld_checks": [],
+      "jsonld_software_removed": [],
+      "expected_h1": null
+    }
+  }
+}
