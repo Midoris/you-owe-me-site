@@ -1,0 +1,44 @@
+{
+  "rank": 79,
+  "base": "59227b8732c101e8137402d7c1cd17dbb9bf1e39",
+  "route": "/blog/i-pay-more-than-my-partner/",
+  "visible": false,
+  "substantive": false,
+  "date_review_required": false,
+  "files": {
+    "blog/i-pay-more-than-my-partner/index.html": {
+      "before": "b474222f8e830e6e231e7b28acfbca71bc5fa71f1f38fd3fe1f106b27a2977cd",
+      "after": "cd765c45bbceb664b4f020d1eea3e5a27f26101c1c57226d9a0db364eb0533c7",
+      "fragments": [
+        [
+          "    <meta\n      name=\"description\"\n      content=\"Do you often pay the bill for both of you? Compare what each partner paid with the split you agreed on, then count any money already paid back.\"\n    />\n    <meta property=\"og:title\" content=\"I Pay More Than My Partner for Shared Expenses &mdash; What to Do\" />\n    <meta\n      property=\"og:description\"\n      content=\"Do you often pay the bill for both of you? Compare what each partner paid with the split you agreed on, then count any money already paid back.\"\n    />\n    <meta property=\"og:type\" content=\"article\" />\n",
+          "    <meta\n      name=\"description\"\n      content=\"If you pay more than your partner for shared expenses, first decide whether the money should be ignored, split, reimbursed, carried forward, or treated as temporary support.\"\n    />\n    <meta property=\"og:title\" content=\"I Pay More Than My Partner for Shared Expenses &mdash; What to Do\" />\n    <meta\n      property=\"og:description\"\n      content=\"Decide whether uneven partner spending should be ignored, split, reimbursed, carried forward, or treated as temporary support.\"\n    />\n    <meta property=\"og:type\" content=\"article\" />\n"
+        ],
+        [
+          "    <meta\n      name=\"twitter:description\"\n      content=\"Do you often pay the bill for both of you? Compare what each partner paid with the split you agreed on, then count any money already paid back.\"\n    />\n    <meta name=\"twitter:image\" content=\"https://you-owe-me.com/images/blog/i-pay-more-than-my-partner/i-pay-more-than-my-partner-hero.webp\" />\n",
+          "    <meta\n      name=\"twitter:description\"\n      content=\"First decide what the uneven spending means: flexible shared cost, reimbursement, running balance, or temporary support.\"\n    />\n    <meta name=\"twitter:image\" content=\"https://you-owe-me.com/images/blog/i-pay-more-than-my-partner/i-pay-more-than-my-partner-hero.webp\" />\n"
+        ],
+        [
+          "          \"@type\": \"BlogPosting\",\n          \"headline\": \"I Pay More Than My Partner for Shared Expenses. What Should We Do?\",\n          \"description\": \"Do you often pay the bill for both of you? Compare what each partner paid with the split you agreed on, then count any money already paid back.\",\n          \"articleSection\": \"Couples\",\n          \"keywords\": [\n",
+          "          \"@type\": \"BlogPosting\",\n          \"headline\": \"I Pay More Than My Partner for Shared Expenses. What Should We Do?\",\n          \"description\": \"If you pay more than your partner for shared expenses, first decide whether the money should be ignored, split, reimbursed, carried forward, or treated as temporary support.\",\n          \"articleSection\": \"Couples\",\n          \"keywords\": [\n"
+        ]
+      ],
+      "expected_title": "I Pay More Than My Partner for Shared Expenses — What to Do",
+      "expected_meta": {
+        "og:title": "I Pay More Than My Partner for Shared Expenses — What to Do",
+        "twitter:title": "I Pay More Than My Partner for Shared Expenses — What to Do",
+        "description": "Do you often pay the bill for both of you? Compare what each partner paid with the split you agreed on, then count any money already paid back.",
+        "og:description": "Do you often pay the bill for both of you? Compare what each partner paid with the split you agreed on, then count any money already paid back.",
+        "twitter:description": "Do you often pay the bill for both of you? Compare what each partner paid with the split you agreed on, then count any money already paid back."
+      },
+      "jsonld_checks": [
+        {
+          "type": "BlogPosting",
+          "property": "description",
+          "value": "Do you often pay the bill for both of you? Compare what each partner paid with the split you agreed on, then count any money already paid back."
+        }
+      ],
+      "jsonld_software_removed": []
+    }
+  }
+}
