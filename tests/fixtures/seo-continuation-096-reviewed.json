@@ -1,0 +1,49 @@
+{
+  "rank": 96,
+  "base": "59227b8732c101e8137402d7c1cd17dbb9bf1e39",
+  "route": "/blog/",
+  "visible": false,
+  "substantive": false,
+  "date_review_required": false,
+  "files": {
+    "blog/index.html": {
+      "before": "4bdb129cbb3096c8f4c1c9b98d2cbf60e993e968ec221244f38639d5e27a7824",
+      "after": "495655b7fdeda17ca767f0d910ddfadef1cb3c377c7e686704de4b15cbfaee9d",
+      "fragments": [
+        [
+          "<html lang=\"en\">\n  <head>\n    <title>You Owe Me Blog | Repayment Messages and Shared Expenses</title>\n    <meta charset=\"utf-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n",
+          "<html lang=\"en\">\n  <head>\n    <title>YouOweMe Blog & Guides</title>\n    <meta charset=\"utf-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n"
+        ],
+        [
+          "    <meta\n      name=\"description\"\n      content=\"How do you ask a friend for money back? Find sample messages and practical guides to splitting household bills and tracking family repayments.\"\n    />\n    <meta property=\"og:title\" content=\"You Owe Me Blog | Repayment Messages and Shared Expenses\" />\n    <meta\n      property=\"og:description\"\n      content=\"How do you ask a friend for money back? Find sample messages and practical guides to splitting household bills and tracking family repayments.\"\n    />\n    <meta property=\"og:type\" content=\"website\" />\n",
+          "    <meta\n      name=\"description\"\n      content=\"Practical guides for money between people: repayment reminders, running balances, shared expenses, roommate bills, family reimbursements, and relationship-safe money conversations.\"\n    />\n    <meta property=\"og:title\" content=\"YouOweMe Blog & Guides\" />\n    <meta\n      property=\"og:description\"\n      content=\"Practical guides for money between people: repayment reminders, running balances, shared expenses, roommate bills, family reimbursements, and relationship-safe money conversations.\"\n    />\n    <meta property=\"og:type\" content=\"website\" />\n"
+        ],
+        [
+          "    <meta property=\"og:image\" content=\"https://you-owe-me.com/images/shared/brand/icon_3_0.png\" />\n    <meta name=\"twitter:card\" content=\"summary_large_image\" />\n    <meta name=\"twitter:title\" content=\"You Owe Me Blog | Repayment Messages and Shared Expenses\" />\n    <meta name=\"twitter:description\" content=\"How do you ask a friend for money back? Find sample messages and practical guides to splitting household bills and tracking family repayments.\" />\n    <meta name=\"twitter:image\" content=\"https://you-owe-me.com/images/shared/brand/icon_3_0.png\" />\n\n",
+          "    <meta property=\"og:image\" content=\"https://you-owe-me.com/images/shared/brand/icon_3_0.png\" />\n    <meta name=\"twitter:card\" content=\"summary_large_image\" />\n    <meta name=\"twitter:title\" content=\"YouOweMe Blog & Guides\" />\n    <meta name=\"twitter:description\" content=\"Practical guides for money between people: repayment reminders, running balances, shared expenses, roommate bills, family reimbursements, and relationship-safe money conversations.\" />\n    <meta name=\"twitter:image\" content=\"https://you-owe-me.com/images/shared/brand/icon_3_0.png\" />\n\n"
+        ],
+        [
+          "          \"name\": \"YouOweMe Blog & Guides\",\n          \"url\": \"https://you-owe-me.com/blog/\",\n          \"description\": \"How do you ask a friend for money back? Find sample messages and practical guides to splitting household bills and tracking family repayments.\",\n          \"dateModified\": \"2026-10-27\",\n          \"publisher\": {\n",
+          "          \"name\": \"YouOweMe Blog & Guides\",\n          \"url\": \"https://you-owe-me.com/blog/\",\n          \"description\": \"Practical guides for money between people: repayment reminders, running balances, shared expenses, roommate bills, family reimbursements, and relationship-safe money conversations.\",\n          \"dateModified\": \"2026-10-27\",\n          \"publisher\": {\n"
+        ]
+      ],
+      "expected_title": "You Owe Me Blog | Repayment Messages and Shared Expenses",
+      "expected_meta": {
+        "og:title": "You Owe Me Blog | Repayment Messages and Shared Expenses",
+        "twitter:title": "You Owe Me Blog | Repayment Messages and Shared Expenses",
+        "description": "How do you ask a friend for money back? Find sample messages and practical guides to splitting household bills and tracking family repayments.",
+        "og:description": "How do you ask a friend for money back? Find sample messages and practical guides to splitting household bills and tracking family repayments.",
+        "twitter:description": "How do you ask a friend for money back? Find sample messages and practical guides to splitting household bills and tracking family repayments."
+      },
+      "jsonld_checks": [
+        {
+          "type": "Blog",
+          "property": "description",
+          "value": "How do you ask a friend for money back? Find sample messages and practical guides to splitting household bills and tracking family repayments."
+        }
+      ],
+      "jsonld_software_removed": [],
+      "expected_h1": null
+    }
+  }
+}
