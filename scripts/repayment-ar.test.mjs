@@ -1,5 +1,5 @@
 import {createContinuationHistoricalProjection} from '../tests/helpers/reviewed-seo-continuation-20261226.mjs';
-const projectContinuation=createContinuationHistoricalProjection(["fr/blog/comment-reclamer-son-argent-poliment/index.html"]);
+const projectContinuation=createContinuationHistoricalProjection(["fr/blog/comment-reclamer-son-argent-poliment/index.html", "de/blog/geld-freundlich-zurueckfordern/index.html"]);
 import {createSeoQueueHistoricalProjection} from '../tests/helpers/reviewed-seo-queue-20261226.mjs';
 const projectSeoQueue=createSeoQueueHistoricalProjection(["blog/how-to-remind-someone-they-owe-you-money-politely/index.html"]);
 import {normalizeReviewedRepaymentFrReaderSource,repaymentFrReview} from '../tests/helpers/reviewed-repayment-fr-reader.mjs';

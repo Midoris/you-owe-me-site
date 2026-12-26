@@ -1,0 +1,37 @@
+{
+  "rank": 34,
+  "base": "59227b8732c101e8137402d7c1cd17dbb9bf1e39",
+  "route": "/de/blog/geld-freundlich-zurueckfordern/",
+  "visible": false,
+  "substantive": false,
+  "date_review_required": false,
+  "files": {
+    "de/blog/geld-freundlich-zurueckfordern/index.html": {
+      "before": "d9311b9445525f47a0a1f696148f6cb69086f7d85e440732c5ece61f7e704143",
+      "after": "4e2cb43df5e61e2ba2114883735217899f9b80e2de1b36f78ef65a83b376669b",
+      "fragments": [
+        [
+          "<html lang=\"de\">\n  <head>\n    <title>Geliehenes Geld zurückfordern | 10 Nachrichten an Freunde</title>\n    <meta charset=\"utf-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n",
+          "<html lang=\"de\">\n  <head>\n    <title>Geliehenes Geld zurückfordern: 10 freundliche Nachrichten | You Owe Me</title>\n    <meta charset=\"utf-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n"
+        ],
+        [
+          "    <!-- locale-alternates:end -->\n    <meta name=\"description\" content=\"10 Nachrichten, um Freunde freundlich an eine Rückzahlung zu erinnern. Mit Beispielen für Teilzahlungen und einer Vorlage für den offenen Betrag.\" />\n    <meta property=\"og:title\" content=\"Geliehenes Geld zurückfordern | 10 Nachrichten an Freunde\" />\n    <meta property=\"og:description\" content=\"10 Nachrichten, um Freunde freundlich an eine Rückzahlung zu erinnern. Mit Beispielen für Teilzahlungen und einer Vorlage für den offenen Betrag.\" />\n    <meta property=\"og:site_name\" content=\"You Owe Me\" />\n",
+          "    <!-- locale-alternates:end -->\n    <meta name=\"description\" content=\"10 Nachrichten, um Freunde freundlich an eine Rückzahlung zu erinnern. Mit Beispielen für Teilzahlungen und einer Vorlage für den offenen Betrag.\" />\n    <meta property=\"og:title\" content=\"Geliehenes Geld zurückfordern: 10 freundliche Nachrichten | You Owe Me\" />\n    <meta property=\"og:description\" content=\"10 Nachrichten, um Freunde freundlich an eine Rückzahlung zu erinnern. Mit Beispielen für Teilzahlungen und einer Vorlage für den offenen Betrag.\" />\n    <meta property=\"og:site_name\" content=\"You Owe Me\" />\n"
+        ],
+        [
+          "    <meta property=\"article:author\" content=\"Ievgenii Iablonskyi\" />\n    <meta name=\"twitter:card\" content=\"summary\" />\n    <meta name=\"twitter:title\" content=\"Geliehenes Geld zurückfordern | 10 Nachrichten an Freunde\" />\n    <meta name=\"twitter:description\" content=\"10 Nachrichten, um Freunde freundlich an eine Rückzahlung zu erinnern. Mit Beispielen für Teilzahlungen und einer Vorlage für den offenen Betrag.\" />\n    <meta name=\"twitter:image\" content=\"https://you-owe-me.com/images/shared/brand/icon_3_0.png\" />\n",
+          "    <meta property=\"article:author\" content=\"Ievgenii Iablonskyi\" />\n    <meta name=\"twitter:card\" content=\"summary\" />\n    <meta name=\"twitter:title\" content=\"Geliehenes Geld zurückfordern: 10 freundliche Nachrichten | You Owe Me\" />\n    <meta name=\"twitter:description\" content=\"10 Nachrichten, um Freunde freundlich an eine Rückzahlung zu erinnern. Mit Beispielen für Teilzahlungen und einer Vorlage für den offenen Betrag.\" />\n    <meta name=\"twitter:image\" content=\"https://you-owe-me.com/images/shared/brand/icon_3_0.png\" />\n"
+        ]
+      ],
+      "expected_title": "Geliehenes Geld zurückfordern | 10 Nachrichten an Freunde",
+      "expected_meta": {
+        "og:title": "Geliehenes Geld zurückfordern | 10 Nachrichten an Freunde",
+        "twitter:title": "Geliehenes Geld zurückfordern | 10 Nachrichten an Freunde",
+        "description": "10 Nachrichten, um Freunde freundlich an eine Rückzahlung zu erinnern. Mit Beispielen für Teilzahlungen und einer Vorlage für den offenen Betrag.",
+        "og:description": "10 Nachrichten, um Freunde freundlich an eine Rückzahlung zu erinnern. Mit Beispielen für Teilzahlungen und einer Vorlage für den offenen Betrag.",
+        "twitter:description": "10 Nachrichten, um Freunde freundlich an eine Rückzahlung zu erinnern. Mit Beispielen für Teilzahlungen und einer Vorlage für den offenen Betrag."
+      },
+      "jsonld_checks": []
+    }
+  }
+}
