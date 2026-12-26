@@ -1,3 +1,4 @@
+import {normalizeReviewedRemindTop10Source} from '../tests/helpers/reviewed-remind-top10.mjs';
 import {normalizeReviewedPoliteTextsReaderSource} from '../tests/helpers/reviewed-polite-texts-reader.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -11,7 +12,7 @@ const base = '1614fae29abd0b5bfa4a05ae934253fcd458d7fd';
 const file = 'blog/how-to-remind-someone-they-owe-you-money-politely/index.html';
 const canonical = 'https://you-owe-me.com/blog/how-to-remind-someone-they-owe-you-money-politely/';
 const old = execFileSync('git', ['show', base + ':' + file], {encoding: 'utf8'});
-const rawCurrent = readFileSync(new URL('../' + file, import.meta.url), 'utf8');
+const rawCurrent = normalizeReviewedRemindTop10Source(readFileSync(new URL('../' + file, import.meta.url), 'utf8'),file);
 const current = normalizeReviewedReminderAcquisitionSource(normalizeReviewedPoliteTextsReaderSource(rawCurrent,file),file);
 const before = parseStaticPage(old), after = parseStaticPage(current);
 const values = (doc, selector, attribute) => [...new Set(doc.querySelectorAll(selector).map(node => node.getAttribute(attribute)))].sort();

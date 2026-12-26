@@ -44,11 +44,11 @@ test('all nine cards copy exactly their displayed template text and only seven d
     assert.equal(env.query('[data-post-copy-app-prompt]'),prompt,'continuation node is moved, never cloned');
     assert.equal(prompt.hidden,false);
     if(debtIds.includes(id)) {
-      follows(card,prompt);assert.equal(prompt.querySelector('[data-reminder-tracking-eyebrow]').textContent,'Reminder copied');
+      follows(card,prompt);assert.equal(prompt.querySelector('[data-reminder-tracking-eyebrow]'),null);
     } else {
       assert.equal(prompt.parentNode,home,'gift/help does not become a debt follow-up');
       assert.equal(card.contains(prompt),false);
-      assert.equal(prompt.querySelector('[data-reminder-tracking-eyebrow]').textContent,'After the reminder');
+      assert.equal(prompt.querySelector('[data-reminder-tracking-eyebrow]'),null);
     }
     const event=env.events.at(-1);assert.equal(event.type,'youoweme:tool-template-copy');
     assert.deepEqual(event.detail,{
@@ -126,4 +126,70 @@ test('the existing template tool keeps customization, filters and its global fee
   await env.click('[data-filter="polite"]');assert.equal(env.query('[data-filter="polite"]').getAttribute('aria-pressed'),'true');
   options.clipboardFails=true;options.fallbackFails=true;await env.click(buttonSelector('polite-clear-reminder'));
   assert.match(status.textContent,/Copy did not work.*copy it manually/);assert.equal(env.events.length,1);
+});
+
+
+const defaultMessage='Enter what’s owed in You Owe Me. Record each payment and set a private reminder to check the balance before you text again.';
+const heroMessage='Enter the $45 in You Owe Me and set a private reminder for Friday. If Alex pays $20, record it and you’ll see $25 left.';
+const partialMessage='Enter the $45 for dinner and the $20 payment in You Owe Me. You’ll see the $25 left the next time you check.';
+test('continuation copy follows the chosen scenario without carrying Friday, Alex or example amounts to another message',async()=>{
+ const env=runtime(),prompt=env.query('[data-post-copy-app-prompt]'),message=prompt.querySelector('.polite-reminder-post-copy__message');
+ assert.equal(message.textContent,defaultMessage);
+ const links=prompt.querySelectorAll('a');
+ for(const [id,expected] of [['polite-clear-reminder',heroMessage],['partial-repayment-reminder',partialMessage],['friendly-reminder',defaultMessage],['polite-clear-reminder',heroMessage],['promised-help-check-in',defaultMessage],['polite-clear-reminder',heroMessage],['promised-gift-timing',defaultMessage]]){
+  await env.click(buttonSelector(id));assert.equal(message.textContent,expected,id);assert.deepEqual(prompt.querySelectorAll('a'),links,'existing attributed links are reused');
+ }
+ assert.equal(env.scrolls.length,0);assert.equal(prompt.querySelector('h3').textContent,'Before you follow up');
+ assert.equal(prompt.querySelector('.polite-reminder-post-copy__boundary').textContent,'Your message isn’t imported.');
+});
+test('successful feedback stays available once and failure after success removes only the visual success class',async()=>{
+ const options={},env=runtime(options),id='polite-clear-reminder',card=env.query(cardSelector(id));
+ const button=env.query(buttonSelector(id)),feedback=card.querySelector('[data-copy-feedback]');
+ button.focus();await env.click(buttonSelector(id));assert.equal(button.textContent,'Copied');assert.equal(card.className.split(/\s+/).includes('is-copy-success'),true);
+ assert.match(feedback.textContent,/^Copied /);assert.equal(feedback.getAttribute('aria-live'),'polite');assert.equal(feedback.hasAttribute('aria-hidden'),false);assert.equal(env.query('[data-copy-status]').textContent,'');
+ const prompt=env.query('[data-post-copy-app-prompt]'),message=prompt.querySelector('.polite-reminder-post-copy__message').textContent;
+ options.clipboardFails=true;options.fallbackFails=true;await env.click(buttonSelector(id));
+ assert.equal(card.className.split(/\s+/).includes('is-copy-success'),false);assert.match(feedback.textContent,/Copy did not work/);assert.equal(feedback.hidden,false);assert.equal(button.textContent,'Copy text');assert.equal(prompt.querySelector('.polite-reminder-post-copy__message').textContent,message);assert.equal(env.document.activeElement,button);assert.equal(env.events.length,1);
+});
+
+const {normalizeReviewedRemindTop10Source:reviewedInverse,remindTop10Reviews,remindTop10Base}=await import('../tests/helpers/reviewed-remind-top10.mjs');
+const {createHash}=await import('node:crypto');
+const sha=value=>createHash('sha256').update(value).digest('hex');
+test('top10 reminder inverse accepts only exact approved fragments from 71a0e647 and leaves unknown, mutation and duplicate sources observable',async()=>{
+ assert.equal(remindTop10Base,'71a0e647b0ff71b39dab8b91c5146c8e32e89b8d');
+ assert.deepEqual(remindTop10Reviews.map(r=>r.file).sort(),['blog/how-to-remind-someone-they-owe-you-money-politely/index.html','styles/reader-polite-texts.css','scripts/polite-reminder-post-copy.js'].sort());
+ for(const review of remindTop10Reviews){
+  const current=await read(review.file),original=reviewedInverse(current,review.file);
+  assert.equal(sha(current),review.after);assert.equal(sha(original),review.before);assert.notEqual(original,current);
+  assert.equal(reviewedInverse(original,review.file),original,'prior source remains stable');assert.equal(reviewedInverse(reviewedInverse(current,review.file),review.file),original,'idempotent');
+  assert.deepEqual(reviewedInverse(Buffer.from(current),review.file),Buffer.from(original),'Buffer-safe');assert.equal(reviewedInverse(current,'unknown/'+review.file),current,'path-bound');
+  for(const[now,before]of review.pairs){
+   assert.ok(now.length>0);assert.notEqual(now,current);assert.equal(current.split(now).length,2,'unique fragment');
+   for(const position of [0,Math.floor(now.length/2),now.length]){const changed=current.replace(now,()=>now.slice(0,position)+'UNREVIEWED CHANGE'+now.slice(position));assert.equal(reviewedInverse(changed,review.file),changed,'mutated fragment fails closed');}
+   const duplicate=current+now;assert.equal(reviewedInverse(duplicate,review.file),duplicate,'duplicate fails closed');const removed=current.replace(now,'');assert.equal(reviewedInverse(removed,review.file),removed,'removed fragment fails closed');
+  }
+  const outside=current+'/* unrelated */';assert.equal(reviewedInverse(outside,review.file),outside,'outside change fails closed');
+ }
+});
+test('raw current reminder preserves SEO, FAQ, tracked destinations, dates and copy jobs with independent semantic mutation guards',()=>{
+ const file='blog/how-to-remind-someone-they-owe-you-money-politely/index.html',original=pageRuntime(reviewedInverse(html,file));
+ const attributes=n=>Object.fromEntries(n.attributes);
+ function protectedSemantics(source){const jsonBlocks=s=>[...s.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map(m=>m[1]);assert.deepEqual(jsonBlocks(source),jsonBlocks(reviewedInverse(html,file)),"raw JSON-LD remains exact");
+  const env=pageRuntime(source);
+  for(const selector of ['title','h1','meta','link[rel="canonical"]','link[rel="alternate"]','script[type="application/ld+json"]','.faq-list details','time','[data-iphone-handoff-qr]']){
+   const values=doc=>doc.querySelectorAll(selector).map(n=>({attributes:attributes(n),text:n.textContent}));assert.deepEqual(values(env.document),values(original.document),selector);
+  }
+  for(const selector of ['a[href]','[data-copy-page]','[data-template-id]','[data-copy-template]','[data-copy-feedback]','[data-copy-status]','[data-iphone-handoff]']){
+   const values=doc=>doc.querySelectorAll(selector).map(n=>selector==='a[href]'?n.getAttribute('href'):attributes(n));assert.deepEqual(values(env.document),values(original.document),selector);
+  }
+  assert.equal(env.document.querySelectorAll('[data-post-copy-app-prompt]').length,1);assert.equal(env.document.querySelectorAll('[data-reminder-tracking-eyebrow]').length,0);
+  for(const node of env.document.querySelectorAll('[data-template]'))assert.equal(node.textContent,node.getAttribute('data-template'),'payload matches visible text');
+  const action=env.query('#polite-reminder-post-copy-primary-download');assert.equal(action.getAttribute('aria-label'),'Download You Owe Me on the App Store for repayment reminders');
+  assert.equal(env.query('[data-template-id="polite-clear-reminder"]').querySelector('[data-template]').textContent,'Hey Alex, could you send the $45 for dinner by Friday? Let me know if another day works better.');
+ }
+ protectedSemantics(html);
+ for(const[from,to]of [['data-copy-page="blog_how_to_remind_someone_they_owe_you_money_politely"','data-copy-page="wrong"'],['ct=website_cta','ct=wrong'],['rel="canonical" href="https://you-owe-me.com/blog/how-to-remind-someone-they-owe-you-money-politely/"','rel="canonical" href="https://you-owe-me.com/wrong/"'],['datetime="2026-12-12"','datetime="2026-12-13"'],['src="/images/shared/iphone-handoff/money-owed.png"','src="/images/shared/iphone-handoff/wrong.png"'],['data-copy-template="friendly-reminder"','data-copy-template="wrong"'],['aria-live="polite" data-copy-feedback','aria-live="off" data-copy-feedback'],['could you send the $45 for dinner by Friday','could you send the $46 for dinner by Friday']]){
+  assert.ok(html.includes(from),from);assert.throws(()=>protectedSemantics(html.replace(from,to)),from);
+ }
+ const duplicate=html.replace('<aside\n','<aside data-post-copy-app-prompt>Duplicate</aside><aside\n');assert.throws(()=>protectedSemantics(duplicate),'duplicate prompt is rejected');
 });

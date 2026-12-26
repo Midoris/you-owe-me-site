@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 import { readdir, readFile } from "node:fs/promises";
 import path from "node:path";
 import test from "node:test";
-import vm from "node:vm";
+import {pageRuntime} from "../tests/helpers/additional-page-runtime.mjs";
 import { fileURLToPath } from "node:url";
 
 const root = new URL("../", import.meta.url);
@@ -60,10 +60,10 @@ test("the old bridge is replaced by one initially visible tracking prompt after 
   assert.ok(page.indexOf('data-reminder-tracking-home') < page.indexOf('data-anniversary-announcement'));
   assert.ok(page.indexOf('data-reminder-tracking-home') < page.indexOf('id="promised-money"'));
   assert.match(prompt, /aria-labelledby="polite-reminder-post-copy-title"/);
-  assert.match(prompt, />After the reminder</);
-  assert.match(prompt, />Know what’s left after each repayment<\/h3>/);
-  assert.match(prompt, /Record the amount and each repayment in You Owe Me on iPhone\. Add a reminder for your next follow-up\./);
-  assert.match(prompt, /Start a new record in the app; your message is not imported\./);
+  assert.doesNotMatch(prompt, /data-reminder-tracking-eyebrow|After the reminder|Reminder copied/);
+  assert.match(prompt, />Before you follow up<\/h3>/);
+  assert.match(prompt, /Enter what’s owed in You Owe Me\. Record each payment and set a private reminder to check the balance before you text again\./);
+  assert.match(prompt, /Your message isn’t imported\./);
   assert.match(styles, /polite-reminder-post-copy\[hidden\]\s*\{\s*display:\s*none/);
 });
 
@@ -74,13 +74,14 @@ test("the post-copy prompt retains attributed App Store and secondary solution a
 
   assert.ok(prompt.includes(APP_STORE_URL));
   assert.match(prompt, /data-source-cluster="money-owed"/);
-  assert.match(prompt, /aria-label="Download You Owe Me on the App Store for ongoing balances and repayment reminders"/);
+  assert.match(prompt, /aria-label="Download You Owe Me on the App Store for repayment reminders"/);
   assert.match(prompt, /<img[^>]+alt="Download You Owe Me on the App Store"/);
   assert.ok(appStoreIndex >= 0 && appStoreIndex < solutionIndex, "App Store action precedes the solution link");
-  assert.match(prompt, /href="\/solutions\/app-to-track-money-owed\/"/);
+  assert.match(prompt, /href="\/solutions\/app-to-track-money-owed\/#money-owed-first-minute-title"/);
   assert.match(prompt, /data-track-event="site_link_click"/);
-  assert.match(prompt, />See how to track money owed<\/a>/);
-  assert.match(prompt, /Free download &middot; In-app purchases available/);
+  assert.match(prompt, />See how the balance changes<\/a>/);
+  assert.match(prompt, /Scan with your iPhone<\/p>/);
+  assert.match(prompt, />View on the App Store<\/a>/);
   assert.doesNotMatch(prompt, /lt-primaryCta/);
 });
 
@@ -99,7 +100,7 @@ test("the page uses explicit eligibility and preserves one language-support anch
 
 test("the page-only controller is loaded after the shared copy script and is not loaded elsewhere", async () => {
   const sharedScriptIndex = page.indexOf('/scripts/repayment-reminder-text-examples.js');
-  const controllerIndex = page.indexOf('/scripts/polite-reminder-post-copy.js?v=editorial20261130-2');
+  const controllerIndex = page.indexOf('/scripts/polite-reminder-post-copy.js?v=top10-remind-20261226-1');
 
   assert.ok(sharedScriptIndex >= 0 && controllerIndex > sharedScriptIndex);
   assert.ok(controllerIndex < page.indexOf('/scripts/analytics.js'));
@@ -126,7 +127,7 @@ test("the controller consumes only successful copy events and moves the existing
   assert.match(controller, /promptHome\.appendChild\(postCopyPrompt\)/);
   assert.match(controller, /card\.insertAdjacentElement\("afterend", postCopyPrompt\)/);
   assert.doesNotMatch(controller, /postCopyPrompt\.hidden = true/);
-  assert.doesNotMatch(controller, /cloneNode|innerHTML|insertAdjacentHTML|navigator\.clipboard|copyText\(|addEventListener\("click"/);
+  assert.doesNotMatch(controller, /cloneNode|innerHTML|insertAdjacentHTML|navigator\.clipboard|copyText\(/);
 });
 
 test("existing analytics and copy contracts remain intact", () => {
@@ -146,50 +147,19 @@ test("search-facing article metadata preserves canonical and dates with approved
   assert.match(page, /"dateModified": "2026-12-12"/);
   assert.match(page, /article:modified_time" content="2026-12-12T00:00:00\+07:00"/);
   assert.match(page, /Updated <time datetime="2026-12-12">December 12, 2026<\/time>/);
-  assert.match(normalizeReviewedPoliteTextsReaderSource(page,routePath), /href="\/styles\/polite-money-reminder-answer\.css\?v=reminder20261212-1"/);
+  assert.match(page, /href="\/styles\/reader-polite-texts\.css\?v=top10-remind-20261226-1"/);
 });
 
 
-test("tracking stays visible and one prompt moves only for repayment copies", () => {
-  const listeners = new Map();
-  const home = { appendChild(node) { node.location = "home"; } };
-  const eyebrow = { textContent: "After the reminder" };
-  const prompt = { hidden: false, location: "home", querySelector: () => eyebrow };
-  function card(id, eligible, buttonId = id) {
-    return {
-      getAttribute: () => id,
-      hasAttribute: () => eligible,
-      insertAdjacentElement(where, node) { assert.equal(where, "afterend"); node.location = id; },
-      querySelector: () => ({
-        getAttribute: () => buttonId,
-      }),
-    };
-  }
-  const cards = [card("friendly-reminder", true), card("partial-repayment-reminder", true),
-    card("promised-gift-timing", false), card("mismatched-button", true, "other")];
-  vm.runInNewContext(controller, {
-    document: {
-      readyState: "complete",
-      querySelector(selector) { return selector === "[data-post-copy-app-prompt]" ? prompt : home; },
-      querySelectorAll: () => cards,
-    },
-    window: { addEventListener(name, callback) { listeners.set(name, callback); } },
-  });
-  assert.equal(prompt.hidden, false);
-  assert.equal(prompt.location, "home");
-  const copy = listeners.get("youoweme:tool-template-copy");
-  function emit(template_id, page = TARGET_PAGE) { copy({ detail: { template_id, page } }); }
-  emit("friendly-reminder", "another_page");
-  emit("missing-card");
-  emit("mismatched-button");
-  assert.equal(prompt.location, "home");
-  emit("friendly-reminder");
-  assert.equal(prompt.location, "friendly-reminder");
-  assert.equal(eyebrow.textContent, "Reminder copied");
-  emit("partial-repayment-reminder");
-  assert.equal(prompt.location, "partial-repayment-reminder");
-  emit("promised-gift-timing");
-  assert.equal(prompt.location, "home");
-  assert.equal(eyebrow.textContent, "After the reminder");
-  assert.equal(prompt.hidden, false);
+test("tracking stays visible, ignores untrusted events and moves only the original prompt for repayment copies", async () => {
+ const env=pageRuntime(page), prompt=env.query('[data-post-copy-app-prompt]'), home=env.query('[data-reminder-tracking-home]');
+ env.run(controller);
+ const copy=template_id=>env.window.dispatchEvent({type:'youoweme:tool-template-copy',detail:{page:TARGET_PAGE,template_id}});
+ env.window.dispatchEvent({type:'youoweme:tool-template-copy',detail:{page:'another_page',template_id:'friendly-reminder'}});
+ copy('missing-card');assert.equal(prompt.parentNode,home);
+ const mismatched=env.query('[data-copy-template="friendly-reminder"]');mismatched.setAttribute('data-copy-template','other');copy('friendly-reminder');assert.equal(prompt.parentNode,home);mismatched.setAttribute('data-copy-template','friendly-reminder');
+ for(const id of ['friendly-reminder','partial-repayment-reminder']) {
+  copy(id);const card=env.query('[data-template-id="'+id+'"]');assert.equal(prompt.parentNode,card.parentNode);assert.equal(card.parentNode.children[card.parentNode.children.indexOf(card)+1],prompt);
+ }
+ copy('promised-gift-timing');assert.equal(prompt.parentNode,home);assert.equal(prompt.hidden,false);assert.equal(env.document.querySelectorAll('[data-post-copy-app-prompt]').length,1);assert.equal(env.scrolls.length,0);
 });

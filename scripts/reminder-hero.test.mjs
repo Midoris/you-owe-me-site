@@ -1,3 +1,4 @@
+import {normalizeReviewedRemindTop10Source} from '../tests/helpers/reviewed-remind-top10.mjs';
 import {normalizeReviewedPoliteTextsReaderSource} from '../tests/helpers/reviewed-polite-texts-reader.mjs';
 import {normalizeReviewedFrenchBorrowSmsSource} from '../tests/helpers/reviewed-language-copy.mjs';
 import test from 'node:test';
@@ -9,7 +10,7 @@ import {parseStaticPage} from '../tests/helpers/static-dom.mjs';
 import {pageRuntime} from '../tests/helpers/additional-page-runtime.mjs';
 import {normalizeReviewedPoliteNoRepliesSource,normalizeReviewedBorrowHeroSource,normalizeReviewedReminderHeroSource,normalizeReviewedSeoSource} from '../tests/helpers/reviewed-language-copy.mjs';
 import {renderLocaleHtml} from './sync-site-locales.mjs';
-const read=file=>readFileSync(new URL('../'+file,import.meta.url),'utf8');
+const read=file=>normalizeReviewedRemindTop10Source(readFileSync(new URL('../'+file,import.meta.url),'utf8'),file);
 const base='87d4fdd45637b3b8004460abf7f0948ed53cca6e';
 const old=file=>execFileSync('git',['show',base+':'+file],{encoding:'utf8'});
 const file='blog/how-to-remind-someone-they-owe-you-money-politely/index.html',raw=read(file),doc=parseStaticPage(raw),parent=parseStaticPage(old(file)),attrs=n=>Object.fromEntries([...n.attributes]);
