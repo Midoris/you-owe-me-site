@@ -1,5 +1,5 @@
 import {createContinuationHistoricalProjection} from '../tests/helpers/reviewed-seo-continuation-20261226.mjs';
-const projectContinuation=createContinuationHistoricalProjection(["fr/outils/calculateur-partage-depenses/index.html"]);
+const projectContinuation=createContinuationHistoricalProjection(["fr/outils/calculateur-partage-depenses/index.html", "fr/blog/suivre-qui-vous-doit-de-l-argent/index.html"]);
 import {normalizeReviewedSplitFrReaderSource} from '../tests/helpers/reviewed-split-fr-reader.mjs';
 import {normalizeReviewedOwedRecordFrReaderSource} from '../tests/helpers/reviewed-owed-record-fr-reader.mjs';
 import {normalizeReviewedRoommateArReaderSource,assertRoommateArReaderCurrent,assertRoommateArReaderSemantics,roommateArReaderReview,roommateArReaderFragments} from '../tests/helpers/reviewed-roommate-ar-reader.mjs';

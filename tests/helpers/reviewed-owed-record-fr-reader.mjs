@@ -1,3 +1,5 @@
+import {createContinuationHistoricalProjection,continuationReviews} from './reviewed-seo-continuation-20261226.mjs';
+const projectContinuation=createContinuationHistoricalProjection(['fr/blog/suivre-qui-vous-doit-de-l-argent/index.html']);
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import {parseStaticPage} from './static-dom.mjs';
@@ -213,6 +215,7 @@ export const owedRecordFrFragments=Object.freeze([
 ].map(Object.freeze));
 const hash=x=>createHash('sha256').update(x).digest('hex');
 export function normalizeReviewedOwedRecordFrReaderSource(source,file){
+ source=projectContinuation(source,file);
  const buffer=Buffer.isBuffer(source),text=buffer?source.toString('utf8'):source;
  if(file!==owedRecordFrReview.file||typeof text!=='string'||hash(text)!==owedRecordFrReview.after)return source;
  let restored=text;for(const[now,was]of owedRecordFrFragments){assert.equal(restored.split(now).length,2,'097 unique exact fragment');restored=restored.replace(now,()=>was)}
@@ -220,19 +223,19 @@ export function normalizeReviewedOwedRecordFrReaderSource(source,file){
 }
 const attrs=n=>{assert(n);return Object.fromEntries(n.attributes)},text=n=>n.textContent.trim().replace(/\s+/g,' '),list=(d,s)=>d.querySelectorAll(s).map(text),sorted=a=>a.slice().sort();
 export function assertOwedRecordFrReaderCurrent(source,baseline,read){
- assert.equal(hash(source),owedRecordFrReview.after,'097 current HTML');assert.equal(hash(baseline),owedRecordFrReview.before,'097 original9f');
+ assert.equal(hash(projectContinuation(source,owedRecordFrReview.file)),owedRecordFrReview.after,'097 exact reader frame before separately pinned SEO metadata');assert.equal(hash(baseline),owedRecordFrReview.before,'097 original9f');
  for(const[f,h]of Object.entries(owedRecordFrReview.assets))assert.equal(hash(read(f)),h,'097 dependency '+f);
  assert.equal(hash(read(owedRecordFrReview.cssFile)),owedRecordFrReview.css,'097 own CSS');
  return assertOwedRecordFrReaderSemantics(source,baseline,read);
 }
 export function assertOwedRecordFrReaderSemantics(source,baseline,read){
- const d=parseStaticPage(source),o=parseStaticPage(baseline),article=d.querySelector('article.post.featured'),old=o.querySelector('article.post.featured');
+ const d=parseStaticPage(source),o=parseStaticPage(baseline),article=d.querySelector('article.post.featured'),old=o.querySelector('article.post.featured'),seo=continuationReviews[owedRecordFrReview.file];assert.ok(seo,'separately reviewed current SEO metadata');
  assert.equal(d.querySelector('html').getAttribute('lang'),'fr');assert.equal(d.querySelector('html').getAttribute('dir'),'ltr');assert.equal(d.querySelector('body').className.split(' ')[0],'reader-page');
  assert.equal(d.querySelectorAll('#main').length,1);assert.equal(d.querySelectorAll('.read-progress').length,1);assert.equal(d.querySelector('.read-progress').getAttribute('aria-hidden'),'true');
  assert.deepEqual(attrs(article),{...attrs(old),'data-reader-locale-status':'','data-reader-article-feedback':''});
- for(const sel of['title','meta','link[rel="canonical"]','link[rel="alternate"]'])assert.deepEqual(d.querySelectorAll(sel).map(attrs),o.querySelectorAll(sel).map(n=>{const x=attrs(n);if(x.name==='viewport')x.content=x.content.replace(', user-scalable=no','');return x}),sel);
+ for(const sel of['title','meta','link[rel="canonical"]','link[rel="alternate"]'])assert.deepEqual(d.querySelectorAll(sel).map(attrs),o.querySelectorAll(sel).map(n=>{const x=attrs(n);if(x.name==='viewport')x.content=x.content.replace(', user-scalable=no','');const key=x.name||x.property;if(sel==='meta'&&['description','og:description','twitter:description'].includes(key))x.content=seo.expected_meta[key];return x}),sel);
  assert.deepEqual(d.querySelectorAll('link').map(attrs),owedRecordFrReview.links,'all current stylesheet/preload/metadata links');assert.deepEqual(list(d,'title'),list(o,'title'));
- const schemas=s=>[...s.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map(m=>JSON.parse(m[1]));assert.deepEqual(schemas(source),schemas(baseline));
+ const schemas=s=>[...s.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map(m=>JSON.parse(m[1]));const expectedSchema=schemas(baseline),nodes=v=>Array.isArray(v)?v.flatMap(nodes):v&&typeof v==='object'?[v,...Object.values(v).flatMap(nodes)]:[];assert.equal(seo.jsonld_checks.length,1);const check=seo.jsonld_checks[0];assert.equal(check.type,'Article');assert.equal(check.property,'description');const targets=nodes(expectedSchema).filter(n=>n['@type']==='Article');assert.equal(targets.length,1);targets[0].description=check.value;assert.deepEqual(schemas(source),expectedSchema);
  for(const sel of['a','time','bdi'])assert.deepEqual(d.querySelectorAll(sel).map(n=>({attrs:attrs(n),text:text(n)})),o.querySelectorAll(sel).map(n=>({attrs:attrs(n),text:text(n)})),sel+' full attributes,order,content');
  for(const sel of['h1','h2','h3'])assert.deepEqual(list(d,sel),list(o,sel),'all headings');
  const ps=list(old,'p'),ns=list(article,'p'),extra=text(d.querySelector('.or-example-date'));assert.equal(extra,text(o.querySelector('.mow-ledger-table tbody th'))+' \u00b7 '+text(o.querySelector('.mow-ledger-table tbody tr').querySelectorAll('td')[1]));ns.splice(ns.indexOf(extra),1);assert.deepEqual(sorted(ns),sorted(ps),'every original paragraph');

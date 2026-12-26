@@ -1,3 +1,5 @@
+import {createContinuationHistoricalProjection} from '../tests/helpers/reviewed-seo-continuation-20261226.mjs';
+const projectContinuation=createContinuationHistoricalProjection(['fr/blog/suivre-qui-vous-doit-de-l-argent/index.html']);
 import {normalizeReviewedOwedRecordFrReaderSource} from '../tests/helpers/reviewed-owed-record-fr-reader.mjs';
 import {normalizeReviewedFrenchHomeOpeningSource} from "../tests/helpers/reviewed-language-copy.mjs";
 import { normalizeReviewedFrenchRoommateCopy } from "../tests/helpers/reviewed-language-copy.mjs";
@@ -14,7 +16,7 @@ import { renderLocaleHtml, renderLocaleDiscovery } from './sync-site-locales.mjs
 import { bindIphoneHandoffAnalytics } from './iphone-handoff-analytics-bridge.mjs';
 const route='/fr/blog/comment-reclamer-son-argent-poliment/';
 const sourceRoute='/blog/how-to-remind-someone-they-owe-you-money-politely/';
-const read=path=>fs.readFileSync(new URL('../'+path,import.meta.url),'utf8');
+const read=path=>projectContinuation(fs.readFileSync(new URL('../'+path,import.meta.url),'utf8'),path);
 const page=read(route.slice(1)+'index.html');
 const controller=read('scripts/repayment-fr.js');
 const expected=JSON.parse(read('tests/fixtures/french-repayment-copy.json'));
