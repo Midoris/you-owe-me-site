@@ -1,0 +1,52 @@
+{
+  "rank": 84,
+  "base": "59227b8732c101e8137402d7c1cd17dbb9bf1e39",
+  "route": "/blog/how-to-track-money-you-pay-for-elderly-parents/",
+  "visible": true,
+  "substantive": false,
+  "date_review_required": false,
+  "files": {
+    "blog/how-to-track-money-you-pay-for-elderly-parents/index.html": {
+      "before": "37e1506a1157769f328f1190c56262407d20bd346119a390b54ccc5d27f3a91b",
+      "after": "744762dfe83d3d68383d1ccb4f097b872e95562dc2694915bd596299e64660b6",
+      "fragments": [
+        [
+          "<html lang=\"en\">\n  <head>\n    <title>How to Track Expenses You Pay for Elderly Parents</title>\n    <meta charset=\"utf-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n",
+          "<html lang=\"en\">\n  <head>\n    <title>How to Track Money You Pay for Elderly Parents | YouOweMe</title>\n    <meta charset=\"utf-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n"
+        ],
+        [
+          "    <meta\n      name=\"description\"\n      content=\"Use a family expense log to record bills you pay for a parent, separate gifts from agreed reimbursements and see what’s left after a partial payment.\"\n    />\n    <meta property=\"og:title\" content=\"How to Track Expenses You Pay for Elderly Parents\" />\n    <meta\n      property=\"og:description\"\n      content=\"Use a family expense log to record bills you pay for a parent, separate gifts from agreed reimbursements and see what’s left after a partial payment.\"\n    />\n    <meta property=\"og:type\" content=\"article\" />\n",
+          "    <meta\n      name=\"description\"\n      content=\"Track parent bills, groceries, subscriptions, pharmacy purchases, repayments, and sibling reimbursements with a simple family reimbursement system.\"\n    />\n    <meta property=\"og:title\" content=\"How to Track Money You Pay for Elderly Parents\" />\n    <meta\n      property=\"og:description\"\n      content=\"A practical way to keep parent bills, family reimbursements, repayments, and remaining balances clear without rebuilding the story from memory.\"\n    />\n    <meta property=\"og:type\" content=\"article\" />\n"
+        ],
+        [
+          "    <meta property=\"og:image:alt\" content=\"A calm family reimbursement tracking scene with parent bills, purchases, repayments, and a current balance organized on soft cards.\" />\n    <meta name=\"twitter:card\" content=\"summary_large_image\" />\n    <meta name=\"twitter:title\" content=\"How to Track Expenses You Pay for Elderly Parents\" />\n    <meta\n      name=\"twitter:description\"\n      content=\"Use a family expense log to record bills you pay for a parent, separate gifts from agreed reimbursements and see what’s left after a partial payment.\"\n    />\n    <meta name=\"twitter:image\" content=\"https://you-owe-me.com/images/blog/how-to-track-money-you-pay-for-elderly-parents/elderly-parent-expense-tracking-hero.webp\" />\n",
+          "    <meta property=\"og:image:alt\" content=\"A calm family reimbursement tracking scene with parent bills, purchases, repayments, and a current balance organized on soft cards.\" />\n    <meta name=\"twitter:card\" content=\"summary_large_image\" />\n    <meta name=\"twitter:title\" content=\"How to Track Money You Pay for Elderly Parents\" />\n    <meta\n      name=\"twitter:description\"\n      content=\"A practical way to keep parent bills, family reimbursements, repayments, and remaining balances clear without rebuilding the story from memory.\"\n    />\n    <meta name=\"twitter:image\" content=\"https://you-owe-me.com/images/blog/how-to-track-money-you-pay-for-elderly-parents/elderly-parent-expense-tracking-hero.webp\" />\n"
+        ],
+        [
+          "          \"@type\": \"Article\",\n          \"headline\": \"How to Track Money You Pay for Elderly Parents\",\n          \"description\": \"Use a family expense log to record bills you pay for a parent, separate gifts from agreed reimbursements and see what’s left after a partial payment.\",\n          \"image\": \"https://you-owe-me.com/images/blog/how-to-track-money-you-pay-for-elderly-parents/elderly-parent-expense-tracking-hero.webp\",\n          \"author\": {\n",
+          "          \"@type\": \"Article\",\n          \"headline\": \"How to Track Money You Pay for Elderly Parents\",\n          \"description\": \"Track parent bills, groceries, subscriptions, pharmacy purchases, repayments, and sibling reimbursements with a simple family reimbursement system.\",\n          \"image\": \"https://you-owe-me.com/images/blog/how-to-track-money-you-pay-for-elderly-parents/elderly-parent-expense-tracking-hero.webp\",\n          \"author\": {\n"
+        ],
+        [
+          "</div></div><div class=\"bound reading parent-log-reading\"><div class=\"copy\">\n<p class=\"lt-heroBody parent-answer\">\n                For each bill you pay for a parent, write down the date, amount and purpose. Note who paid and whether anyone agreed to pay them back.\n              </p><p class=\"lt-heroSupport parent-support\">\n                Leave gifts out of the balance. If a sibling agreed to cover a share, record that amount under their name and subtract each payment you receive from them.\n              </p><div class=\"parent-answer-card parent-hero-example\" aria-label=\"Quick parent reimbursement example\">\n\n",
+          "</div></div><div class=\"bound reading parent-log-reading\"><div class=\"copy\">\n<p class=\"lt-heroBody parent-answer\">\n                The simplest way to track money you pay for elderly parents is to keep one clear running record of every bill, purchase, repayment, and remaining balance. Record the date, amount, what it was for, who paid, who should reimburse it, repayments, and what is still open.\n              </p><p class=\"lt-heroSupport parent-support\">\n                The goal is to keep parent-bill details out of your head so the next family review starts from a clear record, not from memory.\n              </p><div class=\"parent-answer-card parent-hero-example\" aria-label=\"Quick parent reimbursement example\">\n\n"
+        ]
+      ],
+      "expected_title": "How to Track Expenses You Pay for Elderly Parents",
+      "expected_meta": {
+        "og:title": "How to Track Expenses You Pay for Elderly Parents",
+        "twitter:title": "How to Track Expenses You Pay for Elderly Parents",
+        "description": "Use a family expense log to record bills you pay for a parent, separate gifts from agreed reimbursements and see what’s left after a partial payment.",
+        "og:description": "Use a family expense log to record bills you pay for a parent, separate gifts from agreed reimbursements and see what’s left after a partial payment.",
+        "twitter:description": "Use a family expense log to record bills you pay for a parent, separate gifts from agreed reimbursements and see what’s left after a partial payment."
+      },
+      "jsonld_checks": [
+        {
+          "type": "Article",
+          "property": "description",
+          "value": "Use a family expense log to record bills you pay for a parent, separate gifts from agreed reimbursements and see what’s left after a partial payment."
+        }
+      ],
+      "jsonld_software_removed": []
+    }
+  }
+}
