@@ -1,3 +1,4 @@
+import {beforeHomeRefresh} from './home-locales-history.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import assert from 'node:assert/strict';
@@ -13,6 +14,7 @@ for(const[rank,file]of Object.entries(continuationRouteMap)){
 }
 const hash=s=>createHash('sha256').update(s).digest('hex');
 export function restoreReviewedContinuationSource(source,file){
+ if(file==='de/index.html'||file==='pl/index.html')source=beforeHomeRefresh(source,file);
  const review=continuationReviews[file];if(!review||hash(source)!==review.after)return source;
  let result=Buffer.isBuffer(source)?source.toString('utf8'):source;
  for(const[now,before]of review.fragments){assert.equal(result.split(now).length,2,file+': unique continuation fragment');result=result.replace(now,()=>before)}

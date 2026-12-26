@@ -111,6 +111,7 @@
             "Relationship Timeline",
             "Loan Records",
             "Repayment plans that follow real payments",
+            "Debt Payoff Planner",
             "IOU tracking",
             "Shared expense tracking",
             "Partial repayments",
@@ -146,36 +147,59 @@
     <link rel="preload" href="/images/home/en/balance.webp" as="image" fetchpriority="high">
     <link rel="preload" href="/assets/home/manrope.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/assets/home/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="/styles/home.css">
+    <link rel="stylesheet" href="/styles/home.css?v=20261226-home">
     <link rel="stylesheet" href="/styles/app-language-support.css">
-    <script src="./scripts/sales.js?v=kohome20261106" defer></script>
     <script src="./scripts/video-embed.js?v=kohome20261106" defer></script>
-    <script src="/scripts/anniversary-announcement.js?v=kohome20261106" defer></script>
     <script type="module" src="./scripts/analytics.js?v=komoney20261106"></script>
     <script type="module" src="./scripts/iphone-handoff.mjs?v=iphone-handoff-phase-d-20260914-1"></script>
     <script src="/scripts/app-language-support.js?v=kohome20261106" defer></script>
     <script type="module" src="/scripts/loan-import-entry.mjs?v=20261018-review1"></script>
-    <script defer src="/scripts/home/render.js"></script>
-    <script defer src="/scripts/home/models.js"></script>
-    <script defer src="/scripts/home/choreography.js"></script>
-    <script defer src="/scripts/home/motion.js"></script>
-    <script defer src="/scripts/home/page.js"></script>
+    <script defer src="/scripts/home/render.js?v=20261226-home"></script>
+    <script defer src="/scripts/home/models.js?v=20261226-home"></script>
+    <script defer src="/scripts/home/choreography.js?v=20261226-home"></script>
+    <script defer src="/scripts/home/motion.js?v=20261226-home"></script>
+    <script defer src="/scripts/home/page.js?v=20261226-home"></script>
   </head>
 <body class="landing showcase product flow home home-final-page" data-icons="detail"><div id="wrapper"><span id="header" hidden></span><header id="top" class="lt-hero"><div class="nav wrap" id="nav"><a class="brand" href="/"><img width="36" height="36" src="/images/shared/brand/icon_3_0.png" alt="">You Owe Me</a><nav><a href="#how">How it works</a><a href="/features/">Features</a><a href="#reviews">Reviews</a><a href="/tools/">Tools</a><a href="/solutions/">Solutions</a><a href="/compare/">Compare</a><a href="/blog/">Blog</a></nav>
 
-    <div class="get"><span class="lt-salePill" aria-label="Current app sale" hidden=""></span><a href="https://apps.apple.com/us/app/loan-tracker-you-owe-me/id1147058670?pt=117888502&amp;ct=website_cta&amp;mt=8" target="_blank" rel="noopener" class="getapp" data-cta-location="navigation">Get the app <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"></path></svg></a>
+    <div class="get"><a href="https://apps.apple.com/us/app/loan-tracker-you-owe-me/id1147058670?pt=117888502&amp;ct=website_cta&amp;mt=8" target="_blank" rel="noopener" class="getapp" data-cta-location="navigation">Get the app <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"></path></svg></a>
     <button class="menu interactive" aria-label="Open menu" aria-haspopup="dialog"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h18M3 16h18"></path></svg></button></div></div><div class="hero wrap centered studio">
       <div class="copy"><h1 id="homepage-hero-title">Know who <em>owes what.</em></h1>
 <p class="lead">Track loans and shared bills.<br>See what’s left after each payment.</p>
-<div class="ctas"><a href="https://apps.apple.com/us/app/loan-tracker-you-owe-me/id1147058670?pt=117888502&amp;ct=website_cta&amp;mt=8" target="_blank" rel="noopener" class="badge lt-appStoreBtn" data-cta-location="hero" id="homepage-primary-download"><img width="156" height="52" src="/images/shared/app-store/download-on-the-app-store-black.svg" alt="Download You Owe Me on the App Store"></a><button class="qrVisible" aria-haspopup="dialog" data-cta-location="homepage_iphone_handoff" data-iphone-handoff="" data-iphone-handoff-mode="visible" aria-label="Enlarge the QR code to get You Owe Me on iPhone" hidden=""><img src="/images/shared/iphone-handoff/home.png" width="76" height="76" alt="" data-iphone-handoff-qr=""><span id="homepage-iphone-handoff-title" data-iphone-handoff-instruction="">Scan with<br>your iPhone</span></button></div>
-      <div class="downloadNote">
-        <span class="lt-salePill" hidden></span>
-        <span class="soloNote">Only you need the app.</span>
-      </div>
+<div class="ctas"><a href="https://apps.apple.com/us/app/loan-tracker-you-owe-me/id1147058670?pt=117888502&amp;ct=website_cta&amp;mt=8" target="_blank" rel="noopener" class="badge lt-appStoreBtn" data-cta-location="hero" id="homepage-primary-download"><img width="156" height="52" src="/images/shared/app-store/download-on-the-app-store-black.svg" alt="Download You Owe Me on the App Store"></a>
+        <span class="storeAge">
+          <svg viewBox="0 0 27 62" aria-hidden="true">
+            <defs>
+              <linearGradient id="laurel-green" x1=".18" y1="0" x2=".69" y2="1">
+                <stop stop-color="#225e48"/>
+                <stop offset=".5" stop-color="#479673"/>
+                <stop offset="1" stop-color="#215d43"/>
+              </linearGradient>
+            </defs>
+            <g id="laurel-branch" fill="url(#laurel-green)">
+              <path fill="none" stroke="url(#laurel-green)" stroke-width="1.05" d="M25.5 59.5C6 47.4 2.3 24.2 16.8 6.8"/>
+              <path d="M12.1 13.7Q13 4.1 22.5 1.2Q19.5 10.8 12.1 13.7Z
+               M9.3 20.2Q4.5 14.8 8.5 6.3Q11.8 12.6 9.3 20.2Z
+               M9.4 20.8Q13 14.9 20.3 13.7Q16.7 20.3 9.4 20.8Z
+               M7.5 29.7Q.9 26.1 2.3 16.3Q7.3 21.9 7.5 29.7Z
+               M7.6 30.2Q9.2 23.1 17.2 21.5Q14.9 27.9 7.6 30.2Z
+               M9 39.5Q1.1 36.5 .4 27.1Q7.3 32.3 9 39.5Z
+               M9 39.7Q8.1 33.6 15.2 28.8Q15.7 34.8 9 39.7Z
+               M13.6 48.7Q5 47.6 2.1 38.5Q9.4 41.8 13.6 48.7Z
+               M13.7 48.6Q10.9 41 16.3 36Q18 42.3 13.7 48.6Z
+               M20.4 55.7Q13.1 57.5 6.9 48.7Q14.4 50.2 20.4 55.7Z
+               M20.5 55.9Q14.3 49.8 19.3 42.9Q22.2 48 20.5 55.9Z
+               M26.1 59.7Q20.1 63.3 13.8 57.6Q20.1 57.2 26.1 59.7Z"/>
+            </g>
+          </svg>
+          <span><b>10+ years</b> <small>on the App Store</small></span>
+          <svg viewBox="0 0 27 62" aria-hidden="true"><use href="#laurel-branch"/></svg>
+        </span>
+        <button class="qrVisible" aria-haspopup="dialog" data-cta-location="homepage_iphone_handoff" data-iphone-handoff="" data-iphone-handoff-mode="visible" aria-label="Enlarge the QR code to get You Owe Me on iPhone" hidden=""><img src="/images/shared/iphone-handoff/home.png" width="76" height="76" alt="" data-iphone-handoff-qr=""><span id="homepage-iphone-handoff-title" data-iphone-handoff-instruction="">Scan with<br>your iPhone</span></button></div>
       <a class="trust" href="#reviews"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" stroke="none" d="m12 1 3.2 7 7.8 1-5.8 5.4 1.5 7.6-6.7-3.8L5.3 22l1.5-7.6L1 9l7.8-1Z"></path></svg><strong>4.6</strong> on the US App Store <i></i> <span>Read reviews</span> <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M12 4v15m-6-6 6 6 6-6"></path></svg></a></div>
       <div class="tabs studioTabs interactive" aria-label="App previews" role="group"><i class="glide" aria-hidden="true"></i><button aria-pressed="true">Balance</button><button aria-pressed="false">Timeline</button><button aria-pressed="false">Stats</button></div>
 
-    <div class="showroom" data-index="0"><div class="halo"><i></i><i></i><i></i></div><div class="display swipe"><div data-pos="0" aria-hidden="false"><div class="phone"><img draggable="false" alt="Home in Dark Mode showing a $545 total balance and the people who owe you money" src="/images/home/en/balance.webp" width="1080" height="2347" fetchpriority="high"></div></div><div data-pos="1" aria-hidden="true"><div class="phone"><img draggable="false" alt="Mia’s loan timeline and next installment" src="/images/shared/screens-734/en/timeline-screen.webp" fetchpriority="low" width="734" height="1592"></div></div><div data-pos="2" aria-hidden="true"><div class="phone"><img draggable="false" alt="Stats showing $2,685 repaid to you over the year, broken down by month" src="/images/home/en/repaid.webp" fetchpriority="low" width="780" height="1695"></div></div></div><div class="field"></div></div></div></header>
+    <div class="showroom" data-index="0"><div class="halo"><i></i><i></i><i></i></div><div class="display swipe"><div data-pos="0" aria-hidden="false"><div class="phone"><img draggable="false" alt="Home in Dark Mode showing a $545 total balance and the people who owe you money" src="/images/home/en/balance.webp" width="1080" height="2347" fetchpriority="high"></div></div><div data-pos="1" aria-hidden="true"><div class="phone"><img draggable="false" alt="Timeline with Alex showing a concert ticket, 75% repaid and $20 left to pay" src="/images/home/en/timeline-tickets.webp" fetchpriority="low" width="1206" height="2622"></div></div><div data-pos="2" aria-hidden="true"><div class="phone"><img draggable="false" alt="Stats showing $2,685 repaid to you over the year, broken down by month" src="/images/home/en/repaid.webp" fetchpriority="low" width="780" height="1695"></div></div></div><div class="field"></div></div></div></header>
 
     <main id="main"><section class="chapter wrap story duo" id="money-story" aria-labelledby="homepage-balance-example-title">
     <div><div class="eye">Try a repayment</div><h2 id="homepage-balance-example-title">Two expenses.<br>One balance.</h2>
@@ -222,10 +246,6 @@
 </div><div class="arrows interactive"><button aria-label="Previous review in list"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"></path></svg></button><span>1 / 21</span><button aria-label="Next review in list"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"></path></svg></button></div></details>
 <details class="anniversary"><summary id="homepage-ten-years-title">About You Owe Me · Since 2016</summary>
 
-      <p class="lt-anniversaryInline" data-anniversary-announcement data-anniversary-variant="inline" hidden aria-hidden="true">
-                <strong data-anniversary-inline-label>You Owe Me is 10.</strong>
-                <span data-anniversary-inline-body>Explore a decade of clearer money between people.</span>
-              </p>
               <p>You Owe Me started on August 26, 2016 with a simple running balance. Since then, we’ve added separate loan records, repayment plans, a timeline, Group Paybacks, sharing and sync.</p>
 
       <a href="/10-years/" data-cta-location="homepage_ten_years">Explore the ten-year story ↗</a></details>
@@ -235,29 +255,31 @@
 </div>
     <div class="features"><div><details class="feat" open="" data-screen="/images/shared/screens-734/en/loans-screen-full.webp" data-alt="A moving deposit and a separate bike repair loan"><summary>Loan Records</summary>
 <div><h3>One person, separate loans.</h3>
-<p>Give each loan its own history. A laptop loan stays separate from dinner, and both count toward the same balance.</p>
+<p>Keep a loan for car repairs separate from a moving deposit. Each has its own payment history, and both count toward the same balance.</p>
 <a href="/features/#loan-records">Explore Loan Records <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"></path></svg></a>
       <a href="/images/shared/screens-734/en/loans-full.webp" class="full">View full-size preview</a></div></details>
 <details class="feat" data-screen="/images/shared/screens-734/en/plan-screen.webp" data-alt="Three monthly payment options for a $300 loan"><summary>Repayment plans</summary>
 <div><h3>Choose a payment you can manage.</h3>
-<p>Set a monthly amount, a target date or a payment count. The plan adjusts as you record payments. <a href="/solutions/debt-payoff-planner/">Compare loans in Debt Payoff Planner.</a></p>
+<p>Set a monthly amount, a target date or a payment count. The plan adjusts as you record payments.</p>
 <a href="/features/#repayment-plans">Explore Repayment plans <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"></path></svg></a>
       <a href="/images/shared/screens-734/en/plan-full.webp" class="full">View full-size preview</a></div></details>
+<details class="feat" id="debt-payoff-planner" data-screen="/images/home/en/payoff-extra.webp" data-alt="Paying $300 instead of $250 a month clears $5,000 of debt four months sooner and saves $82.66 in interest"><summary>Debt Payoff Planner</summary>
+<div><h3>What if I pay $50 more a month?</h3>
+<p>Set one monthly budget for all your loans. See how much sooner you could be debt-free and how much interest you could save.</p>
+<a href="/solutions/debt-payoff-planner/">Explore the planner <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"></path></svg></a>
+<a class="full" href="/images/home/en/payoff-extra.webp">View full-size preview</a></div></details>
 <details class="feat" data-screen="/images/shared/screens-734/en/live-link-screen.webp" data-alt="Settings for a shared balance with Live Link"><summary>Live Link</summary>
 <div><h3>Share on your terms.</h3>
 <p>Share a balance in a browser. The other person needs no app or account. If you enable payment reports, they can tell you what they paid. You decide what to record. <a href="/live-link/">How reports work</a></p>
 <a href="/features/#live-link">Explore Live Link <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"></path></svg></a>
       <a href="/images/shared/screens-734/en/live-link-full.webp" class="full">View full-size preview</a></div></details>
-<details class="feat" id="home-stats-title" data-screen="/images/shared/screens-734/en/stats.webp" data-alt="Stats with balances and repayments over the year"><summary>Stats</summary>
-<div><h3>See your progress.</h3>
-<p>Check the charts for a week, month or year. See what came back, what’s still owed and how the balance changed.</p>
-<a href="/features/#stats">Explore Stats <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"></path></svg></a>
-      </div></details>
 </div>
     <div class="screenbox swipe"><div class="phone"><img draggable="false" alt="A moving deposit and a separate bike repair loan" src="/images/shared/screens-734/en/loans-screen-full.webp" width="734" height="1592" loading="lazy"></div><small class="disclaimer" id="home-stats-caption">Actual app screens with sample data.</small><div class="arrows interactive"><button aria-label="Previous feature"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"></path></svg></button><span>1 / 4</span><button aria-label="Next feature"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"></path></svg></button></div></div></div>
     <div class="extra"><p>Track recurring bills in multiple currencies, set reminders or draft a follow-up with Money Conversations.</p>
 <a href="/features/" data-cta-location="features-link">All features <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"></path></svg></a></div><details class="toolbox"><summary id="included-title">More tools for loans and shared expenses</summary>
 <ul>
+      <li id="home-stats-title">See what’s been repaid and how your balance has changed over time in <a href="/features/#stats">Stats</a>.</li>
+
       <li>Track fixed or percentage interest and export your records as a CSV.</li>
 
       <li>Keep work and family separate with <a href="/features/#spaces">Spaces</a>. Use <a href="/features/#groups">Groups</a> to organize people in each space.</li>
@@ -283,6 +305,38 @@
 <div class="ctas"><a href="https://apps.apple.com/us/app/loan-tracker-you-owe-me/id1147058670?pt=117888502&amp;ct=website_cta&amp;mt=8" target="_blank" rel="noopener" class="badge lt-appStoreBtn" data-cta-location="homepage-definition"><img width="156" height="52" src="/images/shared/app-store/download-on-the-app-store-black.svg" alt="Download You Owe Me on the App Store" loading="lazy"></a><a href="/quick-start/" data-cta-location="quick-start-link">See the first steps <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"></path></svg></a></div>
     </div>
   </section>
+<div class="wrap everyday" id="everyday">
+  <section class="chapter occasion outing" id="split-a-ride" aria-labelledby="ride-title">
+    <div class="eye">With friends</div>
+    <h2 id="ride-title">Who took the taxi?</h2>
+    <p>You, Alex and Sam shared a $60 pizza order. You paid for the food and the $30 taxi home.</p>
+    <div class="choice interactive" role="group" aria-labelledby="ride-title">
+      <button type="button" aria-pressed="true">You and Alex</button>
+      <button type="button" aria-pressed="false">All three</button>
+    </div>
+    <noscript><p>Only you and Alex took the taxi.</p></noscript>
+    <div class="breakdown" role="status" aria-atomic="true">
+      <div>Alex owes you <b data-alternate="$30">$35</b></div>
+      <div>Sam owes you <b data-alternate="$30">$20</b></div>
+    </div>
+    <a href="/tools/split-expense-calculator/">Split your own bill <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"></path></svg></a>
+  </section>
+  <section class="chapter occasion couple" id="shared-pet" aria-labelledby="pet-title">
+    <div class="eye">As a couple</div>
+    <h2 id="pet-title">Who paid the vet?</h2>
+    <p>You and Jamie split costs equally. You spent $80 on groceries. Pip’s checkup cost $50.</p>
+    <div class="choice interactive" role="group" aria-labelledby="pet-title">
+      <button type="button" aria-pressed="false">You</button>
+      <button type="button" aria-pressed="true">Jamie</button>
+    </div>
+    <noscript><p>Jamie paid the vet.</p></noscript>
+    <div class="breakdown" role="status" aria-atomic="true">
+      <div>You paid <b data-alternate="$130">$80</b></div>
+      <div>Jamie owes you <b data-alternate="$65">$15</b></div>
+    </div>
+    <a href="/solutions/expense-tracker-for-couples/">Track costs as a couple <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"></path></svg></a>
+  </section>
+</div>
 <section class="chapter wrap paths" id="more-situations" aria-labelledby="best-next-step-home-title">
     <div id="situations">
 <!-- best-next-step:start -->
@@ -310,7 +364,7 @@
   </div>
 </section>
 <!-- best-next-step:end -->
-</div><div class="shortcuts" id="more-situations-title"><a href="/solutions/temporary-financial-support-tracker/" data-cta-location="situation-card">Temporary support</a><a href="/solutions/elderly-parent-expense-tracker/" data-cta-location="situation-card">Parent expenses</a><a href="/solutions/expense-tracker-for-couples/" data-cta-location="situation-card">Couples</a><a href="/solutions/roommate-expense-tracker/" data-cta-location="situation-card">Roommates</a><a href="/solutions/shared-expense-tracker/" data-cta-location="situation-card">Shared expenses</a><a href="/tools/running-balance-calculator/" data-cta-location="situation-card">Running balance calculator</a><a href="/tools/split-expense-calculator/" data-cta-location="situation-card">Split a bill</a><a href="/find/" data-cta-location="homepage_find_nudge">Find my situation ↗</a></div><details><summary id="resource-shelf-title">Guides, tools and comparisons</summary>
+</div><div class="shortcuts" id="more-situations-title"><a href="/solutions/debt-payoff-planner/" data-cta-location="situation-card">Debts I owe</a><a href="/solutions/temporary-financial-support-tracker/" data-cta-location="situation-card">Temporary support</a><a href="/solutions/elderly-parent-expense-tracker/" data-cta-location="situation-card">Parent expenses</a><a href="/solutions/expense-tracker-for-couples/" data-cta-location="situation-card">Couples</a><a href="/solutions/roommate-expense-tracker/" data-cta-location="situation-card">Roommates</a><a href="/solutions/shared-expense-tracker/" data-cta-location="situation-card">Shared expenses</a><a href="/tools/running-balance-calculator/" data-cta-location="situation-card">Running balance calculator</a><a href="/tools/split-expense-calculator/" data-cta-location="situation-card">Split a bill</a><a href="/find/" data-cta-location="homepage_find_nudge">Find my situation ↗</a></div><details><summary id="resource-shelf-title">Guides, tools and comparisons</summary>
 <div class="more"><div><h3>Friends &amp; family</h3>
 <a href="/solutions/temporary-financial-support-tracker/">Temporary financial support</a><a href="/tools/temporary-financial-support-record-template/">Make a support record</a><a href="/solutions/elderly-parent-expense-tracker/">Expenses for an elderly parent</a><a href="/blog/how-to-track-subscriptions-and-bills-you-pay-for-family/">Bills you pay for family</a><a href="/blog/how-to-keep-track-of-who-owes-you-money/">Keep a record of money owed</a></div><div><h3>Couples &amp; roommates</h3>
 <a href="/solutions/expense-tracker-for-couples/">Track spending as a couple</a><a href="/tools/couple-shared-expense-balance-calculator/">Calculate your balance as a couple</a><a href="/blog/i-pay-more-than-my-partner/">When one partner pays more</a><a href="/blog/how-to-track-shared-expenses-without-a-joint-account/">Share expenses without a joint account</a><a href="/solutions/roommate-expense-tracker/">Roommate expense tracker</a><a href="/tools/roommate-bill-split-calculator/">Split monthly bills</a></div><div><h3>Shared costs &amp; payments</h3>
@@ -357,7 +411,7 @@
 
    <p>Start for free. Upgrade when you need more.</p>
 <div class="ctas"><a href="https://apps.apple.com/us/app/loan-tracker-you-owe-me/id1147058670?pt=117888502&amp;ct=website_cta&amp;mt=8" target="_blank" rel="noopener" class="badge lt-appStoreBtn" data-cta-location="final"><img width="156" height="52" src="/images/shared/app-store/download-on-the-app-store-black.svg" alt="Download You Owe Me on the App Store"></a><button class="qr interactive" aria-label="Scan to download" aria-haspopup="dialog"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14v3h3v4m4 0v-6M13 21h.2M18 14h.2"></path></svg><span>Scan to download</span></button></div><div class="endLink"><a href="/solutions/" data-cta-location="final-secondary">Browse solutions ↗</a></div>
-   <span class="lt-salePill" aria-label="Current app sale" hidden=""></span></div>
+   </div>
    <div class="links"><a href="/features/">Features</a><a href="/reviews/">Reviews</a><a href="/tools/">Tools</a><a href="/solutions/">Solutions</a><a href="/compare/">Compare</a><a href="/blog/">Blog</a><a href="/10-years/">Since 2016</a><a href="/privacy-and-data/">Privacy &amp; Data</a><a href="/privacy-policy/">Privacy Policy</a><a href="/contact/">Contact</a><a href="https://www.youtube.com/@youowemeapp" target="_blank" rel="me noopener noreferrer">YouTube</a><a href="https://www.instagram.com/youowemeapp/" target="_blank" rel="me noopener noreferrer">Instagram</a><a href="https://www.tiktok.com/@youowemeapp" target="_blank" rel="me noopener noreferrer">TikTok</a><a href="/quick-start/">Quick start</a></div>
    <ul class="links langs">
         <!-- locale-switch:start -->
@@ -365,7 +419,7 @@
         <!-- locale-switch:end -->
       </ul>
    <small>© 2026 Ievgenii Iablonskyi · <a href="https://html5up.net">HTML5 UP</a></small></div></footer></div>
-<dialog id="menu" aria-label="Site menu"><button class="dismiss" aria-label="Close menu"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"></path></svg></button><a class="brand" href="/"><img width="36" height="36" src="/images/shared/brand/icon_3_0.png" alt="">You Owe Me</a><a href="#how">How it works</a><a href="/features/">Features</a><a href="#reviews">Reviews</a><a href="/tools/">Tools</a><a href="/solutions/">Solutions</a><a href="/compare/">Compare</a><a href="/blog/">Blog</a><a href="https://apps.apple.com/us/app/loan-tracker-you-owe-me/id1147058670?pt=117888502&amp;ct=website_cta&amp;mt=8" target="_blank" rel="noopener" class="badge lt-appStoreBtn" data-cta-location="menu"><img width="156" height="52" src="/images/shared/app-store/download-on-the-app-store-black.svg" alt="Download You Owe Me on the App Store"></a><span class="lt-salePill" aria-label="Current app sale" hidden=""></span><a href="/find/">Find your situation</a></dialog>
+<dialog id="menu" aria-label="Site menu"><button class="dismiss" aria-label="Close menu"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"></path></svg></button><a class="brand" href="/"><img width="36" height="36" src="/images/shared/brand/icon_3_0.png" alt="">You Owe Me</a><a href="#how">How it works</a><a href="/features/">Features</a><a href="#reviews">Reviews</a><a href="/tools/">Tools</a><a href="/solutions/">Solutions</a><a href="/compare/">Compare</a><a href="/blog/">Blog</a><a href="https://apps.apple.com/us/app/loan-tracker-you-owe-me/id1147058670?pt=117888502&amp;ct=website_cta&amp;mt=8" target="_blank" rel="noopener" class="badge lt-appStoreBtn" data-cta-location="menu"><img width="156" height="52" src="/images/shared/app-store/download-on-the-app-store-black.svg" alt="Download You Owe Me on the App Store"></a><a href="/find/">Find your situation</a></dialog>
 
     <dialog id="qr" aria-labelledby="enlarge-title"><button class="dismiss" aria-label="Close"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"></path></svg></button>
     <h2 id="enlarge-title">Get You Owe Me on your iPhone</h2>
@@ -373,7 +427,7 @@
 
     <img src="/images/shared/iphone-handoff/home.png" width="224" height="224" alt="App Store QR code" data-qr-large=""><a href="https://apps.apple.com/us/app/loan-tracker-you-owe-me/id1147058670?pt=117888502&amp;ct=website_cta&amp;mt=8" target="_blank" rel="noopener" class="badge lt-appStoreBtn iphone-handoff__fallback" data-cta-location="hero_cta"><img width="156" height="52" src="/images/shared/app-store/download-on-the-app-store-black.svg" alt="Download You Owe Me on the App Store"></a></dialog>
 
-    <div class="dock interactive" hidden=""><div class="stickyName"><a class="brand" href="/"><img width="36" height="36" src="/images/shared/brand/icon_3_0.png" alt="">You Owe Me</a><span class="lt-salePill" aria-label="Current app sale" hidden=""></span></div><a href="https://apps.apple.com/us/app/loan-tracker-you-owe-me/id1147058670?pt=117888502&amp;ct=website_cta&amp;mt=8" target="_blank" rel="noopener" class="badge lt-appStoreBtn" data-cta-location="mobile-sticky"><img width="156" height="52" src="/images/shared/app-store/download-on-the-app-store-black.svg" alt="Download You Owe Me on the App Store"></a></div>
+    <div class="dock interactive" hidden=""><div class="stickyName"><a class="brand" href="/"><img width="36" height="36" src="/images/shared/brand/icon_3_0.png" alt="">You Owe Me</a></div><a href="https://apps.apple.com/us/app/loan-tracker-you-owe-me/id1147058670?pt=117888502&amp;ct=website_cta&amp;mt=8" target="_blank" rel="noopener" class="badge lt-appStoreBtn" data-cta-location="mobile-sticky"><img width="156" height="52" src="/images/shared/app-store/download-on-the-app-store-black.svg" alt="Download You Owe Me on the App Store"></a></div>
 
 
 <!-- Original, inactive homepage story backup -->

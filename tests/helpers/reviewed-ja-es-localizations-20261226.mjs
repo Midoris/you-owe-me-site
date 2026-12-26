@@ -1,3 +1,4 @@
+import {beforeHomeRefresh} from './home-locales-history.mjs';
 import {readFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 import assert from 'node:assert/strict';
@@ -9,6 +10,7 @@ const projectSeoDates=createSeoQueueHistoricalProjection(['content/site-locales.
 export const sevenLocaleReview=Object.freeze(JSON.parse(readFileSync(new URL('../fixtures/ja-es-localizations-20261226-reviewed.json',import.meta.url),'utf8')));
 const hash=value=>createHash('sha256').update(value).digest('hex');
 export function normalizeReviewedSevenLocaleSource(source,file){
+ if(file==='ja/index.html'||file==='es/index.html')source=beforeHomeRefresh(source,file);
  const entry=sevenLocaleReview[file];if(!entry||hash(source)!==entry.after)return source;
  const buffer=Buffer.isBuffer(source);let restored=source.toString('utf8');
  for(const[now,was]of entry.pairs){if(!now||now===source||restored.split(now).length!==2)return source;restored=restored.replace(now,()=>was);}

@@ -83,6 +83,23 @@
   ticket.onclick=()=>payment('ticket')
   reset.onclick=()=>payment('reset')
 
+  // Keep currency notation in the localized HTML, including the no-script example.
+  for(const section of all('.occasion')){
+    const options=section.querySelectorAll('.choice button')
+    const totals=section.querySelectorAll('.breakdown b')
+    for(const button of options)button.onclick=()=>{
+      if(button.getAttribute('aria-pressed')==='true')return
+      for(const option of options)option.setAttribute('aria-pressed',option===button)
+      for(const total of totals){
+        const current=total.textContent
+        total.textContent=total.dataset.alternate
+        total.dataset.alternate=current
+        animate(total)
+      }
+      section.querySelector('.field')?.dispatchEvent(new CustomEvent('toss',{detail:0}))
+    }
+  }
+
   function carousel(scope,count,onChange){
     const root=$(scope),arrows=root.querySelector('.arrows')
     let cursor=0
@@ -98,12 +115,33 @@
     return choose
   }
   const feats=all('.feat'),product=$('.screenbox .phone img')
+  // Measure closed descriptions at the actual column width without toggling
+  // the live details or moving focus. Switching slides needs no layout reads.
+  const featureList=feats[0].parentElement
+  function sizeFeatures(){
+    const measure=document.createElement('div')
+    measure.className='feat featureMeasure'
+    measure.inert=true
+    for(const feat of feats)measure.append(feat.querySelector('div').cloneNode(true))
+    featureList.append(measure)
+    const height=Math.max(...Array.from(measure.children,el=>el.getBoundingClientRect().height))
+    measure.remove()
+    featureList.style.setProperty('--feature-height',Math.ceil(height)+'px')
+  }
+  let columnWidth
+  new ResizeObserver(([entry])=>{
+    if(columnWidth===entry.contentRect.width)return
+    columnWidth=entry.contentRect.width
+    sizeFeatures()
+  }).observe(featureList)
+  document.fonts.ready.then(sizeFeatures)
   const feature=carousel('.screenbox',feats.length,i=>{
     feats.forEach((f,j)=>f.open=i===j)
     const {screen,alt}=feats[i].dataset
     product.src=screen
     product.alt=alt
-    animate(product)
+    if(!reduce.matches)product.animate([{opacity:.45},{opacity:1}],{duration:220,easing:'ease-out'})
+    $('.theatre .field')?.dispatchEvent(new CustomEvent('toss',{detail:[1,0,2,2][i]}))
   })
   feats.forEach((f,i)=>f.querySelector('summary').onclick=e=>{
     e.preventDefault()
@@ -150,9 +188,16 @@
     if(!el)return
     const d=el.closest('details')
     for(let n=el.parentElement;n;n=n.parentElement)if(n.tagName==='DETAILS'&&n!==d)n.open=true
-    if(d?.classList.contains('feat'))feature(feats.indexOf(d))
-    else if(d)d.open=true
-    if(d)requestAnimationFrame(()=>d.scrollIntoView({block:'start'}))
+    if(!d)return
+    const isFeature=d.classList.contains('feat')
+    if(isFeature)feature(feats.indexOf(d))
+    else d.open=true
+    requestAnimationFrame(()=>{
+      // Keep the phone in view beside the selected description.
+      if(isFeature&&matchMedia('(min-width:761px)').matches)
+        d.closest('.features').scrollIntoView({block:'center'})
+      else d.scrollIntoView({block:'start'})
+    })
   }
   addEventListener('hashchange',openHash)
   document.body.classList.add('ready')

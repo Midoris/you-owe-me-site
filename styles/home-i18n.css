@@ -98,3 +98,29 @@
 .home.localized:lang(ar) .proof details,.home.localized:lang(ar) .qrVisible{text-align:start}
 .home.localized:lang(ar) .full{margin-inline:12px 0}
 .home.localized:lang(ar) :is(.getapp,.story a,.steps a,.extra a) svg{transform:scaleX(-1)}
+
+/* Reserve equal space on both sides of the App Store button. */
+@media(min-width:1025px) and (pointer:fine){
+  .home.localized:not(.touch) .hero :is(.storeAge,.qrVisible){width:184px}
+  .home.localized .qrVisible span{max-width:98px;text-wrap:balance}
+  .home.localized .qrVisible img{flex:none}
+}
+
+/* The laurels frame the text in the same order in both writing directions. */
+.home.localized .storeAge{direction:ltr}
+.home.localized:lang(ar) .storeAge span{direction:rtl}
+.home.localized:lang(ar) .storeAge b{font-size:18px;line-height:1.25;letter-spacing:normal}
+.home.localized:lang(ar) .storeAge small{line-height:1.3;letter-spacing:normal}
+.home.localized:lang(ar) .occasion .confetti{left:calc(var(--pad)*.8);right:auto}
+.home.localized:lang(ar) :is(.feat,.occasion) a svg{transform:scaleX(-1)}
+.home.localized:lang(ar) .breakdown b{line-height:1.45;letter-spacing:normal}
+.home.localized:lang(ar) .occasion h2{line-height:1.32}
+.home.localized .occasion .eye{padding-inline-end:49%;overflow-wrap:anywhere}
+.home.localized .occasion :is(a,button){text-wrap:balance;line-height:1.35}
+.home.localized .occasion a svg{flex:none}
+@media(max-width:760px){
+  .home.localized:lang(ar) .storeAge b{font-size:15px}
+}
+@media(max-width:355px){
+  .home.localized:lang(ar) .storeAge b{font-size:13px}
+}

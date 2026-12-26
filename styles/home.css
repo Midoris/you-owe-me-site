@@ -136,7 +136,6 @@ svg{display:block;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin
 .landing .foot .ctas,.landing .links{justify-content:center;margin:26px auto}
 .landing .links{display:flex;gap:0 20px;flex-wrap:wrap;padding-top:18px;border-top:1px solid var(--line)}
 .landing .links a{font-size:15px;line-height:44px}
-.landing .lt-salePill{font-size:14px;font-weight:660}
 @media(hover:hover){
   .landing a:hover,.landing summary:hover,.landing button:not(:disabled):hover{opacity:.72}
 }
@@ -455,13 +454,7 @@ svg{display:block;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin
   .product .proof .watch{font-size:clamp(12px,3.6vw,15px)}
   .product .chapter.proof .allStories>div{display:flex}
 }
-.product .nav .lt-salePill{font-size:13px;padding:7px 13px;background:var(--tint);color:var(--accent);border-radius:28px;margin-right:12px}
-.product .stickyName .lt-salePill{display:block;font-size:clamp(10px,2.7vw,12px);color:var(--accent);margin-top:1px}
 .product .stickyName{max-width:calc(100% - 138px)}
-.product .stickyName:has(.lt-salePill:not([hidden])) .brand img{width:26px;height:26px}
-@media(max-width:1239px){
-  .product .nav .lt-salePill{display:none}
-}
 .product .idleSwitch{width:44px;height:44px;display:grid;place-items:center;border-radius:50%;margin-right:8px;color:var(--sub)}
 .product .idleSwitch .ico{stroke-width:2.5}
 .product .idleSwitch:hover{background:var(--tint)}
@@ -532,24 +525,26 @@ svg{display:block;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin
 .home:not(.ready) .copy{animation:none}
 .home #top{background:linear-gradient(180deg,white 25%,#f2f8f5 66%,#d7ecdf)}
 .home .nav nav{font-weight:620}
-.home .nav .lt-salePill{background:none;margin:0;padding-inline:6px}
 .home .nav .idleSwitch{background:#e8f0ec90;border:1px solid #0c41300b;scale:.87}
 .home .hero{padding-top:clamp(40px,6.5svh,82px);min-height:0}
 .home .hero h1{font-size:clamp(59px,6.45vw,105px);letter-spacing:-.067em;line-height:1.04}
 .home .hero h1 em{white-space:nowrap;color:#287258}
 .home .hero .lead{font-size:clamp(18px,1.52vw,23px);line-height:1.42;margin:19px auto 24px}
+.home .hero .ctas{justify-content:center;flex-wrap:nowrap}
+.home .storeAge{display:flex;align-items:center;justify-content:center;height:56px;gap:3px;white-space:nowrap;color:#184e3b}
+.home .storeAge svg{height:100%;width:auto;flex:none;stroke:none}
+.home .storeAge svg:last-child{transform:scaleX(-1)}
+.home .storeAge span{display:flex;flex-direction:column;gap:4px}
+.home .storeAge b{font:770 24px/1.03 Man,sans-serif;letter-spacing:-.044em}
+.home .storeAge small{font:600 12px/1.05 DM,sans-serif;color:#335748;letter-spacing:-.018em}
 @media(min-width:1025px) and (pointer:fine){
-  .home:not(.touch) .hero .ctas{min-height:76px}
+  .home:not(.touch) .hero .ctas{min-height:76px;gap:26px}
+ /* Balance the QR block to keep the App Store button centred. */
+  .home:not(.touch) .storeAge{order:-1;width:166px;height:59px}
+  .home:not(.touch) .storeAge b{font-size:25px}
+  .home:not(.touch) .storeAge small{font-size:13px}
 }
-.home .downloadNote{margin-top:10px;line-height:20px;font-size:14px;font-weight:540;color:var(--sub)}
-.home .downloadNote .lt-salePill{font:inherit;color:var(--accent);font-weight:660}
-@media(max-width:1239px){
-  .home .downloadNote .lt-salePill:not([hidden])+.soloNote{display:none}
-}
-@media(min-width:1240px){
-  .home .downloadNote .lt-salePill{display:none}
-}
-.home .hero .trust{display:inline-flex;align-items:center;justify-content:center;gap:5px;font-size:14px;color:#445651;min-height:44px;margin-top:0;letter-spacing:-.015em}
+.home .hero .trust{display:inline-flex;align-items:center;justify-content:center;gap:5px;font-size:14px;color:#445651;min-height:44px;margin-top:6px;letter-spacing:-.015em}
 .home .trust strong{color:var(--ink)}
 .home .trust svg{color:var(--accent)}
 .home .trust i{height:13px;width:1px;margin:0 7px;background:#28564344}
@@ -581,9 +576,12 @@ svg{display:block;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin
 .home .proof .quote{background:var(--soft);flex-basis:min(89%,369px)}
 .home .theatre{background:linear-gradient(145deg,#f6faf8,#e3f1eb)}
 .home .screenbox .phone{width:clamp(207px,17.5vw,275px)}
+.home .features>div:first-child{position:relative;overflow-anchor:none}
+.home .features .feat[open]>div{min-height:var(--feature-height,0)}
+.home .features .featureMeasure{position:absolute;inset:0 0 auto;visibility:hidden}
 .home .features .feat summary{font-weight:640}
 .home .feat[open] summary:after{content:'✓';font-size:18px}
-.home .feat h3{font-size:clamp(23px,2.35vw,38px)}
+.home .feat h3{font-size:clamp(23px,2.35vw,38px);text-wrap:balance}
 .home .feat p{font-size:clamp(16px,1.23vw,20px)}
 .home .basics .solo{max-width:41ch}
 .home .basics li b{font-weight:700}
@@ -611,12 +609,22 @@ svg{display:block;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin
   .home .display{height:41vw}
   .home .hero .studioTabs{margin-top:14px}
 }
+/* Interpolate the icon field from 960px to 1056px across the change
+   in page gutters at 1050px. Keep it centred on the phones. */
+@media(min-width:960px) and (max-width:1200px){
+ .home[data-icons=detail] .hero .showroom .field{
+   inset-inline:calc(50% - 20vw - 288px)
+ }
+}
 @media(max-width:760px){
   .home .hero{padding-top:clamp(27px,4.6svh,53px)}
   .home .hero h1{font-size:clamp(45px,13.7vw,79px);line-height:1.03;max-width:10.6ch;letter-spacing:-.065em}
   .home .hero h1 em{display:block}
   .home .hero .lead{font-size:clamp(16px,4.4vw,19px);margin:16px auto 19px;line-height:1.42}
-  .home .downloadNote{margin-top:9px;font-size:13px}
+  .home .hero .ctas{gap:clamp(10px,5vw,21px)}
+  .home .storeAge{height:50px}
+  .home .storeAge b{font-size:21px}
+  .home .storeAge small{font-size:11.5px}
   .home .hero .trust{font-size:13px;gap:4px}
   .home .hero .studioTabs{margin:5px auto 34px}
   .home .display{height:clamp(295px,86vw,461px);width:clamp(169px,49vw,265px)}
@@ -643,10 +651,13 @@ svg{display:block;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin
   .home .hero{padding-top:17px}
   .home .hero h1{font-size:min(13.2vw,50px)}
   .home .hero .lead{font-size:16px;margin:12px auto 15px}
-  .home .downloadNote{margin-top:6px}
   .home .hero .studioTabs{margin:3px auto 28px}
 }
 @media(max-width:355px){
+  .home .hero .ctas{gap:10px}
+  .home .storeAge{height:42px;gap:1px}
+  .home .storeAge b{font-size:20px}
+  .home .storeAge small{font-size:10.5px}
   .home .hero .trust{font-size:12px}
   .home .hero .lead{font-size:15px}
   .home .hero .trust i{margin:0 3px}
@@ -705,5 +716,53 @@ body.home-final-page #nav{padding-inline:max(var(--gutter),calc((100% - 1260px)/
 @media(prefers-reduced-motion:reduce){.home .field .trinket,.home .field .sculpture{cursor:default;pointer-events:none}}
 
 .display>div{position:absolute;inset:0;transition:transform .66s cubic-bezier(.2,.82,.16,1),filter .4s,opacity .5s;cursor:pointer}
-.home .lt-anniversaryInline{margin-block:14px;font-size:16px;color:var(--sub)}
-.home .lt-anniversaryInline strong{color:var(--ink)}
+
+/* Two short, independent examples share a row on larger screens. The
+   illustrations stay inside the header, away from the choices and totals. */
+.home main .wrap.everyday{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gap);
+  width:min(1450px,100% - var(--gap)*2);max-width:none;border:0;scroll-margin-top:16px
+}
+.home main .everyday .occasion{
+  --pad:clamp(26px,3.6vw,56px);
+  --band:clamp(108px,9.8vw,144px);
+  display:flex;flex-direction:column;overflow:clip;width:100%;min-width:0;
+  padding:0 var(--pad) clamp(25px,2.6vw,45px);border-radius:calc(var(--edge)*.76)
+}
+.home .outing{background:linear-gradient(145deg,#f2f9ff,#e7f2fb)}
+.home .couple{background:linear-gradient(145deg,#faf6ff,#f0ecfa)}
+.home .occasion .eye{display:flex;align-items:center;min-height:var(--band);margin:0}
+.home .occasion .confetti{
+  height:calc(var(--band) - 10px);top:0;left:auto;right:calc(var(--pad)*.8);
+  width:min(51%,var(--band)*1.76)
+}
+.home main .occasion h2{font-size:clamp(28px,3vw,48px);line-height:1.12}
+.home main .occasion p{margin:14px 0 22px;max-width:42ch;font-size:clamp(16px,1.3vw,20px)}
+.home .choice{
+  display:grid;grid-template-columns:1fr 1fr;margin-top:auto;gap:4px;
+  padding:5px;border-radius:32px;background:#ffffffb8
+}
+.home .choice button{
+  font-size:clamp(14px,1.16vw,17px);font-weight:650;letter-spacing:-.015em;
+  min-height:44px;padding:6px;border-radius:28px
+}
+.home .choice button[aria-pressed=true]{background:var(--hot);color:white}
+.home .choice button:focus-visible{outline-color:var(--accent);outline-offset:2px}
+@media(hover:hover){.home .choice button[aria-pressed=false]:hover{background:#fff}}
+.home .breakdown{margin-block:18px 12px;font-size:clamp(16px,1.36vw,21px)}
+.home .breakdown>div{display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding:9px 0;border-bottom:1px solid var(--line)}
+.home .breakdown b{white-space:nowrap;font:750 1.4em/1.2 Man,sans-serif;letter-spacing:-.045em;font-variant-numeric:tabular-nums}
+.home main .occasion a{align-self:flex-start;font-size:clamp(15px,1.18vw,18px);color:var(--hot)}
+@media(max-width:760px){
+  .home main .wrap.everyday{grid-template-columns:minmax(0,1fr)}
+  .home main .everyday .occasion{--pad:var(--inset);--band:100px;border-radius:var(--edge)}
+  /* Grow only the illustration within the existing single-column header. */
+  .home[data-icons=detail] .occasion .confetti{
+    --extra:clamp(0px,(100vw - 480px)/3,20px);
+    --band:calc(100px + var(--extra));
+    top:calc(var(--extra)*-.5)
+  }
+  .home main .occasion h2{font-size:clamp(27px,7.85vw,39px)}
+  .home main .occasion p{margin:12px 0 18px}
+  .home .breakdown{margin-block:12px 8px}
+}

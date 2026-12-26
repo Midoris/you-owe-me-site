@@ -6,7 +6,9 @@ const solidIcons=(()=>{
     dollar_banknote:[21,-20,-4,.97],money_with_wings:[14,-14,6,.98],laptop:[25,-14,2,.96],
     bell:[-10,19,3,1.1],receipt:[-9,19,-4,1],shopping_bags:[13,12,-2,.97],
     house:[13,-17,-3,.94],pizza:[-13,12,27,1.02],red_heart:[-6,-19,3,1.05],
-    speech_balloon:[-10,19,-6,1.04],airplane:[20,20,-32,1.02]
+    speech_balloon:[-10,19,-6,1.04],airplane:[20,20,-32,1.02],
+    puppy:[8,-15,-5,1.15],taxi:[15,-49,2,1.04],car:[18,40,-4,1.09],
+    calendar:[14,24,5,1.07],keys:[10,14,-6,1.15],folder:[21,-24,4,1]
   }
   const vertex=`#version 300 es
   precision highp float;
@@ -17,6 +19,7 @@ const solidIcons=(()=>{
   out vec4 paint;
   flat out float kind;
   uniform vec4 pose;
+  uniform vec2 joints;
   void main(){
     vec3 a=radians(pose.xyz), c=cos(a),s=sin(a);
     mat3 turn=mat3(c.y,0,-s.y, 0,1,0, s.y,0,c.y);
@@ -24,10 +27,21 @@ const solidIcons=(()=>{
     mat3 twist=mat3(c.z,s.z,0, -s.z,c.z,0, 0,0,1);
     mat3 model=twist*tilt*turn;
     p=position/320.;
-    pos=model*p;
-    n=model*normal;
+    vec3 local=p,axis=normal;
+    if(material>=64.){
+      // Move the head and tail around their roots. Keep the face markings
+      // and grain in the unposed coordinates used by the material shader.
+      bool tail=material>=128.;
+      float angle=radians(tail?joints.y:joints.x);
+      vec2 pivot=tail?vec2(4.,-29.):vec2(0.,-8.);
+      mat2 roll=mat2(cos(angle),sin(angle),-sin(angle),cos(angle));
+      local.xy=pivot+roll*(local.xy-pivot);
+      axis.xy=roll*axis.xy;
+    }
+    pos=model*local;
+    n=model*axis;
     paint=color;
-    kind=material;
+    kind=mod(material,64.);
     gl_Position=vec4(pos.xy*(pose.w/61.),-pos.z/96.,1.-pos.z/325.);
   }`
   const fragment=`#version 300 es
@@ -88,9 +102,57 @@ const solidIcons=(()=>{
     if(kind==18.)return .43*smoothstep(14.,24.,length(point.xz+vec2(4.,-1.)));
     return 0.;
   }
+  // Micro-grain stays on the object. Filter it out at landing-page scale.
+  float grain(vec3 q){
+    vec3 h=fract(floor(q)*vec3(.1031,.1030,.0973));
+    h+=dot(h,h.yzx+33.33);
+    return fract((h.x+h.y)*h.z)-.5;
+  }
+  vec3 finish(vec3 N,vec3 base){
+    float facing=clamp(N.z,0.,1.);
+    float sky=dot(N,normalize(vec3(.55,.83,.48)));
+    float height=clamp(.5+pos.y*.011,0.,1.);
+    float tone=smoothstep(-1.12,1.1,sky*.84+.36*(height-.5)+.08);
+    float contact=clamp((1.-paint.a)*1.34,0.,.82);
+    if(kind==41.){
+      // A corgi's white blaze tapers between the eyes and up to the crown.
+      float v=p.y-10.;
+      float bridge=2.95+.033*pow(max(0.,-v),2.)+.6*sin(.29*v)-2.5*smoothstep(9.,19.,v);
+      float cheeks=-9.3+.015*p.x*p.x-.00003*pow(abs(p.x),4.);
+      float bib=max(1.-smoothstep(bridge-.5,bridge+.5,abs(p.x+.033*v)),
+                    1.-smoothstep(cheeks-.65,cheeks+.65,v));
+      base=mix(base,vec3(1.,.946,.806),bib*smoothstep(4.,12.,p.z)*(1.-smoothstep(13.,19.,v)));
+      float blush=length((vec2(abs(p.x),p.y)-vec2(19.,6.4))/vec2(5.4,3.));
+      base=mix(base,vec3(1.,.48,.38),.75*(1.-smoothstep(.05,1.,blush))*smoothstep(10.,16.,p.z));
+    }
+    if(kind==43.){
+      // Layered colour in the windscreens, without an environment reflection.
+      float skyBand=smoothstep(1.,21.,p.y);
+      base=mix(vec3(.19,.37,.68),vec3(.39,.85,1.),skyBand);
+      base+=.102*smoothstep(-.35,.93,cos(p.x*.24+p.z*.18-p.y*.14));
+    }
+    vec3 shade=base*vec3(.61,.54,.69)+vec3(.063,.028,.072);
+    vec3 high=base+(1.-base)*vec3(.26,.22,.19)*smoothstep(.12,.85,max(base.r,max(base.g,base.b)));
+    vec3 col=mix(shade,base,smoothstep(.01,.69,tone));
+    col=mix(col,high,smoothstep(.54,1.,tone));
+    col+=vec3(.063,.036,.064)*pow(max(0.,-N.y),2.);
+    col+=vec3(.038,.026,.049)*pow(1.-facing,3.);
+    col*=.94+.06*facing;
+    col=mix(col,col*vec3(.36,.26,.39),contact);
+    float footprint=length(fwidth(p));
+    float fleck=.045*grain(p*3.4)*(1.-smoothstep(.23,.65,footprint))
+               +.021*grain(p*1.32)*(1.-smoothstep(.55,1.65,footprint));
+    if(kind==41.||kind==42.){
+      fleck*=1.36;
+      col+=vec3(.095,.067,.038)*pow(1.-facing,2.6);
+    }
+    if(kind==44.)return base*(.91+.09*tone);
+    return col+fleck;
+  }
   void main(){
     vec3 N=normalize(n);
     vec3 base=paint.rgb;
+    if(kind>=40.){outColor=vec4(finish(N,base),1.);return;}
     vec3 light=normalize(vec3(.78,.57,.72));
     float side=dot(N,light);
     float key=smoothstep(-.92,1.,side);
@@ -277,6 +339,7 @@ const solidIcons=(()=>{
     gl.enable(gl.DEPTH_TEST)
     gl.clearColor(0,0,0,0)
     const pose=gl.getUniformLocation(program,'pose')
+    const joints=gl.getUniformLocation(program,'joints')
     const cache=new Map()
     function load(name){
       if(!cache.has(name))cache.set(name,expand(name,base).then(buffer=>{
@@ -306,10 +369,11 @@ const solidIcons=(()=>{
       if(surface.width!==cols*size)surface.width=cols*size
       if(surface.height<rows*size)surface.height=rows*size
       gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT)
-      items.forEach(({model,angles},i)=>{
+      items.forEach(({model,angles,tilt=0,wag=0},i)=>{
         gl.viewport((i%cols)*size,surface.height-(1+Math.floor(i/cols))*size,size,size)
         gl.bindVertexArray(model.vao)
         gl.uniform4fv(pose,angles)
+        gl.uniform2f(joints,tilt,wag)
         gl.drawElements(gl.TRIANGLES,model.count,gl.UNSIGNED_SHORT,0)
       })
       items.forEach(({canvas},i)=>{

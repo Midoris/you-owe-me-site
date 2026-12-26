@@ -113,6 +113,7 @@
         "سجلّ زمني لكل شخص",
         "سجلات القروض (Loan Records)",
         "خطط سداد تتكيّف مع الدفعات الفعلية",
+        "مخطط سداد الديون",
         "تتبّع الديون",
         "تتبّع المصروفات المشتركة",
         "السداد الجزئي",
@@ -234,36 +235,59 @@
     <link rel="preload" href="/images/home/ar/balance.webp" as="image" fetchpriority="high">
     <link rel="preload" href="/assets/home/manrope.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/assets/home/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="/styles/home.css">
-    <link rel="stylesheet" href="/styles/home-i18n.css">
+    <link rel="stylesheet" href="/styles/home.css?v=20261226-home">
+    <link rel="stylesheet" href="/styles/home-i18n.css?v=20261226-home">
     <link rel="stylesheet" href="/styles/app-language-support.css">
-    <script src="/scripts/sales.js?v=kohome20261106" defer></script>
     <script src="/scripts/video-embed.js?v=kohome20261106" defer></script>
-    <script src="/scripts/anniversary-announcement.js?v=kohome20261106" defer></script>
     <script type="module" src="/scripts/analytics.js?v=komoney20261106"></script>
     <script type="module" src="/scripts/iphone-handoff.mjs?v=iphone-handoff-phase-d-20260914-1"></script>
     <script src="/scripts/app-language-support.js?v=kohome20261106" defer></script>
-    <script defer src="/scripts/home/render.js"></script>
-    <script defer src="/scripts/home/models.js"></script>
-    <script defer src="/scripts/home/choreography.js"></script>
-    <script defer src="/scripts/home/motion.js"></script>
-    <script defer src="/scripts/home/page.js"></script>
+    <script defer src="/scripts/home/render.js?v=20261226-home"></script>
+    <script defer src="/scripts/home/models.js?v=20261226-home"></script>
+    <script defer src="/scripts/home/choreography.js?v=20261226-home"></script>
+    <script defer src="/scripts/home/motion.js?v=20261226-home"></script>
+    <script defer src="/scripts/home/page.js?v=20261226-home"></script>
   </head>
 <body class="landing showcase product flow home home-final-page localized" data-icons="detail"><div id="wrapper"><span id="header" hidden></span><header id="top" class="lt-hero"><div class="nav wrap" id="nav"><a class="brand" href="/ar/" dir="ltr"><img width="36" height="36" src="/images/shared/brand/icon_3_0.png" alt="">You Owe Me</a><nav><a href="#how">طريقة الاستخدام</a><a href="/features/" aria-label="المزايا (بالإنجليزية)">المزايا</a><a href="#reviews">التقييمات</a><a href="/tools/" aria-label="الأدوات (بالإنجليزية)">الأدوات</a><a href="/solutions/" aria-label="الحلول (بالإنجليزية)">الحلول</a><a href="/compare/" aria-label="المقارنات (بالإنجليزية)">المقارنات</a><a href="/blog/" aria-label="المدونة (بالإنجليزية)">المدونة</a></nav>
 
-    <div class="get"><span class="lt-salePill" aria-label="عرض التطبيق الحالي" hidden=""></span><a href="https://apps.apple.com/app/id1147058670?pt=117888502&amp;ct=website_cta&amp;mt=8" target="_blank" rel="noopener" class="getapp" data-cta-location="navigation">تنزيل <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"></path></svg></a>
+    <div class="get"><a href="https://apps.apple.com/app/id1147058670?pt=117888502&amp;ct=website_cta&amp;mt=8" target="_blank" rel="noopener" class="getapp" data-cta-location="navigation">تنزيل <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"></path></svg></a>
     <button class="menu interactive" aria-label="فتح القائمة" aria-haspopup="dialog"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h18M3 16h18"></path></svg></button></div></div><div class="hero wrap centered studio">
       <div class="copy"><h1 id="homepage-hero-title">تتبّع ديونك <em>واعرف ما لك وما عليك</em></h1>
 <p class="lead">سجّل القروض والمصاريف المشتركة.<br>يتغيّر الرصيد مع كل دفعة.</p>
-<div class="ctas"><a href="https://apps.apple.com/app/id1147058670?pt=117888502&amp;ct=website_cta&amp;mt=8" target="_blank" rel="noopener" class="badge lt-appStoreBtn" data-cta-location="hero" id="homepage-primary-download"><img width="156" height="52" src="/images/ar/app-store/download-on-the-app-store-black.svg" alt="تنزيل من App Store"></a><button class="qrVisible" aria-haspopup="dialog" data-cta-location="homepage_iphone_handoff" data-iphone-handoff="" data-iphone-handoff-mode="visible" aria-label="رمز تنزيل التطبيق من App Store" hidden=""><img src="/images/ar/iphone-handoff/app-store.png" width="76" height="76" alt="" data-iphone-handoff-qr=""><span id="homepage-iphone-handoff-title" data-iphone-handoff-instruction="">امسح بكاميرا iPhone</span></button></div>
-      <div class="downloadNote">
-        <span class="lt-salePill" hidden></span>
-        <span class="soloNote">يكفي أن يكون التطبيق لديك.</span>
-      </div>
+<div class="ctas"><a href="https://apps.apple.com/app/id1147058670?pt=117888502&amp;ct=website_cta&amp;mt=8" target="_blank" rel="noopener" class="badge lt-appStoreBtn" data-cta-location="hero" id="homepage-primary-download"><img width="156" height="52" src="/images/ar/app-store/download-on-the-app-store-black.svg" alt="تنزيل من App Store"></a>
+        <span class="storeAge">
+          <svg viewBox="0 0 27 62" aria-hidden="true">
+            <defs>
+              <linearGradient id="laurel-green" x1=".18" y1="0" x2=".69" y2="1">
+                <stop stop-color="#225e48"/>
+                <stop offset=".5" stop-color="#479673"/>
+                <stop offset="1" stop-color="#215d43"/>
+              </linearGradient>
+            </defs>
+            <g id="laurel-branch" fill="url(#laurel-green)">
+              <path fill="none" stroke="url(#laurel-green)" stroke-width="1.05" d="M25.5 59.5C6 47.4 2.3 24.2 16.8 6.8"/>
+              <path d="M12.1 13.7Q13 4.1 22.5 1.2Q19.5 10.8 12.1 13.7Z
+               M9.3 20.2Q4.5 14.8 8.5 6.3Q11.8 12.6 9.3 20.2Z
+               M9.4 20.8Q13 14.9 20.3 13.7Q16.7 20.3 9.4 20.8Z
+               M7.5 29.7Q.9 26.1 2.3 16.3Q7.3 21.9 7.5 29.7Z
+               M7.6 30.2Q9.2 23.1 17.2 21.5Q14.9 27.9 7.6 30.2Z
+               M9 39.5Q1.1 36.5 .4 27.1Q7.3 32.3 9 39.5Z
+               M9 39.7Q8.1 33.6 15.2 28.8Q15.7 34.8 9 39.7Z
+               M13.6 48.7Q5 47.6 2.1 38.5Q9.4 41.8 13.6 48.7Z
+               M13.7 48.6Q10.9 41 16.3 36Q18 42.3 13.7 48.6Z
+               M20.4 55.7Q13.1 57.5 6.9 48.7Q14.4 50.2 20.4 55.7Z
+               M20.5 55.9Q14.3 49.8 19.3 42.9Q22.2 48 20.5 55.9Z
+               M26.1 59.7Q20.1 63.3 13.8 57.6Q20.1 57.2 26.1 59.7Z"/>
+            </g>
+          </svg>
+          <span><b>أكثر من ١٠ سنوات</b> <small>على App Store</small></span>
+          <svg viewBox="0 0 27 62" aria-hidden="true"><use href="#laurel-branch"/></svg>
+        </span>
+        <button class="qrVisible" aria-haspopup="dialog" data-cta-location="homepage_iphone_handoff" data-iphone-handoff="" data-iphone-handoff-mode="visible" aria-label="رمز تنزيل التطبيق من App Store" hidden=""><img src="/images/ar/iphone-handoff/app-store.png" width="76" height="76" alt="" data-iphone-handoff-qr=""><span id="homepage-iphone-handoff-title" data-iphone-handoff-instruction="">امسح بكاميرا iPhone</span></button></div>
       <a class="trust" href="#reviews"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" stroke="none" d="m12 1 3.2 7 7.8 1-5.8 5.4 1.5 7.6-6.7-3.8L5.3 22l1.5-7.6L1 9l7.8-1Z"></path></svg><strong>٤٫٦</strong> في المتجر الأمريكي <i></i> <span>التقييمات</span> <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M12 4v15m-6-6 6 6 6-6"></path></svg></a></div>
       <div class="tabs studioTabs interactive" aria-label="شاشات التطبيق" role="group"><i class="glide" aria-hidden="true"></i><button aria-pressed="true">الرصيد</button><button aria-pressed="false">السجل</button><button aria-pressed="false">الإحصاءات</button></div>
 
-    <div class="showroom" data-index="0"><div class="halo"><i></i><i></i><i></i></div><div class="display swipe"><div data-pos="0" aria-hidden="false"><div class="phone"><img draggable="false" alt="الرصيد الإجمالي والمبالغ حسب الشخص في الوضع الداكن" src="/images/home/ar/balance.webp" width="1080" height="2347" fetchpriority="high"></div></div><div data-pos="2" aria-hidden="true"><div class="phone"><img draggable="false" alt="سجل دفعات ليلى والدفعة القادمة" src="/images/home/ar/timeline.webp" fetchpriority="low" width="780" height="1695"></div></div><div data-pos="1" aria-hidden="true"><div class="phone"><img draggable="false" alt="المبالغ المستردّة حسب الشهر" src="/images/home/ar/repaid.webp" fetchpriority="low" width="780" height="1695"></div></div></div><div class="field"></div></div></div></header>
+    <div class="showroom" data-index="0"><div class="halo"><i></i><i></i><i></i></div><div class="display swipe"><div data-pos="0" aria-hidden="false"><div class="phone"><img draggable="false" alt="الرصيد الإجمالي والمبالغ حسب الشخص في الوضع الداكن" src="/images/home/ar/balance.webp" width="1080" height="2347" fetchpriority="high"></div></div><div data-pos="2" aria-hidden="true"><div class="phone"><img draggable="false" alt="الخط الزمني مع عمر بعد شراء تذكرتَي الحفل. سدّدت ٧٥٪ من المبلغ وتبقّى عليك ٢٠ دولارًا." src="/images/home/ar/timeline-tickets.webp" fetchpriority="low" width="1206" height="2622"></div></div><div data-pos="1" aria-hidden="true"><div class="phone"><img draggable="false" alt="المبالغ المستردّة حسب الشهر" src="/images/home/ar/repaid.webp" fetchpriority="low" width="780" height="1695"></div></div></div><div class="field"></div></div></div></header>
 
     <main id="main"><section class="chapter wrap story duo" id="money-story" aria-labelledby="homepage-balance-example-title">
     <div><div class="eye">جرّب تسجيل دفعة</div><h2 id="homepage-balance-example-title">مبلغان.<br>رصيد واحد.</h2>
@@ -354,10 +378,6 @@
 </div><div class="arrows interactive"><button aria-label="السابق · تقييمات App Store"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"></path></svg></button><span>1 / 21</span><button aria-label="التالي · تقييمات App Store"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"></path></svg></button></div></details>
 <details class="anniversary"><summary id="homepage-ten-years-title">عن You Owe Me منذ ٢٠١٦</summary>
 
-      <p class="lt-anniversaryInline" data-anniversary-announcement data-anniversary-variant="inline" hidden aria-hidden="true">
-                <strong data-anniversary-inline-label><bdi dir="ltr">You Owe Me</bdi> يُكمل عشر سنوات.</strong>
-                <span data-anniversary-inline-body>اكتشف عشر سنوات من الوضوح في الأموال بين الأشخاص.</span>
-              </p>
               <p>منذ إطلاقه في 26 أغسطس 2016، تطوّر You Owe Me من رصيد جارٍ بسيط ليشمل سجلات قروض مستقلة وخطط سداد وسجلًا زمنيًا وسدادًا جماعيًا ومشاركة ومزامنة ومساحات Spaces وغير ذلك، وبقي الهدف نفسه. You Owe Me يُكمل عشر سنوات. اكتشف عشر سنوات من الوضوح في الأموال بين الأشخاص.</p>
 
       <a href="/10-years/" data-cta-location="homepage_ten_years">اكتشف قصة السنوات العشر (بالإنجليزية) ↗</a></details>
@@ -371,17 +391,21 @@
 <details class="feat" data-screen="/images/home/ar/plan.webp" data-alt="خيارات خطة سداد القرض"><summary>خطط السداد</summary>
 <div><h3>اختر مسارًا واقعيًا للسداد</h3><p>اختر مبلغ الدفعة أو تاريخًا مستهدفًا أو عددًا من الدفعات. تُحدَّث الخطة كلما سجّلت دفعة سداد.</p><a href="/features/#repayment-plans">خطط السداد <span class="site-locale-fallback">(بالإنجليزية)</span></a>
 <a class="full" href="/images/home/ar/plan.webp">تكبير الشاشة</a></div></details>
+<details class="feat" id="debt-payoff-planner" data-screen="/images/home/ar/payoff-extra.webp" data-alt="بدفع ٣٠٠ دولار شهريًا بدلًا من ٢٥٠، تسدّد دينًا قدره ٥٬٠٠٠ دولار قبل الموعد بأربعة أشهر وتوفّر ٨٢٫٦٦ دولارًا من الفوائد."><summary>مخطط سداد الديون</summary>
+<div><h3>ماذا لو دفعت ٥٠ دولارًا إضافية كل شهر؟</h3>
+<p>حدّد ميزانية شهرية واحدة لكل قروضك. اعرف كم شهرًا يمكنك اختصاره من مدة السداد وكم ستوفّر من الفوائد.</p>
+<a href="/solutions/debt-payoff-planner/" hreflang="en">استكشف المخطط (بالإنجليزية) <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"></path></svg></a>
+<a class="full" href="/images/home/ar/payoff-extra.webp">تكبير الشاشة</a></div></details>
 <details class="feat" data-screen="/images/home/ar/live-link.webp" data-alt="إعدادات مشاركة الرصيد عبر Live Link"><summary>Live Link</summary>
 <div><h3>يبلّغك الشخص الآخر بدفعة، وأنت تراجعها.</h3><p>شارك الرصيد عبر <bdi dir="ltr">Live Link</bdi>. فعّل الإبلاغ عن الدفعات ليتمكّن الشخص الآخر من إبلاغك بما دفعه، من دون تطبيق أو حساب. وأنت من يقرّر ما يُسجَّل.</p><a href="/live-link/" class="lt-cardCta">تعرّف على <bdi dir="ltr">Live Link</bdi> والإبلاغ عن الدفعات <span class="site-locale-fallback">(بالإنجليزية)</span></a>
 <a class="full" href="/images/home/ar/live-link.webp">تكبير الشاشة</a></div></details>
-<details class="feat" id="home-stats-title" data-screen="/images/shared/screens-734/ar/stats.webp" data-alt="ملخص الأرصدة والدفعات"><summary>الإحصاءات</summary>
-<div><h3>تابع تقدّمك، وليس رصيدك فقط.</h3><p>اطّلع على ما تم سداده، وما تبقّى من مبالغ مستحقة، وكيف تغيّر الرصيد. تساعدك الرسوم البيانية الواضحة على مراجعة الأسبوع أو الشهر أو السنة، مع تفاصيل بلمسة واحدة.</p><a href="/features/#stats" class="lt-cardCta" hreflang="en">استكشف الإحصاءات (بالإنجليزية)</a>
-<a class="full" href="/images/shared/screens-734/ar/stats.webp">تكبير الشاشة</a></div></details>
 </div>
     <div class="screenbox swipe"><div class="phone"><img draggable="false" alt="رصيد كل قرض على حدة" src="/images/home/ar/loans.webp" width="780" height="1695" loading="lazy"></div><small class="disclaimer" id="home-stats-caption">شاشات من التطبيق ببيانات توضيحية.</small><div class="arrows interactive"><button aria-label="السابق · شاشات التطبيق"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"></path></svg></button><span>1 / 4</span><button aria-label="التالي · شاشات التطبيق"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"></path></svg></button></div></div></div>
     <div class="extra"><p>قيود متكررة وسجلات بعملات متعددة.</p>
 <a href="/features/" data-cta-location="features-link">كل المزايا (بالإنجليزية) <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"></path></svg></a></div><details class="toolbox"><summary id="included-title">أدوات إضافية حين تحتاج إليها</summary>
-<ul><li><span>تذكيرات ورسائل متابعة مع <bdi dir="ltr">Money Conversations</bdi></span></li><li><span><a href="/features/#spaces"><bdi dir="ltr">Spaces</bdi> <span class="site-locale-fallback">(بالإنجليزية)</span></a> لفصل السجلات حسب السياق؛ و<a href="/features/#groups">المجموعات <span class="site-locale-fallback">(بالإنجليزية)</span></a> لتنظيم الأشخاص داخل السياق نفسه. مزامنة اختيارية بين الأجهزة وميزة <bdi dir="ltr">Balance Sync</bdi> بين مستخدمين اثنين</span></li><li><span>فائدة بنسبة مئوية أو بمبلغ ثابت، مع تصدير <bdi dir="ltr">CSV</bdi></span></li></ul></details>
+<ul>
+      <li id="home-stats-title">في <a href="/features/#stats" hreflang="en">الإحصاءات (بالإنجليزية)</a>، يمكنك متابعة المبالغ التي استرددتَها وكيف تغيّر رصيدك بمرور الوقت.</li>
+<li><span>تذكيرات ورسائل متابعة مع <bdi dir="ltr">Money Conversations</bdi></span></li><li><span><a href="/features/#spaces"><bdi dir="ltr">Spaces</bdi> <span class="site-locale-fallback">(بالإنجليزية)</span></a> لفصل السجلات حسب السياق؛ و<a href="/features/#groups">المجموعات <span class="site-locale-fallback">(بالإنجليزية)</span></a> لتنظيم الأشخاص داخل السياق نفسه. مزامنة اختيارية بين الأجهزة وميزة <bdi dir="ltr">Balance Sync</bdi> بين مستخدمين اثنين</span></li><li><span>فائدة بنسبة مئوية أو بمبلغ ثابت، مع تصدير <bdi dir="ltr">CSV</bdi></span></li></ul></details>
 
   </div></section>
 <section class="chapter wrap basics" id="how" aria-labelledby="what-is-youoweme">
@@ -403,6 +427,38 @@
 <div class="ctas"><a href="https://apps.apple.com/app/id1147058670?pt=117888502&amp;ct=website_cta&amp;mt=8" target="_blank" rel="noopener" class="badge lt-appStoreBtn" data-cta-location="homepage-definition"><img width="156" height="52" src="/images/ar/app-store/download-on-the-app-store-black.svg" alt="تنزيل من App Store" loading="lazy"></a><a href="/quick-start/" data-cta-location="quick-start-link">الخطوات الأولى (بالإنجليزية) <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"></path></svg></a></div>
     </div>
   </section>
+<div class="wrap everyday" id="everyday">
+  <section class="chapter occasion outing" id="split-a-ride" aria-labelledby="ride-title">
+    <div class="eye">مع الأصدقاء</div>
+    <h2 id="ride-title">من ركب سيارة الأجرة؟</h2>
+    <p>تقاسمت أنت وعمر وسارة تكلفة البيتزا البالغة ٦٠ دولارًا. دفعت ثمن البيتزا و٣٠ دولارًا لسيارة الأجرة في طريق العودة.</p>
+    <div class="choice interactive" role="group" aria-labelledby="ride-title">
+      <button type="button" aria-pressed="true">أنت وعمر</button>
+      <button type="button" aria-pressed="false">الثلاثة معًا</button>
+    </div>
+    <noscript><p>ركبت أنت وعمر فقط سيارة الأجرة.</p></noscript>
+    <div class="breakdown" role="status" aria-atomic="true">
+      <div>لك عند عمر <b data-alternate="٣٠ دولارًا">٣٥ دولارًا</b></div>
+      <div>لك عند سارة <b data-alternate="٣٠ دولارًا">٢٠ دولارًا</b></div>
+    </div>
+    <a href="/ar/tools/split-expense-calculator/">قسّم الفاتورة <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"></path></svg></a>
+  </section>
+  <section class="chapter occasion couple" id="shared-pet" aria-labelledby="pet-title">
+    <div class="eye">بين شريكين</div>
+    <h2 id="pet-title">من دفع للطبيب البيطري؟</h2>
+    <p>تتقاسم أنت ونور النفقات بالتساوي. دفعت ٨٠ دولارًا للمشتريات، وبلغت تكلفة فحص الكلب ٥٠ دولارًا.</p>
+    <div class="choice interactive" role="group" aria-labelledby="pet-title">
+      <button type="button" aria-pressed="false">أنت</button>
+      <button type="button" aria-pressed="true">نور</button>
+    </div>
+    <noscript><p>دفعت نور للطبيب البيطري.</p></noscript>
+    <div class="breakdown" role="status" aria-atomic="true">
+      <div>ما دفعته <b data-alternate="١٣٠ دولارًا">٨٠ دولارًا</b></div>
+      <div>لك عند نور <b data-alternate="٦٥ دولارًا">١٥ دولارًا</b></div>
+    </div>
+    <a href="/solutions/expense-tracker-for-couples/" hreflang="en">تابع نفقاتكما المشتركة (بالإنجليزية) <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"></path></svg></a>
+  </section>
+</div>
 <section class="chapter wrap paths" id="more-situations" aria-labelledby="best-next-step-home-title">
     <div id="situations">
 <!-- localized-next-step:start -->
@@ -430,7 +486,7 @@
   </div>
 </section>
 <!-- localized-next-step:end -->
-</div><div class="shortcuts" id="more-situations-title"><a data-cta-location="situation-card" href="/solutions/temporary-financial-support-tracker/">دعم مالي مؤقت (بالإنجليزية)</a>
+</div><div class="shortcuts" id="more-situations-title"><a href="/solutions/debt-payoff-planner/" hreflang="en" data-cta-location="situation-card">ديوني (بالإنجليزية)</a><a data-cta-location="situation-card" href="/solutions/temporary-financial-support-tracker/">دعم مالي مؤقت (بالإنجليزية)</a>
 <a data-cta-location="situation-card" href="/solutions/elderly-parent-expense-tracker/">أدفع عن أحد والديّ أو فرد من عائلتي (بالإنجليزية)</a>
 <a data-cta-location="situation-card" href="/solutions/expense-tracker-for-couples/">نتقاسم المصروفات أنا وشريكي (بالإنجليزية)</a>
 <a data-cta-location="situation-card" href="/solutions/roommate-expense-tracker/">شركاء السكن وفواتير المنزل (بالإنجليزية)</a>
@@ -525,7 +581,7 @@
 
    <p>ابدأ مجانًا وقم بالترقية عند الحاجة.</p>
 <div class="ctas"><a href="https://apps.apple.com/app/id1147058670?pt=117888502&amp;ct=website_cta&amp;mt=8" target="_blank" rel="noopener" class="badge lt-appStoreBtn" data-cta-location="final"><img width="156" height="52" src="/images/ar/app-store/download-on-the-app-store-black.svg" alt="تنزيل من App Store"></a><button class="qr interactive" aria-label="رمز تنزيل التطبيق من App Store" aria-haspopup="dialog"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14v3h3v4m4 0v-6M13 21h.2M18 14h.2"></path></svg><span>امسح بكاميرا iPhone</span></button></div><div class="endLink"><a href="/solutions/" data-cta-location="final-secondary">استكشف الحلول (بالإنجليزية) ↗</a></div>
-   <span class="lt-salePill" aria-label="عرض التطبيق الحالي" hidden=""></span></div>
+   </div>
    <div class="links"><a href="/quick-start/">دليل البدء السريع <span class="site-locale-fallback">(بالإنجليزية)</span></a>
 <a href="/solutions/">الحلول (بالإنجليزية)</a>
 <a href="/features/">المزايا (بالإنجليزية)</a>
@@ -545,7 +601,7 @@
         <!-- locale-switch:end -->
       </ul>
    <small>© 2026 Ievgenii Iablonskyi · <a href="https://html5up.net">HTML5 UP</a></small></div></footer></div>
-<dialog id="menu" aria-label="القائمة"><button class="dismiss" aria-label="إغلاق"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"></path></svg></button><a class="brand" href="/ar/" dir="ltr"><img width="36" height="36" src="/images/shared/brand/icon_3_0.png" alt="">You Owe Me</a><a href="#how">طريقة الاستخدام</a><a href="/features/" aria-label="المزايا (بالإنجليزية)">المزايا</a><a href="#reviews">التقييمات</a><a href="/tools/" aria-label="الأدوات (بالإنجليزية)">الأدوات</a><a href="/solutions/" aria-label="الحلول (بالإنجليزية)">الحلول</a><a href="/compare/" aria-label="المقارنات (بالإنجليزية)">المقارنات</a><a href="/blog/" aria-label="المدونة (بالإنجليزية)">المدونة</a><a href="https://apps.apple.com/app/id1147058670?pt=117888502&amp;ct=website_cta&amp;mt=8" target="_blank" rel="noopener" class="badge lt-appStoreBtn" data-cta-location="menu"><img width="156" height="52" src="/images/ar/app-store/download-on-the-app-store-black.svg" alt="تنزيل من App Store"></a><span class="lt-salePill" aria-label="عرض التطبيق الحالي" hidden=""></span><a href="#local-guides">أدلة وأدوات بالعربية</a></dialog>
+<dialog id="menu" aria-label="القائمة"><button class="dismiss" aria-label="إغلاق"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"></path></svg></button><a class="brand" href="/ar/" dir="ltr"><img width="36" height="36" src="/images/shared/brand/icon_3_0.png" alt="">You Owe Me</a><a href="#how">طريقة الاستخدام</a><a href="/features/" aria-label="المزايا (بالإنجليزية)">المزايا</a><a href="#reviews">التقييمات</a><a href="/tools/" aria-label="الأدوات (بالإنجليزية)">الأدوات</a><a href="/solutions/" aria-label="الحلول (بالإنجليزية)">الحلول</a><a href="/compare/" aria-label="المقارنات (بالإنجليزية)">المقارنات</a><a href="/blog/" aria-label="المدونة (بالإنجليزية)">المدونة</a><a href="https://apps.apple.com/app/id1147058670?pt=117888502&amp;ct=website_cta&amp;mt=8" target="_blank" rel="noopener" class="badge lt-appStoreBtn" data-cta-location="menu"><img width="156" height="52" src="/images/ar/app-store/download-on-the-app-store-black.svg" alt="تنزيل من App Store"></a><a href="#local-guides">أدلة وأدوات بالعربية</a></dialog>
 
     <dialog id="qr" aria-labelledby="enlarge-title"><button class="dismiss" aria-label="إغلاق"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"></path></svg></button>
     <h2 id="enlarge-title">نزّل You Owe Me على iPhone</h2>
@@ -553,7 +609,7 @@
 
     <img src="/images/ar/iphone-handoff/app-store.png" width="224" height="224" alt="رمز تنزيل التطبيق من App Store" data-qr-large=""><a href="https://apps.apple.com/app/id1147058670?pt=117888502&amp;ct=website_cta&amp;mt=8" target="_blank" rel="noopener" class="badge lt-appStoreBtn iphone-handoff__fallback" data-cta-location="hero_cta"><img width="156" height="52" src="/images/ar/app-store/download-on-the-app-store-black.svg" alt="تنزيل من App Store"></a></dialog>
 
-    <div class="dock interactive" hidden=""><div class="stickyName"><a class="brand" href="/ar/" dir="ltr"><img width="36" height="36" src="/images/shared/brand/icon_3_0.png" alt="">You Owe Me</a><span class="lt-salePill" aria-label="عرض التطبيق الحالي" hidden=""></span></div><a href="https://apps.apple.com/app/id1147058670?pt=117888502&amp;ct=website_cta&amp;mt=8" target="_blank" rel="noopener" class="badge lt-appStoreBtn" data-cta-location="mobile-sticky"><img width="156" height="52" src="/images/ar/app-store/download-on-the-app-store-black.svg" alt="تنزيل من App Store"></a></div>
+    <div class="dock interactive" hidden=""><div class="stickyName"><a class="brand" href="/ar/" dir="ltr"><img width="36" height="36" src="/images/shared/brand/icon_3_0.png" alt="">You Owe Me</a></div><a href="https://apps.apple.com/app/id1147058670?pt=117888502&amp;ct=website_cta&amp;mt=8" target="_blank" rel="noopener" class="badge lt-appStoreBtn" data-cta-location="mobile-sticky"><img width="156" height="52" src="/images/ar/app-store/download-on-the-app-store-black.svg" alt="تنزيل من App Store"></a></div>
 
 
 <!-- Original, inactive homepage story backup -->

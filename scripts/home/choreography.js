@@ -10,11 +10,17 @@ function landingSequence(groups,canMove,wakeModels){
   const sizes={
     laptop:58,ticket:60,coin:49,hot_beverage:58,house:54,pizza:52,
     shopping_bags:60,speech_balloon:57,red_heart:50,bell:53,receipt:58,
-    money_with_wings:60,airplane:58,dollar_banknote:58
+    money_with_wings:60,airplane:58,dollar_banknote:58,
+    taxi:78,puppy:71,car:67,calendar:59,keys:61,folder:63
   }
   function chapter(g,key,i,center){
     const {w,h,compact,count}=g
-    const s=sizes[key]*(compact?1:1.43)
+    // The two smaller examples have their own illustration area above the title.
+    if(g.el.matches('.occasion')){
+      const unit=Math.min(w/2,h*.85)
+      return [key,w*(i?.24:.735),h*.55,unit*(i?.76:1),i?-14:4]
+    }
+    const s=Math.min(sizes[key]*(compact?1:1.43),paired(g)||center?Infinity:h*.94)
     const space=Math.min(compact?60:89,(w-16)/count)
     const angle=key==='pizza'?-14:i%2?-10:10
     if(paired(g)){
@@ -115,11 +121,17 @@ function landingSequence(groups,canMove,wakeModels){
   function gesture(o,g,i){
     const el=o.el,art=el.firstElementChild
     const coin=o.key==='coin',paper=/ticket|receipt|banknote/.test(o.key)
-    const heavy=/house|hot_beverage|laptop/.test(o.key)
+    const heavy=/house|hot_beverage|laptop|taxi|car/.test(o.key)
     const mass=heavy?1.3:paper ? .78:1
     const resting=()=>el.style.removeProperty('z-index')
     let held,flight,echo
     const soft=(d,limit)=>limit*Math.tanh(d/limit)
+    // Stay under the pointer until the last part of the available travel.
+    const track=(d,limit)=>{
+      const edge=limit*.6
+      if(Math.abs(d)<=edge)return d
+      return Math.sign(d)*(edge+soft(Math.abs(d)-edge,limit-edge))
+    }
     const clear=()=>{
       held=null
       el.classList.remove('held')
@@ -127,14 +139,22 @@ function landingSequence(groups,canMove,wakeModels){
       art.style.translate=art.style.rotate=''
       resting()
     }
-    function closest(x,y){
-      const a=el.getBoundingClientRect()
-      const cx=a.left+a.width/2+x,cy=a.top+a.height/2+y
-      let near,dist=Infinity
+    // Read the other centres together on pickup. Pointer moves should never
+    // force layout after writing the position of the artwork.
+    function neighbours(a){
+      const targets=[]
       for(const other of g.objects){
         if(other===o||other.el.style.pointerEvents==='none')continue
         const b=other.el.getBoundingClientRect()
-        const d=Math.hypot(cx-b.left-b.width/2,cy-b.top-b.height/2)
+        targets.push({other,x:b.left-a.left+(b.width-a.width)/2,y:b.top-a.top+(b.height-a.height)/2})
+      }
+      return targets
+    }
+    function closest(targets,x,y){
+      let near,dist=Infinity
+      for(const target of targets){
+        const {other}=target
+        const d=Math.hypot(x-target.x,y-target.y)
         if(d<dist&&d<(o.s+other.s)*.46+12){
           near=other
           dist=d
@@ -155,14 +175,14 @@ function landingSequence(groups,canMove,wakeModels){
       ],{duration,delay,easing:'ease-in-out'})
       wakeModels()
     }
-    function release(cancelled=false){
+    function release(now,cancelled=false){
       if(!held)return
-      const {dx,dy,dist,vx,last,x,y,twist,near}=held
+      const {dx,dy,dist,vx,last,x,y,twist,near,targets}=held
       const yaw=o.dragYaw,pitch=o.dragPitch
       clear()
       if(!canMove())return
       const isTap=dist<6&&!cancelled
-      const velocity=cancelled?0:vx*Math.exp(-Math.max(0,performance.now()-last-44)/63)
+      const velocity=cancelled?0:vx*Math.exp(-Math.max(0,now-last-44)/63)
       const direction=Math.abs(velocity)>.1?Math.sign(velocity):Math.sign(dx)||(i%2?-1:1)
       const force=clamp(Math.abs(velocity)/1.1)
       const power=isTap ? .74:force
@@ -187,7 +207,7 @@ function landingSequence(groups,canMove,wakeModels){
         const ty=y*spring-rise*(arc-kick)+4*flutter
         frames.push({translate:`${tx}px ${ty}px`,rotate:(twist*spring+angle*arc+10*flutter)+'deg'})
       }
-      const hit=near||closest(dx+run,dy-rise*.35)
+      const hit=near||closest(targets,dx+run,dy-rise*.35)
       if(hit&&!cancelled&&(isTap||dist>8))hit.nudge(direction*(4+5*power),36)
       el.style.zIndex=4
       flight=art.animate(frames,{duration,easing:'linear'})
@@ -204,7 +224,8 @@ function landingSequence(groups,canMove,wakeModels){
       const m=new DOMMatrix(getComputedStyle(el).transform)
       const len=m.a*m.a+m.b*m.b||1
       held={id:e.pointerId,x0:e.clientX,y0:e.clientY,x:0,y:0,dx:0,dy:0,
-        u:m.a/len,v:m.b/len,dist:0,vx:0,last:performance.now(),lastX:e.clientX,twist:0,
+        u:m.a/len,v:m.b/len,dist:0,vx:0,last:e.timeStamp,lastX:e.clientX,twist:0,
+        targets:neighbours(bounds),
         grip:clamp((e.clientX-bounds.left)/bounds.width)*2-1}
       el.classList.add('held')
       el.style.zIndex=4
@@ -213,7 +234,7 @@ function landingSequence(groups,canMove,wakeModels){
     }
     function move(e){
       if(!held||held.id!==e.pointerId)return
-      const h=held,now=performance.now()
+      const h=held,now=e.timeStamp
       const raw=e.clientX-h.x0,vertical=e.clientY-h.y0
       h.dist=Math.max(h.dist,Math.hypot(raw,vertical))
       const step=now-h.last
@@ -223,23 +244,24 @@ function landingSequence(groups,canMove,wakeModels){
         h.last=now;h.lastX=e.clientX
       }
       const limit=(g.compact?132:180)/Math.sqrt(mass)
-      h.dx=soft(raw,limit)
-      h.dy=soft(vertical,g.main?79:42)-4/mass
+      const lift=ease(clamp(h.dist/18))
+      h.dx=track(raw,limit)
+      h.dy=track(vertical,g.main?79:42)-4*lift/mass
       h.x=h.dx*h.u+h.dy*h.v
       h.y=h.dy*h.u-h.dx*h.v
-      h.twist=soft(h.vx*8+raw*.045-h.grip*6,o.cruise?6:15)
-      o.dragYaw=soft(h.dx*.94+h.grip*13,66)
+      h.twist=soft(h.vx*8+raw*.045-h.grip*6*lift,o.cruise?6:15)
+      o.dragYaw=soft(h.dx*.94+h.grip*13*lift,66)
       o.dragPitch=soft(h.dy*.6,26)
       art.style.translate=h.x+'px '+h.y+'px'
       art.style.rotate=h.twist+'deg'
-      if(!h.near&&h.dist>12)h.near=closest(h.dx,h.dy)
+      if(!h.near&&h.dist>12)h.near=closest(h.targets,h.dx,h.dy)
       wakeModels()
     }
     el.onpointerdown=down
     el.onpointermove=move
-    el.onpointerup=e=>{if(e.pointerId===held?.id)release()}
+    el.onpointerup=e=>{if(e.pointerId===held?.id)release(e.timeStamp)}
     el.onpointercancel=el.onlostpointercapture=e=>{
-      if(e.pointerId===held?.id){if(held.dist<12)clear();else release(true)}
+      if(e.pointerId===held?.id){if(held.dist<12)clear();else release(e.timeStamp,true)}
     }
     o.nudge=reply
     o.cancel=()=>{clear();flight?.cancel();echo?.cancel()}

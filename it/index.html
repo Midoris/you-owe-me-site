@@ -98,6 +98,7 @@
         "Cronologia delle interazioni",
         "Prestiti separati",
         "Piani di rimborso aggiornati con i pagamenti registrati",
+        "Piano per saldare i debiti",
         "Registrazione dei soldi prestati",
         "Spese condivise",
         "Rimborsi parziali",
@@ -134,36 +135,59 @@
     <link rel="preload" href="/images/home/it/balance.webp" as="image" fetchpriority="high">
     <link rel="preload" href="/assets/home/manrope.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/assets/home/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="/styles/home.css">
-    <link rel="stylesheet" href="/styles/home-i18n.css">
+    <link rel="stylesheet" href="/styles/home.css?v=20261226-home">
+    <link rel="stylesheet" href="/styles/home-i18n.css?v=20261226-home">
     <link rel="stylesheet" href="/styles/app-language-support.css">
-    <script src="/scripts/sales.js?v=kohome20261106" defer></script>
     <script src="/scripts/video-embed.js?v=kohome20261106" defer></script>
-    <script src="/scripts/anniversary-announcement.js?v=kohome20261106" defer></script>
     <script type="module" src="/scripts/analytics.js?v=komoney20261106"></script>
     <script type="module" src="/scripts/iphone-handoff.mjs?v=iphone-handoff-phase-d-20260914-1"></script>
     <script src="/scripts/app-language-support.js?v=kohome20261106" defer></script>
-    <script defer src="/scripts/home/render.js"></script>
-    <script defer src="/scripts/home/models.js"></script>
-    <script defer src="/scripts/home/choreography.js"></script>
-    <script defer src="/scripts/home/motion.js"></script>
-    <script defer src="/scripts/home/page.js"></script>
+    <script defer src="/scripts/home/render.js?v=20261226-home"></script>
+    <script defer src="/scripts/home/models.js?v=20261226-home"></script>
+    <script defer src="/scripts/home/choreography.js?v=20261226-home"></script>
+    <script defer src="/scripts/home/motion.js?v=20261226-home"></script>
+    <script defer src="/scripts/home/page.js?v=20261226-home"></script>
   </head>
 <body class="landing showcase product flow home home-final-page localized" data-icons="detail"><div id="wrapper"><span id="header" hidden></span><header id="top" class="lt-hero"><div class="nav wrap" id="nav"><a class="brand" href="/it/" dir="ltr"><img width="36" height="36" src="/images/shared/brand/icon_3_0.png" alt="">You Owe Me</a><nav><a href="#how">Come si usa</a><a href="/features/" aria-label="Funzioni (in inglese)">Funzioni</a><a href="#reviews">Recensioni</a><a href="/tools/" aria-label="Strumenti (in inglese)">Strumenti</a><a href="/solutions/" aria-label="Soluzioni (in inglese)">Soluzioni</a><a href="/compare/" aria-label="Confronti (in inglese)">Confronti</a><a href="/blog/" aria-label="Blog (in inglese)">Blog</a></nav>
 
-    <div class="get"><span class="lt-salePill" aria-label="Promozione dell’app" hidden=""></span><a href="https://apps.apple.com/app/id1147058670?pt=117888502&amp;ct=website_cta&amp;mt=8" target="_blank" rel="noopener" class="getapp" data-cta-location="navigation">Scarica <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"></path></svg></a>
+    <div class="get"><a href="https://apps.apple.com/app/id1147058670?pt=117888502&amp;ct=website_cta&amp;mt=8" target="_blank" rel="noopener" class="getapp" data-cta-location="navigation">Scarica <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"></path></svg></a>
     <button class="menu interactive" aria-label="Apri menu" aria-haspopup="dialog"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h18M3 16h18"></path></svg></button></div></div><div class="hero wrap centered studio">
       <div class="copy"><h1 id="homepage-hero-title">Quanto ti devono. <em>Quanto devi restituire.</em></h1>
 <p class="lead">Registra prestiti e spese condivise.<br>Il saldo si aggiorna dopo ogni pagamento.</p>
-<div class="ctas"><a href="https://apps.apple.com/app/id1147058670?pt=117888502&amp;ct=website_cta&amp;mt=8" target="_blank" rel="noopener" class="badge lt-appStoreBtn" data-cta-location="hero" id="homepage-primary-download"><img width="156" height="52" src="/images/it/app-store/download-on-the-app-store-black.svg" alt="Scarica You Owe Me dall’App Store"></a><button class="qrVisible" aria-haspopup="dialog" data-cta-location="homepage_iphone_handoff" data-iphone-handoff="" data-iphone-handoff-mode="visible" aria-label="Codice QR per l’App Store" hidden=""><img src="/images/it/iphone-handoff/app-store.png" width="76" height="76" alt="" data-iphone-handoff-qr=""><span id="homepage-iphone-handoff-title" data-iphone-handoff-instruction="">Scansiona con iPhone</span></button></div>
-      <div class="downloadNote">
-        <span class="lt-salePill" hidden></span>
-        <span class="soloNote">L’app serve solo a te.</span>
-      </div>
+<div class="ctas"><a href="https://apps.apple.com/app/id1147058670?pt=117888502&amp;ct=website_cta&amp;mt=8" target="_blank" rel="noopener" class="badge lt-appStoreBtn" data-cta-location="hero" id="homepage-primary-download"><img width="156" height="52" src="/images/it/app-store/download-on-the-app-store-black.svg" alt="Scarica You Owe Me dall’App Store"></a>
+        <span class="storeAge">
+          <svg viewBox="0 0 27 62" aria-hidden="true">
+            <defs>
+              <linearGradient id="laurel-green" x1=".18" y1="0" x2=".69" y2="1">
+                <stop stop-color="#225e48"/>
+                <stop offset=".5" stop-color="#479673"/>
+                <stop offset="1" stop-color="#215d43"/>
+              </linearGradient>
+            </defs>
+            <g id="laurel-branch" fill="url(#laurel-green)">
+              <path fill="none" stroke="url(#laurel-green)" stroke-width="1.05" d="M25.5 59.5C6 47.4 2.3 24.2 16.8 6.8"/>
+              <path d="M12.1 13.7Q13 4.1 22.5 1.2Q19.5 10.8 12.1 13.7Z
+               M9.3 20.2Q4.5 14.8 8.5 6.3Q11.8 12.6 9.3 20.2Z
+               M9.4 20.8Q13 14.9 20.3 13.7Q16.7 20.3 9.4 20.8Z
+               M7.5 29.7Q.9 26.1 2.3 16.3Q7.3 21.9 7.5 29.7Z
+               M7.6 30.2Q9.2 23.1 17.2 21.5Q14.9 27.9 7.6 30.2Z
+               M9 39.5Q1.1 36.5 .4 27.1Q7.3 32.3 9 39.5Z
+               M9 39.7Q8.1 33.6 15.2 28.8Q15.7 34.8 9 39.7Z
+               M13.6 48.7Q5 47.6 2.1 38.5Q9.4 41.8 13.6 48.7Z
+               M13.7 48.6Q10.9 41 16.3 36Q18 42.3 13.7 48.6Z
+               M20.4 55.7Q13.1 57.5 6.9 48.7Q14.4 50.2 20.4 55.7Z
+               M20.5 55.9Q14.3 49.8 19.3 42.9Q22.2 48 20.5 55.9Z
+               M26.1 59.7Q20.1 63.3 13.8 57.6Q20.1 57.2 26.1 59.7Z"/>
+            </g>
+          </svg>
+          <span><b>10+ anni</b> <small>sull’App Store</small></span>
+          <svg viewBox="0 0 27 62" aria-hidden="true"><use href="#laurel-branch"/></svg>
+        </span>
+        <button class="qrVisible" aria-haspopup="dialog" data-cta-location="homepage_iphone_handoff" data-iphone-handoff="" data-iphone-handoff-mode="visible" aria-label="Codice QR per l’App Store" hidden=""><img src="/images/it/iphone-handoff/app-store.png" width="76" height="76" alt="" data-iphone-handoff-qr=""><span id="homepage-iphone-handoff-title" data-iphone-handoff-instruction="">Scansiona con iPhone</span></button></div>
       <a class="trust" href="#reviews"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" stroke="none" d="m12 1 3.2 7 7.8 1-5.8 5.4 1.5 7.6-6.7-3.8L5.3 22l1.5-7.6L1 9l7.8-1Z"></path></svg><strong>4,6</strong> App Store USA <i></i> <span>Recensioni</span> <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M12 4v15m-6-6 6 6 6-6"></path></svg></a></div>
       <div class="tabs studioTabs interactive" aria-label="Schermate dell’app" role="group"><i class="glide" aria-hidden="true"></i><button aria-pressed="true">Saldo</button><button aria-pressed="false">Cronologia</button><button aria-pressed="false">Statistiche</button></div>
 
-    <div class="showroom" data-index="0"><div class="halo"><i></i><i></i><i></i></div><div class="display swipe"><div data-pos="0" aria-hidden="false"><div class="phone"><img draggable="false" alt="Saldo totale e importi per persona in modalità scura" src="/images/home/it/balance.webp" width="1080" height="2347" fetchpriority="high"></div></div><div data-pos="1" aria-hidden="true"><div class="phone"><img draggable="false" alt="Cronologia e prossima rata di Giulia" src="/images/home/it/timeline.webp" fetchpriority="low" width="780" height="1695"></div></div><div data-pos="2" aria-hidden="true"><div class="phone"><img draggable="false" alt="Rimborsi ricevuti per mese" src="/images/home/it/repaid.webp" fetchpriority="low" width="780" height="1695"></div></div></div><div class="field"></div></div></div></header>
+    <div class="showroom" data-index="0"><div class="halo"><i></i><i></i><i></i></div><div class="display swipe"><div data-pos="0" aria-hidden="false"><div class="phone"><img draggable="false" alt="Saldo totale e importi per persona in modalità scura" src="/images/home/it/balance.webp" width="1080" height="2347" fetchpriority="high"></div></div><div data-pos="1" aria-hidden="true"><div class="phone"><img draggable="false" alt="Cronologia con Alex dopo l’acquisto dei biglietti per il concerto. Hai restituito il 75% e devi ancora 20 USD." src="/images/home/it/timeline-tickets.webp" fetchpriority="low" width="1206" height="2622"></div></div><div data-pos="2" aria-hidden="true"><div class="phone"><img draggable="false" alt="Rimborsi ricevuti per mese" src="/images/home/it/repaid.webp" fetchpriority="low" width="780" height="1695"></div></div></div><div class="field"></div></div></div></header>
 
     <main id="main"><section class="chapter wrap story duo" id="money-story" aria-labelledby="homepage-balance-example-title">
     <div><div class="eye">Prova a registrare un rimborso</div><h2 id="homepage-balance-example-title">Due spese.<br>Un solo saldo.</h2>
@@ -254,10 +278,6 @@
 </div><div class="arrows interactive"><button aria-label="Precedente · Recensioni sull’App Store"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"></path></svg></button><span>1 / 21</span><button aria-label="Successivo · Recensioni sull’App Store"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"></path></svg></button></div></details>
 <details class="anniversary"><summary id="homepage-ten-years-title">You Owe Me dal 2016</summary>
 
-      <p class="lt-anniversaryInline" data-anniversary-announcement="" data-anniversary-variant="inline" hidden="" aria-hidden="true">
-                <strong data-anniversary-inline-label="">You Owe Me compie 10 anni.</strong>
-                <span data-anniversary-inline-body="">Scopri dieci anni dedicati a semplificare i conti tra persone.</span>
-              </p>
               <p>Dal lancio del 26 agosto 2016, You Owe Me è cresciuta: al semplice registro dei saldi si sono aggiunti prestiti separati, piani di rimborso, cronologia delle interazioni, pagamenti di gruppo, condivisione, sincronizzazione e spazi. L’obiettivo è rimasto lo stesso: rendere più chiari i conti tra persone. You Owe Me compie 10 anni. Scopri dieci anni dedicati a semplificare i conti tra persone.</p>
 
       <a href="/10-years/" data-cta-location="homepage_ten_years">Scopri questa storia (in inglese) ↗</a></details>
@@ -271,17 +291,21 @@
 <details class="feat" data-screen="/images/home/it/plan.webp" data-alt="Opzioni del piano di rimborso"><summary>Piani di rimborso</summary>
 <div><h3>Pianifica come restituire il denaro</h3><p>Crea un piano in base all’importo di ogni pagamento, alla data desiderata o al numero di rate. Il piano si aggiorna con i pagamenti che registri.</p><a href="/features/#repayment-plans"><span class="it-link-label">Piani di rimborso <span class="site-locale-fallback">(in inglese)</span></span></a>
 <a class="full" href="/images/home/it/plan.webp">Ingrandisci</a></div></details>
+<details class="feat" id="debt-payoff-planner" data-screen="/images/home/it/payoff-extra.webp" data-alt="Pagando 300 USD al mese invece di 250, saldi un debito di 5.000 USD con quattro mesi di anticipo e risparmi 82,66 USD di interessi."><summary>Piano per saldare i debiti</summary>
+<div><h3>E se pagassi 50 USD in più al mese?</h3>
+<p>Fissa un budget mensile per tutti i prestiti. Scopri con quanto anticipo potresti saldare i debiti e quanto risparmieresti sugli interessi.</p>
+<a href="/solutions/debt-payoff-planner/" hreflang="en">Esplora il piano (in inglese) <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"></path></svg></a>
+<a class="full" href="/images/home/it/payoff-extra.webp">Ingrandisci</a></div></details>
 <details class="feat" data-screen="/images/home/it/live-link.webp" data-alt="Condivisione del saldo con Live Link"><summary>Live Link</summary>
 <div><h3>L’altra persona segnala il pagamento. Tu lo verifichi.</h3><p>Condividi il saldo con un Live Link. Se abiliti le segnalazioni di pagamento, l’altra persona può indicare quanto ha pagato senza installare l’app né creare un account. Controlli la segnalazione e decidi se aggiungerla al registro.</p><a href="/live-link/" class="lt-cardCta"><span class="it-link-label">Scopri il Live Link e le segnalazioni di pagamento <span class="site-locale-fallback">(in inglese)</span></span></a>
 <a class="full" href="/images/home/it/live-link.webp">Ingrandisci</a></div></details>
-<details class="feat" id="home-stats-title" data-screen="/images/home/it/repaid.webp" data-alt="Riepilogo dei saldi e dei rimborsi"><summary>Statistiche</summary>
-<div><h3>Non solo il saldo: guarda come procedono i rimborsi.</h3><p>I grafici mostrano quanto è già stato restituito, quanto manca e come è cambiato il saldo. Consulta i periodi per settimana, mese o anno e tocca gli importi per aprire i dettagli.</p><a href="/features/#stats" class="lt-cardCta"><span class="it-link-label">Scopri le statistiche <span class="site-locale-fallback">(in inglese)</span></span></a>
-<a class="full" href="/images/home/it/repaid.webp">Ingrandisci</a></div></details>
 </div>
     <div class="screenbox swipe"><div class="phone"><img draggable="false" alt="Prestiti con saldi separati" src="/images/home/it/loans.webp" width="780" height="1695" loading="lazy"></div><small class="disclaimer" id="home-stats-caption">Schermate dell’app con dati di esempio.</small><div class="arrows interactive"><button aria-label="Precedente · Schermate dell’app"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"></path></svg></button><span>1 / 4</span><button aria-label="Successivo · Schermate dell’app"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"></path></svg></button></div></div></div>
     <div class="extra"><p>Movimenti ricorrenti e registrazioni in più valute.</p>
 <a href="/features/" data-cta-location="features-link">Tutte le funzioni (in inglese) <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"></path></svg></a></div><details class="toolbox"><summary id="included-title">Altre funzioni, quando ti servono</summary>
-<ul><li>Promemoria e aiuto per scrivere messaggi di richiesta del rimborso</li><li><span><a href="/features/#spaces"><span class="it-link-label">Spazi <span class="site-locale-fallback">(in inglese)</span></span></a> per separare i contesti, <a href="/features/#groups"><span class="it-link-label">gruppi <span class="site-locale-fallback">(in inglese)</span></span></a> per organizzare le persone al loro interno, sincronizzazione facoltativa tra dispositivi e Balance Sync per collegare i registri di due utenti</span></li><li>Interessi in percentuale o a importo fisso ed esportazione CSV</li></ul></details>
+<ul>
+      <li id="home-stats-title">In <a href="/features/#stats" hreflang="en">Statistiche (in inglese)</a> puoi vedere quanto ti hanno restituito e come è cambiato il saldo.</li>
+<li>Promemoria e aiuto per scrivere messaggi di richiesta del rimborso</li><li><span><a href="/features/#spaces"><span class="it-link-label">Spazi <span class="site-locale-fallback">(in inglese)</span></span></a> per separare i contesti, <a href="/features/#groups"><span class="it-link-label">gruppi <span class="site-locale-fallback">(in inglese)</span></span></a> per organizzare le persone al loro interno, sincronizzazione facoltativa tra dispositivi e Balance Sync per collegare i registri di due utenti</span></li><li>Interessi in percentuale o a importo fisso ed esportazione CSV</li></ul></details>
 
   </div></section>
 <section class="chapter wrap basics" id="how" aria-labelledby="what-is-youoweme">
@@ -301,6 +325,38 @@
 <div class="ctas"><a href="https://apps.apple.com/app/id1147058670?pt=117888502&amp;ct=website_cta&amp;mt=8" target="_blank" rel="noopener" class="badge lt-appStoreBtn" data-cta-location="homepage-definition"><img width="156" height="52" src="/images/it/app-store/download-on-the-app-store-black.svg" alt="Scarica You Owe Me dall’App Store" loading="lazy"></a><a href="/quick-start/" data-cta-location="quick-start-link">Primi passi (in inglese) <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"></path></svg></a></div>
     </div>
   </section>
+<div class="wrap everyday" id="everyday">
+  <section class="chapter occasion outing" id="split-a-ride" aria-labelledby="ride-title">
+    <div class="eye">Tra amici</div>
+    <h2 id="ride-title">Chi ha preso il taxi?</h2>
+    <p>Tu, Alex e Sam avete diviso 60 € di pizze. Hai pagato tu sia le pizze sia i 30 € del taxi per tornare a casa.</p>
+    <div class="choice interactive" role="group" aria-labelledby="ride-title">
+      <button type="button" aria-pressed="true">Tu e Alex</button>
+      <button type="button" aria-pressed="false">Tutti e tre</button>
+    </div>
+    <noscript><p>Solo tu e Alex avete preso il taxi.</p></noscript>
+    <div class="breakdown" role="status" aria-atomic="true">
+      <div>Alex ti deve <b data-alternate="30 €">35 €</b></div>
+      <div>Sam ti deve <b data-alternate="30 €">20 €</b></div>
+    </div>
+    <a href="/it/strumenti/calcolatore-spese-condivise/">Dividi il conto <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"></path></svg></a>
+  </section>
+  <section class="chapter occasion couple" id="shared-pet" aria-labelledby="pet-title">
+    <div class="eye">In coppia</div>
+    <h2 id="pet-title">Chi ha pagato il veterinario?</h2>
+    <p>Tu e Luca dividete le spese a metà. Hai pagato 80 € per la spesa. La visita di Pip è costata 50 €.</p>
+    <div class="choice interactive" role="group" aria-labelledby="pet-title">
+      <button type="button" aria-pressed="false">Tu</button>
+      <button type="button" aria-pressed="true">Luca</button>
+    </div>
+    <noscript><p>Luca ha pagato il veterinario.</p></noscript>
+    <div class="breakdown" role="status" aria-atomic="true">
+      <div>Hai pagato <b data-alternate="130 €">80 €</b></div>
+      <div>Luca ti deve <b data-alternate="65 €">15 €</b></div>
+    </div>
+    <a href="/solutions/expense-tracker-for-couples/" hreflang="en">Gestisci le spese di coppia (in inglese) <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"></path></svg></a>
+  </section>
+</div>
 <section class="chapter wrap paths" id="more-situations" aria-labelledby="best-next-step-home-title">
     <div id="situations">
 <!-- localized-next-step:start -->
@@ -328,7 +384,7 @@
   </div>
 </section>
 <!-- localized-next-step:end -->
-</div><div class="shortcuts" id="more-situations-title"><a data-cta-location="situation-card" href="/solutions/temporary-financial-support-tracker/">Sto aiutando qualcuno con le spese per un periodo (in inglese)</a>
+</div><div class="shortcuts" id="more-situations-title"><a href="/solutions/debt-payoff-planner/" hreflang="en" data-cta-location="situation-card">I miei debiti (in inglese)</a><a data-cta-location="situation-card" href="/solutions/temporary-financial-support-tracker/">Sto aiutando qualcuno con le spese per un periodo (in inglese)</a>
 <a data-cta-location="situation-card" href="/solutions/elderly-parent-expense-tracker/">Pago bollette e acquisti per i miei familiari (in inglese)</a>
 <a data-cta-location="situation-card" href="/solutions/expense-tracker-for-couples/">Divido le spese con il mio partner (in inglese)</a>
 <a data-cta-location="situation-card" href="/solutions/roommate-expense-tracker/">Condivido casa con altre persone (in inglese)</a>
@@ -423,7 +479,7 @@
 
    <p>Inizia gratis. Passa a un piano superiore quando serve.</p>
 <div class="ctas"><a href="https://apps.apple.com/app/id1147058670?pt=117888502&amp;ct=website_cta&amp;mt=8" target="_blank" rel="noopener" class="badge lt-appStoreBtn" data-cta-location="final"><img width="156" height="52" src="/images/it/app-store/download-on-the-app-store-black.svg" alt="Scarica You Owe Me dall’App Store"></a><button class="qr interactive" aria-label="Codice QR per l’App Store" aria-haspopup="dialog"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14v3h3v4m4 0v-6M13 21h.2M18 14h.2"></path></svg><span>Scansiona con iPhone</span></button></div><div class="endLink"><a href="/solutions/" data-cta-location="final-secondary">Vedi le soluzioni (in inglese) ↗</a></div>
-   <span class="lt-salePill" aria-label="Promozione dell’app" hidden=""></span></div>
+   </div>
    <div class="links"><a href="/quick-start/">Primi passi (in inglese)</a>
 <a href="/solutions/">Soluzioni (in inglese)</a>
 <a href="/features/">Funzioni (in inglese)</a>
@@ -443,7 +499,7 @@
         <!-- locale-switch:end -->
       </ul>
    <small>© 2026 Ievgenii Iablonskyi · <a href="https://html5up.net">HTML5 UP</a></small></div></footer></div>
-<dialog id="menu" aria-label="Menu"><button class="dismiss" aria-label="Chiudi"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"></path></svg></button><a class="brand" href="/it/" dir="ltr"><img width="36" height="36" src="/images/shared/brand/icon_3_0.png" alt="">You Owe Me</a><a href="#how">Come si usa</a><a href="/features/" aria-label="Funzioni (in inglese)">Funzioni</a><a href="#reviews">Recensioni</a><a href="/tools/" aria-label="Strumenti (in inglese)">Strumenti</a><a href="/solutions/" aria-label="Soluzioni (in inglese)">Soluzioni</a><a href="/compare/" aria-label="Confronti (in inglese)">Confronti</a><a href="/blog/" aria-label="Blog (in inglese)">Blog</a><a href="https://apps.apple.com/app/id1147058670?pt=117888502&amp;ct=website_cta&amp;mt=8" target="_blank" rel="noopener" class="badge lt-appStoreBtn" data-cta-location="menu"><img width="156" height="52" src="/images/it/app-store/download-on-the-app-store-black.svg" alt="Scarica You Owe Me dall’App Store"></a><span class="lt-salePill" aria-label="Promozione dell’app" hidden=""></span><a href="#local-guides">Guide e strumenti in italiano</a></dialog>
+<dialog id="menu" aria-label="Menu"><button class="dismiss" aria-label="Chiudi"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"></path></svg></button><a class="brand" href="/it/" dir="ltr"><img width="36" height="36" src="/images/shared/brand/icon_3_0.png" alt="">You Owe Me</a><a href="#how">Come si usa</a><a href="/features/" aria-label="Funzioni (in inglese)">Funzioni</a><a href="#reviews">Recensioni</a><a href="/tools/" aria-label="Strumenti (in inglese)">Strumenti</a><a href="/solutions/" aria-label="Soluzioni (in inglese)">Soluzioni</a><a href="/compare/" aria-label="Confronti (in inglese)">Confronti</a><a href="/blog/" aria-label="Blog (in inglese)">Blog</a><a href="https://apps.apple.com/app/id1147058670?pt=117888502&amp;ct=website_cta&amp;mt=8" target="_blank" rel="noopener" class="badge lt-appStoreBtn" data-cta-location="menu"><img width="156" height="52" src="/images/it/app-store/download-on-the-app-store-black.svg" alt="Scarica You Owe Me dall’App Store"></a><a href="#local-guides">Guide e strumenti in italiano</a></dialog>
 
     <dialog id="qr" aria-labelledby="enlarge-title"><button class="dismiss" aria-label="Chiudi"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"></path></svg></button>
     <h2 id="enlarge-title">Inizia dal tuo iPhone</h2>
@@ -451,7 +507,7 @@
 
     <img src="/images/it/iphone-handoff/app-store.png" width="224" height="224" alt="Codice QR per l’App Store" data-qr-large=""><a href="https://apps.apple.com/app/id1147058670?pt=117888502&amp;ct=website_cta&amp;mt=8" target="_blank" rel="noopener" class="badge lt-appStoreBtn iphone-handoff__fallback" data-cta-location="hero_cta"><img width="156" height="52" src="/images/it/app-store/download-on-the-app-store-black.svg" alt="Scarica You Owe Me dall’App Store"></a></dialog>
 
-    <div class="dock interactive" hidden=""><div class="stickyName"><a class="brand" href="/it/" dir="ltr"><img width="36" height="36" src="/images/shared/brand/icon_3_0.png" alt="">You Owe Me</a><span class="lt-salePill" aria-label="Promozione dell’app" hidden=""></span></div><a href="https://apps.apple.com/app/id1147058670?pt=117888502&amp;ct=website_cta&amp;mt=8" target="_blank" rel="noopener" class="badge lt-appStoreBtn" data-cta-location="mobile-sticky"><img width="156" height="52" src="/images/it/app-store/download-on-the-app-store-black.svg" alt="Scarica You Owe Me dall’App Store"></a></div>
+    <div class="dock interactive" hidden=""><div class="stickyName"><a class="brand" href="/it/" dir="ltr"><img width="36" height="36" src="/images/shared/brand/icon_3_0.png" alt="">You Owe Me</a></div><a href="https://apps.apple.com/app/id1147058670?pt=117888502&amp;ct=website_cta&amp;mt=8" target="_blank" rel="noopener" class="badge lt-appStoreBtn" data-cta-location="mobile-sticky"><img width="156" height="52" src="/images/it/app-store/download-on-the-app-store-black.svg" alt="Scarica You Owe Me dall’App Store"></a></div>
 
 
 <!-- Original, inactive homepage story backup -->

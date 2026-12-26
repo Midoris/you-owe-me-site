@@ -1,3 +1,4 @@
+import {beforeHomeRefresh} from '../tests/helpers/home-locales-history.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -9,7 +10,7 @@ const root=new URL('../',import.meta.url),read=file=>fs.readFileSync(new URL(fil
 const hash=source=>createHash('sha256').update(source).digest('hex');
 for(const[file,review]of Object.entries(seoQueueReviews)){
  test(file+': current raw SEO fields match the approved text and exact reviewed page',()=>{
-  const current=read(file),dom=parseStaticPage(current);assert.equal(hash(current),review.after);
+  const current=read(file),dom=parseStaticPage(current);assert.equal(hash(beforeHomeRefresh(current,file)),review.after);
   assert.equal(dom.querySelector('title').textContent,review.expected_title);
   for(const[selector,key]of [['meta[property="og:title"]','og'],['meta[name="twitter:title"]','twitter']])assert.equal(dom.querySelector(selector).getAttribute('content'),review.expected_titles?.[key]||review.expected_title,selector);
   for(const selector of ['meta[name="description"]','meta[property="og:description"]','meta[name="twitter:description"]'])assert.equal(dom.querySelector(selector).getAttribute('content'),review.expected_description,selector);

@@ -98,6 +98,7 @@
         "사람별 기록 타임라인",
         "건별 대여 기록",
         "실제 입금에 따라 업데이트되는 상환 계획",
+        "대출 상환 플래너",
         "빌려준 돈과 빌린 돈 기록",
         "공동 지출",
         "일부 상환",
@@ -134,36 +135,59 @@
     <link rel="preload" href="/images/home/ko/balance.webp" as="image" fetchpriority="high">
     <link rel="preload" href="/assets/home/manrope.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/assets/home/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="/styles/home.css">
-    <link rel="stylesheet" href="/styles/home-i18n.css">
+    <link rel="stylesheet" href="/styles/home.css?v=20261226-home">
+    <link rel="stylesheet" href="/styles/home-i18n.css?v=20261226-home">
     <link rel="stylesheet" href="/styles/app-language-support.css">
-    <script src="/scripts/sales.js?v=kohome20261106" defer></script>
     <script src="/scripts/video-embed.js?v=kohome20261106" defer></script>
-    <script src="/scripts/anniversary-announcement.js?v=kohome20261106" defer></script>
     <script type="module" src="/scripts/analytics.js?v=komoney20261106"></script>
     <script type="module" src="/scripts/iphone-handoff.mjs?v=iphone-handoff-phase-d-20260914-1"></script>
     <script src="/scripts/app-language-support.js?v=kohome20261106" defer></script>
-    <script defer src="/scripts/home/render.js"></script>
-    <script defer src="/scripts/home/models.js"></script>
-    <script defer src="/scripts/home/choreography.js"></script>
-    <script defer src="/scripts/home/motion.js"></script>
-    <script defer src="/scripts/home/page.js"></script>
+    <script defer src="/scripts/home/render.js?v=20261226-home"></script>
+    <script defer src="/scripts/home/models.js?v=20261226-home"></script>
+    <script defer src="/scripts/home/choreography.js?v=20261226-home"></script>
+    <script defer src="/scripts/home/motion.js?v=20261226-home"></script>
+    <script defer src="/scripts/home/page.js?v=20261226-home"></script>
   </head>
 <body class="landing showcase product flow home home-final-page localized" data-icons="detail"><div id="wrapper"><span id="header" hidden></span><header id="top" class="lt-hero"><div class="nav wrap" id="nav"><a class="brand" href="/ko/" dir="ltr"><img width="36" height="36" src="/images/shared/brand/icon_3_0.png" alt="">You Owe Me</a><nav><a href="#how">사용 방법</a><a href="/features/" aria-label="기능 (영어)">기능</a><a href="#reviews">리뷰</a><a href="/tools/" aria-label="도구 (영어)">도구</a><a href="/solutions/" aria-label="활용 사례 (영어)">활용 사례</a><a href="/compare/" aria-label="비교 (영어)">비교</a><a href="/blog/" aria-label="블로그 (영어)">블로그</a></nav>
 
-    <div class="get"><span class="lt-salePill" aria-label="앱 내 할인" hidden=""></span><a href="https://apps.apple.com/app/id1147058670?pt=117888502&amp;ct=website_cta&amp;mt=8" target="_blank" rel="noopener" class="getapp" data-cta-location="navigation">앱 받기 <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"></path></svg></a>
+    <div class="get"><a href="https://apps.apple.com/app/id1147058670?pt=117888502&amp;ct=website_cta&amp;mt=8" target="_blank" rel="noopener" class="getapp" data-cta-location="navigation">앱 받기 <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"></path></svg></a>
     <button class="menu interactive" aria-label="메뉴 열기" aria-haspopup="dialog"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h18M3 16h18"></path></svg></button></div></div><div class="hero wrap centered studio">
       <div class="copy"><h1 id="homepage-hero-title">받을 돈과 갚을 돈, <em>헷갈리지 않게.</em></h1>
 <p class="lead">빌려준 돈과 함께 쓴 비용을 기록하세요.<br>갚을 때마다 남은 금액이 바뀝니다.</p>
-<div class="ctas"><a href="https://apps.apple.com/app/id1147058670?pt=117888502&amp;ct=website_cta&amp;mt=8" target="_blank" rel="noopener" class="badge lt-appStoreBtn" data-cta-location="hero" id="homepage-primary-download"><img width="156" height="52" src="/images/ko/app-store/download-on-the-app-store-black.svg" alt="App Store에서 You Owe Me 다운로드"></a><button class="qrVisible" aria-haspopup="dialog" data-cta-location="homepage_iphone_handoff" data-iphone-handoff="" data-iphone-handoff-mode="visible" aria-label="App Store QR 코드" hidden=""><img src="/images/ko/iphone-handoff/app-store.png" width="76" height="76" alt="" data-iphone-handoff-qr=""><span id="homepage-iphone-handoff-title" data-iphone-handoff-instruction="">iPhone으로 스캔</span></button></div>
-      <div class="downloadNote">
-        <span class="lt-salePill" hidden></span>
-        <span class="soloNote">나만 앱을 설치하면 돼요.</span>
-      </div>
+<div class="ctas"><a href="https://apps.apple.com/app/id1147058670?pt=117888502&amp;ct=website_cta&amp;mt=8" target="_blank" rel="noopener" class="badge lt-appStoreBtn" data-cta-location="hero" id="homepage-primary-download"><img width="156" height="52" src="/images/ko/app-store/download-on-the-app-store-black.svg" alt="App Store에서 You Owe Me 다운로드"></a>
+        <span class="storeAge">
+          <svg viewBox="0 0 27 62" aria-hidden="true">
+            <defs>
+              <linearGradient id="laurel-green" x1=".18" y1="0" x2=".69" y2="1">
+                <stop stop-color="#225e48"/>
+                <stop offset=".5" stop-color="#479673"/>
+                <stop offset="1" stop-color="#215d43"/>
+              </linearGradient>
+            </defs>
+            <g id="laurel-branch" fill="url(#laurel-green)">
+              <path fill="none" stroke="url(#laurel-green)" stroke-width="1.05" d="M25.5 59.5C6 47.4 2.3 24.2 16.8 6.8"/>
+              <path d="M12.1 13.7Q13 4.1 22.5 1.2Q19.5 10.8 12.1 13.7Z
+               M9.3 20.2Q4.5 14.8 8.5 6.3Q11.8 12.6 9.3 20.2Z
+               M9.4 20.8Q13 14.9 20.3 13.7Q16.7 20.3 9.4 20.8Z
+               M7.5 29.7Q.9 26.1 2.3 16.3Q7.3 21.9 7.5 29.7Z
+               M7.6 30.2Q9.2 23.1 17.2 21.5Q14.9 27.9 7.6 30.2Z
+               M9 39.5Q1.1 36.5 .4 27.1Q7.3 32.3 9 39.5Z
+               M9 39.7Q8.1 33.6 15.2 28.8Q15.7 34.8 9 39.7Z
+               M13.6 48.7Q5 47.6 2.1 38.5Q9.4 41.8 13.6 48.7Z
+               M13.7 48.6Q10.9 41 16.3 36Q18 42.3 13.7 48.6Z
+               M20.4 55.7Q13.1 57.5 6.9 48.7Q14.4 50.2 20.4 55.7Z
+               M20.5 55.9Q14.3 49.8 19.3 42.9Q22.2 48 20.5 55.9Z
+               M26.1 59.7Q20.1 63.3 13.8 57.6Q20.1 57.2 26.1 59.7Z"/>
+            </g>
+          </svg>
+          <span><b>10년 이상</b> <small>App Store에서 제공</small></span>
+          <svg viewBox="0 0 27 62" aria-hidden="true"><use href="#laurel-branch"/></svg>
+        </span>
+        <button class="qrVisible" aria-haspopup="dialog" data-cta-location="homepage_iphone_handoff" data-iphone-handoff="" data-iphone-handoff-mode="visible" aria-label="App Store QR 코드" hidden=""><img src="/images/ko/iphone-handoff/app-store.png" width="76" height="76" alt="" data-iphone-handoff-qr=""><span id="homepage-iphone-handoff-title" data-iphone-handoff-instruction="">iPhone으로 스캔</span></button></div>
       <a class="trust" href="#reviews"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" stroke="none" d="m12 1 3.2 7 7.8 1-5.8 5.4 1.5 7.6-6.7-3.8L5.3 22l1.5-7.6L1 9l7.8-1Z"></path></svg><strong>4.6</strong> 미국 App Store <i></i> <span>리뷰 보기</span> <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M12 4v15m-6-6 6 6 6-6"></path></svg></a></div>
       <div class="tabs studioTabs interactive" aria-label="앱 화면" role="group"><i class="glide" aria-hidden="true"></i><button aria-pressed="true">잔액</button><button aria-pressed="false">내역</button><button aria-pressed="false">통계</button></div>
 
-    <div class="showroom" data-index="0"><div class="halo"><i></i><i></i><i></i></div><div class="display swipe"><div data-pos="0" aria-hidden="false"><div class="phone"><img draggable="false" alt="다크 모드의 전체 잔액과 사람별 금액" src="/images/home/ko/balance.webp" width="1080" height="2347" fetchpriority="high"></div></div><div data-pos="1" aria-hidden="true"><div class="phone"><img draggable="false" alt="지민의 거래 내역과 다음 상환일" src="/images/home/ko/timeline.webp" fetchpriority="low" width="780" height="1695"></div></div><div data-pos="2" aria-hidden="true"><div class="phone"><img draggable="false" alt="월별로 돌려받은 금액" src="/images/home/ko/repaid.webp" fetchpriority="low" width="780" height="1695"></div></div></div><div class="field"></div></div></div></header>
+    <div class="showroom" data-index="0"><div class="halo"><i></i><i></i><i></i></div><div class="display swipe"><div data-pos="0" aria-hidden="false"><div class="phone"><img draggable="false" alt="다크 모드의 전체 잔액과 사람별 금액" src="/images/home/ko/balance.webp" width="1080" height="2347" fetchpriority="high"></div></div><div data-pos="1" aria-hidden="true"><div class="phone"><img draggable="false" alt="지민과의 거래 내역. 콘서트 표값을 포함해 빌린 돈의 75%를 갚았고 20달러가 남았어요." src="/images/home/ko/timeline-tickets.webp" fetchpriority="low" width="1206" height="2622"></div></div><div data-pos="2" aria-hidden="true"><div class="phone"><img draggable="false" alt="월별로 돌려받은 금액" src="/images/home/ko/repaid.webp" fetchpriority="low" width="780" height="1695"></div></div></div><div class="field"></div></div></div></header>
 
     <main id="main"><section class="chapter wrap story duo" id="money-story" aria-labelledby="homepage-balance-example-title">
     <div><div class="eye">상환 기록해 보기</div><h2 id="homepage-balance-example-title">지출은 두 건,<br>잔액은 하나.</h2>
@@ -254,10 +278,6 @@
 </div><div class="arrows interactive"><button aria-label="이전 · App Store 리뷰"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"></path></svg></button><span>1 / 21</span><button aria-label="다음 · App Store 리뷰"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"></path></svg></button></div></details>
 <details class="anniversary"><summary id="homepage-ten-years-title">2016년에 시작한 You Owe Me</summary>
 
-      <p class="lt-anniversaryInline" data-anniversary-announcement="" data-anniversary-variant="inline" hidden="" aria-hidden="true">
-                <strong data-anniversary-inline-label="">You Owe Me 10주년.</strong>
-                <span data-anniversary-inline-body="">사람 사이에 오가는 돈을 더 쉽게 정리해 온 10년의 이야기를 만나 보세요.</span>
-              </p>
               <p>2016년 8월 26일 출시된 You Owe Me는 사람별 잔액을 기록하는 앱에서 시작해, 대여 기록, 상환 계획, 타임라인, 그룹 정산, 공유, 동기화, 스페이스 기능까지 갖추게 됐습니다. 사람 사이에 오가는 돈을 더 명확하게 정리한다는 목표는 그대로입니다. You Owe Me 10주년. 사람 사이에 오가는 돈을 더 쉽게 정리해 온 10년의 이야기를 만나 보세요.</p>
 
       <a href="/10-years/" data-cta-location="homepage_ten_years">10년의 이야기 읽기 (영어) ↗</a></details>
@@ -271,17 +291,21 @@
 <details class="feat" data-screen="/images/home/ko/plan.webp" data-alt="상환 계획 옵션"><summary>상환 계획</summary>
 <div><h3>갚아 나갈 방법을 정하세요</h3><p>한 번에 갚을 금액, 목표 날짜, 납부 횟수 중에서 기준을 고르세요. 실제로 주고받은 돈을 기록하면 계획이 업데이트됩니다.</p><a href="/features/#repayment-plans"><span class="ko-link-label">상환 계획 <span class="site-locale-fallback">(영어)</span></span></a>
 <a class="full" href="/images/home/ko/plan.webp">크게 보기</a></div></details>
+<details class="feat" id="debt-payoff-planner" data-screen="/images/home/ko/payoff-extra.webp" data-alt="5,000달러를 매달 250달러 대신 300달러씩 갚으면 상환 기간이 4개월 줄고 이자를 82.66달러 아낄 수 있어요."><summary>대출 상환 플래너</summary>
+<div><h3>매달 50달러씩 더 갚으면 어떨까요?</h3>
+<p>여러 대출에 쓸 월 상환 예산을 한 번에 정하세요. 빚을 다 갚는 날이 얼마나 앞당겨지고 이자를 얼마나 아낄 수 있는지 확인해 보세요.</p>
+<a href="/solutions/debt-payoff-planner/" hreflang="en">상환 플래너 보기 (영어) <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"></path></svg></a>
+<a class="full" href="/images/home/ko/payoff-extra.webp">크게 보기</a></div></details>
 <details class="feat" data-screen="/images/home/ko/live-link.webp" data-alt="Live Link 잔액 공유 설정"><summary>Live Link</summary>
 <div><h3>상대방이 입금 내용을 알리면, 내가 확인해요</h3><p>Live Link로 남은 금액을 공유하세요. 입금 알림을 허용하면 상대방은 앱이나 계정 없이도 얼마를 보냈는지 알려 줄 수 있어요. 내용을 확인한 뒤 기록에 반영할지는 내가 결정합니다.</p><a href="/live-link/" class="lt-cardCta"><span class="ko-link-label">Live Link와 입금 알림 알아보기 <span class="site-locale-fallback">(영어)</span></span></a>
 <a class="full" href="/images/home/ko/live-link.webp">크게 보기</a></div></details>
-<details class="feat" id="home-stats-title" data-screen="/images/home/ko/repaid.webp" data-alt="잔액과 상환 내역 요약"><summary>통계</summary>
-<div><h3>남은 금액뿐 아니라, 갚아 온 과정까지.</h3><p>얼마를 돌려받았는지, 얼마가 남았는지, 잔액이 어떻게 바뀌었는지 차트로 살펴보세요. 주별·월별·연도별로 확인하고, 금액을 눌러 자세한 내역을 볼 수 있어요.</p><a href="/features/#stats" class="lt-cardCta"><span class="ko-link-label">통계 기능 알아보기 <span class="site-locale-fallback">(영어)</span></span></a>
-<a class="full" href="/images/home/ko/repaid.webp">크게 보기</a></div></details>
 </div>
     <div class="screenbox swipe"><div class="phone"><img draggable="false" alt="대여 건별 잔액" src="/images/home/ko/loans.webp" width="780" height="1695" loading="lazy"></div><small class="disclaimer" id="home-stats-caption">예시 데이터가 담긴 실제 앱 화면입니다.</small><div class="arrows interactive"><button aria-label="이전 · 앱 화면"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"></path></svg></button><span>1 / 4</span><button aria-label="다음 · 앱 화면"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"></path></svg></button></div></div></div>
     <div class="extra"><p>반복 기록과 여러 통화로 남기는 금전 기록.</p>
 <a href="/features/" data-cta-location="features-link">전체 기능 (영어) <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"></path></svg></a></div><details class="toolbox"><summary id="included-title">필요할 때 꺼내 쓰는 더 많은 기능</summary>
-<ul><li><span>알림과 정산 메시지 작성 도움</span></li><li><span>상황별로 기록을 나누는 <a href="/features/#spaces">스페이스 <span class="site-locale-fallback">(영어)</span></a>, 같은 스페이스 안에서 사람을 묶는 <a href="/features/#groups">그룹 <span class="site-locale-fallback">(영어)</span></a>, 선택적으로 사용하는 기기 간 동기화와 두 앱 사용자의 기록을 연결하는 Balance Sync</span></li><li><span>비율 또는 고정 금액으로 계산하는 이자, CSV 내보내기</span></li></ul></details>
+<ul>
+      <li id="home-stats-title"><a href="/features/#stats" hreflang="en">통계 (영어)</a>에서 돌려받은 금액과 잔액의 변화를 확인하세요.</li>
+<li><span>알림과 정산 메시지 작성 도움</span></li><li><span>상황별로 기록을 나누는 <a href="/features/#spaces">스페이스 <span class="site-locale-fallback">(영어)</span></a>, 같은 스페이스 안에서 사람을 묶는 <a href="/features/#groups">그룹 <span class="site-locale-fallback">(영어)</span></a>, 선택적으로 사용하는 기기 간 동기화와 두 앱 사용자의 기록을 연결하는 Balance Sync</span></li><li><span>비율 또는 고정 금액으로 계산하는 이자, CSV 내보내기</span></li></ul></details>
 
   </div></section>
 <section class="chapter wrap basics" id="how" aria-labelledby="what-is-youoweme">
@@ -301,6 +325,38 @@
 <div class="ctas"><a href="https://apps.apple.com/app/id1147058670?pt=117888502&amp;ct=website_cta&amp;mt=8" target="_blank" rel="noopener" class="badge lt-appStoreBtn" data-cta-location="homepage-definition"><img width="156" height="52" src="/images/ko/app-store/download-on-the-app-store-black.svg" alt="App Store에서 You Owe Me 다운로드" loading="lazy"></a><a href="/quick-start/" data-cta-location="quick-start-link">시작하기 (영어) <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"></path></svg></a></div>
     </div>
   </section>
+<div class="wrap everyday" id="everyday">
+  <section class="chapter occasion outing" id="split-a-ride" aria-labelledby="ride-title">
+    <div class="eye">친구끼리</div>
+    <h2 id="ride-title">택시는 누가 탔나요?</h2>
+    <p>지민, 민수와 셋이서 60,000원어치 피자를 나눠 먹었어요. 피자값과 집에 가는 택시비 30,000원은 내가 냈어요.</p>
+    <div class="choice interactive" role="group" aria-labelledby="ride-title">
+      <button type="button" aria-pressed="true">나와 지민</button>
+      <button type="button" aria-pressed="false">셋 다</button>
+    </div>
+    <noscript><p>택시는 나와 지민만 탔어요.</p></noscript>
+    <div class="breakdown" role="status" aria-atomic="true">
+      <div>지민에게 받을 돈 <b data-alternate="30,000원">35,000원</b></div>
+      <div>민수에게 받을 돈 <b data-alternate="30,000원">20,000원</b></div>
+    </div>
+    <a href="/tools/split-expense-calculator/" hreflang="en">비용 나누기 (영어) <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"></path></svg></a>
+  </section>
+  <section class="chapter occasion couple" id="shared-pet" aria-labelledby="pet-title">
+    <div class="eye">연인과 함께</div>
+    <h2 id="pet-title">동물병원비는 누가 냈나요?</h2>
+    <p>수진과 생활비를 반씩 나눠요. 장을 볼 때 80,000원은 내가 냈고, 강아지 검진비는 50,000원이 나왔어요.</p>
+    <div class="choice interactive" role="group" aria-labelledby="pet-title">
+      <button type="button" aria-pressed="false">나</button>
+      <button type="button" aria-pressed="true">수진</button>
+    </div>
+    <noscript><p>동물병원비는 수진이 냈어요.</p></noscript>
+    <div class="breakdown" role="status" aria-atomic="true">
+      <div>내가 낸 돈 <b data-alternate="130,000원">80,000원</b></div>
+      <div>수진에게 받을 돈 <b data-alternate="65,000원">15,000원</b></div>
+    </div>
+    <a href="/solutions/expense-tracker-for-couples/" hreflang="en">둘이 쓴 비용 관리하기 (영어) <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"></path></svg></a>
+  </section>
+</div>
 <section class="chapter wrap paths" id="more-situations" aria-labelledby="best-next-step-home-title">
     <div id="situations">
 <!-- localized-next-step:start -->
@@ -316,7 +372,7 @@
   </div>
 </section>
 <!-- localized-next-step:end -->
-</div><div class="shortcuts" id="more-situations-title"><a data-cta-location="situation-card" href="/solutions/temporary-financial-support-tracker/">한동안 누군가의 생활비를 도와줘요 (영어)</a>
+</div><div class="shortcuts" id="more-situations-title"><a href="/solutions/debt-payoff-planner/" hreflang="en" data-cta-location="situation-card">내가 갚을 돈 (영어)</a><a data-cta-location="situation-card" href="/solutions/temporary-financial-support-tracker/">한동안 누군가의 생활비를 도와줘요 (영어)</a>
 <a data-cta-location="situation-card" href="/solutions/elderly-parent-expense-tracker/">부모님이나 가족 대신 결제해요 (영어)</a>
 <a data-cta-location="situation-card" href="/solutions/expense-tracker-for-couples/">연인과 생활비를 나눠요 (영어)</a>
 <a data-cta-location="situation-card" href="/solutions/roommate-expense-tracker/">룸메이트와 생활비를 나눠요 (영어)</a>
@@ -387,7 +443,7 @@
 
    <p>무료로 시작하고 필요할 때 업그레이드하세요.</p>
 <div class="ctas"><a href="https://apps.apple.com/app/id1147058670?pt=117888502&amp;ct=website_cta&amp;mt=8" target="_blank" rel="noopener" class="badge lt-appStoreBtn" data-cta-location="final"><img width="156" height="52" src="/images/ko/app-store/download-on-the-app-store-black.svg" alt="App Store에서 You Owe Me 다운로드"></a><button class="qr interactive" aria-label="App Store QR 코드" aria-haspopup="dialog"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14v3h3v4m4 0v-6M13 21h.2M18 14h.2"></path></svg><span>iPhone으로 스캔</span></button></div><div class="endLink"><a href="/solutions/" data-cta-location="final-secondary">활용 사례 보기 (영어) ↗</a></div>
-   <span class="lt-salePill" aria-label="앱 내 할인" hidden=""></span></div>
+   </div>
    <div class="links"><a href="/quick-start/">시작 가이드 (영어)</a>
 <a href="/solutions/">활용 방법 (영어)</a>
 <a href="/features/">기능 (영어)</a>
@@ -407,7 +463,7 @@
         <!-- locale-switch:end -->
       </ul>
    <small>© 2026 Ievgenii Iablonskyi · <a href="https://html5up.net">HTML5 UP</a></small></div></footer></div>
-<dialog id="menu" aria-label="메뉴"><button class="dismiss" aria-label="닫기"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"></path></svg></button><a class="brand" href="/ko/" dir="ltr"><img width="36" height="36" src="/images/shared/brand/icon_3_0.png" alt="">You Owe Me</a><a href="#how">사용 방법</a><a href="/features/" aria-label="기능 (영어)">기능</a><a href="#reviews">리뷰</a><a href="/tools/" aria-label="도구 (영어)">도구</a><a href="/solutions/" aria-label="활용 사례 (영어)">활용 사례</a><a href="/compare/" aria-label="비교 (영어)">비교</a><a href="/blog/" aria-label="블로그 (영어)">블로그</a><a href="https://apps.apple.com/app/id1147058670?pt=117888502&amp;ct=website_cta&amp;mt=8" target="_blank" rel="noopener" class="badge lt-appStoreBtn" data-cta-location="menu"><img width="156" height="52" src="/images/ko/app-store/download-on-the-app-store-black.svg" alt="App Store에서 You Owe Me 다운로드"></a><span class="lt-salePill" aria-label="앱 내 할인" hidden=""></span><a href="#local-guides">한국어 가이드</a></dialog>
+<dialog id="menu" aria-label="메뉴"><button class="dismiss" aria-label="닫기"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"></path></svg></button><a class="brand" href="/ko/" dir="ltr"><img width="36" height="36" src="/images/shared/brand/icon_3_0.png" alt="">You Owe Me</a><a href="#how">사용 방법</a><a href="/features/" aria-label="기능 (영어)">기능</a><a href="#reviews">리뷰</a><a href="/tools/" aria-label="도구 (영어)">도구</a><a href="/solutions/" aria-label="활용 사례 (영어)">활용 사례</a><a href="/compare/" aria-label="비교 (영어)">비교</a><a href="/blog/" aria-label="블로그 (영어)">블로그</a><a href="https://apps.apple.com/app/id1147058670?pt=117888502&amp;ct=website_cta&amp;mt=8" target="_blank" rel="noopener" class="badge lt-appStoreBtn" data-cta-location="menu"><img width="156" height="52" src="/images/ko/app-store/download-on-the-app-store-black.svg" alt="App Store에서 You Owe Me 다운로드"></a><a href="#local-guides">한국어 가이드</a></dialog>
 
     <dialog id="qr" aria-labelledby="enlarge-title"><button class="dismiss" aria-label="닫기"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"></path></svg></button>
     <h2 id="enlarge-title">iPhone에서 시작하세요</h2>
@@ -415,7 +471,7 @@
 
     <img src="/images/ko/iphone-handoff/app-store.png" width="224" height="224" alt="App Store QR 코드" data-qr-large=""><a href="https://apps.apple.com/app/id1147058670?pt=117888502&amp;ct=website_cta&amp;mt=8" target="_blank" rel="noopener" class="badge lt-appStoreBtn iphone-handoff__fallback" data-cta-location="hero_cta"><img width="156" height="52" src="/images/ko/app-store/download-on-the-app-store-black.svg" alt="App Store에서 You Owe Me 다운로드"></a></dialog>
 
-    <div class="dock interactive" hidden=""><div class="stickyName"><a class="brand" href="/ko/" dir="ltr"><img width="36" height="36" src="/images/shared/brand/icon_3_0.png" alt="">You Owe Me</a><span class="lt-salePill" aria-label="앱 내 할인" hidden=""></span></div><a href="https://apps.apple.com/app/id1147058670?pt=117888502&amp;ct=website_cta&amp;mt=8" target="_blank" rel="noopener" class="badge lt-appStoreBtn" data-cta-location="mobile-sticky"><img width="156" height="52" src="/images/ko/app-store/download-on-the-app-store-black.svg" alt="App Store에서 You Owe Me 다운로드"></a></div>
+    <div class="dock interactive" hidden=""><div class="stickyName"><a class="brand" href="/ko/" dir="ltr"><img width="36" height="36" src="/images/shared/brand/icon_3_0.png" alt="">You Owe Me</a></div><a href="https://apps.apple.com/app/id1147058670?pt=117888502&amp;ct=website_cta&amp;mt=8" target="_blank" rel="noopener" class="badge lt-appStoreBtn" data-cta-location="mobile-sticky"><img width="156" height="52" src="/images/ko/app-store/download-on-the-app-store-black.svg" alt="App Store에서 You Owe Me 다운로드"></a></div>
 
 
 <!-- Original, inactive homepage story backup -->

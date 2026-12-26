@@ -1,0 +1,467 @@
+{
+  "index.html": {
+    "current": "7bc76f09138af4be3d97b3f96069e5bbcc6f7c3c60b882f2261e1446afa603b6",
+    "parent": "d83ab5344525256f21d2365f0e78df639c19491f87af15110f6d6d42c7fefc0d",
+    "edits": [
+      [
+        5527,
+        35,
+        ""
+      ],
+      [
+        7307,
+        16,
+        ""
+      ],
+      [
+        7394,
+        0,
+        "    <script src=\"./scripts/sales.js?v=kohome20261106\" defer></script>\n"
+      ],
+      [
+        7470,
+        0,
+        "    <script src=\"/scripts/anniversary-announcement.js?v=kohome20261106\" defer></script>\n"
+      ],
+      [
+        7882,
+        316,
+        "\"></script>\n    <script defer src=\"/scripts/home/models.js\"></script>\n    <script defer src=\"/scripts/home/choreography.js\"></script>\n    <script defer src=\"/scripts/home/motion.js\"></script>\n    <script defer src=\"/scripts/home/page.js"
+      ],
+      [
+        8781,
+        0,
+        "span class=\"lt-salePill\" aria-label=\"Current app sale\" hidden=\"\"></span><"
+      ],
+      [
+        9905,
+        2006,
+        "<button class=\"qrVisible\" aria-haspopup=\"dialog\" data-cta-location=\"homepage_iphone_handoff\" data-iphone-handoff=\"\" data-iphone-handoff-mode=\"visible\" aria-label=\"Enlarge the QR code to get You Owe Me on iPhone\" hidden=\"\"><img src=\"/images/shared/iphone-handoff/home.png\" width=\"76\" height=\"76\" alt=\"\" data-iphone-handoff-qr=\"\"><span id=\"homepage-iphone-handoff-title\" data-iphone-handoff-instruction=\"\">Scan with<br>your iPhone</span></button></div>\n      <div class=\"downloadNote\">\n        <span class=\"lt-salePill\" hidden></span>\n        <span class=\"soloNote\">Only you need the app.</span>\n      "
+      ],
+      [
+        13072,
+        165,
+        "Mia’s loan timeline and next installment\" src=\"/images/shared/screens-734/en/timeline-screen.webp\" fetchpriority=\"low\" width=\"734\" height=\"159"
+      ],
+      [
+        23077,
+        0,
+        "      <p class=\"lt-anniversaryInline\" data-anniversary-announcement data-anniversary-variant=\"inline\" hidden aria-hidden=\"true\">\n                <strong data-anniversary-inline-label>You Owe Me is 10.</strong>\n                <span data-anniversary-inline-body>Explore a decade of clearer money between people.</span>\n              </p>\n"
+      ],
+      [
+        23931,
+        92,
+        "Give each loan its own history. A laptop loan stays separate from dinner"
+      ],
+      [
+        24669,
+        0,
+        " <a href=\"/solutions/debt-payoff-planner/\">Compare loans in Debt Payoff Planner.</a>"
+      ],
+      [
+        24958,
+        698,
+        ""
+      ],
+      [
+        26355,
+        0,
+        "<details class=\"feat\" id=\"home-stats-title\" data-screen=\"/images/shared/screens-734/en/stats.webp\" data-alt=\"Stats with balances and repayments over the year\"><summary>Stats</summary>\n<div><h3>See your progress.</h3>\n<p>Check the charts for a week, month or year. See what came back, what’s still owed and how the balance changed.</p>\n<a href=\"/features/#stats\">Explore Stats <svg class=\"ico\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M4 12h16m-6-6 6 6-6 6\"></path></svg></a>\n      </div></details>\n"
+      ],
+      [
+        27462,
+        147,
+        ""
+      ],
+      [
+        30412,
+        1935,
+        ""
+      ],
+      [
+        35449,
+        92,
+        ""
+      ],
+      [
+        43296,
+        0,
+        "span class=\"lt-salePill\" aria-label=\"Current app sale\" hidden=\"\"></span><"
+      ],
+      [
+        46064,
+        0,
+        "span class=\"lt-salePill\" aria-label=\"Current app sale\" hidden=\"\"></span><"
+      ],
+      [
+        47131,
+        0,
+        "span class=\"lt-salePill\" aria-label=\"Current app sale\" hidden=\"\"></span><"
+      ]
+    ]
+  },
+  "ja/index.html": {
+    "current": "48d01b7aa9d6b5c616e775ef1fdd2a66f7e2d2ab796271385f84eb77e461e939",
+    "parent": "6c08d0d8f9a210ba8c5c04414881c165c6529bb05b7b6d674ec6c0555980f834",
+    "edits": [
+      [
+        5526,
+        33,
+        ""
+      ],
+      [
+        7487,
+        89,
+        "\">\n    <link rel=\"stylesheet\" href=\"/styles/home-i18n.css"
+      ],
+      [
+        7647,
+        0,
+        "    <script src=\"/scripts/sales.js?v=kohome20261106\" defer></script>\n"
+      ],
+      [
+        7722,
+        0,
+        "    <script src=\"/scripts/anniversary-announcement.js?v=kohome20261106\" defer></script>\n"
+      ],
+      [
+        8040,
+        316,
+        "\"></script>\n    <script defer src=\"/scripts/home/models.js\"></script>\n    <script defer src=\"/scripts/home/choreography.js\"></script>\n    <script defer src=\"/scripts/home/motion.js\"></script>\n    <script defer src=\"/scripts/home/page.js"
+      ],
+      [
+        9130,
+        0,
+        "span class=\"lt-salePill\" aria-label=\"アプリのキャンペーン\" hidden=\"\"></span><"
+      ],
+      [
+        10260,
+        1984,
+        "<button class=\"qrVisible\" aria-haspopup=\"dialog\" data-cta-location=\"homepage_iphone_handoff\" data-iphone-handoff=\"\" data-iphone-handoff-mode=\"visible\" aria-label=\"App StoreのQRコード\" hidden=\"\"><img src=\"/images/ja/iphone-handoff/app-store.png\" width=\"76\" height=\"76\" alt=\"\" data-iphone-handoff-qr=\"\"><span id=\"homepage-iphone-handoff-title\" data-iphone-handoff-instruction=\"\">iPhoneでスキャン</span></button></div>\n      <div class=\"downloadNote\">\n        <span class=\"lt-salePill\" hidden></span>\n        <span class=\"soloNote\">相手にアプリは不要です。</span>\n      "
+      ],
+      [
+        13401,
+        210,
+        "さんの取引履歴と次の返済予定\" src=\"/images/home/ja/timeline.webp\" fetchpriority=\"low\" width=\"780\" height=\"1695"
+      ],
+      [
+        26369,
+        0,
+        "      <p class=\"lt-anniversaryInline\" data-anniversary-announcement=\"\" data-anniversary-variant=\"inline\" hidden=\"\" aria-hidden=\"true\">\n                <strong data-anniversary-inline-label=\"\">You Owe Meは10周年。</strong>\n                <span data-anniversary-inline-body=\"\">人とのお金のやり取りをわかりやすくしてきた、10年の歩みをご覧ください。</span>\n              </p>\n"
+      ],
+      [
+        28304,
+        809,
+        ""
+      ],
+      [
+        29832,
+        0,
+        "<details class=\"feat\" id=\"home-stats-title\" data-screen=\"/images/home/ja/repaid.webp\" data-alt=\"残高と返済の推移\"><summary>統計</summary>\n<div><h3>残額だけでなく、返済の進み具合も。</h3><p>返済された金額、まだ残っている金額、残高の変化をグラフで確認できます。週・月・年ごとに振り返り、気になる数字をタップして詳細を見られます。</p><a href=\"/ja/features/#stats\" class=\"lt-cardCta\">統計機能を見る</a>\n<a class=\"full\" href=\"/images/home/ja/repaid.webp\">画面を拡大</a></div></details>\n"
+      ],
+      [
+        30917,
+        154,
+        ""
+      ],
+      [
+        34496,
+        2299,
+        ""
+      ],
+      [
+        40168,
+        122,
+        ""
+      ],
+      [
+        58138,
+        0,
+        "span class=\"lt-salePill\" aria-label=\"アプリのキャンペーン\" hidden=\"\"></span><"
+      ],
+      [
+        61623,
+        0,
+        "span class=\"lt-salePill\" aria-label=\"アプリのキャンペーン\" hidden=\"\"></span><"
+      ],
+      [
+        62728,
+        0,
+        "span class=\"lt-salePill\" aria-label=\"アプリのキャンペーン\" hidden=\"\"></span><"
+      ]
+    ]
+  },
+  "es/index.html": {
+    "current": "ca599628b85eefc1cd7bfae817cda3b2b8421a16b7562f012dcfcfa292b126c8",
+    "parent": "f5a72f6eacb48cb72cbd823f4fcaf7579feb5d35f102add222d5e79a4039a2da",
+    "edits": [
+      [
+        5403,
+        35,
+        ""
+      ],
+      [
+        7323,
+        89,
+        "\">\n    <link rel=\"stylesheet\" href=\"/styles/home-i18n.css"
+      ],
+      [
+        7483,
+        0,
+        "    <script src=\"/scripts/sales.js?v=kohome20261106\" defer></script>\n"
+      ],
+      [
+        7558,
+        0,
+        "    <script src=\"/scripts/anniversary-announcement.js?v=kohome20261106\" defer></script>\n"
+      ],
+      [
+        7876,
+        316,
+        "\"></script>\n    <script defer src=\"/scripts/home/models.js\"></script>\n    <script defer src=\"/scripts/home/choreography.js\"></script>\n    <script defer src=\"/scripts/home/motion.js\"></script>\n    <script defer src=\"/scripts/home/page.js"
+      ],
+      [
+        8980,
+        0,
+        "span class=\"lt-salePill\" aria-label=\"Oferta actual de la app\" hidden=\"\"></span><"
+      ],
+      [
+        10056,
+        1980,
+        "<button class=\"qrVisible\" aria-haspopup=\"dialog\" data-cta-location=\"homepage_iphone_handoff\" data-iphone-handoff=\"\" data-iphone-handoff-mode=\"visible\" aria-label=\"Código QR del App Store\" hidden=\"\"><img src=\"/images/es/iphone-handoff/app-store.png\" width=\"76\" height=\"76\" alt=\"\" data-iphone-handoff-qr=\"\"><span id=\"homepage-iphone-handoff-title\" data-iphone-handoff-instruction=\"\">Escanea con tu iPhone</span></button></div>\n      <div class=\"downloadNote\">\n        <span class=\"lt-salePill\" hidden></span>\n        <span class=\"soloNote\">Solo tú necesitas la app.</span>\n      "
+      ],
+      [
+        13190,
+        204,
+        "Pagos y próximos vencimientos de Lucía\" src=\"/images/home/es/timeline.webp\" fetchpriority=\"low\" width=\"780\" height=\"1695"
+      ],
+      [
+        25434,
+        0,
+        "      <p class=\"lt-anniversaryInline\" data-anniversary-announcement data-anniversary-variant=\"inline\" hidden aria-hidden=\"true\">\n                <strong data-anniversary-inline-label>You Owe Me cumple 10 años.</strong>\n                <span data-anniversary-inline-body>Descubre una década de cuentas más claras entre personas.</span>\n              </p>\n"
+      ],
+      [
+        27172,
+        754,
+        ""
+      ],
+      [
+        28560,
+        0,
+        "<details class=\"feat\" id=\"home-stats-title\" data-screen=\"/images/shared/screens-734/es/stats.webp\" data-alt=\"Resumen de saldos y pagos\"><summary>Estadísticas</summary>\n<div><h3>Mira tu progreso, no solo tu saldo.</h3><p>Consulta cuánto te han devuelto, cuánto queda pendiente y cómo ha cambiado el saldo. Los gráficos claros te ayudan a revisar la semana, el mes o el año, con los detalles a un toque.</p><a href=\"/es/funciones/#stats\" class=\"lt-cardCta\" hreflang=\"en\">Explora las estadísticas</a>\n<a class=\"full\" href=\"/images/shared/screens-734/es/stats.webp\">Ampliar pantalla</a></div></details>\n"
+      ],
+      [
+        29622,
+        155,
+        ""
+      ],
+      [
+        33438,
+        2071,
+        ""
+      ],
+      [
+        38861,
+        118,
+        ""
+      ],
+      [
+        57947,
+        0,
+        "span class=\"lt-salePill\" aria-label=\"Oferta actual de la app\" hidden=\"\"></span><"
+      ],
+      [
+        61033,
+        0,
+        "span class=\"lt-salePill\" aria-label=\"Oferta actual de la app\" hidden=\"\"></span><"
+      ],
+      [
+        62113,
+        0,
+        "span class=\"lt-salePill\" aria-label=\"Oferta actual de la app\" hidden=\"\"></span><"
+      ]
+    ]
+  },
+  "de/index.html": {
+    "current": "78906d0048e7384066d079219ba6ade6eca4f5043ed201295cce9abb214845b6",
+    "parent": "ed7f6add99815d8a8f8917f646fb899e29062de1625f1a9f5b27dcd462005382",
+    "edits": [
+      [
+        5306,
+        26,
+        ""
+      ],
+      [
+        7335,
+        89,
+        "\">\n    <link rel=\"stylesheet\" href=\"/styles/home-i18n.css"
+      ],
+      [
+        7495,
+        0,
+        "    <script src=\"/scripts/sales.js?v=kohome20261106\" defer></script>\n"
+      ],
+      [
+        7570,
+        0,
+        "    <script src=\"/scripts/anniversary-announcement.js?v=kohome20261106\" defer></script>\n"
+      ],
+      [
+        7888,
+        316,
+        "\"></script>\n    <script defer src=\"/scripts/home/models.js\"></script>\n    <script defer src=\"/scripts/home/choreography.js\"></script>\n    <script defer src=\"/scripts/home/motion.js\"></script>\n    <script defer src=\"/scripts/home/page.js"
+      ],
+      [
+        8999,
+        0,
+        "span class=\"lt-salePill\" aria-label=\"Aktuelles Angebot für die App\" hidden=\"\"></span><"
+      ],
+      [
+        10069,
+        1980,
+        "<button class=\"qrVisible\" aria-haspopup=\"dialog\" data-cta-location=\"homepage_iphone_handoff\" data-iphone-handoff=\"\" data-iphone-handoff-mode=\"visible\" aria-label=\"QR-Code für den App Store\" hidden=\"\"><img src=\"/images/de/iphone-handoff/app-store.png\" width=\"76\" height=\"76\" alt=\"\" data-iphone-handoff-qr=\"\"><span id=\"homepage-iphone-handoff-title\" data-iphone-handoff-instruction=\"\">Mit dem iPhone scannen</span></button></div>\n      <div class=\"downloadNote\">\n        <span class=\"lt-salePill\" hidden></span>\n        <span class=\"soloNote\">Nur du brauchst die App.</span>\n      "
+      ],
+      [
+        13186,
+        175,
+        "Zahlungsverlauf und nächste Rate von Lena\" src=\"/images/home/de/timeline.webp\" fetchpriority=\"low\" width=\"780\" height=\"1695"
+      ],
+      [
+        26096,
+        0,
+        "      <p class=\"lt-anniversaryInline\" data-anniversary-announcement data-anniversary-variant=\"inline\" hidden aria-hidden=\"true\">\n                <strong data-anniversary-inline-label>You Owe Me wird 10.</strong>\n                <span data-anniversary-inline-body>Entdecke zehn Jahre mit mehr Überblick über Geld zwischen Menschen.</span>\n              </p>\n"
+      ],
+      [
+        28017,
+        737,
+        ""
+      ],
+      [
+        29419,
+        0,
+        "<details class=\"feat\" id=\"home-stats-title\" data-screen=\"/images/shared/screens-734/de/stats.webp\" data-alt=\"Übersicht über Salden und Rückzahlungen\"><summary>Statistik</summary>\n<div><h3>Sieh deinen Fortschritt, nicht nur deinen Saldo.</h3><p>Sieh, was zurückgezahlt wurde, was noch offen ist und wie sich der Saldo verändert hat. Übersichtliche Diagramme zeigen dir die Woche, den Monat oder das Jahr. Die Details sind nur einen Fingertipp entfernt.</p><a href=\"/features/#stats\" class=\"lt-cardCta\" hreflang=\"en\">Statistik entdecken (auf Englisch)</a>\n<a class=\"full\" href=\"/images/shared/screens-734/de/stats.webp\">Ansicht vergrößern</a></div></details>\n"
+      ],
+      [
+        30479,
+        198,
+        ""
+      ],
+      [
+        34313,
+        2124,
+        ""
+      ],
+      [
+        39734,
+        124,
+        ""
+      ],
+      [
+        59330,
+        0,
+        "span class=\"lt-salePill\" aria-label=\"Aktuelles Angebot für die App\" hidden=\"\"></span><"
+      ],
+      [
+        62452,
+        0,
+        "span class=\"lt-salePill\" aria-label=\"Aktuelles Angebot für die App\" hidden=\"\"></span><"
+      ],
+      [
+        63536,
+        0,
+        "span class=\"lt-salePill\" aria-label=\"Aktuelles Angebot für die App\" hidden=\"\"></span><"
+      ]
+    ]
+  },
+  "pl/index.html": {
+    "current": "89c46eef0c6b8232fe27e44c2018b73b35c3197cbe88ca51f1070fade84cfcec",
+    "parent": "da8f865c1e327bcf97dc7e54d818262b04a98196c0ccabda27e2a5ca6a5662e3",
+    "edits": [
+      [
+        5201,
+        35,
+        ""
+      ],
+      [
+        7040,
+        89,
+        "\">\n    <link rel=\"stylesheet\" href=\"/styles/home-i18n.css"
+      ],
+      [
+        7200,
+        0,
+        "    <script src=\"/scripts/sales.js?v=kohome20261106\" defer></script>\n"
+      ],
+      [
+        7275,
+        0,
+        "    <script src=\"/scripts/anniversary-announcement.js?v=kohome20261106\" defer></script>\n"
+      ],
+      [
+        7593,
+        316,
+        "\"></script>\n    <script defer src=\"/scripts/home/models.js\"></script>\n    <script defer src=\"/scripts/home/choreography.js\"></script>\n    <script defer src=\"/scripts/home/motion.js\"></script>\n    <script defer src=\"/scripts/home/page.js"
+      ],
+      [
+        8716,
+        0,
+        "span class=\"lt-salePill\" aria-label=\"Promocja w aplikacji\" hidden=\"\"></span><"
+      ],
+      [
+        9804,
+        1964,
+        "<button class=\"qrVisible\" aria-haspopup=\"dialog\" data-cta-location=\"homepage_iphone_handoff\" data-iphone-handoff=\"\" data-iphone-handoff-mode=\"visible\" aria-label=\"Kod QR do App Store\" hidden=\"\"><img src=\"/images/pl/iphone-handoff/app-store.png\" width=\"76\" height=\"76\" alt=\"\" data-iphone-handoff-qr=\"\"><span id=\"homepage-iphone-handoff-title\" data-iphone-handoff-instruction=\"\">Zeskanuj iPhonem</span></button></div>\n      <div class=\"downloadNote\">\n        <span class=\"lt-salePill\" hidden></span>\n        <span class=\"soloNote\">Wystarczy, że Ty masz aplikację.</span>\n      "
+      ],
+      [
+        12909,
+        189,
+        "i kolejna spłata Oli\" src=\"/images/home/pl/timeline.webp\" fetchpriority=\"low\" width=\"780\" height=\"1695"
+      ],
+      [
+        25072,
+        0,
+        "      <p class=\"lt-anniversaryInline\" data-anniversary-announcement=\"\" data-anniversary-variant=\"inline\" hidden=\"\" aria-hidden=\"true\">\n                <strong data-anniversary-inline-label=\"\">You Owe Me ma 10 lat.</strong>\n                <span data-anniversary-inline-body=\"\">Poznaj dekadę pracy nad prostszymi rozliczeniami między ludźmi.</span>\n              </p>\n"
+      ],
+      [
+        26902,
+        787,
+        ""
+      ],
+      [
+        28402,
+        0,
+        "<details class=\"feat\" id=\"home-stats-title\" data-screen=\"/images/home/pl/repaid.webp\" data-alt=\"Podsumowanie sald i spłat\"><summary>Statystyki</summary>\n<div><h3>Zobacz, jak idą spłaty — nie tylko dzisiejsze saldo.</h3><p>Wykresy pokazują, ile pieniędzy już wróciło, ile jeszcze zostało do oddania i jak zmieniało się saldo. Przeglądaj tydzień, miesiąc lub rok, a szczegóły otwieraj dotknięciem kwoty.</p><a href=\"/features/#stats\" class=\"lt-cardCta\"><span class=\"pl-link-label\">Poznaj statystyki <span class=\"site-locale-fallback\">(po angielsku)</span></span></a>\n<a class=\"full\" href=\"/images/home/pl/repaid.webp\">Powiększ ekran</a></div></details>\n"
+      ],
+      [
+        29442,
+        199,
+        ""
+      ],
+      [
+        32935,
+        2094,
+        ""
+      ],
+      [
+        38557,
+        121,
+        ""
+      ],
+      [
+        55673,
+        0,
+        "span class=\"lt-salePill\" aria-label=\"Promocja w aplikacji\" hidden=\"\"></span><"
+      ],
+      [
+        58763,
+        0,
+        "span class=\"lt-salePill\" aria-label=\"Promocja w aplikacji\" hidden=\"\"></span><"
+      ],
+      [
+        59833,
+        0,
+        "span class=\"lt-salePill\" aria-label=\"Promocja w aplikacji\" hidden=\"\"></span><"
+      ]
+    ]
+  }
+}

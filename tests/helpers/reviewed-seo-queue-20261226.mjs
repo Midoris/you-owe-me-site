@@ -1,3 +1,4 @@
+import {beforeHomeRefresh} from './home-locales-history.mjs';
 import {restoreReviewedContinuationDateSource} from './reviewed-seo-continuation-dates-20261226.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -34,6 +35,7 @@ const dateFixture=new URL('../fixtures/seo-queue-batch2-date-infrastructure-revi
 export const seoQueueDateInfrastructureReview=fs.existsSync(dateFixture)?JSON.parse(fs.readFileSync(dateFixture,'utf8')):{};
 const datePaths=['content/content-registry.mjs','content/site-locales.mjs'];
 export function restoreReviewedSeoQueueSource(source,file){
+ if(file==='index.html')source=beforeHomeRefresh(source,file);
  source=restoreReviewedContinuationDateSource(source,file);
  const review=file==='sitemap.xml'?seoQueueSitemapReview?.states.find(r=>r.after===hash(source)):datePaths.includes(file)?seoQueueDateInfrastructureReview[file]?.states.find(r=>r.after===hash(source)):seoQueueReviews[file];
  if(!review||hash(source)!==review.after)return source;

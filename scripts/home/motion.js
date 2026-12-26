@@ -8,11 +8,13 @@ function mountMotion(field, reduce, labels) {
   const wakeModels=detailMotion(groups,reduce,()=>paused)
   const chapterArt=[
     ['.story',Array.from(document.querySelectorAll('.ledger img'),img=>img.dataset.mark).concat('coin').join(' ')],
-    ['.theatre','bell receipt money_with_wings'],
-    ['.basics','hot_beverage coin'],
-    ['.paths','house pizza shopping_bags'],
+    ['.theatre','calendar car money_with_wings'],
+    ['.basics','hot_beverage bell'],
+    ['.outing','taxi pizza'],
+    ['.couple','puppy shopping_bags'],
+    ['.paths','keys house'],
     ['.proof','speech_balloon red_heart'],
-    ['.bring','receipt laptop'],
+    ['.bring','folder receipt'],
     ['.faq','speech_balloon coin'],
     ['.foot','airplane ticket dollar_banknote pizza']
   ]
@@ -20,6 +22,7 @@ function mountMotion(field, reduce, labels) {
   groups.push(hero)
   for(const [s,icons] of chapterArt) {
     const el=$(s)
+    if(!el)continue // A cached document may predate the two examples.
     const box=document.createElement('div')
     box.className='field confetti'
     el.append(box)
@@ -115,6 +118,7 @@ function mountMotion(field, reduce, labels) {
   }
   function draw(g){
     const {p,h,w,objects}=g
+    if(g.visible)wakeModels()
     g.box.classList.toggle('landed',p>.01)
     if(paired(g)&&!reduce.matches){sequence.draw(g);return}
     if(!g.main){
@@ -202,17 +206,11 @@ function mountMotion(field, reduce, labels) {
     visible.observe(g.box)
     sizes.observe(g.box)
     g.box.addEventListener('toss',e=>{
+      if(reduce.matches||paused)return
       const i=e.detail%g.objects.length||0
-      g.objects[i].toss()
+      if(g.el?.matches('.occasion'))g.objects[i].nudge(4,0)
+      else g.objects[i].toss()
       ripple(g,i)
-    })
-    if(g.el?.matches('.theatre'))g.el.addEventListener('click',e=>{
-      if(e.target.closest('summary,.arrows button')){
-        const active=[...g.el.querySelectorAll('.feat')].findIndex(f=>f.open)
-        const i=[1,0,2,1][active]??1
-        g.objects[i].toss()
-        ripple(g,i)
-      }
     })
   }
   $('.samplecard').addEventListener('toss',e=>{

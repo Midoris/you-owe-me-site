@@ -96,3 +96,48 @@ for (const { code, route } of pages) {
     assert.ok(doc.querySelector('.faq').querySelectorAll('details').length >= 10)
   })
 }
+
+for (const { code, route } of pages) {
+  test(route + ' has a localized trust badge, loan planner and two working example states', () => {
+    const html = readFileSync(file(route + 'index.html'), 'utf8')
+    const doc = parseStaticPage(html)
+    const hero = doc.querySelector('.hero')
+    const age = hero.querySelector('.storeAge')
+    assert.ok(age.querySelector('b').textContent.match(/10|١٠/))
+    assert.match(age.querySelector('small').textContent, /App Store/)
+    assert.equal(hero.querySelector('.trust').getAttribute('href'), '#reviews')
+    assert.doesNotMatch(html, /lt-salePill|downloadNote|soloNote|sales\.js|anniversary-announcement/)
+    const images = hero.querySelector('.display').querySelectorAll('img')
+    const folder = '/images/home/' + code + '/'
+    assert.equal(images[1].getAttribute('src'), folder + 'timeline-tickets.webp')
+    assert.equal(images[1].getAttribute('width'), '1206')
+    assert.equal(images[1].getAttribute('height'), '2622')
+    const planner = doc.querySelectorAll('.feat')[2]
+    assert.equal(planner.getAttribute('id'), 'debt-payoff-planner')
+    assert.equal(planner.getAttribute('data-screen'), folder + 'payoff-extra.webp')
+    assert.equal(planner.querySelector('.full').getAttribute('href'), planner.getAttribute('data-screen'))
+    assert.ok(planner.getAttribute('data-alt').length)
+    const solution = '/solutions/debt-payoff-planner/'
+    assert.equal(planner.querySelector('a').getAttribute('href'), solution)
+    assert.equal(doc.querySelector('.shortcuts').querySelector('a').getAttribute('href'), solution)
+    assert.equal(doc.querySelectorAll('a[href="' + solution + '"]').length, 2)
+    const features = completedCounterparts('/features/').find(l => l.code === code)?.route || '/features/'
+    assert.equal(doc.querySelector('#home-stats-title').querySelector('a').getAttribute('href'), features + '#stats')
+    const units = code === 'ja' ? 100 : code === 'ko' ? 1000 : 1
+    const amount = text => Number(text.replace(/[٠-٩]/g, n => '٠١٢٣٤٥٦٧٨٩'.indexOf(n)).replace(/\D/g, '')) / units
+    for (const [id, selected, initial, alternate, path] of [
+      ['split-a-ride', 0, [35, 20], [30, 30], '/tools/split-expense-calculator/'],
+      ['shared-pet', 1, [80, 15], [130, 65], '/solutions/expense-tracker-for-couples/']
+    ]) {
+      const example = doc.querySelector('#' + id)
+      const choices = example.querySelector('.choice').querySelectorAll('button')
+      assert.deepEqual(choices.map(b => b.getAttribute('aria-pressed')), [0, 1].map(i => String(i === selected)))
+      const totals = example.querySelector('.breakdown').querySelectorAll('b')
+      assert.deepEqual(totals.map(el => amount(el.textContent)), initial)
+      assert.deepEqual(totals.map(el => amount(el.getAttribute('data-alternate'))), alternate)
+      const target = completedCounterparts(path).find(l => l.code === code)?.route || path
+      assert.equal(example.querySelector('a').getAttribute('href'), target)
+      assert.ok(existsSync(file(target + 'index.html')))
+    }
+  })
+}

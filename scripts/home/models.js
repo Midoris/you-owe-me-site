@@ -9,7 +9,7 @@ function detailMotion(groups,reduce,isPaused) {
   // connection the same WebP poses still participate in the scroll physics.
   const network=navigator.connection
   const save=network?.saveData||['slow-2g','2g'].includes(network?.effectiveType)
-  let ready=false
+  let ready=!document.body.classList.contains('release')
   function schedule(){
     const start=()=>{ready=true;wake()}
     if(window.requestIdleCallback)window.requestIdleCallback(start,{timeout:600})
@@ -74,8 +74,32 @@ function detailMotion(groups,reduce,isPaused) {
     // vertical pans remain available for ordinary scrolling.
     y+=(o.roll??0)+(o.cruise?9:dir*28)*lift+spin*jump*58+o.dragYaw
     x+=lift*13*Math.sin(i+1)+jump*12+o.dragPitch
-    let pulse=1,rise=0
+    let pulse=1,rise=0,run=0
+    const reaction=Math.sin(Math.PI*(o.flick?.progress||0))
     switch(o.key){
+      case 'puppy':
+        o.tilt=high*8+reaction*11
+        o.wag=Math.sin(cycle*rad*8)*high*15+Math.sin(rad*2.25*(o.flick?.progress||0))*reaction*21
+        pulse-=Math.abs(o.tilt)*.003
+        y+=turn*9
+        break
+      case 'taxi':case 'car':{
+        const facing=o.key==='car'?1:-1
+        run=facing*(turn*5+reaction*7)
+        y-=facing*high*12
+        z+=facing*turn*3
+        rise=(high+reaction)*Math.abs(Math.sin(t*7))*3
+        break
+      }
+      case 'keys':
+        z+=Math.sin(cycle*rad*6)*high*16
+        y+=turn*16
+        break
+      case 'calendar':case 'folder':
+        x-=high*12
+        y+=turn*18
+        rise=high*5
+        break
       case 'coin':
         y+=360*(ease((cycle-.025)/.18)+spin*ease(toss))
         rise=high*9
@@ -110,11 +134,11 @@ function detailMotion(groups,reduce,isPaused) {
       default:
         x+=7*high;y+=25*turn;z-=6*turn;rise=high*6
     }
-    // Only the
+    // The page uses the same camera framing as the gallery. Only the
     // wrapper rises so that a jump doesn't clip the model at the canvas edge.
-    const offset=rise.toFixed(1)
+    const offset=run.toFixed(3)+'px,'+(-rise).toFixed(3)+'px'
     if(offset!==o.offset){
-      o.canvas.style.transform='translateY(-'+offset+'px)'
+      o.canvas.style.transform='translate('+offset+')'
       o.offset=offset
     }
     if(quiet&&!held&&!special)return [pitch,yaw,0,scale]
@@ -139,7 +163,7 @@ function detailMotion(groups,reduce,isPaused) {
   }
   function paint(now){
     frame=0
-    if(!active())return
+    if(!active()){last=0;return}
     const visible=groups.filter(g=>g.visible&&g.objects?.length)
     const paying=wake.entries?.some(o=>o.start&&now<=o.start+o.duration)
     if(!visible.length&&!paying){last=0;return}
@@ -147,25 +171,24 @@ function detailMotion(groups,reduce,isPaused) {
       try{engine=solidIcons.renderer(stop,'/assets/home/objects/')}catch{return stop()}
       if(!engine)return stop()
     }
-    const moving=paying||visible.some(g=>g.objects.some(o=>o.flick||o.dragYaw||o.dragPitch)||g.lastPose!==g.p)
-    if(last&&now-last<(moving?16:39)){wake();return}
+    // Paint every refresh. A millisecond threshold can skip a full frame
+    // even on a 60 Hz screen. Keep motion speed independent of refresh rate.
     time+=last?Math.min(now-last,65)/1000:0
     last=now
     const items=[]
     ledger(now,items)
     let largest=0
     for(const group of visible){
-      group.lastPose=group.p
       const index=groups.indexOf(group)
       for(const [i,o] of group.objects.entries()){
-        if(o.el.style.opacity==='0.000'&&group.p===0)continue
         if(!o.model){if(!o.unavailable)prepare(o);continue}
+        if(o.el.style.opacity==='0')continue
         if(o.flick){
           o.flick.progress=Math.min(1,Math.max(0,(now-o.flick.start)/o.flick.duration))
           if(o.flick.progress===1)o.flick=null
         }
         largest=Math.max(largest,o.s)
-        items.push({canvas:o.canvas,model:o.model,angles:angles(o,group,i,index),el:o.el})
+        items.push({canvas:o.canvas,model:o.model,angles:angles(o,group,i,index),el:o.el,tilt:o.tilt,wag:o.wag})
       }
     }
     if(!items.length){if(paying)wake();return} // the mesh promises schedule another frame
