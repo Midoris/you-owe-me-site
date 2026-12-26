@@ -1,10 +1,11 @@
+import {inverse as top10Inverse} from '../tests/helpers/reviewed-family-top10.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {execFileSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
 import {normalizeReviewedHomeLedgerSource,normalizeReviewedFamilyHelpAcquisitionSource,normalizeReviewedRoommateCalcEditorialSource,normalizeReviewedFamilyHelpEditorialSource,normalizeReviewedSeoSource,normalizeReviewedKoreanMoneyOwedIntegration,normalizeReviewedAssetHash} from '../tests/helpers/reviewed-language-copy.mjs';
-const read=file=>readFileSync(new URL('../'+file,import.meta.url),'utf8');
+const read=file=>top10Inverse(readFileSync(new URL('../'+file,import.meta.url),'utf8'),file);
 const base='a8f7f138b10a4b23307bf4d785ecb4c8f79dc0af';
 const old=file=>execFileSync('git',['show',base+':'+file],{encoding:'utf8'});
 const admissions=JSON.parse(read('tests/fixtures/family-help-editorial-reviewed-admissions.json'));

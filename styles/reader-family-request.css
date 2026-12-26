@@ -110,3 +110,25 @@
 @media(prefers-reduced-motion:reduce){.family-ask-page .family-request-amount:before{animation:none}.family-ask-page *{scroll-behavior:auto!important}}
 @media(scripting:none){.family-ask-page .family-ask-example-actions,.family-ask-page .family-help-copy-feedback{display:none!important}.family-ask-page .family-request-amount:before{animation:none}}
 @media print{@page{margin:15mm}.family-ask-page .family-request-banner{background:none}.family-ask-page .family-request-scene:before,.family-ask-page .copy-button,.family-ask-page .family-help-copy-feedback,.family-ask-page .family-ask-quick-links,.family-ask-page .lt-ctaRow,.family-ask-page .iphone-handoff,.family-ask-page .lt-appStoreBtn,.family-ask-page .reading>aside{display:none!important}.family-ask-page .temporary-help-hero,.family-ask-page .reading{display:block}.family-ask-page .template-card,.family-ask-page .temporary-help-card{break-inside:avoid}.family-ask-page .family-request-scene{padding:20px 0}.family-ask-page .family-ask-hero-example{box-shadow:none}}
+
+/* Round 1: the existing example and copier remain available without a prompt. */
+.family-ask-page .temporary-help-hero header{grid-row:1}
+.family-ask-page .temporary-help-hero .lt-heroBody{grid-row:2}
+.family-ask-page .temporary-help-hero .lt-ctaRow{grid-row:3}
+.family-ask-page .temporary-help-note{grid-row:4}
+.family-ask-page .family-ask-friend-link{grid-row:5}
+.family-ask-page .family-request-scene{grid-row:1/6}
+.family-ask-page .family-help-copy-feedback:empty{min-height:0;margin:0!important}
+body.family-ask-page.article .is-copy-success [data-copy-feedback]{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0);white-space:nowrap!important;border:0!important;min-height:0!important}
+.family-ask-page .copy .family-top10-repayment{margin-top:23px}
+.family-ask-page .family-help-continuation .lt-ctaRow{display:flex;flex-direction:column;align-items:flex-start;gap:12px}
+.family-ask-page .family-help-continuation .lt-appStoreBtn{margin:0}
+.family-ask-page .family-top10-tracking-link{display:inline-flex;align-items:center;min-height:44px;font-size:15px;line-height:1.6;background:none;border:0;padding:0;color:var(--green);text-decoration:underline;text-underline-offset:.18em}
+.family-ask-page .family-top10-tracking-link:hover{background:none;color:var(--hot)}
+.family-ask-page .family-help-iphone-handoff .iphone-handoff__visible-layout{grid-template-columns:minmax(0,1fr) 177px;gap:20px}
+.family-ask-page .family-help-iphone-handoff .iphone-handoff__qr{width:177px;height:177px;max-width:none;border-radius:0;background:#fff}
+@media(max-width:760px){
+ .family-ask-page .temporary-help-hero header,.family-ask-page .temporary-help-hero .lt-heroBody,.family-ask-page .temporary-help-hero .lt-ctaRow,.family-ask-page .temporary-help-note,.family-ask-page .family-ask-friend-link,.family-ask-page .family-request-scene{grid-row:auto}
+ .family-ask-page .family-help-iphone-handoff .iphone-handoff__visible-layout{grid-template-columns:minmax(0,1fr);gap:15px}
+ .family-ask-page .family-help-iphone-handoff .iphone-handoff__qr{justify-self:start}
+}

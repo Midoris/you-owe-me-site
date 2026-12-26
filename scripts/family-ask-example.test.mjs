@@ -1,3 +1,4 @@
+import {inverse as top10Inverse} from '../tests/helpers/reviewed-family-top10.mjs';
 import {normalizeReviewedOfferingHelpReaderSource,assertOfferingHelpReaderActive,offeringHelpReaderReview,offeringHelpReaderFragments} from '../tests/helpers/reviewed-offering-help-reader.mjs';
 import {normalizeReviewedFamilyRequestReaderSource,assertFamilyRequestReaderActive,assertFamilyRequestRecordFeedbackSource,familyRequestReaderReview,familyRequestReaderFragments} from '../tests/helpers/reviewed-family-request-reader.mjs';
 import test from 'node:test';
@@ -10,7 +11,7 @@ import {pageRuntime} from '../tests/helpers/additional-page-runtime.mjs';
 import {normalizeReviewedFamilyAskExampleSource,normalizeReviewedSeoSource,normalizeReviewedJapaneseHomeAcquisitionSource} from '../tests/helpers/reviewed-language-copy.mjs';
 import {contentRegistry} from '../content/content-registry.mjs';
 const base='a1fc73b37e03edf97549159d1b6b344c824cd510',file='blog/how-to-ask-family-for-temporary-financial-help/index.html',sibling='blog/how-to-support-someone-financially-without-confusion/index.html',js='scripts/temporary-financial-help-answer.js',cssFile='styles/temporary-financial-help-answer.css';
-const read=f=>readFileSync(new URL('../'+f,import.meta.url),'utf8'),old=f=>execFileSync('git',['show',base+':'+f],{encoding:'utf8'}),html=read(file),source=read(js),doc=parseStaticPage(html),parent=parseStaticPage(old(file)),attrs=n=>Object.fromEntries([...n.attributes]);
+const read=f=>top10Inverse(readFileSync(new URL('../'+f,import.meta.url),'utf8'),f),old=f=>execFileSync('git',['show',base+':'+f],{encoding:'utf8'}),html=read(file),source=read(js),doc=parseStaticPage(html),parent=parseStaticPage(old(file)),attrs=n=>Object.fromEntries([...n.attributes]);
 const example='ask-dad-groceries-example',gift='ask-family-gift',uncertain='uncertain-repayment-date',no='reply-if-no',select=id=>`[data-copy-template="${id}"]`,event='youoweme:temporary-financial-help-copy';
 const message='Hi Dad, could you lend me $80 for groceries this week? I can pay you back on Friday when I get paid. It’s okay if you can’t.';
 const description='Copy a short text to ask a parent or sibling for help with rent, bills or groceries. Choose a loan, a gift or a check-in if you’re unsure when you can repay.';

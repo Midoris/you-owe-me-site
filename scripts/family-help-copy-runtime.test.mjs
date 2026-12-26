@@ -149,7 +149,7 @@ test('current gift version copies its explicit non-repayable request with unchan
   button.focus();await env.click(selector(gift.template_id));assert.equal(env.document.activeElement,button);assert.equal(env.document.querySelectorAll('textarea').length,0);
   if(options.fallbackFails){assert.equal(env.events.length,0);assert.equal(env.copied.length,0);assert.equal(button.textContent,'Selected');assert.equal(env.selections.at(-1).textContent,gift.payload);assert.equal(feedback(env,button).textContent,'Text selected. Choose Copy or use your keyboard.');}
   else{assert.equal(env.copied.at(-1),gift.payload);assert.equal(env.events.length,1);assertEvent(env.events[0],'template',gift.template_id);assert.equal(feedback(env,button).textContent,'Copied '+gift.heading+'.');}
-  assert.equal(continuation.parentNode,parent);assert.equal(env.document.querySelectorAll('.family-help-continuation').length,1);assert.match(continuation.textContent,/enter only the \$120 loan.*pay back \$40.*owe \$80/);assert.equal(env.document.querySelectorAll('input,select,textarea,form').length,0);runTimers(env);assert.equal(button.textContent,label);assert.equal(feedback(env,button).textContent,'');
+  assert.equal(continuation.parentNode,parent);assert.equal(env.document.querySelectorAll('.family-help-continuation').length,1);assert.match(continuation.textContent,/Enter only the \$120 loan.*Record a \$30 repayment.*\$90 left/);assert.equal(env.document.querySelectorAll('input,select,textarea,form').length,0);runTimers(env);assert.equal(button.textContent,label);assert.equal(feedback(env,button).textContent,'');
  }
 });
 

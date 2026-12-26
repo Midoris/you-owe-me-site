@@ -1,3 +1,4 @@
+import {inverse as top10Inverse} from '../tests/helpers/reviewed-family-top10.mjs';
 import {normalizeReviewedFamilyRequestReaderSource} from '../tests/helpers/reviewed-family-request-reader.mjs';
 import {normalizeReviewedFamilyHelpAcquisitionSource} from '../tests/helpers/reviewed-language-copy.mjs';
 import {normalizeReviewedFirstRequestAcquisitionSource,normalizeReviewedKeepTrackEditorialSource} from '../tests/helpers/reviewed-language-copy.mjs';
@@ -11,7 +12,7 @@ import {contentRegistry} from '../content/content-registry.mjs';
 import {renderBestNextStep} from './best-next-step-component.mjs';
 import {normalizeReviewedRunningBalanceEditorialSource} from '../tests/helpers/reviewed-language-copy.mjs';
 const base='a8f7f138b10a4b23307bf4d785ecb4c8f79dc0af',file='blog/how-to-ask-family-for-temporary-financial-help/index.html',route='/blog/how-to-ask-family-for-temporary-financial-help/';
-const read=f=>readFileSync(new URL('../'+f,import.meta.url),'utf8'),old=f=>execFileSync('git',['show',base+':'+f],{encoding:'utf8'}),previous=old(file),rawCurrent=read(file),current=normalizeReviewedFamilyHelpAcquisitionSource(rawCurrent,file),before=parseStaticPage(previous),after=parseStaticPage(current),attrs=n=>Object.fromEntries([...n.attributes]);
+const read=f=>top10Inverse(readFileSync(new URL('../'+f,import.meta.url),'utf8'),f),old=f=>execFileSync('git',['show',base+':'+f],{encoding:'utf8'}),previous=old(file),rawCurrent=read(file),current=normalizeReviewedFamilyHelpAcquisitionSource(rawCurrent,file),before=parseStaticPage(previous),after=parseStaticPage(current),attrs=n=>Object.fromEntries([...n.attributes]);
 const scripts=h=>[...h.matchAll(/<script\b[^>]*\bsrc="[^"]+"[^>]*><\/script>/g)].map(m=>m[0]);
 const normalized=s=>s.replace(/&(?:ldquo|rdquo);/g,'"').replace(/[‘’]/g,"'").replace(/[“”]/g,'"').replace(/\s+/g,' ').trim();
 const reviewedMessages=[
