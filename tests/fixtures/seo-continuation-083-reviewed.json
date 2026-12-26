@@ -1,0 +1,38 @@
+{
+  "rank": 83,
+  "base": "59227b8732c101e8137402d7c1cd17dbb9bf1e39",
+  "route": "/pl/",
+  "visible": false,
+  "substantive": false,
+  "date_review_required": false,
+  "files": {
+    "pl/index.html": {
+      "before": "0809baf73721b7e55d7079dca170a2ed27015248a1abaa05cf2a5268f353aef3",
+      "after": "da8f865c1e327bcf97dc7e54d818262b04a98196c0ccabda27e2a5ca6a5662e3",
+      "fragments": [
+        [
+          "<!DOCTYPE html><html lang=\"pl\"><head>\n    <title>You Owe Me po polsku | Aplikacja do śledzenia spłat</title>\n    <meta charset=\"utf-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1, viewport-fit=cover\">\n",
+          "<!DOCTYPE html><html lang=\"pl\"><head>\n    <title>Kto jest Ci winien pieniądze? Zapisuj spłaty | You Owe Me</title>\n    <meta charset=\"utf-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1, viewport-fit=cover\">\n"
+        ],
+        [
+          "    <meta name=\"description\" content=\"Zapisuj pożyczone pieniądze, wspólne wydatki i spłaty. Miej pod ręką kwoty do otrzymania i oddania. You Owe Me po polsku na iPhone’a i iPada.\">\n    <meta name=\"article:author\" content=\"Ievgenii Iablonskyi\">\n    <meta property=\"og:title\" content=\"You Owe Me po polsku | Aplikacja do śledzenia spłat\">\n    <meta property=\"og:description\" content=\"Zapisuj pożyczone pieniądze, wspólne wydatki i spłaty. Miej pod ręką kwoty do otrzymania i oddania. You Owe Me po polsku na iPhone’a i iPada.\">\n    <meta property=\"og:type\" content=\"website\">\n",
+          "    <meta name=\"description\" content=\"Zapisuj pożyczone pieniądze, wspólne wydatki i spłaty. Miej pod ręką kwoty do otrzymania i oddania. You Owe Me po polsku na iPhone’a i iPada.\">\n    <meta name=\"article:author\" content=\"Ievgenii Iablonskyi\">\n    <meta property=\"og:title\" content=\"Kto jest Ci winien pieniądze? Zapisuj spłaty | You Owe Me\">\n    <meta property=\"og:description\" content=\"Zapisuj pożyczone pieniądze, wspólne wydatki i spłaty. Miej pod ręką kwoty do otrzymania i oddania. You Owe Me po polsku na iPhone’a i iPada.\">\n    <meta property=\"og:type\" content=\"website\">\n"
+        ],
+        [
+          "    <meta property=\"og:image\" content=\"https://you-owe-me.com/images/shared/brand/icon_3_0.png\">\n    <meta name=\"twitter:card\" content=\"summary_large_image\">\n    <meta name=\"twitter:title\" content=\"You Owe Me po polsku | Aplikacja do śledzenia spłat\">\n    <meta name=\"twitter:description\" content=\"Zapisuj pożyczone pieniądze, wspólne wydatki i spłaty. Miej pod ręką kwoty do otrzymania i oddania. You Owe Me po polsku na iPhone’a i iPada.\">\n    <meta name=\"twitter:image\" content=\"https://you-owe-me.com/images/shared/brand/icon_3_0.png\">\n",
+          "    <meta property=\"og:image\" content=\"https://you-owe-me.com/images/shared/brand/icon_3_0.png\">\n    <meta name=\"twitter:card\" content=\"summary_large_image\">\n    <meta name=\"twitter:title\" content=\"Kto jest Ci winien pieniądze? Zapisuj spłaty | You Owe Me\">\n    <meta name=\"twitter:description\" content=\"Zapisuj pożyczone pieniądze, wspólne wydatki i spłaty. Miej pod ręką kwoty do otrzymania i oddania. You Owe Me po polsku na iPhone’a i iPada.\">\n    <meta name=\"twitter:image\" content=\"https://you-owe-me.com/images/shared/brand/icon_3_0.png\">\n"
+        ]
+      ],
+      "expected_title": "You Owe Me po polsku | Aplikacja do śledzenia spłat",
+      "expected_meta": {
+        "og:title": "You Owe Me po polsku | Aplikacja do śledzenia spłat",
+        "twitter:title": "You Owe Me po polsku | Aplikacja do śledzenia spłat",
+        "description": "Zapisuj pożyczone pieniądze, wspólne wydatki i spłaty. Miej pod ręką kwoty do otrzymania i oddania. You Owe Me po polsku na iPhone’a i iPada.",
+        "og:description": "Zapisuj pożyczone pieniądze, wspólne wydatki i spłaty. Miej pod ręką kwoty do otrzymania i oddania. You Owe Me po polsku na iPhone’a i iPada.",
+        "twitter:description": "Zapisuj pożyczone pieniądze, wspólne wydatki i spłaty. Miej pod ręką kwoty do otrzymania i oddania. You Owe Me po polsku na iPhone’a i iPada."
+      },
+      "jsonld_checks": [],
+      "jsonld_software_removed": []
+    }
+  }
+}
