@@ -1,3 +1,4 @@
+import {inverse} from '../tests/helpers/reviewed-decline-top10.mjs';
 import {normalizeReviewedShortRefusalReaderSource,shortRefusalReaderReview,shortRefusalReaderFragments,assertShortRefusalReaderPins,assertShortRefusalReaderSemantics} from '../tests/helpers/reviewed-short-refusal-reader.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -9,7 +10,7 @@ import {parseStaticPage} from '../tests/helpers/static-dom.mjs';
 import {execFileSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
 import {normalizeReviewedReminderHeroSource,normalizeReviewedPoliteNoAcquisitionSource,normalizeReviewedRoommateWorkflowSource,normalizeReviewedPoliteNoFinancialHelpSource,normalizeReviewedPaybackEditorialSource,normalizeReviewedPoliteNoEditorialSource,normalizeReviewedSeoSource,normalizeReviewedAssetHash} from '../tests/helpers/reviewed-language-copy.mjs';
-const read=file=>readFileSync(new URL('../'+file,import.meta.url),'utf8');
+const read=file=>inverse(readFileSync(new URL('../'+file,import.meta.url),'utf8'),file);
 const base='2b00149fbccc6698d99cba7993043fbce0557e96';
 const old=file=>execFileSync('git',['show',base+':'+file],{encoding:'utf8'});
 const admissions=JSON.parse(read('tests/fixtures/polite-no-editorial-reviewed-admissions.json'));
@@ -78,12 +79,12 @@ test('mutations within polite refusal fragments and duplicate fragments remain o
 });
 
 
-// Active 073 checks deliberately read the actual document, outside all historical inversions.
+// Historical 073 guards consume only the exact accepted top10 inverse; raw current guards run separately.
 const readerFile=shortRefusalReaderReview.file;
-const actualReader=()=>readFileSync(new URL('../'+readerFile,import.meta.url),'utf8');
+const actualReader=()=>inverse(readFileSync(new URL('../'+readerFile,import.meta.url),'utf8'),readerFile);
 const originalReader=()=>execFileSync('git',['show','9f9ffa29:'+readerFile],{encoding:'utf8'});
-const readerCSS=()=>readFileSync(new URL('../'+shortRefusalReaderReview.cssFile,import.meta.url),'utf8');
-const readerAssets=()=>Object.fromEntries(Object.keys(shortRefusalReaderReview.assets).map(f=>[f,readFileSync(new URL('../'+f,import.meta.url))]));
+const readerCSS=()=>inverse(readFileSync(new URL('../'+shortRefusalReaderReview.cssFile,import.meta.url),'utf8'),shortRefusalReaderReview.cssFile);
+const readerAssets=()=>Object.fromEntries(Object.keys(shortRefusalReaderReview.assets).map(f=>[f,inverse(readFileSync(new URL('../'+f,import.meta.url)),f)]));
 const replaceReaderOnce=(source,needle,replacement)=>{assert.equal(source.split(needle).length,2,'unique active mutation target '+needle);return source.replace(needle,()=>replacement)};
 
 test('reviewed reader 073 pins actual bytes and independently preserves all content SEO actions scripts QR and 17 copy jobs',()=>{

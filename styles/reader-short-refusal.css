@@ -81,3 +81,19 @@ html:has([data-reader-article-feedback].reader-feedback-visible){scroll-behavior
 /* Give enlarged headings a full row before any word must split. The normal two-column hero stays unchanged. */
 .reader-short-refusal .sr-banner>.bound{container-type:inline-size}
 @container(max-width:32em){.reader-short-refusal .sr-hero{grid-template-columns:1fr}.reader-short-refusal .sr-hero-title,.reader-short-refusal .sr-hero-example,.reader-short-refusal .sr-hero>.lt-ctaRow{grid-column:auto;grid-row:auto}}
+
+/* Keep one accessible copy result without a second visual confirmation. */
+.reader-short-refusal .sr-copy-action:before,.reader-short-refusal .sr-copy-action:after{content:none}
+body.reader-short-refusal.article .sr-copy-action [data-copy-feedback]:empty{min-height:0;margin:0}
+body.reader-short-refusal.article .is-copy-success .sr-copy-action [data-copy-feedback]{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;min-height:0}
+.reader-short-refusal .sr-loan-statement{list-style:none;padding:0;margin:22px 0;font-variant-numeric:tabular-nums;max-width:540px}
+.reader-short-refusal .sr-loan-statement li{display:flex;justify-content:space-between;gap:18px;padding:8px 0}
+.reader-short-refusal .sr-loan-statement li:last-child{border-top:1px solid var(--line);font-weight:750;color:var(--green);margin-top:4px}
+.reader-short-refusal .polite-no-balance-offer__copy>.lt-ctaRow{display:flex;flex-direction:column;align-items:flex-start;gap:14px;margin-top:18px}
+@media(min-width:1000px){
+.reader-short-refusal .polite-no-balance-offer__copy:has([data-iphone-handoff]:not([hidden])){display:grid;grid-template-columns:minmax(0,1fr) 210px;column-gap:28px;align-items:start}
+.reader-short-refusal .polite-no-balance-offer__copy>:not([data-iphone-handoff]){grid-column:1}
+.reader-short-refusal .polite-no-balance-offer .iphone-handoff[data-iphone-handoff-mode="visible"]{grid-column:2;grid-row:1/7;align-self:center;margin:0;width:210px;padding:20px}
+.reader-short-refusal .polite-no-balance-offer .iphone-handoff__visible-layout{display:flex;flex-direction:column;gap:14px;text-align:center}
+.reader-short-refusal .polite-no-balance-offer .iphone-handoff[data-iphone-handoff-mode="visible"] .iphone-handoff__qr{order:-1;width:144px;height:144px}
+}
