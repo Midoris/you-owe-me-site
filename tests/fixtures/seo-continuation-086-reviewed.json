@@ -1,0 +1,52 @@
+{
+  "rank": 86,
+  "base": "59227b8732c101e8137402d7c1cd17dbb9bf1e39",
+  "route": "/solutions/roommate-expense-tracker/",
+  "visible": true,
+  "substantive": false,
+  "date_review_required": false,
+  "files": {
+    "solutions/roommate-expense-tracker/index.html": {
+      "before": "5a6fe679ab4d07d5e9b7fd6a90f7bbe97d2f825bf7226a81b1693733f00bc8f7",
+      "after": "eb2731e71a19f60ef8f3404583f8d55ae80c821dcefdf326e6eeaf183f4fe9e0",
+      "fragments": [
+        [
+          "<html lang=\"en\">\n  <head>\n    <title>Roommate Expense Tracker App for Bills and Repayments</title>\n    <meta charset=\"utf-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n",
+          "<html lang=\"en\">\n  <head>\n    <title>Roommate Expense Tracker App | Track Bills Without a Spreadsheet</title>\n    <meta charset=\"utf-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n"
+        ],
+        [
+          "      content=\"Track rent, utilities, groceries and repayments on iPhone and iPad. Share a current balance by Live Link without requiring roommates to install the app.\"\n    />\n    <meta property=\"og:title\" content=\"Roommate Expense Tracker App for Bills and Repayments\" />\n    <meta\n      property=\"og:description\"\n",
+          "      content=\"Track rent, utilities, groceries and repayments on iPhone and iPad. Share a current balance by Live Link without requiring roommates to install the app.\"\n    />\n    <meta property=\"og:title\" content=\"Roommate Expense Tracker App | Track Bills Without a Spreadsheet\" />\n    <meta\n      property=\"og:description\"\n"
+        ],
+        [
+          "    <meta property=\"og:image\" content=\"https://you-owe-me.com/images/shared/screens-734/en/home.webp\" />\n    <meta name=\"twitter:card\" content=\"summary_large_image\" />\n    <meta name=\"twitter:title\" content=\"Roommate Expense Tracker App for Bills and Repayments\" />\n    <meta\n      name=\"twitter:description\"\n",
+          "    <meta property=\"og:image\" content=\"https://you-owe-me.com/images/shared/screens-734/en/home.webp\" />\n    <meta name=\"twitter:card\" content=\"summary_large_image\" />\n    <meta name=\"twitter:title\" content=\"Roommate Expense Tracker App | Track Bills Without a Spreadsheet\" />\n    <meta\n      name=\"twitter:description\"\n"
+        ],
+        [
+          "      \"@context\": \"https://schema.org\",\n      \"@type\": \"WebPage\",\n      \"name\": \"Roommate Expense Tracker App for Bills and Repayments\",\n      \"description\": \"Track rent, utilities, groceries and repayments on iPhone and iPad. Share a current balance by Live Link without requiring roommates to install the app.\",\n      \"url\": \"https://you-owe-me.com/solutions/roommate-expense-tracker/\",\n",
+          "      \"@context\": \"https://schema.org\",\n      \"@type\": \"WebPage\",\n      \"name\": \"Roommate Expense Tracker App | Track Bills Without a Spreadsheet\",\n      \"description\": \"Track rent, utilities, groceries and repayments on iPhone and iPad. Share a current balance by Live Link without requiring roommates to install the app.\",\n      \"url\": \"https://you-owe-me.com/solutions/roommate-expense-tracker/\",\n"
+        ],
+        [
+          "\n            <div class=\"solution-scene scene-roommate-expense-tracker\" data-motion aria-label=\"Illustrative example: Under one roof\"><div class=\"scene-orbit\" aria-hidden=\"true\"></div><img class=\"scene-object\" src=\"/assets/home/objects/house.webp\" width=\"320\" height=\"320\" alt=\"\" decoding=\"async\"/><div class=\"scene-record\"><span class=\"scene-kicker\">Separate payments</span><strong class=\"scene-title\">Under one roof</strong><div class=\"scene-rows\"><div><span>Rent</span><b>Shared</b></div><div><span>Utilities</span><b>Shared</b></div><div><span>Groceries</span><b>Shared</b></div></div><div class=\"scene-total\"><span>⌂</span><strong>One clear history</strong></div></div><span class=\"scene-spark\" aria-hidden=\"true\">✦</span></div></div>\n          </section><div class=\"solution-intro\"><p>Who will update the record? If everyone wants to enter payments, <a href=\"#roommate-method-choice-title\">compare the spreadsheet, calculator and app</a> before you start.</p><p>If you only need one month of math, use the <a href=\"/tools/roommate-bill-split-calculator/\">Roommate Bill Split Calculator</a>. If you need a long-term record, use You Owe Me.</p><div class=\"solution-hero-highlights\" aria-label=\"Roommate expense tracker highlights\">\n                  <span class=\"solution-highlight-chip\">Track rent, utilities, groceries, and household costs</span>\n                  <span class=\"solution-highlight-chip\">Keep a running balance between roommates</span>\n",
+          "\n            <div class=\"solution-scene scene-roommate-expense-tracker\" data-motion aria-label=\"Illustrative example: Under one roof\"><div class=\"scene-orbit\" aria-hidden=\"true\"></div><img class=\"scene-object\" src=\"/assets/home/objects/house.webp\" width=\"320\" height=\"320\" alt=\"\" decoding=\"async\"/><div class=\"scene-record\"><span class=\"scene-kicker\">Separate payments</span><strong class=\"scene-title\">Under one roof</strong><div class=\"scene-rows\"><div><span>Rent</span><b>Shared</b></div><div><span>Utilities</span><b>Shared</b></div><div><span>Groceries</span><b>Shared</b></div></div><div class=\"scene-total\"><span>⌂</span><strong>One clear history</strong></div></div><span class=\"scene-spark\" aria-hidden=\"true\">✦</span></div></div>\n          </section><div class=\"solution-intro\"><p>It is for shared household costs that keep changing over time, especially when a spreadsheet or chat history becomes hard to maintain.</p><p>If you only need one month of math, use the <a href=\"/tools/roommate-bill-split-calculator/\">Roommate Bill Split Calculator</a>. If you need a long-term record, use You Owe Me.</p><div class=\"solution-hero-highlights\" aria-label=\"Roommate expense tracker highlights\">\n                  <span class=\"solution-highlight-chip\">Track rent, utilities, groceries, and household costs</span>\n                  <span class=\"solution-highlight-chip\">Keep a running balance between roommates</span>\n"
+        ]
+      ],
+      "expected_title": "Roommate Expense Tracker App for Bills and Repayments",
+      "expected_meta": {
+        "og:title": "Roommate Expense Tracker App for Bills and Repayments",
+        "twitter:title": "Roommate Expense Tracker App for Bills and Repayments",
+        "description": "Track rent, utilities, groceries and repayments on iPhone and iPad. Share a current balance by Live Link without requiring roommates to install the app.",
+        "og:description": "Track rent, utilities, groceries and repayments on iPhone and iPad. Share a current balance by Live Link without requiring roommates to install the app.",
+        "twitter:description": "Track rent, utilities, groceries and repayments on iPhone and iPad. Share a current balance by Live Link without requiring roommates to install the app."
+      },
+      "jsonld_checks": [
+        {
+          "type": "WebPage",
+          "property": "name",
+          "value": "Roommate Expense Tracker App for Bills and Repayments"
+        }
+      ],
+      "jsonld_software_removed": []
+    }
+  }
+}
