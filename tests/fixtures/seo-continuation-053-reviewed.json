@@ -1,0 +1,47 @@
+{
+  "rank": 53,
+  "base": "59227b8732c101e8137402d7c1cd17dbb9bf1e39",
+  "route": "/solutions/elderly-parent-expense-tracker/",
+  "visible": false,
+  "substantive": false,
+  "date_review_required": false,
+  "files": {
+    "solutions/elderly-parent-expense-tracker/index.html": {
+      "before": "b12dc80730729f696ef679b165561e8d58d433882290ba24e9f03467437d40d6",
+      "after": "741cae5081e3c3276e9ef664c8fbaa92fc927ad6c7fe6206eaab1b73ec751982",
+      "fragments": [
+        [
+          "<html lang=\"en\" class=\"elderly-parent-editorial-document\">\n  <head>\n    <title>Caregiver Expense Tracker for an Aging Parent | You Owe Me</title>\n    <meta charset=\"utf-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n",
+          "<html lang=\"en\" class=\"elderly-parent-editorial-document\">\n  <head>\n    <title>Elderly Parent Expense Tracker | Track Parent Bills and Reimbursements</title>\n    <meta charset=\"utf-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n"
+        ],
+        [
+          "    <meta\n      name=\"description\"\n      content=\"Record bills and groceries you pay for a parent. Enter each reimbursement by hand and see how much your parent or siblings still owe you.\"\n    />\n    <meta property=\"og:title\" content=\"Caregiver Expense Tracker for an Aging Parent | You Owe Me\" />\n    <meta\n      property=\"og:description\"\n      content=\"Record bills and groceries you pay for a parent. Enter each reimbursement by hand and see how much your parent or siblings still owe you.\"\n    />\n    <meta property=\"og:type\" content=\"website\" />\n",
+          "    <meta\n      name=\"description\"\n      content=\"Track parent bills, subscriptions, groceries, pharmacy purchases, sibling reimbursements, recurring charges, repayments, and monthly reviews with You Owe Me.\"\n    />\n    <meta property=\"og:title\" content=\"Elderly Parent Expense Tracker | Track Parent Bills and Reimbursements\" />\n    <meta\n      property=\"og:description\"\n      content=\"Track parent bills, reimbursements, recurring charges, sibling contributions, and monthly family reviews in one calm record.\"\n    />\n    <meta property=\"og:type\" content=\"website\" />\n"
+        ],
+        [
+          "    <meta property=\"og:image\" content=\"https://you-owe-me.com/images/solutions/elderly-parent-expense-tracker/elderly-parent-expense-tracker-hero.webp\" />\n    <meta name=\"twitter:card\" content=\"summary_large_image\" />\n    <meta name=\"twitter:title\" content=\"Caregiver Expense Tracker for an Aging Parent | You Owe Me\" />\n    <meta\n      name=\"twitter:description\"\n      content=\"Record bills and groceries you pay for a parent. Enter each reimbursement by hand and see how much your parent or siblings still owe you.\"\n    />\n    <meta name=\"twitter:image\" content=\"https://you-owe-me.com/images/solutions/elderly-parent-expense-tracker/elderly-parent-expense-tracker-hero.webp\" />\n",
+          "    <meta property=\"og:image\" content=\"https://you-owe-me.com/images/solutions/elderly-parent-expense-tracker/elderly-parent-expense-tracker-hero.webp\" />\n    <meta name=\"twitter:card\" content=\"summary_large_image\" />\n    <meta name=\"twitter:title\" content=\"Elderly Parent Expense Tracker | Track Parent Bills and Reimbursements\" />\n    <meta\n      name=\"twitter:description\"\n      content=\"Track parent bills, subscriptions, groceries, pharmacy purchases, sibling reimbursements, recurring charges, repayments, and monthly reviews with You Owe Me.\"\n    />\n    <meta name=\"twitter:image\" content=\"https://you-owe-me.com/images/solutions/elderly-parent-expense-tracker/elderly-parent-expense-tracker-hero.webp\" />\n"
+        ],
+        [
+          "      \"@type\": \"WebPage\",\n      \"name\": \"Elderly Parent Expense Tracker\",\n      \"description\": \"Record bills and groceries you pay for a parent. Enter each reimbursement by hand and see how much your parent or siblings still owe you.\",\n      \"url\": \"https://you-owe-me.com/solutions/elderly-parent-expense-tracker/\",\n      \"isPartOf\": \"https://you-owe-me.com/solutions/\",\n",
+          "      \"@type\": \"WebPage\",\n      \"name\": \"Elderly Parent Expense Tracker\",\n      \"description\": \"Track parent bills, subscriptions, groceries, pharmacy purchases, sibling reimbursements, recurring charges, repayments, and monthly reviews with You Owe Me.\",\n      \"url\": \"https://you-owe-me.com/solutions/elderly-parent-expense-tracker/\",\n      \"isPartOf\": \"https://you-owe-me.com/solutions/\",\n"
+        ]
+      ],
+      "expected_title": "Caregiver Expense Tracker for an Aging Parent | You Owe Me",
+      "expected_meta": {
+        "og:title": "Caregiver Expense Tracker for an Aging Parent | You Owe Me",
+        "twitter:title": "Caregiver Expense Tracker for an Aging Parent | You Owe Me",
+        "description": "Record bills and groceries you pay for a parent. Enter each reimbursement by hand and see how much your parent or siblings still owe you.",
+        "og:description": "Record bills and groceries you pay for a parent. Enter each reimbursement by hand and see how much your parent or siblings still owe you.",
+        "twitter:description": "Record bills and groceries you pay for a parent. Enter each reimbursement by hand and see how much your parent or siblings still owe you."
+      },
+      "jsonld_checks": [
+        {
+          "type": "WebPage",
+          "property": "description",
+          "value": "Record bills and groceries you pay for a parent. Enter each reimbursement by hand and see how much your parent or siblings still owe you."
+        }
+      ]
+    }
+  }
+}
