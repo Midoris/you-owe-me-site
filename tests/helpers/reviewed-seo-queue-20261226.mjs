@@ -6,6 +6,10 @@ import {createHash} from 'node:crypto';
 
 // Per-page exact admissions; every historical suite also opts into fixed paths.
 const approvedFiles={
+ 'seo-queue-16-reviewed.json':'tools/personal-loan-payment-tracker/index.html',
+ 'seo-queue-17-reviewed.json':'tools/couple-shared-expense-balance-calculator/index.html',
+ 'seo-queue-19-reviewed.json':'tools/couple-expense-split-method-calculator/index.html',
+ 'seo-queue-20-reviewed.json':'tools/payment-plan-calculator/index.html',
  'seo-queue-01-reviewed.json':'tools/split-expense-calculator/index.html',
  'seo-queue-03-reviewed.json':'index.html',
  'seo-queue-04-reviewed.json':'blog/how-to-ask-to-borrow-money-from-a-friend-without-making-it-awkward/index.html',

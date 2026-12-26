@@ -1,6 +1,6 @@
 import {readSeoDateHistoricalConfiguration} from '../tests/helpers/reviewed-seo-queue-20261226.mjs';
 import {createSeoQueueHistoricalProjection} from '../tests/helpers/reviewed-seo-queue-20261226.mjs';
-const projectSeoQueue=createSeoQueueHistoricalProjection(["sitemap.xml", "content/content-registry.mjs", "content/site-locales.mjs"]);
+const projectSeoQueue=createSeoQueueHistoricalProjection(["sitemap.xml", "content/content-registry.mjs", "content/site-locales.mjs", "tools/personal-loan-payment-tracker/index.html"]);
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {siteLocales,completedCounterparts,localizedRegistryEntries,localizedSourceRoute,localeAssetVersion} from '../content/site-locales.mjs';
@@ -114,10 +114,10 @@ test('native gate pins exactly the 29 reviewed existing files and every opt-in p
  for(const file of expectedPriorFiles){
   const url=new URL('../'+file,import.meta.url),rawCurrent=fs.readFileSync(url,'utf8'),raw=projectSeoQueue(rawCurrent,file),review=sevenLocaleReview[file];
   assert.equal(hash(raw),review.after,file+' native current byte gate');
-  const opted=createHistoricalReader([file]),none=createHistoricalReader([]),prior=['sitemap.xml','content/site-locales.mjs'].includes(file)?projectHistoricalRead(raw,url,new Set([file])):opted(url,'utf8');
+  const opted=createHistoricalReader([file]),none=createHistoricalReader([]),prior=['sitemap.xml','content/site-locales.mjs','tools/personal-loan-payment-tracker/index.html'].includes(file)?projectHistoricalRead(raw,url,new Set([file])):opted(url,'utf8');
   assert.equal(hash(prior),review.before);assert.equal(none(url,'utf8'),rawCurrent,'fixed empty opt-in cannot expand with new admissions');
   assert.equal(opted(new URL('../robots.txt',import.meta.url),'utf8'),fs.readFileSync(new URL('../robots.txt',import.meta.url),'utf8'),'adjacent source stays native');
-  if(file.endsWith('.html'))assert.equal(readCurrentSource(file),raw,'functional source is the native current file');
+  if(file.endsWith('.html'))assert.equal(readCurrentSource(file),rawCurrent,'functional source is the native current file');
   for(const value of [raw+'UNREVIEWED',raw.replace(review.pairs[0][0],review.pairs[0][0]+'UNREVIEWED')]){
    assert.equal(projectHistoricalRead(value,url,new Set([file])),value,'unknown string source remains exact');
    assert.equal(projectHistoricalRead(Buffer.from(value),url,new Set([file])).toString(),value,'unknown Buffer source remains exact');

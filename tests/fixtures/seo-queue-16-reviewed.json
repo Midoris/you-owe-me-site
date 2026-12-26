@@ -1,0 +1,43 @@
+{
+  "rank": 16,
+  "base": "9f3001f593456935384e05c8e1f0402a2661f588",
+  "files": {
+    "tools/personal-loan-payment-tracker/index.html": {
+      "before": "fd1499b425e6a6020503c02f95d1f29feda4d57f516e142ba696ad23c83ba8c3",
+      "after": "e28afcd7cfeebbe96fc10c1fe57fb8041803424f79a904b26fe0323c74f1e658",
+      "fragments": [
+        [
+          "    <link rel=\"alternate\" hreflang=\"x-default\" href=\"https://you-owe-me.com/tools/personal-loan-payment-tracker/\" />\n    <!-- locale-alternates:end -->\n    <meta name=\"description\" content=\"Track a loan between friends or family. Log repayments and extra borrowing, see the balance after each entry and download your loan history as a CSV.\" />\n    <meta property=\"og:title\" content=\"Free Personal Loan Payment Tracker | You Owe Me\" />\n    <meta property=\"og:description\" content=\"Track a loan between friends or family. Log repayments and extra borrowing, see the balance after each entry and download your loan history as a CSV.\" />\n    <meta property=\"og:type\" content=\"website\" />\n    <meta property=\"og:url\" content=\"https://you-owe-me.com/tools/personal-loan-payment-tracker/\" />\n    <meta name=\"twitter:card\" content=\"summary\" />\n    <meta name=\"twitter:title\" content=\"Free Personal Loan Payment Tracker | You Owe Me\" />\n    <meta name=\"twitter:description\" content=\"Track a loan between friends or family. Log repayments and extra borrowing, see the balance after each entry and download your loan history as a CSV.\" />\n    <script type=\"application/ld+json\">\n    {\n",
+          "    <link rel=\"alternate\" hreflang=\"x-default\" href=\"https://you-owe-me.com/tools/personal-loan-payment-tracker/\" />\n    <!-- locale-alternates:end -->\n    <meta name=\"description\" content=\"Track a loan between friends or family. Log payments and extra borrowing, see the balance after each entry and export a CSV. No sign-up required.\" />\n    <meta property=\"og:title\" content=\"Free Personal Loan Payment Tracker | You Owe Me\" />\n    <meta property=\"og:description\" content=\"Track a loan between friends or family. Log payments and extra borrowing, see the balance after each entry and export a CSV. No sign-up required.\" />\n    <meta property=\"og:type\" content=\"website\" />\n    <meta property=\"og:url\" content=\"https://you-owe-me.com/tools/personal-loan-payment-tracker/\" />\n    <meta name=\"twitter:card\" content=\"summary\" />\n    <meta name=\"twitter:title\" content=\"Free Personal Loan Payment Tracker | You Owe Me\" />\n    <meta name=\"twitter:description\" content=\"Track a loan between friends or family. Log payments and extra borrowing, see the balance after each entry and export a CSV. No sign-up required.\" />\n    <script type=\"application/ld+json\">\n    {\n"
+        ],
+        [
+          "          \"@type\": \"WebPage\",\n          \"name\": \"Free Personal Loan Payment Tracker | You Owe Me\",\n          \"description\": \"Track a loan between friends or family. Log repayments and extra borrowing, see the balance after each entry and download your loan history as a CSV.\",\n          \"url\": \"https://you-owe-me.com/tools/personal-loan-payment-tracker/\",\n          \"dateModified\": \"2026-12-12\",\n",
+          "          \"@type\": \"WebPage\",\n          \"name\": \"Free Personal Loan Payment Tracker | You Owe Me\",\n          \"description\": \"Track a loan between friends or family. Log payments and extra borrowing, see the balance after each entry and export a CSV. No sign-up required.\",\n          \"url\": \"https://you-owe-me.com/tools/personal-loan-payment-tracker/\",\n          \"dateModified\": \"2026-12-12\",\n"
+        ],
+        [
+          "          \"operatingSystem\": \"Web browser\",\n          \"url\": \"https://you-owe-me.com/tools/personal-loan-payment-tracker/\",\n          \"description\": \"Track a loan between friends or family. Log repayments and extra borrowing, see the balance after each entry and download your loan history as a CSV.\",\n          \"offers\": { \"@type\": \"Offer\", \"price\": \"0\", \"priceCurrency\": \"USD\" }\n        },\n",
+          "          \"operatingSystem\": \"Web browser\",\n          \"url\": \"https://you-owe-me.com/tools/personal-loan-payment-tracker/\",\n          \"description\": \"Track a loan between friends or family. Log payments and extra borrowing, see the balance after each entry and export a CSV. No sign-up required.\",\n          \"offers\": { \"@type\": \"Offer\", \"price\": \"0\", \"priceCurrency\": \"USD\" }\n        },\n"
+        ]
+      ],
+      "expected_title": "Free Personal Loan Payment Tracker | You Owe Me",
+      "expected_titles": {
+        "og": "Free Personal Loan Payment Tracker | You Owe Me",
+        "twitter": "Free Personal Loan Payment Tracker | You Owe Me"
+      },
+      "expected_description": "Track a loan between friends or family. Log repayments and extra borrowing, see the balance after each entry and download your loan history as a CSV.",
+      "jsonld_checks": [
+        {
+          "type": "WebPage",
+          "property": "description",
+          "value": "Track a loan between friends or family. Log repayments and extra borrowing, see the balance after each entry and download your loan history as a CSV."
+        },
+        {
+          "type": "WebApplication",
+          "property": "description",
+          "value": "Track a loan between friends or family. Log repayments and extra borrowing, see the balance after each entry and download your loan history as a CSV."
+        }
+      ],
+      "text_checks": []
+    }
+  }
+}

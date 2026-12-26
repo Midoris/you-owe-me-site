@@ -1,3 +1,6 @@
+import {normalizeReviewedSevenLocaleSource} from '../tests/helpers/reviewed-ja-es-localizations-20261226.mjs';
+import {createSeoQueueHistoricalProjection} from '../tests/helpers/reviewed-seo-queue-20261226.mjs';
+const projectSeoQueue=createSeoQueueHistoricalProjection(["tools/personal-loan-payment-tracker/index.html"]);
 import {normalizeReviewedLoanTrackerReaderSource} from '../tests/helpers/reviewed-loan-tracker-reader.mjs';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs'; import {createHistoricalReader,readCurrentSource} from '../tests/helpers/read-before-ja-es-localizations-20261226.mjs'; const readHistorical=createHistoricalReader(["tools/personal-loan-payment-tracker/index.html"]);
@@ -6,7 +9,7 @@ import vm from 'node:vm';
 import test from 'node:test';
 import {parseStaticPage} from '../tests/helpers/static-dom.mjs';
 const require=createRequire(import.meta.url),model=require('./personal-loan-payment-tracker.js');
-const read=p=>readHistorical(new URL('../'+p,import.meta.url),'utf8');
+const read=p=>normalizeReviewedSevenLocaleSource(projectSeoQueue(readHistorical(new URL('../'+p,import.meta.url),'utf8'),p),p);
 const html=read('tools/personal-loan-payment-tracker/index.html'),script=read('scripts/personal-loan-payment-tracker.js');
 const key=model.STORAGE_KEY,limitMessage='This tracker supports up to 10,000 installments. Track the balance without a regular plan, or enter a different plan only if you have agreed it.';
 const base={perspective:'lent',personName:'Alex',loanName:'Synthetic loan',currency:'$',inProgress:false,startBalanceCents:10000,trackingStartDate:'2026-01-01',paidBeforeCents:0,planEnabled:false,regularPaymentCents:0,frequency:'monthly',firstDueDate:'',activities:[]};

@@ -1,3 +1,6 @@
+import {normalizeReviewedSevenLocaleSource} from '../tests/helpers/reviewed-ja-es-localizations-20261226.mjs';
+import {createSeoQueueHistoricalProjection} from '../tests/helpers/reviewed-seo-queue-20261226.mjs';
+const projectSeoQueue=createSeoQueueHistoricalProjection(["tools/personal-loan-payment-tracker/index.html"]);
 import {normalizeReviewedLoanTrackerReaderSource} from '../tests/helpers/reviewed-loan-tracker-reader.mjs';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs'; import {createHistoricalReader,readCurrentSource} from '../tests/helpers/read-before-ja-es-localizations-20261226.mjs'; const readHistorical=createHistoricalReader(["tools/personal-loan-payment-tracker/index.html"]);
@@ -9,7 +12,7 @@ import test from 'node:test';
 import {parseStaticPage} from '../tests/helpers/static-dom.mjs';
 import {normalizeReviewedFrenchBorrowSmsSource,normalizeReviewedLoanTrackerSnapshotSource,normalizeReviewedSeoSource} from '../tests/helpers/reviewed-language-copy.mjs';
 import {contentRegistry} from '../content/content-registry.mjs';
-const read=f=>readHistorical(new URL('../'+f,import.meta.url),'utf8'),baseCommit='dc800a65d63a9c19179b85a79a17c19ad881139a',old=f=>execFileSync('git',['show',baseCommit+':'+f],{encoding:'utf8'}),file='tools/personal-loan-payment-tracker/index.html',html=read(file),script=read('scripts/personal-loan-payment-tracker.js'),model=createRequire(import.meta.url)('./personal-loan-payment-tracker.js'),key=model.STORAGE_KEY;
+const read=f=>normalizeReviewedSevenLocaleSource(projectSeoQueue(readHistorical(new URL('../'+f,import.meta.url),'utf8'),f),f),baseCommit='dc800a65d63a9c19179b85a79a17c19ad881139a',old=f=>execFileSync('git',['show',baseCommit+':'+f],{encoding:'utf8'}),file='tools/personal-loan-payment-tracker/index.html',html=read(file),script=read('scripts/personal-loan-payment-tracker.js'),model=createRequire(import.meta.url)('./personal-loan-payment-tracker.js'),key=model.STORAGE_KEY;
 const base={perspective:'lent',personName:'Alex',loanName:'Synthetic loan',currency:'$',inProgress:false,startBalanceCents:10000,trackingStartDate:'2026-01-01',paidBeforeCents:0,planEnabled:false,regularPaymentCents:0,frequency:'monthly',firstDueDate:'',activities:[]};
 const activity=(id,type,amount,date='2026-02-01',order=0)=>({id,type,date,amountCents:amount,note:'',order}),payload=s=>JSON.stringify({version:1,data:{...base,...s}}),flush=async()=>{for(let i=0;i<20;i++)await Promise.resolve();};
 const admissions=JSON.parse(read('tests/fixtures/loan-tracker-snapshot-reviewed-admissions.json'));
