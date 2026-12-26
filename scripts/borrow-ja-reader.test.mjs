@@ -1,3 +1,5 @@
+import {normalizeReviewedJaTop10Source} from '../tests/helpers/reviewed-ja-top10.mjs';
+// Historical assertions use only the exact top10 inverse; ja-top10.test.mjs checks the actual raw page and controller.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -5,7 +7,7 @@ import {execFileSync} from 'node:child_process';
 import {pageRuntime} from '../tests/helpers/additional-page-runtime.mjs';
 import {parseStaticPage} from '../tests/helpers/static-dom.mjs';
 import {borrowJaReview,borrowJaFragments,normalizeReviewedBorrowJaReaderSource,assertBorrowJaActiveSemantics,assertReviewedBorrowJaReader} from '../tests/helpers/reviewed-borrow-ja-reader.mjs';
-const read=file=>fs.readFileSync(new URL('../'+file,import.meta.url));
+const read=file=>normalizeReviewedJaTop10Source(fs.readFileSync(new URL('../'+file,import.meta.url)),file);
 const source=read(borrowJaReview.file).toString();
 const original=execFileSync('git',['show',borrowJaReview.base+':'+borrowJaReview.file],{encoding:'utf8'});
 const fixture=JSON.parse(read('tests/fixtures/japanese-borrow-copy.json'));
@@ -29,7 +31,7 @@ test('108 exact reviewed inversion is route/SHA guarded, reversible and Buffer-s
  for(const changed of [source+' ',source.replace('charset="utf-8"','charset="UTF-8"')])assert.equal(normalizeReviewedBorrowJaReaderSource(changed,borrowJaReview.file),changed);
 });
 
-test('108 raw active DOM, all nine sources, Japanese metadata, table associations and actual/planned visual separation are checked independently',()=>{
+test('108 admitted inverse DOM, all nine sources, Japanese metadata, table associations and actual/planned visual separation are checked independently',()=>{
  const d=assertReviewedBorrowJaReader(source,original,read);
  assert.equal(d.querySelector('pre').textContent,fixture.record.text);assert.equal(fixture.record.text.split('\n').length,9);
  assert.equal(d.querySelector('#email').querySelectorAll('[data-copy-template]').length,0);
@@ -41,7 +43,7 @@ test('108 all active assets, original controller and shared opt-in UI are immuta
  for(const file of [borrowJaReview.cssFile,...Object.keys(borrowJaReview.assets)])assert.throws(()=>assertReviewedBorrowJaReader(source,original,p=>p===file?Buffer.concat([read(p),Buffer.from([255])]):read(p)),undefined,file);
 });
 
-test('108 live controller executes all nine raw current API/fallback/manual operations with exact source events and multiline record',async()=>{
+test('108 live controller executes all nine admitted inverse API/fallback/manual operations with exact source events and multiline record',async()=>{
  for(const options of [{},{clipboardFails:true},{clipboardFails:true,fallbackFails:true}]){
   const env=runtime(options);
   for(const record of records){const button=env.query(select(record));assert.equal(button.hidden,false);button.focus();await env.click(select(record));
@@ -52,7 +54,7 @@ test('108 live controller executes all nine raw current API/fallback/manual oper
  }
 });
 
-test('108 source busy ownership, per-card pending responses and 2200ms labels retain original semantics on the raw new DOM',async()=>{
+test('108 source busy ownership, per-card pending responses and 2200ms labels retain original semantics on the exact admitted inverse',async()=>{
  const env=runtime(),pending=[];env.window.navigator.clipboard.writeText=text=>new Promise((resolve,reject)=>pending.push({text,resolve,reject}));
  for(const n of [records[0],records[1],records[0]]){env.query(select(n)).focus();await env.click(select(n))}
  assert.equal(pending.length,2,'busy A does not create a second request');assert.equal(env.events.length,0);

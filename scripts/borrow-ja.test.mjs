@@ -1,3 +1,5 @@
+import {normalizeReviewedJaTop10Source} from '../tests/helpers/reviewed-ja-top10.mjs';
+// Historical assertions use only the exact top10 inverse; ja-top10.test.mjs checks the actual raw page and controller.
 import { normalizeReviewedBorrowJaReaderSource as restoreBorrowReader } from '../tests/helpers/reviewed-borrow-ja-reader.mjs';
 import {assertReviewedLoanContinuationBytes} from '../tests/helpers/reviewed-loan-continuation.mjs';
 import {normalizeReviewedJapaneseBorrowOpeningSource} from '../tests/helpers/reviewed-language-copy.mjs';
@@ -14,7 +16,7 @@ import { renderLocaleHtml, renderLocaleDiscovery } from './sync-site-locales.mjs
 import { bindIphoneHandoffAnalytics } from './iphone-handoff-analytics-bridge.mjs';
 import { normalizeReviewedJapaneseBorrowIntegration } from '../tests/helpers/reviewed-language-copy.mjs';
 const route='/ja/blog/how-to-ask-to-borrow-money-from-a-friend-without-making-it-awkward/';
-const read=p=>fs.readFileSync(new URL('../'+p,import.meta.url),'utf8'),page=read(route.slice(1)+'index.html'),controller=read('scripts/borrow-ja.js'),copy=JSON.parse(read('tests/fixtures/japanese-borrow-copy.json'));
+const read=p=>normalizeReviewedJaTop10Source(fs.readFileSync(new URL('../'+p,import.meta.url),'utf8'),p),page=read(route.slice(1)+'index.html'),controller=read('scripts/borrow-ja.js'),copy=JSON.parse(read('tests/fixtures/japanese-borrow-copy.json'));
 const records=[...copy.messages.map(v=>({template:'ja_borrow_'+v.key,payload:v.text,tone:'respectful',category:'friend_borrow'})),{template:'ja_borrow_record',payload:copy.record.text,tone:'clear',category:'record'}];
 function runtime(options={}) {
  const env=pageRuntime(page,options);

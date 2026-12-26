@@ -69,10 +69,12 @@
     button.setAttribute("aria-busy", "true");
     button.textContent = "コピーしています…";
     status.textContent = "";
+    status.removeAttribute("data-copy-result");
     try {
       var copied = await copyText(text);
       if (copied) {
         button.textContent = "コピーしました";
+        status.setAttribute("data-copy-result", "success");
         status.textContent = "テキストをコピーしました。";
         window.dispatchEvent(new CustomEvent("youoweme:tool-template-copy", {
           detail: {
