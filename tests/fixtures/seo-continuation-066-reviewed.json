@@ -1,0 +1,121 @@
+{
+  "rank": 66,
+  "base": "59227b8732c101e8137402d7c1cd17dbb9bf1e39",
+  "route": "/it/strumenti/calcolatore-spese-condivise/",
+  "visible": false,
+  "substantive": false,
+  "date_review_required": false,
+  "files": {
+    "it/strumenti/calcolatore-spese-condivise/index.html": {
+      "before": "1f26bfbcdddbc3610878a3c83eb756f32fb7d5317ed4ad170625ce35b4a3fda2",
+      "after": "332c2aeaec47283840d83f1f59e1649434973080501d85576a6b4e95470216fa",
+      "fragments": [
+        [
+          "    <link rel=\"alternate\" hreflang=\"x-default\" href=\"https://you-owe-me.com/tools/split-expense-calculator/\" />\n    <!-- locale-alternates:end -->\n    <meta name=\"description\" content=\"Dividi le spese di una cena o di un viaggio. Per ogni spesa indica chi ha pagato e chi ha partecipato. Scopri quanto deve versare ciascuno e a chi.\">\n    <meta property=\"og:title\" content=\"Calcolatore per dividere le spese tra amici\">\n    <meta property=\"og:description\" content=\"Dividi le spese di una cena o di un viaggio. Per ogni spesa indica chi ha pagato e chi ha partecipato. Scopri quanto deve versare ciascuno e a chi.\">\n    <meta property=\"og:type\" content=\"website\">\n    <meta property=\"og:url\" content=\"https://you-owe-me.com/it/strumenti/calcolatore-spese-condivise/\">\n",
+          "    <link rel=\"alternate\" hreflang=\"x-default\" href=\"https://you-owe-me.com/tools/split-expense-calculator/\" />\n    <!-- locale-alternates:end -->\n    <meta name=\"description\" content=\"Inserisci quanto ha pagato ciascuno e scopri chi deve restituire cosa. Dividi cena, viaggio, spesa e altri costi scegliendo chi partecipa a ogni spesa.\">\n    <meta property=\"og:title\" content=\"Calcolatore per dividere le spese tra amici\">\n    <meta property=\"og:description\" content=\"Inserisci quanto ha pagato ciascuno e scopri chi deve restituire cosa. Dividi cena, viaggio, spesa e altri costi scegliendo chi partecipa a ogni spesa.\">\n    <meta property=\"og:type\" content=\"website\">\n    <meta property=\"og:url\" content=\"https://you-owe-me.com/it/strumenti/calcolatore-spese-condivise/\">\n"
+        ],
+        [
+          "    <meta name=\"twitter:card\" content=\"summary_large_image\">\n    <meta name=\"twitter:title\" content=\"Calcolatore per dividere le spese tra amici\">\n    <meta name=\"twitter:description\" content=\"Dividi le spese di una cena o di un viaggio. Per ogni spesa indica chi ha pagato e chi ha partecipato. Scopri quanto deve versare ciascuno e a chi.\">\n    <meta name=\"twitter:image\" content=\"https://you-owe-me.com/images/it/tools/calcolatore-spese-condivise/calcolatore-spese-condivise-og.webp\">\n    <meta name=\"twitter:image:alt\" content=\"Calcolatore in italiano con spese condivise e importi da restituire tra amici\">\n",
+          "    <meta name=\"twitter:card\" content=\"summary_large_image\">\n    <meta name=\"twitter:title\" content=\"Calcolatore per dividere le spese tra amici\">\n    <meta name=\"twitter:description\" content=\"Inserisci quanto ha pagato ciascuno e scopri chi deve restituire cosa. Dividi cena, viaggio, spesa e altri costi scegliendo chi partecipa a ogni spesa.\">\n    <meta name=\"twitter:image\" content=\"https://you-owe-me.com/images/it/tools/calcolatore-spese-condivise/calcolatore-spese-condivise-og.webp\">\n    <meta name=\"twitter:image:alt\" content=\"Calcolatore in italiano con spese condivise e importi da restituire tra amici\">\n"
+        ],
+        [
+          "      \"@type\": \"WebPage\",\n      \"name\": \"Calcolatore per dividere le spese tra amici\",\n      \"description\": \"Dividi le spese di una cena o di un viaggio. Per ogni spesa indica chi ha pagato e chi ha partecipato. Scopri quanto deve versare ciascuno e a chi.\",\n      \"url\": \"https://you-owe-me.com/it/strumenti/calcolatore-spese-condivise/\",\n      \"image\": {\n",
+          "      \"@type\": \"WebPage\",\n      \"name\": \"Calcolatore per dividere le spese tra amici\",\n      \"description\": \"Inserisci quanto ha pagato ciascuno e scopri chi deve restituire cosa. Dividi cena, viaggio, spesa e altri costi scegliendo chi partecipa a ogni spesa.\",\n      \"url\": \"https://you-owe-me.com/it/strumenti/calcolatore-spese-condivise/\",\n      \"image\": {\n"
+        ]
+      ],
+      "expected_title": "Calcolatore per dividere le spese tra amici",
+      "expected_meta": {
+        "og:title": "Calcolatore per dividere le spese tra amici",
+        "twitter:title": "Calcolatore per dividere le spese tra amici",
+        "description": "Dividi le spese di una cena o di un viaggio. Per ogni spesa indica chi ha pagato e chi ha partecipato. Scopri quanto deve versare ciascuno e a chi.",
+        "og:description": "Dividi le spese di una cena o di un viaggio. Per ogni spesa indica chi ha pagato e chi ha partecipato. Scopri quanto deve versare ciascuno e a chi.",
+        "twitter:description": "Dividi le spese di una cena o di un viaggio. Per ogni spesa indica chi ha pagato e chi ha partecipato. Scopri quanto deve versare ciascuno e a chi."
+      },
+      "jsonld_checks": [
+        {
+          "type": "WebPage",
+          "property": "description",
+          "value": "Dividi le spese di una cena o di un viaggio. Per ogni spesa indica chi ha pagato e chi ha partecipato. Scopri quanto deve versare ciascuno e a chi."
+        }
+      ]
+    }
+  },
+  "semanticNegativeCalibration": {
+    "helperBase": "374326b510e1fc8122bd319779de5657469d7113",
+    "helperSHA256": "afb42b5f894808571367a7027bc2c6ebcbe4e76ab2ef3bef75142e25350dc1f0",
+    "sourceSHA256": "1f26bfbcdddbc3610878a3c83eb756f32fb7d5317ed4ad170625ce35b4a3fda2",
+    "positiveOldAndCurrent": true,
+    "cases": [
+      {
+        "from": "Calcolatore per <em>dividere le spese</em>",
+        "to": "Calcolatore per <em>dividere i debiti</em>",
+        "diagnosticSHA256": "85394cc80943bff09271b1b1c73494c630e88a8f2ec2e73a8acb635bd0800b33",
+        "code": "ERR_ASSERTION",
+        "operator": "deepStrictEqual"
+      },
+      {
+        "from": "href=\"#calculator\"",
+        "to": "href=\"#missing\"",
+        "diagnosticSHA256": "0d2685d1a4220a9e5e228fa966bd3a3075b5e81b3f0d2e45bf91b72f14859d09",
+        "code": "ERR_ASSERTION",
+        "operator": "deepStrictEqual"
+      },
+      {
+        "from": "ct=website_cta",
+        "to": "ct=unreviewed",
+        "diagnosticSHA256": "2d993a7aaf3da647cae7b9732560b833e6a8db3394b01bdf430ca5de18c1f3a6",
+        "code": "ERR_ASSERTION",
+        "operator": "deepStrictEqual"
+      },
+      {
+        "from": "?v=splitacq20261207-1",
+        "to": "?v=changed",
+        "diagnosticSHA256": "b7167ec02f8bb5e47e1bf0bff13e756c68adc09654167beac92c16e421d6b6fd",
+        "code": "ERR_ASSERTION",
+        "operator": "deepStrictEqual"
+      },
+      {
+        "from": "data-action=\"use-example\"",
+        "to": "data-action=\"another-example\"",
+        "diagnosticSHA256": "b768289d07c1dfc697b57b66d825110a5b0a344cc076f748045a6cf02033bd33",
+        "code": "ERR_ASSERTION",
+        "operator": "deepStrictEqual"
+      },
+      {
+        "from": "headers=\"it-split-col-2 it-split-row-1\"",
+        "to": "headers=\"it-split-col-1\"",
+        "diagnosticSHA256": "7ebaa13240685fd9b6a8649f372a618cdb30afdc832508bf0b2b218d8eea1566",
+        "code": "ERR_ASSERTION",
+        "operator": "=="
+      },
+      {
+        "from": ">90 €</strong>",
+        "to": ">91 €</strong>",
+        "diagnosticSHA256": "d680bfb9aa6b1f27dfd8d6a9753117276dbb9e884621d1d3e965c3fea963d9e7",
+        "code": "ERR_ASSERTION",
+        "operator": "strictEqual"
+      },
+      {
+        "from": ">120 €</b>",
+        "to": ">121 €</b>",
+        "diagnosticSHA256": "481ea9bbe8d3be7e14bf0cc55acbd03fa6ccb5e5e898622be8b81ac9d79203dc",
+        "code": "ERR_ASSERTION",
+        "operator": "deepStrictEqual"
+      },
+      {
+        "from": "datetime=\"2026-11-06\"",
+        "to": "datetime=\"2026-11-07\"",
+        "diagnosticSHA256": "b48a47d3f4a561f6a6f205270ce9d5a663a02d5d46a56c1142d9e9eb597c5540",
+        "code": "ERR_ASSERTION",
+        "operator": "deepStrictEqual"
+      },
+      {
+        "from": "tabindex=\"-1\"",
+        "to": "tabindex=\"0\"",
+        "diagnosticSHA256": "7f541dcc072df9a1959314f922de07a29051628111088ba46c218bac589ffb36",
+        "code": "ERR_ASSERTION",
+        "operator": "strictEqual"
+      }
+    ]
+  }
+}

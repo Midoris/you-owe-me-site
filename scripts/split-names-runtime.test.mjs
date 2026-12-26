@@ -1,5 +1,5 @@
 import {createContinuationHistoricalProjection} from '../tests/helpers/reviewed-seo-continuation-20261226.mjs';
-const projectContinuation=createContinuationHistoricalProjection(["fr/outils/calculateur-partage-depenses/index.html", "de/tools/ausgaben-aufteilen/index.html", "ar/tools/split-expense-calculator/index.html"]);
+const projectContinuation=createContinuationHistoricalProjection(["fr/outils/calculateur-partage-depenses/index.html", "de/tools/ausgaben-aufteilen/index.html", "ar/tools/split-expense-calculator/index.html", "it/strumenti/calcolatore-spese-condivise/index.html"]);
 import {createSeoQueueHistoricalProjection} from '../tests/helpers/reviewed-seo-queue-20261226.mjs';
 const projectSeoQueue=createSeoQueueHistoricalProjection(["pt/ferramentas/calculadora-dividir-despesas/index.html"]);
 import {normalizeReviewedSplitPlReaderSource} from '../tests/helpers/reviewed-split-pl-reader.mjs';

@@ -1,3 +1,5 @@
+import {createContinuationHistoricalProjection,continuationReviews} from './reviewed-seo-continuation-20261226.mjs';
+const projectContinuation=createContinuationHistoricalProjection(['it/strumenti/calcolatore-spese-condivise/index.html']);
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import {parseStaticPage} from './static-dom.mjs';
@@ -84,6 +86,7 @@ export const splitItFragments=Object.freeze([
 ]);
 const hash=s=>createHash('sha256').update(s).digest('hex');
 export function normalizeReviewedSplitItReaderSource(source,file){
+ source=projectContinuation(source,file);
  const buffer=Buffer.isBuffer(source),text=buffer?source.toString('utf8'):source;
  if(file!==splitItReview.file||typeof text!=='string'||hash(text)!==splitItReview.after)return source;
  let restored=text;
@@ -93,19 +96,22 @@ export function normalizeReviewedSplitItReaderSource(source,file){
 }
 const attrs=e=>Object.fromEntries(e.attributes),text=e=>e.textContent.trim().replace(/\s+/g,' '),items=(d,s)=>d.querySelectorAll(s).map(e=>({attrs:attrs(e),text:text(e)})),sorted=a=>a.slice().sort((x,y)=>JSON.stringify(x).localeCompare(JSON.stringify(y)));
 export function assertReviewedSplitItReader(source,original,read){
- assert.equal(hash(source),splitItReview.after,'120 exact active HTML');assert.equal(hash(original),splitItReview.before,'120 immutable9f HTML');
+ assert.equal(hash(projectContinuation(source,splitItReview.file)),splitItReview.after,'120 exact historical reader HTML after separately pinned SEO metadata');assert.equal(hash(original),splitItReview.before,'120 immutable9f HTML');
  assert.equal(hash(read(splitItReview.cssFile)),splitItReview.css,'120 exact active extension');for(const[f,h]of Object.entries(splitItReview.assets))assert.equal(hash(read(f)),h,'120 actual dependency '+f);
  return assertSplitItSemantics(source,original,read);
 }
 export function assertSplitItSemantics(source,original,read){
- const d=parseStaticPage(source),p=parseStaticPage(original);
+ const d=parseStaticPage(source),p=parseStaticPage(original),seo=continuationReviews[splitItReview.file];
+ assert.ok(seo,"separately admitted current SEO metadata");
  assert.equal(d.querySelector('html').getAttribute('lang'),'it');assert.equal(d.querySelector('body').getAttribute('class').split(' ')[0],'reader-page');
  assert.equal(d.querySelectorAll('main#main').length,1);assert.equal(d.querySelectorAll('#calculator').length,1);
  assert.equal(text(d.querySelector('title')),text(p.querySelector('title')));
  for(const selector of['link[rel="canonical"]','link[rel="alternate"]'])assert.deepEqual(items(d,selector),items(p,selector));
- assert.deepEqual(d.querySelectorAll('meta').filter(e=>e.getAttribute('name')!=='viewport').map(attrs),p.querySelectorAll('meta').filter(e=>e.getAttribute('name')!=='viewport').map(attrs));
+ const expectedMeta=p.querySelectorAll('meta').filter(e=>e.getAttribute('name')!=='viewport').map(e=>{const a=attrs(e),key=a.name||a.property;if(['description','og:description','twitter:description'].includes(key))a.content=seo.expected_meta[key];return a});
+ assert.deepEqual(d.querySelectorAll('meta').filter(e=>e.getAttribute('name')!=='viewport').map(attrs),expectedMeta,'current native metadata matches separately reviewed SEO fields');
  assert.equal(d.querySelector('meta[name="viewport"]').getAttribute('content'),'width=device-width, initial-scale=1');
- const schemas=s=>[...s.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map(m=>JSON.parse(m[1]));assert.deepEqual(schemas(source),schemas(original));
+ const schemas=s=>[...s.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map(m=>JSON.parse(m[1]));const expectedSchema=schemas(original),nodes=v=>Array.isArray(v)?v.flatMap(nodes):v&&typeof v==='object'?[v,...Object.values(v).flatMap(nodes)]:[];
+ assert.equal(seo.jsonld_checks.length,1);const check=seo.jsonld_checks[0];assert.equal(check.type,'WebPage');assert.equal(check.property,'description');const targets=nodes(expectedSchema).filter(n=>n['@type']==='WebPage');assert.equal(targets.length,1);targets[0].description=check.value;assert.deepEqual(schemas(source),expectedSchema,'current native schema matches the one reviewed WebPage description');
  assert.deepEqual(items(d,'a'),items(p,'a'),'every original href/attribute/name/order');
  assert.deepEqual(items(d,'time'),items(p,'time'),'exact original date values/attributes');
  for(const selector of['h1','h2','h3','h4','h5','time'])assert.deepEqual(d.querySelectorAll(selector).map(text),p.querySelectorAll(selector).map(text),selector);

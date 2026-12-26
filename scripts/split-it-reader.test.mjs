@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import vm from 'node:vm';
 import {execFileSync} from 'node:child_process';
-import {webcrypto} from 'node:crypto';
+import {webcrypto,createHash} from 'node:crypto';
 import {parseStaticPage} from '../tests/helpers/static-dom.mjs';
 import {splitItReview as r,splitItFragments as fragments,normalizeReviewedSplitItReaderSource as normalize,assertReviewedSplitItReader as guard,assertSplitItSemantics as semantics} from '../tests/helpers/reviewed-split-it-reader.mjs';
 const read=f=>fs.readFileSync(new URL('../'+f,import.meta.url)),source=read(r.file).toString(),original=execFileSync('git',['show','9f9ffa29:'+r.file],{encoding:'utf8'});
@@ -50,4 +50,10 @@ test('120 copy native success, local fallback and refusal use current markup wit
   if(options.fallbackFails){assert.equal(status,'Non è stato possibile copiare il risultato.');assert.equal(e.copied.length,0)}else{assert.equal(status,'Riepilogo e link al calcolatore copiati.');assert.equal(e.copied.at(-1),expected);assert.match(expected,/https:\/\/you-owe-me.com\/it\/strumenti\/calcolatore-spese-condivise\//);assert(e.events.some(e=>e.type==='youoweme:split-calculator-event'&&e.detail.eventName==='split_summary_copied'))}
   assert.equal(e.query('[data-action="copy-summary"]').disabled,false);assert.equal(e.doc.querySelectorAll('textarea').length,0);assert.equal(e.requests.length,0);
  }
+});
+
+test('120 native current semantics retain the exact ten pre-SEO negative failure diagnostics',()=>{
+ const calibration=JSON.parse(read('tests/fixtures/seo-continuation-066-reviewed.json')).semanticNegativeCalibration,hash=s=>createHash('sha256').update(s).digest('hex');assert.equal(calibration.cases.length,10);assert.equal(calibration.positiveOldAndCurrent,true);
+ const priorHelper=execFileSync('git',['show',calibration.helperBase+':tests/helpers/reviewed-split-it-reader.mjs'],{encoding:'utf8'});assert.equal(hash(priorHelper),calibration.helperSHA256);assert.doesNotThrow(()=>semantics(source,original,read));
+ for(const check of calibration.cases){const changed=source.replace(check.from,check.to);assert.notEqual(changed,source);let error;try{semantics(changed,original,read)}catch(e){error=e}assert.ok(error,check.from+' must fail');assert.equal(hash(error.message),check.diagnosticSHA256,check.from+' exact original diagnostic');assert.equal(error.code,check.code);assert.equal(error.operator,check.operator)}
 });
