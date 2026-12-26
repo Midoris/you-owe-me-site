@@ -1,0 +1,29 @@
+{
+  "rank": 17,
+  "base": "9f3001f593456935384e05c8e1f0402a2661f588",
+  "files": {
+    "tools/couple-shared-expense-balance-calculator/index.html": {
+      "before": "61a7137fc3f6a62fb69eb4278b3fe9f8f38c282210d1aa65723d06563b945eaa",
+      "after": "5fd28411e67dd392ca790380c3f52cd6ed7c229de65a99fb81342ae115de1d73",
+      "fragments": [
+        [
+          "\n          <section class=\"lt-toolsHero cb-hero\">\n            <div class=\"lt-toolsHeroCopy\"><header class=\"major\"><h1>Shared Expense Calculator <em>for Couples</em></h1></header><p class=\"lt-heroBody\">Choose a split and enter what each of you paid for shared bills. Include transfers between you to see who still owes what.</p></div>\n            <div class=\"cb-heroExample motion-paused\" data-motion><div class=\"cb-example-amount\" aria-hidden=\"true\"><div class=\"cb-example-math\"><span>$152 + $60 = $212</span><span>$106 each · $30 already sent</span></div><div class=\"cb-example-left\"><span>Alex → Mia</span><strong>$16</strong></div></div><p>Splitting $212 equally? Mia paid $152 and Alex paid $60. Alex’s share is $106, so after sending Mia $30, Alex has $16 left to pay.</p>\n              <div class=\"cb-startActions\"><button type=\"button\" class=\"cb-secondaryButton\" data-action=\"load-example\" data-scroll-to-calculator>Load $16 example</button><a href=\"#worked-example\" class=\"lt-textCta\">See the math</a></div>\n",
+          "\n          <section class=\"lt-toolsHero cb-hero\">\n            <div class=\"lt-toolsHeroCopy\"><header class=\"major\"><h1>Shared Expense Calculator <em>for Couples</em></h1></header><p class=\"lt-heroBody\">Enter what you each paid. See who owes whom after transfers.</p></div>\n            <div class=\"cb-heroExample motion-paused\" data-motion><div class=\"cb-example-amount\" aria-hidden=\"true\"><div class=\"cb-example-math\"><span>$152 + $60 = $212</span><span>$106 each · $30 already sent</span></div><div class=\"cb-example-left\"><span>Alex → Mia</span><strong>$16</strong></div></div><p>Splitting $212 equally? Mia paid $152 and Alex paid $60. Alex’s share is $106, so after sending Mia $30, Alex has $16 left to pay.</p>\n              <div class=\"cb-startActions\"><button type=\"button\" class=\"cb-secondaryButton\" data-action=\"load-example\" data-scroll-to-calculator>Load $16 example</button><a href=\"#worked-example\" class=\"lt-textCta\">See the math</a></div>\n"
+        ]
+      ],
+      "expected_title": "Shared Expense Calculator for Couples | Who Pays Whom?",
+      "expected_titles": {
+        "og": "Shared Expense Calculator for Couples | Who Pays Whom?",
+        "twitter": "Shared Expense Calculator for Couples | Who Pays Whom?"
+      },
+      "expected_description": "Enter what each partner paid. Split costs 50/50, by income, by category or by custom percentages. Include money already sent to see who would pay whom.",
+      "jsonld_checks": [],
+      "text_checks": [
+        {
+          "selector": ".lt-toolsHeroCopy p.lt-heroBody",
+          "text": "Choose a split and enter what each of you paid for shared bills. Include transfers between you to see who still owes what."
+        }
+      ]
+    }
+  }
+}

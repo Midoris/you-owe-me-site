@@ -1,3 +1,5 @@
+import {createSeoQueueHistoricalProjection} from '../tests/helpers/reviewed-seo-queue-20261226.mjs';
+const projectSeoQueue=createSeoQueueHistoricalProjection(["tools/couple-shared-expense-balance-calculator/index.html"]);
 import {normalizeReviewedCoupleBalanceReaderSource,assertActiveCoupleBalanceReader,coupleBalanceReaderReview,coupleBalanceReaderFragments} from '../tests/helpers/reviewed-couple-balance-reader.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -7,7 +9,7 @@ import {parseStaticPage} from '../tests/helpers/static-dom.mjs';
 import {assertExactReviewedInverses} from '../tests/helpers/exact-reviewed-inverses.mjs';
 import {normalizeReviewedJapaneseReminderOpeningSource,normalizeReviewedCoupleCalculatorOpeningSource,normalizeReviewedSeoSource} from '../tests/helpers/reviewed-language-copy.mjs';
 const base='7bcdece7e2a5ba3068fc8ff9c89d59fc4483b488',file='tools/couple-shared-expense-balance-calculator/index.html',cssFile='styles/couple-shared-expense-balance-calculator.css',jsFile='scripts/couple-shared-expense-balance-calculator.js',route='/tools/couple-shared-expense-balance-calculator/';
-const read=f=>normalizeReviewedCoupleBalanceReaderSource(readFileSync(new URL('../'+f,import.meta.url),'utf8'),f),old=f=>execFileSync('git',['show',base+':'+f],{encoding:'utf8',maxBuffer:10*1024*1024}),html=read(file),prior=old(file),doc=parseStaticPage(html),before=parseStaticPage(prior),attrs=n=>{assert.ok(n);return Object.fromEntries(n.attributes);},text=n=>{assert.ok(n);return n.textContent.trim().replace(/\s+/g,' ');},serialize=n=>({tag:n.tagName,attrs:attrs(n),text:n._text,children:n.children.map(serialize)});
+const read=f=>normalizeReviewedCoupleBalanceReaderSource(projectSeoQueue(readFileSync(new URL('../'+f,import.meta.url),'utf8'),f),f),old=f=>execFileSync('git',['show',base+':'+f],{encoding:'utf8',maxBuffer:10*1024*1024}),html=read(file),prior=old(file),doc=parseStaticPage(html),before=parseStaticPage(prior),attrs=n=>{assert.ok(n);return Object.fromEntries(n.attributes);},text=n=>{assert.ok(n);return n.textContent.trim().replace(/\s+/g,' ');},serialize=n=>({tag:n.tagName,attrs:attrs(n),text:n._text,children:n.children.map(serialize)});
 
 test('couple calculator exact inverses retain original bytes, unique mutations and all historical guarantees',()=>assertExactReviewedInverses({files:[file,cssFile,jsFile,'content/content-registry.mjs','sitemap.xml'],admissions:JSON.parse(read('tests/fixtures/couple-calculator-opening-reviewed-admissions.json')),readSource:read,readBase:old,prepareCurrent:normalizeReviewedJapaneseReminderOpeningSource,normalize:normalizeReviewedCoupleCalculatorOpeningSource,normalizeAll:normalizeReviewedSeoSource}));
 
@@ -36,7 +38,7 @@ test('app continuation preserves all Store hooks and actual QR, with local style
 
 //029 reader admission is evaluated on the active document as well as its exact
 //inverse. Historical assertions above remain unchanged behind that inverse.
-const reader029Raw=readFileSync(new URL('../'+file,import.meta.url),'utf8');
+const reader029Raw=projectSeoQueue(readFileSync(new URL('../'+file,import.meta.url),'utf8'),file);
 const reader029Base=execFileSync('git',['show','9f9ffa29e9e0e199339aa4150a39f10ab9e9047d:'+file],{encoding:'utf8'});
 const reader029Css=readFileSync(new URL('../'+coupleBalanceReaderReview.cssFile,import.meta.url),'utf8');
 const reader029Controller=readFileSync(new URL('../'+jsFile,import.meta.url),'utf8');

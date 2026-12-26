@@ -1,3 +1,5 @@
+import {createSeoQueueHistoricalProjection} from '../tests/helpers/reviewed-seo-queue-20261226.mjs';
+const projectSeoQueue=createSeoQueueHistoricalProjection(["tools/couple-shared-expense-balance-calculator/index.html"]);
 import {normalizeReviewedCoupleBalanceReaderSource} from '../tests/helpers/reviewed-couple-balance-reader.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -5,7 +7,7 @@ import {readFileSync} from 'node:fs';
 import {execFileSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
 import {normalizeReviewedLoanSolutionEditorialSource,normalizeReviewedCoupleCalcEditorialSource,normalizeReviewedSeoSource,normalizeReviewedKoreanMoneyOwedIntegration,normalizeReviewedAssetHash} from '../tests/helpers/reviewed-language-copy.mjs';
-const read=file=>normalizeReviewedCoupleBalanceReaderSource(readFileSync(new URL('../'+file,import.meta.url),'utf8'),file);
+const read=file=>normalizeReviewedCoupleBalanceReaderSource(projectSeoQueue(readFileSync(new URL('../'+file,import.meta.url),'utf8'),file),file);
 const base='1f37d90b36835e1202aa8baa8ccb2725eb823a00';
 const old=file=>execFileSync('git',['show',base+':'+file],{encoding:'utf8'});
 const admissions=JSON.parse(read('tests/fixtures/couple-calc-editorial-reviewed-admissions.json'));
