@@ -1,3 +1,7 @@
+import {normalizeReviewedRemindTop10Source} from './reviewed-remind-top10.mjs';
+import {inverse as restoreBorrowTop10Source} from './reviewed-borrow-top10.mjs';
+import {inverse as restoreDeclineTop10Source} from './reviewed-decline-top10.mjs';
+import {inverse as restorePaybackTop10Source} from './reviewed-payback-top10.mjs';
 import {restoreReviewedSplitTop10Source} from "./reviewed-split-top10.mjs";
 import fs from "node:fs";
 import {normalizeReviewedSplitContinuationSource} from "./reviewed-split-continuation.mjs";
@@ -353,6 +357,7 @@ export function normalizeReviewedScreenLayoutSource(source, file) {
 // Only the approved screenshot tags, image metadata and captions on these paths.
 // Some identical tags are reused in the feature summary and its detail view.
 export function normalizeReviewedScreensSource(source, file) {
+  for (const restore of [normalizeReviewedRemindTop10Source, restoreBorrowTop10Source, restoreDeclineTop10Source, restorePaybackTop10Source]) source = restore(source, file);
   source = restoreReviewedSplitTop10Source(source, file);
   source = normalizeReviewedScreenLayoutSource(source, file);
   const changes = screenshotAdmissions[file];

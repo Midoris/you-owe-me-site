@@ -67,7 +67,7 @@ test('one standard handoff pairs the ordinary Store badge and QR without carryin
   assert.equal(handoff.hidden,true,'no-JS keeps the ordinary badge instead of a broken QR control');
   assert.equal(handoff.querySelector('[data-iphone-handoff-qr]').getAttribute('src'),'/images/shared/iphone-handoff/money-owed.png');
   assert.equal(handoff.querySelector('.iphone-handoff__fallback').getAttribute('href'),store);
-  assert.match(html,/your message is not imported/);
+  assert.ok(env.document.querySelectorAll('p').some(node=>node.textContent==='Your message isn’t imported.'),'exact approved manual-entry boundary remains readable');
   assert.match(html,/\/scripts\/iphone-handoff\.mjs\?v=iphone-handoff-phase-d-20260914-1/);
   assert.match(html,/\/scripts\/analytics\.js\?v=editorial20261130-7/);
   assert.match(normalizeReviewedRunningBalanceEditorialSource(analytics,'scripts/analytics.js'),/\.\/iphone-handoff-analytics-bridge\.mjs\?v=editorial20261130-9/);

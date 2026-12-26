@@ -1,3 +1,4 @@
+import {inverse as restoreTop10Route} from './reviewed-borrow-top10.mjs';
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import {parseStaticPage} from './static-dom.mjs';
@@ -61,7 +62,7 @@ export const friendRequestReaderFragments=Object.freeze([
   ]
 ].map(p=>Object.freeze(p)));
 const sha=s=>createHash('sha256').update(s).digest('hex'),asText=s=>Buffer.isBuffer(s)?s.toString():String(s),count=(s,p)=>s.split(p).length-1;
-export function normalizeReviewedFriendRequestReaderSource(source,file){const r=friendRequestReaderReview;if(file!==r.file||sha(source)!==r.after)return source;let result=asText(source);for(const[now,was]of friendRequestReaderFragments){if(count(asText(source),now)!==1||count(result,now)!==1)return source;result=result.replace(now,()=>was)}assert.equal(sha(result),r.before,'052 exact9f inverse');return Buffer.isBuffer(source)?Buffer.from(result):result}
+export function normalizeReviewedFriendRequestReaderSource(source,file){source=restoreTop10Route(source,file);const r=friendRequestReaderReview;if(file!==r.file||sha(source)!==r.after)return source;let result=asText(source);for(const[now,was]of friendRequestReaderFragments){if(count(asText(source),now)!==1||count(result,now)!==1)return source;result=result.replace(now,()=>was)}assert.equal(sha(result),r.before,'052 exact9f inverse');return Buffer.isBuffer(source)?Buffer.from(result):result}
 export function assertFriendRequestReaderPins(actual,original,css,controllers){const r=friendRequestReaderReview;assert.equal(sha(original),r.before);assert.equal(sha(actual),r.after);assert.equal(sha(css),r.css);for(const[f,pin]of Object.entries(r.controllers))assert.equal(sha(controllers[f]),pin,f);assert.equal(normalizeReviewedFriendRequestReaderSource(actual,r.file),original)}
 const text=n=>n.textContent.replace(/\s+/g,' ').trim(),attrs=(n,ignore=[])=>Object.fromEntries([...n.attributes].filter(([k])=>!ignore.includes(k)).sort(([a],[b])=>a.localeCompare(b))),rec=(n,ignore=[])=>({tag:n.tagName,attrs:attrs(n,ignore)}),sort=a=>a.sort((a,b)=>JSON.stringify(a).localeCompare(JSON.stringify(b)));
 export function assertFriendRequestReaderSemantics(actual,original,css){const d=parseStaticPage(asText(actual)),o=parseStaticPage(asText(original)),q=(p,s)=>s==='button:not(.menu)'?p.querySelectorAll('button').filter(n=>!n.className.split(/\s+/).includes('menu')):p.querySelectorAll(s);

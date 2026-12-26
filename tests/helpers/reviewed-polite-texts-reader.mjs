@@ -1,3 +1,4 @@
+import {normalizeReviewedRemindTop10Source as restoreTop10Route} from './reviewed-remind-top10.mjs';
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import {parseStaticPage} from './static-dom.mjs';
@@ -44,7 +45,7 @@ export const politeTextsReaderFragments=Object.freeze([
   ]
 ].map(Object.freeze));
 const sha=v=>createHash('sha256').update(v).digest('hex');
-export function normalizeReviewedPoliteTextsReaderSource(source,file){
+export function normalizeReviewedPoliteTextsReaderSource(source,file){source=restoreTop10Route(source,file);
  const r=politeTextsReaderReview;if(file!==r.file||sha(source)!==r.after)return source;
  let text=Buffer.isBuffer(source)?source.toString('utf8'):source;
  for(const[now,was]of politeTextsReaderFragments){if(text.split(now).length!==2)return source;text=text.replace(now,()=>was)}

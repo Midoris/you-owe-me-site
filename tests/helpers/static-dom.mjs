@@ -32,7 +32,10 @@ export class StaticNode {
     this._text = String(value);
   }
   get classList() {
-    return { toggle: (name, force) => {
+    return {
+      add: (...names) => { const classes=new Set(this.className.split(/\s+/).filter(Boolean)); for(const name of names)classes.add(name); this.className=[...classes].join(" "); },
+      remove: (...names) => { const classes=new Set(this.className.split(/\s+/).filter(Boolean)); for(const name of names)classes.delete(name); this.className=[...classes].join(" "); },
+      toggle: (name, force) => {
       const classes = new Set(this.className.split(/\s+/).filter(Boolean));
       const add = force === undefined ? !classes.has(name) : force;
       add ? classes.add(name) : classes.delete(name);

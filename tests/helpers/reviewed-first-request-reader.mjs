@@ -1,3 +1,4 @@
+import {inverse as restoreTop10Route} from './reviewed-payback-top10.mjs';
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import {parseStaticPage} from './static-dom.mjs';
@@ -62,7 +63,7 @@ export const firstRequestReaderFragments=Object.freeze([
   ]
 ]);
 const text=s=>Buffer.isBuffer(s)?s.toString():String(s),hash=s=>createHash('sha256').update(s).digest('hex');
-export function normalizeReviewedFirstRequestReaderSource(value,file){const raw=text(value);if(file!==firstRequestReaderReview.file||hash(raw)!==firstRequestReaderReview.after)return value;let result=raw;for(const[now,was]of firstRequestReaderFragments){if(result.split(now).length!==2)return value;result=result.replace(now,()=>was)}if(hash(result)!==firstRequestReaderReview.before)return value;return Buffer.isBuffer(value)?Buffer.from(result):result}
+export function normalizeReviewedFirstRequestReaderSource(value,file){value=restoreTop10Route(value,file);const raw=text(value);if(file!==firstRequestReaderReview.file||hash(raw)!==firstRequestReaderReview.after)return value;let result=raw;for(const[now,was]of firstRequestReaderFragments){if(result.split(now).length!==2)return value;result=result.replace(now,()=>was)}if(hash(result)!==firstRequestReaderReview.before)return value;return Buffer.isBuffer(value)?Buffer.from(result):result}
 const attrs=n=>Object.fromEntries([...n.attributes].sort(([a],[b])=>a.localeCompare(b))),q=(d,s)=>d.querySelectorAll(s),clean=s=>s.replace(/\s+/g,' ').trim();
 export function assertFirstRequestReaderActive(actual,original,css){
  const d=parseStaticPage(text(actual)),o=parseStaticPage(text(original));assert.deepEqual(attrs(d.querySelector('html')),attrs(o.querySelector('html')));assert.deepEqual(d.querySelector('body').className.split(' '),['reader-page','article',...o.querySelector('body').className.split(' ').filter(n=>n!=='is-preload')]);for(const sel of ['title','meta','link[rel="canonical"]','link[rel="alternate"]','script[type="application/ld+json"]','time'])assert.deepEqual(q(d,sel).map(n=>[attrs(n),n.textContent]),q(o,sel).map(n=>[attrs(n),n.textContent]),sel);

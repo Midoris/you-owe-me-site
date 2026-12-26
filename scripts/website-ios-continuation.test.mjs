@@ -162,7 +162,19 @@ test("real successful reminder copies move the same prompt; gift/help restore it
     assert.equal(document.querySelector("[data-post-copy-app-prompt]"), prompt);
     assert.equal(prompt.parentNode, id.startsWith("promised-") ? home : button.parentNode.parentNode);
     if (!id.startsWith("promised-")) assert.equal(prompt.parentNode.children.indexOf(prompt), prompt.parentNode.children.indexOf(button.parentNode) + 1);
-    assert.equal(prompt.querySelector("[data-reminder-tracking-eyebrow]").textContent, id.startsWith("promised-") ? "After the reminder" : "Reminder copied");
+    assert.equal(prompt.querySelector("[data-reminder-tracking-eyebrow]"), null, "the approved duplicate success eyebrow was removed");
+    assert.equal(prompt.querySelector("#polite-reminder-post-copy-title").textContent,"Before you follow up");
+    const expectedMessage=id==="polite-clear-reminder"
+      ? "Enter the $45 in You Owe Me and set a private reminder for Friday. If Alex pays $20, record it and you’ll see $25 left."
+      : id==="partial-repayment-reminder"
+        ? "Enter the $45 for dinner and the $20 payment in You Owe Me. You’ll see the $25 left the next time you check."
+        : "Enter what’s owed in You Owe Me. Record each payment and set a private reminder to check the balance before you text again.";
+    assert.equal(prompt.querySelector(".polite-reminder-post-copy__message").textContent,expectedMessage);
+    assert.ok(button.parentNode.className.split(/\s+/).includes("is-copy-success"));
+    assert.equal(button.textContent,"Copied");
+    const feedback=button.parentNode.querySelector("[data-copy-feedback]");
+    assert.equal(feedback.getAttribute("aria-live"),"polite");
+    assert.equal(feedback.getAttribute("aria-hidden"),null);
   }
   assert.equal(copied.length, 5); assert.equal(events.length, 5);
   fail = true;

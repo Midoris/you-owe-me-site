@@ -1,3 +1,4 @@
+import {inverse as restoreBorrowTop10Source} from '../tests/helpers/reviewed-borrow-top10.mjs';
 import {normalizeReviewedFriendRequestReaderSource,assertFriendRequestReaderSemantics,friendRequestReaderReview} from '../tests/helpers/reviewed-friend-request-reader.mjs';
 import {execFileSync} from 'node:child_process';
 import {parseStaticPage} from '../tests/helpers/static-dom.mjs';
@@ -168,7 +169,7 @@ test("EXP-008 sends friend template and record copies through the existing two e
 // above continue to inspect their exact pre-reader authored layout.
 test('EXP-008 active reader retains the original seven ordered choices, immediate hero copy and record-to-story path',async()=>{
  const actual=await readFile(new URL(routePath,root),'utf8'),original=execFileSync('git',['show','9f9ffa29:'+routePath],{encoding:'utf8'}),css=await readFile(new URL(friendRequestReaderReview.cssFile,root),'utf8'),doc=parseStaticPage(actual);
- assertFriendRequestReaderSemantics(actual,original,css);
+ assertFriendRequestReaderSemantics(restoreBorrowTop10Source(actual,routePath),original,restoreBorrowTop10Source(css,friendRequestReaderReview.cssFile));
  const ids=doc.querySelector('#copyable-text-examples').querySelectorAll('[data-template-id]').map(n=>n.getAttribute('data-template-id'));
  assert.deepEqual(ids,['short-ask','clear-ask-with-repayment-plan','cannot-promise-exact-date','cover-something-temporarily','slightly-more-personal','respectful-reply-if-no','reply-after-yes']);
  const hero=doc.querySelector('.fr-hero'),figure=hero.querySelector('#friend-borrow-worked-example');assert.ok(figure);assert.equal(figure.querySelector('blockquote').textContent,'Hey Maya, could I borrow $60 to cover groceries until payday? I can pay you back Friday. Totally okay if you can’t.');assert.equal(figure.querySelector('[data-copy-template]').getAttribute('data-copy-template'),'friend-ask-example');assert.equal(figure.querySelector('button').textContent,'Copy example');assert.equal(figure.querySelector('button').hasAttribute('data-friend-borrow-post-copy-eligible'),false);assert.deepEqual(hero.querySelectorAll('.fr-hero-actions a').map(n=>n.getAttribute('href')),['#copyable-text-examples','#simple-record']);
