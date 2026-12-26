@@ -1,0 +1,45 @@
+{
+  "rank": 80,
+  "base": "59227b8732c101e8137402d7c1cd17dbb9bf1e39",
+  "route": "/tools/roommate-move-in-checklist/",
+  "visible": false,
+  "substantive": false,
+  "date_review_required": false,
+  "files": {
+    "tools/roommate-move-in-checklist/index.html": {
+      "before": "dcb9c8b0031c6063b5c1c404e3ca65d94489b28b84cb47b8371e6c4eda3917b7",
+      "after": "d9034a2efbc6deaccb1dfc8cbcadd773e8f5a74cbee99dad45078bf09a67d656",
+      "fragments": [
+        [
+          "<!DOCTYPE HTML>\n<html lang=\"en\"><head><meta charset=\"utf-8\" /><title>Free Roommate Move-In Checklist and Excel Spreadsheet</title><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" /><meta name=\"apple-itunes-app\" content=\"app-id=1147058670, affiliate-data=pt=117888502&amp;ct=website_smart_banner\" /><meta name=\"robots\" content=\"index, follow\" /><meta name=\"description\" content=\"Plan who brings what, who owns each item and what you still need to buy. Download the Excel planner with a worked example or start with the CSV checklist.\" /><link rel=\"canonical\" href=\"https://you-owe-me.com/tools/roommate-move-in-checklist/\" /><link rel=\"icon\" href=\"/favicon.ico\" sizes=\"any\" /><link rel=\"apple-touch-icon\" href=\"/images/shared/brand/icon_3_0.png\" />\n<meta property=\"og:title\" content=\"Free Roommate Move-In Checklist and Excel Spreadsheet\" /><meta property=\"og:description\" content=\"Plan who brings what, who owns each item and what you still need to buy. Download the Excel planner with a worked example or start with the CSV checklist.\" /><meta property=\"og:type\" content=\"website\" /><meta property=\"og:url\" content=\"https://you-owe-me.com/tools/roommate-move-in-checklist/\" /><meta property=\"og:image\" content=\"https://you-owe-me.com/images/shared/brand/icon_3_0.png\" /><meta property=\"og:image:alt\" content=\"You Owe Me app icon\" /><meta name=\"twitter:image\" content=\"https://you-owe-me.com/images/shared/brand/icon_3_0.png\" /><meta name=\"twitter:card\" content=\"summary_large_image\" /><meta name=\"twitter:title\" content=\"Free Roommate Move-In Checklist and Excel Spreadsheet\" /><meta name=\"twitter:description\" content=\"Plan who brings what, who owns each item and what you still need to buy. Download the Excel planner with a worked example or start with the CSV checklist.\" />\n<script type=\"application/ld+json\">{\n  \"@context\": \"https://schema.org\",\n",
+          "<!DOCTYPE HTML>\n<html lang=\"en\"><head><meta charset=\"utf-8\" /><title>Roommate Move-In Checklist &amp; Who-Brings-What Spreadsheet</title><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" /><meta name=\"apple-itunes-app\" content=\"app-id=1147058670, affiliate-data=pt=117888502&amp;ct=website_smart_banner\" /><meta name=\"robots\" content=\"index, follow\" /><meta name=\"description\" content=\"Plan who brings what, avoid duplicate purchases, and agree on shared costs before moving in. Free roommate move-in checklist and Excel or CSV planner.\" /><link rel=\"canonical\" href=\"https://you-owe-me.com/tools/roommate-move-in-checklist/\" /><link rel=\"icon\" href=\"/favicon.ico\" sizes=\"any\" /><link rel=\"apple-touch-icon\" href=\"/images/shared/brand/icon_3_0.png\" />\n<meta property=\"og:title\" content=\"Roommate Move-In Checklist &amp; Who-Brings-What Spreadsheet\" /><meta property=\"og:description\" content=\"Plan who brings what, avoid duplicate purchases, and agree on shared costs before moving in. Free roommate move-in checklist and Excel or CSV planner.\" /><meta property=\"og:type\" content=\"website\" /><meta property=\"og:url\" content=\"https://you-owe-me.com/tools/roommate-move-in-checklist/\" /><meta property=\"og:image\" content=\"https://you-owe-me.com/images/shared/brand/icon_3_0.png\" /><meta property=\"og:image:alt\" content=\"You Owe Me app icon\" /><meta name=\"twitter:image\" content=\"https://you-owe-me.com/images/shared/brand/icon_3_0.png\" /><meta name=\"twitter:card\" content=\"summary_large_image\" /><meta name=\"twitter:title\" content=\"Roommate Move-In Checklist &amp; Who-Brings-What Spreadsheet\" /><meta name=\"twitter:description\" content=\"Plan who brings what, avoid duplicate purchases, and agree on shared costs before moving in. Free roommate move-in checklist and Excel or CSV planner.\" />\n<script type=\"application/ld+json\">{\n  \"@context\": \"https://schema.org\",\n"
+        ],
+        [
+          "    {\n      \"@type\": \"WebPage\",\n      \"name\": \"Free Roommate Move-In Checklist and Excel Spreadsheet\",\n      \"description\": \"Plan who brings what, who owns each item and what you still need to buy. Download the Excel planner with a worked example or start with the CSV checklist.\",\n      \"url\": \"https://you-owe-me.com/tools/roommate-move-in-checklist/\",\n      \"datePublished\": \"2026-10-27\",\n",
+          "    {\n      \"@type\": \"WebPage\",\n      \"name\": \"Roommate Move-In Checklist & Who-Brings-What Spreadsheet\",\n      \"description\": \"Plan who brings what, avoid duplicate purchases, and agree on shared costs before moving in. Free roommate move-in checklist and Excel or CSV planner.\",\n      \"url\": \"https://you-owe-me.com/tools/roommate-move-in-checklist/\",\n      \"datePublished\": \"2026-10-27\",\n"
+        ]
+      ],
+      "expected_title": "Free Roommate Move-In Checklist and Excel Spreadsheet",
+      "expected_meta": {
+        "og:title": "Free Roommate Move-In Checklist and Excel Spreadsheet",
+        "twitter:title": "Free Roommate Move-In Checklist and Excel Spreadsheet",
+        "description": "Plan who brings what, who owns each item and what you still need to buy. Download the Excel planner with a worked example or start with the CSV checklist.",
+        "og:description": "Plan who brings what, who owns each item and what you still need to buy. Download the Excel planner with a worked example or start with the CSV checklist.",
+        "twitter:description": "Plan who brings what, who owns each item and what you still need to buy. Download the Excel planner with a worked example or start with the CSV checklist."
+      },
+      "jsonld_checks": [
+        {
+          "type": "WebPage",
+          "property": "name",
+          "value": "Free Roommate Move-In Checklist and Excel Spreadsheet"
+        },
+        {
+          "type": "WebPage",
+          "property": "description",
+          "value": "Plan who brings what, who owns each item and what you still need to buy. Download the Excel planner with a worked example or start with the CSV checklist."
+        }
+      ],
+      "jsonld_software_removed": []
+    }
+  }
+}
