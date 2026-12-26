@@ -1,0 +1,44 @@
+{
+  "rank": 89,
+  "base": "59227b8732c101e8137402d7c1cd17dbb9bf1e39",
+  "route": "/blog/how-to-split-costs-when-people-pay-at-different-times/",
+  "visible": false,
+  "substantive": false,
+  "date_review_required": false,
+  "files": {
+    "blog/how-to-split-costs-when-people-pay-at-different-times/index.html": {
+      "before": "b6d9f01b1964f760729f2ba85c3595e302842c3d4e67ba8855be49f9ce0d2c0a",
+      "after": "4fdcd13217ec197dca77273661d5dc7ab1c20423feaaae67cf7e98cfb82e8028",
+      "fragments": [
+        [
+          "    <meta\n      name=\"description\"\n      content=\"Three friends paid $72, $54 and $24 on different days. See how to split the $150 total, work out who pays whom and count any money already paid back.\"\n    />\n    <meta property=\"og:title\" content=\"How to Split Costs When People Pay at Different Times | You Owe Me\" />\n    <meta\n      property=\"og:description\"\n      content=\"Three friends paid $72, $54 and $24 on different days. See how to split the $150 total, work out who pays whom and count any money already paid back.\"\n    />\n    <meta property=\"og:site_name\" content=\"You Owe Me\" />\n",
+          "    <meta\n      name=\"description\"\n      content=\"Learn how to split shared costs when people paid at different times, repaid partly, or covered different expenses. Includes examples, a decision table, and next-step tools.\"\n    />\n    <meta property=\"og:title\" content=\"How to Split Costs When People Pay at Different Times | You Owe Me\" />\n    <meta\n      property=\"og:description\"\n      content=\"Learn how to split shared costs when people paid at different times, repaid partly, or covered different expenses. Includes examples, a decision table, and next-step tools.\"\n    />\n    <meta property=\"og:site_name\" content=\"You Owe Me\" />\n"
+        ],
+        [
+          "    <meta\n      name=\"twitter:description\"\n      content=\"Three friends paid $72, $54 and $24 on different days. See how to split the $150 total, work out who pays whom and count any money already paid back.\"\n    />\n    <meta name=\"twitter:image\" content=\"https://you-owe-me.com/images/blog/how-to-split-costs-when-people-pay-at-different-times/how-to-split-costs-when-people-pay-at-different-times-hero.webp\" />\n",
+          "    <meta\n      name=\"twitter:description\"\n      content=\"Learn how to split shared costs when people paid at different times, repaid partly, or covered different expenses. Includes examples, a decision table, and next-step tools.\"\n    />\n    <meta name=\"twitter:image\" content=\"https://you-owe-me.com/images/blog/how-to-split-costs-when-people-pay-at-different-times/how-to-split-costs-when-people-pay-at-different-times-hero.webp\" />\n"
+        ],
+        [
+          "          \"@type\": \"Article\",\n          \"headline\": \"How to Split Costs When People Pay at Different Times\",\n          \"description\": \"Three friends paid $72, $54 and $24 on different days. See how to split the $150 total, work out who pays whom and count any money already paid back.\",\n          \"url\": \"https://you-owe-me.com/blog/how-to-split-costs-when-people-pay-at-different-times/\",\n          \"inLanguage\": \"en\",\n",
+          "          \"@type\": \"Article\",\n          \"headline\": \"How to Split Costs When People Pay at Different Times\",\n          \"description\": \"Learn how to split shared costs when people paid at different times, repaid partly, or covered different expenses. Includes examples, a decision table, and next-step tools.\",\n          \"url\": \"https://you-owe-me.com/blog/how-to-split-costs-when-people-pay-at-different-times/\",\n          \"inLanguage\": \"en\",\n"
+        ]
+      ],
+      "expected_title": "How to Split Costs When People Pay at Different Times | You Owe Me",
+      "expected_meta": {
+        "og:title": "How to Split Costs When People Pay at Different Times | You Owe Me",
+        "twitter:title": "How to Split Costs When People Pay at Different Times | You Owe Me",
+        "description": "Three friends paid $72, $54 and $24 on different days. See how to split the $150 total, work out who pays whom and count any money already paid back.",
+        "og:description": "Three friends paid $72, $54 and $24 on different days. See how to split the $150 total, work out who pays whom and count any money already paid back.",
+        "twitter:description": "Three friends paid $72, $54 and $24 on different days. See how to split the $150 total, work out who pays whom and count any money already paid back."
+      },
+      "jsonld_checks": [
+        {
+          "type": "Article",
+          "property": "description",
+          "value": "Three friends paid $72, $54 and $24 on different days. See how to split the $150 total, work out who pays whom and count any money already paid back."
+        }
+      ],
+      "jsonld_software_removed": []
+    }
+  }
+}
