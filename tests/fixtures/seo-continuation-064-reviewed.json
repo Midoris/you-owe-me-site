@@ -1,0 +1,51 @@
+{
+  "rank": 64,
+  "base": "59227b8732c101e8137402d7c1cd17dbb9bf1e39",
+  "route": "/blog/how-to-track-subscriptions-and-bills-you-pay-for-family/",
+  "visible": true,
+  "substantive": false,
+  "date_review_required": false,
+  "files": {
+    "blog/how-to-track-subscriptions-and-bills-you-pay-for-family/index.html": {
+      "before": "4fa6ed7c27d933b19f06f81e16f206cfac6265f17c75e4cd1faf3a552ed3f504",
+      "after": "32e4e989c57043f00c4f0a496b39d792b59af4282391e9c05ab2dd3321ade719",
+      "fragments": [
+        [
+          "<html lang=\"en\">\n  <head>\n    <title>How to Track Family Subscriptions and Bills Across Cards</title>\n    <meta charset=\"utf-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n",
+          "<html lang=\"en\">\n  <head>\n    <title>How to Track Subscriptions and Bills You Pay for Family</title>\n    <meta charset=\"utf-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n"
+        ],
+        [
+          "    <meta\n      name=\"description\"\n      content=\"Use one renewal log for family bills on different cards. See a two-card example, check each charge and track what relatives have paid back.\"\n    />\n    <meta property=\"og:title\" content=\"How to Track Family Subscriptions and Bills Across Cards\" />\n    <meta\n      property=\"og:description\"\n      content=\"Use one renewal log for family bills on different cards. See a two-card example, check each charge and track what relatives have paid back.\"\n    />\n    <meta property=\"og:type\" content=\"article\" />\n",
+          "    <meta\n      name=\"description\"\n      content=\"Track family bills and subscriptions across cards with a simple renewal log. Keep payers, agreed reimbursements and payments received clear.\"\n    />\n    <meta property=\"og:title\" content=\"How to Track Subscriptions and Bills You Pay for Family\" />\n    <meta\n      property=\"og:description\"\n      content=\"Track family bills and subscriptions across cards with a simple renewal log. Keep payers, agreed reimbursements and payments received clear.\"\n    />\n    <meta property=\"og:type\" content=\"article\" />\n"
+        ],
+        [
+          "    <meta property=\"og:image:alt\" content=\"Adult child organizing recurring family bills and subscriptions in one clear record.\" />\n    <meta name=\"twitter:card\" content=\"summary_large_image\" />\n    <meta name=\"twitter:title\" content=\"How to Track Family Subscriptions and Bills Across Cards\" />\n    <meta\n      name=\"twitter:description\"\n      content=\"Use one renewal log for family bills on different cards. See a two-card example, check each charge and track what relatives have paid back.\"\n    />\n    <meta name=\"twitter:image\" content=\"https://you-owe-me.com/images/blog/how-to-track-subscriptions-and-bills-you-pay-for-family/family-recurring-bills-tracker-hero.webp\" />\n",
+          "    <meta property=\"og:image:alt\" content=\"Adult child organizing recurring family bills and subscriptions in one clear record.\" />\n    <meta name=\"twitter:card\" content=\"summary_large_image\" />\n    <meta name=\"twitter:title\" content=\"How to Track Subscriptions and Bills You Pay for Family\" />\n    <meta\n      name=\"twitter:description\"\n      content=\"Track family bills and subscriptions across cards with a simple renewal log. Keep payers, agreed reimbursements and payments received clear.\"\n    />\n    <meta name=\"twitter:image\" content=\"https://you-owe-me.com/images/blog/how-to-track-subscriptions-and-bills-you-pay-for-family/family-recurring-bills-tracker-hero.webp\" />\n"
+        ],
+        [
+          "          \"@type\": \"Article\",\n          \"headline\": \"How to Track Subscriptions and Bills You Pay for Family\",\n          \"description\": \"Use one renewal log for family bills on different cards. See a two-card example, check each charge and track what relatives have paid back.\",\n          \"image\": \"https://you-owe-me.com/images/blog/how-to-track-subscriptions-and-bills-you-pay-for-family/family-recurring-bills-tracker-hero.webp\",\n          \"author\": {\n",
+          "          \"@type\": \"Article\",\n          \"headline\": \"How to Track Subscriptions and Bills You Pay for Family\",\n          \"description\": \"Track family bills and subscriptions across cards with a simple renewal log. Keep payers, agreed reimbursements and payments received clear.\",\n          \"image\": \"https://you-owe-me.com/images/blog/how-to-track-subscriptions-and-bills-you-pay-for-family/family-recurring-bills-tracker-hero.webp\",\n          \"author\": {\n"
+        ],
+        [
+          "            </figure></section></div><div class=\"bound reading family-subscriptions-reading\"><div class=\"copy\">\n<p class=\"family-hero-answer\">\n                Keep one list for all your cards, with a row for each subscription. Note who uses it, the renewal date and a nickname for the card you pay with.\n              </p><p class=\"family-hero-support\">\n                Each month, check the charges against your statements. Record each charge once and add repayments separately so you can still see what happened in earlier months.\n              </p><div class=\"family-chip-row\" aria-label=\"Common recurring family bill situations\">\n                <span>Parent phone plans</span>\n",
+          "            </figure></section></div><div class=\"bound reading family-subscriptions-reading\"><div class=\"copy\">\n<p class=\"family-hero-answer\">\n                The simplest way to track subscriptions and bills you pay for family is to keep one recurring bill record with the family member, bill name, amount, billing cycle, who paid, whether reimbursement is expected, repayments received, and the current balance. Review it monthly so recurring charges do not disappear into memory, bank history, or old messages.\n              </p><p class=\"family-hero-support\">\n                This works whether you pay a parent&rsquo;s phone plan, renew a shared subscription, cover a child&rsquo;s service, handle a sibling-shared bill, or manage several small family charges from your own card.\n              </p><div class=\"family-chip-row\" aria-label=\"Common recurring family bill situations\">\n                <span>Parent phone plans</span>\n"
+        ]
+      ],
+      "expected_title": "How to Track Family Subscriptions and Bills Across Cards",
+      "expected_meta": {
+        "og:title": "How to Track Family Subscriptions and Bills Across Cards",
+        "twitter:title": "How to Track Family Subscriptions and Bills Across Cards",
+        "description": "Use one renewal log for family bills on different cards. See a two-card example, check each charge and track what relatives have paid back.",
+        "og:description": "Use one renewal log for family bills on different cards. See a two-card example, check each charge and track what relatives have paid back.",
+        "twitter:description": "Use one renewal log for family bills on different cards. See a two-card example, check each charge and track what relatives have paid back."
+      },
+      "jsonld_checks": [
+        {
+          "type": "Article",
+          "property": "description",
+          "value": "Use one renewal log for family bills on different cards. See a two-card example, check each charge and track what relatives have paid back."
+        }
+      ]
+    }
+  }
+}
