@@ -1,0 +1,37 @@
+{
+  "rank": 25,
+  "base": "59227b8732c101e8137402d7c1cd17dbb9bf1e39",
+  "route": "/es/blog/como-pedir-que-te-devuelvan-dinero/",
+  "visible": false,
+  "substantive": false,
+  "date_review_required": false,
+  "files": {
+    "es/blog/como-pedir-que-te-devuelvan-dinero/index.html": {
+      "before": "42abcd4e7dfcecc85266e9359a081a0a91d7924f727b31ce63545f149ab2fd3a",
+      "after": "75d73881c55d418ab91344e646d85268fb639c1068bd52ee0b65c18af100d679",
+      "fragments": [
+        [
+          "<html lang=\"es\">\n  <head>\n    <title>Cómo pedir que te devuelvan dinero prestado | 10 mensajes</title>\n    <meta charset=\"utf-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n",
+          "<html lang=\"es\">\n  <head>\n    <title>Cómo pedir que te devuelvan dinero: mensajes y ejemplos</title>\n    <meta charset=\"utf-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n"
+        ],
+        [
+          "    <!-- locale-alternates:end -->\n    <meta name=\"description\" content=\"Mensajes para pedir que te devuelvan dinero, recordar una fecha acordada y dar seguimiento a un pago parcial. Copia un ejemplo y comprueba el saldo.\" />\n    <meta property=\"og:title\" content=\"Cómo pedir que te devuelvan dinero prestado | 10 mensajes\" />\n    <meta property=\"og:description\" content=\"Mensajes para pedir que te devuelvan dinero, recordar una fecha acordada y dar seguimiento a un pago parcial. Copia un ejemplo y comprueba el saldo.\" />\n    <meta property=\"og:site_name\" content=\"You Owe Me\" />\n",
+          "    <!-- locale-alternates:end -->\n    <meta name=\"description\" content=\"Mensajes para pedir que te devuelvan dinero, recordar una fecha acordada y dar seguimiento a un pago parcial. Copia un ejemplo y comprueba el saldo.\" />\n    <meta property=\"og:title\" content=\"Cómo pedir que te devuelvan dinero: mensajes y ejemplos\" />\n    <meta property=\"og:description\" content=\"Mensajes para pedir que te devuelvan dinero, recordar una fecha acordada y dar seguimiento a un pago parcial. Copia un ejemplo y comprueba el saldo.\" />\n    <meta property=\"og:site_name\" content=\"You Owe Me\" />\n"
+        ],
+        [
+          "    <meta property=\"article:author\" content=\"Ievgenii Iablonskyi\" />\n    <meta name=\"twitter:card\" content=\"summary\" />\n    <meta name=\"twitter:title\" content=\"Cómo pedir que te devuelvan dinero prestado | 10 mensajes\" />\n    <meta name=\"twitter:description\" content=\"Mensajes para pedir que te devuelvan dinero, recordar una fecha acordada y dar seguimiento a un pago parcial. Copia un ejemplo y comprueba el saldo.\" />\n    <meta name=\"twitter:image\" content=\"https://you-owe-me.com/images/shared/brand/icon_3_0.png\" />\n",
+          "    <meta property=\"article:author\" content=\"Ievgenii Iablonskyi\" />\n    <meta name=\"twitter:card\" content=\"summary\" />\n    <meta name=\"twitter:title\" content=\"Cómo pedir que te devuelvan dinero: mensajes y ejemplos\" />\n    <meta name=\"twitter:description\" content=\"Mensajes para pedir que te devuelvan dinero, recordar una fecha acordada y dar seguimiento a un pago parcial. Copia un ejemplo y comprueba el saldo.\" />\n    <meta name=\"twitter:image\" content=\"https://you-owe-me.com/images/shared/brand/icon_3_0.png\" />\n"
+        ]
+      ],
+      "expected_title": "Cómo pedir que te devuelvan dinero prestado | 10 mensajes",
+      "expected_meta": {
+        "og:title": "Cómo pedir que te devuelvan dinero prestado | 10 mensajes",
+        "twitter:title": "Cómo pedir que te devuelvan dinero prestado | 10 mensajes",
+        "description": "Mensajes para pedir que te devuelvan dinero, recordar una fecha acordada y dar seguimiento a un pago parcial. Copia un ejemplo y comprueba el saldo.",
+        "og:description": "Mensajes para pedir que te devuelvan dinero, recordar una fecha acordada y dar seguimiento a un pago parcial. Copia un ejemplo y comprueba el saldo.",
+        "twitter:description": "Mensajes para pedir que te devuelvan dinero, recordar una fecha acordada y dar seguimiento a un pago parcial. Copia un ejemplo y comprueba el saldo."
+      },
+      "jsonld_checks": []
+    }
+  }
+}
