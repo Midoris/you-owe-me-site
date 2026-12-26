@@ -1,0 +1,26 @@
+{
+  "rank": 52,
+  "base": "59227b8732c101e8137402d7c1cd17dbb9bf1e39",
+  "files": {
+    "content/content-registry.mjs": {
+      "before": "fd7dceb82173351cc48695b0141188f7dc0fe2f518991ab1dd0cefeedb393e3e",
+      "after": "5e55dababad8942f42b1c11018778b90a1c95a6fd21afc0fe884eeade52dbcfb",
+      "fragments": [
+        [
+          "    tags: [\"guide\", \"roommates\", \"rent\", \"utilities\", \"groceries\"],\n    updated: \"2026-12-26\",\n    status: \"live\",",
+          "    tags: [\"guide\", \"roommates\", \"rent\", \"utilities\", \"groceries\"],\n    updated: \"2026-12-03\",\n    status: \"live\","
+        ]
+      ]
+    },
+    "sitemap.xml": {
+      "before": "332b5a0bddfccc4c6f94f5269b6edade9d8380fff2b5dd9255eec02325505afb",
+      "after": "ba4d79c43b9f4e8d25d1ecb6fda4a02ff3488ec081ceca9efa63fa59794e5130",
+      "fragments": [
+        [
+          "    <loc>https://you-owe-me.com/blog/how-to-split-rent-utilities-and-groceries-with-roommates/</loc>\n    <lastmod>2026-12-26</lastmod>\n    <changefreq>monthly</changefreq>\n",
+          "    <loc>https://you-owe-me.com/blog/how-to-split-rent-utilities-and-groceries-with-roommates/</loc>\n    <lastmod>2026-12-03</lastmod>\n    <changefreq>monthly</changefreq>\n"
+        ]
+      ]
+    }
+  }
+}
