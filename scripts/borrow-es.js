@@ -68,10 +68,12 @@
     copying.add(button);
     button.setAttribute("aria-busy", "true");
     status.textContent = "";
+    status.removeAttribute("data-copy-result");
     try {
       var copied = await copyText(text);
       if (copied) {
         button.textContent = "Copiado";
+        status.setAttribute("data-copy-result", "success");
         status.textContent = record ? "Registro copiado." : "Mensaje copiado. Revisa los datos antes de enviarlo.";
         window.dispatchEvent(new CustomEvent("youoweme:tool-template-copy", {
           detail: {
@@ -93,5 +95,10 @@
       button.removeAttribute("aria-busy");
       timers.set(button, window.setTimeout(function () { button.textContent = originalText; }, 2200));
     }
+  });
+  // The opening example uses this same controller; no-JS keeps only selectable text.
+  root.querySelectorAll("[data-copy-opening]").forEach(function (button) {
+    var card = button.closest(".borrow-es-card");
+    if (card && card.querySelector(".template-card__message") && card.querySelector("[data-copy-status]")) button.hidden = false;
   });
 })();

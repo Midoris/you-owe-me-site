@@ -1,0 +1,32 @@
+/* Spanish borrowing only: preserve the shared DE/ES reader presentation. */
+body.borrow-es-page:lang(es) .borrow-es-hero{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 7%}
+body.borrow-es-page:lang(es) .borrow-es-hero-copy{grid-column:1;grid-row:1}
+body.borrow-es-page:lang(es) .borrow-es-visual{grid-column:2;grid-row:1/3}
+body.borrow-es-page:lang(es) .borrow-es-actions{grid-column:1;grid-row:2;margin-top:0}
+body.borrow-es-page:lang(es) .borrow-es-visual .bmes-copy-actions{display:block;margin-top:20px}
+body.borrow-es-page:lang(es) .borrow-es-visual .bmes-button-space .copy-button{grid-area:1/1;min-inline-size:min(100%,10em);max-width:100%;min-height:46px;justify-content:center;padding:12px 19px;border:0;border-radius:99px;background:#103e32;color:#fff;font:710 15px/1.5 DM,sans-serif;white-space:normal}
+body.borrow-es-page:lang(es) .borrow-es-visual .copy-button:is(:hover,:focus-visible){background:#1b5945;color:#fff}
+body.borrow-es-page:lang(es) .borrow-es-visual .copy-button[hidden]{display:none}
+body.borrow-es-page:lang(es) .borrow-es-visual .bmes-copy-actions:has(button[hidden]){display:none}
+body.borrow-es-page:lang(es) .borrow-es-visual .borrow-es-note{font-size:14px;line-height:1.6}
+body.borrow-es-page:lang(es) .borrow-es-visual .bmes-feedback-space:before,body.borrow-es-page:lang(es) .borrow-es-visual .bmes-feedback-space:after{content:none}
+body.borrow-es-page:lang(es) .borrow-es-visual [data-copy-status]{font:470 14px/1.5 DM,sans-serif;color:#103e32;margin:14px 0 0;overflow-wrap:anywhere;scroll-margin-block:16px}
+body.borrow-es-page:lang(es) .borrow-es-visual [data-copy-status]:empty{margin:0}
+body.borrow-es-page:lang(es) .borrow-es-visual [data-copy-result="success"]{position:absolute;inline-size:1px;block-size:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+body.borrow-es-page:lang(es) .borrow-es-handoff{display:grid;grid-template-columns:minmax(0,1fr) 360px;align-items:center;gap:32px;margin-top:0}
+body.borrow-es-page:lang(es) .borrow-es-handoff-copy{min-width:0}
+body.borrow-es-page:lang(es) .borrow-es-handoff-copy h2{font-size:clamp(29px,3vw,40px);line-height:1.2;margin:0 0 22px;max-width:22ch}
+body.borrow-es-page:lang(es) .borrow-es-handoff-copy>p:last-child{margin-bottom:0}
+body.borrow-es-page:lang(es) .borrow-es-handoff-action{min-width:0}
+body.borrow-es-page:lang(es) .borrow-es-handoff-action .app-language-support{background:none;border:0;border-radius:0;box-shadow:none;padding:0;margin:0 0 18px;font-size:14px;line-height:1.6}
+body.borrow-es-page:lang(es) .borrow-es-handoff-action .app-language-support__icon{display:none}
+body.borrow-es-page:lang(es) .borrow-es-handoff-action .iphone-handoff:not([hidden]){margin:0;padding:20px;border:1px solid var(--line);border-radius:23px;box-shadow:none;background:#fff}
+body.borrow-es-page:lang(es) .borrow-es-handoff .iphone-handoff__visible-layout{display:grid;grid-template-columns:minmax(0,1fr) 145px;align-items:center;gap:20px}
+body.borrow-es-page:lang(es) .borrow-es-handoff .iphone-handoff__visible-copy{min-width:0}
+body.borrow-es-page:lang(es) .borrow-es-handoff .iphone-handoff__instruction{margin:0 0 12px}
+body.borrow-es-page:lang(es) .borrow-es-handoff .iphone-handoff__fallback{font-size:15px;line-height:1.5}
+body.borrow-es-page:lang(es) .borrow-es-handoff .iphone-handoff__qr{width:145px;height:145px;max-width:100%}
+@media(max-width:960px){body.borrow-es-page:lang(es) .borrow-es-handoff{grid-template-columns:minmax(0,1fr);gap:22px}body.borrow-es-page:lang(es) .borrow-es-handoff-action{max-width:400px}}
+@media(max-width:760px){body.borrow-es-page:lang(es) .bmes-banner{padding-block:12px 36px}body.borrow-es-page:lang(es) .borrow-es-breadcrumb{margin-bottom:14px}body.borrow-es-page:lang(es) .borrow-es-hero{grid-template-columns:minmax(0,1fr);gap:0}body.borrow-es-page:lang(es) .borrow-es-hero-copy,body.borrow-es-page:lang(es) .borrow-es-visual,body.borrow-es-page:lang(es) .borrow-es-actions{grid-column:1;grid-row:auto}body.borrow-es-page:lang(es) .borrow-es-lead{margin-top:14px}body.borrow-es-page:lang(es) .borrow-es-visual{margin-top:20px}body.borrow-es-page:lang(es) .borrow-es-visual h2{margin-bottom:12px}body.borrow-es-page:lang(es) .borrow-es-actions{margin-top:12px}body.borrow-es-page:lang(es) .site-spanish-disclosure{margin-block:10px 14px}}
+body.borrow-es-page:lang(es) .borrow-es-handoff-action .borrow-es-guide{margin:18px 0 0;font-size:16px;line-height:1.6}
+@media(max-width:760px){body.borrow-es-page:lang(es) .borrow-es-handoff .iphone-handoff__visible-layout{grid-template-columns:minmax(0,1fr)}}
