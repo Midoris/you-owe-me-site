@@ -1,3 +1,4 @@
+import { readStoreAgeParent } from '../tests/helpers/store-age-history.mjs';
 import {createContinuationHistoricalProjection} from '../tests/helpers/reviewed-seo-continuation-20261226.mjs';
 const projectContinuation=createContinuationHistoricalProjection(["fr/blog/comment-reclamer-son-argent-poliment/index.html"]);
 import {createSeoQueueHistoricalProjection} from '../tests/helpers/reviewed-seo-queue-20261226.mjs';
@@ -13,7 +14,7 @@ import { normalizeReviewedFrenchRoommateCopy } from "../tests/helpers/reviewed-l
 import { normalizeReviewedArabicRoommateCopy, normalizeReviewedGermanRoommateCopy, normalizeReviewedSpanishRoommateCopy, normalizeReviewedFrenchBorrowCopy } from "../tests/helpers/reviewed-language-copy.mjs";
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import fs from 'node:fs'; import {createHistoricalReader} from '../tests/helpers/read-before-ja-es-localizations-20261226.mjs'; const readHistorical=createHistoricalReader(["content/site-locales.mjs","es/blog/como-pedir-dinero-prestado-a-un-amigo/index.html"]);
+import fs from 'node:fs'; import {createPreStoreAgeReader} from '../tests/helpers/read-before-ja-es-localizations-20261226.mjs'; const readHistorical=createPreStoreAgeReader(["content/site-locales.mjs","es/blog/como-pedir-dinero-prestado-a-un-amigo/index.html"]);
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { pageRuntime } from '../tests/helpers/additional-page-runtime.mjs';
@@ -66,8 +67,8 @@ test('French borrowing guide retains reviewed payloads, matching FAQ, official b
  assert.equal(siteLocales.find(locale=>locale.code==='fr').pages.length,8);
  assert.equal(renderLocaleHtml(page,sourceRoute,'fr'),page);
  assert.equal(renderLocaleDiscovery(read('llms.txt')),read('llms.txt'));
- assert.equal(createHash('sha256').update(fs.readFileSync(new URL('../images/fr/app-store/download-on-the-app-store-black.svg',import.meta.url))).digest('hex'),'86b6a05f6c8ac9e9a0637edf4f15420d06c8c7bc69662792a46793c1f948b023');
- assert.equal(createHash('sha256').update(fs.readFileSync(new URL('../images/fr/iphone-handoff/app-store.png',import.meta.url))).digest('hex'),createHash('sha256').update(execFileSync('git',['show','7196090:images/fr/iphone-handoff/app-store.png'])).digest('hex'));
+ assert.equal(createHash('sha256').update(readStoreAgeParent(new URL('../images/fr/app-store/download-on-the-app-store-black.svg',import.meta.url))).digest('hex'),'86b6a05f6c8ac9e9a0637edf4f15420d06c8c7bc69662792a46793c1f948b023');
+ assert.equal(createHash('sha256').update(readStoreAgeParent(new URL('../images/fr/iphone-handoff/app-store.png',import.meta.url))).digest('hex'),createHash('sha256').update(execFileSync('git',['show','7196090:images/fr/iphone-handoff/app-store.png'])).digest('hex'));
 });
 
 for(const scenario of ['api','fallback','manual','terminal','pending'])test(`all ten French controls preserve payload, status and event boundaries through ${scenario}`,async()=>{

@@ -1,3 +1,4 @@
+import { readStoreAgeParent } from '../tests/helpers/store-age-history.mjs';
 import {inverse as top10Inverse} from '../tests/helpers/reviewed-roommates-top10.mjs';
 import {normalizeReviewedRoommateTemplateReaderSource} from '../tests/helpers/reviewed-roommate-template-reader.mjs';
 import test from 'node:test';
@@ -12,7 +13,7 @@ import {renderLocaleHtml} from './sync-site-locales.mjs';
 const base = 'cb3fa6404b90d1445d5d32fc406457a2c75a52ac';
 const file = 'tools/roommate-expense-tracker-template/index.html';
 const previous = execFileSync('git', ['show', base + ':' + file], {encoding: 'utf8'});
-const rawCurrent = readFileSync(new URL('../' + file, import.meta.url), 'utf8');
+const rawCurrent = readStoreAgeParent(new URL('../' + file, import.meta.url), 'utf8');
 const current = normalizeReviewedRoommateAcquisitionSource(normalizeReviewedRoommateTemplateReaderSource(top10Inverse(rawCurrent, file), file), file);
 const stripTemplates = html => html.replace(/<template\b[^>]*>[\s\S]*?<\/template>/g, '');
 const before = parseStaticPage(previous), after = parseStaticPage(current);
@@ -132,7 +133,7 @@ test('the optional workbook guide stays native and new CSS is only an English-sc
   const guide = activeAfter.querySelector('details.roommate-template-help-details');
   assert.ok(guide.querySelector('summary')); assert.equal(guide.hasAttribute('open'),false);
   const file = 'styles/roommate-expense-tracker-template.css';
-  const oldCss = execFileSync('git',['show',base+':'+file],{encoding:'utf8'}),css = readFileSync(new URL('../'+file,import.meta.url),'utf8');
+  const oldCss = execFileSync('git',['show',base+':'+file],{encoding:'utf8'}),css = readStoreAgeParent(new URL('../'+file,import.meta.url),'utf8');
   assert.ok(css.startsWith(oldCss));
   const added = css.slice(oldCss.length).replace(/\/\*[\s\S]*?\*\//g,'');
   const rules = [...added.matchAll(/([^{}]+)\{([^{}]*)\}/g)];assert.ok(rules.length>0);
@@ -164,7 +165,7 @@ test('the actual roommate acquisition markup owns one focus-safe paired desktop 
   assert.ok(product.contains(root));assert.ok(product.contains(badge));
   assert.equal(doc.getElementById('product-title').closest('[hidden]'),null,'shortcut target stays visible');
   const proof=product.querySelectorAll('a[href]').find(node=>node.getAttribute('href').includes('#roommate-recurring-bill-title'));
-  const destination=parseStaticPage(readFileSync(new URL('../solutions/roommate-expense-tracker/index.html',import.meta.url),'utf8'));
+  const destination=parseStaticPage(readStoreAgeParent(new URL('../solutions/roommate-expense-tracker/index.html',import.meta.url),'utf8'));
   assert.ok(destination.querySelector(new URL(proof.getAttribute('href'),origin).hash),'proof fragment exists');
   const storeUrl=new URL(badge.getAttribute('href'));
   assert.equal(storeUrl.searchParams.get('ppid'),'18039f2b-da9e-4d5f-9ba1-b60f117ecf12');

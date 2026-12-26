@@ -278,11 +278,6 @@ body.ten-years-page article.post.featured .ty-campaign__copy > p:not(.ty-eyebrow
   line-height: 1.58;
 }
 
-body.ten-years-page article.post.featured .ty-campaign__note {
-  color: rgba(33, 41, 49, 0.68);
-  font-size: 0.88rem !important;
-}
-
 .ty-campaign__actions {
   display: grid;
   gap: 0.65rem;

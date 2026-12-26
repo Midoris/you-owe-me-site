@@ -137,7 +137,7 @@ test("Phase D adds four exact, bounded desktop QR handoffs without changing thei
 
   const roommateRootIndex = roommate.indexOf('data-cta-location="roommate_calculator_iphone_handoff"');
   assert.ok(roommate.indexOf('id="calculator"') < roommateRootIndex);
-  assert.ok(roommateRootIndex < roommate.indexOf("data-anniversary-announcement"));
+  assert.ok(roommateRootIndex < roommate.indexOf('id="best-next-step-tools_roommate_bill_split_calculator-title"'));
   assert.match(roommate, /<section\b[^>]*id="calculator"[\s\S]*?<\/section>\s*<details class="roommate-electricity-example roommate-editorial-details"><summary>Worked electricity example<\/summary><section id="electricity-example" aria-labelledby="electricity-example-title">[\s\S]*?<\/section><\/details>\s*<section class="roommate-app-continuation"/);
 
   const paymentRootIndex = paymentPlan.indexOf('data-cta-location="payment_plan_results_iphone_handoff"');

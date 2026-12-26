@@ -1,3 +1,4 @@
+import { beforeStoreAge } from '../tests/helpers/store-age-history.mjs';
 import {beforeHomeRefresh} from '../tests/helpers/home-locales-history.mjs';
 import {createContinuationHistoricalProjection} from '../tests/helpers/reviewed-seo-continuation-20261226.mjs';
 const projectContinuation=createContinuationHistoricalProjection(["es/herramientas/calculadora-de-gastos-compartidos/index.html", "es/blog/como-pedir-que-te-devuelvan-dinero/index.html", "tools/index.html", "find/index.html", "solutions/roommate-expense-tracker/index.html", "es/blog/como-llevar-el-control-de-quien-te-debe-dinero/index.html"]);
@@ -115,7 +116,7 @@ test('native gate pins exactly the 29 reviewed existing files and every opt-in p
  const hash=value=>createHash('sha256').update(value).digest('hex');
  assert.equal(expectedPriorFiles.length,29);assert.deepEqual(Object.keys(sevenLocaleReview).sort(),[...expectedPriorFiles].sort());
  for(const file of expectedPriorFiles){
-  const url=new URL('../'+file,import.meta.url),rawCurrent=fs.readFileSync(url,'utf8'),raw=beforeHomeRefresh(projectContinuation(projectSeoQueue(rawCurrent,file),file),file),review=sevenLocaleReview[file];
+  const url=new URL('../'+file,import.meta.url),rawCurrent=fs.readFileSync(url,'utf8'),raw=beforeHomeRefresh(projectContinuation(projectSeoQueue(beforeStoreAge(rawCurrent,file),file),file),file),review=sevenLocaleReview[file];
   assert.equal(hash(raw),review.after,file+' native current byte gate');
   const opted=createHistoricalReader([file]),none=createHistoricalReader([]),prior=["sitemap.xml", "content/site-locales.mjs", "tools/personal-loan-payment-tracker/index.html", "es/herramientas/calculadora-de-gastos-compartidos/index.html", "es/blog/como-pedir-que-te-devuelvan-dinero/index.html", "tools/index.html", "find/index.html", "solutions/roommate-expense-tracker/index.html", "es/blog/como-llevar-el-control-de-quien-te-debe-dinero/index.html"].includes(file)?projectHistoricalRead(raw,url,new Set([file])):opted(url,'utf8');
   assert.equal(hash(prior),review.before);assert.equal(none(url,'utf8'),rawCurrent,'fixed empty opt-in cannot expand with new admissions');
@@ -165,15 +166,15 @@ test('real current renderer is idempotent on every current job, old JA/ES change
   'find/index.html':['/ja/tools/personal-loan-payment-tracker/','/es/herramientas/registro-de-pagos-de-prestamos-personales/','/ja/solutions/roommate-expense-tracker/','/ja/compare/best-way-to-track-ious-between-people/','/ja/solutions/shared-expense-tracker/']
  };
  for(const [file,approved]of Object.entries(hubLinks)){
-  const raw=read(file),prior=normalizeReviewedSevenLocaleSource(raw,file),anchors=html=>parseStaticPage(html).querySelectorAll('a').map(a=>({attributes:Object.fromEntries(a.attributes),text:a.textContent})),remaining=anchors(raw);
+  const raw=beforeStoreAge(read(file),file),prior=normalizeReviewedSevenLocaleSource(raw,file),anchors=html=>parseStaticPage(html).querySelectorAll('a').map(a=>({attributes:Object.fromEntries(a.attributes),text:a.textContent})),remaining=anchors(raw);
   for(const before of anchors(prior)){const index=remaining.findIndex(a=>JSON.stringify(a)===JSON.stringify(before));assert.notEqual(index,-1,file+' every original link text and attribute stays exact');remaining.splice(index,1);}
   assert.deepEqual(remaining.map(a=>a.attributes.href),approved,file+' exact approved discovery additions only');
   for(const added of remaining){const code=added.attributes.href.startsWith('/ja/')?'ja':'es';assert.equal(added.attributes.lang,code);assert.equal(added.attributes.hreflang,code);assert.equal(added.text,code==='ja'?'日本語':'Español');}
  }
  const strip=html=>html.replace(/\s*<!-- locale-alternates:start -->[\s\S]*?<!-- locale-alternates:end -->/g,'').replace(/\s*<!-- locale-switch:start -->[\s\S]*?<!-- locale-switch:end -->/g,'');
- for(const source of new Set(newPages.map(p=>p.source))){const file=fileFor(source),raw=read(file),prior=normalizeReviewedSevenLocaleSource(raw,file);assert.equal(strip(raw),strip(prior),source+' only counterpart annotations');}
+ for(const source of new Set(newPages.map(p=>p.source))){const file=fileFor(source),raw=beforeStoreAge(read(file),file),prior=normalizeReviewedSevenLocaleSource(raw,file);assert.equal(strip(raw),strip(prior),source+' only counterpart annotations');}
  for(const code of ['ja','es'])for(const route of oldRoutes[code]){
-  const file=fileFor(route),raw=beforeHomeRefresh(read(file),file),prior=normalizeReviewedSevenLocaleSource(raw,file),metadata=beforeSevenLocaleConfiguration.siteLocales.find(l=>l.code===code).pages.find(p=>p[code]===route);
+  const file=fileFor(route),raw=beforeHomeRefresh(beforeStoreAge(read(file),file),file),prior=normalizeReviewedSevenLocaleSource(raw,file),metadata=beforeSevenLocaleConfiguration.siteLocales.find(l=>l.code===code).pages.find(p=>p[code]===route);
   let expected=renderLocaleHtml(prior,metadata.en,code);
   if(route==='/ja/solutions/app-to-track-money-owed/'){
    let changed=0;expected=expected.replace(/(<script\b[^>]*type="application\/ld\+json"[^>]*>)([\s\S]*?)(<\/script>)/g,(all,open,body,close)=>{const node=JSON.parse(body);if(node['@type']!=='FAQPage')return all;let text=body;for(const question of node.mainEntity)if(question.name.includes('Android')){const answer=question.acceptedAnswer.text,next=answer.replace('Live Link（英語）','Live Link').replace('Balance Sync（英語）','Balance Sync');assert.notEqual(answer,next);changed++;text=text.replace(JSON.stringify(answer),JSON.stringify(next));}return open+text+close;});assert.equal(changed,1,'only the approved Android FAQ has the two label-token updates');
@@ -209,7 +210,7 @@ test('reviewed seven-localization outer inverses retain exact baseline SHA, path
  assert.equal(sevenLocaleReview['content/site-locales.mjs'].before,'3ba8be4911be271e7c4b4f62c96fd427dcefea752ad8f3ede71d69d0bc3a45c9');
  assert.equal(beforeSevenLocaleConfiguration.japanesePages.length,8);assert.equal(beforeSevenLocaleConfiguration.spanishPages.length,8);
  for(const[file,review]of Object.entries(sevenLocaleReview)){
-  const raw=beforeHomeRefresh(read(file),file);assert.equal(hash(raw),review.after,file+' exact reviewed current SHA');
+  const raw=beforeHomeRefresh(beforeStoreAge(read(file),file),file);assert.equal(hash(raw),review.after,file+' exact reviewed current SHA');
   const prior=normalizeReviewedSevenLocaleSource(raw,file);assert.equal(hash(prior),review.before,file+' exact original SHA');
   assert.equal(normalizeReviewedSevenLocaleSource(prior,file),prior);assert.equal(normalizeReviewedSevenLocaleSource(prior,file),normalizeReviewedSevenLocaleSource(normalizeReviewedSevenLocaleSource(raw,file),file));
   assert.equal(normalizeReviewedSevenLocaleSource(Buffer.from(raw),file).toString(),prior);assert.equal(normalizeReviewedSevenLocaleSource(raw,'unknown/'+file),raw);

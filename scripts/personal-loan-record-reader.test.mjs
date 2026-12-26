@@ -1,3 +1,4 @@
+import { readStoreAgeParent } from '../tests/helpers/store-age-history.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
@@ -6,7 +7,7 @@ import {createHash} from 'node:crypto';
 import {pageRuntime} from '../tests/helpers/additional-page-runtime.mjs';
 import {parseStaticPage} from '../tests/helpers/static-dom.mjs';
 const route='blog/how-to-track-a-personal-loan-between-friends-or-family/index.html';
-const read=p=>readFileSync(new URL('../'+p,import.meta.url),'utf8');
+const read=p=>readStoreAgeParent(new URL('../'+p,import.meta.url),'utf8');
 const current=read(route),controller=read('scripts/personal-loan-record-guide.js'),css=read('styles/reader-loan-ledger.css');
 const before=execFileSync('git',['show','9f9ffa29:'+route],{encoding:'utf8'}),oldScript=execFileSync('git',['show','9f9ffa29:scripts/personal-loan-record-guide.js'],{encoding:'utf8'});
 const hash=s=>createHash('sha256').update(s).digest('hex');

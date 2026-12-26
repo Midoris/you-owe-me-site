@@ -5,7 +5,7 @@ import {normalizeReviewedFrTop10Source} from '../tests/helpers/reviewed-fr-top10
 import { normalizeReviewedBorrowFrReaderSource } from '../tests/helpers/reviewed-borrow-fr-reader.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {readFileSync} from 'node:fs'; import {createHistoricalReader} from '../tests/helpers/read-before-ja-es-localizations-20261226.mjs'; const readHistorical=createHistoricalReader(["content/site-locales.mjs"]);
+import {readFileSync} from 'node:fs'; import {createPreStoreAgeReader} from '../tests/helpers/read-before-ja-es-localizations-20261226.mjs'; const readHistorical=createPreStoreAgeReader(["content/site-locales.mjs"]);
 import {execFileSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
 import {parseStaticPage} from '../tests/helpers/static-dom.mjs';
@@ -13,7 +13,7 @@ import {pageRuntime} from '../tests/helpers/additional-page-runtime.mjs';
 import {normalizeReviewedFamilyAskExampleSource,normalizeReviewedFrenchBorrowSmsSource,normalizeReviewedSeoSource} from '../tests/helpers/reviewed-language-copy.mjs';
 import {siteLocales} from '../content/site-locales.mjs';
 import {contentRegistry} from '../content/content-registry.mjs';
-import {renderLocaleHtml} from './sync-site-locales.mjs';
+import {renderLocaleHtml} from '../tests/helpers/locale-frame-before-ja-es-localizations-20261226.mjs';
 const base='5e6b8b86e4fea0be9e050dbfc0fafe0e02f4c51a',file='fr/blog/comment-demander-de-l-argent-a-un-ami/index.html',route='/fr/blog/comment-demander-de-l-argent-a-un-ami/',english='/blog/how-to-ask-to-borrow-money-from-a-friend-without-making-it-awkward/';
 const rawRead=f=>readHistorical(new URL('../'+f,import.meta.url),'utf8');
 // Historical assertions receive only the exact top10 then reviewed101 inverses. Runtime uses the real current page.

@@ -1,3 +1,4 @@
+import {beforeStoreAge} from '../tests/helpers/store-age-history.mjs';
 import {beforeHomeRefresh} from '../tests/helpers/home-locales-history.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -10,7 +11,7 @@ const root=new URL('../',import.meta.url),read=file=>fs.readFileSync(new URL(fil
 const nodes=v=>Array.isArray(v)?v.flatMap(nodes):v&&typeof v==='object'?[v,...Object.values(v).flatMap(nodes)]:[];
 for(const[file,review]of Object.entries(continuationReviews)){
  test(file+': continuation current raw metadata and JSON-LD match the exact approved source',()=>{
-  const raw=read(file),dom=parseStaticPage(raw);assert.equal(hash(beforeHomeRefresh(raw,file)),review.after);assert.equal(dom.querySelector('title').textContent,review.expected_title);if(review.expected_h1)assert.equal(dom.querySelector('h1').textContent.replace(/\s+/g,' ').trim(),review.expected_h1);
+  const raw=read(file),dom=parseStaticPage(raw);assert.equal(hash(beforeHomeRefresh(beforeStoreAge(raw,file),file)),review.after);assert.equal(dom.querySelector('title').textContent,review.expected_title);if(review.expected_h1)assert.equal(dom.querySelector('h1').textContent.replace(/\s+/g,' ').trim(),review.expected_h1);
   for(const[key,value]of Object.entries(review.expected_meta)){const selector='meta['+(key.startsWith('og:')?'property':'name')+'="'+key+'"]';assert.equal(dom.querySelector(selector)?.getAttribute('content'),value,selector)}
   const schema=[...raw.matchAll(/<script\b[^>]*type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/g)].flatMap(m=>nodes(JSON.parse(m[1])));
   for(const check of review.jsonld_checks)assert.ok(schema.some(n=>(Array.isArray(n['@type'])?n['@type']:[n['@type']]).includes(check.type)&&n[check.property]===check.value),JSON.stringify(check));

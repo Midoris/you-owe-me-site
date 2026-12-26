@@ -16,6 +16,8 @@ export function renderLocaleHtml(html,englishRoute,lang,locales=siteLocales){
  // Execute the real current production renderer. Only the exact new disclosure
  // wrapper on these six old routes returns to its previously plain presentation.
  let result=currentHtml(html,englishRoute,lang,locales);
+ // Old inputs still reference these retired assets and their release-specific cache versions.
+ result=result.replace(/(\/scripts\/(?:sales|anniversary-announcement)\.js)\?v=[^"]+/g, (_,path)=>path+'?v='+sharedAssetVersions[path]);
  const locale=locales.find(l=>l.code===lang),route=completedCounterparts(englishRoute,locales).find(c=>c.code===lang)?.route;
  if(!formerlyPlain.has(route)||!locale)return result;
  const start='<nav class="'+locale.sectionClass+'" aria-label="'+locale.shared.sectionLabel+'">',offset=result.indexOf(start);

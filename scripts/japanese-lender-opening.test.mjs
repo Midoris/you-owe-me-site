@@ -3,7 +3,7 @@ const projectSeoQueue=createSeoQueueHistoricalProjection(["content/content-regis
 import { normalizeReviewedOwedJaReaderSource } from '../tests/helpers/reviewed-owed-ja-reader.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {readFileSync} from 'node:fs'; import {createHistoricalReader} from '../tests/helpers/read-before-ja-es-localizations-20261226.mjs'; const readHistorical=createHistoricalReader(["content/site-locales.mjs","ja/solutions/app-to-track-money-owed/index.html"]);
+import {readFileSync} from 'node:fs'; import {createPreStoreAgeReader} from '../tests/helpers/read-before-ja-es-localizations-20261226.mjs'; const readHistorical=createPreStoreAgeReader(["content/site-locales.mjs","ja/solutions/app-to-track-money-owed/index.html"]);
 import {execFileSync} from 'node:child_process';
 import {parseStaticPage} from '../tests/helpers/static-dom.mjs';
 import {normalizeReviewedScreensSource,normalizeReviewedJapaneseLenderOpeningSource,normalizeReviewedSeoSource,normalizeReviewedSpanishHomeOpeningSource} from '../tests/helpers/reviewed-language-copy.mjs';

@@ -1,3 +1,4 @@
+import { readStoreAgeParent } from '../tests/helpers/store-age-history.mjs';
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import fs from 'node:fs';
@@ -6,7 +7,7 @@ import {createHash} from 'node:crypto';
 import {pageRuntime} from '../tests/helpers/additional-page-runtime.mjs';
 import {parseStaticPage} from '../tests/helpers/static-dom.mjs';
 import {owedRecordArReview as r,owedRecordArFragments as fragments,normalizeReviewedOwedRecordArReaderSource as normalize,assertOwedRecordArReaderCurrent as guard,assertOwedRecordArReaderSemantics as semantics} from '../tests/helpers/reviewed-owed-record-ar-reader.mjs';
-const read=f=>fs.readFileSync(new URL('../'+f,import.meta.url)),source=read(r.file).toString(),old=execFileSync('git',['show','9f9ffa29:'+r.file],{encoding:'utf8'}),css=read(r.cssFile).toString(),controller=read('scripts/recordkeeping-guide-es.js').toString(),hash=x=>createHash('sha256').update(x).digest('hex');
+const read=f=>readStoreAgeParent(new URL('../'+f,import.meta.url)),source=read(r.file).toString(),old=execFileSync('git',['show','9f9ffa29:'+r.file],{encoding:'utf8'}),css=read(r.cssFile).toString(),controller=read('scripts/recordkeeping-guide-es.js').toString(),hash=x=>createHash('sha256').update(x).digest('hex');
 const baseline=parseStaticPage(old),jobs=baseline.querySelectorAll('[data-template-id]').map(n=>({id:n.getAttribute('data-template-id'),tone:n.getAttribute('data-tone'),category:n.getAttribute('data-category'),payload:n.querySelector('[data-template]').getAttribute('data-template'),title:n.querySelector('h3').textContent,label:n.querySelector('[data-copy-template]').textContent}));
 const sel=id=>'[data-copy-template="'+id+'"]',flush=async()=>{for(let i=0;i<16;i++)await Promise.resolve()};
 function runtime(html=source,options={}){const e=pageRuntime(html,options);e.document.documentElement={lang:'ar'};e.document.body=e.query('body');const create=e.document.createElement;e.document.createElement=t=>{const n=create(t);n.select=()=>{};return n};e.run(controller);return e}

@@ -1,0 +1,92 @@
+/* The download and its QR handoff are mutually exclusive. Follow the actual
+   control state so the badge stays paired even if the QR fails to load. */
+.store-age {
+  --height: 48px;
+  display: inline-grid;
+  grid-template-columns: auto auto auto;
+  align-content: center;
+  justify-items: center;
+  align-items: center;
+  flex: none;
+  gap: 4px 2px;
+  height: var(--height);
+  color: #184e3b;
+  white-space: nowrap;
+}
+
+.store-age::before,
+.store-age::after {
+  content: "";
+  grid-row: 1 / 3;
+  height: var(--height);
+  aspect-ratio: 27 / 62;
+  background: url(/images/shared/app-store/laurel.svg) center / contain no-repeat;
+}
+
+.store-age::after {
+  grid-column: 3;
+  transform: scaleX(-1);
+}
+
+.store-age b,
+.store-age small {
+  grid-column: 2;
+  line-height: 1.05;
+}
+.store-age b {
+  align-self: end;
+  font: 770 21px/1.03 Man, sans-serif;
+  letter-spacing: -.044em;
+}
+.store-age small {
+  align-self: start;
+  font: 600 11.5px/1.05 DM, sans-serif;
+  letter-spacing: -.018em;
+  color: #335748;
+}
+.store-age:lang(ja) b {
+  align-self: start;
+  font: 800 20px/1 Man, "Hiragino Sans", sans-serif;
+}
+.store-age:lang(ja) small { align-self: end; }
+
+.store-age-qr {
+  display: flex;
+  align-items: center;
+  flex: none;
+  flex-direction: column;
+  gap: 10px;
+}
+.store-age-qr .store-age { --height: 42px; column-gap: 1px; }
+.store-age-qr .store-age b { font-size: 18px; }
+.store-age-qr .store-age small { font-size: 10.5px; }
+.store-age-qr:lang(ja) { flex-direction: row-reverse; gap: 32px; }
+.store-age-qr:lang(ja) .store-age { --height: 55px; gap: 6px 5px; }
+.store-age-qr:lang(ja) b { font-size: 23px; }
+.store-age-qr:lang(ja) small { font-size: 13px; }
+
+[hidden] + .store-age,
+.store-age-qr:has([hidden]),
+.lt-detailHeroGrid:has(#money-owed-hero-primary-download:not([hidden])) .store-age-qr .store-age {
+  display: none;
+}
+
+@media (max-width: 760px) {
+  #main .lt-detailHero .lt-ctaRow:has(.store-age) {
+    display: grid;
+    grid-template-columns: max-content auto;
+    justify-content: start;
+    gap: 5px 20px;
+  }
+  #main .lt-detailHero .lt-ctaRow:has(.store-age) .lt-textCta {
+    grid-column: 1 / -1;
+    justify-self: start;
+    margin: 0;
+  }
+}
+@media (max-width: 360px) {
+  #main .lt-detailHero .lt-ctaRow:has(.store-age) { column-gap: 10px; }
+  .store-age { --height: 40px; column-gap: 1px; }
+  .lt-ctaRow .store-age b { font-size: 18px; }
+  .lt-ctaRow .store-age small { font-size: 10.5px; }
+}

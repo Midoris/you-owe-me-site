@@ -1,3 +1,4 @@
+import { readStoreAgeParent } from '../tests/helpers/store-age-history.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
@@ -7,7 +8,7 @@ import {assertExactReviewedInverses} from '../tests/helpers/exact-reviewed-inver
 import {normalizeReviewedScreensSource,normalizeReviewedGroupPaybackOpeningSource,normalizeReviewedSharedExpenseOpeningSource,normalizeReviewedSeoSource} from '../tests/helpers/reviewed-language-copy.mjs';
 import {contentRegistry} from '../content/content-registry.mjs';
 const base='692d0cfa235281894e0aed09270eea691f82a69b',file='solutions/shared-expense-tracker/index.html',cssFile='styles/shared-expense-tracker.css',route='/solutions/shared-expense-tracker/';
-const read=f=>normalizeReviewedScreensSource(readFileSync(new URL('../'+f,import.meta.url),'utf8'), f);
+const read=f=>normalizeReviewedScreensSource(readStoreAgeParent(new URL('../'+f,import.meta.url),'utf8'), f);
 const old=f=>execFileSync('git',['show',base+':'+f],{encoding:'utf8',maxBuffer:10*1024*1024});
 const html=read(file),prior=old(file),doc=parseStaticPage(html),before=parseStaticPage(prior);
 const text=n=>{assert.ok(n);return n.textContent.replace(/\s+/g,' ').trim();};

@@ -96,7 +96,6 @@ body.reader-split-pt .post.featured{padding:0!important;margin:0!important}
 body.reader-split-pt .pt-split-guides-title{margin:50px var(--side) 16px;font-size:26px;line-height:1.3;letter-spacing:-.035em}
 body.reader-split-pt article>.site-locale-disclosure{margin-bottom:26px}
 body.reader-split-pt .post.featured>p{margin:24px var(--side);max-width:78ch}
-body.reader-split-pt .lt-anniversaryNotice{margin:28px var(--side)}
 body.reader-split-pt .pt-money-token{font:inherit;color:inherit;white-space:nowrap}
 body.reader-split-pt :is(h2,h3,h4,summary){hyphens:manual;text-wrap:balance;overflow-wrap:normal}
 body.reader-split-pt .lt-toolsSection:not(.split-calculator){container:split-pt-text / inline-size}

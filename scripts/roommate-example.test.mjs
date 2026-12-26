@@ -1,3 +1,4 @@
+import { readStoreAgeParent } from '../tests/helpers/store-age-history.mjs';
 import {inverse as restoreRoommatesTop10Source} from "../tests/helpers/reviewed-roommates-top10.mjs";
 import {normalizeReviewedRoommateTemplateReaderSource} from '../tests/helpers/reviewed-roommate-template-reader.mjs';
 import {normalizeReviewedFrenchBorrowSmsSource} from '../tests/helpers/reviewed-language-copy.mjs';
@@ -10,7 +11,7 @@ import {parseStaticPage} from '../tests/helpers/static-dom.mjs';
 import {normalizeReviewedPoliteNoRepliesSource,normalizeReviewedRoommateExampleSource,normalizeReviewedSeoSource} from '../tests/helpers/reviewed-language-copy.mjs';
 import {renderLocaleHtml} from './sync-site-locales.mjs';
 import {contentRegistry} from '../content/content-registry.mjs';
-const read=file=>normalizeReviewedRoommateTemplateReaderSource(readFileSync(new URL('../'+file,import.meta.url),'utf8'),file);
+const read=file=>normalizeReviewedRoommateTemplateReaderSource(readStoreAgeParent(new URL('../'+file,import.meta.url),'utf8'),file);
 const base='015b781ecc3b90a82268f2253eeb64ca75a7dfbf';
 const old=file=>execFileSync('git',['show',base+':'+file],{encoding:'utf8'});
 const file='tools/roommate-expense-tracker-template/index.html',raw=read(file),doc=parseStaticPage(raw),parent=parseStaticPage(old(file)),attrs=n=>Object.fromEntries([...n.attributes]);
@@ -44,12 +45,12 @@ test('raw unequal-shares FAQ matches visible instructions and changes only its a
 });
 
 test('workbook, CSV, builder, validations, copy runtime and all measurement hooks retain exact existing bytes',()=>{
- for(const file of ['downloads/roommate-expense-tracker-template.xlsx','downloads/roommate-expense-tracker-template.csv','scripts/build-roommate-expense-tracker-workbook.mjs','scripts/validate-roommate-expense-tracker-integration.mjs','scripts/roommate-expense-tracker-template.js','scripts/analytics.js','content/site-locales.mjs'])assert.deepEqual(normalizeReviewedFrenchBorrowSmsSource(readFileSync(new URL('../'+file,import.meta.url)),file),execFileSync('git',['show',base+':'+file],{maxBuffer:10*1024*1024}),file);
+ for(const file of ['downloads/roommate-expense-tracker-template.xlsx','downloads/roommate-expense-tracker-template.csv','scripts/build-roommate-expense-tracker-workbook.mjs','scripts/validate-roommate-expense-tracker-integration.mjs','scripts/roommate-expense-tracker-template.js','scripts/analytics.js','content/site-locales.mjs'])assert.deepEqual(normalizeReviewedFrenchBorrowSmsSource(readStoreAgeParent(new URL('../'+file,import.meta.url)),file),execFileSync('git',['show',base+':'+file],{maxBuffer:10*1024*1024}),file);
  assert.deepEqual(doc.querySelectorAll('script[src]').map(attrs),parent.querySelectorAll('script[src]').map(attrs));for(const hook of ['data-track-location','data-track-event','data-cta-location','data-step-analytics-id','data-copy-target','data-iphone-handoff','data-iphone-handoff-qr'])assert.deepEqual(doc.querySelectorAll('['+hook+']').map(attrs).map(n=>{const{src,...rest}=n;return rest;}),parent.querySelectorAll('['+hook+']').map(attrs).map(n=>{const{src,...rest}=n;return rest;}));
 });
 
 test('three official local badges, scoped CSS and owning date/cache retain ordinary mobile and no-JS availability',()=>{
- const badges=doc.querySelectorAll('img').filter(n=>n.getAttribute('src')==='/images/shared/app-store/download-on-the-app-store-black.svg');assert.equal(badges.length,3);for(const image of badges){assert.equal(image.getAttribute('width'),'120');assert.equal(image.getAttribute('height'),'40');}assert.equal(createHash('sha256').update(readFileSync(new URL('../images/shared/app-store/download-on-the-app-store-black.svg',import.meta.url))).digest('hex'),'a26fc5b38380272c92e9019a2eb8b45542a66814b3e2b203772db8904b9fb99f');assert.doesNotMatch(raw,/tools\.applemediaservices\.com\/api\/badges/);
+ const badges=doc.querySelectorAll('img').filter(n=>n.getAttribute('src')==='/images/shared/app-store/download-on-the-app-store-black.svg');assert.equal(badges.length,3);for(const image of badges){assert.equal(image.getAttribute('width'),'120');assert.equal(image.getAttribute('height'),'40');}assert.equal(createHash('sha256').update(readStoreAgeParent(new URL('../images/shared/app-store/download-on-the-app-store-black.svg',import.meta.url))).digest('hex'),'a26fc5b38380272c92e9019a2eb8b45542a66814b3e2b203772db8904b9fb99f');assert.doesNotMatch(raw,/tools\.applemediaservices\.com\/api\/badges/);
  const f='styles/roommate-expense-tracker-template.css',css=read(f),before=old(f);assert.ok(css.startsWith(before));const added=css.slice(before.length).replace(/\/\*[\s\S]*?\*\//g,'');for(const rule of added.matchAll(/([^{}]+)\{([^{}]*)\}/g))for(const selector of rule[1].split(/,\s*\n/))assert.ok(selector.trim().startsWith('html.roommate-editorial-document[lang="en"] body.roommate-template-page'),selector);assert.match(added,/min-height: 44px/);assert.match(added,/outline: 3px solid #355428/);assert.match(added,/scroll-margin-top: 5rem/);assert.match(added,/section\[aria-labelledby="example-title"\][^{]+table\s*\{\s*table-layout: fixed;/);assert.match(added,/position: sticky;\s*left: 0/);assert.match(added,/width: 96px/);assert.match(added,/width: calc\(200% - 96px\);\s*min-width: 0/);assert.match(added,/width: calc\(400% - 288px\)/);assert.match(added,/@container \(min-width: 544px\)/);assert.match(added,/scroll-snap-type: x proximity;\s*scroll-padding-left: 96px/);assert.match(added,/thead th:not\(:first-child\)\s*\{\s*scroll-snap-align: start/);assert.doesNotMatch(added,/:nth-child\((?:2|n\+3)\)\s*\{[^}]*width:/);assert.match(added,/text-transform: none;\s*letter-spacing: normal;\s*overflow-wrap: normal/);assert.match(added,/tbody tr:nth-child\(odd\) > \*\s*\{\s*background: #fff/);assert.match(added,/tbody tr:nth-child\(even\) > \*\s*\{\s*background: #f8fafc/);assert.match(added,/\.lt-appStoreBtn\s*\{\s*width: min\(250px, 100%\);\s*height: auto/);assert.match(raw,/roommate-expense-tracker-template\.css\?v=roommate20261212-1/);assert.equal(renderLocaleHtml(raw,'/tools/roommate-expense-tracker-template/','en'),raw);assert.match(raw,/<time datetime="2026-12-12">Updated December 12, 2026<\/time>/);assert.equal(contentRegistry.find(n=>n.url==='/tools/roommate-expense-tracker-template/').updated,'2026-12-12');assert.match(read('sitemap.xml'),/<loc>https:\/\/you-owe-me.com\/tools\/roommate-expense-tracker-template\/<\/loc>\s*<lastmod>2026-12-12<\/lastmod>/);
 });
 
@@ -57,10 +58,10 @@ test('three official local badges, scoped CSS and owning date/cache retain ordin
 import {assertActiveRoommateTemplateReader,roommateTemplateReaderReview,roommateTemplateReaderFragments} from '../tests/helpers/reviewed-roommate-template-reader.mjs';
 // Exercise the historical034 layer after the exact signed top10 inverse;
 // roommates-top10-editorial.test.mjs checks present raw markup and calculation.
-const reader034Raw=restoreRoommatesTop10Source(readFileSync(new URL('../'+file,import.meta.url),'utf8'),file);
+const reader034Raw=restoreRoommatesTop10Source(readStoreAgeParent(new URL('../'+file,import.meta.url),'utf8'),file);
 const reader034Base=execFileSync('git',['show','9f9ffa29:'+file],{encoding:'utf8'});
-const reader034Css=readFileSync(new URL('../'+roommateTemplateReaderReview.cssFile,import.meta.url),'utf8');
-const reader034Controller=readFileSync(new URL('../'+roommateTemplateReaderReview.controllerFile,import.meta.url),'utf8');
+const reader034Css=readStoreAgeParent(new URL('../'+roommateTemplateReaderReview.cssFile,import.meta.url),'utf8');
+const reader034Controller=readStoreAgeParent(new URL('../'+roommateTemplateReaderReview.controllerFile,import.meta.url),'utf8');
 test('034 active reader retains all original text, SEO, five complete tables, URLs, download parameters, QR, noJS and inert backup',()=>{
  assertActiveRoommateTemplateReader(reader034Raw,reader034Base,reader034Css,reader034Controller);
 });

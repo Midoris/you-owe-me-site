@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {readFileSync} from 'node:fs'; import {createHistoricalReader} from '../tests/helpers/read-before-ja-es-localizations-20261226.mjs'; const readHistorical=createHistoricalReader(["ja/solutions/app-to-track-money-owed/index.html"]);
+import {readFileSync} from 'node:fs'; import {createPreStoreAgeReader} from '../tests/helpers/read-before-ja-es-localizations-20261226.mjs'; const readHistorical=createPreStoreAgeReader(["ja/solutions/app-to-track-money-owed/index.html"]);
 import {execFileSync} from 'node:child_process';
 import {normalizeReviewedOwedJaReaderSource,assertReviewedOwedJaReader,assertOwedJaActiveSemantics,owedJaReview,owedJaFragments} from '../tests/helpers/reviewed-owed-ja-reader.mjs';
 const bytes=f=>readHistorical(new URL('../'+f,import.meta.url));

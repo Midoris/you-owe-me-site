@@ -1,3 +1,4 @@
+import { readStoreAgeParent } from '../tests/helpers/store-age-history.mjs';
 import {inverse as top10Inverse,routeReviews} from '../tests/helpers/reviewed-payback-top10.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -6,7 +7,7 @@ import {execFileSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
 import {pageRuntime} from '../tests/helpers/additional-page-runtime.mjs';
 import {normalizeReviewedFirstRequestReaderSource as inverse,assertFirstRequestReaderActive as active,firstRequestReaderReview as review,firstRequestReaderFragments as fragments} from '../tests/helpers/reviewed-first-request-reader.mjs';
-const read=f=>top10Inverse(readFileSync(new URL('../'+f,import.meta.url),'utf8'),f),file=review.file,actual=read(file),original=execFileSync('git',['show','9f9ffa29:'+file],{encoding:'utf8'}),css=read(review.cssFile),controller=read('scripts/repayment-reminder-text-examples.js'),sha=s=>createHash('sha256').update(s).digest('hex'),flush=async()=>{for(let i=0;i<20;i++)await Promise.resolve()};
+const read=f=>top10Inverse(readStoreAgeParent(new URL('../'+f,import.meta.url),'utf8'),f),file=review.file,actual=read(file),original=execFileSync('git',['show','9f9ffa29:'+file],{encoding:'utf8'}),css=read(review.cssFile),controller=read('scripts/repayment-reminder-text-examples.js'),sha=s=>createHash('sha256').update(s).digest('hex'),flush=async()=>{for(let i=0;i<20;i++)await Promise.resolve()};
 const ids=['first-request-dinner-example','first-request-shared-expense','first-request-loan-no-date','first-request-difficult-timing'],select=id=>'[data-copy-template="'+id+'"]',run=(options={})=>{const e=pageRuntime(actual,options);e.run(controller);return e},status=(e,id)=>e.query('[data-template-id="'+id+'"] [data-copy-feedback]');
 test('058 exact path, both HTML and old/new CSS hashes, immutable controllers, unique inverses, buffers and mutation refusals',()=>{
  assert.equal(review.version,'058-v2-outline');assert.equal(file,'blog/how-to-ask-someone-to-pay-you-back-without-being-rude/index.html');assert.equal(sha(original),review.before);assert.equal(sha(actual),review.after);assert.equal(sha(css),review.css);assert.equal(sha(read(review.previousCssFile)),review.previousCss);assert.equal(sha(execFileSync('git',['show','9f9ffa29:'+review.previousCssFile])),review.previousCss);for(const[f,h]of Object.entries(review.controllers))assert.equal(sha(read(f)),h,f);
@@ -48,9 +49,9 @@ test('058 stable QR is the sole HTML version change from377ec825 and strictly ap
 });
 
 // Current top10 bytes are exercised independently of historical presentation guards.
-const currentRaw=readFileSync(new URL('../'+file,import.meta.url),'utf8'),currentStyling=readFileSync(new URL('./reader-payback-copy.js',import.meta.url),'utf8');
+const currentRaw=readStoreAgeParent(new URL('../'+file,import.meta.url),'utf8'),currentStyling=readFileSync(new URL('./reader-payback-copy.js',import.meta.url),'utf8');
 test('payback top10 exact inverse keeps unknown paths mutations duplicate fragments and Buffers observable',()=>{
- for(const r of routeReviews){const source=readFileSync(new URL('../'+r.file,import.meta.url),'utf8');assert.equal(sha(source),r.after);assert.equal(sha(top10Inverse(source,r.file)),r.before);assert.equal(top10Inverse(source,'unknown/'+r.file),source);assert.deepEqual(top10Inverse(Buffer.from(source),r.file),Buffer.from(top10Inverse(source,r.file)));for(const[now]of r.pairs){assert.ok(now);assert.notEqual(now,source);assert.equal(source.split(now).length,2);for(const pos of [0,Math.floor(now.length/2),now.length]){const mutation=source.replace(now,()=>now.slice(0,pos)+'UNREVIEWED'+now.slice(pos));assert.equal(top10Inverse(mutation,r.file),mutation);}assert.equal(top10Inverse(source+now,r.file),source+now);}}
+ for(const r of routeReviews){const source=readStoreAgeParent(new URL('../'+r.file,import.meta.url),'utf8');assert.equal(sha(source),r.after);assert.equal(sha(top10Inverse(source,r.file)),r.before);assert.equal(top10Inverse(source,'unknown/'+r.file),source);assert.deepEqual(top10Inverse(Buffer.from(source),r.file),Buffer.from(top10Inverse(source,r.file)));for(const[now]of r.pairs){assert.ok(now);assert.notEqual(now,source);assert.equal(source.split(now).length,2);for(const pos of [0,Math.floor(now.length/2),now.length]){const mutation=source.replace(now,()=>now.slice(0,pos)+'UNREVIEWED'+now.slice(pos));assert.equal(top10Inverse(mutation,r.file),mutation);}assert.equal(top10Inverse(source+now,r.file),source+now);}}
 });
 test('payback raw current data diagrams internal link and SEO remain semantically protected',()=>{
  const base=pageRuntime(top10Inverse(currentRaw,file));

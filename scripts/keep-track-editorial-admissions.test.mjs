@@ -1,3 +1,4 @@
+import { readStoreAgeParent } from '../tests/helpers/store-age-history.mjs';
 import {normalizeReviewedKeepTrackReaderSource as inverseKeepTrackReader} from '../tests/helpers/reviewed-keep-track-reader.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -5,7 +6,7 @@ import {readFileSync} from 'node:fs';
 import {execFileSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
 import {normalizeReviewedRunningCalcEditorialSource,normalizeReviewedKeepTrackEditorialSource,normalizeReviewedSeoSource,normalizeReviewedKoreanMoneyOwedIntegration,normalizeReviewedAssetHash} from '../tests/helpers/reviewed-language-copy.mjs';
-const read=file=>readFileSync(new URL('../'+file,import.meta.url),'utf8');
+const read=file=>readStoreAgeParent(new URL('../'+file,import.meta.url),'utf8');
 const base='b05defabfcb2ffb52a128f4b31949f242a64f3f4';
 const old=file=>execFileSync('git',['show',base+':'+file],{encoding:'utf8'});
 const admissions=JSON.parse(read('tests/fixtures/keep-track-editorial-reviewed-admissions.json'));

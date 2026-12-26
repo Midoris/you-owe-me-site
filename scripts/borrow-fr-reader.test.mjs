@@ -1,3 +1,4 @@
+import { readStoreAgeParent } from '../tests/helpers/store-age-history.mjs';
 import {createSeoQueueHistoricalProjection} from '../tests/helpers/reviewed-seo-queue-20261226.mjs';
 const projectSeoQueue=createSeoQueueHistoricalProjection(["fr/blog/comment-demander-de-l-argent-a-un-ami/index.html"]);
 import {normalizeReviewedFrTop10Source} from '../tests/helpers/reviewed-fr-top10.mjs';
@@ -8,7 +9,7 @@ import {execFileSync} from 'node:child_process';
 import {pageRuntime} from '../tests/helpers/additional-page-runtime.mjs';
 import {borrowFrReview as review,borrowFrFragments,normalizeReviewedBorrowFrReaderSource,assertReviewedBorrowFrReader,assertBorrowFrReaderSemantics} from '../tests/helpers/reviewed-borrow-fr-reader.mjs';
 // Existing 101 guards assess the exact reviewed inverse; raw top10 guards live in fr-top10.test.mjs.
-const read=file=>normalizeReviewedFrTop10Source(projectSeoQueue(readFileSync(new URL('../'+file,import.meta.url)),file),file);
+const read=file=>normalizeReviewedFrTop10Source(projectSeoQueue(readStoreAgeParent(new URL('../'+file,import.meta.url)),file),file);
 const source=read(review.file).toString(),baseline=execFileSync('git',['show','9f9ffa29:'+review.file],{encoding:'utf8'});
 const controller=read('scripts/borrow-fr.js').toString();
 const fixture=JSON.parse(read('tests/fixtures/french-borrow-copy.json'));

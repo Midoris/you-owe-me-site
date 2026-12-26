@@ -1,3 +1,4 @@
+import { readStoreAgeParent } from '../tests/helpers/store-age-history.mjs';
 import {createSeoQueueHistoricalProjection} from '../tests/helpers/reviewed-seo-queue-20261226.mjs';
 const projectSeoQueue=createSeoQueueHistoricalProjection(["blog/how-to-ask-to-borrow-money-from-a-friend-without-making-it-awkward/index.html"]);
 import {normalizeReviewedEsTop10Source} from "../tests/helpers/reviewed-es-top10.mjs";
@@ -9,7 +10,7 @@ import { normalizeReviewedArabicRoommateCopy, normalizeReviewedGermanRoommateCop
 import assert from 'node:assert/strict';
 import vm from 'node:vm';
 import test from 'node:test';
-import fs from 'node:fs'; import {createHistoricalReader} from '../tests/helpers/read-before-ja-es-localizations-20261226.mjs'; const readHistorical=createHistoricalReader(["es/blog/como-pedir-dinero-prestado-a-un-amigo/index.html"]);
+import fs from 'node:fs'; import {createPreStoreAgeReader} from '../tests/helpers/read-before-ja-es-localizations-20261226.mjs'; const readHistorical=createPreStoreAgeReader(["es/blog/como-pedir-dinero-prestado-a-un-amigo/index.html"]);
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { pageRuntime } from '../tests/helpers/additional-page-runtime.mjs';
@@ -61,8 +62,8 @@ test('Arabic borrowing guide retains reviewed payloads, matching FAQ, official b
  assert.equal(siteLocales.find(locale=>locale.code==='ar').pages.length,8);
  assert.equal(renderLocaleHtml(page,sourceRoute,'ar'),page);
  assert.equal(renderLocaleDiscovery(read('llms.txt')),read('llms.txt'));
- assert.equal(createHash('sha256').update(fs.readFileSync(new URL('../images/ar/app-store/download-on-the-app-store-black.svg',import.meta.url))).digest('hex'),'1824fcf05bd3d5a01d0992f6eae6f6d5b26e4a2db07a144d56fa0e12216c238d');
- assert.equal(createHash('sha256').update(fs.readFileSync(new URL('../images/ar/iphone-handoff/app-store.png',import.meta.url))).digest('hex'),createHash('sha256').update(execFileSync('git',['show','dc93b99:images/ar/iphone-handoff/app-store.png'])).digest('hex'));
+ assert.equal(createHash('sha256').update(readStoreAgeParent(new URL('../images/ar/app-store/download-on-the-app-store-black.svg',import.meta.url))).digest('hex'),'1824fcf05bd3d5a01d0992f6eae6f6d5b26e4a2db07a144d56fa0e12216c238d');
+ assert.equal(createHash('sha256').update(readStoreAgeParent(new URL('../images/ar/iphone-handoff/app-store.png',import.meta.url))).digest('hex'),createHash('sha256').update(execFileSync('git',['show','dc93b99:images/ar/iphone-handoff/app-store.png'])).digest('hex'));
 });
 
 for(const scenario of ['api','fallback','manual','terminal','pending'])test(`all nine Arabic controls preserve payload, status and event boundaries through ${scenario}`,async()=>{

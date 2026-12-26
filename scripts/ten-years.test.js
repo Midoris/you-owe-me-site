@@ -1,36 +1,27 @@
-const test = require("node:test");
-const assert = require("node:assert/strict");
-const {
-  APP_STORE_EVENT_URL,
-  APP_STORE_URL,
-  STATES,
-  phaseForDate,
-} = require("./ten-years.js");
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
 
-const PRELAUNCH_BODY = "The anniversary experience opens in You Owe Me on August 26. Eligible free users can also explore a limited upgrade offer through September 4.";
-const ACTIVE_BODY = "Open You Owe Me for the ten-year story. Eligible free users can also explore the anniversary upgrade offer through September 4.";
-const RETROSPECTIVE_BODY = "The anniversary offer has ended, but the story remains. Open You Owe Me to revisit the ten-year experience.";
+const root = path.resolve(__dirname, '..');
+const read = file => fs.readFileSync(path.join(root, file), 'utf8');
 
-test("campaign dates resolve to the expected phases", () => {
-  assert.equal(phaseForDate(new Date(2026, 7, 25, 12)), "prelaunch");
-  assert.equal(phaseForDate(new Date(2026, 7, 26, 12)), "active");
-  assert.equal(phaseForDate(new Date(2026, 8, 4, 12)), "active");
-  assert.equal(phaseForDate(new Date(2026, 8, 5, 12)), "retrospective");
+test('the permanent anniversary story preserves the native and App Store destinations', () => {
+  const html = read('10-years/index.html');
+  assert.match(html, /August 26, 2016/);
+  assert.match(html, /href="youoweme:\/\/events\/anniversary" data-cta-location="ten_years_campaign_native"/);
+  assert.match(html, /href="https:\/\/apps.apple.com\/[^"]+id1147058670\?pt=117888502&amp;ct=website_cta&amp;mt=8" data-cta-location="ten_years_campaign_app_store"/);
+  assert.doesNotMatch(html, /eventid=|anniversary offer|limited upgrade|data-campaign-|ten-years\.js/i);
 });
 
-test("prelaunch uses the normal App Store listing", () => {
-  assert.equal(STATES.prelaunch.secondaryLabel, "View You Owe Me on the App Store");
-  assert.equal(STATES.prelaunch.secondaryUrl, APP_STORE_URL);
-  assert.equal(STATES.prelaunch.body, PRELAUNCH_BODY);
-});
-
-test("active uses the public App Store event", () => {
-  assert.equal(STATES.active.secondaryLabel, "View the App Store event");
-  assert.equal(STATES.active.secondaryUrl, APP_STORE_EVENT_URL);
-  assert.equal(STATES.active.body, ACTIVE_BODY);
-});
-
-test("retrospective returns to the normal App Store listing", () => {
-  assert.equal(STATES.retrospective.secondaryUrl, APP_STORE_URL);
-  assert.equal(STATES.retrospective.body, RETROSPECTIVE_BODY);
+test('no locale can re-enable a seasonal badge or upgrade announcement', () => {
+  const pages = fs.readdirSync(root, { recursive: true }).filter(file => file.endsWith('index.html'));
+  assert.ok(pages.length >= 169);
+  for (const file of pages) {
+    assert.doesNotMatch(read(file), /lt-salePill|data-anniversary-announcement|(?:sales|anniversary-announcement)\.js|limited-time event/i, file);
+  }
+  for (const file of ['sales.js', 'anniversary-announcement.js', 'ten-years.js']) {
+    assert.equal(fs.existsSync(path.join(root, 'scripts', file)), false);
+  }
+  assert.doesNotMatch(read('scripts/analytics.js'), /YouOweMeSaleState|sale-changed|sale_badge_visible/);
 });

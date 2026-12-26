@@ -318,6 +318,7 @@
     <link rel="stylesheet" href="/styles/app-screens.css?v=20261215-1" />
     <link rel="stylesheet" href="/styles/reader-loan-import.css" />
     <link rel="stylesheet" href="/styles/reader-money-owed.css" />
+    <link rel="stylesheet" href="/styles/reader-store-age.css">
   </head>
 
   <body class="reader-page reader-solution is-preload solutions-page solution-detail-page money-owed-solution-page site-nav-page">
@@ -369,6 +370,7 @@
                     <span class="sr-only">Download You Owe Me on the App Store</span>
                 <img src="/images/shared/app-store/download-on-the-app-store-black.svg" alt="Download You Owe Me on the App Store" width="120" height="40" />
                   </a>
+                  <span class="store-age"><b>10+ years</b> <small>on the App Store</small></span>
                   <a
                     href="#money-owed-first-minute-title"
                     class="lt-textCta"
@@ -389,7 +391,10 @@
                       <p class="iphone-handoff__instruction" data-iphone-handoff-instruction>Scan with your iPhone camera to get You Owe Me.</p>
                       <a class="iphone-handoff__fallback" href="https://apps.apple.com/us/app/loan-tracker-you-owe-me/id1147058670?ppid=0ad25f49-9026-4d8b-99ea-9581a98702db&amp;pt=117888502&amp;ct=website_cta&amp;mt=8">View app details on the App Store</a>
                     </div>
-                    <img class="iphone-handoff__qr" data-iphone-handoff-qr src="/images/shared/iphone-handoff/money-owed.png" width="472" height="472" alt="QR code to open You Owe Me on the App Store." loading="eager" />
+                    <div class="store-age-qr">
+                      <img class="iphone-handoff__qr" data-iphone-handoff-qr src="/images/shared/iphone-handoff/money-owed.png" width="472" height="472" alt="QR code to open You Owe Me on the App Store." loading="eager" />
+                      <span class="store-age"><b>10+ years</b> <small>on the App Store</small></span>
+                    </div>
                   </div>
                 </section>
               </div>
@@ -522,23 +527,6 @@
           <!-- loan-import-offer:end -->
           <p class="lt-maintenanceProof"><span class="lt-maintenanceProof__since">Since 2016</span> &middot; <span class="lt-maintenanceProof__text">Actively maintained.</span></p>
           <p class="lt-trustNote">You Owe Me is a private record and communication tool. It does not lend money, move money, collect debts, or replace accounting software.</p>
-
-          <aside
-            class="lt-anniversaryNotice"
-            data-anniversary-announcement
-            data-anniversary-variant="standard"
-            hidden
-            aria-hidden="true"
-            aria-labelledby="money-owed-anniversary-notice-title"
-          >
-            <span class="lt-anniversaryNotice__mark" aria-hidden="true">10</span>
-            <div class="lt-anniversaryNotice__copy">
-              <p class="lt-anniversaryNotice__eyebrow" data-anniversary-eyebrow>2016–2026</p>
-              <h2 id="money-owed-anniversary-notice-title" data-anniversary-heading>You Owe Me is 10.</h2>
-              <p data-anniversary-body>Explore a decade of clearer money between people.</p>
-            </div>
-            <a class="lt-anniversaryNotice__link" href="/10-years/" data-anniversary-cta data-track-event="site_link_click" data-track-location="solution_money_owed_anniversary_notice">Explore the ten-year story</a>
-          </aside>
 
           <section class="lt-detailSection">
             <h2>Choose how to share the record</h2>
@@ -847,8 +835,6 @@
       </div>
     </div>
 
-    <script src="../../scripts/sales.js?v=kohome20261106"></script>
-    <script src="/scripts/anniversary-announcement.js?v=kohome20261106"></script>
     <script type="module" src="../../scripts/analytics.js?v=komoney20261106"></script>
     <script type="module" src="../../scripts/iphone-handoff.mjs?v=iphone-handoff-phase-d-20260914-1"></script>
     <script src="/scripts/app-language-support.js?v=kohome20261106"></script>

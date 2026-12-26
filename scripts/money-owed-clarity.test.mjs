@@ -1,3 +1,4 @@
+import { readStoreAgeParent } from '../tests/helpers/store-age-history.mjs';
 import {normalizeReviewedScreensSource,normalizeReviewedFrenchBorrowSmsSource} from '../tests/helpers/reviewed-language-copy.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -7,7 +8,7 @@ import {createHash} from 'node:crypto';
 import {parseStaticPage} from '../tests/helpers/static-dom.mjs';
 import {normalizeReviewedReminderHeroSource,normalizeReviewedMoneyOwedClaritySource,normalizeReviewedSeoSource} from '../tests/helpers/reviewed-language-copy.mjs';
 import {renderLocaleHtml} from './sync-site-locales.mjs';
-const read=file=>normalizeReviewedScreensSource(readFileSync(new URL('../'+file,import.meta.url),'utf8'), file);
+const read=file=>normalizeReviewedScreensSource(readStoreAgeParent(new URL('../'+file,import.meta.url),'utf8'), file);
 const base='f1cd0a162780fa00511d71105824dae82890a5fd';
 const old=file=>execFileSync('git',['show',base+':'+file],{encoding:'utf8'});
 const file='solutions/app-to-track-money-owed/index.html',raw=read(file),doc=parseStaticPage(raw),parent=parseStaticPage(old(file)),attrs=n=>Object.fromEntries([...n.attributes]);
@@ -62,7 +63,7 @@ test('raw discovery and workflow copy keeps both people and reciprocal balances 
  assert.equal(example.closest('details'), null);
  assert.deepEqual(attrs(link), {href: '#loan-and-iou-example'});
  assert.deepEqual(attrs(example), {id: 'loan-and-iou-example', tabindex: '-1'});
- const authored=readFileSync(new URL('../'+file,import.meta.url),'utf8');assertReaderShell(authored);
+ const authored=readStoreAgeParent(new URL('../'+file,import.meta.url),'utf8');assertReaderShell(authored);
  const getTag=authored.match(/<a class="get"[\s\S]*?<\/a>/)[0];
  for(const mutation of[
   authored.replace('class="identity" href="/"','class="identity" href="/wrong/"'),
@@ -101,7 +102,7 @@ test('Mia’s payments reduce only the loan, leaving the separate ticket IOU in 
 
 test('one existing native-image link covers only the positioned proof figure and keeps a whole-figure focus indicator',()=>{
  const figure=doc.querySelector('.money-owed-balance-preview'),links=figure.querySelectorAll('a');assert.equal(links.length,1);assert.equal(figure.querySelector('figcaption').querySelector('span').textContent,'App example · Mia owes you $43.21');assert.equal(links[0].textContent,'Enlarge repayment history');assert.equal(links[0].getAttribute('href'),figure.querySelector('img').getAttribute('src'));for(const attr of ['target','download','tabindex'])assert.equal(links[0].hasAttribute(attr),false);
- assert.deepEqual(attrs(figure.querySelector('img')),attrs(parent.querySelector('.money-owed-balance-preview img')));const media='images/shared/app-screenshots/6.8.5_one_running_balance.webp';assert.deepEqual(readFileSync(new URL('../'+media,import.meta.url)),execFileSync('git',['show',base+':'+media],{maxBuffer:10*1024*1024}));
+ assert.deepEqual(attrs(figure.querySelector('img')),attrs(parent.querySelector('.money-owed-balance-preview img')));const media='images/shared/app-screenshots/6.8.5_one_running_balance.webp';assert.deepEqual(readStoreAgeParent(new URL('../'+media,import.meta.url)),execFileSync('git',['show',base+':'+media],{maxBuffer:10*1024*1024}));
  const css=read('styles/solution-detail.css'),added=css.slice(old('styles/solution-detail.css').length);assert.match(added,/\.money-owed-balance-preview\s*\{\s*position: relative/);assert.match(added,/figcaption > a::after\s*\{\s*content: "";\s*position: absolute;\s*inset: 0/);assert.match(added,/a:focus-visible::after\s*\{\s*outline: 3px solid #355428/);
 });
 
@@ -112,7 +113,7 @@ test('desktop QR remains complete while only duplicate desktop benefit and IAP a
 });
 
 test('two official local badges retain exact links and proportions; owning dates/cache and English-only CSS stay consistent',()=>{
- const badges=doc.querySelectorAll('img').filter(n=>n.getAttribute('src')==='/images/shared/app-store/download-on-the-app-store-black.svg');assert.equal(badges.length,2);for(const image of badges){assert.equal(image.getAttribute('width'),'120');assert.equal(image.getAttribute('height'),'40');assert.ok(image.getAttribute('alt'));}assert.doesNotMatch(raw,/tools\.applemediaservices\.com\/api\/badges/);assert.equal(createHash('sha256').update(readFileSync(new URL('../images/shared/app-store/download-on-the-app-store-black.svg',import.meta.url))).digest('hex'),'a26fc5b38380272c92e9019a2eb8b45542a66814b3e2b203772db8904b9fb99f');
+ const badges=doc.querySelectorAll('img').filter(n=>n.getAttribute('src')==='/images/shared/app-store/download-on-the-app-store-black.svg');assert.equal(badges.length,2);for(const image of badges){assert.equal(image.getAttribute('width'),'120');assert.equal(image.getAttribute('height'),'40');assert.ok(image.getAttribute('alt'));}assert.doesNotMatch(raw,/tools\.applemediaservices\.com\/api\/badges/);assert.equal(createHash('sha256').update(readStoreAgeParent(new URL('../images/shared/app-store/download-on-the-app-store-black.svg',import.meta.url))).digest('hex'),'a26fc5b38380272c92e9019a2eb8b45542a66814b3e2b203772db8904b9fb99f');
  assert.match(raw,/solution-detail\.css\?v=moneyowed20261212-1/);assert.equal(renderLocaleHtml(raw,'/solutions/app-to-track-money-owed/','en'),raw);assert.match(raw,/"dateModified": "2026-12-15"/);assert.match(raw,/<time datetime="2026-12-15">December 15, 2026<\/time>/);assert.match(read('sitemap.xml'),/<loc>https:\/\/you-owe-me.com\/solutions\/app-to-track-money-owed\/<\/loc>\s*<lastmod>2026-12-15<\/lastmod>/);
  const css=read('styles/solution-detail.css'),before=old('styles/solution-detail.css');assert.ok(css.startsWith(before));const added=css.slice(before.length).replace(/\/\*[\s\S]*?\*\//g,'');for(const rule of added.matchAll(/([^{}]+)\{([^{}]*)\}/g))assert.ok(rule[1].trim().startsWith('html.money-owed-editorial-document[lang="en"]'),rule[1]);
  for(const file of ['content/site-locales.mjs','scripts/iphone-handoff.mjs','scripts/analytics.js','scripts/loan-import-entry.mjs'])assert.equal(file==='content/site-locales.mjs'?normalizeReviewedFrenchBorrowSmsSource(read(file),file):read(file),old(file));

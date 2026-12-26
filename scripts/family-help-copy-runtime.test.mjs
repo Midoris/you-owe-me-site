@@ -1,3 +1,4 @@
+import { beforeStoreAge } from '../tests/helpers/store-age-history.mjs';
 import {normalizeReviewedOfferingHelpReaderSource,offeringHelpReaderReview} from '../tests/helpers/reviewed-offering-help-reader.mjs';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
@@ -105,7 +106,7 @@ test('only the latest different-button result emits success when native promises
 });
 
 test('unchanged helper-side consumer keeps every template/record and legacy scoped status fallback',async()=>{
-  const helperHtml=normalizeReviewedOfferingHelpReaderSource(await read(offeringHelpReaderReview.file),offeringHelpReaderReview.file); // This historical shared-status fixture alone sees 9f.
+  const helperHtml=normalizeReviewedOfferingHelpReaderSource(beforeStoreAge(await read(offeringHelpReaderReview.file),offeringHelpReaderReview.file),offeringHelpReaderReview.file); // This historical shared-status fixture alone sees 9f.
   const env=fixture({},helperHtml),buttons=env.document.querySelectorAll('[data-copy-template], [data-copy-text-target]');
   assert.ok(buttons.length>1);assert.equal(env.document.querySelectorAll('[data-copy-feedback]').length,0);
   const kinds=new Set();
@@ -119,7 +120,7 @@ test('unchanged helper-side consumer keeps every template/record and legacy scop
 });
 
 test('record labels and legacy helper shared-status timers stay independently owned',async()=>{
-  const helperHtml=normalizeReviewedOfferingHelpReaderSource(await read(offeringHelpReaderReview.file),offeringHelpReaderReview.file); // This historical shared-status fixture alone sees 9f.
+  const helperHtml=normalizeReviewedOfferingHelpReaderSource(beforeStoreAge(await read(offeringHelpReaderReview.file),offeringHelpReaderReview.file),offeringHelpReaderReview.file); // This historical shared-status fixture alone sees 9f.
   const options={},env=fixture(options),record=env.query('[data-copy-text-target]');
   const id=record.getAttribute('data-copy-text-target'),label=record.textContent;
   await env.click(`[data-copy-text-target="${id}"]`);options.clipboardFails=true;options.fallbackFails=true;

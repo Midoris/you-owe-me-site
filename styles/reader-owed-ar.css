@@ -52,8 +52,6 @@ body.reader-owed-ar #main{background:#fff;container:owed-ar-main / inline-size}
 .reader-owed-ar :is(.money-owed-first-minute__note,.money-owed-first-minute__trust){font-size:15px;line-height:1.8;color:var(--sub);max-width:900px;margin-block:16px}
 .reader-owed-ar :is(.lt-maintenanceProof,.lt-trustNote){margin-inline:var(--side);max-width:1000px;font-size:14px;line-height:1.9;color:var(--sub);padding-block:0;margin-block:0 23px}
 .reader-owed-ar .lt-maintenanceProof__since{color:var(--green);font-weight:700}
-.reader-owed-ar .lt-anniversaryNotice{margin:25px var(--side) 45px;font-family:var(--display)}
-.reader-owed-ar .lt-anniversaryNotice :is(p,h2,a){font-family:var(--display);letter-spacing:normal;line-height:1.8}
 .reader-owed-ar .lt-detailSection{padding-block:58px;container:owed-ar-section / inline-size}
 .reader-owed-ar .lt-detailSection>h2,.reader-owed-ar .oa-stats-copy>h2{font-size:clamp(29px,2.7vw,39px);line-height:1.5;max-width:930px;letter-spacing:normal}
 .reader-owed-ar .lt-detailSection>p{font-size:18px;line-height:1.95;max-width:970px}

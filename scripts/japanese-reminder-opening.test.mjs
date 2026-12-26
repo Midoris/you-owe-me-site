@@ -3,7 +3,7 @@ const projectSeoQueue=createSeoQueueHistoricalProjection(["content/content-regis
 import { normalizeReviewedReminderJaReaderSource as restoreReminderReader } from '../tests/helpers/reviewed-reminder-ja-reader.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {readFileSync} from 'node:fs'; import {createHistoricalReader,readCurrentSource} from '../tests/helpers/read-before-ja-es-localizations-20261226.mjs'; const readHistorical=createHistoricalReader(["content/site-locales.mjs","ja/blog/how-to-remind-someone-they-owe-you-money-politely/index.html"]);
+import {readFileSync} from 'node:fs'; import {createPreStoreAgeReader,readCurrentSource} from '../tests/helpers/read-before-ja-es-localizations-20261226.mjs'; const readHistorical=createPreStoreAgeReader(["content/site-locales.mjs","ja/blog/how-to-remind-someone-they-owe-you-money-politely/index.html"]);
 import {execFileSync} from 'node:child_process';
 import {parseStaticPage} from '../tests/helpers/static-dom.mjs';
 import {pageRuntime} from '../tests/helpers/additional-page-runtime.mjs';

@@ -42,7 +42,6 @@
 .money-owed-solution-page.locale-page .lt-maintenanceProof{padding-top:20px;border-top:1px solid var(--line);margin-bottom:12px}
 .money-owed-solution-page.locale-page .lt-maintenanceProof__since{font-weight:750;color:var(--green)}
 .money-owed-solution-page.locale-page .lt-trustNote{padding-bottom:45px}
-.money-owed-solution-page.locale-page .lt-anniversaryNotice{margin:15px var(--side) 45px}
 .money-owed-solution-page.locale-page .lt-detailSection{padding-block:65px}
 .money-owed-solution-page.locale-page .lt-detailSection>h2{font-size:clamp(31px,3.05vw,43px);line-height:1.18;max-width:930px;text-wrap:balance;margin-bottom:26px}
 .money-owed-solution-page.locale-page .lt-detailSection>p{max-width:960px;font-size:18px;line-height:1.8}

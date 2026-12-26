@@ -57,28 +57,6 @@ test("German authored pages remain identical to their finalized release outside 
   }
 });
 
-test("Arabic sale presentation preserves campaign IDs, timing and event privacy", () => {
-  const source = fs.readFileSync(new URL("./sales.js", import.meta.url), "utf8");
-  function run(lang, month, day) {
-    const badge = { hidden: true, dataset: {}, attributes: {}, setAttribute(key, value) { this.attributes[key] = value; }, removeAttribute(key) { delete this.attributes[key]; } };
-    const events = [];
-    const window = { setInterval() {}, dispatchEvent(event) { events.push(event); } };
-    const FixedDate = class extends Date { constructor(...args) { super(...(args.length ? args : [2026, month - 1, day, 12])); } };
-    vm.runInNewContext(source, { window, document: { readyState: "complete", documentElement: { lang }, querySelectorAll: () => [badge] }, Date: FixedDate, CustomEvent: class { constructor(type, init) { this.type = type; this.detail = init.detail; } } });
-    return { badge, events, campaign: window.YouOweMeSaleState.getActiveSale() };
-  }
-  for (const [month, day] of [[12, 24], [1, 1], [6, 19], [7, 4]]) {
-    const arabic = run("ar", month, day), english = run("en", month, day);
-    assert.match(arabic.badge.textContent, /[\u0600-\u06ff]/);
-    assert.ok(!arabic.badge.textContent.includes("undefined"));
-    assert.equal(arabic.badge.hidden, false);
-    assert.equal(arabic.badge.dataset.saleId, english.badge.dataset.saleId);
-    assert.equal(JSON.stringify(arabic.campaign), JSON.stringify(english.campaign));
-    assert.equal(JSON.stringify(arabic.events), JSON.stringify(english.events));
-  }
-  assert.equal(run("ar", 10, 20).badge.hidden, true);
-});
-
 test("SEO extraction preserves actual inline bidi punctuation and affixes while separating blocks", () => {
   const source = fs.readFileSync(new URL("./audit-seo-ai-hygiene.mjs", import.meta.url), "utf8");
   const implementation = source.match(/function normalizeText\(value\) \{[\s\S]*?\n\}/)?.[0];

@@ -60,7 +60,7 @@ test("the old bridge is replaced by one initially visible tracking prompt after 
   assert.equal((page.match(/data-post-copy-app-prompt/g) || []).length, 1);
   assert.doesNotMatch(prompt.match(/<aside\b[^>]*>/)[0], /\bhidden\b/);
   assert.match(page, /id="polite-reminder-examples"[\s\S]*?<\/section>\s*<div data-reminder-tracking-home>/);
-  assert.ok(page.indexOf('data-reminder-tracking-home') < page.indexOf('data-anniversary-announcement'));
+  assert.doesNotMatch(page, /data-anniversary-announcement/);
   assert.ok(page.indexOf('data-reminder-tracking-home') < page.indexOf('id="promised-money"'));
   assert.match(prompt, /aria-labelledby="polite-reminder-post-copy-title"/);
   assert.doesNotMatch(prompt, /data-reminder-tracking-eyebrow|After the reminder|Reminder copied/);

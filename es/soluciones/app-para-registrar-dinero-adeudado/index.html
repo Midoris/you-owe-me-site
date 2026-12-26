@@ -259,6 +259,7 @@
     <link rel="stylesheet" href="/styles/app-language-support.css" />
     <link rel="stylesheet" href="/styles/anniversary-signals.css?v=anniversary-signals-1" />
     <link rel="stylesheet" href="/styles/loan-import-entry.css?v=20260925-mobile-layout-1" />
+    <link rel="stylesheet" href="/styles/reader-store-age.css">
   </head>
 
   <body class="reader-page reader-solution locale-page is-preload solutions-page solution-detail-page money-owed-solution-page site-nav-page">
@@ -316,6 +317,7 @@
                   >
                     <img src="/images/es/app-store/download-on-the-app-store-black.svg" alt="Descargar en el App Store" width="120" height="40" />
                   </a>
+                  <span class="store-age"><b>10+ años</b> <small>en el App Store</small></span>
                   <a
                     href="#money-owed-first-minute-title"
                     class="lt-textCta"
@@ -343,7 +345,10 @@
                       <p class="iphone-handoff__instruction" data-iphone-handoff-instruction>Escanea el código con la cámara del iPhone para abrir el App Store.</p>
                       <a class="iphone-handoff__fallback" href="https://apps.apple.com/app/id1147058670?pt=117888502&amp;ct=website_cta&amp;mt=8">Ver los detalles de la app en el App Store</a>
                     </div>
-                    <img class="iphone-handoff__qr" data-iphone-handoff-qr src="/images/es/iphone-handoff/app-store.png" width="376" height="376" alt="Código QR para abrir You Owe Me en el App Store." loading="eager" />
+                    <div class="store-age-qr">
+                      <img class="iphone-handoff__qr" data-iphone-handoff-qr src="/images/es/iphone-handoff/app-store.png" width="376" height="376" alt="Código QR para abrir You Owe Me en el App Store." loading="eager" />
+                      <span class="store-age"><b>10+ años</b> <small>en el App Store</small></span>
+                    </div>
                   </div>
                 </section>
               </div>
@@ -364,23 +369,6 @@
           </section>
           <p class="lt-maintenanceProof"><span class="lt-maintenanceProof__since">Desde 2016</span> &middot; <span class="lt-maintenanceProof__text">Con mantenimiento activo.</span></p>
           <p class="lt-trustNote">You Owe Me es una herramienta para llevar registros privados y comunicarse. No presta ni transfiere dinero, no cobra deudas ni sustituye al software de contabilidad.</p>
-
-          <aside
-            class="lt-anniversaryNotice"
-            data-anniversary-announcement
-            data-anniversary-variant="standard"
-            hidden
-            aria-hidden="true"
-            aria-labelledby="money-owed-anniversary-notice-title"
-          >
-            <span class="lt-anniversaryNotice__mark" aria-hidden="true">10</span>
-            <div class="lt-anniversaryNotice__copy">
-              <p class="lt-anniversaryNotice__eyebrow" data-anniversary-eyebrow>2016–2026</p>
-              <h2 id="money-owed-anniversary-notice-title" data-anniversary-heading>You Owe Me cumple 10 años.</h2>
-              <p data-anniversary-body>Descubre una década de cuentas más claras entre personas.</p>
-            </div>
-            <a class="lt-anniversaryNotice__link" href="/10-years/" data-anniversary-cta data-track-event="site_link_click" data-track-location="solution_money_owed_anniversary_notice">Descubre estos diez años de historia (en inglés)</a>
-          </aside>
 
           <!-- loan-import-offer:start -->
           <div id="loan-import-offer" class="loan-import-entry">
@@ -952,8 +940,6 @@
       </div>
     </div>
 
-    <script src="/scripts/sales.js?v=kohome20261106"></script>
-    <script src="/scripts/anniversary-announcement.js?v=kohome20261106"></script>
     <script type="module" src="/scripts/analytics.js?v=komoney20261106"></script>
     <script type="module" src="/scripts/iphone-handoff.mjs?v=iphone-handoff-phase-d-20260914-1"></script>
     <script src="/scripts/app-language-support.js?v=kohome20261106"></script>

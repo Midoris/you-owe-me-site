@@ -1,3 +1,4 @@
+import { readStoreAgeParent } from '../tests/helpers/store-age-history.mjs';
 import {inverse as top10Inverse} from '../tests/helpers/reviewed-roommates-top10.mjs';
 import {normalizeReviewedRoommateTemplateReaderSource} from '../tests/helpers/reviewed-roommate-template-reader.mjs';
 import test from 'node:test';
@@ -6,7 +7,7 @@ import {readFileSync} from 'node:fs';
 import {execFileSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
 import {normalizeReviewedRoommateExampleSource,normalizeReviewedRoommateAcquisitionSource,normalizeReviewedHomeSeoMenuSource,normalizeReviewedRoommateWorkflowSource,normalizeReviewedPoliteNoEditorialSource,normalizeReviewedRoommateEditorialSource,normalizeReviewedSeoSource,normalizeReviewedAssetHash} from '../tests/helpers/reviewed-language-copy.mjs';
-const read=file=>normalizeReviewedRoommateTemplateReaderSource(top10Inverse(readFileSync(new URL('../'+file,import.meta.url),'utf8'),file),file);
+const read=file=>normalizeReviewedRoommateTemplateReaderSource(top10Inverse(readStoreAgeParent(new URL('../'+file,import.meta.url),'utf8'),file),file);
 const base='cb3fa6404b90d1445d5d32fc406457a2c75a52ac';
 const old=file=>execFileSync('git',['show',base+':'+file],{encoding:'utf8'});
 const admissions=JSON.parse(read('tests/fixtures/roommate-editorial-reviewed-admissions.json'));
@@ -53,7 +54,7 @@ test('new roommate asset admissions accept only the reviewed blob, not arbitrary
   assert.equal(normalizeReviewedAssetHash(file,hash),previous);
   assert.equal(normalizeReviewedAssetHash(file,'unreviewed-'+hash),'unreviewed-'+hash);
   assert.equal(normalizeReviewedAssetHash('unreviewed/'+file,hash),hash);
-  if(file!=='styles/roommate-expense-tracker-template.css'){const sha=x=>createHash('sha256').update(x).digest('hex');const currentSha=sha(readFileSync(new URL('../'+file,import.meta.url)));const previousSha=sha(execFileSync('git',['show',base+':'+file]));assert.equal(normalizeReviewedAssetHash(file,currentSha),previousSha);assert.equal(normalizeReviewedAssetHash(file,'unreviewed-'+currentSha),'unreviewed-'+currentSha);}
+  if(file!=='styles/roommate-expense-tracker-template.css'){const sha=x=>createHash('sha256').update(x).digest('hex');const currentSha=sha(readStoreAgeParent(new URL('../'+file,import.meta.url)));const previousSha=sha(execFileSync('git',['show',base+':'+file]));assert.equal(normalizeReviewedAssetHash(file,currentSha),previousSha);assert.equal(normalizeReviewedAssetHash(file,'unreviewed-'+currentSha),'unreviewed-'+currentSha);}
  }
 });
 test('mutations within roommate fragments and duplicate fragments remain observable to historical guards',()=>{

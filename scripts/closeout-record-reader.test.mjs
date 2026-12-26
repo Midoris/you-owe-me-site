@@ -1,3 +1,4 @@
+import { readStoreAgeParent } from '../tests/helpers/store-age-history.mjs';
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import {readFileSync} from 'node:fs';
@@ -6,7 +7,7 @@ import {createHash} from 'node:crypto';
 import {pageRuntime} from '../tests/helpers/additional-page-runtime.mjs';
 import {parseStaticPage} from '../tests/helpers/static-dom.mjs';
 const file='blog/how-to-settle-shared-expenses-after-a-breakup/index.html';
-const read=p=>readFileSync(new URL('../'+p,import.meta.url),'utf8');
+const read=p=>readStoreAgeParent(new URL('../'+p,import.meta.url),'utf8');
 const html=read(file),script=read('scripts/shared-expense-closeout.js'),css=read('styles/reader-closeout-record.css');
 const original=execFileSync('git',['show','9f9ffa29:'+file],{encoding:'utf8'}),oldScript=execFileSync('git',['show','9f9ffa29:scripts/shared-expense-closeout.js'],{encoding:'utf8'});
 const oldDoc=parseStaticPage(original),norm=s=>s.replace(/\s+/g,' ').trim(),attrs=n=>Object.fromEntries([...n.attributes]);

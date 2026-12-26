@@ -1,3 +1,4 @@
+import { readStoreAgeParent } from '../tests/helpers/store-age-history.mjs';
 import {createSeoQueueHistoricalProjection} from '../tests/helpers/reviewed-seo-queue-20261226.mjs';
 const projectSeoQueue=createSeoQueueHistoricalProjection(["pt/ferramentas/calculadora-dividir-despesas/index.html"]);
 import {restoreReviewedSplitTop10Source} from '../tests/helpers/reviewed-split-top10.mjs';
@@ -9,8 +10,8 @@ import {createHash,webcrypto} from 'node:crypto';
 import {pageRuntime} from '../tests/helpers/additional-page-runtime.mjs';
 import {normalizeReviewedSplitPtReaderSource,assertReviewedSplitPtReader,assertSplitPtActiveSemantics,assertSplitPtPresentation,splitPtReview,splitPtFragments} from '../tests/helpers/reviewed-split-pt-reader.mjs';
 const file=splitPtReview.file,jsFile='scripts/split-expense-calculator.js';
-const read=f=>projectSeoQueue(readFileSync(new URL('../'+f,import.meta.url),'utf8'),f);
-const bytes=f=>projectSeoQueue(readFileSync(new URL('../'+f,import.meta.url)),f);
+const read=f=>projectSeoQueue(readStoreAgeParent(new URL('../'+f,import.meta.url),'utf8'),f);
+const bytes=f=>projectSeoQueue(readStoreAgeParent(new URL('../'+f,import.meta.url)),f);
 const old=f=>execFileSync('git',['show','9f9ffa29:'+f],{encoding:'utf8',maxBuffer:12*1024*1024});
 const plain=x=>JSON.parse(JSON.stringify(x));
 const tick=()=>new Promise(resolve=>setImmediate(resolve));
@@ -18,7 +19,7 @@ const sha=value=>createHash('sha256').update(value).digest('hex');
 const active=read(file),original=old(file);
 const dependencies=['portuguese-number-input','split-expense-locale','tool-transfer'];
 function runtime(options={}) {
- const lang=options.lang||'pt-BR',source=options.parent?old(file):readFileSync(new URL('../'+file,import.meta.url),'utf8');const e=pageRuntime(source,options);e.document.documentElement={lang};const confirmations=[],requests=[],navigations=[],shared=[],storage=new Map(options.storage||[]),controls={width:options.width||390};
+ const lang=options.lang||'pt-BR',source=options.parent?old(file):readStoreAgeParent(new URL('../'+file,import.meta.url),'utf8');const e=pageRuntime(source,options);e.document.documentElement={lang};const confirmations=[],requests=[],navigations=[],shared=[],storage=new Map(options.storage||[]),controls={width:options.width||390};
  for(const node of e.document.querySelectorAll('[data-action="copy-summary"], [data-action="share-summary"]'))Object.defineProperty(node,'disabled',{get(){return this._disabled??this.hasAttribute('disabled');},set(value){this._disabled=!!value;if(value&&e.document.activeElement===this)e.document.activeElement=e.document.body;}});
  e.window.document=e.document;e.window.matchMedia=q=>({matches:q.includes('min-width')?controls.width>=768:!!options.desktop,addEventListener(){}});e.window.confirm=message=>{confirmations.push(message);return options.confirm!==false;};Object.assign(e.context.navigator,{userAgent:options.desktop?'Mozilla/5.0 Macintosh':'iPhone',platform:options.desktop?'MacIntel':'iPhone',maxTouchPoints:options.desktop?0:1,share:async payload=>{shared.push(plain(payload));if(options.share)await options.share(payload);}});if(options.clipboard)e.context.navigator.clipboard={writeText:options.clipboard};if(options.getter)Object.defineProperty(e.context.navigator,'clipboard',{get(){throw Error('getter unavailable');}});
  Object.assign(e.context,{crypto:webcrypto,AbortController,sessionStorage:{getItem:k=>storage.get(k),setItem:(k,v)=>storage.set(k,v),removeItem:k=>storage.delete(k)},location:{assign:url=>navigations.push(url)},fetch:async(...args)=>{requests.push(args);throw Error('No network in this test');}});

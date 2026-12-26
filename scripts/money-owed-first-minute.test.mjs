@@ -44,10 +44,10 @@ test("money-owed hero leads to a separate first-balance setup module", async () 
   const heroEndIndex = html.indexOf('</section>', heroIndex);
   const sectionIndex = html.indexOf(section);
   const maintenanceProofIndex = html.indexOf('<p class="lt-maintenanceProof">');
-  const anniversaryIndex = html.indexOf('<aside\n            class="lt-anniversaryNotice"');
+  const trustIndex = html.indexOf('<p class="lt-trustNote">');
   assert.ok(heroCtaIndex >= 0 && heroCtaIndex < heroEndIndex, "hero CTA should remain in the hero");
-  assert.ok(heroEndIndex < sectionIndex && sectionIndex < anniversaryIndex, "setup follows the complete hero before the anniversary notice");
-  assert.ok(maintenanceProofIndex > sectionIndex && maintenanceProofIndex < anniversaryIndex, "maintenance proof follows setup before the notice");
+  assert.ok(heroEndIndex < sectionIndex && sectionIndex < trustIndex, "setup follows the complete hero before the trust note");
+  assert.ok(maintenanceProofIndex > sectionIndex && maintenanceProofIndex < trustIndex, "maintenance proof follows setup before the trust note");
 
   for (const copy of [
     "Get started",

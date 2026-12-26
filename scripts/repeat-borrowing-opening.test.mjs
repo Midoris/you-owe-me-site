@@ -1,3 +1,4 @@
+import { readStoreAgeParent } from '../tests/helpers/store-age-history.mjs';
 import {
   normalizeReviewedRepeatedBorrowingReaderSource, assertRepeatedBorrowingReader,
   repeatedBorrowingReaderReview, repeatedBorrowingReaderFragments,
@@ -12,7 +13,7 @@ import {assertExactReviewedInverses} from '../tests/helpers/exact-reviewed-inver
 import {normalizeReviewedRunningBalanceOpeningSource,normalizeReviewedRepeatBorrowingOpeningSource,normalizeReviewedSeoSource} from '../tests/helpers/reviewed-language-copy.mjs';
 import {contentRegistry} from '../content/content-registry.mjs';
 const base='dc8ef1a2f8c6168615ba37a92b6a26574d7a8d94',file='blog/how-to-handle-a-friend-who-keeps-borrowing-money/index.html',cssFile='styles/friend-keeps-borrowing-money.css',jsFile='scripts/repayment-reminder-text-examples.js',route='/blog/how-to-handle-a-friend-who-keeps-borrowing-money/';
-const read=f=>normalizeReviewedRepeatedBorrowingReaderSource(readFileSync(new URL('../'+f,import.meta.url),'utf8'),f),old=f=>execFileSync('git',['show',base+':'+f],{encoding:'utf8',maxBuffer:10*1024*1024}),html=read(file),prior=old(file),doc=parseStaticPage(html),before=parseStaticPage(prior),attrs=n=>{assert.ok(n);return Object.fromEntries(n.attributes);},text=n=>{assert.ok(n);return n.textContent.trim().replace(/\s+/g,' ');},serialize=n=>({tag:n.tagName,attrs:attrs(n),text:n._text,children:n.children.map(serialize)});
+const read=f=>normalizeReviewedRepeatedBorrowingReaderSource(readStoreAgeParent(new URL('../'+f,import.meta.url),'utf8'),f),old=f=>execFileSync('git',['show',base+':'+f],{encoding:'utf8',maxBuffer:10*1024*1024}),html=read(file),prior=old(file),doc=parseStaticPage(html),before=parseStaticPage(prior),attrs=n=>{assert.ok(n);return Object.fromEntries(n.attributes);},text=n=>{assert.ok(n);return n.textContent.trim().replace(/\s+/g,' ');},serialize=n=>({tag:n.tagName,attrs:attrs(n),text:n._text,children:n.children.map(serialize)});
 // Editorial revision, 2026-12-12. These expectations are independent of the page DOM.
 const payloads={
  'friend-stop-pattern':"I care about you, but I'm going to stop lending money. Please don't ask me for another loan.",
@@ -65,11 +66,11 @@ test('older pending denial cannot fallback, steal focus or announce a previous s
 
 // Reader review 074. Historical tests above still read the exact reviewed 9f
 // representation; these tests deliberately execute the actual current page.
-const active074 = readFileSync(new URL('../' + file, import.meta.url), 'utf8');
-const activeCss074 = readFileSync(new URL('../styles/reader-repeated-borrowing.css', import.meta.url), 'utf8');
+const active074 = readStoreAgeParent(new URL('../' + file, import.meta.url), 'utf8');
+const activeCss074 = readStoreAgeParent(new URL('../styles/reader-repeated-borrowing.css', import.meta.url), 'utf8');
 const source074 = execFileSync('git', ['show', '9f9ffa29:' + file], {encoding: 'utf8'});
-const ui074 = readFileSync(new URL('../scripts/reader-repeated-borrowing.js', import.meta.url), 'utf8');
-const controller074 = readFileSync(new URL('../scripts/repayment-reminder-text-examples.js', import.meta.url), 'utf8');
+const ui074 = readStoreAgeParent(new URL('../scripts/reader-repeated-borrowing.js', import.meta.url), 'utf8');
+const controller074 = readStoreAgeParent(new URL('../scripts/repayment-reminder-text-examples.js', import.meta.url), 'utf8');
 const digest074 = source => createHash074('sha256').update(source).digest('hex');
 import {createHash as createHash074} from 'node:crypto';
 

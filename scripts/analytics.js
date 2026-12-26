@@ -26,7 +26,6 @@ const WEB_EVENT_PREFIX = "uomi_web_";
 const PAGE_VISITED_EVENT = "uomi_web_page_visited";
 const APP_STORE_OPENED_EVENT = "uomi_web_app_store_opened";
 const APP_STORE_CTA_VIEWED_EVENT = "uomi_web_app_store_cta_viewed";
-const SALE_CHANGED_EVENT = "youoweme:sale-changed";
 const SUPPORT_FORM_SENT_EVENT = "youoweme:support-form-sent";
 const SUPPORT_FORM_ERROR_EVENT = "youoweme:support-form-error";
 const TOOL_TEMPLATE_COPY_EVENT = "youoweme:tool-template-copy";
@@ -177,10 +176,8 @@ const PAGE_METADATA = {
 const proposalSenderPage = isProposalSenderPath(window.location.pathname);
 const app = shouldInitializeFirebase() ? initializeApp(FIREBASE_CONFIG) : null;
 const analyticsPromise = initAnalytics();
-const saleBadgeEventsSent = new Set();
 let pageVisitTracked = false;
 
-let activeSale = null;
 const appStoreCtaViewTracker = createAppStoreCtaViewTracker({
   onView: function (link) {
     void trackEvent(APP_STORE_CTA_VIEWED_EVENT, getAppStoreEventPayload(link));
@@ -264,40 +261,9 @@ function normalizeEventName(eventName) {
   return (WEB_EVENT_PREFIX + sanitizedName).slice(0, 40);
 }
 
-function normalizeSale(sale) {
-  if (!sale) return null;
-  return {
-    id: sanitizeText(sale.id, 64),
-    saleName: sanitizeText(sale.saleName, 80),
-  };
-}
-
-function getActiveSale() {
-  try {
-    if (window.YouOweMeSaleState && typeof window.YouOweMeSaleState.getActiveSale === "function") {
-      return normalizeSale(window.YouOweMeSaleState.getActiveSale());
-    }
-  } catch (error) {
-    return null;
-  }
-
-  return null;
-}
-
+// Keep the existing GA4 fields consistent with visits outside a sale.
 function getSaleParams() {
-  if (!activeSale) {
-    return {
-      sale_active: 0,
-      sale_name: "none",
-      sale_id: "none",
-    };
-  }
-
-  return {
-    sale_active: 1,
-    sale_name: activeSale.saleName || "unknown",
-    sale_id: activeSale.id || "unknown",
-  };
+  return { sale_active: 0, sale_name: "none", sale_id: "none" };
 }
 
 async function trackEvent(eventName, params) {
@@ -601,33 +567,6 @@ function bindTrackedLinkClicks() {
   });
 }
 
-function trackSaleBadgeVisible() {
-  if (!activeSale) return;
-
-  const visibleBadges = Array.prototype.filter.call(
-    document.querySelectorAll(".lt-salePill"),
-    function (badge) {
-      return !badge.hidden;
-    }
-  );
-
-  if (!visibleBadges.length) return;
-
-  const pageKey = window.location.pathname + "|" + (activeSale.id || "unknown");
-  if (saleBadgeEventsSent.has(pageKey)) return;
-
-  saleBadgeEventsSent.add(pageKey);
-
-  void trackEvent("sale_badge_visible", Object.assign({}, getSaleParams(), {
-    badge_count: visibleBadges.length,
-  }));
-}
-
-function onSaleChanged(event) {
-  activeSale = normalizeSale(event && event.detail ? event.detail.sale : null);
-  trackSaleBadgeVisible();
-}
-
 function onSupportFormSent() {
   void trackEvent("support_form_sent");
 }
@@ -727,15 +666,12 @@ function initEventTracking() {
     const name = loanImportEventName(event.detail?.name);
     if (name) void trackEvent(name);
   });
-  activeSale = getActiveSale();
   trackPageVisited();
   bindAppStoreClicks();
   bindAppStoreCtaViews();
   bindMediumClicks();
   bindTrackedLinkClicks();
   trackBlogArticleOpen();
-  trackSaleBadgeVisible();
-  window.addEventListener(SALE_CHANGED_EVENT, onSaleChanged);
   window.addEventListener(SUPPORT_FORM_SENT_EVENT, onSupportFormSent);
   window.addEventListener(SUPPORT_FORM_ERROR_EVENT, onSupportFormError);
   window.addEventListener(TOOL_TEMPLATE_COPY_EVENT, onToolTemplateCopy);

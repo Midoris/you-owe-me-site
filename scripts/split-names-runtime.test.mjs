@@ -14,7 +14,7 @@ import {normalizeReviewedSplitEsReaderSource, assertReviewedSplitEsReader, split
 import {normalizeReviewedPortugueseSplitOpeningSource} from "../tests/helpers/reviewed-language-copy.mjs";
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {readFileSync} from 'node:fs'; import {createHistoricalReader,readCurrentSource} from '../tests/helpers/read-before-ja-es-localizations-20261226.mjs'; const readHistorical=createHistoricalReader(["es/herramientas/calculadora-de-gastos-compartidos/index.html","ja/tools/split-expense-calculator/index.html"]);
+import {readFileSync} from 'node:fs'; import {createPreStoreAgeReader,readCurrentSource} from '../tests/helpers/read-before-ja-es-localizations-20261226.mjs'; const readHistorical=createPreStoreAgeReader(["es/herramientas/calculadora-de-gastos-compartidos/index.html","ja/tools/split-expense-calculator/index.html"]);
 import {execFileSync} from 'node:child_process';
 import vm from 'node:vm';
 import {webcrypto} from 'node:crypto';

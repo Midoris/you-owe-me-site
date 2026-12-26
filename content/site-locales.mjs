@@ -6,8 +6,6 @@ export const germanAssetVersion = "de20261020";
 // reach every localized page, including already-published Spanish pages.
 export const sharedAssetVersions = {
   "/scripts/analytics.js": "komoney20261106",
-  "/scripts/sales.js": "kohome20261106",
-  "/scripts/anniversary-announcement.js": "kohome20261106",
   "/scripts/app-language-support.js": "kohome20261106",
   "/scripts/video-embed.js": "kohome20261106",
   "/assets/js/main.js": "kohome20261106",
@@ -19,7 +17,7 @@ export const sharedAssetVersions = {
   "/scripts/tool-transfer.js": "plsplit20261106",
 };
 export const spanishVersionedAssets = [
-  "/scripts/analytics.js", "/scripts/sales.js", "/scripts/anniversary-announcement.js",
+  "/scripts/analytics.js",
   "/scripts/app-language-support.js", "/scripts/video-embed.js", "/assets/js/main.js",
   "/scripts/split-expense-locale.js", "/scripts/tool-transfer.js", "/scripts/split-expense-calculator.js",
   "/scripts/recordkeeping-guide-es.js", "/styles/site-locale.css", "/styles/site-nav.css",

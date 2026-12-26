@@ -1,3 +1,4 @@
+import { readStoreAgeParent } from '../tests/helpers/store-age-history.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -6,7 +7,7 @@ import {execFileSync} from 'node:child_process';
 import {webcrypto,createHash} from 'node:crypto';
 import {parseStaticPage} from '../tests/helpers/static-dom.mjs';
 import {splitItReview as r,splitItFragments as fragments,normalizeReviewedSplitItReaderSource as normalize,assertReviewedSplitItReader as guard,assertSplitItSemantics as semantics} from '../tests/helpers/reviewed-split-it-reader.mjs';
-const read=f=>fs.readFileSync(new URL('../'+f,import.meta.url)),source=read(r.file).toString(),original=execFileSync('git',['show','9f9ffa29:'+r.file],{encoding:'utf8'});
+const read=f=>readStoreAgeParent(new URL('../'+f,import.meta.url)),source=read(r.file).toString(),original=execFileSync('git',['show','9f9ffa29:'+r.file],{encoding:'utf8'});
 const plain=x=>JSON.parse(JSON.stringify(x)),flush=async()=>{for(let i=0;i<16;i++)await Promise.resolve()};
 function runtime(html=source,options={}){
  const doc=parseStaticPage(html);doc.documentElement={lang:'it'};

@@ -1,3 +1,4 @@
+import { readStoreAgeParent } from '../tests/helpers/store-age-history.mjs';
 import {inverse as top10Inverse,routeReviews} from '../tests/helpers/reviewed-payback-top10.mjs';
 import {normalizeReviewedFirstRequestReaderSource} from '../tests/helpers/reviewed-first-request-reader.mjs';
 import {normalizeReviewedFirstRequestAcquisitionSource,normalizeReviewedConfrontEditorialSource} from '../tests/helpers/reviewed-language-copy.mjs';
@@ -9,7 +10,7 @@ import {parseStaticPage} from '../tests/helpers/static-dom.mjs';
 import {contentRegistry} from '../content/content-registry.mjs';
 import {renderBestNextStep} from './best-next-step-component.mjs';
 const base='cedbd217ccbbb4df5a54bb054d2b4fdc00483b4a',file='blog/how-to-ask-someone-to-pay-you-back-without-being-rude/index.html';
-const read=f=>top10Inverse(readFileSync(new URL('../'+f,import.meta.url),'utf8'),f),old=f=>execFileSync('git',['show',base+':'+f],{encoding:'utf8'});
+const read=f=>top10Inverse(readStoreAgeParent(new URL('../'+f,import.meta.url),'utf8'),f),old=f=>execFileSync('git',['show',base+':'+f],{encoding:'utf8'});
 const previous=old(file),current=normalizeReviewedFirstRequestAcquisitionSource(read(file),file),before=parseStaticPage(previous),after=parseStaticPage(current),attrs=n=>Object.fromEntries([...n.attributes]);
 const description='Ask for agreed repayment with three copyable texts. See how to name the amount, suggest a date, and leave room to check the details.';
 const normalize=s=>s.replace(/[‘’]/g,"'").replace(/[“”]/g,'"').replace(/\s+/g,' ').trim();

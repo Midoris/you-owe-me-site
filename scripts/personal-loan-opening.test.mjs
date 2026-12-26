@@ -1,3 +1,4 @@
+import { readStoreAgeParent } from '../tests/helpers/store-age-history.mjs';
 import {createContinuationHistoricalProjection} from '../tests/helpers/reviewed-seo-continuation-20261226.mjs';
 const projectContinuation=createContinuationHistoricalProjection(['solutions/personal-loan-repayment-tracker/index.html']);
 import test from 'node:test';
@@ -8,16 +9,16 @@ import {createHash} from 'node:crypto';
 import {parseStaticPage} from '../tests/helpers/static-dom.mjs';
 import {normalizeReviewedScreensSource,normalizeReviewedPersonalLoanOpeningSource,normalizeReviewedSeoSource,normalizeReviewedJapaneseLenderOpeningSource} from '../tests/helpers/reviewed-language-copy.mjs';
 import {contentRegistry} from '../content/content-registry.mjs';
-const base='458576dbfd6be272a43282a7208eccfafad67887',file='solutions/personal-loan-repayment-tracker/index.html',cssFile='styles/personal-loan-repayment-tracker.css',read=f=>normalizeReviewedScreensSource(f===file?execFileSync('git',['show','9f9ffa29e9e0e199339aa4150a39f10ab9e9047d:'+file],{encoding:'utf8'}):readFileSync(new URL('../'+f,import.meta.url),'utf8'), f),old=f=>execFileSync('git',['show',base+':'+f],{encoding:'utf8',maxBuffer:10*1024*1024});
+const base='458576dbfd6be272a43282a7208eccfafad67887',file='solutions/personal-loan-repayment-tracker/index.html',cssFile='styles/personal-loan-repayment-tracker.css',read=f=>normalizeReviewedScreensSource(f===file?execFileSync('git',['show','9f9ffa29e9e0e199339aa4150a39f10ab9e9047d:'+file],{encoding:'utf8'}):readStoreAgeParent(new URL('../'+f,import.meta.url),'utf8'), f),old=f=>execFileSync('git',['show',base+':'+f],{encoding:'utf8',maxBuffer:10*1024*1024});
 // Historical opening inverses keep their reviewed 9f9ffa29 bytes; the independent
 // current-page gate below checks all actual text, attributes, CSS and mutations.
 const html=read(file),prior=old(file),doc=parseStaticPage(html),parent=parseStaticPage(prior),attrs=n=>{assert.ok(n);return Object.fromEntries([...n.attributes]);},text=n=>{assert.ok(n);return n.textContent.trim().replace(/\s+/g,' ');};
 const admissions=JSON.parse(read('tests/fixtures/personal-loan-opening-reviewed-admissions.json'));
 const readerBase='9f9ffa29e9e0e199339aa4150a39f10ab9e9047d';
 const readerBaselineHtml=execFileSync('git',['show',readerBase+':'+file],{encoding:'utf8'});
-const readerCurrentHtml=readFileSync(new URL('../'+file,import.meta.url),'utf8');
+const readerCurrentHtml=readStoreAgeParent(new URL('../'+file,import.meta.url),'utf8');
 const readerCssFile='styles/reader-personal-loan.css';
-const readerCurrentCss=readFileSync(new URL('../'+readerCssFile,import.meta.url),'utf8');
+const readerCurrentCss=readStoreAgeParent(new URL('../'+readerCssFile,import.meta.url),'utf8');
 
 test('personal loan opening inverses are exact, unique, parent-safe, idempotent, Buffer/path bound and mutation-sensitive',()=>{
  assert.deepEqual(Object.keys(admissions).sort(),[file,cssFile,'content/content-registry.mjs','sitemap.xml'].sort());

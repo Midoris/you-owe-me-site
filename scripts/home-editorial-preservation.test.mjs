@@ -1,3 +1,4 @@
+import { readStoreAgeParent } from '../tests/helpers/store-age-history.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
@@ -8,7 +9,7 @@ import {normalizeReviewedScreensSource,normalizeReviewedHomeAcquisitionSource,no
 
 const base = 'f051d9e90efba8a06c9713b3269d25de7452ae29';
 const old = file => execFileSync('git', ['show', base + ':' + file], {encoding: 'utf8'});
-const read = file => normalizeReviewedScreensSource(readFileSync(new URL('../' + file, import.meta.url), 'utf8'), file);
+const read = file => normalizeReviewedScreensSource(readStoreAgeParent(new URL('../' + file, import.meta.url), 'utf8'), file);
 const rawCurrent = read('index.html');
 const previous = old('index.html'), current = normalizeReviewedHomeAcquisitionSource(rawCurrent,'index.html');
 const stripTemplates = html => html.replace(/<template\b[^>]*>[\s\S]*?<\/template>/g, '');
@@ -158,7 +159,7 @@ test('actual homepage inspection links preserve original picture media and move 
     const source=picture.querySelector('source'),expected=source?source.getAttribute('srcset'):picture.querySelector('img').getAttribute('src');
     assert.equal(link.getAttribute('href'),expected,'full-size destination matches existing modern picture asset');
     const file=new URL(expected,'https://you-owe-me.com/').pathname.slice(1);
-    assert.deepEqual(readFileSync(new URL('../'+file,import.meta.url)),execFileSync('git',['show','ad672154789b16b4bf4bb032e730ac3d2183e739:'+file]),'existing original bytes retained');
+    assert.deepEqual(readStoreAgeParent(new URL('../'+file,import.meta.url)),execFileSync('git',['show','ad672154789b16b4bf4bb032e730ac3d2183e739:'+file]),'existing original bytes retained');
   });
   assert.equal(names.size,3,'inspection links have distinct accessible names');
   const quick=doc.querySelectorAll('[data-cta-location="quick-start-link"]');assert.equal(quick.length,1);

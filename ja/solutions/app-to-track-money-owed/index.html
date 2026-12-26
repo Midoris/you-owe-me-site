@@ -243,6 +243,7 @@
     <link rel="stylesheet" href="/styles/loan-import-entry.css?v=20260925-mobile-layout-1">
     <link rel="stylesheet" href="/styles/app-screens.css?v=20261215-1">
     <link rel="stylesheet" href="/styles/reader-owed-ja.css">
+    <link rel="stylesheet" href="/styles/reader-store-age.css">
   </head>
 
   <body class="reader-page reader-solution locale-page reader-owed-ja solutions-page solution-detail-page money-owed-solution-page site-nav-page">
@@ -294,6 +295,7 @@
                     <span class="sr-only">App StoreでYou Owe Meをダウンロード</span>
                 <img src="/images/ja/app-store/download-on-the-app-store-black.svg" alt="App StoreでYou Owe Meをダウンロード" width="109" height="40">
                   </a>
+                  <span class="store-age"><small>App Storeで配信</small> <b>10年以上</b></span>
                   <a href="#money-owed-first-minute-title" class="lt-textCta" data-track-location="solution_money_owed_hero_secondary_cta">返済の記録例を見る</a>
                 </div>
                 <div class="oj-language-slot"><div data-app-language-support-anchor hidden></div></div>
@@ -314,7 +316,10 @@
                       <p class="iphone-handoff__instruction" data-iphone-handoff-instruction="">iPhoneのカメラで読み取ると、App Storeが開きます。</p>
                       <a class="iphone-handoff__fallback" href="https://apps.apple.com/app/id1147058670?pt=117888502&amp;ct=website_cta&amp;mt=8">App Storeでアプリの詳細を見る</a>
                     </div>
-                    <img class="iphone-handoff__qr" data-iphone-handoff-qr="" src="/images/ja/iphone-handoff/app-store.png" width="408" height="408" alt="App StoreのYou Owe Meを開くQRコード" loading="eager">
+                    <div class="store-age-qr">
+                      <img class="iphone-handoff__qr" data-iphone-handoff-qr="" src="/images/ja/iphone-handoff/app-store.png" width="408" height="408" alt="App StoreのYou Owe Meを開くQRコード" loading="eager">
+                      <span class="store-age"><small>App Storeで配信</small> <b>10年以上</b></span>
+                    </div>
                   </div>
                 </section>
             </div>
@@ -412,16 +417,6 @@
           <!-- loan-import-offer:end -->
           <p class="lt-maintenanceProof"><span class="lt-maintenanceProof__since">2016年から</span> · <span class="lt-maintenanceProof__text">継続して開発・改善しています。</span></p>
           <p class="lt-trustNote">You Owe Meは、個人のお金の記録と連絡を支えるツールです。融資、送金、債権回収は行わず、会計ソフトの代わりになるものではありません。</p>
-
-          <aside class="lt-anniversaryNotice" data-anniversary-announcement="" data-anniversary-variant="standard" hidden="" aria-hidden="true" aria-labelledby="money-owed-anniversary-notice-title">
-            <span class="lt-anniversaryNotice__mark" aria-hidden="true">10</span>
-            <div class="lt-anniversaryNotice__copy">
-              <p class="lt-anniversaryNotice__eyebrow" data-anniversary-eyebrow="">2016–2026</p>
-              <h2 id="money-owed-anniversary-notice-title" data-anniversary-heading="">You Owe Meは10周年。</h2>
-              <p data-anniversary-body="">人とのお金のやり取りをわかりやすくしてきた、10年の歩みをご覧ください。</p>
-            </div>
-            <a class="lt-anniversaryNotice__link" href="/10-years/" data-anniversary-cta="" data-track-event="site_link_click" data-track-location="solution_money_owed_anniversary_notice">10年の歩みを見る<span class="site-locale-fallback">（英語）</span></a>
-          </aside>
 
           <section class="lt-detailSection">
             <h2>友人に貸したお金を、わかりやすく記録するには</h2>
@@ -849,8 +844,6 @@
     </div>
 
     <script src="/scripts/reader.js"></script>
-    <script src="/scripts/sales.js?v=kohome20261106"></script>
-    <script src="/scripts/anniversary-announcement.js?v=kohome20261106"></script>
     <script type="module" src="/scripts/analytics.js?v=komoney20261106"></script>
     <script type="module" src="/scripts/iphone-handoff.mjs?v=iphone-handoff-phase-d-20260914-1"></script>
     <script src="/scripts/app-language-support.js?v=kohome20261106"></script>

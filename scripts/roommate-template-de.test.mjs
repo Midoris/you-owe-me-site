@@ -1,3 +1,4 @@
+import { readStoreAgeParent } from '../tests/helpers/store-age-history.mjs';
 import {createContinuationHistoricalProjection} from '../tests/helpers/reviewed-seo-continuation-20261226.mjs';
 const projectContinuation=createContinuationHistoricalProjection(["de/tools/ausgaben-aufteilen/index.html"]);
 import {normalizeReviewedRoommateEsReaderSource} from '../tests/helpers/reviewed-roommate-es-reader.mjs';
@@ -7,7 +8,7 @@ import {normalizeReviewedRoommateTemplateReaderSource} from '../tests/helpers/re
 import {normalizeReviewedAssetHash} from '../tests/helpers/reviewed-language-copy.mjs';
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import fs from 'node:fs'; import {createHistoricalReader} from '../tests/helpers/read-before-ja-es-localizations-20261226.mjs'; const readHistorical=createHistoricalReader(["es/herramientas/plantilla-gastos-piso-compartido/index.html"]);
+import fs from 'node:fs'; import {createPreStoreAgeReader} from '../tests/helpers/read-before-ja-es-localizations-20261226.mjs'; const readHistorical=createPreStoreAgeReader(["es/herramientas/plantilla-gastos-piso-compartido/index.html"]);
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { pageRuntime } from '../tests/helpers/additional-page-runtime.mjs';
@@ -96,7 +97,7 @@ test('German template handoff forwards only the existing allowlisted location',(
 test('English workbook,CSV,hero,builder,story and German Store assets remain byte-identical to approved production',()=>{
  for(const file of ['downloads/roommate-expense-tracker-template.xlsx','downloads/roommate-expense-tracker-template.csv','images/tools/roommate-expense-tracker-template/roommate-expense-tracker-spreadsheet-hero.webp','scripts/build-roommate-expense-tracker-workbook.mjs','scripts/generate-roommate-expense-tracker-assets.py','assets/js/money-story.mjs','styles/money-story.css','images/es/app-store/download-on-the-app-store-black.svg','images/es/iphone-handoff/app-store.png','downloads/es/plantilla-gastos-piso-compartido.xlsx','downloads/es/plantilla-gastos-piso-compartido.csv','images/es/tools/plantilla-gastos-piso-compartido/plantilla-gastos-piso-compartido-hero.webp','images/de/app-store/download-on-the-app-store-black.svg','images/de/iphone-handoff/app-store.png']){
   const hash=value=>createHash('sha256').update(value).digest('hex');
-  assert.equal(normalizeReviewedAssetHash(file,hash(projectContinuation(fs.readFileSync(new URL('../'+file,import.meta.url)),file))),hash(execFileSync('git',['show','1c7462e:'+file])),file);
+  assert.equal(normalizeReviewedAssetHash(file,hash(projectContinuation(readStoreAgeParent(new URL('../'+file,import.meta.url)),file))),hash(execFileSync('git',['show','1c7462e:'+file])),file);
  }
  const normalize=html=>normalizeReviewedGermanRoommateCopy(html)
   .replace(/\s*<!-- locale-alternates:start -->[\s\S]*?<!-- locale-alternates:end -->/g,'')

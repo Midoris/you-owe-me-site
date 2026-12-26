@@ -1,3 +1,4 @@
+import { readStoreAgeParent } from '../tests/helpers/store-age-history.mjs';
 import {normalizeReviewedGroupPaybackOpeningSource} from '../tests/helpers/reviewed-language-copy.mjs';
 import {normalizeReviewedPaymentPlanOpeningSource} from '../tests/helpers/reviewed-language-copy.mjs';
 import {normalizeReviewedLoanTrackerAcquisitionSource} from '../tests/helpers/reviewed-language-copy.mjs';
@@ -21,7 +22,7 @@ function beforeReader(source, path) {
   if (path !== file || createHash('sha256').update(source).digest('hex') !== 'db9b5c5d6284d37943f5c5e163a46593776c65fa0f6e014fcb8feb7067e137d3') return source;
   return execFileSync('git', ['show', 'a98816c9f7f48d0701dcd08362b9276715e89dae:' + file], {encoding:'utf8'});
 }
-const read=f=>{const source=beforeReader(readFileSync(new URL('../'+f,import.meta.url),'utf8'),f);const previous=normalizeReviewedGroupPaybackOpeningSource(source,f);return ['scripts/payment-plan-calculator.js','styles/payment-plan-calculator.css'].includes(f)?normalizeReviewedPaymentPlanOpeningSource(previous,f):previous;},old=f=>execFileSync('git',['show',base+':'+f],{encoding:'utf8'}),previous=old(file),current=read(file),before=parseStaticPage(previous),after=parseStaticPage(current),attrs=n=>Object.fromEntries([...n.attributes]);
+const read=f=>{const source=beforeReader(readStoreAgeParent(new URL('../'+f,import.meta.url),'utf8'),f);const previous=normalizeReviewedGroupPaybackOpeningSource(source,f);return ['scripts/payment-plan-calculator.js','styles/payment-plan-calculator.css'].includes(f)?normalizeReviewedPaymentPlanOpeningSource(previous,f):previous;},old=f=>execFileSync('git',['show',base+':'+f],{encoding:'utf8'}),previous=old(file),current=read(file),before=parseStaticPage(previous),after=parseStaticPage(current),attrs=n=>Object.fromEntries([...n.attributes]);
 const scripts=h=>[...h.matchAll(/<script\b[^>]*\bsrc="[^"]+"[^>]*><\/script>/g)].map(m=>m[0]);
 const text=n=>n.textContent.replace(/\s+/g,' ').trim();
 test('group payback preserves full search head except precise zoom modified-date and two dependency additions',()=>{

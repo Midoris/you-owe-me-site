@@ -57,7 +57,7 @@ for (const route of routes) {
     const raw = readFileSync(new URL('../' + file, import.meta.url), 'utf8');
     const baseHtml = execFileSync('git', ['show', base + ':' + file], {encoding: 'utf8'});
     const doc = parseStaticPage(raw);
-    const prior = parseStaticPage(baseHtml);
+    const prior = parseStaticPage(baseHtml.replace(/<aside\s+class="lt-anniversaryNotice"[^>]*>[\s\S]*?<\/aside>/g, ''));
     assert.equal(doc.querySelector('html').getAttribute('lang'), 'en');
     assert.ok(doc.querySelector('body').className.split(' ').includes('reader-page'));
     assert.ok(doc.querySelector('#nav .identity[href="/"]'));
@@ -80,7 +80,7 @@ for (const route of routes) {
     retain(ids, attr(prior, '[id]', 'id'), 'anchor');
     retain(attr(doc, 'a[href]', 'href'), attr(prior, 'a[href]', 'href'), 'link');
     retain(scripts(raw), scripts(baseHtml)
-      .filter(src => !src.includes('/assets/js/')), 'controller');
+      .filter(src => !src.includes('/assets/js/') && !/\/(sales|anniversary-announcement)\.js\?/.test(src)), 'controller');
     for (const selector of ['td','th','summary']) {
       retain(doc.querySelectorAll(selector).map(text), prior.querySelectorAll(selector).map(text), selector);
     }

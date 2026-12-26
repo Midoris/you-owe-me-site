@@ -2,7 +2,7 @@ import {normalizeReviewedJaTop10Source} from '../tests/helpers/reviewed-ja-top10
 // Historical assertions use only the exact top10 inverse; ja-top10.test.mjs checks the actual raw page and controller.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import fs from 'node:fs'; import {createHistoricalReader} from '../tests/helpers/read-before-ja-es-localizations-20261226.mjs'; const readHistorical=createHistoricalReader(["ja/blog/how-to-ask-to-borrow-money-from-a-friend-without-making-it-awkward/index.html"]);
+import fs from 'node:fs'; import {createPreStoreAgeReader} from '../tests/helpers/read-before-ja-es-localizations-20261226.mjs'; const readHistorical=createPreStoreAgeReader(["ja/blog/how-to-ask-to-borrow-money-from-a-friend-without-making-it-awkward/index.html"]);
 import {execFileSync} from 'node:child_process';
 import {pageRuntime} from '../tests/helpers/additional-page-runtime.mjs';
 import {parseStaticPage} from '../tests/helpers/static-dom.mjs';

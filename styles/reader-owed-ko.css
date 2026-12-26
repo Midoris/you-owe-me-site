@@ -58,7 +58,7 @@ body.reader-owed-ko .money-owed-extra-features .solution-workflow-card:has(.ow-t
 body.reader-owed-ko .ow-timeline{grid-column:2;grid-row:1/5;align-self:center;display:grid;justify-items:center;margin:0;padding:32px;background:radial-gradient(ellipse,#dff6e9,#f1faf5);border-radius:30px;min-width:0}
 body.reader-owed-ko .ow-timeline img{width:min(100%,245px);height:auto;border-radius:27px;box-shadow:0 15px 34px #173e331a}
 body.reader-owed-ko .ow-timeline figcaption{font-size:13px;line-height:1.6;text-align:center}
-body.reader-owed-ko :is(.lt-maintenanceProof,.lt-trustNote,.lt-anniversaryNotice){margin:24px var(--side);max-width:none}
+body.reader-owed-ko :is(.lt-maintenanceProof,.lt-trustNote){margin:24px var(--side);max-width:none}
 body.reader-owed-ko .lt-maintenanceProof{font-size:13px;color:var(--green)}
 body.reader-owed-ko .lt-trustNote{font-size:15px;line-height:1.75;color:var(--sub);padding-bottom:30px}
 body.reader-owed-ko .lt-detailCard,body.reader-owed-ko .lt-compareCard{min-width:0;background:#f4faf6}

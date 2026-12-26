@@ -1,3 +1,4 @@
+import {beforeStoreAge} from './store-age-history.mjs';
 import {beforeHomeRefresh} from './home-locales-history.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -14,6 +15,7 @@ for(const[rank,file]of Object.entries(continuationRouteMap)){
 }
 const hash=s=>createHash('sha256').update(s).digest('hex');
 export function restoreReviewedContinuationSource(source,file){
+ source=beforeStoreAge(source,file);
  if(file==='de/index.html'||file==='pl/index.html')source=beforeHomeRefresh(source,file);
  const review=continuationReviews[file];if(!review||hash(source)!==review.after)return source;
  let result=Buffer.isBuffer(source)?source.toString('utf8'):source;

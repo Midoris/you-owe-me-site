@@ -3,7 +3,7 @@ import { normalizeReviewedRoommateAcquisitionSource } from "../tests/helpers/rev
 import { normalizeReviewedAssetHash, normalizeReviewedItalianHomeSource} from '../tests/helpers/reviewed-language-copy.mjs';
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import fs from 'node:fs'; import {createHistoricalReader} from '../tests/helpers/read-before-ja-es-localizations-20261226.mjs'; const readHistorical=createHistoricalReader(["es/herramientas/plantilla-gastos-piso-compartido/index.html","ja/tools/roommate-expense-tracker-template/index.html"]);
+import fs from 'node:fs'; import {createPreStoreAgeReader} from '../tests/helpers/read-before-ja-es-localizations-20261226.mjs'; const readHistorical=createPreStoreAgeReader(["es/herramientas/plantilla-gastos-piso-compartido/index.html","ja/tools/roommate-expense-tracker-template/index.html"]);
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { parseStaticPage } from '../tests/helpers/static-dom.mjs';

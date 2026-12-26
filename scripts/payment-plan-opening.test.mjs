@@ -1,3 +1,4 @@
+import { readStoreAgeParent } from '../tests/helpers/store-age-history.mjs';
 import {createSeoQueueHistoricalProjection} from '../tests/helpers/reviewed-seo-queue-20261226.mjs';
 const projectSeoQueue=createSeoQueueHistoricalProjection(["tools/payment-plan-calculator/index.html"]);
 import {normalizeReviewedPaymentPlanReaderSource} from '../tests/helpers/reviewed-payment-plan-reader.mjs';
@@ -9,7 +10,7 @@ import {parseStaticPage} from '../tests/helpers/static-dom.mjs';
 import {assertExactReviewedInverses} from '../tests/helpers/exact-reviewed-inverses.mjs';
 import {normalizeReviewedCoupleCalculatorOpeningSource,normalizeReviewedPaymentPlanOpeningSource,normalizeReviewedSeoSource} from '../tests/helpers/reviewed-language-copy.mjs';
 const base='23e265f7dc699b6f5c1eb132d9776bc452535db8',file='tools/payment-plan-calculator/index.html',cssFile='styles/payment-plan-calculator.css',jsFile='scripts/payment-plan-calculator.js';
-const read=f=>normalizeReviewedPaymentPlanReaderSource(projectSeoQueue(readFileSync(new URL('../'+f,import.meta.url),'utf8'),f),f),old=f=>execFileSync('git',['show',base+':'+f],{encoding:'utf8',maxBuffer:10*1024*1024}),html=read(file),prior=old(file),doc=parseStaticPage(html),before=parseStaticPage(prior),attrs=n=>{assert.ok(n);return Object.fromEntries(n.attributes);},text=n=>{assert.ok(n);return n.textContent.trim().replace(/\s+/g,' ');};
+const read=f=>normalizeReviewedPaymentPlanReaderSource(projectSeoQueue(readStoreAgeParent(new URL('../'+f,import.meta.url),'utf8'),f),f),old=f=>execFileSync('git',['show',base+':'+f],{encoding:'utf8',maxBuffer:10*1024*1024}),html=read(file),prior=old(file),doc=parseStaticPage(html),before=parseStaticPage(prior),attrs=n=>{assert.ok(n);return Object.fromEntries(n.attributes);},text=n=>{assert.ok(n);return n.textContent.trim().replace(/\s+/g,' ');};
 const serialize=n=>({tag:n.tagName,attrs:attrs(n),text:n._text,children:n.children.map(serialize)});
 
 test('payment-plan opening exact inverses preserve all original bytes and historical mutation guarantees',()=>assertExactReviewedInverses({files:[file,cssFile,jsFile,'content/content-registry.mjs','sitemap.xml'],admissions:JSON.parse(read('tests/fixtures/payment-plan-opening-reviewed-admissions.json')),readSource:read,readBase:old,prepareCurrent:normalizeReviewedCoupleCalculatorOpeningSource,normalize:normalizeReviewedPaymentPlanOpeningSource,normalizeAll:normalizeReviewedSeoSource}));
@@ -46,11 +47,11 @@ test('separate app continuation keeps Store/QR destinations, free web tracker an
 
 // Verify real037 source independently, before its narrow historical inverse.
 import {assertActivePaymentPlanReader,paymentPlanReaderReview,paymentPlanReaderFragments} from '../tests/helpers/reviewed-payment-plan-reader.mjs';
-const reader037Raw=projectSeoQueue(readFileSync(new URL('../'+file,import.meta.url),'utf8'),file);
+const reader037Raw=projectSeoQueue(readStoreAgeParent(new URL('../'+file,import.meta.url),'utf8'),file);
 const reader037Base=execFileSync('git',['show','9f9ffa29:'+file],{encoding:'utf8'});
-const reader037Css=readFileSync(new URL('../'+paymentPlanReaderReview.cssFile,import.meta.url),'utf8');
-const reader037Controller=readFileSync(new URL('../'+jsFile,import.meta.url),'utf8');
-const reader037Presentation=readFileSync(new URL('../'+paymentPlanReaderReview.presentationFile,import.meta.url),'utf8');
+const reader037Css=readStoreAgeParent(new URL('../'+paymentPlanReaderReview.cssFile,import.meta.url),'utf8');
+const reader037Controller=readStoreAgeParent(new URL('../'+jsFile,import.meta.url),'utf8');
+const reader037Presentation=readStoreAgeParent(new URL('../'+paymentPlanReaderReview.presentationFile,import.meta.url),'utf8');
 test('037 active reader retains all original words, fields, six source tables, SEO, links, local copy feedback, noJS, importer and true plan example',()=>{
  assertActivePaymentPlanReader(reader037Raw,reader037Base,reader037Css,reader037Controller,reader037Presentation);
 });

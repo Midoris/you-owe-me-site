@@ -1,3 +1,4 @@
+import { readStoreAgeParent } from '../tests/helpers/store-age-history.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
@@ -6,7 +7,7 @@ import {parseStaticPage} from '../tests/helpers/static-dom.mjs';
 import {routeReviews,inverse} from '../tests/helpers/reviewed-roommates-top10.mjs';
 
 const file='tools/roommate-expense-tracker-template/index.html';
-const read=f=>readFileSync(new URL('../'+f,import.meta.url),'utf8');
+const read=f=>readStoreAgeParent(new URL('../'+f,import.meta.url),'utf8');
 const raw=read(file),css=read('styles/reader-roommate-top10.css');
 const before=inverse(raw,file),doc=parseStaticPage(raw),old=parseStaticPage(before);
 const sha=s=>createHash('sha256').update(s).digest('hex');

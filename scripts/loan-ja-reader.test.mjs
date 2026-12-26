@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import fs from 'node:fs'; import {createHistoricalReader} from '../tests/helpers/read-before-ja-es-localizations-20261226.mjs'; const readHistorical=createHistoricalReader(["ja/solutions/personal-loan-repayment-tracker/index.html"]);
+import fs from 'node:fs'; import {createPreStoreAgeReader} from '../tests/helpers/read-before-ja-es-localizations-20261226.mjs'; const readHistorical=createPreStoreAgeReader(["ja/solutions/personal-loan-repayment-tracker/index.html"]);
 import {execFileSync} from 'node:child_process';
 import {loanJaReview,loanJaFragments,normalizeReviewedLoanJaReaderSource,assertLoanJaActiveSemantics,assertReviewedLoanJaReader} from '../tests/helpers/reviewed-loan-ja-reader.mjs';
 const read=file=>readHistorical(new URL('../'+file,import.meta.url));

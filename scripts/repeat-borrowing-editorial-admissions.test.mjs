@@ -1,3 +1,4 @@
+import { readStoreAgeParent } from '../tests/helpers/store-age-history.mjs';
 import {createSeoQueueHistoricalProjection} from '../tests/helpers/reviewed-seo-queue-20261226.mjs';
 const projectSeoQueue=createSeoQueueHistoricalProjection(["tools/payment-plan-calculator/index.html"]);
 import {normalizeReviewedRepeatedBorrowingReaderSource} from '../tests/helpers/reviewed-repeated-borrowing-reader.mjs';
@@ -8,7 +9,7 @@ import {readFileSync} from 'node:fs';
 import {execFileSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
 import {normalizeReviewedRepeatBorrowingOpeningSource,normalizeReviewedGroupPaybackEditorialSource,normalizeReviewedRepeatBorrowEditorialSource,normalizeReviewedSeoSource,normalizeReviewedKoreanMoneyOwedIntegration,normalizeReviewedAssetHash} from '../tests/helpers/reviewed-language-copy.mjs';
-const read=file=>{const source=normalizeReviewedRepeatedBorrowingReaderSource(projectSeoQueue(readFileSync(new URL('../'+file,import.meta.url),'utf8'),file),file);return file==='tools/payment-plan-calculator/index.html'?normalizeReviewedPaymentPlanReaderSource(source,file):source;};
+const read=file=>{const source=normalizeReviewedRepeatedBorrowingReaderSource(projectSeoQueue(readStoreAgeParent(new URL('../'+file,import.meta.url),'utf8'),file),file);return file==='tools/payment-plan-calculator/index.html'?normalizeReviewedPaymentPlanReaderSource(source,file):source;};
 const base='99a26f00af2eb4f8d50c2180c10565b5a36311a7';
 const old=file=>execFileSync('git',['show',base+':'+file],{encoding:'utf8'});
 const admissions=JSON.parse(read('tests/fixtures/repeat-borrowing-editorial-reviewed-admissions.json'));

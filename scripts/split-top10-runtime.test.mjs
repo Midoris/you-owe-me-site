@@ -5,7 +5,7 @@ const projectSeoQueue=createSeoQueueHistoricalProjection(["tools/split-expense-c
 import {restoreReviewedTop10LocaleCache} from "../tests/helpers/reviewed-top10-locale-cache.mjs";
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {readFileSync} from 'node:fs'; import {createHistoricalReader,readCurrentSource} from '../tests/helpers/read-before-ja-es-localizations-20261226.mjs'; const readHistorical=createHistoricalReader(["content/site-locales.mjs","es/herramientas/calculadora-de-gastos-compartidos/index.html","ja/tools/split-expense-calculator/index.html"]);
+import {readFileSync} from 'node:fs'; import {createPreStoreAgeReader,readCurrentSource} from '../tests/helpers/read-before-ja-es-localizations-20261226.mjs'; const readHistorical=createPreStoreAgeReader(["content/site-locales.mjs","es/herramientas/calculadora-de-gastos-compartidos/index.html","ja/tools/split-expense-calculator/index.html"]);
 import {execFileSync} from 'node:child_process';
 import {fileURLToPath} from 'node:url';
 import {webcrypto} from 'node:crypto';

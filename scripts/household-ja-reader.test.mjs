@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {readFileSync} from 'node:fs'; import {createHistoricalReader,readCurrentSource} from '../tests/helpers/read-before-ja-es-localizations-20261226.mjs'; const readHistorical=createHistoricalReader(["ja/tools/roommate-expense-tracker-template/index.html"]);
+import {readFileSync} from 'node:fs'; import {createPreStoreAgeReader,readCurrentSource} from '../tests/helpers/read-before-ja-es-localizations-20261226.mjs'; const readHistorical=createPreStoreAgeReader(["ja/tools/roommate-expense-tracker-template/index.html"]);
 import {execFileSync} from 'node:child_process';
 import {pageRuntime} from '../tests/helpers/additional-page-runtime.mjs';
 import {normalizeReviewedHouseholdJaReaderSource,assertReviewedHouseholdJaReader,assertHouseholdJaActiveSemantics,householdJaReview,householdJaFragments} from '../tests/helpers/reviewed-household-ja-reader.mjs';

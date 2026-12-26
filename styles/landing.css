@@ -283,43 +283,6 @@
         margin-top: 1.25rem;
       }
 
-      .lt-salePill {
-        display: inline-flex;
-        align-items: center;
-        gap: 0.38rem;
-        padding: 0.42rem 0.82rem;
-        border-radius: 999px;
-        border: 1px solid rgba(15, 23, 42, 0.14);
-        background:
-          linear-gradient(180deg, rgba(175, 230, 126, 0.24), rgba(175, 230, 126, 0.1)),
-          #ffffff;
-        color: #0f172a;
-        font-size: 0.72rem;
-        letter-spacing: 0.03em;
-        text-transform: none;
-        font-weight: 650;
-        line-height: 1;
-        box-shadow: 0 8px 18px rgba(15, 23, 42, 0.1);
-        white-space: nowrap;
-      }
-
-      .lt-salePill[hidden] {
-        display: none !important;
-      }
-
-      .lt-salePill::before {
-        content: "";
-        width: 0.4rem;
-        height: 0.4rem;
-        border-radius: 50%;
-        background: rgb(175, 230, 126);
-        box-shadow: 0 0 0 4px rgba(175, 230, 126, 0.24);
-      }
-
-      .lt-ctaRow .lt-salePill {
-        align-self: flex-start;
-      }
-
       .lt-heroPreview {
         width: min(100%, clamp(12.75rem, 18vw, 14.75rem));
         margin: clamp(1.15rem, 2.2vw, 1.55rem) auto 0.85rem;
@@ -898,12 +861,6 @@
         margin-bottom: 0.35rem;
       }
 
-      @media (max-width: 736px) {
-        .lt-ctaRow .lt-salePill {
-          align-self: center;
-        }
-      }
-
       /* Make HR a bit cleaner */
       hr { opacity: 0.35; }
       
@@ -1325,8 +1282,7 @@
         max-width: none;
       }
 
-      article.post.featured .lt-heroBody .lt-ctaRow.lt-heroCtaStack .lt-appStoreBtn,
-      article.post.featured .lt-heroBody .lt-ctaRow.lt-heroCtaStack .lt-salePill {
+      article.post.featured .lt-heroBody .lt-ctaRow.lt-heroCtaStack .lt-appStoreBtn {
         align-self: center;
       }
 

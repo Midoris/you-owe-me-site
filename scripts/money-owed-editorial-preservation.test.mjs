@@ -1,3 +1,4 @@
+import { readStoreAgeParent } from '../tests/helpers/store-age-history.mjs';
 import {normalizeReviewedMoneyOwedAcquisitionSource,normalizeReviewedKeepTrackEditorialSource,normalizeReviewedSpanishMoneyOwedAcquisitionSource} from '../tests/helpers/reviewed-language-copy.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -10,7 +11,7 @@ import {siteLocales,completedCounterparts} from '../content/site-locales.mjs';
 import {renderBestNextStep} from './best-next-step-component.mjs';
 import {renderLocaleHtml} from './sync-site-locales.mjs';
 const base='1388b4f974aeab282889138f29b2b26de9c8fd6a',file='solutions/app-to-track-money-owed/index.html',route='/solutions/app-to-track-money-owed/';
-const read=f=>readFileSync(new URL('../'+f,import.meta.url),'utf8'),old=f=>execFileSync('git',['show',base+':'+f],{encoding:'utf8'}),previous=old(file),current=normalizeReviewedMoneyOwedAcquisitionSource(read(file),file),before=parseStaticPage(previous),after=parseStaticPage(current),attrs=n=>Object.fromEntries([...n.attributes]);
+const read=f=>readStoreAgeParent(new URL('../'+f,import.meta.url),'utf8'),old=f=>execFileSync('git',['show',base+':'+f],{encoding:'utf8'}),previous=old(file),current=normalizeReviewedMoneyOwedAcquisitionSource(read(file),file),before=parseStaticPage(previous),after=parseStaticPage(current),attrs=n=>Object.fromEntries([...n.attributes]);
 const scripts=h=>[...h.matchAll(/<script\b[^>]*\bsrc="[^"]+"[^>]*><\/script>/g)].map(m=>m[0]);
 const block=(html,name)=>html.match(new RegExp('<!-- '+name+':start -->[\\s\\S]*?<!-- '+name+':end -->'))?.[0];
 const approvedReaderSource=execFileSync('git',['show','9f9ffa29:'+file],{encoding:'utf8'}),approvedReader=parseStaticPage(approvedReaderSource);
@@ -61,7 +62,7 @@ test('four original Store links and badges remain exact beside the single approv
 test('all13 raw script tags and importer workspace/gating plus Stats source block stay byte-exact',()=>{
  assert.equal(scripts(previous).length,13);assert.deepEqual(scripts(current),scripts(previous));
  for(const name of ['loan-import-offer','stats-review']){assert.ok(block(previous,name));assert.equal(block(current,name),block(previous,name));}
- const screen=after.querySelector('.money-owed-stats-screen img');assert.equal(screen.getAttribute('src'),'/images/pages/features/stats-overview.webp');assert.deepEqual(readFileSync(new URL('../images/pages/features/stats-overview.webp',import.meta.url)),execFileSync('git',['show',base+':images/pages/features/stats-overview.webp']));assert.ok(!block(current,'stats-review').includes('stats-overview.webp'));
+ const screen=after.querySelector('.money-owed-stats-screen img');assert.equal(screen.getAttribute('src'),'/images/pages/features/stats-overview.webp');assert.deepEqual(readStoreAgeParent(new URL('../images/pages/features/stats-overview.webp',import.meta.url)),execFileSync('git',['show',base+':images/pages/features/stats-overview.webp']));assert.ok(!block(current,'stats-review').includes('stats-overview.webp'));
  for(const f of ['scripts/analytics.js','scripts/iphone-handoff.mjs','scripts/loan-import-entry.mjs','scripts/iphone-handoff-analytics-bridge.mjs'])assert.equal(normalizeReviewedFamilyHelpEditorialSource(read(f),f),old(f));
 });
 test('the first-balance120minus30equals90 workflow remains ahead of secondary discovery',()=>{
