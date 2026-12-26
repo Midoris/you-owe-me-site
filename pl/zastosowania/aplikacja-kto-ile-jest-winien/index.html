@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="pl"><head>
     <title>Aplikacja do zapisywania, kto ile jest winien | You Owe Me</title>
     <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="apple-itunes-app" content="app-id=1147058670, affiliate-data=pt=117888502&amp;ct=website_smart_banner">
     <meta name="robots" content="index, follow">
 
@@ -231,34 +231,31 @@
 }
 </script>
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
-    <link rel="stylesheet" href="/assets/css/fontawesome-all.min.css">
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Merriweather:300,700,300italic,700italic%7CSource+Sans+Pro:900&amp;display=swap">
-    <link rel="stylesheet" href="/assets/css/main.css">
-    <noscript><link rel="stylesheet" href="/assets/css/noscript.css"></noscript>
-    <link rel="stylesheet" href="/styles/site-nav.css?v=ar20261020">
-    <link rel="stylesheet" href="/styles/solutions.css">
-    <link rel="stylesheet" href="/styles/solution-detail.css?v=money-owed-copy20261025">
     <link rel="stylesheet" href="/styles/iphone-handoff.css?v=iphone-handoff-phase-d-20260914-1">
-    <link rel="stylesheet" href="/styles/best-next-step.css">
     <link rel="stylesheet" href="/styles/app-language-support.css">
     <link rel="stylesheet" href="/styles/anniversary-signals.css?v=anniversary-signals-1">
-      <link rel="stylesheet" href="/styles/loan-import-entry.css?v=20260925-mobile-layout-1">
-  <link rel="stylesheet" href="/styles/site-locale.css?v=review20261020"><link rel="stylesheet" href="/styles/money-owed-pl.css?v=plmoney20261106">
-    <link rel="stylesheet" href="/styles/app-screens.css?v=20261215-1" />
+    <link rel="stylesheet" href="/styles/loan-import-entry.css?v=20260925-mobile-layout-1">
+    <link rel="stylesheet" href="/styles/app-screens.css?v=20261215-1">
+    <link rel="stylesheet" href="/styles/reader.css">
+    <link rel="stylesheet" href="/styles/reader-solutions.css">
+    <link rel="stylesheet" href="/styles/reader-locales.css">
+    <link rel="stylesheet" href="/styles/reader-locale-start.css">
+    <link rel="stylesheet" href="/styles/reader-owed-pl.css">
+    <link rel="preload" href="/scripts/reader-locale-guides.js" as="script">
   </head>
 
-  <body class="is-preload solutions-page solution-detail-page money-owed-solution-page site-nav-page">
+  <body class="reader-page reader-solution locale-page reader-owed-pl solutions-page solution-detail-page money-owed-solution-page site-nav-page">
+    <div class="read-progress" aria-hidden="true"></div>
     <div id="wrapper" class="fade-in">
       <header id="header">
         <a href="/pl/" class="logo">You Owe Me</a>
       </header>
 
       <nav id="nav" aria-label="Nawigacja główna">
-        <ul class="links">
-          <li><a href="/pl/">You Owe Me</a></li><li class="active"><a href="/solutions/">Zastosowania (po angielsku)</a></li><li><a href="/features/">Funkcje (po angielsku)</a></li><li><a href="/reviews/">Opinie (po angielsku)</a></li><li><a href="/tools/">Narzędzia (po angielsku)</a></li><li><a href="/compare/">Porównania (po angielsku)</a></li><li><a href="/blog/">Poradniki (po angielsku)</a></li>
+        <div class="identity"><a href="/pl/"><img src="/images/shared/brand/icon_3_0.png" width="36" height="36" alt="">You Owe Me</a></div><ul class="links" id="navigation">
+          <li class="active"><a href="/solutions/">Zastosowania (po angielsku)</a></li><li><a href="/features/">Funkcje (po angielsku)</a></li><li><a href="/reviews/">Opinie (po angielsku)</a></li><li><a href="/tools/">Narzędzia (po angielsku)</a></li><li><a href="/compare/">Porównania (po angielsku)</a></li><li><a href="/blog/">Poradniki (po angielsku)</a></li>
         </ul>
+        <div class="navend"><button class="menu" type="button" aria-expanded="false" aria-controls="navigation" aria-labelledby="toggle-label" aria-label="Otwórz menu"><span class="sr-only" id="toggle-label"><span class="menu">Otwórz menu</span><span class="close">Zamknij</span></span><svg class="sym menu" width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 8h14M5 16h14" stroke="currentColor" stroke-width="1.5"/></svg><svg class="sym close" width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" stroke="currentColor" stroke-width="1.5"/></svg></button></div>
       </nav>
 
       <div id="main">
@@ -268,7 +265,7 @@
               <a href="/pl/zastosowania/aplikacja-kto-ile-jest-winien/" aria-current="page">Aplikacja do zapisywania rozliczeń</a>
               <a href="/pl/narzedzia/kalkulator-podzialu-wydatkow/">Kalkulator podziału wydatków</a>
               <a href="/pl/blog/jak-poprosic-o-zwrot-pieniedzy/">Wiadomości z prośbą o zwrot pieniędzy</a></nav>
-          <!-- polish-section:end -->
+          <!-- polish-section:end --><script src="/scripts/reader-locale-guides.js"></script>
           <nav class="lt-breadcrumb" aria-label="Ścieżka nawigacji">
             <a href="/pl/">You Owe Me</a>
             <span aria-hidden="true">/</span>
@@ -282,10 +279,9 @@
               <div class="lt-detailHeroContent">
                 <p class="lt-eyebrow">Pieniądze do oddania i otrzymania — na iPhonie i iPadzie</p>
                 <header class="major">
-                  <h1>Kto ma Ci oddać pieniądze? I ile jeszcze zostało?</h1>
+                  <h1>Kto ma Ci oddać pieniądze? <em>I ile jeszcze zostało?</em></h1>
                 </header>
                 <p>Pamiętasz początkową kwotę, ale nie wszystkie spłaty? Zapisuj je przy danej osobie w You Owe Me. Od razu sprawdzisz, ile zostało do oddania, bez szukania w starych wiadomościach.</p>
-                <div data-app-language-support-anchor hidden></div>
                 <div class="lt-ctaRow">
                   <a href="https://apps.apple.com/app/id1147058670?pt=117888502&amp;ct=website_cta&amp;mt=8" class="lt-appStoreBtn" id="money-owed-hero-primary-download" aria-label="Pobierz You Owe Me z App Store i zapisuj kwoty oraz spłaty" data-track-location="solution_money_owed_hero_primary_cta" data-iphone-handoff-replaceable="">
                     <span class="sr-only">Pobierz You Owe Me z App Store</span>
@@ -293,6 +289,7 @@
                   </a>
                   <a href="#money-owed-first-minute-title" class="lt-textCta" data-track-location="solution_money_owed_hero_secondary_cta"><span class="pl-link-label">Zobacz, jak zacząć</span></a>
                 </div>
+                <div class="ow-language-slot"><div data-app-language-support-anchor hidden></div></div>
                 <div class="money-owed-download-reassurance">
                   <span>Podstawowe zapiski działają bez konta i bez połączenia z internetem.</span>
                   <span>Możesz prowadzić zapiski samodzielnie. Druga osoba nie musi instalować aplikacji.</span>
@@ -318,11 +315,20 @@
           <section class="money-owed-first-minute" aria-labelledby="money-owed-first-minute-title">
             <p class="money-owed-first-minute__eyebrow">Zacznij od jednej kwoty</p>
             <h2 id="money-owed-first-minute-title">Zamiast pamiętać — zapisz.</h2>
+            <div class="ow-first-layout">
             <ol class="money-owed-first-minute__steps">
               <li><span class="money-owed-first-minute__number" aria-hidden="true">1</span><span class="money-owed-first-minute__copy"><strong>Dodaj osobę</strong><span>Na przykład Jakuba, któremu pożyczasz pieniądze.</span></span></li>
               <li><span class="money-owed-first-minute__number" aria-hidden="true">2</span><span class="money-owed-first-minute__copy"><strong>Zapisz kwotę</strong><span>Wpisz <span class="pl-money">400 zł</span> do oddania i krótko opisz, czego dotyczy pożyczka.</span></span></li>
               <li><span class="money-owed-first-minute__number" aria-hidden="true">3</span><span class="money-owed-first-minute__copy"><strong>Dopisuj spłaty</strong><span>Gdy Jakub odda <span class="pl-money">100 zł</span>, zapisz wpłatę. Do oddania pozostanie <span class="pl-money">300 zł</span>.</span></span></li>
             </ol>
+              <div class="ow-receipt" aria-hidden="true">
+                <span class="ow-receipt-person" data-label="Jakub"></span>
+                <div class="ow-receipt-line" data-label="Zapisz kwotę" data-value="400 zł"></div>
+                <div class="ow-receipt-line" data-label="Dopisz wpłatę" data-value="−100 zł"></div>
+                <div class="ow-receipt-result motion-paused" data-motion data-label="Do oddania" data-value="300 zł"></div>
+                <div class="ow-receipt-track"></div>
+              </div>
+            </div>
             <p class="money-owed-first-minute__note">Udostępniaj wtedy, gdy tego potrzebujesz. Druga osoba otworzy Live Link w przeglądarce, bez aplikacji i konta.</p>
             <p class="money-owed-first-minute__trust">Blokada aplikacji przez Face ID i Touch ID</p>
           </section>
@@ -370,6 +376,7 @@
                 <article class="solution-workflow-card">
                 <h3>Wróć do historii danej osoby</h3>
                 <p>Pożyczone pieniądze, spłaty, zmiany planu, udostępnione zapisy i rozmowy — znajdziesz je w jednej historii. Widać też raty zaległe, przypadające na dziś i nadchodzące.</p>
+                <figure class="ow-timeline"><img src="/images/home/pl/timeline.webp" width="780" height="1695" alt="Historia i kolejna spłata Oli" loading="lazy" decoding="async"></figure>
               </article>
               </div>
             </details>
@@ -848,15 +855,9 @@
     <script src="/scripts/anniversary-announcement.js?v=kohome20261106"></script>
     <script type="module" src="/scripts/analytics.js?v=komoney20261106"></script>
     <script type="module" src="/scripts/iphone-handoff.mjs?v=iphone-handoff-phase-d-20260914-1"></script>
-    <script src="/assets/js/jquery.min.js"></script>
-    <script src="/assets/js/jquery.scrollex.min.js"></script>
-    <script src="/assets/js/jquery.scrolly.min.js"></script>
-    <script src="/assets/js/browser.min.js"></script>
-    <script src="/assets/js/breakpoints.min.js"></script>
-    <script src="/assets/js/util.js"></script>
-    <script src="/assets/js/main.js?v=kohome20261106"></script>
     <script src="/scripts/app-language-support.js?v=kohome20261106"></script>
 
 
 
+    <script src="/scripts/reader.js"></script><span hidden></span>
 </body></html>
