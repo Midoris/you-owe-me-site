@@ -1,0 +1,52 @@
+{
+  "rank": 95,
+  "base": "59227b8732c101e8137402d7c1cd17dbb9bf1e39",
+  "route": "/compare/",
+  "visible": true,
+  "substantive": false,
+  "date_review_required": false,
+  "files": {
+    "compare/index.html": {
+      "before": "a333759d23550bdcfd09405cbb3f7b91548733904c4313b3704a5fea7fd5ea1f",
+      "after": "36f608f22b652350b1e20487252ac9d2505735a5f5ff94e1f6243984d11b5533",
+      "fragments": [
+        [
+          "<html lang=\"en\">\n  <head>\n    <title>Compare Apps and Spreadsheets for Shared Expenses and IOUs</title>\n    <meta charset=\"utf-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n",
+          "<html lang=\"en\">\n  <head>\n    <title>Compare Ways to Track Money Owed, Shared Expenses, and Repayments | You Owe Me</title>\n    <meta charset=\"utf-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n"
+        ],
+        [
+          "    <meta\n      name=\"description\"\n      content=\"Choose a calculator for one bill, a spreadsheet for a shared record or an app for ongoing repayments. Compare who can add expenses and check balances.\"\n    />\n    <meta property=\"og:title\" content=\"Compare Apps and Spreadsheets for Shared Expenses and IOUs\" />\n    <meta\n      property=\"og:description\"\n      content=\"Choose a calculator for one bill, a spreadsheet for a shared record or an app for ongoing repayments. Compare who can add expenses and check balances.\"\n    />\n    <meta property=\"og:type\" content=\"website\" />\n",
+          "    <meta\n      name=\"description\"\n      content=\"Compare spreadsheets, notes, calculators, shared expense apps, and You Owe Me for tracking IOUs, repayments, shared expenses, running balances, and money between people.\"\n    />\n    <meta property=\"og:title\" content=\"Compare Ways to Track Money Between People\" />\n    <meta\n      property=\"og:description\"\n      content=\"Choose between spreadsheets, notes, calculators, templates, shared expense apps, and You Owe Me for IOUs, repayments, shared expenses, and running balances.\"\n    />\n    <meta property=\"og:type\" content=\"website\" />\n"
+        ],
+        [
+          "    <meta property=\"og:image\" content=\"https://you-owe-me.com/images/compare/compare-money-tracking-methods-hero-1600.webp\" />\n    <meta name=\"twitter:card\" content=\"summary_large_image\" />\n    <meta name=\"twitter:title\" content=\"Compare Apps and Spreadsheets for Shared Expenses and IOUs\" />\n    <meta\n      name=\"twitter:description\"\n      content=\"Choose a calculator for one bill, a spreadsheet for a shared record or an app for ongoing repayments. Compare who can add expenses and check balances.\"\n    />\n    <meta name=\"twitter:image\" content=\"https://you-owe-me.com/images/compare/compare-money-tracking-methods-hero-1600.webp\" />\n",
+          "    <meta property=\"og:image\" content=\"https://you-owe-me.com/images/compare/compare-money-tracking-methods-hero-1600.webp\" />\n    <meta name=\"twitter:card\" content=\"summary_large_image\" />\n    <meta name=\"twitter:title\" content=\"Compare Ways to Track Money Between People\" />\n    <meta\n      name=\"twitter:description\"\n      content=\"A practical hub for choosing the right system for IOUs, shared expenses, repayments, and running balances.\"\n    />\n    <meta name=\"twitter:image\" content=\"https://you-owe-me.com/images/compare/compare-money-tracking-methods-hero-1600.webp\" />\n"
+        ],
+        [
+          "          \"@type\": \"WebPage\",\n          \"name\": \"Compare Ways to Track Money Owed, Shared Expenses, and Repayments\",\n          \"description\": \"Choose a calculator for one bill, a spreadsheet for a shared record or an app for ongoing repayments. Compare who can add expenses and check balances.\",\n          \"url\": \"https://you-owe-me.com/compare/\",\n          \"inLanguage\": \"en\",\n",
+          "          \"@type\": \"WebPage\",\n          \"name\": \"Compare Ways to Track Money Owed, Shared Expenses, and Repayments\",\n          \"description\": \"Compare spreadsheets, notes, calculators, shared expense apps, and You Owe Me for tracking IOUs, repayments, shared expenses, running balances, and money between people.\",\n          \"url\": \"https://you-owe-me.com/compare/\",\n          \"inLanguage\": \"en\",\n"
+        ],
+        [
+          "                </header>\n                <p class=\"lt-heroBody\">\n                  For one bill, a calculator can show who pays whom. If everyone needs to add expenses, compare a shared spreadsheet with a group app. If you keep the record yourself, look for a way to see what each person still owes after every payment.\n                </p>\n\n",
+          "                </header>\n                <p class=\"lt-heroBody\">\n                  There is no single best way to track money between people. A spreadsheet can be perfect for a simple record. A calculator can solve one moment. Notes or chat history can work when the situation is tiny. You Owe Me helps when expenses, repayments, reminders, and conversations keep changing over time.\n                </p>\n\n"
+        ]
+      ],
+      "expected_title": "Compare Apps and Spreadsheets for Shared Expenses and IOUs",
+      "expected_meta": {
+        "og:title": "Compare Apps and Spreadsheets for Shared Expenses and IOUs",
+        "twitter:title": "Compare Apps and Spreadsheets for Shared Expenses and IOUs",
+        "description": "Choose a calculator for one bill, a spreadsheet for a shared record or an app for ongoing repayments. Compare who can add expenses and check balances.",
+        "og:description": "Choose a calculator for one bill, a spreadsheet for a shared record or an app for ongoing repayments. Compare who can add expenses and check balances.",
+        "twitter:description": "Choose a calculator for one bill, a spreadsheet for a shared record or an app for ongoing repayments. Compare who can add expenses and check balances."
+      },
+      "jsonld_checks": [
+        {
+          "type": "WebPage",
+          "property": "description",
+          "value": "Choose a calculator for one bill, a spreadsheet for a shared record or an app for ongoing repayments. Compare who can add expenses and check balances."
+        }
+      ],
+      "jsonld_software_removed": []
+    }
+  }
+}
