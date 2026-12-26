@@ -1,0 +1,53 @@
+{
+  "rank": 76,
+  "base": "59227b8732c101e8137402d7c1cd17dbb9bf1e39",
+  "route": "/compare/shared-expense-app-vs-running-balance-app/",
+  "visible": false,
+  "substantive": false,
+  "date_review_required": false,
+  "files": {
+    "compare/shared-expense-app-vs-running-balance-app/index.html": {
+      "before": "962c80d3ecb550fb25a799c7c5364077dc25ae1df6c1e4698dbb9cec9f594f08",
+      "after": "957e46e1779fff64ec34de654903c3fe921f6c8eedfaed2d1efc48af22915cfb",
+      "fragments": [
+        [
+          "<html lang=\"en\">\n  <head>\n    <title>Shared Expense App vs. Running Balance App | You Owe Me</title>\n    <meta charset=\"utf-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n",
+          "<html lang=\"en\">\n  <head>\n    <title>Shared Ledger App vs Running Balance App | You Owe Me</title>\n    <meta charset=\"utf-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n"
+        ],
+        [
+          "    <meta\n      name=\"description\"\n      content=\"Do you need everyone to enter expenses or just a balance after each repayment? Compare both types of app and see when a spreadsheet is enough.\"\n    />\n    <meta property=\"og:title\" content=\"Shared Expense App vs. Running Balance App | You Owe Me\" />\n    <meta\n      property=\"og:description\"\n      content=\"Do you need everyone to enter expenses or just a balance after each repayment? Compare both types of app and see when a spreadsheet is enough.\"\n    />\n    <meta property=\"og:type\" content=\"website\" />\n",
+          "    <meta\n      name=\"description\"\n      content=\"Compare shared ledger apps, shared expense apps, and running balance apps for household expenses, repayments, partial payments, recurring costs, and who owes whom.\"\n    />\n    <meta property=\"og:title\" content=\"Shared Ledger App vs Running Balance App | You Owe Me\" />\n    <meta\n      property=\"og:description\"\n      content=\"Compare shared ledger apps, shared expense apps, and running balance apps for household expenses, repayments, partial payments, recurring costs, and who owes whom.\"\n    />\n    <meta property=\"og:type\" content=\"website\" />\n"
+        ],
+        [
+          "    <meta property=\"og:image:alt\" content=\"Comparison of a shared expense ledger and a running balance timeline for money between people.\" />\n    <meta name=\"twitter:card\" content=\"summary_large_image\" />\n    <meta name=\"twitter:title\" content=\"Shared Expense App vs. Running Balance App | You Owe Me\" />\n    <meta\n      name=\"twitter:description\"\n      content=\"Do you need everyone to enter expenses or just a balance after each repayment? Compare both types of app and see when a spreadsheet is enough.\"\n    />\n    <meta name=\"twitter:image\" content=\"https://you-owe-me.com/images/compare/shared-expense-vs-running-balance-hero.webp\" />\n",
+          "    <meta property=\"og:image:alt\" content=\"Comparison of a shared expense ledger and a running balance timeline for money between people.\" />\n    <meta name=\"twitter:card\" content=\"summary_large_image\" />\n    <meta name=\"twitter:title\" content=\"Shared Ledger App vs Running Balance App | You Owe Me\" />\n    <meta\n      name=\"twitter:description\"\n      content=\"Compare shared ledger apps, shared expense apps, and running balance apps for household expenses, repayments, partial payments, recurring costs, and who owes whom.\"\n    />\n    <meta name=\"twitter:image\" content=\"https://you-owe-me.com/images/compare/shared-expense-vs-running-balance-hero.webp\" />\n"
+        ],
+        [
+          "        {\n          \"@type\": \"WebPage\",\n          \"name\": \"Shared Expense App vs. Running Balance App | You Owe Me\",\n          \"description\": \"Do you need everyone to enter expenses or just a balance after each repayment? Compare both types of app and see when a spreadsheet is enough.\",\n          \"url\": \"https://you-owe-me.com/compare/shared-expense-app-vs-running-balance-app/\",\n          \"inLanguage\": \"en\",\n",
+          "        {\n          \"@type\": \"WebPage\",\n          \"name\": \"Shared Ledger App vs Running Balance App | You Owe Me\",\n          \"description\": \"Compare shared ledger apps, shared expense apps, and running balance apps for household expenses, repayments, partial payments, recurring costs, and who owes whom.\",\n          \"url\": \"https://you-owe-me.com/compare/shared-expense-app-vs-running-balance-app/\",\n          \"inLanguage\": \"en\",\n"
+        ]
+      ],
+      "expected_title": "Shared Expense App vs. Running Balance App | You Owe Me",
+      "expected_meta": {
+        "og:title": "Shared Expense App vs. Running Balance App | You Owe Me",
+        "twitter:title": "Shared Expense App vs. Running Balance App | You Owe Me",
+        "description": "Do you need everyone to enter expenses or just a balance after each repayment? Compare both types of app and see when a spreadsheet is enough.",
+        "og:description": "Do you need everyone to enter expenses or just a balance after each repayment? Compare both types of app and see when a spreadsheet is enough.",
+        "twitter:description": "Do you need everyone to enter expenses or just a balance after each repayment? Compare both types of app and see when a spreadsheet is enough."
+      },
+      "jsonld_checks": [
+        {
+          "type": "WebPage",
+          "property": "name",
+          "value": "Shared Expense App vs. Running Balance App | You Owe Me"
+        },
+        {
+          "type": "WebPage",
+          "property": "description",
+          "value": "Do you need everyone to enter expenses or just a balance after each repayment? Compare both types of app and see when a spreadsheet is enough."
+        }
+      ],
+      "jsonld_software_removed": []
+    }
+  }
+}
