@@ -1,0 +1,41 @@
+{
+  "rank": 35,
+  "base": "59227b8732c101e8137402d7c1cd17dbb9bf1e39",
+  "route": "/tools/running-balance-calculator/",
+  "visible": true,
+  "substantive": false,
+  "date_review_required": false,
+  "files": {
+    "tools/running-balance-calculator/index.html": {
+      "before": "e62ca71918d1a7cbcf57e7b0af0deb3992e5e34e497e6177a228456ef399e159",
+      "after": "0fbfa58d4b86e1369728b4cfcd45b64ffb691f191a06c6c419ef22bfa3d270e2",
+      "fragments": [
+        [
+          "<html lang=\"en\" class=\"running-calc-editorial-document\">\n  <head>\n    <title>Running Balance Calculator for Two People | You Owe Me</title>\n    <meta charset=\"utf-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n",
+          "<html lang=\"en\" class=\"running-calc-editorial-document\">\n  <head>\n    <title>Running Balance Calculator for Money Between Two People | You Owe Me</title>\n    <meta charset=\"utf-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n"
+        ],
+        [
+          "    <meta\n      name=\"description\"\n      content=\"Enter shared bills, purchases you made for each other and repayments. See who owes whom after each entry and copy a breakdown of the current balance.\"\n    />\n    <meta property=\"og:title\" content=\"Running Balance Calculator for Two People | You Owe Me\" />\n    <meta\n      property=\"og:description\"\n      content=\"Enter shared bills, purchases you made for each other and repayments. See who owes whom after each entry and copy a breakdown of the current balance.\"\n    />\n    <meta property=\"og:type\" content=\"website\" />\n",
+          "    <meta\n      name=\"description\"\n      content=\"Add expenses and repayments over time to see the current balance between two people. Use this free running balance calculator when money keeps moving back and forth.\"\n    />\n    <meta property=\"og:title\" content=\"Running Balance Calculator for Money Between Two People | You Owe Me\" />\n    <meta\n      property=\"og:description\"\n      content=\"Add expenses and repayments over time to see the current balance between two people.\"\n    />\n    <meta property=\"og:type\" content=\"website\" />\n"
+        ],
+        [
+          "    <meta property=\"og:image:alt\" content=\"Illustration of a running balance timeline with expenses and repayments between two people.\" />\n    <meta name=\"twitter:card\" content=\"summary_large_image\" />\n    <meta name=\"twitter:title\" content=\"Running Balance Calculator for Two People | You Owe Me\" />\n    <meta\n      name=\"twitter:description\"\n      content=\"Enter shared bills, purchases you made for each other and repayments. See who owes whom after each entry and copy a breakdown of the current balance.\"\n    />\n    <meta name=\"twitter:image\" content=\"https://you-owe-me.com/images/tools/running-balance-calculator/running-balance-calculator-hero.webp\" />\n",
+          "    <meta property=\"og:image:alt\" content=\"Illustration of a running balance timeline with expenses and repayments between two people.\" />\n    <meta name=\"twitter:card\" content=\"summary_large_image\" />\n    <meta name=\"twitter:title\" content=\"Running Balance Calculator for Money Between Two People | You Owe Me\" />\n    <meta\n      name=\"twitter:description\"\n      content=\"Add expenses and repayments over time to see the current balance between two people.\"\n    />\n    <meta name=\"twitter:image\" content=\"https://you-owe-me.com/images/tools/running-balance-calculator/running-balance-calculator-hero.webp\" />\n"
+        ],
+        [
+          "              </header>\n              <p class=\"lt-heroBody\">Add shared expenses and actual repayments to see who owes whom now.</p>\n              <p class=\"lt-heroSupport\">If you paid a bill just for the other person, record it as a direct expense. The full amount counts.</p>\n              <div class=\"lt-ctaRow\">\n                <a href=\"#calculator\" class=\"lt-primaryCta\">Start with a running balance</a>\n",
+          "              </header>\n              <p class=\"lt-heroBody\">Add shared expenses and actual repayments to see who owes whom now.</p>\n              <p class=\"lt-heroSupport\">For expenses, direct costs and repayments between two people.</p>\n              <div class=\"lt-ctaRow\">\n                <a href=\"#calculator\" class=\"lt-primaryCta\">Start with a running balance</a>\n"
+        ]
+      ],
+      "expected_title": "Running Balance Calculator for Two People | You Owe Me",
+      "expected_meta": {
+        "og:title": "Running Balance Calculator for Two People | You Owe Me",
+        "twitter:title": "Running Balance Calculator for Two People | You Owe Me",
+        "description": "Enter shared bills, purchases you made for each other and repayments. See who owes whom after each entry and copy a breakdown of the current balance.",
+        "og:description": "Enter shared bills, purchases you made for each other and repayments. See who owes whom after each entry and copy a breakdown of the current balance.",
+        "twitter:description": "Enter shared bills, purchases you made for each other and repayments. See who owes whom after each entry and copy a breakdown of the current balance."
+      },
+      "jsonld_checks": []
+    }
+  }
+}
